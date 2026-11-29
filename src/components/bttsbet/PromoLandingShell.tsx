@@ -49,7 +49,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
     copy: p.labels?.copy ?? (p.lang === 'en' ? 'Copy code' : p.lang === 'ar' ? 'نسخ الرمز' : 'Copier le code'),
     copied: p.labels?.copied ?? (p.lang === 'en' ? 'Copied!' : p.lang === 'ar' ? 'تم النسخ!' : 'Copié !'),
     copyFailed: p.labels?.copyFailed ?? (p.lang === 'en' ? 'Copy failed — select the code' : p.lang === 'ar' ? 'فشل النسخ' : 'Copie échouée — sélectionne le code'),
-    signup: p.labels?.signup ?? (p.lang === 'en' ? \`Open \${p.brand}\` : p.lang === 'ar' ? \`افتح \${p.brand}\` : \`Consulter \${p.brand}\`),
+    signup: p.labels?.signup ?? (p.lang === 'en' ? `Open ${p.brand}` : p.lang === 'ar' ? `افتح ${p.brand}` : `Consulter ${p.brand}`),
     download: p.labels?.download ?? (p.lang === 'en' ? 'Download APK' : p.lang === 'ar' ? 'تحميل APK' : 'Télécharger l’APK'),
     codeLabel: p.labels?.codeLabel ?? (p.lang === 'en' ? 'Promo code' : p.lang === 'ar' ? 'رمز ترويجي' : 'Code promo'),
     howTitle: p.labels?.howTitle ?? (p.lang === 'en' ? 'Using the code' : p.lang === 'ar' ? 'استخدام الرمز' : 'Utiliser le code'),
@@ -64,13 +64,13 @@ export default function PromoLandingShell(p: PromoLandingProps) {
   }
 
   useEffect(() => {
-    trackAffiliateAction(p.bookmakerId, 'promo_view', \`promo:\${p.bookmakerId}:\${p.lang}\`)
+    trackAffiliateAction(p.bookmakerId, 'promo_view', `promo:${p.bookmakerId}:${p.lang}`)
   }, [p.bookmakerId, p.lang])
 
   const handleCopy = async () => {
     const ok = await copyTextToClipboard(p.code)
     if (ok) {
-      trackAffiliateCodeCopy(p.bookmakerId, \`promo-shell-\${p.lang}\`)
+      trackAffiliateCodeCopy(p.bookmakerId, `promo-shell-${p.lang}`)
       setCopied(true)
       setCopyFailed(false)
       navigator.vibrate?.(12)
@@ -87,7 +87,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
       data-bookmaker={p.bookmakerId}
       lang={p.lang}
       dir={p.lang === 'ar' ? 'rtl' : 'ltr'}
-      className={\`\${styles.promoRedesign} bp-promo\`}
+      className={`${styles.promoRedesign} bp-promo`}
       style={{ '--bp-promo-accent': p.accent, '--bp-promo-logo-bg': p.logoBg } as CSSProperties}
     >
       <div className="bp-promo__main">
@@ -95,7 +95,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
           <div className="bp-promo__copy">
             <div className="bp-promo__identity">
               <span className="bp-promo__badge"><i />{p.badge}</span>
-              <div className="bp-promo__logo"><img src={p.logo} alt={\`\${p.brand} logo\`} width={p.logoW ?? 200} height={p.logoH ?? 56} /></div>
+              <div className="bp-promo__logo"><img src={p.logo} alt={`${p.brand} logo`} width={p.logoW ?? 200} height={p.logoH ?? 56} /></div>
             </div>
             <p className="bp-promo__overline">BTTSPREDICT <span>·</span> {p.brand}</p>
             <h1>{renderTitleWithCode(p.title, p.code)}</h1>
@@ -105,16 +105,16 @@ export default function PromoLandingShell(p: PromoLandingProps) {
 
         <section className="bp-promo__code" aria-label={L.codeLabel}>
           <div className="bp-promo__code-label">{L.codeLabel}</div>
-          <button type="button" className="bp-promo__copy-button" onClick={handleCopy} data-cta={\`promo-copy-\${p.bookmakerId}\`} aria-label={\`\${p.code} — \${L.copy}\`} aria-live="polite">
+          <button type="button" className="bp-promo__copy-button" onClick={handleCopy} data-cta={`promo-copy-${p.bookmakerId}`} aria-label={`${p.code} — ${L.copy}`} aria-live="polite">
             <bdi dir="ltr">{p.code}</bdi>
             <span>{copied ? L.copied : L.copy}</span>
           </button>
           {copyFailed && <p className="bp-promo__copy-error" role="alert">{L.copyFailed}</p>}
           <div className="bp-promo__actions">
-            <a href={p.signupUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction(p.bookmakerId, 'signup_cta_click', \`promo-hero-\${p.lang}\`)} data-cta={\`promo-signup-\${p.bookmakerId}\`}>
+            <a href={p.signupUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction(p.bookmakerId, 'signup_cta_click', `promo-hero-${p.lang}`)} data-cta={`promo-signup-${p.bookmakerId}`}>
               <img src={p.logo} alt="" width={22} height={22} />{L.signup}<span aria-hidden="true">↗</span>
             </a>
-            <a href={p.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction(p.bookmakerId, 'download_click', \`promo-apk-\${p.lang}\`)} data-cta={\`promo-apk-\${p.bookmakerId}\`}>
+            <a href={p.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction(p.bookmakerId, 'download_click', `promo-apk-${p.lang}`)} data-cta={`promo-apk-${p.bookmakerId}`}>
               <img src="/logos/google-play.svg" alt="" width={20} height={20} />{L.download}<span aria-hidden="true">↓</span>
             </a>
           </div>
