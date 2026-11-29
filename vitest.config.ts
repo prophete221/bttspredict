@@ -4,6 +4,9 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [react()],
+  // CSS modules are imported by component tests; skip the app-level Tailwind
+  // PostCSS transform in Vitest to keep unit tests isolated and deterministic.
+  css: { postcss: { plugins: [] } },
   test: {
     environment: 'jsdom',
     globals: true,
