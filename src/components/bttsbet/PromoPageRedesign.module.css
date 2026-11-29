@@ -383,7 +383,7 @@
   padding: clamp(18px, 3.4vw, 42px) clamp(14px, 3vw, 28px) 44px;
   font-family: var(--font-body), Arial, sans-serif;
 }
-.starRedesign :global([data-888starz-promo] > section) {
+.starRedesign:global([data-888starz-promo] > section) {
   width: min(1120px, 100%);
   margin-inline: auto;
   border: 1px solid var(--promo-line) !important;
@@ -391,45 +391,45 @@
   background: linear-gradient(145deg, #111c2e, #0b1321) !important;
   box-shadow: 0 22px 58px rgba(0,0,0,.26) !important;
 }
-.starRedesign :global([data-888starz-promo] > section:first-of-type > div) {
+.starRedesign:global([data-888starz-promo] > section:first-of-type > div) {
   align-items: stretch;
 }
-.starRedesign :global([data-888starz-promo] h1) {
+.starRedesign:global([data-888starz-promo] h1) {
   color: #fff !important;
   font-size: clamp(29px, 4vw, 48px) !important;
   line-height: 1.08 !important;
   letter-spacing: -.03em;
   text-wrap: balance;
 }
-.starRedesign :global([data-888starz-promo] h2),
-.starRedesign :global([data-888starz-promo] h3) { color: #f4f7ff !important; }
-.starRedesign :global([data-888starz-promo] p) { color: #b8c7dc; line-height: 1.75; }
-.starRedesign :global([data-888starz-promo] [data-promo-highlights] > div),
-.starRedesign :global([data-888starz-promo] [data-promo-steps] > div > div),
-.starRedesign :global([data-888starz-promo] [data-promo-faq] > div > div) {
+.starRedesign:global([data-888starz-promo] h2),
+.starRedesign:global([data-888starz-promo] h3) { color: #f4f7ff !important; }
+.starRedesign:global([data-888starz-promo] p) { color: #b8c7dc; line-height: 1.75; }
+.starRedesign:global([data-888starz-promo] [data-promo-highlights] > div),
+.starRedesign:global([data-888starz-promo] [data-promo-steps] > div > div),
+.starRedesign:global([data-888starz-promo] [data-promo-faq] > div > div) {
   border: 1px solid var(--promo-line) !important;
   border-radius: 14px !important;
   background: rgba(255,255,255,.035) !important;
 }
-.starRedesign :global([data-888starz-promo] button[data-cta^='promo-copy-']) {
+.starRedesign:global([data-888starz-promo] button[data-cta^='promo-copy-']) {
   border: 1px dashed rgba(112,160,255,.75) !important;
   border-radius: 12px !important;
   background: rgba(4,10,20,.55) !important;
 }
-.starRedesign :global([data-888starz-promo] a[data-cta^='promo-signup-']) {
+.starRedesign:global([data-888starz-promo] a[data-cta^='promo-signup-']) {
   border-radius: 12px !important;
   background: #397cff !important;
   box-shadow: 0 10px 26px rgba(57,124,255,.25) !important;
 }
-.starRedesign :global([data-888starz-promo] [data-promo-steps]),
-.starRedesign :global([data-888starz-promo] [data-promo-faq]) {
+.starRedesign:global([data-888starz-promo] [data-promo-steps]),
+.starRedesign:global([data-888starz-promo] [data-promo-faq]) {
   padding: clamp(18px, 3vw, 28px) !important;
 }
-.starRedesign :global([data-888starz-promo] [data-promo-steps] > div),
-.starRedesign :global([data-888starz-promo] [data-promo-faq] > div) {
+.starRedesign:global([data-888starz-promo] [data-promo-steps] > div),
+.starRedesign:global([data-888starz-promo] [data-promo-faq] > div) {
   gap: 12px;
 }
-.starRedesign :global([data-888starz-promo] [data-affiliate-disclosure]) { color: #93a4bc !important; }
+.starRedesign:global([data-888starz-promo] [data-affiliate-disclosure]) { color: #93a4bc !important; }
 
 .verificationRedesign {
   width: min(1120px, calc(100% - 28px));
@@ -479,11 +479,11 @@
   .promoRedesign :global(.bp-promo__faq > div) { grid-template-columns: minmax(0,1fr); }
   .promoRedesign :global(.bp-promo__other > div) { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .starRedesign { padding: 14px 12px 30px; }
-  .starRedesign :global([data-888starz-promo] > section:first-of-type > div) { grid-template-columns: minmax(0,1fr); }
+  .starRedesign:global([data-888starz-promo] > section:first-of-type > div) { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 390px) {
   .promoRedesign :global(.bp-promo__copy h1),
-  .starRedesign :global([data-888starz-promo] h1) { font-size: 27px !important; }
+  .starRedesign:global([data-888starz-promo] h1) { font-size: 27px !important; }
   .promoRedesign :global(.bp-promo__offer ul) { grid-template-columns: minmax(0,1fr); }
   .promoRedesign :global(.bp-promo__other > div) { grid-template-columns: minmax(0,1fr); }
   .promoRedesign :global(.bp-promo__copy-button) { padding-inline: 12px; }
