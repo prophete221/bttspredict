@@ -77,7 +77,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
   '1xbet': {
     fr: {
       badge: 'GUIDE CODE 1XBET',
-      title: 'Code promo 1xBet vipbtts : offre et conditions',
+      title: 'Code promo 1xBet vipbtts : bonus 300 % annoncé',
       intro: 'L’offre communiquée pour le code 1xBet vipbtts annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité et l’éligibilité dépendent du pays et du compte : vérifiez les conditions affichées par 1xBet avant tout dépôt.',
       offerHeadline: 'Bonus de dépôt 1xBet',
       offerSub: 'Bonus de dépôt annoncé à 300 % · cashback · bonus hebdomadaires.',
@@ -89,7 +89,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     },
     en: {
       badge: '1XBET CODE GUIDE',
-      title: '1xBet Promo Code vipbtts: Offer & Terms',
+      title: '1xBet Promo Code vipbtts: Advertised 300% Bonus',
       intro: '1xBet promo code vipbtts: the advertised offer includes a 300% deposit bonus, cashback and weekly bonuses. It is not a verified no-deposit or free-bet code; check country and account eligibility with 1xBet before depositing.',
       offerHeadline: '1xBet deposit bonus',
       offerSub: 'Advertised 300% deposit bonus · cashback · weekly bonuses. Check country and account eligibility.',
@@ -101,7 +101,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     },
     ar: {
       badge: 'دليل رمز 1xBet',
-      title: 'برومو كود 1xBet vipbtts: العرض والشروط',
+      title: 'برومو كود 1xBet vipbtts: مكافأة معلنة 300%',
       intro: 'تتضمن المزايا المعلنة لرمز 1xBet vipbtts مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر والأهلية على البلد والحساب؛ تحقق من الشروط لدى 1xBet قبل الإيداع.',
       offerHeadline: 'مكافأة إيداع 1xBet',
       offerSub: 'مكافأة إيداع معلنة 300% · استرداد نقدي · مكافآت أسبوعية.',
@@ -115,7 +115,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
   linebet: {
     fr: {
       badge: 'CODE PROMO LINEBET',
-      title: 'Code promo Linebet VISION221 : offre et conditions',
+      title: 'Code promo Linebet VISION221 : bonus 300 % annoncé',
       intro: 'L’offre communiquée pour VISION221 annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. Le code est présenté comme international, mais sa disponibilité dépend du pays et du compte : vérifiez sa reconnaissance auprès de Linebet avant tout dépôt.',
       offerHeadline: 'Offre Linebet : avantages annoncés',
       offerSub: 'Code VISION221 · bonus de dépôt annoncé à 300 % · cashback et bonus hebdomadaires. Disponibilité selon le pays et le compte.',
@@ -127,7 +127,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     },
     en: {
       badge: 'LINEBET PROMO CODE',
-      title: 'Linebet Promo Code VISION221: Offer & Terms',
+      title: 'Linebet Promo Code VISION221: Advertised 300% Bonus',
       intro: 'The VISION221 offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. The code is described as international, but availability depends on your country and account; confirm eligibility with Linebet before depositing.',
       offerHeadline: 'Linebet offer',
       offerSub: 'VISION221 code · Advertised 300% deposit bonus · cashback and weekly bonuses. Check local eligibility.',
@@ -139,7 +139,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     },
     ar: {
       badge: 'دليل Linebet الدولي',
-      title: 'برومو كود Linebet VISION221: العرض والشروط',
+      title: 'برومو كود Linebet VISION221: مكافأة معلنة 300%',
       intro: 'تتضمن المزايا المعلنة لرمز Linebet VISION221 مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يُقدَّم الرمز كعرض دولي، لكن التوفر يعتمد على البلد والحساب؛ تحقق من الأهلية لدى Linebet قبل الإيداع.',
       offerHeadline: 'عرض Linebet والمزايا المعلنة',
       offerSub: 'رمز VISION221 · مكافأة إيداع معلنة 300% · استرداد نقدي ومكافآت أسبوعية.',
@@ -153,7 +153,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
   melbet: {
     fr: {
       badge: 'GUIDE MELBET',
-      title: 'Code promo Melbet Bttswin : offre et conditions',
+      title: 'Code promo Melbet Bttswin : bonus 300 % annoncé',
       intro: 'L’offre communiquée pour Melbet Bttswin annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. Recopiez Bttswin avec son B majuscule, puis vérifiez la disponibilité et les conditions de votre compte auprès de Melbet.',
       offerHeadline: 'Melbet : bonus et cashback',
       offerSub: 'Bonus de dépôt annoncé à 300 % · cashback · bonus hebdomadaires. Disponibilité selon le pays et le compte.',
@@ -165,7 +165,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     },
     en: {
       badge: 'MELBET GUIDE',
-      title: 'Melbet Promo Code Bttswin: Offer & Terms',
+      title: 'Melbet Promo Code Bttswin: Advertised 300% Bonus',
       intro: 'The Melbet Bttswin offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. Copy Bttswin with its initial capital B, then confirm availability and account terms with Melbet.',
       offerHeadline: 'Melbet bonus and cashback',
       offerSub: 'Advertised 300% deposit bonus · cashback · weekly bonuses. Check country and account eligibility.',
@@ -177,7 +177,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     },
     ar: {
       badge: 'دليل Melbet',
-      title: 'برومو كود Melbet Bttswin: العرض والشروط',
+      title: 'برومو كود Melbet Bttswin: مكافأة معلنة 300%',
       intro: 'برومو كود Melbet هو Bttswin بحرف B كبير، ويُعرض معه مكافأة إيداع معلنة بنسبة 300% واسترداد نقدي ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من الشروط لدى Melbet قبل الإيداع.',
       offerHeadline: 'مكافأة Melbet والاسترداد النقدي',
       offerSub: 'مكافأة إيداع معلنة 300% · استرداد نقدي · مكافآت أسبوعية.',
