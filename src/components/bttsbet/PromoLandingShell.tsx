@@ -3,6 +3,7 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
+import styles from './PromoPageRedesign.module.css'
 
 export type PromoLandingProps = {
   brand: string
@@ -81,21 +82,21 @@ export default function PromoLandingShell(p: PromoLandingProps) {
   }
 
   return (
-    <main
+    <div
       data-promo-shell
       data-bookmaker={p.bookmakerId}
       lang={p.lang}
       dir={p.lang === 'ar' ? 'rtl' : 'ltr'}
-      className="bp-promo"
+      className={`${styles.promoRedesign} bp-promo`}
       style={{ '--bp-promo-accent': p.accent, '--bp-promo-logo-bg': p.logoBg } as CSSProperties}
     >
       <div className="bp-promo__main">
         <header className="bp-promo__hero">
-          <div className="bp-promo__identity">
-            <span className="bp-promo__badge"><i />{p.badge}</span>
-            <div className="bp-promo__logo"><img src={p.logo} alt={`${p.brand} logo`} width={p.logoW ?? 200} height={p.logoH ?? 56} /></div>
-          </div>
           <div className="bp-promo__copy">
+            <div className="bp-promo__identity">
+              <span className="bp-promo__badge"><i />{p.badge}</span>
+              <div className="bp-promo__logo"><img src={p.logo} alt={`${p.brand} logo`} width={p.logoW ?? 200} height={p.logoH ?? 56} /></div>
+            </div>
             <p className="bp-promo__overline">BTTSPREDICT <span>·</span> {p.brand}</p>
             <h1>{renderTitleWithCode(p.title, p.code)}</h1>
             <p className="bp-promo__intro">{p.intro}</p>
@@ -104,7 +105,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
 
         <section className="bp-promo__code" aria-label={L.codeLabel}>
           <div className="bp-promo__code-label">{L.codeLabel}</div>
-          <button type="button" className="bp-promo__copy-button" onClick={handleCopy} data-cta={`promo-copy-${p.bookmakerId}`} aria-label={`${p.code} — ${L.copy}`}>
+          <button type="button" className="bp-promo__copy-button" onClick={handleCopy} data-cta={`promo-copy-${p.bookmakerId}`} aria-label={`${p.code} — ${L.copy}`} aria-live="polite">
             <bdi dir="ltr">{p.code}</bdi>
             <span>{copied ? L.copied : L.copy}</span>
           </button>
@@ -149,6 +150,6 @@ export default function PromoLandingShell(p: PromoLandingProps) {
           <p>{L.affiliateDisclosure}</p>
         </footer>
       </div>
-    </main>
+    </div>
   )
 }

@@ -6,6 +6,7 @@ import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
+import styles from './PromoPageRedesign.module.css'
 
 type Lang = 'fr' | 'en' | 'ar'
 
@@ -35,9 +36,9 @@ const COPY: Record<Lang, {
   fr: {
     dir: 'ltr',
     badge: 'OFFRE 888STARZ',
-    title: 'Code promo 888Starz btts221 : bonus 300 % + cashback',
-    positioning: 'Le code 888Starz btts221 fonctionne dans le monde entier. L’offre comprend un bonus de dépôt mondial de 300 %, du cashback et des bonus hebdomadaires. Consultez 888Starz pour les modalités en vigueur.',
-    offer: 'Bonus de dépôt mondial 300 %',
+    title: 'Code promo 888Starz btts221 : bonus 300 % annoncé',
+    positioning: 'L’offre communiquée pour 888Starz btts221 annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte : vérifiez la reconnaissance du code et les conditions auprès de 888Starz avant tout dépôt.',
+    offer: 'Bonus de dépôt annoncé à 300 %',
     highlights: ['Cashback', 'Bonus hebdomadaires', 'Code exact : btts221'],
     guideTitle: 'Comment utiliser ce guide',
     steps: [
@@ -58,9 +59,9 @@ const COPY: Record<Lang, {
   en: {
     dir: 'ltr',
     badge: '888STARZ OFFER',
-    title: '888Starz Promo Code btts221: 300% + Cashback',
-    positioning: '888Starz code btts221 works worldwide. The offer includes a 300% worldwide deposit bonus, cashback and weekly bonuses. Check current terms with 888Starz.',
-    offer: '300% Worldwide Deposit Bonus',
+    title: '888Starz Promo Code btts221: Advertised 300% Bonus',
+    positioning: 'The 888Starz btts221 offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. Availability depends on country and account; confirm that the code is recognised and review the terms with 888Starz before depositing.',
+    offer: 'Advertised 300% Deposit Bonus',
     highlights: ['Cashback', 'Weekly bonuses', 'Exact code: btts221'],
     guideTitle: 'How to use this guide',
     steps: [
@@ -81,9 +82,9 @@ const COPY: Record<Lang, {
   ar: {
     dir: 'rtl',
     badge: 'عرض 888Starz',
-    title: 'برومو كود 888Starz btts221: مكافأة 300% واسترداد نقدي',
-    positioning: 'يعمل رمز 888Starz ‏btts221 حول العالم. يشمل العرض مكافأة إيداع عالمية بنسبة 300%، واستردادًا نقديًا ومكافآت أسبوعية. راجع الشروط السارية لدى 888Starz.',
-    offer: 'مكافأة إيداع عالمية 300%',
+    title: 'برومو كود 888Starz btts221: مكافأة معلنة 300%',
+    positioning: 'تتضمن المزايا المعلنة لرمز 888Starz ‏btts221 مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من قبول الرمز والشروط لدى 888Starz قبل الإيداع.',
+    offer: 'مكافأة إيداع معلنة 300%',
     highlights: ['استرداد نقدي', 'مكافآت أسبوعية', 'الرمز الدقيق: btts221'],
     guideTitle: 'طريقة استخدام هذا الدليل',
     steps: [
@@ -106,18 +107,18 @@ const COPY: Record<Lang, {
 const CODE_COPY: Record<Lang, Pick<typeof COPY.fr, 'title' | 'positioning' | 'offer'>> = {
   fr: {
     title: 'Code 888Starz btts221 : où le saisir et vérifier l’offre',
-    positioning: 'Le code 888Starz btts221 fonctionne dans le monde entier. L’offre comprend un bonus de dépôt mondial de 300 %, du cashback et des bonus hebdomadaires. Consultez 888Starz pour les modalités en vigueur.',
-    offer: 'Bonus de dépôt mondial 300 %',
+    positioning: 'L’offre communiquée pour 888Starz btts221 annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte : vérifiez la reconnaissance du code et les conditions auprès de 888Starz avant tout dépôt.',
+    offer: 'Bonus de dépôt annoncé à 300 %',
   },
   en: {
     title: '888Starz btts221 Code: Where to Enter It',
-    positioning: '888Starz code btts221 works worldwide. The offer includes a 300% worldwide deposit bonus, cashback and weekly bonuses. Check terms with 888Starz.',
-    offer: '300% Worldwide Deposit Bonus',
+    positioning: 'The 888Starz btts221 offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. Availability depends on country and account; confirm that the code is recognised and review the terms with 888Starz before depositing.',
+    offer: 'Advertised 300% Deposit Bonus',
   },
   ar: {
     title: 'برومو كود 888Starz btts221: أين تدخله وكيف تتحقق من العرض',
-    positioning: 'يعمل رمز 888Starz ‏btts221 حول العالم. يشمل العرض مكافأة إيداع عالمية بنسبة 300%، واستردادًا نقديًا ومكافآت أسبوعية. راجع الشروط لدى 888Starz.',
-    offer: 'مكافأة إيداع عالمية 300%',
+    positioning: 'تتضمن المزايا المعلنة لرمز 888Starz ‏btts221 مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من قبول الرمز والشروط لدى 888Starz قبل الإيداع.',
+    offer: 'مكافأة إيداع معلنة 300%',
   },
 }
 
@@ -125,10 +126,10 @@ type MainPromoCopy = Pick<typeof COPY.fr, 'title' | 'positioning' | 'offer' | 'h
 
 const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
   fr: {
-    title: 'Code promo 888Starz btts221 : bonus 300 % + cashback',
-    positioning: 'Le code promo 888Starz btts221 fonctionne dans le monde entier. L’offre comprend un bonus de dépôt mondial de 300 %, du cashback et des bonus hebdomadaires.',
-    offer: 'Bonus de dépôt mondial 300 %',
-    highlights: ['Bonus de dépôt 300 %', 'Cashback', 'Bonus hebdomadaires · code btts221'],
+    title: 'Code promo 888Starz btts221 : bonus 300 % annoncé',
+    positioning: 'L’offre communiquée pour 888Starz btts221 annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte ; vérifiez la reconnaissance du code auprès de 888Starz avant tout dépôt.',
+    offer: 'Bonus de dépôt annoncé à 300 %',
+    highlights: ['Bonus de dépôt annoncé à 300 %', 'Cashback', 'Bonus hebdomadaires · code btts221'],
     guideTitle: 'Comment utiliser le code btts221',
     steps: [
       { title: 'Copier btts221', body: 'Recopiez le code exact avant de consulter l’offre 888Starz.' },
@@ -136,10 +137,10 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     ],
   },
   en: {
-    title: '888Starz Promo Code btts221: 300% + Cashback',
-    positioning: '888Starz promo code btts221 works worldwide. The offer includes a 300% worldwide deposit bonus, cashback and weekly bonuses.',
-    offer: '300% Worldwide Deposit Bonus',
-    highlights: ['300% deposit bonus', 'Cashback', 'Weekly bonuses · code btts221'],
+    title: '888Starz Promo Code btts221: Advertised 300% Bonus',
+    positioning: 'The 888Starz btts221 offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. Availability depends on country and account; confirm the code is recognised before depositing.',
+    offer: 'Advertised 300% Deposit Bonus',
+    highlights: ['Advertised 300% deposit bonus', 'Cashback', 'Weekly bonuses · code btts221'],
     guideTitle: 'How to use code btts221',
     steps: [
       { title: 'Copy btts221', body: 'Copy the exact code before reviewing the 888Starz offer.' },
@@ -147,10 +148,10 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     ],
   },
   ar: {
-    title: 'رمز 888Starz btts221: مكافأة 300% واسترداد نقدي',
-    positioning: 'يعمل رمز 888Starz الترويجي btts221 حول العالم. يشمل العرض مكافأة إيداع عالمية بنسبة 300%، واستردادًا نقديًا ومكافآت أسبوعية.',
-    offer: 'مكافأة إيداع عالمية 300%',
-    highlights: ['مكافأة إيداع 300%', 'استرداد نقدي', 'مكافآت أسبوعية · الرمز btts221'],
+    title: 'رمز 888Starz btts221: مكافأة معلنة 300%',
+    positioning: 'تتضمن المزايا المعلنة لرمز 888Starz ‏btts221 مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من قبول الرمز قبل الإيداع.',
+    offer: 'مكافأة إيداع معلنة 300%',
+    highlights: ['مكافأة إيداع معلنة 300%', 'استرداد نقدي', 'مكافآت أسبوعية · الرمز btts221'],
     guideTitle: 'طريقة استخدام الرمز btts221',
     steps: [
       { title: 'انسخ btts221', body: 'انسخ الرمز الدقيق قبل مراجعة عرض 888Starz.' },
@@ -199,11 +200,11 @@ export default function Star888PromoClient({
   }
 
   return (
-    <main
+    <div
       lang={lang}
       dir={copy.dir}
       data-888starz-promo
-      className="min-h-[60vh] bg-[#001E28] px-4 py-6 text-[#EAF2F4] sm:py-10"
+      className={`${styles.starRedesign} min-h-[60vh] px-4 py-6 sm:py-10`}
       style={{
         colorScheme: 'dark',
         fontFamily: lang === 'ar' ? 'var(--font-arabic), var(--font-body), Arial, sans-serif' : 'var(--font-body), Roboto, Arial, sans-serif',
@@ -319,6 +320,6 @@ export default function Star888PromoClient({
           ))}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

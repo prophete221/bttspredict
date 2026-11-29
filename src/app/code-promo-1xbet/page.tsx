@@ -7,8 +7,8 @@ import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-1xbet'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo 1xBet vipbtts : 300 % + cashback'
-const DESCRIPTION = 'Code promo 1xBet : bonus de dépôt, cashback et bonus hebdomadaires. Copiez le code exact à la fin de cette page : vipbtts'
+const TITLE = 'Code promo 1xBet vipbtts : bonus 300 % annoncé'
+const DESCRIPTION = 'Code promo 1xBet vipbtts : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez les conditions de votre pays et de votre compte avant dépôt. 18+'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
@@ -48,7 +48,7 @@ function breadcrumbJsonLd() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Code promo 1xBet vipbtts : offre mondiale 300 %', item: PAGE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Code promo 1xBet vipbtts : bonus 300 % annoncé', item: PAGE_URL },
     ],
   }
 }
