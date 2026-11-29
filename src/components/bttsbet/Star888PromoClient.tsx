@@ -6,6 +6,7 @@ import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
+import styles from './PromoPageRedesign.module.css'
 
 type Lang = 'fr' | 'en' | 'ar'
 
@@ -199,11 +200,11 @@ export default function Star888PromoClient({
   }
 
   return (
-    <main
+    <div
       lang={lang}
       dir={copy.dir}
       data-888starz-promo
-      className="min-h-[60vh] bg-[#001E28] px-4 py-6 text-[#EAF2F4] sm:py-10"
+      className={`${styles.starRedesign} min-h-[60vh] px-4 py-6 sm:py-10`}
       style={{
         colorScheme: 'dark',
         fontFamily: lang === 'ar' ? 'var(--font-arabic), var(--font-body), Arial, sans-serif' : 'var(--font-body), Roboto, Arial, sans-serif',
@@ -319,6 +320,6 @@ export default function Star888PromoClient({
           ))}
         </div>
       </section>
-    </main>
+    </div>
   )
 }
