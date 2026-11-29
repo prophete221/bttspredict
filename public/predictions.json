@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "lastUpdated": "2026-11-29T01:46:54.295Z",
+  "lastUpdated": "2026-11-29T11:13:48.001Z",
   "source": "ESPN + TheSportsDB",
   "free": [
     {
@@ -332,175 +332,6 @@
       "predictions": [
         {
           "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.75,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.75,
-      "status": "PENDING"
-    },
-    {
-      "id": "adodenha-vs-fcutrech-2026-11-29",
-      "match": "ADO Den Haag vs FC Utrecht",
-      "home": "ADO Den Haag",
-      "away": "FC Utrecht",
-      "league": "Eredivisie",
-      "date": "2026-11-29",
-      "type": "Over 2.5",
-      "time": "11:15",
-      "matchSemantic": "adodenha-vs-fcutrech-2026-11-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 80,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 2.6,
-        "draw": 3.6,
-        "away": 2.4,
-        "over25": 1.54,
-        "under25": 2.25
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "D-V-D-D-V",
-        "wins": 2,
-        "draws": 0,
-        "losses": 3,
-        "goalsFor": 7,
-        "goalsAgainst": 9,
-        "bttsRate": 0.6,
-        "over25Rate": 0.8,
-        "cleanSheets": 0,
-        "failedToScore": 2,
-        "count": 5
-      },
-      "formAway": {
-        "last5String": "D-D-D-N-V",
-        "wins": 1,
-        "draws": 1,
-        "losses": 3,
-        "goalsFor": 9,
-        "goalsAgainst": 12,
-        "bttsRate": 1,
-        "over25Rate": 0.8,
-        "cleanSheets": 0,
-        "failedToScore": 0,
-        "count": 5
-      },
-      "last5Home": [
-        {
-          "date": "2026-11-22",
-          "opponent": "Ajax Amsterdam",
-          "venue": "A",
-          "score": "0-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-07",
-          "opponent": "Sparta Rotterdam",
-          "venue": "H",
-          "score": "3-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "PEC Zwolle",
-          "venue": "A",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "Heerenveen",
-          "venue": "H",
-          "score": "2-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "PSV Eindhoven",
-          "venue": "H",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-11-21",
-          "opponent": "SC Cambuur",
-          "venue": "H",
-          "score": "2-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-08",
-          "opponent": "NEC Nijmegen",
-          "venue": "H",
-          "score": "2-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "Telstar",
-          "venue": "A",
-          "score": "2-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "PEC Zwolle",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "FC Twente",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "standingsHome": {
-        "rank": 17,
-        "points": 9,
-        "played": 13,
-        "gf": 16,
-        "ga": 28
-      },
-      "standingsAway": {
-        "rank": 15,
-        "points": 12,
-        "played": 13,
-        "gf": 23,
-        "ga": 37
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Les deux formations partagent un taux d'Over 2.5 de 80% lors de leurs cinq dernières sorties.",
-      "ai_form_summary": "ADO Den Haag : 2W-0D-3L (7 BP, 9 BC, Over 80%). FC Utrecht : 1W-1D-3L (9 BP, 12 BC, Over 80%).",
-      "ai_form_summary_en": "ADO Den Haag: 2W-0D-3L (7 GF, 9 GA, Over 80%). FC Utrecht: 1W-1D-3L (9 GF, 12 GA, Over 80%).",
-      "ai_reasons": [
-        "Taux empirique Over 2.5 élevé à 0.8 pour ce match.",
-        "ADO Den Haag et FC Utrecht affichent tous deux un taux Over 2.5 de 0.8 sur leurs 5 derniers matchs.",
-        "Les statistiques globales montrent des défenses très perméables avec 28 buts encaissés pour Den Haag et 37 pour Utrecht."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "Over 2.5",
           "prediction": "Oui",
           "proba": 0.75,
           "modelEngine": "gemini-3.5-flash-lite"
@@ -855,7 +686,7 @@
       "away": "Monza",
       "league": "Serie A",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "17:00",
       "matchSemantic": "asroma-vs-monza-2026-11-29",
       "source": "empirical-form-data",
@@ -992,14 +823,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "L'AS Roma affiche un taux de 100% d'Over 2.5 sur ses 5 derniers matchs.",
-      "ai_form_summary": "AS Roma: 4V-1N-0D (20 buts pour, 8 contre) / Monza: 1V-0N-4D (7 buts pour, 10 contre)",
-      "ai_form_summary_en": "AS Roma: 4W-1D-0L (20 GF, 8 GA) / Monza: 1W-0D-4L (7 GF, 10 GA)",
+      "ai_market": "BTTS",
+      "ai_key_fact": "AS Roma a un taux BTTS de 0.8 sur ses 5 derniers matchs malgré son rang de dauphin.",
+      "ai_form_summary": "AS Roma : V-V-V-V-N (4W-1D-0L) | Monza : V-D-D-D-D (1W-0D-4L)",
+      "ai_form_summary_en": "AS Roma: V-V-V-V-N (4W-1D-0L) | Monza: V-D-D-D-D (1W-0D-4L)",
       "ai_reasons": [
-        "Taux empirique Over 2.5 très élevé à 90% pour cette affiche.",
-        "L'AS Roma affiche un taux de Over 2.5 de 100% sur ses 5 derniers matchs avec 20 buts marqués.",
-        "Monza présente un taux de Over 2.5 de 80% sur ses 5 dernières sorties."
+        "AS Roma affiche un taux BTTS de 0.8 sur ses 5 derniers matchs et de 0.7 empirique global.",
+        "Monza présente un taux BTTS de 0.6 sur ses 5 derniers matchs.",
+        "AS Roma concède en moyenne 8 buts sur ses 5 derniers matchs et Monza encaisse 25 buts en 12 matchs de championnat."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -1007,14 +838,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.78,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.78,
+      "proba": 0.68,
       "status": "PENDING"
     },
     {
@@ -1531,7 +1362,7 @@
       "away": "FC Twente",
       "league": "Eredivisie",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "19:00",
       "matchSemantic": "necnijme-vs-fctwente-2026-11-29",
       "source": "empirical-form-data",
@@ -1545,9 +1376,9 @@
       "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 4,
-        "draw": 4.3,
-        "away": 1.74,
+        "home": 3.85,
+        "draw": 4.2,
+        "away": 1.77,
         "over25": null,
         "under25": null
       },
@@ -1668,14 +1499,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "FC Twente affiche 16 buts marqués et une moyenne de 4 buts sur ses 5 derniers matchs.",
-      "ai_form_summary": "Nijmegen (1V, 2N, 2D, 8 buts pour, 11 contre) vs Twente (3V, 1N, 1D, 16 buts pour, 5 contre).",
-      "ai_form_summary_en": "Nijmegen (1W, 2D, 2L, 8 GF, 11 GA) vs Twente (3W, 1D, 1L, 16 GF, 5 GA).",
+      "ai_market": "BTTS",
+      "ai_key_fact": "NEC Nijmegen et FC Twente affichent tous deux un taux de Over 2.5 de 80% sur leurs 5 derniers matchs.",
+      "ai_form_summary": "NEC Nijmegen : 1V-2D-2L, 8 buts pour, 11 contre. FC Twente : 3W-1D-1L, 16 buts pour, 5 contre.",
+      "ai_form_summary_en": "NEC Nijmegen: 1W-2D-2L, 8 goals for, 11 against. FC Twente: 3W-1D-1L, 16 goals for, 5 against.",
       "ai_reasons": [
-        "Taux Over 2.5 empirique très élevé à 80% pour ce match.",
-        "FC Twente présente une moyenne offensive impressionnante de 4 buts par match.",
-        "Taux d'Over 2.5 individuel de 80% sur les 5 derniers matchs pour les deux équipes."
+        "Taux BTTS empirique élevé à 70% pour ce match",
+        "NEC Nijmegen affiche un taux BTTS de 80% sur ses 5 derniers matchs",
+        "FC Twente présente des moyennes de buts très élevées avec 4 buts par match"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -1683,14 +1514,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.72,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.68
     },
     {
       "id": "sksturmg-vs-wsgswaro-2026-11-29",
@@ -1716,8 +1547,8 @@
         "home": 1.63,
         "draw": 4.3,
         "away": 4.8,
-        "over25": 1.54,
-        "under25": 2.35
+        "over25": 1.57,
+        "under25": 2.3
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -1835,30 +1666,19 @@
         "ga": 19
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Sturm Graz a inscrit 12 buts lors de ses 5 dernières rencontres.",
-      "ai_form_summary": "Sturm Graz (1V, 2N, 2D, 12 buts pour, 9 contre) vs Tirol (1V, 2N, 2D, 5 buts pour, 5 contre).",
-      "ai_form_summary_en": "Sturm Graz (1W, 2D, 2L, 12 GF, 9 GA) vs Tirol (1W, 2D, 2L, 5 GF, 5 GA).",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "WSG Swarovski Tirol affiche un taux d'Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
+      "ai_form_summary": "SK Sturm Graz : 1V-2D-2L, 12 buts pour, 9 contre. WSG Tirol : 1V-2D-2L, 5 buts pour, 5 contre.",
+      "ai_form_summary_en": "SK Sturm Graz: 1W-2D-2L, 12 goals for, 9 against. WSG Tirol: 1W-2D-2L, 5 goals for, 5 against.",
       "ai_reasons": [
-        "Taux de BTTS empirique établi à 70% sur la base des échantillons.",
-        "Sturm Graz affiche un taux de BTTS de 80% sur ses 5 derniers matchs avec 12 buts marqués.",
-        "Indicateur de forme BTTS à 70 pour les deux équipes."
+        "Le taux empirique d'Over 2.5 est faible à 40%",
+        "WSG Swarovski Tirol présente une forme offensive très limitée (5 buts sur les 5 derniers matchs)"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.65,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.65
+      "ai_response_status": "abstain"
     },
     {
       "id": "svjoskor-vs-tsvhartb-2026-11-29",
@@ -2026,7 +1846,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.74
+      "proba": 0.74,
+      "status": "PENDING"
     },
     {
       "id": "rbsalzbu-vs-lasklinz-2026-11-29",
@@ -2194,7 +2015,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.78
+      "proba": 0.78,
+      "status": "PENDING"
     },
     {
       "id": "swanseac-vs-cardiffc-2026-11-29",
@@ -2203,7 +2025,7 @@
       "away": "Cardiff City",
       "league": "Championship",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "12:00",
       "matchSemantic": "swanseac-vs-cardiffc-2026-11-29",
       "source": "empirical-form-data",
@@ -2217,9 +2039,9 @@
       "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 2.15,
-        "draw": 3.95,
-        "away": 3.1,
+        "home": 2.05,
+        "draw": 3.9,
+        "away": 3.25,
         "over25": null,
         "under25": null
       },
@@ -2340,14 +2162,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Swansea City et Cardiff City affichent tous deux un taux d'Over 2.5 de 100% sur leurs 5 derniers matchs.",
-      "ai_form_summary": "Swansea : 1V-1N-3D, 9 BP / 9 BC, BTTS 80%, Over 100%. Cardiff : 1V-1N-3D, 9 BP / 16 BC, BTTS 60%, Over 100%.",
-      "ai_form_summary_en": "Swansea: 1W-1D-3L, 9 GF / 9 GA, BTTS 80%, Over 100%. Cardiff: 1W-1D-3L, 9 GF / 16 GA, BTTS 60%, Over 100%.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Les deux équipes affichent un taux de 100% d'Over 2.5 sur leurs cinq derniers matchs respectifs.",
+      "ai_form_summary": "Swansea : 1V-1D-3L, 9 buts pour, 9 buts contre. Cardiff : 1V-1D-3L, 9 buts pour, 16 buts contre.",
+      "ai_form_summary_en": "Swansea: 1W-1D-3L, 9 goals for, 9 against. Cardiff: 1W-1D-3L, 9 goals for, 16 against.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 parfait à 100% sur l'échantillon.",
-        "Taux de l'Over 2.5 sur les 5 derniers matchs s'établit à 100% pour les deux équipes.",
-        "Cardiff encaisse beaucoup de buts (16 buts encaissés sur ses 5 derniers matchs de forme)."
+        "Taux BTTS empirique élevé à 70% sur l'échantillon global",
+        "Taux BTTS de Swansea City à 80% sur ses 5 derniers matchs",
+        "Taux Over 2.5 de 100% pour les deux équipes sur leurs 5 derniers matchs"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -2355,14 +2177,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.75,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.68
     },
     {
       "id": "realsoci-vs-sevilla-2026-11-29",
@@ -2530,7 +2352,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68
+      "proba": 0.68,
+      "status": "PENDING"
     },
     {
       "id": "peczwoll-vs-azalkmaa-2026-11-29",
@@ -2553,9 +2376,9 @@
       "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 5.25,
+        "home": 5.5,
         "draw": 4.7,
-        "away": 1.53,
+        "away": 1.51,
         "over25": null,
         "under25": null
       },
@@ -2677,13 +2500,12 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "PEC Zwolle affiche un taux d'Over 2.5 de seulement 40% sur sa forme récente.",
-      "ai_form_summary": "PEC Zwolle : 3V-2N-0D, 10 BP / 4 BC, BTTS 80%, Over 40%. AZ Alkmaar : 2V-1N-2D, 11 BP / 9 BC, BTTS 60%, Over 60%.",
-      "ai_form_summary_en": "PEC Zwolle: 3W-2D-0L, 10 GF / 4 GA, BTTS 80%, Over 40%. AZ Alkmaar: 2W-1D-2L, 11 GF / 9 GA, BTTS 60%, Over 60%.",
+      "ai_key_fact": "PEC Zwolle n'affiche que 40% d'Over 2.5 sur ses cinq derniers matchs malgré un taux BTTS de 80%.",
+      "ai_form_summary": "PEC Zwolle : 3V-2D-0L, 10 buts pour, 4 buts contre. AZ Alkmaar : 2V-1D-2L, 11 buts pour, 9 buts contre.",
+      "ai_form_summary_en": "PEC Zwolle: 3W-2D-0L, 10 goals for, 4 against. AZ Alkmaar: 2W-1D-2L, 11 goals for, 9 against.",
       "ai_reasons": [
-        "Taux d'Over 2.5 empirique bas à 50% malgré un taux BTTS de 70%.",
-        "PEC Zwolle a un taux d'Over 2.5 de seulement 40% sur ses 5 derniers matchs.",
-        "Écart important au classement (AZ Alkmaar 4e vs PEC Zwolle 12e) suggérant un scénario imprévisible."
+        "Taux Over 2.5 de PEC Zwolle à seulement 40% sur ses 5 derniers matchs",
+        "Écart important au classement entre PEC Zwolle (12e) et AZ Alkmaar (4e)"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -2856,7 +2678,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.72,
+      "status": "PENDING"
     },
     {
       "id": "almera-vs-sporting-2026-11-29",
@@ -3024,7 +2847,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     },
     {
       "id": "toulouse-vs-staderen-2026-11-29",
@@ -3033,7 +2857,7 @@
       "away": "Stade Rennais",
       "league": "Ligue 1",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "16:15",
       "matchSemantic": "toulouse-vs-staderen-2026-11-29",
       "source": "empirical-form-data",
@@ -3048,10 +2872,10 @@
       "odds": {
         "provider": "DraftKings",
         "home": 2.25,
-        "draw": 3.65,
+        "draw": 3.75,
         "away": 3,
-        "over25": 1.65,
-        "under25": 2.2
+        "over25": null,
+        "under25": null
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -3170,14 +2994,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Stade Rennais arrive avec un taux d'Over 2.5 de 80% sur ses 5 derniers matchs.",
-      "ai_form_summary": "Toulouse (2V-2N-1D, 7 buts pour, 4 buts contre) et Stade Rennais (1V-1D-3D, 10 buts pour, 12 buts contre).",
-      "ai_form_summary_en": "Toulouse (2W-2D-1L, 7 GF, 4 GA) and Stade Rennais (1W-1D-3L, 10 GF, 12 GA).",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Stade Rennais présente des matchs très ouverts avec 10 buts marqués et 12 encaissés récemment.",
+      "ai_form_summary": "Toulouse (2W-2D-1L) solide défensivement (4 buts encaissés). Stade Rennais (1W-1D-3L) très offensif mais perméable (10 buts pour, 12 contre).",
+      "ai_form_summary_en": "Toulouse (2W-2D-1L) solid defensively (4 goals conceded). Stade Rennais (1W-1D-3L) highly offensive but leaky (10 goals for, 12 against).",
       "ai_reasons": [
-        "Taux Over 2.5 empirique global à 60%.",
-        "Stade Rennais présente un taux Over 2.5 de 80% sur ses 5 derniers matchs.",
-        "Stade Rennais totalise 10 buts marqués et 12 encaissés sur sa période récente."
+        "Taux BTTS empirique global de 60%",
+        "Stade Rennais affiche un taux BTTS de 80% sur ses 5 derniers matchs",
+        "Défense perméable de Rennes avec 12 buts encaissés sur ses 5 dernières rencontres"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -3185,14 +3009,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.62,
+          "proba": 0.6,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.62
+      "proba": 0.6
     },
     {
       "id": "scfreibu-vs-rbleipzi-2026-11-29",
@@ -3360,7 +3184,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.7
+      "proba": 0.7,
+      "status": "PENDING"
     },
     {
       "id": "fortunas-vs-heerenve-2026-11-29",
@@ -3369,7 +3194,7 @@
       "away": "Heerenveen",
       "league": "Eredivisie",
       "date": "2026-11-29",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "13:30",
       "matchSemantic": "fortunas-vs-heerenve-2026-11-29",
       "source": "empirical-form-data",
@@ -3383,9 +3208,9 @@
       "formBTTS": 60,
       "odds": {
         "provider": "DraftKings",
-        "home": 3.55,
-        "draw": 3.8,
-        "away": 1.95,
+        "home": 3.7,
+        "draw": 3.9,
+        "away": 1.87,
         "over25": null,
         "under25": null
       },
@@ -3506,14 +3331,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Heerenveen présente une moyenne offensive extérieure de 2.5 buts par match avec un taux BTTS de 60%.",
-      "ai_form_summary": "Fortuna Sittard : 2V-3D-0N, 7 buts pour, 5 contre, BTTS 60%. Heerenveen : 5V-0D-0N, 16 buts pour, 6 contre, BTTS 60%.",
-      "ai_form_summary_en": "Fortuna Sittard: 2W-3D-0L, 7 GF, 5 GA, 60% BTTS. Heerenveen: 5W-0D-0L, 16 GF, 6 GA, 60% BTTS.",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Heerenveen reste sur une série parfaite de 5 victoires en inscrivant 16 buts lors de cette période.",
+      "ai_form_summary": "Fortuna Sittard (2W-3D-0L) très stable et défensif. Heerenveen (5W-0D-0L) irrésistible avec 16 buts marqués sur ses 5 derniers matchs.",
+      "ai_form_summary_en": "Fortuna Sittard (2W-3D-0L) very stable and defensive. Heerenveen (5W-0D-0L) irresistible with 16 goals scored in their last 5 matches.",
       "ai_reasons": [
-        "Taux BTTS empirique de 60% pour les deux équipes.",
-        "Moyenne de buts de Heerenveen à l'extérieur s'élève à 2.5 par match.",
-        "Taux de BTTS en forme récente à 60% pour les deux formations."
+        "Heerenveen affiche une forme éclatante avec un taux Over 2.5 de 80% sur 5 matchs",
+        "Moyenne de buts à l'extérieur de 2.5 par match pour Heerenveen",
+        "Taux empirique global Over 2.5 à 60%"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -3521,14 +3346,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.6,
+          "proba": 0.62,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.6
+      "proba": 0.62
     },
     {
       "id": "fcporto-vs-sporting-2026-11-29",
@@ -3537,7 +3362,7 @@
       "away": "Sporting CP",
       "league": "Liga Portugal",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "20:30",
       "matchSemantic": "fcporto-vs-sporting-2026-11-29",
       "source": "empirical-form-data",
@@ -3674,14 +3499,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "FC Porto tourne à une forte moyenne offensive de 3 buts par match avec 80% d'Over 2.5 récents.",
-      "ai_form_summary": "FC Porto : 5V-0D-0N, 12 buts pour, 3 contre, Over 80%. Sporting CP : 3V-1D-1N, 9 buts pour, 5 contre, Over 60%.",
-      "ai_form_summary_en": "FC Porto: 5W-0D-0L, 12 GF, 3 GA, 80% Over. Sporting CP: 3W-1D-1L, 9 GF, 5 GA, 60% Over.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Porto et Sporting affichent tous deux un taux BTTS de 60% lors de leurs derniers matchs.",
+      "ai_form_summary": "Porto : V-V-V-V-V (12 buts marqués, 3 encaissés). Sporting : V-V-D-V-N (9 buts marqués, 5 encaissés).",
+      "ai_form_summary_en": "Porto: W-W-W-W-W (12 goals for, 3 against). Sporting: W-W-L-W-D (9 goals for, 5 against).",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 élevé à 70% pour la rencontre.",
-        "FC Porto affiche une moyenne offensive de 3 buts par match et un taux d'Over de 80% en forme récente.",
-        "Sporting CP présente un taux d'Over de 60% en forme récente et 2.5 buts de moyenne."
+        "Taux BTTS empirique de 60% pour les deux équipes.",
+        "Porto affiche un taux Over 2.5 de 80% sur ses derniers matchs.",
+        "Moyennes de buts élevées (Porto 3.0, Sporting 2.5)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -3689,14 +3514,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.68,
+          "proba": 0.62,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68
+      "proba": 0.62
     },
     {
       "id": "heartofm-vs-celtic-2026-11-29",
@@ -3864,160 +3689,161 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.6
+      "proba": 0.6,
+      "status": "PENDING"
     },
     {
-      "id": "yokohama-vs-fctokyo-2026-11-29",
-      "match": "Yokohama F. Marinos vs FC Tokyo",
-      "home": "Yokohama F. Marinos",
-      "away": "FC Tokyo",
-      "league": "Japanese J.League",
+      "id": "antwerp-vs-anderlec-2026-11-29",
+      "match": "Antwerp vs Anderlecht",
+      "home": "Antwerp",
+      "away": "Anderlecht",
+      "league": "Jupiler Pro League",
       "date": "2026-11-29",
-      "type": "Over 2.5",
-      "time": "05:00",
-      "matchSemantic": "yokohama-vs-fctokyo-2026-11-29",
+      "type": "BTTS",
+      "time": "15:00",
+      "matchSemantic": "antwerp-vs-anderlec-2026-11-29",
       "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7116.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3384.png",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17544.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
       "tier": "GOLD",
       "dataSource": "ESPN_TEAM_SCHEDULE",
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
+      "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 4.9,
-        "draw": 4,
-        "away": 1.67,
-        "over25": 1.74,
-        "under25": 2
+        "home": 3.8,
+        "draw": 3.85,
+        "away": 1.87,
+        "over25": 1.61,
+        "under25": 2.25
       },
       "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "V-N-N-V-N",
-        "wins": 2,
-        "draws": 3,
-        "losses": 0,
-        "goalsFor": 10,
-        "goalsAgainst": 7,
-        "bttsRate": 1,
-        "over25Rate": 0.6,
-        "cleanSheets": 0,
+        "last5String": "N-N-D-V-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
         "failedToScore": 0,
         "count": 5
       },
       "formAway": {
-        "last5String": "N-V-V-V-V",
-        "wins": 4,
+        "last5String": "V-N-V-D-V",
+        "wins": 3,
         "draws": 1,
-        "losses": 0,
-        "goalsFor": 17,
-        "goalsAgainst": 2,
-        "bttsRate": 0.2,
-        "over25Rate": 0.8,
-        "cleanSheets": 4,
-        "failedToScore": 0,
+        "losses": 1,
+        "goalsFor": 8,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5
       },
       "last5Home": [
         {
-          "date": "2026-11-25",
-          "opponent": "Avispa Fukuoka",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
-        },
-        {
           "date": "2026-11-21",
-          "opponent": "Sanfrecce Hiroshima",
+          "opponent": "Zulte-Waregem",
           "venue": "A",
           "score": "2-2",
           "result": "D"
         },
         {
           "date": "2026-11-07",
-          "opponent": "Fagiano Okayama",
+          "opponent": "Lommel SK",
           "venue": "H",
-          "score": "1-1",
+          "score": "2-2",
           "result": "D"
         },
         {
           "date": "2026-11-01",
-          "opponent": "Kawasaki Frontale",
-          "venue": "H",
-          "score": "4-2",
-          "result": "W"
+          "opponent": "Cercle Brugge KSV",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
         },
         {
-          "date": "2026-10-25",
-          "opponent": "Nagoya Grampus",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-11-25",
-          "opponent": "Sanfrecce Hiroshima",
+          "date": "2026-10-24",
+          "opponent": "Royal Charleroi SC",
           "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "Cerezo Osaka",
-          "venue": "A",
           "score": "3-0",
           "result": "W"
         },
         {
-          "date": "2026-11-07",
-          "opponent": "Kashima Antlers",
+          "date": "2026-10-11",
+          "opponent": "KVC Westerlo",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Oud-Heverlee Leuven",
           "venue": "H",
-          "score": "2-0",
+          "score": "1-0",
           "result": "W"
         },
         {
-          "date": "2026-10-31",
-          "opponent": "Fagiano Okayama",
+          "date": "2026-11-08",
+          "opponent": "Club Brugge",
           "venue": "A",
-          "score": "4-0",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "KVC Westerlo",
+          "venue": "H",
+          "score": "4-1",
           "result": "W"
         },
         {
           "date": "2026-10-25",
-          "opponent": "Mito Hollyhock",
-          "venue": "H",
-          "score": "6-0",
+          "opponent": "KAA Gent",
+          "venue": "A",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Cercle Brugge KSV",
+          "venue": "A",
+          "score": "2-1",
           "result": "W"
         }
       ],
       "standingsHome": {
-        "rank": 7,
-        "points": 26,
-        "played": 16,
-        "gf": 25,
-        "ga": 18
+        "rank": 15,
+        "points": 12,
+        "played": 12,
+        "gf": 20,
+        "ga": 26
       },
       "standingsAway": {
-        "rank": 1,
-        "points": 37,
-        "played": 16,
-        "gf": 38,
-        "ga": 10
+        "rank": 5,
+        "points": 23,
+        "played": 12,
+        "gf": 15,
+        "ga": 12
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "FC Tokyo affiche une impressionnante moyenne de 3.67 buts par match avec un taux d'Over récent de 80%.",
-      "ai_form_summary": "Yokohama : 2V-3D-0N, 10 buts pour, 7 contre, Over 60%. FC Tokyo : 4V-1D-0N, 17 buts pour, 2 contre, Over 80%.",
-      "ai_form_summary_en": "Yokohama: 2W-3D-0L, 10 GF, 7 GA, 60% Over. FC Tokyo: 4W-1D-0L, 17 GF, 2 GA, 80% Over.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Antwerp présente un taux Over 2.5 de 100% sur son échantillon récent.",
+      "ai_form_summary": "Antwerp : N-N-D-V-D (9 buts pour, 11 contre). Anderlecht : V-N-V-D-V (8 buts pour, 7 contre).",
+      "ai_form_summary_en": "Antwerp: D-D-L-W-L (9 goals for, 11 against). Anderlecht: W-D-W-L-W (8 goals for, 7 against).",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 de 70% pour ce match de J.League.",
-        "FC Tokyo présente une moyenne offensive extérieure élevée de 3.67 buts par match et un taux d'Over récent de 80%.",
-        "Yokohama F. Marinos affiche une moyenne de 2.33 buts par match."
+        "Taux BTTS empirique global de 70% pour cette affiche.",
+        "Antwerp affiche un taux BTTS de 80% et un taux Over 2.5 de 100% sur ses derniers matchs.",
+        "Défenses perméables sur la période récente (Antwerp 11 buts encaissés, Anderlecht 7)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -4025,7 +3851,7 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
           "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
@@ -4033,6 +3859,164 @@
       ],
       "prediction": "Oui",
       "proba": 0.68
+    },
+    {
+      "id": "mallorca-vs-castelln-2026-11-29",
+      "match": "Mallorca vs Castellón",
+      "home": "Mallorca",
+      "away": "Castellón",
+      "league": "LaLiga 2",
+      "date": "2026-11-29",
+      "type": "BTTS",
+      "time": "15:15",
+      "matchSemantic": "mallorca-vs-castelln-2026-11-29",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 50,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.65,
+        "draw": 3.2,
+        "away": 2.7,
+        "over25": 1.95,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-V-N-N",
+        "wins": 1,
+        "draws": 4,
+        "losses": 0,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-N-V-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 11,
+        "goalsAgainst": 1,
+        "bttsRate": 0.2,
+        "over25Rate": 0.4,
+        "cleanSheets": 4,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Tenerife",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Córdoba",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Cádiz",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Leganés",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Eibar",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Eldense",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Real Valladolid",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Burgos",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Sporting Gijón",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Las Palmas",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 24,
+        "played": 14,
+        "gf": 18,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 33,
+        "played": 14,
+        "gf": 26,
+        "ga": 5
+      },
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Castellón n'a concédé qu'un seul but lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Mallorca : N-N-V-N-N (7 buts pour, 6 contre). Castellón : V-V-N-V-V (11 buts pour, 1 contre).",
+      "ai_form_summary_en": "Mallorca: D-D-W-D-D (7 goals for, 6 against). Castellón: W-W-D-W-W (11 goals for, 1 against).",
+      "ai_reasons": [
+        "Castellón affiche un taux BTTS de seulement 20% sur ses derniers matchs.",
+        "Taux Over 2.5 faible pour les deux équipes (40%).",
+        "Signaux contradictoires entre le taux BTTS empirique de Mallorca (80%) et celui de Castellón (20%)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain"
     },
     {
       "id": "realovie-vs-rcceltaf-2026-11-30",
@@ -4215,15 +4199,8 @@
       "matchCountAway": 8,
       "h2hAvailable": false,
       "formBTTS": 70,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 2.6,
-        "draw": 3.15,
-        "away": 2.7,
-        "over25": 1.77,
-        "under25": 1.95
-      },
-      "oddsSource": "DraftKings",
+      "odds": null,
+      "oddsSource": null,
       "formHome": {
         "last5String": "V-V-D-N-N",
         "wins": 2,
@@ -4238,16 +4215,16 @@
         "count": 5
       },
       "formAway": {
-        "last5String": "V-V-N-V-N",
-        "wins": 3,
+        "last5String": "V-N-V-N-D",
+        "wins": 2,
         "draws": 2,
-        "losses": 0,
-        "goalsFor": 9,
-        "goalsAgainst": 3,
+        "losses": 1,
+        "goalsFor": 8,
+        "goalsAgainst": 4,
         "bttsRate": 0.6,
         "over25Rate": 0.2,
-        "cleanSheets": 2,
-        "failedToScore": 0,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5
       },
       "last5Home": [
@@ -4325,33 +4302,45 @@
         }
       ],
       "standingsHome": {
-        "rank": 16,
+        "rank": 18,
         "points": 12,
         "played": 13,
         "gf": 17,
         "ga": 25
       },
       "standingsAway": {
-        "rank": 4,
-        "points": 22,
-        "played": 13,
-        "gf": 21,
+        "rank": 5,
+        "points": 19,
+        "played": 12,
+        "gf": 20,
         "ga": 12
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Le taux empirique d'Over 2.5 est limité à 0.3 sur l'échantillon.",
-      "ai_form_summary": "Catanzaro: 2W-2D-1L (8BP, 5BC, Over 40%). US Avellino: 3W-2D-0L (9BP, 3BC, Over 20%).",
-      "ai_form_summary_en": "Catanzaro: 2W-2D-1L (8GF, 5GA, Over 40%). US Avellino: 3W-2D-0L (9GF, 3GA, Over 20%).",
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Catanzaro affiche un taux BTTS de 80% sur ses cinq derniers matchs malgré un profil général prudent.",
+      "ai_form_summary": "Catanzaro (2W-2D-1L, 8 BP, 5 BC) vs US Avellino (2W-2D-1L, 8 BP, 4 BC)",
+      "ai_form_summary_en": "Catanzaro (2W-2D-1L, 8 GF, 5 GA) vs US Avellino (2W-2D-1L, 8 GF, 4 GA)",
       "ai_reasons": [
-        "Faible taux empirique d'Over 2.5 (30%).",
-        "Taux d'Over 2.5 en forme très bas pour US Avellino (20%)."
+        "Taux BTTS empirique global de 70%.",
+        "Taux BTTS de 80% pour Catanzaro sur ses 5 derniers matchs.",
+        "Forme BTTS évaluée à 70% par les indicateurs fournis."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.65,
+      "status": "PENDING"
     },
     {
       "id": "cagliari-vs-acmilan-2026-11-30",
@@ -4698,7 +4687,7 @@
       "away": "Atalanta",
       "league": "Serie A",
       "date": "2026-11-30",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "17:30",
       "matchSemantic": "lecce-vs-atalanta-2026-11-30",
       "source": "empirical-form-data",
@@ -4712,11 +4701,11 @@
       "formBTTS": 60,
       "odds": {
         "provider": "DraftKings",
-        "home": 3.75,
-        "draw": 3.75,
-        "away": 1.83,
-        "over25": 1.61,
-        "under25": 2.3
+        "home": 3.45,
+        "draw": 3.65,
+        "away": 1.91,
+        "over25": 1.59,
+        "under25": 2.25
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -4835,14 +4824,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Les deux formations affichent un taux BTTS de 60% sur leurs 5 derniers matchs.",
-      "ai_form_summary": "Lecce : 0V-1D-4L (3 buts pour, 13 contre). Atalanta : 1V-3D-1L (11 buts pour, 13 contre).",
-      "ai_form_summary_en": "Lecce: 0W-1D-4L (3 GF, 13 GA). Atalanta: 1W-3D-1L (11 GF, 13 GA).",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Atalanta possède un taux Over 2.5 de 80% sur ses 5 derniers matchs avec 13 buts encaissés.",
+      "ai_form_summary": "Lecce est en grande difficulté (0V-1N-4D sur les 5 derniers), tandis qu'Atalanta montre un profil plus prolifique (1V-3N-1D).",
+      "ai_form_summary_en": "Lecce is struggling significantly (0W-1D-4L in last 5), while Atalanta shows a more prolific profile (1W-3D-1L).",
       "ai_reasons": [
-        "Taux BTTS empirique à 60% pour les deux équipes.",
-        "Taux Over 2.5 élevé à 70%, soutenant le potentiel offensif.",
-        "Atalanta affiche une forme récente offensive avec 11 buts sur 5 matchs."
+        "Taux Over 2.5 empirique élevé à 70% sur l'ensemble des données fournies.",
+        "Atalanta affiche un taux Over 2.5 de 80% sur ses 5 derniers matchs et 24 buts encaissés en 12 matchs de Serie A.",
+        "Lecce présente des difficultés défensives majeures avec déjà 25 buts encaissés en 12 rencontres."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -4850,14 +4839,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.6,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.6,
+      "proba": 0.68,
       "status": "PENDING"
     },
     {
@@ -5005,13 +4994,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Casa Pia et Braga affichent toutes deux un taux BTTS empirique de seulement 40%.",
-      "ai_form_summary": "Casa Pia (2V-1N-2D) hermétique; Braga (2V-0N-3L) irrégulier.",
-      "ai_form_summary_en": "Casa Pia (2W-1D-2L) tight; Braga (2W-0D-3L) inconsistent.",
+      "ai_key_fact": "Casa Pia et Braga affichent tous deux un taux empirique BTTS de seulement 40%.",
+      "ai_form_summary": "Casa Pia: 2V-1N-2D (5bp/5bc, BTTS: 40%, Over: 20%) | Braga: 2V-0N-3D (6bp/6bc, BTTS: 40%, Over: 60%)",
+      "ai_form_summary_en": "Casa Pia: 2W-1D-2L (5gf/5ga, BTTS: 40%, Over: 20%) | Braga: 2W-0D-3L (6gf/6ga, BTTS: 40%, Over: 60%)",
       "ai_reasons": [
-        "Taux BTTS empirique de 40% pour Casa Pia et Braga.",
-        "Taux Over 2.5 empirique faible pour Casa Pia (40%).",
-        "Moyennes de buts très faibles pour Casa Pia (0.25) et Braga (0.5)."
+        "Taux empiriques BTTS et Over 2.5 faibles à 40%.",
+        "Moyennes de buts faibles pour Casa Pia (0.25) et Braga (0.5).",
+        "Faible production offensive récente des deux côtés."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -5039,11 +5028,11 @@
       "formBTTS": 30,
       "odds": {
         "provider": "DraftKings",
-        "home": 2.1,
+        "home": 2,
         "draw": 3.2,
-        "away": 3.9,
-        "over25": 2.45,
-        "under25": 1.56
+        "away": 4.2,
+        "over25": 2.4,
+        "under25": 1.57
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -5163,13 +5152,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Le taux BTTS empirique s'établit à un niveau très bas de 30%.",
-      "ai_form_summary": "Espanyol (2V-1N-2D) défensivement stable; Getafe (1V-1N-3L) en difficulté offensive.",
-      "ai_form_summary_en": "Espanyol (2W-1D-2L) defensively stable; Getafe (1W-1D-3L) struggling offensively.",
+      "ai_key_fact": "Espanyol et Getafe présentent un taux empirique BTTS combiné très faible de 30%.",
+      "ai_form_summary": "Espanyol: 2V-1N-2D (3bp/3bc, BTTS: 20%, Over: 20%) | Getafe: 1V-1N-3D (4bp/11bc, BTTS: 40%, Over: 60%)",
+      "ai_form_summary_en": "Espanyol: 2W-1D-2L (3gf/3ga, BTTS: 20%, Over: 20%) | Getafe: 1W-1D-3L (4gf/11ga, BTTS: 40%, Over: 60%)",
       "ai_reasons": [
-        "Taux BTTS empirique très faible de 30% pour cette affiche.",
-        "Espanyol a un taux de BTTS et d'Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
-        "Moyenne de buts de Getafe dans l'échantillon de 0."
+        "Taux empiriques BTTS (30%) et Over 2.5 (40%) très bas.",
+        "Faiblesse offensive marquée avec des moyennes de buts de 0.33 pour Espanyol et 0 pour Getafe.",
+        "Forme récente peu prolifique en buts."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -5321,6 +5310,668 @@
         "Taux BTTS empirique élevé à 70% sur la base des matchs observés.",
         "Shrewsbury Town affiche un taux BTTS de 100% sur ses 5 derniers matchs.",
         "Moyenne de buts encaissés et marqués importante pour l'équipe extérieure (2.25 buts par match)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.68,
+      "status": "PENDING"
+    },
+    {
+      "id": "accringt-vs-creweale-2026-12-01",
+      "match": "Accrington Stanley vs Crewe Alexandra",
+      "home": "Accrington Stanley",
+      "away": "Crewe Alexandra",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "accringt-vs-creweale-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2731.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/396.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 80,
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "N-D-N-V-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-N-N-D-D",
+        "wins": 0,
+        "draws": 3,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 13,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Fleetwood Town",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Salford City",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Port Vale",
+          "venue": "A",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Northampton Town",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Rochdale",
+          "venue": "A",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Grimsby Town",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Gillingham",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Newport County",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Barnet",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Chesterfield",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 20,
+        "played": 16,
+        "gf": 26,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 6,
+        "points": 24,
+        "played": 16,
+        "gf": 22,
+        "ga": 22
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Accrington Stanley et Crewe Alexandra affichent tous deux un taux de BTTS de 80% sur leurs 8 derniers matchs.",
+      "ai_form_summary": "Accrington : 1W-3D-1L, 10 buts pour, 7 contre (BTTS 80%). Crewe : 0W-3D-2L, 7 buts pour, 13 contre (BTTS 80%).",
+      "ai_form_summary_en": "Accrington: 1W-3D-1L, 10 GF, 7 GA (BTTS 80%). Crewe: 0W-3D-2L, 7 GF, 13 GA (BTTS 80%).",
+      "ai_reasons": [
+        "Taux BTTS empirique élevé à 80% pour les deux équipes",
+        "Taux de BTTS sur les 5 derniers matchs à 80% pour Accrington et Crewe",
+        "Accrington et Crewe affichent tous deux des défenses poreuses avec respectivement 22 et 22 buts encaissés en 16 matchs"
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.72,
+      "status": "PENDING"
+    },
+    {
+      "id": "coventry-vs-ipswicht-2026-12-01",
+      "match": "Coventry City vs Ipswich Town",
+      "home": "Coventry City",
+      "away": "Ipswich Town",
+      "league": "Premier League",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "coventry-vs-ipswicht-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 70,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.25,
+        "draw": 3.6,
+        "away": 3,
+        "over25": 1.67,
+        "under25": 2.15
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-V-D",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 10,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-N-N-D",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 6,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Leeds United",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-06",
+          "opponent": "Everton",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Fulham",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Tottenham Hotspur",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Hull City",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Nottingham Forest",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 12,
+        "played": 12,
+        "gf": 13,
+        "ga": 24
+      },
+      "standingsAway": {
+        "rank": 17,
+        "points": 11,
+        "played": 11,
+        "gf": 15,
+        "ga": 22
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Coventry City présente un taux d'Over 2.5 de 80% lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Coventry : 2V-0N-3D, 7 buts pour, 10 contre. Ipswich : 0V-2N-3D, 6 buts pour, 10 contre.",
+      "ai_form_summary_en": "Coventry: 2W-0D-3L, 7 goals for, 10 against. Ipswich: 0W-2D-3L, 6 goals for, 10 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique solide à 70%.",
+        "Coventry City affiche 80% d'Over 2.5 sur ses 5 derniers matchs.",
+        "Moyennes de buts élevées pour Coventry (2.5 buts par match)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.68,
+      "status": "PENDING"
+    },
+    {
+      "id": "leytonor-vs-peterbor-2026-12-01",
+      "match": "Leyton Orient vs Peterborough United",
+      "home": "Leyton Orient",
+      "away": "Peterborough United",
+      "league": "English League One",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "19:00",
+      "matchSemantic": "leytonor-vs-peterbor-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 60,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.55,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Stockport County",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "AFC Wimbledon",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Burton Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Reading",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Plymouth Argyle",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Luton Town",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bromley",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Huddersfield Town",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 23,
+        "played": 15,
+        "gf": 25,
+        "ga": 16
+      },
+      "standingsAway": {
+        "rank": 22,
+        "points": 13,
+        "played": 15,
+        "gf": 14,
+        "ga": 25
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Leyton Orient affiche 80% d'Over 2.5 sur ses 5 derniers matchs.",
+      "ai_form_summary": "Leyton Orient : 3V-0N-2D, 10 buts pour, 5 contre. Peterborough : 1V-1N-3D, 5 buts pour, 9 contre.",
+      "ai_form_summary_en": "Leyton Orient: 3W-0D-2L, 10 goals for, 5 against. Peterborough: 1W-1D-3L, 5 goals for, 9 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique à 60%.",
+        "Leyton Orient enregistre 80% d'Over 2.5 sur sa forme récente.",
+        "Moyenne offensive solide à domicile pour Leyton Orient (2.25 buts par match)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.62,
+      "status": "PENDING"
+    },
+    {
+      "id": "chesterf-vs-exeterci-2026-12-01",
+      "match": "Chesterfield vs Exeter City",
+      "home": "Chesterfield",
+      "away": "Exeter City",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "chesterf-vs-exeterci-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 70,
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-D-V-N",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-D-V-V",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Swindon Town",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Shrewsbury Town",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Bristol Rovers",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Newport County",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Crewe Alexandra",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Crawley Town",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Oldham Athletic",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Cheltenham Town",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Salford City",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Fleetwood Town",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 3,
+        "points": 25,
+        "played": 16,
+        "gf": 30,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 8,
+        "points": 23,
+        "played": 16,
+        "gf": 13,
+        "ga": 10
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Chesterfield affiche 30 buts marqués en 16 matchs et un taux de BTTS de 80% sur ses 5 derniers matchs.",
+      "ai_form_summary": "Chesterfield : 3W-1D-1L, 13 buts pour, 7 contre (BTTS 80%). Exeter : 3W-1D-1L, 7 buts pour, 4 contre (BTTS 60%).",
+      "ai_form_summary_en": "Chesterfield: 3W-1D-1L, 13 GF, 7 GA (BTTS 80%). Exeter: 3W-1D-1L, 7 GF, 4 GA (BTTS 60%).",
+      "ai_reasons": [
+        "Taux BTTS empirique global de 70% pour Chesterfield",
+        "Taux de BTTS sur les 5 derniers matchs de 80% pour Chesterfield et 60% pour Exeter",
+        "Chesterfield possède une attaque prolifique avec 30 buts inscrits en 16 matchs et une moyenne de 3.5 buts marqués par match sur l'échantillon"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -6169,7 +6820,7 @@
       "away": "Atlético Madrid",
       "league": "LaLiga",
       "date": "2026-12-02",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "20:30",
       "matchSemantic": "barcelon-vs-atlticom-2026-12-02",
       "source": "empirical-form-data",
@@ -6180,7 +6831,7 @@
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
+      "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
         "home": 1.38,
@@ -6204,15 +6855,15 @@
         "count": 5
       },
       "formAway": {
-        "last5String": "V-D-V-V-V",
+        "last5String": "V-V-D-V-V",
         "wins": 4,
         "draws": 0,
         "losses": 1,
-        "goalsFor": 8,
-        "goalsAgainst": 2,
-        "bttsRate": 0.2,
-        "over25Rate": 0.4,
-        "cleanSheets": 4,
+        "goalsFor": 10,
+        "goalsAgainst": 4,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 3,
         "failedToScore": 0,
         "count": 5
       },
@@ -6298,22 +6949,22 @@
         "ga": 15
       },
       "standingsAway": {
-        "rank": 3,
-        "points": 31,
-        "played": 13,
-        "gf": 26,
-        "ga": 10
+        "rank": 2,
+        "points": 34,
+        "played": 14,
+        "gf": 29,
+        "ga": 12
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Barcelone affiche 51 buts marqués en 13 matchs de championnat et une moyenne de 4 buts à domicile.",
-      "ai_form_summary": "Barcelone (4V-0N-1D) en pleine forme offensive, Atlético Madrid (4V-0N-1D) solide mais moins prolifique.",
-      "ai_form_summary_en": "Barcelona (4W-0D-1L) in great offensive form, Atlético Madrid (4W-0D-1L) solid but less prolific.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Barcelone tourne à une moyenne de 4 buts par match à domicile avec un taux BTTS récent de 100%.",
+      "ai_form_summary": "Barcelona: V-V-V-D-V (4V-0N-1D), Atlético Madrid: V-V-D-V-V (4V-0N-1D)",
+      "ai_form_summary_en": "Barcelona: V-V-V-D-V (4W-0D-1L), Atlético Madrid: V-V-D-V-V (4W-0D-1L)",
       "ai_reasons": [
-        "Taux empirique Over 2.5 élevé à 0.7 sur les échantillons récents.",
-        "Moyenne de buts de Barcelone à domicile très haute (4 buts/match).",
-        "Barcelone affiche un taux d'Over 2.5 de 1.0 sur ses 5 derniers matchs."
+        "Taux BTTS empirique de 70% pour cette affiche.",
+        "Barcelona affiche un taux BTTS de 100% sur ses 5 derniers matchs.",
+        "Moyennes de buts élevées avec 4 buts par match pour Barcelone à domicile."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -6321,15 +6972,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.7,
+          "proba": 0.65,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.7,
-      "status": "PENDING"
+      "proba": 0.65
     },
     {
       "id": "falkirk-vs-motherwe-2026-12-02",
@@ -6497,7 +7147,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     },
     {
       "id": "kilmarno-vs-hibernia-2026-12-02",
@@ -7010,12 +7661,12 @@
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
+      "formBTTS": 50,
       "odds": {
         "provider": "DraftKings",
-        "home": 1.57,
-        "draw": 4.4,
-        "away": 5.25,
+        "home": 1.65,
+        "draw": 4.2,
+        "away": 4.8,
         "over25": 1.57,
         "under25": 2.35
       },
@@ -7034,15 +7685,15 @@
         "count": 5
       },
       "formAway": {
-        "last5String": "V-V-D-N-N",
-        "wins": 2,
-        "draws": 2,
+        "last5String": "V-V-V-D-N",
+        "wins": 3,
+        "draws": 1,
         "losses": 1,
-        "goalsFor": 6,
-        "goalsAgainst": 4,
-        "bttsRate": 0.4,
-        "over25Rate": 0.2,
-        "cleanSheets": 2,
+        "goalsFor": 8,
+        "goalsAgainst": 3,
+        "bttsRate": 0.2,
+        "over25Rate": 0.4,
+        "cleanSheets": 3,
         "failedToScore": 2,
         "count": 5
       },
@@ -7128,38 +7779,27 @@
         "ga": 14
       },
       "standingsAway": {
-        "rank": 7,
-        "points": 17,
-        "played": 11,
-        "gf": 14,
+        "rank": 6,
+        "points": 20,
+        "played": 12,
+        "gf": 17,
         "ga": 9
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Manchester City a concédé 9 buts lors de ses 5 derniers matchs malgré son statut.",
-      "ai_form_summary": "Manchester City: 1V-1D-3D, 6 buts pour, 9 encaissés. Leeds United: 2V-2D-1D, 6 buts pour, 4 encaissés.",
-      "ai_form_summary_en": "Manchester City: 1W-1D-3L, 6 goals for, 9 against. Leeds United: 2W-2D-1L, 6 goals for, 4 against.",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Leeds United affiche un taux de BTTS de seulement 20% sur ses 5 derniers matchs.",
+      "ai_form_summary": "Manchester City : N-D-D-D-V (1W-1D-3L) | Leeds United : V-V-V-D-N (3W-1D-1L)",
+      "ai_form_summary_en": "Manchester City: D-L-L-L-W (1W-1D-3L) | Leeds United: W-W-W-L-D (3W-1D-1L)",
       "ai_reasons": [
-        "Manchester City affiche un taux BTTS élevé de 0.8 sur ses 5 derniers matchs.",
-        "Le taux BTTS empirique global est estimé à 0.6.",
-        "Moyennes de buts correctes avec 2.25 pour City et 1.25 pour Leeds."
+        "Taux empiriques BTTS et Over 2.5 tous deux à 50%.",
+        "Leeds United montre un taux de BTTS de seulement 20% sur ses 5 derniers matchs.",
+        "Signaux contradictoires entre la forme offensive de Manchester City et la solidité défensive récente de Leeds."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.65,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.65,
-      "status": "PENDING"
+      "ai_response_status": "abstain"
     },
     {
       "id": "sanjosee-vs-houstond-2026-12-03",
@@ -7168,7 +7808,7 @@
       "away": "Houston Dynamo FC",
       "league": "MLS",
       "date": "2026-12-03",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "03:00",
       "matchSemantic": "sanjosee-vs-houstond-2026-12-03",
       "source": "empirical-form-data",
@@ -7179,33 +7819,40 @@
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": null,
-      "oddsSource": null,
+      "formBTTS": 80,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.05,
+        "draw": 3.45,
+        "away": 3.15,
+        "over25": 1.65,
+        "under25": 2.15
+      },
+      "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "V-D-V-N-D",
+        "last5String": "D-V-D-V-N",
         "wins": 2,
         "draws": 1,
         "losses": 2,
-        "goalsFor": 7,
+        "goalsFor": 9,
         "goalsAgainst": 10,
-        "bttsRate": 0.8,
+        "bttsRate": 1,
         "over25Rate": 1,
         "cleanSheets": 0,
-        "failedToScore": 1,
+        "failedToScore": 0,
         "count": 5
       },
       "formAway": {
-        "last5String": "D-D-D-V-N",
-        "wins": 1,
-        "draws": 1,
+        "last5String": "V-D-D-D-V",
+        "wins": 2,
+        "draws": 0,
         "losses": 3,
-        "goalsFor": 3,
-        "goalsAgainst": 6,
-        "bttsRate": 0.4,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5
       },
       "last5Home": [
@@ -7298,14 +7945,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "San Jose Earthquakes a atteint 100% de taux Over 2.5 sur ses 5 derniers matchs.",
-      "ai_form_summary": "San Jose: 2V-1N-2D, 7 BP, 10 BC. Houston: 1V-1N-3D, 3 BP, 6 BC.",
-      "ai_form_summary_en": "San Jose: 2W-1D-2L, 7 GF, 10 GA. Houston: 1W-1D-3L, 3 GF, 6 GA.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "San Jose Earthquakes affiche un taux de BTTS de 100% sur ses 5 derniers matchs.",
+      "ai_form_summary": "San Jose Earthquakes : D-V-D-V-N (2W-1D-2L) | Houston Dynamo : V-D-D-D-V (2W-0D-3L)",
+      "ai_form_summary_en": "San Jose Earthquakes: L-W-L-W-D (2W-1D-2L) | Houston Dynamo: W-L-L-L-W (2W-0D-3L)",
       "ai_reasons": [
-        "Taux Over 2.5 empirique établi à 70% sur le match.",
-        "San Jose Earthquakes présente un taux Over 2.5 de 100% sur ses 5 derniers matchs.",
-        "Moyennes de buts solides pour les deux équipes (1.75 pour San Jose, 1.6 pour Houston)."
+        "Taux empirique BTTS élevé à 80% pour San Jose Earthquakes.",
+        "San Jose présente un taux de BTTS de 100% sur ses 5 derniers matchs.",
+        "Houston Dynamo encaisse et marque régulièrement (8 buts encaissés et 6 marqués sur les 5 derniers matchs)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -7313,15 +7960,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.68,
+          "proba": 0.75,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68,
-      "status": "PENDING"
+      "proba": 0.75
     },
     {
       "id": "stlouisc-vs-lafc-2026-12-03",
@@ -7372,6 +8018,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "LAFC",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
           "date": "2026-11-24",
           "opponent": "LAFC",
           "venue": "H",
@@ -7398,16 +8051,16 @@
           "venue": "H",
           "score": "2-3",
           "result": "L"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "Real Salt Lake",
-          "venue": "A",
-          "score": "0-3",
-          "result": "L"
         }
       ],
       "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "St. Louis CITY SC",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
         {
           "date": "2026-11-24",
           "opponent": "St. Louis CITY SC",
@@ -7434,13 +8087,6 @@
           "opponent": "LA Galaxy",
           "venue": "H",
           "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "New York City FC",
-          "venue": "A",
-          "score": "1-1",
           "result": "D"
         }
       ],
@@ -7952,31 +8598,20 @@
         "ga": 15
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Al Hilal et Al Diriyah affichent tous deux un taux de BTTS de 60% sur leurs cinq derniers matchs.",
-      "ai_form_summary": "Al Hilal : 5 victoires d'affilée, 12 buts marqués et 5 encaissés. Al Diriyah : 1 victoire, 2 nuls et 2 défaites sur ses 5 derniers matchs.",
-      "ai_form_summary_en": "Al Hilal: 5 consecutive wins, 12 goals scored and 5 conceded. Al Diriyah: 1 win, 2 draws and 2 losses in their last 5 matches.",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Al Diriyah présente un taux d'Over 2.5 de 40% sur sa forme récente.",
+      "ai_form_summary": "Al Hilal : 5V-0N-0D (12 BP, 5 BC) / Al Diriyah : 1V-2N-2D (5 BP, 7 BC).",
+      "ai_form_summary_en": "Al Hilal: 5W-0D-0L (12 GF, 5 GA) / Al Diriyah: 1W-2D-2L (5 GF, 7 GA).",
       "ai_reasons": [
-        "Al Hilal affiche un taux de BTTS de 60% lors de ses 5 derniers matchs et de 60% sur l'échantillon global.",
-        "Al Diriyah enregistre également un taux de BTTS de 60% sur ses 5 derniers matchs.",
-        "Le taux BTTS empirique global observé est de 60%."
+        "Taux empirique d'Over 2.5 modeste à 50%, insuffisant pour dégager un signal clair.",
+        "Al Diriyah affiche un taux d'Over 2.5 de seulement 40% sur ses 5 derniers matchs.",
+        "Faible moyenne offensive de l'équipe visiteuse (1 but par match)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.58,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.58,
-      "status": "PENDING"
+      "ai_response_status": "abstain"
     },
     {
       "id": "altaawou-vs-abha-2026-12-03",
@@ -8144,7 +8779,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     },
     {
       "id": "tottenha-vs-fulham-2026-12-03",
@@ -8291,13 +8927,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Tottenham et Fulham affichent des taux de matchs Over 2.5 très bas (0% et 20%).",
-      "ai_form_summary": "Tottenham: 4W-0D-1L (9 buts pour, 2 contre) ; Fulham: 2W-3D-0L (5 buts pour, 3 contre).",
-      "ai_form_summary_en": "Tottenham: 4W-0D-1L (9 GF, 2 GA); Fulham: 2W-3D-0L (5 GF, 3 GA).",
+      "ai_key_fact": "Tottenham et Fulham présentent tous deux des taux d'Over 2.5 très faibles sur leurs cinq derniers matchs (20% et 0%).",
+      "ai_form_summary": "Tottenham : 4V-0N-1L, 9 buts pour, 2 buts contre. Fulham : 2V-3N-0L, 5 buts pour, 3 buts contre.",
+      "ai_form_summary_en": "Tottenham: 4W-0D-1L, 9 goals for, 2 goals against. Fulham: 2W-3D-0L, 5 goals for, 3 goals against.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 très faible à 0.1",
-        "Taux BTTS empirique limité à 0.4",
-        "Tottenham affiche seulement 20% de matchs Over 2.5 sur ses 5 derniers"
+        "Taux empirique BTTS faible à 40%.",
+        "Taux empirique Over 2.5 très faible à 10%.",
+        "Faibles taux BTTS (20%) et Over 2.5 (20%) sur la forme récente de Tottenham."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -8470,7 +9106,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.75,
+      "status": "PENDING"
     },
     {
       "id": "telstar-vs-fcgronin-2026-12-04",
@@ -8638,7 +9275,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.78
+      "proba": 0.78,
+      "status": "PENDING"
     },
     {
       "id": "alahli-vs-alfaisal-2026-12-04",
@@ -8806,7 +9444,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.72,
+      "status": "PENDING"
     },
     {
       "id": "alkhalee-vs-alittiha-2026-12-04",
@@ -8974,7 +9613,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.65
+      "proba": 0.65,
+      "status": "PENDING"
     },
     {
       "id": "sheffiel-vs-westhamu-2026-12-04",
@@ -9135,7 +9775,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.64
+      "proba": 0.64,
+      "status": "PENDING"
     },
     {
       "id": "arminiab-vs-dynamodr-2026-12-04",
@@ -9296,7 +9937,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.74
+      "proba": 0.74,
+      "status": "PENDING"
     },
     {
       "id": "clermont-vs-metz-2026-12-04",
@@ -9464,7 +10106,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.72,
+      "status": "PENDING"
     },
     {
       "id": "bayernmu-vs-scpaderb-2026-12-04",
@@ -9473,7 +10116,7 @@
       "away": "SC Paderborn 07",
       "league": "Bundesliga",
       "date": "2026-12-04",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "19:30",
       "matchSemantic": "bayernmu-vs-scpaderb-2026-12-04",
       "source": "empirical-form-data",
@@ -9487,7 +10130,7 @@
       "formBTTS": 60,
       "odds": {
         "provider": "DraftKings",
-        "home": 1.17,
+        "home": 1.15,
         "draw": 7.5,
         "away": 10,
         "over25": null,
@@ -9609,72 +10252,33 @@
         "ga": 16
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Bayern Munich affiche une moyenne offensive impressionnante de 4 buts à domicile mais Paderborn limite son taux BTTS récent à 40%.",
-      "ai_form_summary": "Bayern Munich (2W-3D-0L, 8 buts pour, 5 contre) vs SC Paderborn 07 (2W-2D-1L, 11 buts pour, 7 contre)",
-      "ai_form_summary_en": "Bayern Munich (2W-3D-0L, 8 GF, 5 GA) vs SC Paderborn 07 (2W-2D-1L, 11 GF, 7 GA)",
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le Bayern Munich affiche une moyenne impressionnante de 4 buts marqués par match à domicile.",
+      "ai_form_summary": "Bayern Munich (2W-3D-0L) reste solide à la maison avec 8 buts inscrits, et SC Paderborn 07 (2W-2D-1L) montre une efficacité correcte mais inconstante.",
+      "ai_form_summary_en": "Bayern Munich (2W-3D-0L) remains solid at home with 8 goals scored, and SC Paderborn 07 (2W-2D-1L) shows decent but inconsistent efficiency.",
       "ai_reasons": [
-        "Disparité importante entre la moyenne offensive massive de Bayern à domicile (4 buts) et celle de Paderborn (0.67)",
-        "Taux empirique BTTS de 60% modéré par les statistiques de Paderborn (taux de 40% sur ses 5 derniers matchs)"
+        "Moyenne de buts marqués par le Bayern Munich à domicile particulièrement élevée (4 buts par match)",
+        "Taux empirique Over 2.5 établi à 60% pour les deux équipes",
+        "Le Bayern Munich totalise 30 buts marqués en 11 matchs joués"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.62
     }
   ],
   "fixtures": [
-    {
-      "match": "Mito Hollyhock vs V-Varen Nagasaki",
-      "home": "Mito Hollyhock",
-      "away": "V-Varen Nagasaki",
-      "league": "Japanese J.League",
-      "date": "2026-11-29",
-      "time": "05:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131701.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19001.png"
-    },
-    {
-      "match": "Kawasaki Frontale vs Gamba Osaka",
-      "home": "Kawasaki Frontale",
-      "away": "Gamba Osaka",
-      "league": "Japanese J.League",
-      "date": "2026-11-29",
-      "time": "06:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7112.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7102.png"
-    },
-    {
-      "match": "Nagoya Grampus vs Avispa Fukuoka",
-      "home": "Nagoya Grampus",
-      "away": "Avispa Fukuoka",
-      "league": "Japanese J.League",
-      "date": "2026-11-29",
-      "time": "06:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7108.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7107.png"
-    },
-    {
-      "match": "Machida Zelvia vs Tokyo Verdy 1969",
-      "home": "Machida Zelvia",
-      "away": "Tokyo Verdy 1969",
-      "league": "Japanese J.League",
-      "date": "2026-11-29",
-      "time": "07:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22167.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3393.png"
-    },
-    {
-      "match": "Udinese vs Fiorentina",
-      "home": "Udinese",
-      "away": "Fiorentina",
-      "league": "Serie A",
-      "date": "2026-11-29",
-      "time": "11:30",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png"
-    },
     {
       "match": "Everton vs Liverpool",
       "home": "Everton",
@@ -9746,6 +10350,16 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
     },
     {
+      "match": "SK Sturm Graz vs WSG Swarovski Tirol",
+      "home": "SK Sturm Graz",
+      "away": "WSG Swarovski Tirol",
+      "league": "Austrian Bundesliga",
+      "date": "2026-11-29",
+      "time": "13:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18794.png"
+    },
+    {
       "match": "Sassuolo vs Napoli",
       "home": "Sassuolo",
       "away": "Napoli",
@@ -9804,16 +10418,6 @@
       "time": "14:05",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png"
-    },
-    {
-      "match": "Antwerp vs Anderlecht",
-      "home": "Antwerp",
-      "away": "Anderlecht",
-      "league": "Jupiler Pro League",
-      "date": "2026-11-29",
-      "time": "15:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17544.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png"
     },
     {
       "match": "Mallorca vs Castellón",
@@ -9946,16 +10550,6 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22473.png"
     },
     {
-      "match": "Catanzaro vs US Avellino",
-      "home": "Catanzaro",
-      "away": "US Avellino",
-      "league": "Serie B",
-      "date": "2026-11-30",
-      "time": "19:30",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3257.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4055.png"
-    },
-    {
       "match": "Espanyol vs Getafe",
       "home": "Espanyol",
       "away": "Getafe",
@@ -9994,26 +10588,6 @@
       "time": "13:00",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131707.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20842.png"
-    },
-    {
-      "match": "Leyton Orient vs Peterborough United",
-      "home": "Leyton Orient",
-      "away": "Peterborough United",
-      "league": "English League One",
-      "date": "2026-12-01",
-      "time": "19:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png"
-    },
-    {
-      "match": "Accrington Stanley vs Crewe Alexandra",
-      "home": "Accrington Stanley",
-      "away": "Crewe Alexandra",
-      "league": "English League Two",
-      "date": "2026-12-01",
-      "time": "19:45",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2731.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/396.png"
     },
     {
       "match": "Barnet vs Rotherham United",
@@ -10064,16 +10638,6 @@
       "time": "19:45",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/320.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/303.png"
-    },
-    {
-      "match": "Chesterfield vs Exeter City",
-      "home": "Chesterfield",
-      "away": "Exeter City",
-      "league": "English League Two",
-      "date": "2026-12-01",
-      "time": "19:45",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png"
     },
     {
       "match": "Crawley Town vs Port Vale",
@@ -10176,16 +10740,6 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3129.png"
     },
     {
-      "match": "Coventry City vs Ipswich Town",
-      "home": "Coventry City",
-      "away": "Ipswich Town",
-      "league": "Premier League",
-      "date": "2026-12-01",
-      "time": "20:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
-    },
-    {
       "match": "Reading vs Doncaster Rovers",
       "home": "Reading",
       "away": "Doncaster Rovers",
@@ -10224,6 +10778,16 @@
       "time": "19:30",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "match": "Manchester City vs Leeds United",
+      "home": "Manchester City",
+      "away": "Leeds United",
+      "league": "Premier League",
+      "date": "2026-12-02",
+      "time": "19:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
     },
     {
       "match": "Heart of Midlothian vs Aberdeen",
@@ -10286,14 +10850,14 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10739.png"
     },
     {
-      "match": "Nashville SC vs FC Cincinnati",
-      "home": "Nashville SC",
-      "away": "FC Cincinnati",
-      "league": "MLS",
+      "match": "Al Hilal vs Al Diriyah",
+      "home": "Al Hilal",
+      "away": "Al Diriyah",
+      "league": "Saudi Pro League",
       "date": "2026-12-03",
-      "time": "01:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18986.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18267.png"
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png"
     },
     {
       "match": "Tottenham Hotspur vs Fulham",
@@ -10394,16 +10958,6 @@
       "time": "19:00",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6994.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png"
-    },
-    {
-      "match": "Bayern Munich vs SC Paderborn 07",
-      "home": "Bayern Munich",
-      "away": "SC Paderborn 07",
-      "league": "Bundesliga",
-      "date": "2026-12-04",
-      "time": "19:30",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png"
     },
     {
       "match": "Pisa vs Sampdoria",
@@ -11217,12 +11771,12 @@
     }
   ],
   "stats": {
-    "avgReliability": 80.04,
-    "totalAnalyzed": 211,
-    "totalRejected": 24,
-    "totalAccepted": 187,
-    "freeCount": 58,
-    "fixtureCount": 159
+    "avgReliability": 80.03,
+    "totalAnalyzed": 203,
+    "totalRejected": 22,
+    "totalAccepted": 181,
+    "freeCount": 62,
+    "fixtureCount": 149
   },
   "predictions": [
     {
@@ -11554,175 +12108,6 @@
       "predictions": [
         {
           "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.75,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.75,
-      "status": "PENDING"
-    },
-    {
-      "id": "adodenha-vs-fcutrech-2026-11-29",
-      "match": "ADO Den Haag vs FC Utrecht",
-      "home": "ADO Den Haag",
-      "away": "FC Utrecht",
-      "league": "Eredivisie",
-      "date": "2026-11-29",
-      "type": "Over 2.5",
-      "time": "11:15",
-      "matchSemantic": "adodenha-vs-fcutrech-2026-11-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 80,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 2.6,
-        "draw": 3.6,
-        "away": 2.4,
-        "over25": 1.54,
-        "under25": 2.25
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "D-V-D-D-V",
-        "wins": 2,
-        "draws": 0,
-        "losses": 3,
-        "goalsFor": 7,
-        "goalsAgainst": 9,
-        "bttsRate": 0.6,
-        "over25Rate": 0.8,
-        "cleanSheets": 0,
-        "failedToScore": 2,
-        "count": 5
-      },
-      "formAway": {
-        "last5String": "D-D-D-N-V",
-        "wins": 1,
-        "draws": 1,
-        "losses": 3,
-        "goalsFor": 9,
-        "goalsAgainst": 12,
-        "bttsRate": 1,
-        "over25Rate": 0.8,
-        "cleanSheets": 0,
-        "failedToScore": 0,
-        "count": 5
-      },
-      "last5Home": [
-        {
-          "date": "2026-11-22",
-          "opponent": "Ajax Amsterdam",
-          "venue": "A",
-          "score": "0-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-07",
-          "opponent": "Sparta Rotterdam",
-          "venue": "H",
-          "score": "3-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "PEC Zwolle",
-          "venue": "A",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "Heerenveen",
-          "venue": "H",
-          "score": "2-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "PSV Eindhoven",
-          "venue": "H",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-11-21",
-          "opponent": "SC Cambuur",
-          "venue": "H",
-          "score": "2-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-08",
-          "opponent": "NEC Nijmegen",
-          "venue": "H",
-          "score": "2-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "Telstar",
-          "venue": "A",
-          "score": "2-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "PEC Zwolle",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "FC Twente",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "standingsHome": {
-        "rank": 17,
-        "points": 9,
-        "played": 13,
-        "gf": 16,
-        "ga": 28
-      },
-      "standingsAway": {
-        "rank": 15,
-        "points": 12,
-        "played": 13,
-        "gf": 23,
-        "ga": 37
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Les deux formations partagent un taux d'Over 2.5 de 80% lors de leurs cinq dernières sorties.",
-      "ai_form_summary": "ADO Den Haag : 2W-0D-3L (7 BP, 9 BC, Over 80%). FC Utrecht : 1W-1D-3L (9 BP, 12 BC, Over 80%).",
-      "ai_form_summary_en": "ADO Den Haag: 2W-0D-3L (7 GF, 9 GA, Over 80%). FC Utrecht: 1W-1D-3L (9 GF, 12 GA, Over 80%).",
-      "ai_reasons": [
-        "Taux empirique Over 2.5 élevé à 0.8 pour ce match.",
-        "ADO Den Haag et FC Utrecht affichent tous deux un taux Over 2.5 de 0.8 sur leurs 5 derniers matchs.",
-        "Les statistiques globales montrent des défenses très perméables avec 28 buts encaissés pour Den Haag et 37 pour Utrecht."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "Over 2.5",
           "prediction": "Oui",
           "proba": 0.75,
           "modelEngine": "gemini-3.5-flash-lite"
@@ -12077,7 +12462,7 @@
       "away": "Monza",
       "league": "Serie A",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "17:00",
       "matchSemantic": "asroma-vs-monza-2026-11-29",
       "source": "empirical-form-data",
@@ -12214,14 +12599,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "L'AS Roma affiche un taux de 100% d'Over 2.5 sur ses 5 derniers matchs.",
-      "ai_form_summary": "AS Roma: 4V-1N-0D (20 buts pour, 8 contre) / Monza: 1V-0N-4D (7 buts pour, 10 contre)",
-      "ai_form_summary_en": "AS Roma: 4W-1D-0L (20 GF, 8 GA) / Monza: 1W-0D-4L (7 GF, 10 GA)",
+      "ai_market": "BTTS",
+      "ai_key_fact": "AS Roma a un taux BTTS de 0.8 sur ses 5 derniers matchs malgré son rang de dauphin.",
+      "ai_form_summary": "AS Roma : V-V-V-V-N (4W-1D-0L) | Monza : V-D-D-D-D (1W-0D-4L)",
+      "ai_form_summary_en": "AS Roma: V-V-V-V-N (4W-1D-0L) | Monza: V-D-D-D-D (1W-0D-4L)",
       "ai_reasons": [
-        "Taux empirique Over 2.5 très élevé à 90% pour cette affiche.",
-        "L'AS Roma affiche un taux de Over 2.5 de 100% sur ses 5 derniers matchs avec 20 buts marqués.",
-        "Monza présente un taux de Over 2.5 de 80% sur ses 5 dernières sorties."
+        "AS Roma affiche un taux BTTS de 0.8 sur ses 5 derniers matchs et de 0.7 empirique global.",
+        "Monza présente un taux BTTS de 0.6 sur ses 5 derniers matchs.",
+        "AS Roma concède en moyenne 8 buts sur ses 5 derniers matchs et Monza encaisse 25 buts en 12 matchs de championnat."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -12229,14 +12614,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.78,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.78,
+      "proba": 0.68,
       "status": "PENDING"
     },
     {
@@ -12753,7 +13138,7 @@
       "away": "FC Twente",
       "league": "Eredivisie",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "19:00",
       "matchSemantic": "necnijme-vs-fctwente-2026-11-29",
       "source": "empirical-form-data",
@@ -12767,9 +13152,9 @@
       "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 4,
-        "draw": 4.3,
-        "away": 1.74,
+        "home": 3.85,
+        "draw": 4.2,
+        "away": 1.77,
         "over25": null,
         "under25": null
       },
@@ -12890,14 +13275,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "FC Twente affiche 16 buts marqués et une moyenne de 4 buts sur ses 5 derniers matchs.",
-      "ai_form_summary": "Nijmegen (1V, 2N, 2D, 8 buts pour, 11 contre) vs Twente (3V, 1N, 1D, 16 buts pour, 5 contre).",
-      "ai_form_summary_en": "Nijmegen (1W, 2D, 2L, 8 GF, 11 GA) vs Twente (3W, 1D, 1L, 16 GF, 5 GA).",
+      "ai_market": "BTTS",
+      "ai_key_fact": "NEC Nijmegen et FC Twente affichent tous deux un taux de Over 2.5 de 80% sur leurs 5 derniers matchs.",
+      "ai_form_summary": "NEC Nijmegen : 1V-2D-2L, 8 buts pour, 11 contre. FC Twente : 3W-1D-1L, 16 buts pour, 5 contre.",
+      "ai_form_summary_en": "NEC Nijmegen: 1W-2D-2L, 8 goals for, 11 against. FC Twente: 3W-1D-1L, 16 goals for, 5 against.",
       "ai_reasons": [
-        "Taux Over 2.5 empirique très élevé à 80% pour ce match.",
-        "FC Twente présente une moyenne offensive impressionnante de 4 buts par match.",
-        "Taux d'Over 2.5 individuel de 80% sur les 5 derniers matchs pour les deux équipes."
+        "Taux BTTS empirique élevé à 70% pour ce match",
+        "NEC Nijmegen affiche un taux BTTS de 80% sur ses 5 derniers matchs",
+        "FC Twente présente des moyennes de buts très élevées avec 4 buts par match"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -12905,14 +13290,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.72,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.68
     },
     {
       "id": "sksturmg-vs-wsgswaro-2026-11-29",
@@ -12938,8 +13323,8 @@
         "home": 1.63,
         "draw": 4.3,
         "away": 4.8,
-        "over25": 1.54,
-        "under25": 2.35
+        "over25": 1.57,
+        "under25": 2.3
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -13057,30 +13442,19 @@
         "ga": 19
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Sturm Graz a inscrit 12 buts lors de ses 5 dernières rencontres.",
-      "ai_form_summary": "Sturm Graz (1V, 2N, 2D, 12 buts pour, 9 contre) vs Tirol (1V, 2N, 2D, 5 buts pour, 5 contre).",
-      "ai_form_summary_en": "Sturm Graz (1W, 2D, 2L, 12 GF, 9 GA) vs Tirol (1W, 2D, 2L, 5 GF, 5 GA).",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "WSG Swarovski Tirol affiche un taux d'Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
+      "ai_form_summary": "SK Sturm Graz : 1V-2D-2L, 12 buts pour, 9 contre. WSG Tirol : 1V-2D-2L, 5 buts pour, 5 contre.",
+      "ai_form_summary_en": "SK Sturm Graz: 1W-2D-2L, 12 goals for, 9 against. WSG Tirol: 1W-2D-2L, 5 goals for, 5 against.",
       "ai_reasons": [
-        "Taux de BTTS empirique établi à 70% sur la base des échantillons.",
-        "Sturm Graz affiche un taux de BTTS de 80% sur ses 5 derniers matchs avec 12 buts marqués.",
-        "Indicateur de forme BTTS à 70 pour les deux équipes."
+        "Le taux empirique d'Over 2.5 est faible à 40%",
+        "WSG Swarovski Tirol présente une forme offensive très limitée (5 buts sur les 5 derniers matchs)"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.65,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.65
+      "ai_response_status": "abstain"
     },
     {
       "id": "svjoskor-vs-tsvhartb-2026-11-29",
@@ -13248,7 +13622,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.74
+      "proba": 0.74,
+      "status": "PENDING"
     },
     {
       "id": "rbsalzbu-vs-lasklinz-2026-11-29",
@@ -13416,7 +13791,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.78
+      "proba": 0.78,
+      "status": "PENDING"
     },
     {
       "id": "swanseac-vs-cardiffc-2026-11-29",
@@ -13425,7 +13801,7 @@
       "away": "Cardiff City",
       "league": "Championship",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "12:00",
       "matchSemantic": "swanseac-vs-cardiffc-2026-11-29",
       "source": "empirical-form-data",
@@ -13439,9 +13815,9 @@
       "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 2.15,
-        "draw": 3.95,
-        "away": 3.1,
+        "home": 2.05,
+        "draw": 3.9,
+        "away": 3.25,
         "over25": null,
         "under25": null
       },
@@ -13562,14 +13938,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Swansea City et Cardiff City affichent tous deux un taux d'Over 2.5 de 100% sur leurs 5 derniers matchs.",
-      "ai_form_summary": "Swansea : 1V-1N-3D, 9 BP / 9 BC, BTTS 80%, Over 100%. Cardiff : 1V-1N-3D, 9 BP / 16 BC, BTTS 60%, Over 100%.",
-      "ai_form_summary_en": "Swansea: 1W-1D-3L, 9 GF / 9 GA, BTTS 80%, Over 100%. Cardiff: 1W-1D-3L, 9 GF / 16 GA, BTTS 60%, Over 100%.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Les deux équipes affichent un taux de 100% d'Over 2.5 sur leurs cinq derniers matchs respectifs.",
+      "ai_form_summary": "Swansea : 1V-1D-3L, 9 buts pour, 9 buts contre. Cardiff : 1V-1D-3L, 9 buts pour, 16 buts contre.",
+      "ai_form_summary_en": "Swansea: 1W-1D-3L, 9 goals for, 9 against. Cardiff: 1W-1D-3L, 9 goals for, 16 against.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 parfait à 100% sur l'échantillon.",
-        "Taux de l'Over 2.5 sur les 5 derniers matchs s'établit à 100% pour les deux équipes.",
-        "Cardiff encaisse beaucoup de buts (16 buts encaissés sur ses 5 derniers matchs de forme)."
+        "Taux BTTS empirique élevé à 70% sur l'échantillon global",
+        "Taux BTTS de Swansea City à 80% sur ses 5 derniers matchs",
+        "Taux Over 2.5 de 100% pour les deux équipes sur leurs 5 derniers matchs"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -13577,14 +13953,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.75,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.68
     },
     {
       "id": "realsoci-vs-sevilla-2026-11-29",
@@ -13752,7 +14128,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68
+      "proba": 0.68,
+      "status": "PENDING"
     },
     {
       "id": "peczwoll-vs-azalkmaa-2026-11-29",
@@ -13775,9 +14152,9 @@
       "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 5.25,
+        "home": 5.5,
         "draw": 4.7,
-        "away": 1.53,
+        "away": 1.51,
         "over25": null,
         "under25": null
       },
@@ -13899,13 +14276,12 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "PEC Zwolle affiche un taux d'Over 2.5 de seulement 40% sur sa forme récente.",
-      "ai_form_summary": "PEC Zwolle : 3V-2N-0D, 10 BP / 4 BC, BTTS 80%, Over 40%. AZ Alkmaar : 2V-1N-2D, 11 BP / 9 BC, BTTS 60%, Over 60%.",
-      "ai_form_summary_en": "PEC Zwolle: 3W-2D-0L, 10 GF / 4 GA, BTTS 80%, Over 40%. AZ Alkmaar: 2W-1D-2L, 11 GF / 9 GA, BTTS 60%, Over 60%.",
+      "ai_key_fact": "PEC Zwolle n'affiche que 40% d'Over 2.5 sur ses cinq derniers matchs malgré un taux BTTS de 80%.",
+      "ai_form_summary": "PEC Zwolle : 3V-2D-0L, 10 buts pour, 4 buts contre. AZ Alkmaar : 2V-1D-2L, 11 buts pour, 9 buts contre.",
+      "ai_form_summary_en": "PEC Zwolle: 3W-2D-0L, 10 goals for, 4 against. AZ Alkmaar: 2W-1D-2L, 11 goals for, 9 against.",
       "ai_reasons": [
-        "Taux d'Over 2.5 empirique bas à 50% malgré un taux BTTS de 70%.",
-        "PEC Zwolle a un taux d'Over 2.5 de seulement 40% sur ses 5 derniers matchs.",
-        "Écart important au classement (AZ Alkmaar 4e vs PEC Zwolle 12e) suggérant un scénario imprévisible."
+        "Taux Over 2.5 de PEC Zwolle à seulement 40% sur ses 5 derniers matchs",
+        "Écart important au classement entre PEC Zwolle (12e) et AZ Alkmaar (4e)"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -14078,7 +14454,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.72,
+      "status": "PENDING"
     },
     {
       "id": "almera-vs-sporting-2026-11-29",
@@ -14246,7 +14623,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     },
     {
       "id": "toulouse-vs-staderen-2026-11-29",
@@ -14255,7 +14633,7 @@
       "away": "Stade Rennais",
       "league": "Ligue 1",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "16:15",
       "matchSemantic": "toulouse-vs-staderen-2026-11-29",
       "source": "empirical-form-data",
@@ -14270,10 +14648,10 @@
       "odds": {
         "provider": "DraftKings",
         "home": 2.25,
-        "draw": 3.65,
+        "draw": 3.75,
         "away": 3,
-        "over25": 1.65,
-        "under25": 2.2
+        "over25": null,
+        "under25": null
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -14392,14 +14770,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Stade Rennais arrive avec un taux d'Over 2.5 de 80% sur ses 5 derniers matchs.",
-      "ai_form_summary": "Toulouse (2V-2N-1D, 7 buts pour, 4 buts contre) et Stade Rennais (1V-1D-3D, 10 buts pour, 12 buts contre).",
-      "ai_form_summary_en": "Toulouse (2W-2D-1L, 7 GF, 4 GA) and Stade Rennais (1W-1D-3L, 10 GF, 12 GA).",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Stade Rennais présente des matchs très ouverts avec 10 buts marqués et 12 encaissés récemment.",
+      "ai_form_summary": "Toulouse (2W-2D-1L) solide défensivement (4 buts encaissés). Stade Rennais (1W-1D-3L) très offensif mais perméable (10 buts pour, 12 contre).",
+      "ai_form_summary_en": "Toulouse (2W-2D-1L) solid defensively (4 goals conceded). Stade Rennais (1W-1D-3L) highly offensive but leaky (10 goals for, 12 against).",
       "ai_reasons": [
-        "Taux Over 2.5 empirique global à 60%.",
-        "Stade Rennais présente un taux Over 2.5 de 80% sur ses 5 derniers matchs.",
-        "Stade Rennais totalise 10 buts marqués et 12 encaissés sur sa période récente."
+        "Taux BTTS empirique global de 60%",
+        "Stade Rennais affiche un taux BTTS de 80% sur ses 5 derniers matchs",
+        "Défense perméable de Rennes avec 12 buts encaissés sur ses 5 dernières rencontres"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -14407,14 +14785,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.62,
+          "proba": 0.6,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.62
+      "proba": 0.6
     },
     {
       "id": "scfreibu-vs-rbleipzi-2026-11-29",
@@ -14582,7 +14960,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.7
+      "proba": 0.7,
+      "status": "PENDING"
     },
     {
       "id": "fortunas-vs-heerenve-2026-11-29",
@@ -14591,7 +14970,7 @@
       "away": "Heerenveen",
       "league": "Eredivisie",
       "date": "2026-11-29",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "13:30",
       "matchSemantic": "fortunas-vs-heerenve-2026-11-29",
       "source": "empirical-form-data",
@@ -14605,9 +14984,9 @@
       "formBTTS": 60,
       "odds": {
         "provider": "DraftKings",
-        "home": 3.55,
-        "draw": 3.8,
-        "away": 1.95,
+        "home": 3.7,
+        "draw": 3.9,
+        "away": 1.87,
         "over25": null,
         "under25": null
       },
@@ -14728,14 +15107,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Heerenveen présente une moyenne offensive extérieure de 2.5 buts par match avec un taux BTTS de 60%.",
-      "ai_form_summary": "Fortuna Sittard : 2V-3D-0N, 7 buts pour, 5 contre, BTTS 60%. Heerenveen : 5V-0D-0N, 16 buts pour, 6 contre, BTTS 60%.",
-      "ai_form_summary_en": "Fortuna Sittard: 2W-3D-0L, 7 GF, 5 GA, 60% BTTS. Heerenveen: 5W-0D-0L, 16 GF, 6 GA, 60% BTTS.",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Heerenveen reste sur une série parfaite de 5 victoires en inscrivant 16 buts lors de cette période.",
+      "ai_form_summary": "Fortuna Sittard (2W-3D-0L) très stable et défensif. Heerenveen (5W-0D-0L) irrésistible avec 16 buts marqués sur ses 5 derniers matchs.",
+      "ai_form_summary_en": "Fortuna Sittard (2W-3D-0L) very stable and defensive. Heerenveen (5W-0D-0L) irresistible with 16 goals scored in their last 5 matches.",
       "ai_reasons": [
-        "Taux BTTS empirique de 60% pour les deux équipes.",
-        "Moyenne de buts de Heerenveen à l'extérieur s'élève à 2.5 par match.",
-        "Taux de BTTS en forme récente à 60% pour les deux formations."
+        "Heerenveen affiche une forme éclatante avec un taux Over 2.5 de 80% sur 5 matchs",
+        "Moyenne de buts à l'extérieur de 2.5 par match pour Heerenveen",
+        "Taux empirique global Over 2.5 à 60%"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -14743,14 +15122,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.6,
+          "proba": 0.62,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.6
+      "proba": 0.62
     },
     {
       "id": "fcporto-vs-sporting-2026-11-29",
@@ -14759,7 +15138,7 @@
       "away": "Sporting CP",
       "league": "Liga Portugal",
       "date": "2026-11-29",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "20:30",
       "matchSemantic": "fcporto-vs-sporting-2026-11-29",
       "source": "empirical-form-data",
@@ -14896,14 +15275,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "FC Porto tourne à une forte moyenne offensive de 3 buts par match avec 80% d'Over 2.5 récents.",
-      "ai_form_summary": "FC Porto : 5V-0D-0N, 12 buts pour, 3 contre, Over 80%. Sporting CP : 3V-1D-1N, 9 buts pour, 5 contre, Over 60%.",
-      "ai_form_summary_en": "FC Porto: 5W-0D-0L, 12 GF, 3 GA, 80% Over. Sporting CP: 3W-1D-1L, 9 GF, 5 GA, 60% Over.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Porto et Sporting affichent tous deux un taux BTTS de 60% lors de leurs derniers matchs.",
+      "ai_form_summary": "Porto : V-V-V-V-V (12 buts marqués, 3 encaissés). Sporting : V-V-D-V-N (9 buts marqués, 5 encaissés).",
+      "ai_form_summary_en": "Porto: W-W-W-W-W (12 goals for, 3 against). Sporting: W-W-L-W-D (9 goals for, 5 against).",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 élevé à 70% pour la rencontre.",
-        "FC Porto affiche une moyenne offensive de 3 buts par match et un taux d'Over de 80% en forme récente.",
-        "Sporting CP présente un taux d'Over de 60% en forme récente et 2.5 buts de moyenne."
+        "Taux BTTS empirique de 60% pour les deux équipes.",
+        "Porto affiche un taux Over 2.5 de 80% sur ses derniers matchs.",
+        "Moyennes de buts élevées (Porto 3.0, Sporting 2.5)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -14911,14 +15290,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.68,
+          "proba": 0.62,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68
+      "proba": 0.62
     },
     {
       "id": "heartofm-vs-celtic-2026-11-29",
@@ -15086,160 +15465,161 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.6
+      "proba": 0.6,
+      "status": "PENDING"
     },
     {
-      "id": "yokohama-vs-fctokyo-2026-11-29",
-      "match": "Yokohama F. Marinos vs FC Tokyo",
-      "home": "Yokohama F. Marinos",
-      "away": "FC Tokyo",
-      "league": "Japanese J.League",
+      "id": "antwerp-vs-anderlec-2026-11-29",
+      "match": "Antwerp vs Anderlecht",
+      "home": "Antwerp",
+      "away": "Anderlecht",
+      "league": "Jupiler Pro League",
       "date": "2026-11-29",
-      "type": "Over 2.5",
-      "time": "05:00",
-      "matchSemantic": "yokohama-vs-fctokyo-2026-11-29",
+      "type": "BTTS",
+      "time": "15:00",
+      "matchSemantic": "antwerp-vs-anderlec-2026-11-29",
       "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7116.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3384.png",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17544.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
       "tier": "GOLD",
       "dataSource": "ESPN_TEAM_SCHEDULE",
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
+      "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
-        "home": 4.9,
-        "draw": 4,
-        "away": 1.67,
-        "over25": 1.74,
-        "under25": 2
+        "home": 3.8,
+        "draw": 3.85,
+        "away": 1.87,
+        "over25": 1.61,
+        "under25": 2.25
       },
       "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "V-N-N-V-N",
-        "wins": 2,
-        "draws": 3,
-        "losses": 0,
-        "goalsFor": 10,
-        "goalsAgainst": 7,
-        "bttsRate": 1,
-        "over25Rate": 0.6,
-        "cleanSheets": 0,
+        "last5String": "N-N-D-V-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
         "failedToScore": 0,
         "count": 5
       },
       "formAway": {
-        "last5String": "N-V-V-V-V",
-        "wins": 4,
+        "last5String": "V-N-V-D-V",
+        "wins": 3,
         "draws": 1,
-        "losses": 0,
-        "goalsFor": 17,
-        "goalsAgainst": 2,
-        "bttsRate": 0.2,
-        "over25Rate": 0.8,
-        "cleanSheets": 4,
-        "failedToScore": 0,
+        "losses": 1,
+        "goalsFor": 8,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5
       },
       "last5Home": [
         {
-          "date": "2026-11-25",
-          "opponent": "Avispa Fukuoka",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
-        },
-        {
           "date": "2026-11-21",
-          "opponent": "Sanfrecce Hiroshima",
+          "opponent": "Zulte-Waregem",
           "venue": "A",
           "score": "2-2",
           "result": "D"
         },
         {
           "date": "2026-11-07",
-          "opponent": "Fagiano Okayama",
+          "opponent": "Lommel SK",
           "venue": "H",
-          "score": "1-1",
+          "score": "2-2",
           "result": "D"
         },
         {
           "date": "2026-11-01",
-          "opponent": "Kawasaki Frontale",
-          "venue": "H",
-          "score": "4-2",
-          "result": "W"
+          "opponent": "Cercle Brugge KSV",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
         },
         {
-          "date": "2026-10-25",
-          "opponent": "Nagoya Grampus",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-11-25",
-          "opponent": "Sanfrecce Hiroshima",
+          "date": "2026-10-24",
+          "opponent": "Royal Charleroi SC",
           "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "Cerezo Osaka",
-          "venue": "A",
           "score": "3-0",
           "result": "W"
         },
         {
-          "date": "2026-11-07",
-          "opponent": "Kashima Antlers",
+          "date": "2026-10-11",
+          "opponent": "KVC Westerlo",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Oud-Heverlee Leuven",
           "venue": "H",
-          "score": "2-0",
+          "score": "1-0",
           "result": "W"
         },
         {
-          "date": "2026-10-31",
-          "opponent": "Fagiano Okayama",
+          "date": "2026-11-08",
+          "opponent": "Club Brugge",
           "venue": "A",
-          "score": "4-0",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "KVC Westerlo",
+          "venue": "H",
+          "score": "4-1",
           "result": "W"
         },
         {
           "date": "2026-10-25",
-          "opponent": "Mito Hollyhock",
-          "venue": "H",
-          "score": "6-0",
+          "opponent": "KAA Gent",
+          "venue": "A",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Cercle Brugge KSV",
+          "venue": "A",
+          "score": "2-1",
           "result": "W"
         }
       ],
       "standingsHome": {
-        "rank": 7,
-        "points": 26,
-        "played": 16,
-        "gf": 25,
-        "ga": 18
+        "rank": 15,
+        "points": 12,
+        "played": 12,
+        "gf": 20,
+        "ga": 26
       },
       "standingsAway": {
-        "rank": 1,
-        "points": 37,
-        "played": 16,
-        "gf": 38,
-        "ga": 10
+        "rank": 5,
+        "points": 23,
+        "played": 12,
+        "gf": 15,
+        "ga": 12
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "FC Tokyo affiche une impressionnante moyenne de 3.67 buts par match avec un taux d'Over récent de 80%.",
-      "ai_form_summary": "Yokohama : 2V-3D-0N, 10 buts pour, 7 contre, Over 60%. FC Tokyo : 4V-1D-0N, 17 buts pour, 2 contre, Over 80%.",
-      "ai_form_summary_en": "Yokohama: 2W-3D-0L, 10 GF, 7 GA, 60% Over. FC Tokyo: 4W-1D-0L, 17 GF, 2 GA, 80% Over.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Antwerp présente un taux Over 2.5 de 100% sur son échantillon récent.",
+      "ai_form_summary": "Antwerp : N-N-D-V-D (9 buts pour, 11 contre). Anderlecht : V-N-V-D-V (8 buts pour, 7 contre).",
+      "ai_form_summary_en": "Antwerp: D-D-L-W-L (9 goals for, 11 against). Anderlecht: W-D-W-L-W (8 goals for, 7 against).",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 de 70% pour ce match de J.League.",
-        "FC Tokyo présente une moyenne offensive extérieure élevée de 3.67 buts par match et un taux d'Over récent de 80%.",
-        "Yokohama F. Marinos affiche une moyenne de 2.33 buts par match."
+        "Taux BTTS empirique global de 70% pour cette affiche.",
+        "Antwerp affiche un taux BTTS de 80% et un taux Over 2.5 de 100% sur ses derniers matchs.",
+        "Défenses perméables sur la période récente (Antwerp 11 buts encaissés, Anderlecht 7)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -15247,7 +15627,7 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
           "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
@@ -15255,6 +15635,164 @@
       ],
       "prediction": "Oui",
       "proba": 0.68
+    },
+    {
+      "id": "mallorca-vs-castelln-2026-11-29",
+      "match": "Mallorca vs Castellón",
+      "home": "Mallorca",
+      "away": "Castellón",
+      "league": "LaLiga 2",
+      "date": "2026-11-29",
+      "type": "BTTS",
+      "time": "15:15",
+      "matchSemantic": "mallorca-vs-castelln-2026-11-29",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 50,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.65,
+        "draw": 3.2,
+        "away": 2.7,
+        "over25": 1.95,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-V-N-N",
+        "wins": 1,
+        "draws": 4,
+        "losses": 0,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-N-V-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 11,
+        "goalsAgainst": 1,
+        "bttsRate": 0.2,
+        "over25Rate": 0.4,
+        "cleanSheets": 4,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Tenerife",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Córdoba",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Cádiz",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Leganés",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Eibar",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Eldense",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Real Valladolid",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Burgos",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Sporting Gijón",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Las Palmas",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 24,
+        "played": 14,
+        "gf": 18,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 33,
+        "played": 14,
+        "gf": 26,
+        "ga": 5
+      },
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Castellón n'a concédé qu'un seul but lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Mallorca : N-N-V-N-N (7 buts pour, 6 contre). Castellón : V-V-N-V-V (11 buts pour, 1 contre).",
+      "ai_form_summary_en": "Mallorca: D-D-W-D-D (7 goals for, 6 against). Castellón: W-W-D-W-W (11 goals for, 1 against).",
+      "ai_reasons": [
+        "Castellón affiche un taux BTTS de seulement 20% sur ses derniers matchs.",
+        "Taux Over 2.5 faible pour les deux équipes (40%).",
+        "Signaux contradictoires entre le taux BTTS empirique de Mallorca (80%) et celui de Castellón (20%)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain"
     },
     {
       "id": "realovie-vs-rcceltaf-2026-11-30",
@@ -15437,15 +15975,8 @@
       "matchCountAway": 8,
       "h2hAvailable": false,
       "formBTTS": 70,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 2.6,
-        "draw": 3.15,
-        "away": 2.7,
-        "over25": 1.77,
-        "under25": 1.95
-      },
-      "oddsSource": "DraftKings",
+      "odds": null,
+      "oddsSource": null,
       "formHome": {
         "last5String": "V-V-D-N-N",
         "wins": 2,
@@ -15460,16 +15991,16 @@
         "count": 5
       },
       "formAway": {
-        "last5String": "V-V-N-V-N",
-        "wins": 3,
+        "last5String": "V-N-V-N-D",
+        "wins": 2,
         "draws": 2,
-        "losses": 0,
-        "goalsFor": 9,
-        "goalsAgainst": 3,
+        "losses": 1,
+        "goalsFor": 8,
+        "goalsAgainst": 4,
         "bttsRate": 0.6,
         "over25Rate": 0.2,
-        "cleanSheets": 2,
-        "failedToScore": 0,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5
       },
       "last5Home": [
@@ -15547,33 +16078,45 @@
         }
       ],
       "standingsHome": {
-        "rank": 16,
+        "rank": 18,
         "points": 12,
         "played": 13,
         "gf": 17,
         "ga": 25
       },
       "standingsAway": {
-        "rank": 4,
-        "points": 22,
-        "played": 13,
-        "gf": 21,
+        "rank": 5,
+        "points": 19,
+        "played": 12,
+        "gf": 20,
         "ga": 12
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Le taux empirique d'Over 2.5 est limité à 0.3 sur l'échantillon.",
-      "ai_form_summary": "Catanzaro: 2W-2D-1L (8BP, 5BC, Over 40%). US Avellino: 3W-2D-0L (9BP, 3BC, Over 20%).",
-      "ai_form_summary_en": "Catanzaro: 2W-2D-1L (8GF, 5GA, Over 40%). US Avellino: 3W-2D-0L (9GF, 3GA, Over 20%).",
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Catanzaro affiche un taux BTTS de 80% sur ses cinq derniers matchs malgré un profil général prudent.",
+      "ai_form_summary": "Catanzaro (2W-2D-1L, 8 BP, 5 BC) vs US Avellino (2W-2D-1L, 8 BP, 4 BC)",
+      "ai_form_summary_en": "Catanzaro (2W-2D-1L, 8 GF, 5 GA) vs US Avellino (2W-2D-1L, 8 GF, 4 GA)",
       "ai_reasons": [
-        "Faible taux empirique d'Over 2.5 (30%).",
-        "Taux d'Over 2.5 en forme très bas pour US Avellino (20%)."
+        "Taux BTTS empirique global de 70%.",
+        "Taux BTTS de 80% pour Catanzaro sur ses 5 derniers matchs.",
+        "Forme BTTS évaluée à 70% par les indicateurs fournis."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.65,
+      "status": "PENDING"
     },
     {
       "id": "cagliari-vs-acmilan-2026-11-30",
@@ -15920,7 +16463,7 @@
       "away": "Atalanta",
       "league": "Serie A",
       "date": "2026-11-30",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "17:30",
       "matchSemantic": "lecce-vs-atalanta-2026-11-30",
       "source": "empirical-form-data",
@@ -15934,11 +16477,11 @@
       "formBTTS": 60,
       "odds": {
         "provider": "DraftKings",
-        "home": 3.75,
-        "draw": 3.75,
-        "away": 1.83,
-        "over25": 1.61,
-        "under25": 2.3
+        "home": 3.45,
+        "draw": 3.65,
+        "away": 1.91,
+        "over25": 1.59,
+        "under25": 2.25
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -16057,14 +16600,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Les deux formations affichent un taux BTTS de 60% sur leurs 5 derniers matchs.",
-      "ai_form_summary": "Lecce : 0V-1D-4L (3 buts pour, 13 contre). Atalanta : 1V-3D-1L (11 buts pour, 13 contre).",
-      "ai_form_summary_en": "Lecce: 0W-1D-4L (3 GF, 13 GA). Atalanta: 1W-3D-1L (11 GF, 13 GA).",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Atalanta possède un taux Over 2.5 de 80% sur ses 5 derniers matchs avec 13 buts encaissés.",
+      "ai_form_summary": "Lecce est en grande difficulté (0V-1N-4D sur les 5 derniers), tandis qu'Atalanta montre un profil plus prolifique (1V-3N-1D).",
+      "ai_form_summary_en": "Lecce is struggling significantly (0W-1D-4L in last 5), while Atalanta shows a more prolific profile (1W-3D-1L).",
       "ai_reasons": [
-        "Taux BTTS empirique à 60% pour les deux équipes.",
-        "Taux Over 2.5 élevé à 70%, soutenant le potentiel offensif.",
-        "Atalanta affiche une forme récente offensive avec 11 buts sur 5 matchs."
+        "Taux Over 2.5 empirique élevé à 70% sur l'ensemble des données fournies.",
+        "Atalanta affiche un taux Over 2.5 de 80% sur ses 5 derniers matchs et 24 buts encaissés en 12 matchs de Serie A.",
+        "Lecce présente des difficultés défensives majeures avec déjà 25 buts encaissés en 12 rencontres."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -16072,14 +16615,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.6,
+          "proba": 0.68,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.6,
+      "proba": 0.68,
       "status": "PENDING"
     },
     {
@@ -16227,13 +16770,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Casa Pia et Braga affichent toutes deux un taux BTTS empirique de seulement 40%.",
-      "ai_form_summary": "Casa Pia (2V-1N-2D) hermétique; Braga (2V-0N-3L) irrégulier.",
-      "ai_form_summary_en": "Casa Pia (2W-1D-2L) tight; Braga (2W-0D-3L) inconsistent.",
+      "ai_key_fact": "Casa Pia et Braga affichent tous deux un taux empirique BTTS de seulement 40%.",
+      "ai_form_summary": "Casa Pia: 2V-1N-2D (5bp/5bc, BTTS: 40%, Over: 20%) | Braga: 2V-0N-3D (6bp/6bc, BTTS: 40%, Over: 60%)",
+      "ai_form_summary_en": "Casa Pia: 2W-1D-2L (5gf/5ga, BTTS: 40%, Over: 20%) | Braga: 2W-0D-3L (6gf/6ga, BTTS: 40%, Over: 60%)",
       "ai_reasons": [
-        "Taux BTTS empirique de 40% pour Casa Pia et Braga.",
-        "Taux Over 2.5 empirique faible pour Casa Pia (40%).",
-        "Moyennes de buts très faibles pour Casa Pia (0.25) et Braga (0.5)."
+        "Taux empiriques BTTS et Over 2.5 faibles à 40%.",
+        "Moyennes de buts faibles pour Casa Pia (0.25) et Braga (0.5).",
+        "Faible production offensive récente des deux côtés."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -16261,11 +16804,11 @@
       "formBTTS": 30,
       "odds": {
         "provider": "DraftKings",
-        "home": 2.1,
+        "home": 2,
         "draw": 3.2,
-        "away": 3.9,
-        "over25": 2.45,
-        "under25": 1.56
+        "away": 4.2,
+        "over25": 2.4,
+        "under25": 1.57
       },
       "oddsSource": "DraftKings",
       "formHome": {
@@ -16385,13 +16928,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Le taux BTTS empirique s'établit à un niveau très bas de 30%.",
-      "ai_form_summary": "Espanyol (2V-1N-2D) défensivement stable; Getafe (1V-1N-3L) en difficulté offensive.",
-      "ai_form_summary_en": "Espanyol (2W-1D-2L) defensively stable; Getafe (1W-1D-3L) struggling offensively.",
+      "ai_key_fact": "Espanyol et Getafe présentent un taux empirique BTTS combiné très faible de 30%.",
+      "ai_form_summary": "Espanyol: 2V-1N-2D (3bp/3bc, BTTS: 20%, Over: 20%) | Getafe: 1V-1N-3D (4bp/11bc, BTTS: 40%, Over: 60%)",
+      "ai_form_summary_en": "Espanyol: 2W-1D-2L (3gf/3ga, BTTS: 20%, Over: 20%) | Getafe: 1W-1D-3L (4gf/11ga, BTTS: 40%, Over: 60%)",
       "ai_reasons": [
-        "Taux BTTS empirique très faible de 30% pour cette affiche.",
-        "Espanyol a un taux de BTTS et d'Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
-        "Moyenne de buts de Getafe dans l'échantillon de 0."
+        "Taux empiriques BTTS (30%) et Over 2.5 (40%) très bas.",
+        "Faiblesse offensive marquée avec des moyennes de buts de 0.33 pour Espanyol et 0 pour Getafe.",
+        "Forme récente peu prolifique en buts."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -16543,6 +17086,668 @@
         "Taux BTTS empirique élevé à 70% sur la base des matchs observés.",
         "Shrewsbury Town affiche un taux BTTS de 100% sur ses 5 derniers matchs.",
         "Moyenne de buts encaissés et marqués importante pour l'équipe extérieure (2.25 buts par match)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.68,
+      "status": "PENDING"
+    },
+    {
+      "id": "accringt-vs-creweale-2026-12-01",
+      "match": "Accrington Stanley vs Crewe Alexandra",
+      "home": "Accrington Stanley",
+      "away": "Crewe Alexandra",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "accringt-vs-creweale-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2731.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/396.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 80,
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "N-D-N-V-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-N-N-D-D",
+        "wins": 0,
+        "draws": 3,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 13,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Fleetwood Town",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Salford City",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Port Vale",
+          "venue": "A",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Northampton Town",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Rochdale",
+          "venue": "A",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Grimsby Town",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Gillingham",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Newport County",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Barnet",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Chesterfield",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 20,
+        "played": 16,
+        "gf": 26,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 6,
+        "points": 24,
+        "played": 16,
+        "gf": 22,
+        "ga": 22
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Accrington Stanley et Crewe Alexandra affichent tous deux un taux de BTTS de 80% sur leurs 8 derniers matchs.",
+      "ai_form_summary": "Accrington : 1W-3D-1L, 10 buts pour, 7 contre (BTTS 80%). Crewe : 0W-3D-2L, 7 buts pour, 13 contre (BTTS 80%).",
+      "ai_form_summary_en": "Accrington: 1W-3D-1L, 10 GF, 7 GA (BTTS 80%). Crewe: 0W-3D-2L, 7 GF, 13 GA (BTTS 80%).",
+      "ai_reasons": [
+        "Taux BTTS empirique élevé à 80% pour les deux équipes",
+        "Taux de BTTS sur les 5 derniers matchs à 80% pour Accrington et Crewe",
+        "Accrington et Crewe affichent tous deux des défenses poreuses avec respectivement 22 et 22 buts encaissés en 16 matchs"
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.72,
+      "status": "PENDING"
+    },
+    {
+      "id": "coventry-vs-ipswicht-2026-12-01",
+      "match": "Coventry City vs Ipswich Town",
+      "home": "Coventry City",
+      "away": "Ipswich Town",
+      "league": "Premier League",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "coventry-vs-ipswicht-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 70,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.25,
+        "draw": 3.6,
+        "away": 3,
+        "over25": 1.67,
+        "under25": 2.15
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-V-D",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 10,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-N-N-D",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 6,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Leeds United",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-06",
+          "opponent": "Everton",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Fulham",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Tottenham Hotspur",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Hull City",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Nottingham Forest",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 12,
+        "played": 12,
+        "gf": 13,
+        "ga": 24
+      },
+      "standingsAway": {
+        "rank": 17,
+        "points": 11,
+        "played": 11,
+        "gf": 15,
+        "ga": 22
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Coventry City présente un taux d'Over 2.5 de 80% lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Coventry : 2V-0N-3D, 7 buts pour, 10 contre. Ipswich : 0V-2N-3D, 6 buts pour, 10 contre.",
+      "ai_form_summary_en": "Coventry: 2W-0D-3L, 7 goals for, 10 against. Ipswich: 0W-2D-3L, 6 goals for, 10 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique solide à 70%.",
+        "Coventry City affiche 80% d'Over 2.5 sur ses 5 derniers matchs.",
+        "Moyennes de buts élevées pour Coventry (2.5 buts par match)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.68,
+      "status": "PENDING"
+    },
+    {
+      "id": "leytonor-vs-peterbor-2026-12-01",
+      "match": "Leyton Orient vs Peterborough United",
+      "home": "Leyton Orient",
+      "away": "Peterborough United",
+      "league": "English League One",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "19:00",
+      "matchSemantic": "leytonor-vs-peterbor-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 60,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.55,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Stockport County",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "AFC Wimbledon",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Burton Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Reading",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Plymouth Argyle",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Luton Town",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bromley",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Huddersfield Town",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 23,
+        "played": 15,
+        "gf": 25,
+        "ga": 16
+      },
+      "standingsAway": {
+        "rank": 22,
+        "points": 13,
+        "played": 15,
+        "gf": 14,
+        "ga": 25
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Leyton Orient affiche 80% d'Over 2.5 sur ses 5 derniers matchs.",
+      "ai_form_summary": "Leyton Orient : 3V-0N-2D, 10 buts pour, 5 contre. Peterborough : 1V-1N-3D, 5 buts pour, 9 contre.",
+      "ai_form_summary_en": "Leyton Orient: 3W-0D-2L, 10 goals for, 5 against. Peterborough: 1W-1D-3L, 5 goals for, 9 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique à 60%.",
+        "Leyton Orient enregistre 80% d'Over 2.5 sur sa forme récente.",
+        "Moyenne offensive solide à domicile pour Leyton Orient (2.25 buts par match)."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.62,
+      "status": "PENDING"
+    },
+    {
+      "id": "chesterf-vs-exeterci-2026-12-01",
+      "match": "Chesterfield vs Exeter City",
+      "home": "Chesterfield",
+      "away": "Exeter City",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "chesterf-vs-exeterci-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "formBTTS": 70,
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-D-V-N",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-D-V-V",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Swindon Town",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Shrewsbury Town",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Bristol Rovers",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Newport County",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Crewe Alexandra",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Crawley Town",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Oldham Athletic",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Cheltenham Town",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Salford City",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Fleetwood Town",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 3,
+        "points": 25,
+        "played": 16,
+        "gf": 30,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 8,
+        "points": 23,
+        "played": 16,
+        "gf": 13,
+        "ga": 10
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Chesterfield affiche 30 buts marqués en 16 matchs et un taux de BTTS de 80% sur ses 5 derniers matchs.",
+      "ai_form_summary": "Chesterfield : 3W-1D-1L, 13 buts pour, 7 contre (BTTS 80%). Exeter : 3W-1D-1L, 7 buts pour, 4 contre (BTTS 60%).",
+      "ai_form_summary_en": "Chesterfield: 3W-1D-1L, 13 GF, 7 GA (BTTS 80%). Exeter: 3W-1D-1L, 7 GF, 4 GA (BTTS 60%).",
+      "ai_reasons": [
+        "Taux BTTS empirique global de 70% pour Chesterfield",
+        "Taux de BTTS sur les 5 derniers matchs de 80% pour Chesterfield et 60% pour Exeter",
+        "Chesterfield possède une attaque prolifique avec 30 buts inscrits en 16 matchs et une moyenne de 3.5 buts marqués par match sur l'échantillon"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -17391,7 +18596,7 @@
       "away": "Atlético Madrid",
       "league": "LaLiga",
       "date": "2026-12-02",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "20:30",
       "matchSemantic": "barcelon-vs-atlticom-2026-12-02",
       "source": "empirical-form-data",
@@ -17402,7 +18607,7 @@
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
+      "formBTTS": 70,
       "odds": {
         "provider": "DraftKings",
         "home": 1.38,
@@ -17426,15 +18631,15 @@
         "count": 5
       },
       "formAway": {
-        "last5String": "V-D-V-V-V",
+        "last5String": "V-V-D-V-V",
         "wins": 4,
         "draws": 0,
         "losses": 1,
-        "goalsFor": 8,
-        "goalsAgainst": 2,
-        "bttsRate": 0.2,
-        "over25Rate": 0.4,
-        "cleanSheets": 4,
+        "goalsFor": 10,
+        "goalsAgainst": 4,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 3,
         "failedToScore": 0,
         "count": 5
       },
@@ -17520,22 +18725,22 @@
         "ga": 15
       },
       "standingsAway": {
-        "rank": 3,
-        "points": 31,
-        "played": 13,
-        "gf": 26,
-        "ga": 10
+        "rank": 2,
+        "points": 34,
+        "played": 14,
+        "gf": 29,
+        "ga": 12
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Barcelone affiche 51 buts marqués en 13 matchs de championnat et une moyenne de 4 buts à domicile.",
-      "ai_form_summary": "Barcelone (4V-0N-1D) en pleine forme offensive, Atlético Madrid (4V-0N-1D) solide mais moins prolifique.",
-      "ai_form_summary_en": "Barcelona (4W-0D-1L) in great offensive form, Atlético Madrid (4W-0D-1L) solid but less prolific.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Barcelone tourne à une moyenne de 4 buts par match à domicile avec un taux BTTS récent de 100%.",
+      "ai_form_summary": "Barcelona: V-V-V-D-V (4V-0N-1D), Atlético Madrid: V-V-D-V-V (4V-0N-1D)",
+      "ai_form_summary_en": "Barcelona: V-V-V-D-V (4W-0D-1L), Atlético Madrid: V-V-D-V-V (4W-0D-1L)",
       "ai_reasons": [
-        "Taux empirique Over 2.5 élevé à 0.7 sur les échantillons récents.",
-        "Moyenne de buts de Barcelone à domicile très haute (4 buts/match).",
-        "Barcelone affiche un taux d'Over 2.5 de 1.0 sur ses 5 derniers matchs."
+        "Taux BTTS empirique de 70% pour cette affiche.",
+        "Barcelona affiche un taux BTTS de 100% sur ses 5 derniers matchs.",
+        "Moyennes de buts élevées avec 4 buts par match pour Barcelone à domicile."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -17543,15 +18748,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.7,
+          "proba": 0.65,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.7,
-      "status": "PENDING"
+      "proba": 0.65
     },
     {
       "id": "falkirk-vs-motherwe-2026-12-02",
@@ -17719,7 +18923,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     },
     {
       "id": "kilmarno-vs-hibernia-2026-12-02",
@@ -18232,12 +19437,12 @@
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
+      "formBTTS": 50,
       "odds": {
         "provider": "DraftKings",
-        "home": 1.57,
-        "draw": 4.4,
-        "away": 5.25,
+        "home": 1.65,
+        "draw": 4.2,
+        "away": 4.8,
         "over25": 1.57,
         "under25": 2.35
       },
@@ -18256,15 +19461,15 @@
         "count": 5
       },
       "formAway": {
-        "last5String": "V-V-D-N-N",
-        "wins": 2,
-        "draws": 2,
+        "last5String": "V-V-V-D-N",
+        "wins": 3,
+        "draws": 1,
         "losses": 1,
-        "goalsFor": 6,
-        "goalsAgainst": 4,
-        "bttsRate": 0.4,
-        "over25Rate": 0.2,
-        "cleanSheets": 2,
+        "goalsFor": 8,
+        "goalsAgainst": 3,
+        "bttsRate": 0.2,
+        "over25Rate": 0.4,
+        "cleanSheets": 3,
         "failedToScore": 2,
         "count": 5
       },
@@ -18350,38 +19555,27 @@
         "ga": 14
       },
       "standingsAway": {
-        "rank": 7,
-        "points": 17,
-        "played": 11,
-        "gf": 14,
+        "rank": 6,
+        "points": 20,
+        "played": 12,
+        "gf": 17,
         "ga": 9
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Manchester City a concédé 9 buts lors de ses 5 derniers matchs malgré son statut.",
-      "ai_form_summary": "Manchester City: 1V-1D-3D, 6 buts pour, 9 encaissés. Leeds United: 2V-2D-1D, 6 buts pour, 4 encaissés.",
-      "ai_form_summary_en": "Manchester City: 1W-1D-3L, 6 goals for, 9 against. Leeds United: 2W-2D-1L, 6 goals for, 4 against.",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Leeds United affiche un taux de BTTS de seulement 20% sur ses 5 derniers matchs.",
+      "ai_form_summary": "Manchester City : N-D-D-D-V (1W-1D-3L) | Leeds United : V-V-V-D-N (3W-1D-1L)",
+      "ai_form_summary_en": "Manchester City: D-L-L-L-W (1W-1D-3L) | Leeds United: W-W-W-L-D (3W-1D-1L)",
       "ai_reasons": [
-        "Manchester City affiche un taux BTTS élevé de 0.8 sur ses 5 derniers matchs.",
-        "Le taux BTTS empirique global est estimé à 0.6.",
-        "Moyennes de buts correctes avec 2.25 pour City et 1.25 pour Leeds."
+        "Taux empiriques BTTS et Over 2.5 tous deux à 50%.",
+        "Leeds United montre un taux de BTTS de seulement 20% sur ses 5 derniers matchs.",
+        "Signaux contradictoires entre la forme offensive de Manchester City et la solidité défensive récente de Leeds."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.65,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.65,
-      "status": "PENDING"
+      "ai_response_status": "abstain"
     },
     {
       "id": "sanjosee-vs-houstond-2026-12-03",
@@ -18390,7 +19584,7 @@
       "away": "Houston Dynamo FC",
       "league": "MLS",
       "date": "2026-12-03",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "03:00",
       "matchSemantic": "sanjosee-vs-houstond-2026-12-03",
       "source": "empirical-form-data",
@@ -18401,33 +19595,40 @@
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": null,
-      "oddsSource": null,
+      "formBTTS": 80,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.05,
+        "draw": 3.45,
+        "away": 3.15,
+        "over25": 1.65,
+        "under25": 2.15
+      },
+      "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "V-D-V-N-D",
+        "last5String": "D-V-D-V-N",
         "wins": 2,
         "draws": 1,
         "losses": 2,
-        "goalsFor": 7,
+        "goalsFor": 9,
         "goalsAgainst": 10,
-        "bttsRate": 0.8,
+        "bttsRate": 1,
         "over25Rate": 1,
         "cleanSheets": 0,
-        "failedToScore": 1,
+        "failedToScore": 0,
         "count": 5
       },
       "formAway": {
-        "last5String": "D-D-D-V-N",
-        "wins": 1,
-        "draws": 1,
+        "last5String": "V-D-D-D-V",
+        "wins": 2,
+        "draws": 0,
         "losses": 3,
-        "goalsFor": 3,
-        "goalsAgainst": 6,
-        "bttsRate": 0.4,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5
       },
       "last5Home": [
@@ -18520,14 +19721,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "San Jose Earthquakes a atteint 100% de taux Over 2.5 sur ses 5 derniers matchs.",
-      "ai_form_summary": "San Jose: 2V-1N-2D, 7 BP, 10 BC. Houston: 1V-1N-3D, 3 BP, 6 BC.",
-      "ai_form_summary_en": "San Jose: 2W-1D-2L, 7 GF, 10 GA. Houston: 1W-1D-3L, 3 GF, 6 GA.",
+      "ai_market": "BTTS",
+      "ai_key_fact": "San Jose Earthquakes affiche un taux de BTTS de 100% sur ses 5 derniers matchs.",
+      "ai_form_summary": "San Jose Earthquakes : D-V-D-V-N (2W-1D-2L) | Houston Dynamo : V-D-D-D-V (2W-0D-3L)",
+      "ai_form_summary_en": "San Jose Earthquakes: L-W-L-W-D (2W-1D-2L) | Houston Dynamo: W-L-L-L-W (2W-0D-3L)",
       "ai_reasons": [
-        "Taux Over 2.5 empirique établi à 70% sur le match.",
-        "San Jose Earthquakes présente un taux Over 2.5 de 100% sur ses 5 derniers matchs.",
-        "Moyennes de buts solides pour les deux équipes (1.75 pour San Jose, 1.6 pour Houston)."
+        "Taux empirique BTTS élevé à 80% pour San Jose Earthquakes.",
+        "San Jose présente un taux de BTTS de 100% sur ses 5 derniers matchs.",
+        "Houston Dynamo encaisse et marque régulièrement (8 buts encaissés et 6 marqués sur les 5 derniers matchs)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -18535,15 +19736,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.68,
+          "proba": 0.75,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68,
-      "status": "PENDING"
+      "proba": 0.75
     },
     {
       "id": "stlouisc-vs-lafc-2026-12-03",
@@ -18594,6 +19794,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "LAFC",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
           "date": "2026-11-24",
           "opponent": "LAFC",
           "venue": "H",
@@ -18620,16 +19827,16 @@
           "venue": "H",
           "score": "2-3",
           "result": "L"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "Real Salt Lake",
-          "venue": "A",
-          "score": "0-3",
-          "result": "L"
         }
       ],
       "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "St. Louis CITY SC",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
         {
           "date": "2026-11-24",
           "opponent": "St. Louis CITY SC",
@@ -18656,13 +19863,6 @@
           "opponent": "LA Galaxy",
           "venue": "H",
           "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "New York City FC",
-          "venue": "A",
-          "score": "1-1",
           "result": "D"
         }
       ],
@@ -19174,31 +20374,20 @@
         "ga": 15
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Al Hilal et Al Diriyah affichent tous deux un taux de BTTS de 60% sur leurs cinq derniers matchs.",
-      "ai_form_summary": "Al Hilal : 5 victoires d'affilée, 12 buts marqués et 5 encaissés. Al Diriyah : 1 victoire, 2 nuls et 2 défaites sur ses 5 derniers matchs.",
-      "ai_form_summary_en": "Al Hilal: 5 consecutive wins, 12 goals scored and 5 conceded. Al Diriyah: 1 win, 2 draws and 2 losses in their last 5 matches.",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Al Diriyah présente un taux d'Over 2.5 de 40% sur sa forme récente.",
+      "ai_form_summary": "Al Hilal : 5V-0N-0D (12 BP, 5 BC) / Al Diriyah : 1V-2N-2D (5 BP, 7 BC).",
+      "ai_form_summary_en": "Al Hilal: 5W-0D-0L (12 GF, 5 GA) / Al Diriyah: 1W-2D-2L (5 GF, 7 GA).",
       "ai_reasons": [
-        "Al Hilal affiche un taux de BTTS de 60% lors de ses 5 derniers matchs et de 60% sur l'échantillon global.",
-        "Al Diriyah enregistre également un taux de BTTS de 60% sur ses 5 derniers matchs.",
-        "Le taux BTTS empirique global observé est de 60%."
+        "Taux empirique d'Over 2.5 modeste à 50%, insuffisant pour dégager un signal clair.",
+        "Al Diriyah affiche un taux d'Over 2.5 de seulement 40% sur ses 5 derniers matchs.",
+        "Faible moyenne offensive de l'équipe visiteuse (1 but par match)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.58,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.58,
-      "status": "PENDING"
+      "ai_response_status": "abstain"
     },
     {
       "id": "altaawou-vs-abha-2026-12-03",
@@ -19366,7 +20555,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     },
     {
       "id": "tottenha-vs-fulham-2026-12-03",
@@ -19513,13 +20703,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Tottenham et Fulham affichent des taux de matchs Over 2.5 très bas (0% et 20%).",
-      "ai_form_summary": "Tottenham: 4W-0D-1L (9 buts pour, 2 contre) ; Fulham: 2W-3D-0L (5 buts pour, 3 contre).",
-      "ai_form_summary_en": "Tottenham: 4W-0D-1L (9 GF, 2 GA); Fulham: 2W-3D-0L (5 GF, 3 GA).",
+      "ai_key_fact": "Tottenham et Fulham présentent tous deux des taux d'Over 2.5 très faibles sur leurs cinq derniers matchs (20% et 0%).",
+      "ai_form_summary": "Tottenham : 4V-0N-1L, 9 buts pour, 2 buts contre. Fulham : 2V-3N-0L, 5 buts pour, 3 buts contre.",
+      "ai_form_summary_en": "Tottenham: 4W-0D-1L, 9 goals for, 2 goals against. Fulham: 2W-3D-0L, 5 goals for, 3 goals against.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 très faible à 0.1",
-        "Taux BTTS empirique limité à 0.4",
-        "Tottenham affiche seulement 20% de matchs Over 2.5 sur ses 5 derniers"
+        "Taux empirique BTTS faible à 40%.",
+        "Taux empirique Over 2.5 très faible à 10%.",
+        "Faibles taux BTTS (20%) et Over 2.5 (20%) sur la forme récente de Tottenham."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -19692,7 +20882,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.75,
+      "status": "PENDING"
     },
     {
       "id": "telstar-vs-fcgronin-2026-12-04",
@@ -19860,7 +21051,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.78
+      "proba": 0.78,
+      "status": "PENDING"
     },
     {
       "id": "alahli-vs-alfaisal-2026-12-04",
@@ -20028,7 +21220,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.72,
+      "status": "PENDING"
     },
     {
       "id": "alkhalee-vs-alittiha-2026-12-04",
@@ -20196,7 +21389,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.65
+      "proba": 0.65,
+      "status": "PENDING"
     },
     {
       "id": "sheffiel-vs-westhamu-2026-12-04",
@@ -20357,7 +21551,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.64
+      "proba": 0.64,
+      "status": "PENDING"
     },
     {
       "id": "arminiab-vs-dynamodr-2026-12-04",
@@ -20518,7 +21713,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.74
+      "proba": 0.74,
+      "status": "PENDING"
     },
     {
       "id": "clermont-vs-metz-2026-12-04",
@@ -20686,7 +21882,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.72
+      "proba": 0.72,
+      "status": "PENDING"
     },
     {
       "id": "bayernmu-vs-scpaderb-2026-12-04",
@@ -20695,7 +21892,7 @@
       "away": "SC Paderborn 07",
       "league": "Bundesliga",
       "date": "2026-12-04",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "19:30",
       "matchSemantic": "bayernmu-vs-scpaderb-2026-12-04",
       "source": "empirical-form-data",
@@ -20709,7 +21906,7 @@
       "formBTTS": 60,
       "odds": {
         "provider": "DraftKings",
-        "home": 1.17,
+        "home": 1.15,
         "draw": 7.5,
         "away": 10,
         "over25": null,
@@ -20831,19 +22028,30 @@
         "ga": 16
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Bayern Munich affiche une moyenne offensive impressionnante de 4 buts à domicile mais Paderborn limite son taux BTTS récent à 40%.",
-      "ai_form_summary": "Bayern Munich (2W-3D-0L, 8 buts pour, 5 contre) vs SC Paderborn 07 (2W-2D-1L, 11 buts pour, 7 contre)",
-      "ai_form_summary_en": "Bayern Munich (2W-3D-0L, 8 GF, 5 GA) vs SC Paderborn 07 (2W-2D-1L, 11 GF, 7 GA)",
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le Bayern Munich affiche une moyenne impressionnante de 4 buts marqués par match à domicile.",
+      "ai_form_summary": "Bayern Munich (2W-3D-0L) reste solide à la maison avec 8 buts inscrits, et SC Paderborn 07 (2W-2D-1L) montre une efficacité correcte mais inconstante.",
+      "ai_form_summary_en": "Bayern Munich (2W-3D-0L) remains solid at home with 8 goals scored, and SC Paderborn 07 (2W-2D-1L) shows decent but inconsistent efficiency.",
       "ai_reasons": [
-        "Disparité importante entre la moyenne offensive massive de Bayern à domicile (4 buts) et celle de Paderborn (0.67)",
-        "Taux empirique BTTS de 60% modéré par les statistiques de Paderborn (taux de 40% sur ses 5 derniers matchs)"
+        "Moyenne de buts marqués par le Bayern Munich à domicile particulièrement élevée (4 buts par match)",
+        "Taux empirique Over 2.5 établi à 60% pour les deux équipes",
+        "Le Bayern Munich totalise 30 buts marqués en 11 matchs joués"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.62
     }
   ],
   "analysisEngine": "gemini-stats-v1"
