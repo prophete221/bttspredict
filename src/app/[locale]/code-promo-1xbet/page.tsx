@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? '1xBet Promo Code vipbtts: Offer & Terms' : 'برومو كود 1xBet vipbtts: العرض والشروط'
+  const title = isEnglish ? '1xBet Promo Code vipbtts: Advertised 300% Bonus' : 'برومو كود 1xBet vipbtts: مكافأة معلنة 300%'
   const description = isEnglish
     ? '1xBet promo code vipbtts: advertised 300% deposit bonus, cashback and weekly bonuses. This is not a verified free-bet or no-deposit offer. Check country and account eligibility before depositing. 18+.'
     : 'برومو كود 1xBet هو vipbtts: مكافأة إيداع معلنة بنسبة 300% واسترداد نقدي ومكافآت أسبوعية. ليس رهانًا مجانيًا مؤكدًا أو عرضًا دون إيداع. تحقق من أهلية بلدك وحسابك قبل الإيداع. +18.'
