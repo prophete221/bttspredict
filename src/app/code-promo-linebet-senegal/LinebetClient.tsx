@@ -31,9 +31,9 @@ export default function LinebetClient(_props: { reviewDate?: string } = {}) {
         lang="fr"
         title="Code promo Linebet VISION221 : 300 % + cashback"
         badge="CODE PROMO LINEBET · VISION221"
-        intro="Le code promo Linebet VISION221 est proposé à l’international, dans les pays où Linebet l’accepte. L’offre comprend un bonus de dépôt mondial de 300 %, du cashback et des bonus hebdomadaires. Depuis le Sénégal, vérifiez aussi la disponibilité du service, les moyens de paiement et les conditions de votre compte auprès de Linebet."
+        intro="Le code promo Linebet VISION221 est proposé à l’international, dans les pays où Linebet l’accepte. L’offre communiquée annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. Le code est présenté comme international, mais sa disponibilité dépend du pays et du compte : vérifiez sa reconnaissance et les conditions auprès de Linebet avant tout dépôt."
         offerHeadline="Repères sur l’offre Linebet"
-        offerSub="Bonus de dépôt mondial de 300 % · cashback · bonus hebdomadaires."
+        offerSub="Bonus de dépôt annoncé à 300 % · cashback · bonus hebdomadaires. Disponibilité selon le pays et le compte."
         benefits={['Code exact : VISION221', 'Site et APK : deux parcours distincts', 'Modalités locales à vérifier avant dépôt']}
         steps={[
           { n: '01', title: 'Garder le code à portée de main', desc: 'Copiez VISION221 et distinguez-le du lien d’accès au site ou au téléchargement APK.' },
