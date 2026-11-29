@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? 'Melbet Promo Code Bttswin: Offer & Terms' : 'برومو كود Melbet Bttswin: العرض والشروط'
+  const title = isEnglish ? 'Melbet Promo Code Bttswin: Advertised 300% Bonus' : 'برومو كود Melbet Bttswin: مكافأة معلنة 300%'
   const description = isEnglish
     ? 'Melbet promo code Bttswin: advertised 300% deposit bonus, cashback and weekly bonuses. Copy the code with a capital B and confirm country and account eligibility before depositing. 18+.'
     : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة بنسبة 300% واسترداد نقدي ومكافآت أسبوعية. تحقق من أهلية بلدك وحسابك وشروط العرض قبل الإيداع. +18.'
