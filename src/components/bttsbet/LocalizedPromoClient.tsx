@@ -131,7 +131,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       intro: 'The VISION221 offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. The code is described as international, but availability depends on your country and account; confirm eligibility with Linebet before depositing.',
       offerHeadline: 'Linebet offer',
       offerSub: 'VISION221 code · Advertised 300% deposit bonus · cashback and weekly bonuses. Check local eligibility.',
-      benefits: ['Code: VISION221', 'International offer; local availability must be confirmed', '300% deposit bonus', 'Cashback and weekly bonuses'],
+      benefits: ['Code: VISION221', 'International offer; local availability must be confirmed', 'Advertised 300% deposit bonus', 'Cashback and weekly bonuses'],
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Enter VISION221 where Linebet asks for a promo code.' },
         { n: '02', title: 'Check local rules', desc: 'Check the current offer terms with Linebet before making a deposit.' },
