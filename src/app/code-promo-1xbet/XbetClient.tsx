@@ -30,9 +30,9 @@ export default function XbetClient(_props: { reviewDate?: string } = {}) {
         lang="fr"
         title="Code promo 1xBet vipbtts : 300 % + cashback"
         badge="CODE PROMO 1XBET"
-        intro="Le code promo 1xBet vipbtts fonctionne dans le monde entier. L’offre comprend un bonus de dépôt mondial de 300 %, du cashback et des bonus hebdomadaires. Vérifiez les conditions de l’offre directement auprès de 1xBet."
+        intro="L’offre communiquée pour le code 1xBet vipbtts annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité et l’éligibilité dépendent du pays et du compte : vérifiez les conditions affichées par 1xBet avant tout dépôt."
         offerHeadline="Repères sur l’offre 1xBet"
-        offerSub="Bonus de dépôt mondial de 300 % · cashback · bonus hebdomadaires."
+        offerSub="Bonus de dépôt annoncé à 300 % · cashback · bonus hebdomadaires."
         benefits={['Code exact : vipbtts', 'Site et APK : deux parcours distincts', 'Conditions à vérifier avant dépôt']}
         steps={[
           { n: '01', title: 'Copier le code exact', desc: 'Reprenez vipbtts tel qu’il est écrit ; il s’agit d’un code promo 1xBet.' },
