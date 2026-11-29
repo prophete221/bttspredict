@@ -10,7 +10,7 @@ const PAGE_URL = `${SITE_URL}/${SLUG}`
 const TITLE = 'Code promo Melbet Bttswin : bonus 300 % + cashback'
 const DESCRIPTION = 'Code promo Melbet : Bttswin (B majuscule). Découvrez les avantages annoncés et comment vérifier l’application du code et les conditions avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = 'Code promo Melbet Bttswin : 300 % + cashback'
-const OPEN_GRAPH_DESCRIPTION = 'Code Melbet Bttswin : bonus 300 %, cashback et bonus hebdomadaires. Mode d’emploi et conditions à vérifier chez Melbet. 18+.'
+const OPEN_GRAPH_DESCRIPTION = 'Code Melbet Bttswin : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez les conditions applicables à votre pays et votre compte chez Melbet. 18+.'
 
 export const metadata: Metadata = {
   title: TITLE,
