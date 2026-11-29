@@ -129,7 +129,7 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     title: 'Code promo 888Starz btts221 : bonus 300 % + cashback',
     positioning: 'L’offre communiquée pour 888Starz btts221 annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte ; vérifiez la reconnaissance du code auprès de 888Starz avant tout dépôt.',
     offer: 'Bonus de dépôt annoncé à 300 %',
-    highlights: ['Bonus de dépôt 300 %', 'Cashback', 'Bonus hebdomadaires · code btts221'],
+    highlights: ['Bonus de dépôt annoncé à 300 %', 'Cashback', 'Bonus hebdomadaires · code btts221'],
     guideTitle: 'Comment utiliser le code btts221',
     steps: [
       { title: 'Copier btts221', body: 'Recopiez le code exact avant de consulter l’offre 888Starz.' },
@@ -140,7 +140,7 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     title: '888Starz Promo Code btts221: 300% + Cashback',
     positioning: 'The 888Starz btts221 offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. Availability depends on country and account; confirm the code is recognised before depositing.',
     offer: 'Advertised 300% Deposit Bonus',
-    highlights: ['300% deposit bonus', 'Cashback', 'Weekly bonuses · code btts221'],
+    highlights: ['Advertised 300% deposit bonus', 'Cashback', 'Weekly bonuses · code btts221'],
     guideTitle: 'How to use code btts221',
     steps: [
       { title: 'Copy btts221', body: 'Copy the exact code before reviewing the 888Starz offer.' },
@@ -151,7 +151,7 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     title: 'رمز 888Starz btts221: مكافأة 300% واسترداد نقدي',
     positioning: 'تتضمن المزايا المعلنة لرمز 888Starz ‏btts221 مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من قبول الرمز قبل الإيداع.',
     offer: 'مكافأة إيداع معلنة 300%',
-    highlights: ['مكافأة إيداع 300%', 'استرداد نقدي', 'مكافآت أسبوعية · الرمز btts221'],
+    highlights: ['مكافأة إيداع معلنة 300%', 'استرداد نقدي', 'مكافآت أسبوعية · الرمز btts221'],
     guideTitle: 'طريقة استخدام الرمز btts221',
     steps: [
       { title: 'انسخ btts221', body: 'انسخ الرمز الدقيق قبل مراجعة عرض 888Starz.' },
