@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? '888Starz Promo Code btts221: Offer & Terms' : 'برومو كود 888Starz btts221: العرض والشروط'
+  const title = isEnglish ? '888Starz Promo Code btts221: Advertised 300% Bonus' : 'برومو كود 888Starz btts221: مكافأة معلنة 300%'
   const description = isEnglish
     ? '888Starz promo code btts221: advertised 300% deposit bonus, cashback and weekly bonuses. Confirm the code is recognised and check country and account terms before depositing. 18+.'
     : 'برومو كود 888Starz هو btts221: مكافأة إيداع معلنة بنسبة 300% واسترداد نقدي ومكافآت أسبوعية. تحقق من قبول الرمز وشروط بلدك وحسابك قبل الإيداع. +18.'
