@@ -93,7 +93,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       intro: '1xBet promo code vipbtts: this page covers a 300% deposit bonus, cashback and weekly bonuses. It is not a verified no-deposit or free-bet code; check the terms that apply to your account with 1xBet before depositing.',
       offerHeadline: '1xBet deposit bonus',
       offerSub: 'Advertised 300% deposit bonus · cashback · weekly bonuses. Check country and account eligibility.',
-      benefits: ['Exact code: vipbtts', '300% worldwide deposit bonus', 'Cashback', 'Weekly bonuses'],
+      benefits: ['Exact code: vipbtts', 'advertised 300% deposit bonus', 'Cashback', 'Weekly bonuses'],
       steps: [
         { n: '01', title: 'Copy the exact code', desc: 'Copy vipbtts exactly as shown on this page.' },
         { n: '02', title: 'Check 1xBet’s terms', desc: 'The button opens the operator’s site; review the current terms there.' },
@@ -169,7 +169,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       intro: 'The Melbet Bttswin offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. Copy Bttswin with its initial capital B, then confirm availability and account terms with Melbet.',
       offerHeadline: 'Melbet bonus and cashback',
       offerSub: 'Advertised 300% deposit bonus · cashback · weekly bonuses. Check country and account eligibility.',
-      benefits: ['Exact code: Bttswin', '300% worldwide deposit bonus', 'Cashback', 'Weekly bonuses'],
+      benefits: ['Exact code: Bttswin', 'advertised 300% deposit bonus', 'Cashback', 'Weekly bonuses'],
       steps: [
         { n: '01', title: 'Copy the Bttswin code', desc: 'The code provided for Melbet is Bttswin, with an initial capital B.' },
         { n: '02', title: 'Read Melbet’s terms', desc: 'Detailed terms are not listed here; check them on the operator’s site.' },
@@ -178,7 +178,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     ar: {
       badge: 'دليل Melbet',
       title: 'برومو كود Melbet Bttswin: مكافأة 300% واسترداد نقدي',
-      intro: 'برومو كود Melbet هو Bttswin بحرف B كبير، ويُعرض معه بونص إيداع 300% واسترداد نقدي ومكافآت أسبوعية. هذا ليس تأكيدًا على رهان مجاني أو عرض دون إيداع؛ تحقق من شروط حسابك لدى Melbet قبل الإيداع.',
+      intro: 'برومو كود Melbet هو Bttswin بحرف B كبير، ويُعرض معه مكافأة إيداع معلنة بنسبة 300% واسترداد نقدي ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من الشروط لدى Melbet قبل الإيداع.',
       offerHeadline: 'مكافأة Melbet والاسترداد النقدي',
       offerSub: 'مكافأة إيداع معلنة 300% · استرداد نقدي · مكافآت أسبوعية.',
       benefits: ['الرمز الدقيق: Bttswin', 'مكافأة إيداع معلنة 300%', 'استرداد نقدي', 'مكافآت أسبوعية'],
