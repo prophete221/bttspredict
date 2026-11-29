@@ -24208,7 +24208,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-5",
+      "verifiedAt": "2026-11-29T19:47:03.749Z"
     },
     {
       "id": "ajauxerr-vs-marseill-2026-11-29",
@@ -24405,7 +24407,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-11-29T19:47:03.750Z"
     },
     {
       "id": "adodenha-vs-fcutrech-2026-11-29",
@@ -24602,7 +24606,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-4",
+      "verifiedAt": "2026-11-29T19:47:03.750Z"
     },
     {
       "id": "feyenoor-vs-ajaxamst-2026-11-29",
@@ -24799,7 +24805,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-11-29T19:47:03.750Z"
     },
     {
       "id": "standard-vs-clubbrug-2026-11-29",
@@ -24996,7 +25004,9 @@
       "prediction": "Oui",
       "proba": 0.74,
       "confidence": 74,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "asroma-vs-monza-2026-11-29",
@@ -25193,7 +25203,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "tsghoffe-vs-fcaugsbu-2026-11-29",
@@ -25390,7 +25402,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "fcmagdeb-vs-energiec-2026-11-29",
@@ -25587,7 +25601,9 @@
       "prediction": "Oui",
       "proba": 0.67,
       "confidence": 67,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "realovie-vs-rcceltaf-2026-11-30",

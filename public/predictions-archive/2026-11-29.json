@@ -4709,7 +4709,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-11-29T11:20:49.180Z"
     },
     {
       "id": "realovie-vs-rcceltaf-2026-11-30",
@@ -8069,6 +8071,13 @@
       ],
       "last5Away": [
         {
+          "date": "2026-11-29",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "St Mirren",
           "venue": "H",
@@ -8095,13 +8104,6 @@
           "venue": "H",
           "score": "2-2",
           "result": "D"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "Hibernian",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
         }
       ],
       "standingsHome": {
@@ -8228,6 +8230,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "Arsenal",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "Fulham",
           "venue": "H",
@@ -8254,13 +8263,6 @@
           "venue": "A",
           "score": "1-2",
           "result": "L"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "Ipswich Town",
-          "venue": "H",
-          "score": "3-2",
-          "result": "W"
         }
       ],
       "last5Away": [
@@ -9577,6 +9579,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "Sunderland",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "Ipswich Town",
           "venue": "H",
@@ -9603,16 +9612,16 @@
           "venue": "A",
           "score": "2-0",
           "result": "W"
-        },
-        {
-          "date": "2026-10-19",
-          "opponent": "Coventry City",
-          "venue": "H",
-          "score": "3-1",
-          "result": "W"
         }
       ],
       "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
         {
           "date": "2026-11-21",
           "opponent": "Manchester City",
@@ -9638,13 +9647,6 @@
           "date": "2026-10-24",
           "opponent": "Coventry City",
           "venue": "A",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "Hull City",
-          "venue": "H",
           "score": "1-0",
           "result": "W"
         }
@@ -9796,6 +9798,13 @@
       ],
       "last5Away": [
         {
+          "date": "2026-11-29",
+          "opponent": "Monza",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "Parma",
           "venue": "A",
@@ -9822,13 +9831,6 @@
           "venue": "H",
           "score": "4-2",
           "result": "W"
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "Napoli",
-          "venue": "A",
-          "score": "3-3",
-          "result": "D"
         }
       ],
       "standingsHome": {
@@ -11626,7 +11628,8 @@
       "bttsProb": 0.68,
       "prediction": "Oui",
       "proba": 0.68,
-      "confidence": 68
+      "confidence": 68,
+      "status": "PENDING"
     },
     {
       "id": "sksturmg-vs-wsgswaro-2026-11-29",
@@ -11807,7 +11810,8 @@
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "abstain",
+      "status": "PENDING"
     },
     {
       "id": "swanseac-vs-cardiffc-2026-11-29",
@@ -12003,7 +12007,8 @@
       "bttsProb": 0.68,
       "prediction": "Oui",
       "proba": 0.68,
-      "confidence": 68
+      "confidence": 68,
+      "status": "PENDING"
     },
     {
       "id": "toulouse-vs-staderen-2026-11-29",
@@ -12199,7 +12204,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "fortunas-vs-heerenve-2026-11-29",
@@ -12395,7 +12401,8 @@
       "over25Prob": 0.62,
       "prediction": "Oui",
       "proba": 0.62,
-      "confidence": 62
+      "confidence": 62,
+      "status": "PENDING"
     },
     {
       "id": "fcporto-vs-sporting-2026-11-29",
@@ -12590,7 +12597,8 @@
       "bttsProb": 0.62,
       "prediction": "Oui",
       "proba": 0.62,
-      "confidence": 62
+      "confidence": 62,
+      "status": "PENDING"
     },
     {
       "id": "antwerp-vs-anderlec-2026-11-29",
@@ -12785,7 +12793,8 @@
       "bttsProb": 0.68,
       "prediction": "Oui",
       "proba": 0.68,
-      "confidence": 68
+      "confidence": 68,
+      "status": "PENDING"
     },
     {
       "id": "mallorca-vs-castelln-2026-11-29",
@@ -12966,7 +12975,8 @@
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "abstain",
+      "status": "PENDING"
     },
     {
       "id": "catanzar-vs-usavelli-2026-11-30",
@@ -14197,6 +14207,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "Deportivo",
+          "venue": "A",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
           "date": "2026-11-22",
           "opponent": "Villarreal",
           "venue": "H",
@@ -14223,13 +14240,6 @@
           "venue": "H",
           "score": "1-2",
           "result": "L"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "Real Betis",
-          "venue": "A",
-          "score": "5-2",
-          "result": "W"
         }
       ],
       "last5Away": [
@@ -14321,7 +14331,8 @@
       "bttsProb": 0.65,
       "prediction": "Oui",
       "proba": 0.65,
-      "confidence": 65
+      "confidence": 65,
+      "status": "PENDING"
     },
     {
       "id": "manchest-vs-leedsuni-2026-12-02",
@@ -14503,7 +14514,8 @@
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "abstain",
+      "status": "PENDING"
     },
     {
       "id": "sanjosee-vs-houstond-2026-12-03",
@@ -14699,7 +14711,8 @@
       "bttsProb": 0.75,
       "prediction": "Oui",
       "proba": 0.75,
-      "confidence": 75
+      "confidence": 75,
+      "status": "PENDING"
     },
     {
       "id": "alhilal-vs-aldiriya-2026-12-03",
@@ -15070,7 +15083,946 @@
       "over25Prob": 0.62,
       "prediction": "Oui",
       "proba": 0.62,
-      "confidence": 62
+      "confidence": 62,
+      "status": "PENDING"
+    },
+    {
+      "id": "rangers-vs-dundeeun-2026-12-02",
+      "match": "Rangers vs Dundee United",
+      "home": "Rangers",
+      "away": "Dundee United",
+      "league": "Scottish Premiership",
+      "date": "2026-12-02",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "rangers-vs-dundeeun-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.33,
+      "xgAway": 2.5,
+      "xgTotal": 5.83,
+      "formBTTS": 70,
+      "analysis": "Rangers : forme V-V-V-N-V (4V 1N 0D, 13 buts marqués / 5 encaissés sur 5) · Dundee United : forme V-N-N-V-N (2V 3N 0D, 11 buts marqués / 6 encaissés sur 5). Classement : Rangers 2e (33 pts), Dundee United 5e (20 pts). Stats empiriques (forme récente) : buts moy. 5.83, BTTS 70.0%, Over 2.5 70.0%. Affinage AI ensuite. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.33,
+        "awayLambda": 2.5,
+        "xgTotal": 5.83
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-V-N-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-N-N-V-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 11,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Falkirk",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Aberdeen",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Motherwell",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "St Mirren",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "St Johnstone",
+          "venue": "H",
+          "score": "2-7",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Hibernian",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Motherwell",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Celtic",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Aberdeen",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 2,
+        "points": 33,
+        "played": 14,
+        "gf": 26,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 5,
+        "points": 20,
+        "played": 13,
+        "gf": 21,
+        "ga": 17
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.33,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Dundee United affiche un taux BTTS de 80% lors de ses cinq dernières rencontres.",
+      "ai_analysis": "Cette confrontation de Scottish Premiership entre les Rangers et Dundee United présente des indicateurs favorables pour les deux équipes marquent. Le taux empirique BTTS est de 0.7, appuyé par un taux de 0.8 pour Dundee United sur ses cinq dernières rencontres. Les moyennes de buts par match des deux équipes (3.33 pour les locaux et 2.5 pour les visiteurs) soutiennent également ce choix.",
+      "ai_analysis_en": "This Scottish Premiership clash between Rangers and Dundee United presents favorable indicators for both teams to score. The empirical BTTS rate is 0.7, supported by a 0.8 rate for Dundee United in their last five outings. Both teams' goals per match averages (3.33 for the hosts and 2.5 for the visitors) also back this selection.",
+      "ai_form_summary": "Rangers: 4V-1D-0D, 13 buts pour, 5 encaissés. Dundee United: 2V-3D-0D, 11 buts pour, 6 encaissés.",
+      "ai_form_summary_en": "Rangers: 4W-1D-0L, 13 goals for, 5 against. Dundee United: 2W-3D-0L, 11 goals for, 6 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique établi à 0.7 pour les deux formations.",
+        "Dundee United enregistre un taux BTTS de 0.8 sur ses 5 derniers matchs.",
+        "Moyennes offensives solides avec 3.33 pour Rangers et 2.5 pour Dundee United."
+      ],
+      "ai_risks": [
+        "La solidité de la défense à domicile de Rangers (seulement 5 buts encaissés sur 5 matchs)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.68
+        }
+      ],
+      "bttsProb": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
+      "status": "PENDING"
+    },
+    {
+      "id": "realsoci-vs-realmadr-2026-12-02",
+      "match": "Real Sociedad vs Real Madrid",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "league": "LaLiga",
+      "date": "2026-12-02",
+      "type": "Over 2.5",
+      "time": "18:00",
+      "matchSemantic": "realsoci-vs-realmadr-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.4,
+      "xgTotal": 3.9,
+      "formBTTS": 70,
+      "analysis": "Real Sociedad : forme D-V-D-V-V (3V 0N 2D, 11 buts marqués / 8 encaissés sur 5) · Real Madrid : forme V-V-V-V-V (5V 0N 0D, 14 buts marqués / 3 encaissés sur 5). Classement : Real Sociedad 5e (22 pts), Real Madrid 2e (33 pts). Stats empiriques (forme récente) : buts moy. 3.9, BTTS 70.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 6 / N: 5.25 / 2: 1.42. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.5,
+        "awayLambda": 2.4,
+        "xgTotal": 3.9
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 6,
+        "draw": 5.25,
+        "away": 1.42,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 14,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 1,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Rayo Vallecano",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Athletic Club",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Levante",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Málaga",
+          "venue": "A",
+          "score": "5-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Alavés",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Celta Vigo",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Valencia",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 22,
+        "played": 13,
+        "gf": 23,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 33,
+        "played": 13,
+        "gf": 33,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.5,
+      "awayLambda": 2.4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique atteint 0.9 pour cette confrontation de haut de tableau.",
+      "ai_analysis": "L'analyse des données de ce match entre la Real Sociedad et le Real Madrid met en évidence une tendance très nette vers les buts. Avec un taux empirique d'Over 2.5 de 0.9 et des visiteurs madrilènes affichant 100% de matchs au-dessus de cette ligne sur leurs cinq dernières sorties, les conditions statistiques sont réunies. De plus, la moyenne offensive du Real Madrid s'établit à 2.4 buts par match, renforçant l'attrait de cette option.",
+      "ai_analysis_en": "Analysis of the data for this match between Real Sociedad and Real Madrid highlights a very clear trend towards goals. With an empirical Over 2.5 rate of 0.9 and visiting Madrid boasting 100% of matches over this line in their last five outings, the statistical conditions are met. In addition, Real Madrid's attacking average stands at 2.4 goals per game, reinforcing the appeal of this option.",
+      "ai_form_summary": "Real Sociedad: 3V-0D-2D, 11 buts pour, 8 encaissés. Real Madrid: 5V-0D-0D, 14 buts pour, 3 encaissés.",
+      "ai_form_summary_en": "Real Sociedad: 3W-0D-2L, 11 goals for, 8 against. Real Madrid: 5W-0D-0L, 14 goals for, 3 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique global très élevé à 0.9.",
+        "Real Madrid affiche un taux Over 2.5 de 1.0 sur ses 5 derniers matchs.",
+        "Real Sociedad présente une moyenne de buts de 1.5 et Real Madrid de 2.4."
+      ],
+      "ai_risks": [
+        "La solidité défensive de Real Madrid (3 buts encaissés sur les 5 derniers matchs)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 76,
+          "proba": 0.76,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.76
+        }
+      ],
+      "over25Prob": 0.76,
+      "prediction": "Oui",
+      "proba": 0.76,
+      "confidence": 76,
+      "status": "PENDING"
+    },
+    {
+      "id": "falkirk-vs-motherwe-2026-12-02",
+      "match": "Falkirk vs Motherwell",
+      "home": "Falkirk",
+      "away": "Motherwell",
+      "league": "Scottish Premiership",
+      "date": "2026-12-02",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "falkirk-vs-motherwe-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png",
+      "tier": "GOLD",
+      "reliabilityScore": 80.63,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 1.5,
+      "xgTotal": 3.5,
+      "formBTTS": 50,
+      "analysis": "Falkirk : forme V-V-V-V-V (5V 0N 0D, 13 buts marqués / 3 encaissés sur 5) · Motherwell : forme D-N-V-N-D (1V 2N 2D, 5 buts marqués / 7 encaissés sur 5). Classement : Falkirk 3e (24 pts), Motherwell 11e (13 pts). Stats empiriques (forme récente) : buts moy. 3.5, BTTS 50.0%, Over 2.5 50.0%. Affinage AI ensuite. Fiabilité 80.63%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 2,
+        "awayLambda": 1.5,
+        "xgTotal": 3.5
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 3,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 3,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 5,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Rangers",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "St Johnstone",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "5-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Celtic",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Aberdeen",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Hibernian",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Rangers",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Dundee United",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "St Mirren",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "St Johnstone",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 3,
+        "points": 24,
+        "played": 14,
+        "gf": 22,
+        "ga": 15
+      },
+      "standingsAway": {
+        "rank": 11,
+        "points": 13,
+        "played": 14,
+        "gf": 16,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 2,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Motherwell présente un taux de BTTS de 0.6 sur ses cinq derniers matchs malgré une position difficile au classement.",
+      "ai_analysis": "La rencontre entre Falkirk et Motherwell présente des signaux modérés mais intéressants pour le BTTS. Si Falkirk domine le plan comptable avec 5 victoires d'affilée, Motherwell maintient un taux de BTTS de 0.6 sur ses cinq dernières sorties. Les statistiques empiriques combinées permettent de tenter une option oui avec une confiance mesurée.",
+      "ai_analysis_en": "The match between Falkirk and Motherwell presents moderate yet interesting signals for BTTS. While Falkirk dominates the standings with 5 consecutive wins, Motherwell maintains a 0.6 BTTS rate over their last five outings. The combined empirical statistics allow for a cautious yes option with measured confidence.",
+      "ai_form_summary": "Falkirk (5V-0N-0D) souverain mais Motherwell (1V-2N-2D) accrocheur avec des matchs souvent animés des deux côtés.",
+      "ai_form_summary_en": "Falkirk (5W-0D-0L) sovereign but Motherwell (1W-2D-2L) persistent with matches often lively on both sides.",
+      "ai_reasons": [
+        "Taux BTTS empirique de 0.5 et formBTTS à 50%.",
+        "Motherwell affiche un taux BTTS récent de 0.6 sur ses 5 derniers matchs.",
+        "Falkirk est sur une dynamique parfaite de 5 victoires mais concède tout de même quelques buts (3 encaissés récemment)."
+      ],
+      "ai_risks": [
+        "Falkirk n'affiche qu'un taux BTTS de 0.4 sur ses 5 derniers matchs, privilégiant parfois des clean sheets.",
+        "L'empirique Over 2.5 est modéré à 0.5."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 55,
+          "proba": 0.55,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.55
+        }
+      ],
+      "bttsProb": 0.55,
+      "prediction": "Oui",
+      "proba": 0.55,
+      "confidence": 55,
+      "status": "PENDING"
+    },
+    {
+      "id": "scrheind-vs-rbsalzbu-2026-12-04",
+      "match": "SC Rheindorf Altach vs RB Salzburg",
+      "home": "SC Rheindorf Altach",
+      "away": "RB Salzburg",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-04",
+      "type": "BTTS",
+      "time": "18:30",
+      "matchSemantic": "scrheind-vs-rbsalzbu-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4405.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2790.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.75,
+      "xgAway": 1.75,
+      "xgTotal": 3.5,
+      "formBTTS": 70,
+      "analysis": "SC Rheindorf Altach : forme V-V-D-N-V (3V 1N 1D, 7 buts marqués / 7 encaissés sur 5) · RB Salzburg : forme N-D-V-V-V (3V 1N 1D, 13 buts marqués / 7 encaissés sur 5). Classement : SC Rheindorf Altach 7e (16 pts), RB Salzburg 2e (31 pts). Stats empiriques (forme récente) : buts moy. 3.5, BTTS 70.0%, Over 2.5 60.0%. Affinage AI ensuite. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.75,
+        "awayLambda": 1.75,
+        "xgTotal": 3.5
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-D-N-V",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-V-V-V",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-27",
+          "opponent": "Grazer AK",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "SK Sturm Graz",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "TSV Hartberg",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "SV Josko Ried",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Austria Vienna",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "LASK Linz",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Austria Vienna",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "SK Sturm Graz",
+          "venue": "A",
+          "score": "4-3",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Austria Lustenau",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "LASK Linz",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 7,
+        "points": 16,
+        "played": 14,
+        "gf": 15,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 31,
+        "played": 14,
+        "gf": 34,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.75,
+      "awayLambda": 1.75,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "RB Salzburg affiche un taux BTTS de 80% sur sa forme récente avec 13 buts marqués et 7 encaissés.",
+      "ai_analysis": "Malgré un classement favorable à RB Salzburg (2e contre 7e), les deux équipes affichent des moyennes de buts identiques de 1.75 par match. Le taux empirique BTTS de 70% combiné à la dynamique de Salzburg (taux BTTS de 80% sur les 5 derniers matchs) soutient une probabilité intéressante sur le marché des deux équipes buteurs.",
+      "ai_analysis_en": "Despite a standings advantage for RB Salzburg (2nd vs 7th), both teams show identical goal averages of 1.75 per match. The empirical BTTS rate of 70% combined with Salzburg's momentum (80% BTTS rate in the last 5 matches) supports an interesting probability on the both teams to score market.",
+      "ai_form_summary": "SC Rheindorf Altach (V-V-D-N-V, 3W-1D-1L, 7 buts pour, 7 contre) et RB Salzburg (N-D-V-V-V, 3W-1D-1L, 13 buts pour, 7 contre).",
+      "ai_form_summary_en": "SC Rheindorf Altach (W-W-L-D-W, 3W-1D-1L, 7 goals for, 7 against) and RB Salzburg (D-L-W-W-W, 3W-1D-1L, 13 goals for, 7 against).",
+      "ai_reasons": [
+        "Taux BTTS empirique de 70% pour la rencontre.",
+        "Taux BTTS de la forme récente de RB Salzburg évalué à 80%.",
+        "Moyennes de buts équilibrées pour les deux équipes (1.75 chacune)."
+      ],
+      "ai_risks": [
+        "Taux BTTS de la forme récente d'Altach légèrement inférieur à 60%.",
+        "Écart important au classement (Altach 7e vs RB Salzburg 2e)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65
+    },
+    {
+      "id": "pisa-vs-sampdori-2026-12-04",
+      "match": "Pisa vs Sampdoria",
+      "home": "Pisa",
+      "away": "Sampdoria",
+      "league": "Serie B",
+      "date": "2026-12-04",
+      "type": "BTTS",
+      "time": "19:30",
+      "matchSemantic": "pisa-vs-sampdori-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2.25,
+      "xgAway": 1,
+      "xgTotal": 3.25,
+      "formBTTS": 60,
+      "analysis": "Pisa : forme N-V-N-D-N (1V 3N 1D, 7 buts marqués / 8 encaissés sur 5) · Sampdoria : forme D-V-V-V-V (4V 0N 1D, 9 buts marqués / 4 encaissés sur 5). Classement : Pisa 7e (20 pts), Sampdoria 13e (17 pts). Stats empiriques (forme récente) : buts moy. 3.25, BTTS 60.0%, Over 2.5 50.0%. Affinage AI ensuite. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 2.25,
+        "awayLambda": 1,
+        "xgTotal": 3.25
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "N-V-N-D-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-V-V-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 9,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Modena",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Empoli",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Sudtirol",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "US Avellino",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Palermo",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Cremonese",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Padova",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Benevento",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Carrarese",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Virtus Entella",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 7,
+        "points": 20,
+        "played": 13,
+        "gf": 22,
+        "ga": 18
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 17,
+        "played": 14,
+        "gf": 17,
+        "ga": 22
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 2.25,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Sampdoria n'a encaissé que 4 buts lors de ses 5 derniers matchs.",
+      "ai_analysis": "Bien que les taux BTTS empiriques atteignent 60%, la solidité défensive récente de Sampdoria (seulement 4 buts encaissés sur ses 5 derniers matchs) combinée à la configuration de match extérieur rend l'issue incertaine. L'écart entre la production offensive de Pisa et la forme de Sampdoria nous pousse à observer une stricte prudence. Par conséquent, nous choisissons d'abstenir ce pronostic.",
+      "ai_analysis_en": "Although empirical BTTS rates reach 60%, Sampdoria's recent defensive solidity (only 4 goals conceded in their last 5 matches) combined with an away fixture makes the outcome uncertain. The gap between Pisa's offensive output and Sampdoria's form leads us to exercise strict caution. Therefore, we choose to abstain from this prediction.",
+      "ai_form_summary": "Pisa : 1W-3D-1L (60% BTTS), Sampdoria : 4W-0D-1L (60% BTTS).",
+      "ai_form_summary_en": "Pisa: 1W-3D-1L (60% BTTS), Sampdoria: 4W-0D-1L (60% BTTS).",
+      "ai_reasons": [
+        "Taux BTTS empirique modéré à 60% et taux Over 2.5 à 50%.",
+        "Pisa affiche une moyenne de buts de 2.25 à domicile mais Sampdoria n'affiche qu'une moyenne de 1.0 but à l'extérieur."
+      ],
+      "ai_risks": [
+        "Sampdoria reste sur une bonne dynamique de 4 victoires sur ses 5 derniers matchs avec seulement 4 buts encaissés.",
+        "Absence de cotes et profils de buts contrastés entre l'attaque de Pisa et la solidité récente de Sampdoria."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain"
     }
   ],
   "fixtures": [
@@ -16869,7 +17821,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-5",
+      "verifiedAt": "2026-11-29T19:47:03.749Z"
     },
     {
       "id": "ajauxerr-vs-marseill-2026-11-29",
@@ -17066,7 +18020,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-11-29T19:47:03.750Z"
     },
     {
       "id": "adodenha-vs-fcutrech-2026-11-29",
@@ -17263,7 +18219,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-4",
+      "verifiedAt": "2026-11-29T19:47:03.750Z"
     },
     {
       "id": "feyenoor-vs-ajaxamst-2026-11-29",
@@ -17460,7 +18418,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-11-29T19:47:03.750Z"
     },
     {
       "id": "standard-vs-clubbrug-2026-11-29",
@@ -17657,7 +18617,9 @@
       "prediction": "Oui",
       "proba": 0.74,
       "confidence": 74,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "asroma-vs-monza-2026-11-29",
@@ -17854,7 +18816,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "modena-vs-padova-2026-11-29",
@@ -18051,7 +19015,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "tsghoffe-vs-fcaugsbu-2026-11-29",
@@ -18248,7 +19214,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "fcmagdeb-vs-energiec-2026-11-29",
@@ -18445,7 +19413,9 @@
       "prediction": "Oui",
       "proba": 0.67,
       "confidence": 67,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-11-29T19:47:03.751Z"
     },
     {
       "id": "necnijme-vs-fctwente-2026-11-29",
@@ -18839,7 +19809,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-11-29T19:47:07.750Z"
     },
     {
       "id": "svjoskor-vs-tsvhartb-2026-11-29",
@@ -19036,7 +20008,9 @@
       "prediction": "Oui",
       "proba": 0.74,
       "confidence": 74,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-11-29T19:47:07.751Z"
     },
     {
       "id": "rbsalzbu-vs-lasklinz-2026-11-29",
@@ -19232,7 +20206,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-11-29T19:47:07.751Z"
     },
     {
       "id": "swanseac-vs-cardiffc-2026-11-29",
@@ -19428,7 +20404,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-11-29T19:47:07.752Z"
     },
     {
       "id": "realsoci-vs-sevilla-2026-11-29",
@@ -19806,7 +20784,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-11-29T19:47:07.753Z"
     },
     {
       "id": "cdiz-vs-crdoba-2026-11-29",
@@ -20002,7 +20982,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-11-29T19:47:07.753Z"
     },
     {
       "id": "almera-vs-sporting-2026-11-29",
@@ -20396,7 +21378,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-11-29T19:47:07.756Z"
     },
     {
       "id": "scfreibu-vs-rbleipzi-2026-11-29",
@@ -20592,7 +21576,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-11-29T19:47:07.756Z"
     },
     {
       "id": "fortunas-vs-heerenve-2026-11-29",
@@ -20789,7 +21775,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-11-29T19:47:07.756Z"
     },
     {
       "id": "fcporto-vs-sporting-2026-11-29",
@@ -21183,7 +22171,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-11-29T19:47:07.757Z"
     },
     {
       "id": "yokohama-vs-fctokyo-2026-11-29",
@@ -24742,6 +25732,13 @@
       ],
       "last5Away": [
         {
+          "date": "2026-11-29",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "St Mirren",
           "venue": "H",
@@ -24768,13 +25765,6 @@
           "venue": "H",
           "score": "2-2",
           "result": "D"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "Hibernian",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
         }
       ],
       "standingsHome": {
@@ -24901,6 +25891,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "Arsenal",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "Fulham",
           "venue": "H",
@@ -24927,13 +25924,6 @@
           "venue": "A",
           "score": "1-2",
           "result": "L"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "Ipswich Town",
-          "venue": "H",
-          "score": "3-2",
-          "result": "W"
         }
       ],
       "last5Away": [
@@ -26250,6 +27240,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "Sunderland",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "Ipswich Town",
           "venue": "H",
@@ -26276,16 +27273,16 @@
           "venue": "A",
           "score": "2-0",
           "result": "W"
-        },
-        {
-          "date": "2026-10-19",
-          "opponent": "Coventry City",
-          "venue": "H",
-          "score": "3-1",
-          "result": "W"
         }
       ],
       "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
         {
           "date": "2026-11-21",
           "opponent": "Manchester City",
@@ -26311,13 +27308,6 @@
           "date": "2026-10-24",
           "opponent": "Coventry City",
           "venue": "A",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "Hull City",
-          "venue": "H",
           "score": "1-0",
           "result": "W"
         }
@@ -26469,6 +27459,13 @@
       ],
       "last5Away": [
         {
+          "date": "2026-11-29",
+          "opponent": "Monza",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
           "date": "2026-11-21",
           "opponent": "Parma",
           "venue": "A",
@@ -26495,13 +27492,6 @@
           "venue": "H",
           "score": "4-2",
           "result": "W"
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "Napoli",
-          "venue": "A",
-          "score": "3-3",
-          "result": "D"
         }
       ],
       "standingsHome": {
@@ -28103,7 +29093,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-11-29T19:47:27.088Z"
     },
     {
       "id": "necnijme-vs-fctwente-2026-11-29",
@@ -28482,7 +29474,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-11-29T19:47:07.750Z"
     },
     {
       "id": "swanseac-vs-cardiffc-2026-11-29",
@@ -28679,7 +29673,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-11-29T19:47:27.089Z"
     },
     {
       "id": "toulouse-vs-staderen-2026-11-29",
@@ -28876,7 +29872,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-11-29T19:47:27.089Z"
     },
     {
       "id": "fortunas-vs-heerenve-2026-11-29",
@@ -29073,7 +30071,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-11-29T19:47:27.090Z"
     },
     {
       "id": "fcporto-vs-sporting-2026-11-29",
@@ -29465,7 +30465,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-11-29T19:47:27.090Z"
     },
     {
       "id": "mallorca-vs-castelln-2026-11-29",
@@ -29647,7 +30649,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-11-29T19:47:27.091Z"
     },
     {
       "id": "catanzar-vs-usavelli-2026-11-30",
@@ -30878,6 +31882,13 @@
       },
       "last5Home": [
         {
+          "date": "2026-11-29",
+          "opponent": "Deportivo",
+          "venue": "A",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
           "date": "2026-11-22",
           "opponent": "Villarreal",
           "venue": "H",
@@ -30904,13 +31915,6 @@
           "venue": "H",
           "score": "1-2",
           "result": "L"
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "Real Betis",
-          "venue": "A",
-          "score": "5-2",
-          "result": "W"
         }
       ],
       "last5Away": [
@@ -31755,6 +32759,946 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
+      "status": "PENDING"
+    },
+    {
+      "id": "rangers-vs-dundeeun-2026-12-02",
+      "match": "Rangers vs Dundee United",
+      "home": "Rangers",
+      "away": "Dundee United",
+      "league": "Scottish Premiership",
+      "date": "2026-12-02",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "rangers-vs-dundeeun-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.33,
+      "xgAway": 2.5,
+      "xgTotal": 5.83,
+      "formBTTS": 70,
+      "analysis": "Rangers : forme V-V-V-N-V (4V 1N 0D, 13 buts marqués / 5 encaissés sur 5) · Dundee United : forme V-N-N-V-N (2V 3N 0D, 11 buts marqués / 6 encaissés sur 5). Classement : Rangers 2e (33 pts), Dundee United 5e (20 pts). Stats empiriques (forme récente) : buts moy. 5.83, BTTS 70.0%, Over 2.5 70.0%. Affinage AI ensuite. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.33,
+        "awayLambda": 2.5,
+        "xgTotal": 5.83
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-V-N-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-N-N-V-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 11,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Falkirk",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Aberdeen",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Motherwell",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "St Mirren",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "St Johnstone",
+          "venue": "H",
+          "score": "2-7",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Hibernian",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Motherwell",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Celtic",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Aberdeen",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 2,
+        "points": 33,
+        "played": 14,
+        "gf": 26,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 5,
+        "points": 20,
+        "played": 13,
+        "gf": 21,
+        "ga": 17
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.33,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Dundee United affiche un taux BTTS de 80% lors de ses cinq dernières rencontres.",
+      "ai_analysis": "Cette confrontation de Scottish Premiership entre les Rangers et Dundee United présente des indicateurs favorables pour les deux équipes marquent. Le taux empirique BTTS est de 0.7, appuyé par un taux de 0.8 pour Dundee United sur ses cinq dernières rencontres. Les moyennes de buts par match des deux équipes (3.33 pour les locaux et 2.5 pour les visiteurs) soutiennent également ce choix.",
+      "ai_analysis_en": "This Scottish Premiership clash between Rangers and Dundee United presents favorable indicators for both teams to score. The empirical BTTS rate is 0.7, supported by a 0.8 rate for Dundee United in their last five outings. Both teams' goals per match averages (3.33 for the hosts and 2.5 for the visitors) also back this selection.",
+      "ai_form_summary": "Rangers: 4V-1D-0D, 13 buts pour, 5 encaissés. Dundee United: 2V-3D-0D, 11 buts pour, 6 encaissés.",
+      "ai_form_summary_en": "Rangers: 4W-1D-0L, 13 goals for, 5 against. Dundee United: 2W-3D-0L, 11 goals for, 6 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique établi à 0.7 pour les deux formations.",
+        "Dundee United enregistre un taux BTTS de 0.8 sur ses 5 derniers matchs.",
+        "Moyennes offensives solides avec 3.33 pour Rangers et 2.5 pour Dundee United."
+      ],
+      "ai_risks": [
+        "La solidité de la défense à domicile de Rangers (seulement 5 buts encaissés sur 5 matchs)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.68
+        }
+      ],
+      "bttsProb": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
+      "status": "PENDING"
+    },
+    {
+      "id": "realsoci-vs-realmadr-2026-12-02",
+      "match": "Real Sociedad vs Real Madrid",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "league": "LaLiga",
+      "date": "2026-12-02",
+      "type": "Over 2.5",
+      "time": "18:00",
+      "matchSemantic": "realsoci-vs-realmadr-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.4,
+      "xgTotal": 3.9,
+      "formBTTS": 70,
+      "analysis": "Real Sociedad : forme D-V-D-V-V (3V 0N 2D, 11 buts marqués / 8 encaissés sur 5) · Real Madrid : forme V-V-V-V-V (5V 0N 0D, 14 buts marqués / 3 encaissés sur 5). Classement : Real Sociedad 5e (22 pts), Real Madrid 2e (33 pts). Stats empiriques (forme récente) : buts moy. 3.9, BTTS 70.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 6 / N: 5.25 / 2: 1.42. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.5,
+        "awayLambda": 2.4,
+        "xgTotal": 3.9
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 6,
+        "draw": 5.25,
+        "away": 1.42,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 14,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 1,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Rayo Vallecano",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Athletic Club",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Levante",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Málaga",
+          "venue": "A",
+          "score": "5-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Alavés",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Celta Vigo",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Valencia",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 22,
+        "played": 13,
+        "gf": 23,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 33,
+        "played": 13,
+        "gf": 33,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.5,
+      "awayLambda": 2.4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique atteint 0.9 pour cette confrontation de haut de tableau.",
+      "ai_analysis": "L'analyse des données de ce match entre la Real Sociedad et le Real Madrid met en évidence une tendance très nette vers les buts. Avec un taux empirique d'Over 2.5 de 0.9 et des visiteurs madrilènes affichant 100% de matchs au-dessus de cette ligne sur leurs cinq dernières sorties, les conditions statistiques sont réunies. De plus, la moyenne offensive du Real Madrid s'établit à 2.4 buts par match, renforçant l'attrait de cette option.",
+      "ai_analysis_en": "Analysis of the data for this match between Real Sociedad and Real Madrid highlights a very clear trend towards goals. With an empirical Over 2.5 rate of 0.9 and visiting Madrid boasting 100% of matches over this line in their last five outings, the statistical conditions are met. In addition, Real Madrid's attacking average stands at 2.4 goals per game, reinforcing the appeal of this option.",
+      "ai_form_summary": "Real Sociedad: 3V-0D-2D, 11 buts pour, 8 encaissés. Real Madrid: 5V-0D-0D, 14 buts pour, 3 encaissés.",
+      "ai_form_summary_en": "Real Sociedad: 3W-0D-2L, 11 goals for, 8 against. Real Madrid: 5W-0D-0L, 14 goals for, 3 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique global très élevé à 0.9.",
+        "Real Madrid affiche un taux Over 2.5 de 1.0 sur ses 5 derniers matchs.",
+        "Real Sociedad présente une moyenne de buts de 1.5 et Real Madrid de 2.4."
+      ],
+      "ai_risks": [
+        "La solidité défensive de Real Madrid (3 buts encaissés sur les 5 derniers matchs)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 76,
+          "proba": 0.76,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.76
+        }
+      ],
+      "over25Prob": 0.76,
+      "prediction": "Oui",
+      "proba": 0.76,
+      "confidence": 76,
+      "status": "PENDING"
+    },
+    {
+      "id": "falkirk-vs-motherwe-2026-12-02",
+      "match": "Falkirk vs Motherwell",
+      "home": "Falkirk",
+      "away": "Motherwell",
+      "league": "Scottish Premiership",
+      "date": "2026-12-02",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "falkirk-vs-motherwe-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png",
+      "tier": "GOLD",
+      "reliabilityScore": 80.63,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 1.5,
+      "xgTotal": 3.5,
+      "formBTTS": 50,
+      "analysis": "Falkirk : forme V-V-V-V-V (5V 0N 0D, 13 buts marqués / 3 encaissés sur 5) · Motherwell : forme D-N-V-N-D (1V 2N 2D, 5 buts marqués / 7 encaissés sur 5). Classement : Falkirk 3e (24 pts), Motherwell 11e (13 pts). Stats empiriques (forme récente) : buts moy. 3.5, BTTS 50.0%, Over 2.5 50.0%. Affinage AI ensuite. Fiabilité 80.63%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 2,
+        "awayLambda": 1.5,
+        "xgTotal": 3.5
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 3,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 3,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 5,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Rangers",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "St Johnstone",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "5-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Celtic",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Aberdeen",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Hibernian",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Rangers",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Dundee United",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "St Mirren",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "St Johnstone",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 3,
+        "points": 24,
+        "played": 14,
+        "gf": 22,
+        "ga": 15
+      },
+      "standingsAway": {
+        "rank": 11,
+        "points": 13,
+        "played": 14,
+        "gf": 16,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 2,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Motherwell présente un taux de BTTS de 0.6 sur ses cinq derniers matchs malgré une position difficile au classement.",
+      "ai_analysis": "La rencontre entre Falkirk et Motherwell présente des signaux modérés mais intéressants pour le BTTS. Si Falkirk domine le plan comptable avec 5 victoires d'affilée, Motherwell maintient un taux de BTTS de 0.6 sur ses cinq dernières sorties. Les statistiques empiriques combinées permettent de tenter une option oui avec une confiance mesurée.",
+      "ai_analysis_en": "The match between Falkirk and Motherwell presents moderate yet interesting signals for BTTS. While Falkirk dominates the standings with 5 consecutive wins, Motherwell maintains a 0.6 BTTS rate over their last five outings. The combined empirical statistics allow for a cautious yes option with measured confidence.",
+      "ai_form_summary": "Falkirk (5V-0N-0D) souverain mais Motherwell (1V-2N-2D) accrocheur avec des matchs souvent animés des deux côtés.",
+      "ai_form_summary_en": "Falkirk (5W-0D-0L) sovereign but Motherwell (1W-2D-2L) persistent with matches often lively on both sides.",
+      "ai_reasons": [
+        "Taux BTTS empirique de 0.5 et formBTTS à 50%.",
+        "Motherwell affiche un taux BTTS récent de 0.6 sur ses 5 derniers matchs.",
+        "Falkirk est sur une dynamique parfaite de 5 victoires mais concède tout de même quelques buts (3 encaissés récemment)."
+      ],
+      "ai_risks": [
+        "Falkirk n'affiche qu'un taux BTTS de 0.4 sur ses 5 derniers matchs, privilégiant parfois des clean sheets.",
+        "L'empirique Over 2.5 est modéré à 0.5."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 55,
+          "proba": 0.55,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.55
+        }
+      ],
+      "bttsProb": 0.55,
+      "prediction": "Oui",
+      "proba": 0.55,
+      "confidence": 55,
+      "status": "PENDING"
+    },
+    {
+      "id": "scrheind-vs-rbsalzbu-2026-12-04",
+      "match": "SC Rheindorf Altach vs RB Salzburg",
+      "home": "SC Rheindorf Altach",
+      "away": "RB Salzburg",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-04",
+      "type": "BTTS",
+      "time": "18:30",
+      "matchSemantic": "scrheind-vs-rbsalzbu-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4405.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2790.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.75,
+      "xgAway": 1.75,
+      "xgTotal": 3.5,
+      "formBTTS": 70,
+      "analysis": "SC Rheindorf Altach : forme V-V-D-N-V (3V 1N 1D, 7 buts marqués / 7 encaissés sur 5) · RB Salzburg : forme N-D-V-V-V (3V 1N 1D, 13 buts marqués / 7 encaissés sur 5). Classement : SC Rheindorf Altach 7e (16 pts), RB Salzburg 2e (31 pts). Stats empiriques (forme récente) : buts moy. 3.5, BTTS 70.0%, Over 2.5 60.0%. Affinage AI ensuite. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.75,
+        "awayLambda": 1.75,
+        "xgTotal": 3.5
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-D-N-V",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-V-V-V",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-27",
+          "opponent": "Grazer AK",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "SK Sturm Graz",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "TSV Hartberg",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "SV Josko Ried",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Austria Vienna",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "LASK Linz",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Austria Vienna",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "SK Sturm Graz",
+          "venue": "A",
+          "score": "4-3",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Austria Lustenau",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "LASK Linz",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 7,
+        "points": 16,
+        "played": 14,
+        "gf": 15,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 31,
+        "played": 14,
+        "gf": 34,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.75,
+      "awayLambda": 1.75,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "RB Salzburg affiche un taux BTTS de 80% sur sa forme récente avec 13 buts marqués et 7 encaissés.",
+      "ai_analysis": "Malgré un classement favorable à RB Salzburg (2e contre 7e), les deux équipes affichent des moyennes de buts identiques de 1.75 par match. Le taux empirique BTTS de 70% combiné à la dynamique de Salzburg (taux BTTS de 80% sur les 5 derniers matchs) soutient une probabilité intéressante sur le marché des deux équipes buteurs.",
+      "ai_analysis_en": "Despite a standings advantage for RB Salzburg (2nd vs 7th), both teams show identical goal averages of 1.75 per match. The empirical BTTS rate of 70% combined with Salzburg's momentum (80% BTTS rate in the last 5 matches) supports an interesting probability on the both teams to score market.",
+      "ai_form_summary": "SC Rheindorf Altach (V-V-D-N-V, 3W-1D-1L, 7 buts pour, 7 contre) et RB Salzburg (N-D-V-V-V, 3W-1D-1L, 13 buts pour, 7 contre).",
+      "ai_form_summary_en": "SC Rheindorf Altach (W-W-L-D-W, 3W-1D-1L, 7 goals for, 7 against) and RB Salzburg (D-L-W-W-W, 3W-1D-1L, 13 goals for, 7 against).",
+      "ai_reasons": [
+        "Taux BTTS empirique de 70% pour la rencontre.",
+        "Taux BTTS de la forme récente de RB Salzburg évalué à 80%.",
+        "Moyennes de buts équilibrées pour les deux équipes (1.75 chacune)."
+      ],
+      "ai_risks": [
+        "Taux BTTS de la forme récente d'Altach légèrement inférieur à 60%.",
+        "Écart important au classement (Altach 7e vs RB Salzburg 2e)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "pisa-vs-sampdori-2026-12-04",
+      "match": "Pisa vs Sampdoria",
+      "home": "Pisa",
+      "away": "Sampdoria",
+      "league": "Serie B",
+      "date": "2026-12-04",
+      "type": "BTTS",
+      "time": "19:30",
+      "matchSemantic": "pisa-vs-sampdori-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2.25,
+      "xgAway": 1,
+      "xgTotal": 3.25,
+      "formBTTS": 60,
+      "analysis": "Pisa : forme N-V-N-D-N (1V 3N 1D, 7 buts marqués / 8 encaissés sur 5) · Sampdoria : forme D-V-V-V-V (4V 0N 1D, 9 buts marqués / 4 encaissés sur 5). Classement : Pisa 7e (20 pts), Sampdoria 13e (17 pts). Stats empiriques (forme récente) : buts moy. 3.25, BTTS 60.0%, Over 2.5 50.0%. Affinage AI ensuite. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 2.25,
+        "awayLambda": 1,
+        "xgTotal": 3.25
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "N-V-N-D-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-V-V-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 9,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Modena",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Empoli",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Sudtirol",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "US Avellino",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Palermo",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Cremonese",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Padova",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Benevento",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Carrarese",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Virtus Entella",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 7,
+        "points": 20,
+        "played": 13,
+        "gf": 22,
+        "ga": 18
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 17,
+        "played": 14,
+        "gf": 17,
+        "ga": 22
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 2.25,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Sampdoria n'a encaissé que 4 buts lors de ses 5 derniers matchs.",
+      "ai_analysis": "Bien que les taux BTTS empiriques atteignent 60%, la solidité défensive récente de Sampdoria (seulement 4 buts encaissés sur ses 5 derniers matchs) combinée à la configuration de match extérieur rend l'issue incertaine. L'écart entre la production offensive de Pisa et la forme de Sampdoria nous pousse à observer une stricte prudence. Par conséquent, nous choisissons d'abstenir ce pronostic.",
+      "ai_analysis_en": "Although empirical BTTS rates reach 60%, Sampdoria's recent defensive solidity (only 4 goals conceded in their last 5 matches) combined with an away fixture makes the outcome uncertain. The gap between Pisa's offensive output and Sampdoria's form leads us to exercise strict caution. Therefore, we choose to abstain from this prediction.",
+      "ai_form_summary": "Pisa : 1W-3D-1L (60% BTTS), Sampdoria : 4W-0D-1L (60% BTTS).",
+      "ai_form_summary_en": "Pisa: 1W-3D-1L (60% BTTS), Sampdoria: 4W-0D-1L (60% BTTS).",
+      "ai_reasons": [
+        "Taux BTTS empirique modéré à 60% et taux Over 2.5 à 50%.",
+        "Pisa affiche une moyenne de buts de 2.25 à domicile mais Sampdoria n'affiche qu'une moyenne de 1.0 but à l'extérieur."
+      ],
+      "ai_risks": [
+        "Sampdoria reste sur une bonne dynamique de 4 victoires sur ses 5 derniers matchs avec seulement 4 buts encaissés.",
+        "Absence de cotes et profils de buts contrastés entre l'attaque de Pisa et la solidité récente de Sampdoria."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
       "status": "PENDING"
     }
   ],
