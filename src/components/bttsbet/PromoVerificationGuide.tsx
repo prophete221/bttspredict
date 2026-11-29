@@ -2,6 +2,8 @@
  * No offer validation date, operator-specific eligibility or bonus terms are inferred.
  * Existing shared promo clients and their protected consumers remain untouched.
  */
+import styles from './PromoPageRedesign.module.css'
+
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 
@@ -117,7 +119,7 @@ export default function PromoVerificationGuide({ bookmaker, lang, variant = 'off
   return (
     <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={headingId}
       data-promo-verification={`${bookmaker}-${lang}-${variant}`}
-      className="relative z-10 mx-auto my-5 w-full max-w-4xl px-4 text-[#F5F5F5] sm:px-6">
+      className={`${styles.verificationRedesign} relative z-10`}>
       <div className="rounded-xl border border-[#303030] bg-[#191919] p-4 sm:p-5">
         <p className="mb-2 text-xs font-semibold text-[#63D471]">{info.name} · <bdi dir="ltr">{info.code}</bdi></p>
         <h2 id={headingId} className="text-lg font-bold sm:text-xl">{focus.title}</h2>
