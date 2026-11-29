@@ -7,7 +7,7 @@ import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Linebet VISION221 : offre et conditions'
+const TITLE = 'Code promo Linebet VISION221 : bonus 300 % annoncé'
 const DESCRIPTION = 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez la disponibilité et les conditions de votre pays et de votre compte avant dépôt. 18+'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
