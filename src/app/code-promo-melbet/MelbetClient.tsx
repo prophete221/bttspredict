@@ -31,9 +31,9 @@ export default function MelbetClient(_props: { reviewDate?: string } = {}) {
         lang="fr"
         title="Code promo Melbet Bttswin : bonus 300 % + cashback"
         badge="GUIDE MELBET"
-        intro="Le code promo Melbet Bttswin fonctionne dans le monde entier. L’offre comprend un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. Recopiez Bttswin en respectant le B majuscule."
+        intro="L’offre communiquée pour Melbet Bttswin annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. Recopiez Bttswin avec son B majuscule, puis vérifiez la disponibilité et les conditions de votre compte auprès de Melbet."
         offerHeadline="Offre Melbet"
-        offerSub="Bonus mondial de dépôt 300 % · cashback · bonus hebdomadaires."
+        offerSub="Bonus de dépôt annoncé à 300 % · cashback · bonus hebdomadaires."
         benefits={['Code exact : Bttswin (B majuscule)', 'Site et APK : deux parcours distincts', 'Conditions à vérifier auprès de Melbet']}
         steps={[
           { n: '01', title: 'Repérer le code exact', desc: 'Pour Melbet, le code fourni est Bttswin : respectez le B majuscule.' },
