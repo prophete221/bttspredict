@@ -206,7 +206,9 @@ export default function LocalizedPromoClient({
     return (
       <>
         <Navbar />
-        <Star888PromoClient lang={langKey} showDownload variant="main" />
+        <main id="main-content">
+          <Star888PromoClient lang={langKey} showDownload variant="main" />
+        </main>
       </>
     )
   }
@@ -221,6 +223,7 @@ export default function LocalizedPromoClient({
   return (
     <>
       <Navbar />
+      <main id="main-content">
       <PromoLandingShell
         brand={info.brand}
         code={info.code}
@@ -241,6 +244,7 @@ export default function LocalizedPromoClient({
         faq={faq}
         crossLinks={crossLinks}
       />
+      </main>
     </>
   )
 }
