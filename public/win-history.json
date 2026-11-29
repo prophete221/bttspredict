@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-11-28T20:40:04.302Z",
+  "generatedAt": "2026-11-29T01:57:25.199Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,37 +15,37 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 707,
-    "won": 547,
-    "lost": 160,
-    "pending": 91,
+    "total": 722,
+    "won": 557,
+    "lost": 165,
+    "pending": 100,
     "unverifiable": 328,
-    "archivedTotal": 1126,
-    "rate": 77.4,
+    "archivedTotal": 1150,
+    "rate": 77.1,
     "gold": {
-      "total": 556,
-      "won": 437,
-      "lost": 119,
-      "rate": 78.6
+      "total": 567,
+      "won": 444,
+      "lost": 123,
+      "rate": 78.3
     },
     "standard": {
-      "total": 151,
-      "won": 110,
-      "lost": 41,
-      "rate": 72.8
+      "total": 155,
+      "won": 113,
+      "lost": 42,
+      "rate": 72.9
     },
     "byType": {
       "btts": {
-        "total": 542,
-        "won": 425,
-        "lost": 117,
-        "rate": 78.4
+        "total": 551,
+        "won": 431,
+        "lost": 120,
+        "rate": 78.2
       },
       "over25": {
-        "total": 165,
-        "won": 122,
-        "lost": 43,
-        "rate": 73.9
+        "total": 171,
+        "won": 126,
+        "lost": 45,
+        "rate": 73.7
       }
     },
     "trend14": [
@@ -142,19 +142,212 @@
       },
       {
         "date": "2026-11-28",
-        "total": 17,
-        "won": 10,
-        "lost": 7,
-        "rate": 58.8
+        "total": 32,
+        "won": 20,
+        "lost": 12,
+        "rate": 62.5
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-11-28",
-      "days": 100
+      "to": "2026-11-29",
+      "days": 101
     }
   },
   "history": [
+    {
+      "date": "2026-11-28",
+      "match": "SC Cambuur vs Sparta Rotterdam",
+      "league": "Eredivisie",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-11-29T01:54:52.913Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Houston Dynamo FC vs San Jose Earthquakes",
+      "league": "MLS",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-11-29T01:54:47.175Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "VfL Osnabruck vs Hannover 96",
+      "league": "2. Bundesliga",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.55,
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-11-29T01:54:47.175Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Le Havre AC vs Strasbourg",
+      "league": "Ligue 1",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-11-29T01:54:47.174Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Lommel SK vs Zulte-Waregem",
+      "league": "Jupiler Pro League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-11-29T01:54:47.174Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Paris Saint-Germain vs Lorient",
+      "league": "Ligue 1",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-11-29T01:54:47.174Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Vitória de Guimaraes vs Estrela",
+      "league": "Liga Portugal",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.62,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-11-29T01:54:47.174Z",
+      "source": "ESPN public"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Le Mans vs Lille",
+      "league": "Ligue 1",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-11-29T01:54:47.173Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Nice vs Troyes",
+      "league": "Ligue 1",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-11-29T01:54:47.173Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Real Valladolid vs Real Sociedad II",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.52,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-11-29T01:54:47.173Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Philadelphia Union vs New England Revolution",
+      "league": "MLS",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.52,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-11-29T01:54:47.172Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Internazionale vs Genoa",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.62,
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-11-29T01:54:47.171Z",
+      "source": "ESPN public"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Royal Charleroi SC vs Waasland-Beveren",
+      "league": "Jupiler Pro League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-11-29T01:54:47.171Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "Real Madrid vs Alavés",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-11-29T01:54:47.162Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-11-28",
+      "match": "SC Cambuur vs Sparta Rotterdam",
+      "league": "Eredivisie",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-11-29T01:54:47.162Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-11-28",
       "match": "Charlotte FC vs Chicago Fire FC",

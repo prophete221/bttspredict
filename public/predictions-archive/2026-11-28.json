@@ -23082,7 +23082,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-11-29T01:54:47.162Z"
     },
     {
       "id": "charlott-vs-chicagof-2026-11-28",
@@ -25061,7 +25063,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-11-29T01:54:47.162Z"
     },
     {
       "id": "alhazem-vs-alnassr-2026-11-28",
@@ -36393,7 +36397,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-11-29T01:54:47.171Z"
     },
     {
       "id": "internaz-vs-genoa-2026-11-28",
@@ -36575,7 +36581,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-11-29T01:54:47.171Z"
     },
     {
       "id": "philadel-vs-newengla-2026-11-28",
@@ -36771,7 +36779,9 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-11-29T01:54:47.172Z"
     },
     {
       "id": "guila-vs-internac-2026-11-28",
@@ -37143,7 +37153,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-11-29T01:54:47.173Z"
     },
     {
       "id": "nice-vs-troyes-2026-11-28",
@@ -37340,7 +37352,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-11-29T01:54:47.173Z"
     },
     {
       "id": "realvall-vs-realsoci-2026-11-28",
@@ -37536,7 +37550,9 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-11-29T01:54:47.173Z"
     },
     {
       "id": "lehavrea-vs-strasbou-2026-11-28",
@@ -37732,7 +37748,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-11-29T01:54:47.174Z"
     },
     {
       "id": "lommelsk-vs-zultewar-2026-11-28",
@@ -37928,7 +37946,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-11-29T01:54:47.174Z"
     },
     {
       "id": "parissai-vs-lorient-2026-11-28",
@@ -38125,7 +38145,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-11-29T01:54:47.174Z"
     },
     {
       "id": "vitriade-vs-estrela-2026-11-28",
@@ -38308,7 +38330,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-11-29T01:54:47.174Z"
     },
     {
       "id": "houstond-vs-sanjosee-2026-11-28",
@@ -38505,7 +38529,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-11-29T01:54:47.175Z"
     },
     {
       "id": "vflosnab-vs-hannover-2026-11-28",
@@ -38702,7 +38728,9 @@
       "prediction": "Oui",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-11-29T01:54:47.175Z"
     },
     {
       "id": "deportiv-vs-gimnasia-2026-11-28",
@@ -41381,7 +41409,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-11-29T01:54:47.172Z"
     },
     {
       "id": "adodenha-vs-fcutrech-2026-11-29",

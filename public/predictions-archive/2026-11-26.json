@@ -22450,7 +22450,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-11-29T01:54:52.913Z"
     },
     {
       "id": "charlott-vs-chicagof-2026-11-28",
@@ -29889,7 +29891,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-11-29T01:54:47.162Z"
     },
     {
       "id": "charlott-vs-chicagof-2026-11-28",
