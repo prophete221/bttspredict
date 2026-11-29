@@ -90,7 +90,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     en: {
       badge: '1XBET CODE GUIDE',
       title: '1xBet Promo Code vipbtts: Offer & Terms',
-      intro: '1xBet promo code vipbtts: this page covers a 300% deposit bonus, cashback and weekly bonuses. It is not a verified no-deposit or free-bet code; check the terms that apply to your account with 1xBet before depositing.',
+      intro: '1xBet promo code vipbtts: the advertised offer includes a 300% deposit bonus, cashback and weekly bonuses. It is not a verified no-deposit or free-bet code; check country and account eligibility with 1xBet before depositing.',
       offerHeadline: '1xBet deposit bonus',
       offerSub: 'Advertised 300% deposit bonus · cashback · weekly bonuses. Check country and account eligibility.',
       benefits: ['Exact code: vipbtts', 'advertised 300% deposit bonus', 'Cashback', 'Weekly bonuses'],
