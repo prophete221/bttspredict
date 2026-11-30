@@ -2107,7 +2107,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "chesterf-vs-exeterci-2026-12-01",
@@ -6344,7 +6345,8 @@
       "bttsProb": 0.68,
       "prediction": "Oui",
       "proba": 0.68,
-      "confidence": 68
+      "confidence": 68,
+      "status": "PENDING"
     },
     {
       "id": "scrheind-vs-rbsalzbu-2026-12-04",
@@ -6533,7 +6535,8 @@
       "bttsProb": 0.65,
       "prediction": "Oui",
       "proba": 0.65,
-      "confidence": 65
+      "confidence": 65,
+      "status": "PENDING"
     },
     {
       "id": "alkhalee-vs-alittiha-2026-12-04",
@@ -7487,7 +7490,8 @@
       "bttsProb": 0.75,
       "prediction": "Oui",
       "proba": 0.75,
-      "confidence": 75
+      "confidence": 75,
+      "status": "PENDING"
     },
     {
       "id": "padova-vs-vicenza-2026-12-05",
@@ -7683,7 +7687,8 @@
       "bttsProb": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "rbleipzi-vs-mainz-2026-12-05",
@@ -7879,7 +7884,8 @@
       "bttsProb": 0.72,
       "prediction": "Oui",
       "proba": 0.72,
-      "confidence": 72
+      "confidence": 72,
+      "status": "PENDING"
     },
     {
       "id": "willemii-vs-feyenoor-2026-12-05",
@@ -8075,7 +8081,8 @@
       "bttsProb": 0.75,
       "prediction": "Oui",
       "proba": 0.75,
-      "confidence": 75
+      "confidence": 75,
+      "status": "PENDING"
     },
     {
       "id": "celtic-vs-stjohnst-2026-12-05",
@@ -8264,7 +8271,8 @@
       "bttsProb": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "lens-vs-lehavrea-2026-12-05",
@@ -8460,7 +8468,8 @@
       "bttsProb": 0.68,
       "prediction": "Oui",
       "proba": 0.68,
-      "confidence": 68
+      "confidence": 68,
+      "status": "PENDING"
     },
     {
       "id": "villarre-vs-realsoci-2026-12-05",
@@ -8656,7 +8665,8 @@
       "bttsProb": 0.68,
       "prediction": "Oui",
       "proba": 0.68,
-      "confidence": 68
+      "confidence": 68,
+      "status": "PENDING"
     },
     {
       "id": "barcelon-vs-celtavig-2026-12-05",
@@ -8852,7 +8862,2067 @@
       "over25Prob": 0.72,
       "prediction": "Oui",
       "proba": 0.72,
-      "confidence": 72
+      "confidence": 72,
+      "status": "PENDING"
+    },
+    {
+      "id": "catanzar-vs-usavelli-2026-11-30",
+      "match": "Catanzaro vs US Avellino",
+      "home": "Catanzaro",
+      "away": "US Avellino",
+      "league": "Serie B",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "19:30",
+      "matchSemantic": "catanzar-vs-usavelli-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3257.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4055.png",
+      "tier": "GOLD",
+      "reliabilityScore": 84.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 1,
+      "xgTotal": 2.5,
+      "formBTTS": 70,
+      "analysis": "Catanzaro : forme V-V-D-N-N (2V 2N 1D, 8 buts marqués / 5 encaissés sur 5) · US Avellino : forme V-V-N-V-N (3V 2N 0D, 9 buts marqués / 3 encaissés sur 5). Classement : Catanzaro 17e (12 pts), US Avellino 5e (22 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 70.0%, Over 2.5 30.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.2 / 2: 2.75 · Over 2.5: 1.87. Fiabilité 84.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.3,
+        "homeLambda": 1.5,
+        "awayLambda": 1,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.2,
+        "away": 2.75,
+        "over25": 1.87,
+        "under25": 1.87
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-D-N-N",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 8,
+        "goalsAgainst": 5,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-N-V-N",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 9,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Juve Stabia",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Palermo",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Cesena",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Padova",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Benevento",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Cremonese",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Mantova",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Benevento",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Pisa",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Virtus Entella",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 17,
+        "points": 12,
+        "played": 13,
+        "gf": 17,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 5,
+        "points": 22,
+        "played": 13,
+        "gf": 21,
+        "ga": 12
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.3,
+      "homeLambda": 1.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "US Avellino présente un taux d'Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
+      "ai_analysis": "L'analyse des statistiques montre une contradiction nette entre le taux de BTTS empirique (70%) et le taux d'Over 2.5 (30%). US Avellino affiche une excellente solidité défensive récente (seulement 3 buts encaissés) couplée à un très faible taux d'Over de 20%. En raison de ces signaux contradictoires et de la règle stricte applicable, nous choisissons l'abstention.",
+      "ai_analysis_en": "Statistical analysis shows a clear contradiction between the empirical BTTS rate (70%) and the Over 2.5 rate (30%). US Avellino displays excellent recent defensive solidity (only 3 goals conceded) coupled with a very low Over rate of 20%. Due to these conflicting signals and strict rules, we choose to abstain.",
+      "ai_form_summary": "Catanzaro (2W-2D-1L) et US Avellino (3W-2D-0L) présentent des profils de matchs fermés.",
+      "ai_form_summary_en": "Catanzaro (2W-2D-1L) and US Avellino (3W-2D-0L) present low-scoring match profiles.",
+      "ai_reasons": [
+        "Taux empirique d'Over 2.5 très faible à 30%.",
+        "Taux d'Over 2.5 de US Avellino extrêmement bas à 20% sur la forme récente."
+      ],
+      "ai_risks": [
+        "Taux de BTTS empirique à 70% qui contredit le faible taux d'Over 2.5.",
+        "Faible moyenne de buts combinée pour US Avellino (1 but par match)."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "cagliari-vs-acmilan-2026-11-30",
+      "match": "Cagliari vs AC Milan",
+      "home": "Cagliari",
+      "away": "AC Milan",
+      "league": "Serie A",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "cagliari-vs-acmilan-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76.25,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.67,
+      "xgAway": 1.67,
+      "xgTotal": 2.34,
+      "formBTTS": 60,
+      "analysis": "Cagliari : forme D-V-D-D-D (1V 0N 4D, 4 buts marqués / 10 encaissés sur 5) · AC Milan : forme V-V-V-D-V (4V 0N 1D, 14 buts marqués / 7 encaissés sur 5). Classement : Cagliari 11e (16 pts), AC Milan 4e (27 pts). Stats empiriques (forme récente) : buts moy. 2.34, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.5 / N: 3.7 / 2: 1.67 · Over 2.5: 1.83. Fiabilité 76.25%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 0.67,
+        "awayLambda": 1.67,
+        "xgTotal": 2.34
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.5,
+        "draw": 3.7,
+        "away": 1.67,
+        "over25": 1.83,
+        "under25": 1.91
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-D-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 10,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Lazio",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "AS Roma",
+          "venue": "A",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Genoa",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Udinese",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 16,
+        "played": 12,
+        "gf": 10,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 27,
+        "played": 12,
+        "gf": 28,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 0.67,
+      "awayLambda": 1.67,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "AC Milan a inscrit 14 buts lors de ses 5 derniers matchs mais concède aussi 7 buts sur la même période.",
+      "ai_analysis": "La confrontation entre Cagliari et l'AC Milan offre un profil contrasté. Si l'AC Milan porte le match avec un taux de BTTS de 80% sur sa forme récente et une attaque prolifique, la faiblesse offensive de Cagliari constitue le principal risque pour valider ce marché.",
+      "ai_analysis_en": "The clash between Cagliari and AC Milan offers a contrasting profile. While AC Milan drives the match with an 80% BTTS rate on recent form and a prolific attack, Cagliari's offensive weakness represents the main risk to validating this market.",
+      "ai_form_summary": "Cagliari : 1W-0D-4L (4 buts pour, 10 contre). AC Milan : 4W-0D-1L (14 buts pour, 7 contre).",
+      "ai_form_summary_en": "Cagliari: 1W-0D-4L (4 GF, 10 GA). AC Milan: 4W-0D-1L (14 GF, 7 GA).",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60% sur l'échantillon disponible.",
+        "AC Milan affiche une excellente forme offensive (14 buts en 5 matchs) avec un taux de BTTS de 80%.",
+        "Cagliari encaisse régulièrement (17 buts en 12 matchs)."
+      ],
+      "ai_risks": [
+        "Faible production offensive de Cagliari (0.67 but par match en moyenne, 4 buts sur ses 5 derniers matchs).",
+        "Cagliari a un taux BTTS récent limité à 40%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "yorkcity-vs-shrewsbu-2026-12-01",
+      "match": "York City vs Shrewsbury Town",
+      "home": "York City",
+      "away": "Shrewsbury Town",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "19:45",
+      "matchSemantic": "yorkcity-vs-shrewsbu-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/315.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/302.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 2.25,
+      "xgTotal": 3.25,
+      "formBTTS": 70,
+      "analysis": "York City : forme N-V-D-D-V (2V 1N 2D, 6 buts marqués / 8 encaissés sur 5) · Shrewsbury Town : forme D-V-D-N-V (2V 1N 2D, 10 buts marqués / 12 encaissés sur 5). Classement : York City 5e (24 pts), Shrewsbury Town 13e (21 pts). Stats empiriques (forme récente) : buts moy. 3.25, BTTS 70.0%, Over 2.5 70.0%. Affinage AI ensuite. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1,
+        "awayLambda": 2.25,
+        "xgTotal": 3.25
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "N-V-D-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 8,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 3,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-N-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 12,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Colchester United",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Walsall",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Rochdale",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Grimsby Town",
+          "venue": "A",
+          "score": "2-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Barnet",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Cheltenham Town",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Chesterfield",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Oldham Athletic",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Gillingham",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Rotherham United",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 24,
+        "played": 16,
+        "gf": 25,
+        "ga": 21
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 21,
+        "played": 16,
+        "gf": 20,
+        "ga": 27
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1,
+      "awayLambda": 2.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Shrewsbury Town enregistre un taux de 100% sur l'Over 2.5 et le BTTS lors de ses 5 derniers matchs.",
+      "ai_analysis": "Les derniers matchs de Shrewsbury Town se caractérisent par une forte animation offensive, atteignant 100% d'Over 2.5 et de BTTS sur ses 5 dernières sorties avec une moyenne de 2.25 buts. Couplé au taux empirique d'Over 2.5 de 70% pour York City, les statistiques soutiennent un scénario de match ouvert avec plus de 2.5 buts.",
+      "ai_analysis_en": "Shrewsbury Town's recent matches are characterized by high scoring, hitting 100% on both BTTS and Over 2.5 in their last 5 outings alongside a 2.25 goals average. Combined with York City's 70% empirical Over 2.5 rate, the conditions support an open match exceeding 2.5 goals.",
+      "ai_form_summary": "York : 2W-1D-2L, 6 buts pour, 8 contre (Over25 40%). Shrewsbury : 2W-1D-2L, 10 buts pour, 12 contre (Over25 100%).",
+      "ai_form_summary_en": "York: 2W-1D-2L, 6 GF, 8 GA (Over25 40%). Shrewsbury: 2W-1D-2L, 10 GF, 12 GA (Over25 100%).",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 à 70% pour York City",
+        "Shrewsbury Town affiche un taux de BTTS et d'Over 2.5 de 100% sur ses 5 derniers matchs",
+        "Moyenne de buts de 2.25 par match pour Shrewsbury sur l'échantillon"
+      ],
+      "ai_risks": [
+        "York City présente des taux récents plus faibles avec 40% de BTTS et d'Over 2.5 sur ses 5 derniers matchs",
+        "La moyenne de buts de York City reste modérée à 1.0 sur l'échantillon"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.7
+        }
+      ],
+      "over25Prob": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    },
+    {
+      "id": "leytonor-vs-peterbor-2026-12-01",
+      "match": "Leyton Orient vs Peterborough United",
+      "home": "Leyton Orient",
+      "away": "Peterborough United",
+      "league": "English League One",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "19:00",
+      "matchSemantic": "leytonor-vs-peterbor-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2.25,
+      "xgAway": 1.4,
+      "xgTotal": 3.65,
+      "formBTTS": 60,
+      "analysis": "Leyton Orient : forme V-V-V-D-D (3V 0N 2D, 10 buts marqués / 5 encaissés sur 5) · Peterborough United : forme D-V-D-N-D (1V 1N 3D, 5 buts marqués / 9 encaissés sur 5). Classement : Leyton Orient 11e (23 pts), Peterborough United 22e (13 pts). Stats empiriques (forme récente) : buts moy. 3.65, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 3.55 / 2: 3. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 2.25,
+        "awayLambda": 1.4,
+        "xgTotal": 3.65
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.55,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Stockport County",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "AFC Wimbledon",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Burton Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Reading",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Plymouth Argyle",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Luton Town",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bromley",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Huddersfield Town",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 23,
+        "played": 15,
+        "gf": 25,
+        "ga": 16
+      },
+      "standingsAway": {
+        "rank": 22,
+        "points": 13,
+        "played": 15,
+        "gf": 14,
+        "ga": 25
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 2.25,
+      "awayLambda": 1.4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Leyton Orient affiche 80% d'Over 2.5 sur ses 5 derniers matchs.",
+      "ai_analysis": "Leyton Orient montre de belles dispositions offensives à la maison, ce qui compense la forme plus timide de Peterborough. Les indicateurs statistiques soutiennent un scénario avec au moins trois buts inscrits.",
+      "ai_analysis_en": "Leyton Orient shows strong offensive capabilities at home, which compensates for Peterborough's more timid form. Statistical indicators support a scenario with at least three goals scored.",
+      "ai_form_summary": "Leyton Orient : 3V-0N-2D, 10 buts pour, 5 contre. Peterborough : 1V-1N-3D, 5 buts pour, 9 contre.",
+      "ai_form_summary_en": "Leyton Orient: 3W-0D-2L, 10 goals for, 5 against. Peterborough: 1W-1D-3L, 5 goals for, 9 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique à 60%.",
+        "Leyton Orient enregistre 80% d'Over 2.5 sur sa forme récente.",
+        "Moyenne offensive solide à domicile pour Leyton Orient (2.25 buts par match)."
+      ],
+      "ai_risks": [
+        "Peterborough United affiche un taux Over 2.5 plus faible à 40% sur ses 5 derniers matchs.",
+        "L'attaque extérieure de Peterborough est limitée à 1.4 but par match."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 62,
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.62
+        }
+      ],
+      "over25Prob": 0.62,
+      "prediction": "Oui",
+      "proba": 0.62,
+      "confidence": 62,
+      "status": "PENDING"
+    },
+    {
+      "id": "chesterf-vs-exeterci-2026-12-01",
+      "match": "Chesterfield vs Exeter City",
+      "home": "Chesterfield",
+      "away": "Exeter City",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "chesterf-vs-exeterci-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.33,
+      "xgAway": 0.75,
+      "xgTotal": 4.08,
+      "formBTTS": 60,
+      "analysis": "Chesterfield : forme V-V-V-D-V (4V 0N 1D, 14 buts marqués / 6 encaissés sur 5) · Exeter City : forme N-N-V-D-V (2V 2N 1D, 5 buts marqués / 4 encaissés sur 5). Classement : Chesterfield 3e (28 pts), Exeter City 8e (24 pts). Stats empiriques (forme récente) : buts moy. 4.08, BTTS 60.0%, Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.56 / N: 4.1 / 2: 5.5 · Over 2.5: 1.77. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 3.33,
+        "awayLambda": 0.75,
+        "xgTotal": 4.08
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.56,
+        "draw": 4.1,
+        "away": 5.5,
+        "over25": 1.77,
+        "under25": 1.91
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-N-V-D-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Swindon Town",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Shrewsbury Town",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Bristol Rovers",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Newport County",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Crewe Alexandra",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Crawley Town",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Oldham Athletic",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Cheltenham Town",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Salford City",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Fleetwood Town",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 3,
+        "points": 28,
+        "played": 17,
+        "gf": 32,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 8,
+        "points": 24,
+        "played": 17,
+        "gf": 13,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 3.33,
+      "awayLambda": 0.75,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Exeter City affiche une moyenne de seulement 0.75 buts à l'extérieur.",
+      "ai_analysis": "Bien que Chesterfield affiche de superbes statistiques à domicile avec une moyenne de 3.33 buts, les chiffres d'Exeter City à l'extérieur sont particulièrement fermés (0.75 buts par match, 40% d'Over 2.5). Cette opposition de style entre une attaque locale prolifique et un profil extérieur prudent incite à l'abstention.",
+      "ai_analysis_en": "Although Chesterfield shows superb home statistics with an average of 3.33 goals, Exeter City's away figures are particularly low-scoring (0.75 goals per match, 40% Over 2.5). This clash of styles between a prolific home attack and a cautious away profile encourages abstention.",
+      "ai_form_summary": "Chesterfield : 4V-0D-1L (14 buts pour, 6 contre). Exeter : 2W-2D-1L (5 buts pour, 4 contre).",
+      "ai_form_summary_en": "Chesterfield: 4W-0D-1L (14 GF, 6 GA). Exeter: 2W-2D-1L (5 GF, 4 GA).",
+      "ai_reasons": [
+        "Exeter City possède un taux Over 2.5 faible à 40%.",
+        "Moyenne de buts à l'extérieur d'Exeter limitée à 0.75 par match.",
+        "Taux empirique Over 2.5 de 50% qui ne se détache pas nettement."
+      ],
+      "ai_risks": [
+        "Chesterfield est très performant à domicile mais la faiblesse offensive d'Exeter crée une incertitude.",
+        "Les taux BTTS et Over 2.5 ne montrent pas de signal unanime et tranché."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "blackpoo-vs-lutontow-2026-12-01",
+      "match": "Blackpool vs Luton Town",
+      "home": "Blackpool",
+      "away": "Luton Town",
+      "league": "English League One",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "blackpoo-vs-lutontow-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
+      "tier": "GOLD",
+      "reliabilityScore": 84.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.25,
+      "xgAway": 1.5,
+      "xgTotal": 2.75,
+      "formBTTS": 70,
+      "analysis": "Blackpool : forme N-N-D-D-N (0V 3N 2D, 3 buts marqués / 5 encaissés sur 5) · Luton Town : forme N-V-N-V-V (3V 2N 0D, 10 buts marqués / 5 encaissés sur 5). Classement : Blackpool 20e (14 pts), Luton Town 4e (28 pts). Stats empiriques (forme récente) : buts moy. 2.75, BTTS 70.0%, Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.3 / N: 4.1 / 2: 1.69. Fiabilité 84.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1.25,
+        "awayLambda": 1.5,
+        "xgTotal": 2.75
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.3,
+        "draw": 4.1,
+        "away": 1.69,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-D-D-N",
+        "wins": 0,
+        "draws": 3,
+        "losses": 2,
+        "goalsFor": 3,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-N-V-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 5,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Stevenage",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Leicester City",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Wigan Athletic",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "AFC Wimbledon",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Sheffield Wednesday",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Oxford United",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Burton Albion",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Huddersfield Town",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Peterborough United",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Doncaster Rovers",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 20,
+        "points": 14,
+        "played": 16,
+        "gf": 19,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 28,
+        "played": 16,
+        "gf": 31,
+        "ga": 24
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1.25,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Blackpool n'a inscrit que 3 buts lors de ses 5 derniers matchs avec un taux Over 2.5 de seulement 20%.",
+      "ai_analysis": "Bien que Luton Town présente des statistiques offensives intéressantes et un taux de BTTS de 80% sur ses 5 derniers matchs, l'inefficacité offensive chronique de Blackpool (3 buts en 5 matchs, 20% d'Over 2.5) crée des signaux contradictoires. Le taux empirique global d'Over 2.5 reste bas à 40%. Par conséquent, la prudence l'emporte et nous choisissons de nous abstenir sur ce match.",
+      "ai_analysis_en": "Although Luton Town shows interesting offensive statistics and an 80% BTTS rate over their last 5 matches, Blackpool's chronic offensive inefficiency (3 goals in 5 games, 20% Over 2.5) creates mixed signals. The overall empirical Over 2.5 rate remains low at 40%. Therefore, caution prevails and we choose to abstain on this match.",
+      "ai_form_summary": "Blackpool : 0V-3D-2L, 3 buts pour, 5 buts contre, 20% Over 2.5. Luton Town : 3V-2D-0L, 10 buts pour, 5 buts contre, 60% Over 2.5.",
+      "ai_form_summary_en": "Blackpool: 0W-3D-2L, 3 goals for, 5 goals against, 20% Over 2.5. Luton Town: 3W-2D-0L, 10 goals for, 5 goals against, 60% Over 2.5.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 faible à 40% et taux Over 2.5 de Blackpool à 20% sur les 5 derniers matchs.",
+        "Faible production offensive récente de Blackpool avec seulement 3 buts inscrits en 5 matchs."
+      ],
+      "ai_risks": [
+        "Luton Town affiche un taux de BTTS élevé à 80% sur ses 5 derniers matchs.",
+        "Écart important au classement entre Luton (4e) et Blackpool (20e) pouvant influencer la physionomie du match."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain"
+    },
+    {
+      "id": "realsoci-vs-realmadr-2026-12-02",
+      "match": "Real Sociedad vs Real Madrid",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "league": "LaLiga",
+      "date": "2026-12-02",
+      "type": "Over 2.5",
+      "time": "18:00",
+      "matchSemantic": "realsoci-vs-realmadr-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.4,
+      "xgTotal": 3.9,
+      "formBTTS": 70,
+      "analysis": "Real Sociedad : forme D-V-D-V-V (3V 0N 2D, 11 buts marqués / 8 encaissés sur 5) · Real Madrid : forme V-V-V-V-V (5V 0N 0D, 14 buts marqués / 3 encaissés sur 5). Classement : Real Sociedad 5e (22 pts), Real Madrid 2e (33 pts). Stats empiriques (forme récente) : buts moy. 3.9, BTTS 70.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 6 / N: 5.25 / 2: 1.42. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.5,
+        "awayLambda": 2.4,
+        "xgTotal": 3.9
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 6,
+        "draw": 5.25,
+        "away": 1.42,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 14,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 1,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Sevilla",
+          "venue": "H",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Rayo Vallecano",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Athletic Club",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Levante",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Alavés",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Celta Vigo",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Valencia",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 22,
+        "played": 13,
+        "gf": 23,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 33,
+        "played": 13,
+        "gf": 33,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.5,
+      "awayLambda": 2.4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique atteint 0.9 pour cette confrontation de haut de tableau.",
+      "ai_analysis": "L'analyse des données de ce match entre la Real Sociedad et le Real Madrid met en évidence une tendance très nette vers les buts. Avec un taux empirique d'Over 2.5 de 0.9 et des visiteurs madrilènes affichant 100% de matchs au-dessus de cette ligne sur leurs cinq dernières sorties, les conditions statistiques sont réunies. De plus, la moyenne offensive du Real Madrid s'établit à 2.4 buts par match, renforçant l'attrait de cette option.",
+      "ai_analysis_en": "Analysis of the data for this match between Real Sociedad and Real Madrid highlights a very clear trend towards goals. With an empirical Over 2.5 rate of 0.9 and visiting Madrid boasting 100% of matches over this line in their last five outings, the statistical conditions are met. In addition, Real Madrid's attacking average stands at 2.4 goals per game, reinforcing the appeal of this option.",
+      "ai_form_summary": "Real Sociedad: 3V-0D-2D, 11 buts pour, 8 encaissés. Real Madrid: 5V-0D-0D, 14 buts pour, 3 encaissés.",
+      "ai_form_summary_en": "Real Sociedad: 3W-0D-2L, 11 goals for, 8 against. Real Madrid: 5W-0D-0L, 14 goals for, 3 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique global très élevé à 0.9.",
+        "Real Madrid affiche un taux Over 2.5 de 1.0 sur ses 5 derniers matchs.",
+        "Real Sociedad présente une moyenne de buts de 1.5 et Real Madrid de 2.4."
+      ],
+      "ai_risks": [
+        "La solidité défensive de Real Madrid (3 buts encaissés sur les 5 derniers matchs)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 76,
+          "proba": 0.76,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.76
+        }
+      ],
+      "over25Prob": 0.76,
+      "prediction": "Oui",
+      "proba": 0.76,
+      "confidence": 76,
+      "status": "PENDING"
+    },
+    {
+      "id": "dundee-vs-celtic-2026-12-02",
+      "match": "Dundee vs Celtic",
+      "home": "Dundee",
+      "away": "Celtic",
+      "league": "Scottish Premiership",
+      "date": "2026-12-02",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "dundee-vs-celtic-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      "tier": "GOLD",
+      "reliabilityScore": 82.5,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.67,
+      "xgAway": 1.25,
+      "xgTotal": 2.92,
+      "formBTTS": 60,
+      "analysis": "Dundee : forme D-D-D-D-V (1V 0N 4D, 5 buts marqués / 15 encaissés sur 5) · Celtic : forme D-V-V-D-N (2V 1N 2D, 8 buts marqués / 8 encaissés sur 5). Classement : Dundee 8e (17 pts), Celtic 2e (34 pts). Stats empiriques (forme récente) : buts moy. 2.92, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 7.5 / N: 5.5 / 2: 1.32. Fiabilité 82.5%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.67,
+        "awayLambda": 1.25,
+        "xgTotal": 2.92
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 7.5,
+        "draw": 5.5,
+        "away": 1.32,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-V",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 15,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-V-D-N",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 8,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Aberdeen",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Hibernian",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Heart of Midlothian",
+          "venue": "H",
+          "score": "0-8",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "St Johnstone",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Kilmarnock",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "St Mirren",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Kilmarnock",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Falkirk",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Dundee United",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 17,
+        "played": 15,
+        "gf": 19,
+        "ga": 27
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 34,
+        "played": 15,
+        "gf": 33,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.67,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Celtic possède la deuxième place avec 34 points et seulement 14 buts encaissés.",
+      "ai_analysis": "Bien que le taux BTTS empirique atteigne 60 %, l'écart de niveau entre Dundee et Celtic, combiné à la solidité défensive des visiteurs, ne permet pas de dégager un pronostic fiable sur le marché BTTS ou Over. L'abstention est recommandée.",
+      "ai_analysis_en": "Although the empirical BTTS rate reaches 60%, the gap in quality between Dundee and Celtic, combined with the visitors' defensive solidity, prevents a reliable prediction on the BTTS or Over market. Abstention is recommended.",
+      "ai_form_summary": "Dundee (1W-0D-4L) marque peu et encaisse beaucoup, face à un Celtic (2W-1D-2L) plus régulier.",
+      "ai_form_summary_en": "Dundee (1W-0D-4L) scores little and concedes often, facing a more consistent Celtic (2W-1D-2L).",
+      "ai_reasons": [
+        "Écart important au classement entre Dundee (8e) et Celtic (2e).",
+        "Taux BTTS empirique modéré à 60 % combiné à des cotes très déséquilibrées (Celtic à 1.32)."
+      ],
+      "ai_risks": [
+        "Probabilité de domination unilatérale de Celtic pouvant limiter les buts de Dundee.",
+        "Cote de Celtic très basse réduisant l'intérêt du pari."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain"
+    },
+    {
+      "id": "alhilal-vs-aldiriya-2026-12-03",
+      "match": "Al Hilal vs Al Diriyah",
+      "home": "Al Hilal",
+      "away": "Al Diriyah",
+      "league": "Saudi Pro League",
+      "date": "2026-12-03",
+      "type": "BTTS",
+      "time": "17:30",
+      "matchSemantic": "alhilal-vs-aldiriya-2026-12-03",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
+      "tier": "GOLD",
+      "reliabilityScore": 80,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 1,
+      "xgTotal": 2.5,
+      "formBTTS": 60,
+      "analysis": "Al Hilal : forme V-V-V-V-V (5V 0N 0D, 12 buts marqués / 5 encaissés sur 5) · Al Diriyah : forme N-D-D-V-N (1V 2N 2D, 5 buts marqués / 7 encaissés sur 5). Classement : Al Hilal 1e (33 pts), Al Diriyah 9e (16 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 60.0%, Over 2.5 50.0%. Affinage AI ensuite. Fiabilité 80%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 1.5,
+        "awayLambda": 1,
+        "xgTotal": 2.5
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-D-V-N",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 5,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Al Ettifaq",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Al Fateh",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Qadsiah",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-19",
+          "opponent": "Al Hazem",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Al Ittihad",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Al Faisaly",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Neom SC",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Ittihad",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Al Riyadh",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Al Taawoun",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 1,
+        "points": 33,
+        "played": 12,
+        "gf": 35,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 16,
+        "played": 13,
+        "gf": 12,
+        "ga": 15
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 1.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Al Diriyah affiche une moyenne de buts de 1.0 sur l'échantillon avec un taux d'Over 2.5 de 40%.",
+      "ai_analysis": "Malgré la domination d'Al Hilal en tête du classement, les statistiques de ce match présentent des signaux contradictoires entre le marché du BTTS (60%) et celui de l'Over 2.5 (50%). La faible moyenne offensive de l'équipe visiteuse et la solidité de l'arrière-garde locale incitent à la prudence. Par conséquent, il est préférable de s'abstenir sur cette rencontre.",
+      "ai_analysis_en": "Despite Al Hilal's dominance at the top of the standings, the match statistics show conflicting signals between the BTTS market (60%) and the Over 2.5 market (50%). The visitor's low offensive average and the local defense's solidity suggest caution. Therefore, it is wiser to abstain from this fixture.",
+      "ai_form_summary": "Al Hilal : 5V-0N-0D (12 buts marqués, 5 encaissés). Al Diriyah : 1V-2N-2D (5 buts marqués, 7 encaissés).",
+      "ai_form_summary_en": "Al Hilal: 5W-0D-0L (12 goals scored, 5 conceded). Al Diriyah: 1W-2D-2L (5 goals scored, 7 conceded).",
+      "ai_reasons": [
+        "Taux empirique d'Over 2.5 limité à 50%, insuffisant pour un pari sûr.",
+        "Al Hilal présente une défense très solide (5 buts encaissés en 5 matchs) limitant le profil ouvert du match.",
+        "L'équipe extérieure a une production offensive faible (1 but de moyenne)."
+      ],
+      "ai_risks": [
+        "Faible moyenne de buts pour Al Diriyah (1.0).",
+        "Indicateurs partagés entre un taux BTTS à 60% et un Over 2.5 à seulement 50%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "altaawou-vs-abha-2026-12-03",
+      "match": "Al Taawoun vs Abha",
+      "home": "Al Taawoun",
+      "away": "Abha",
+      "league": "Saudi Pro League",
+      "date": "2026-12-03",
+      "type": "BTTS",
+      "time": "14:45",
+      "matchSemantic": "altaawou-vs-abha-2026-12-03",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+      "tier": "SILVER",
+      "reliabilityScore": 72.5,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.33,
+      "xgAway": 0.5,
+      "xgTotal": 0.83,
+      "formBTTS": 60,
+      "analysis": "Al Taawoun : forme D-N-D-D-N (0V 2N 3D, 4 buts marqués / 8 encaissés sur 5) · Abha : forme D-N-D-D-D (0V 1N 4D, 2 buts marqués / 7 encaissés sur 5). Classement : Al Taawoun 17e (5 pts), Abha 18e (3 pts). Stats empiriques (forme récente) : buts moy. 0.83, BTTS 60.0%, Over 2.5 30.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.77 / N: 3.65 / 2: 4.1 · Over 2.5: 1.87. Fiabilité 72.5%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.3,
+        "homeLambda": 0.33,
+        "awayLambda": 0.5,
+        "xgTotal": 0.83
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.77,
+        "draw": 3.65,
+        "away": 4.1,
+        "over25": 1.87,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-D-D-N",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 4,
+        "goalsAgainst": 8,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-N-D-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 2,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.2,
+        "cleanSheets": 0,
+        "failedToScore": 3,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Al Ahli",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Al Ettifaq",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Al Riyadh",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Al Qadsiah",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Al Diriyah",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Al Shabab",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Al Ittihad",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Al Faisaly",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Neom SC",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-16",
+          "opponent": "Al Qadsiah",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 17,
+        "points": 5,
+        "played": 13,
+        "gf": 7,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 18,
+        "points": 3,
+        "played": 12,
+        "gf": 7,
+        "ga": 20
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.3,
+      "homeLambda": 0.33,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Al Taawoun et Abha occupent les deux dernières places du classement avec seulement 7 buts marqués chacun.",
+      "ai_analysis": "Bien que le taux de BTTS sur les 5 derniers matchs d'Al Taawoun atteigne 80%, les moyennes globales de buts (0.33 et 0.5) et le taux d'Over 2.5 de 30% signalent une inefficacité offensive chronique. La confrontation entre les deux pires attaques du championnat ne présente pas assez de garanties pour un pari serein.",
+      "ai_analysis_en": "Although Al Taawoun's last 5 matches show an 80% BTTS rate, overall low goal averages (0.33 and 0.5) and a 30% Over 2.5 rate point to chronic offensive inefficiency. The clash between the league's two worst attacks does not offer enough reliability for a confident bet.",
+      "ai_form_summary": "Al Taawoun (0W-2D-3L) et Abha (0W-1D-4L) traversent une période difficile offensivement.",
+      "ai_form_summary_en": "Al Taawoun (0W-2D-3L) and Abha (0W-1D-4L) are going through a difficult offensive period.",
+      "ai_reasons": [
+        "Moyennes de buts très faibles (0.33 pour Al Taawoun, 0.5 pour Abha)",
+        "Faible taux d'Over 2.5 empirique à 30%",
+        "Classement bas (17ème et 18ème) avec des attaques peu prolifiques"
+      ],
+      "ai_risks": [
+        "Al Taawoun a un taux de BTTS de 80% sur ses 5 derniers matchs malgré ses faibles moyennes globales"
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain"
+    },
+    {
+      "id": "alahli-vs-alfaisal-2026-12-04",
+      "match": "Al Ahli vs Al Faisaly",
+      "home": "Al Ahli",
+      "away": "Al Faisaly",
+      "league": "Saudi Pro League",
+      "date": "2026-12-04",
+      "type": "Over 2.5",
+      "time": "15:15",
+      "matchSemantic": "alahli-vs-alfaisal-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
+      "tier": "GOLD",
+      "reliabilityScore": 93.75,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.25,
+      "xgAway": 1,
+      "xgTotal": 4.25,
+      "formBTTS": 90,
+      "analysis": "Al Ahli : forme V-V-D-V-V (4V 0N 1D, 14 buts marqués / 11 encaissés sur 5) · Al Faisaly : forme N-D-V-D-N (1V 2N 2D, 7 buts marqués / 11 encaissés sur 5). Classement : Al Ahli 4e (27 pts), Al Faisaly 14e (11 pts). Stats empiriques (forme récente) : buts moy. 4.25, BTTS 90.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.26 / N: 6 / 2: 8.5. Fiabilité 93.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 3.25,
+        "awayLambda": 1,
+        "xgTotal": 4.25
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.26,
+        "draw": 6,
+        "away": 8.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-D-V-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 11,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-V-D-N",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Al Taawoun",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-20",
+          "opponent": "Al Nassr",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Al Shabab",
+          "venue": "A",
+          "score": "1-6",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Khaleej",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-19",
+          "opponent": "Al Fayha",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Al Diriyah",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Al Fayha",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Abha",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Nassr",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-19",
+          "opponent": "Al Shabab",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 27,
+        "played": 13,
+        "gf": 34,
+        "ga": 21
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 11,
+        "played": 13,
+        "gf": 15,
+        "ga": 26
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 3.25,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Al Ahli affiche un taux de 100% d'Over 2.5 et 34 buts marqués en 13 matchs.",
+      "ai_analysis": "Al Ahli est une machine à buts à domicile avec une moyenne de 3.25 réalisations par rencontre et un taux d'Over 2.5 de 100% sur ses 5 dernières sorties. Face à une équipe d'Al Faisaly qui encaisse 26 buts en 13 matchs, les conditions statistiques sont réunies pour voir au moins trois buts dans cette rencontre.",
+      "ai_analysis_en": "Al Ahli is a home scoring machine with an average of 3.25 goals per game and a 100% Over 2.5 rate over their last 5 outings. Facing an Al Faisaly side that has conceded 26 goals in 13 matches, statistical conditions point towards at least three goals in this fixture.",
+      "ai_form_summary": "Al Ahli (4W-0D-1L) brille offensivement, Al Faisaly (1W-2D-2L) est en difficulté défensive.",
+      "ai_form_summary_en": "Al Ahli (4W-0D-1L) shines offensively, Al Faisaly (1W-2D-2L) struggles defensively.",
+      "ai_reasons": [
+        "Taux d'Over 2.5 empirique exceptionnel de 90%",
+        "Taux d'Over 2.5 à 100% pour Al Ahli sur ses 5 derniers matchs",
+        "Moyenne de buts de 3.25 par match pour Al Ahli à domicile"
+      ],
+      "ai_risks": [
+        "Al Faisaly a une moyenne de buts à l'extérieur plus faible (1 but par match)"
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.78
+        }
+      ],
+      "over25Prob": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78
     }
   ],
   "fixtures": [
@@ -19356,6 +21426,2069 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
+      "status": "PENDING"
+    },
+    {
+      "id": "catanzar-vs-usavelli-2026-11-30",
+      "match": "Catanzaro vs US Avellino",
+      "home": "Catanzaro",
+      "away": "US Avellino",
+      "league": "Serie B",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "19:30",
+      "matchSemantic": "catanzar-vs-usavelli-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3257.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4055.png",
+      "tier": "GOLD",
+      "reliabilityScore": 84.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 1,
+      "xgTotal": 2.5,
+      "formBTTS": 70,
+      "analysis": "Catanzaro : forme V-V-D-N-N (2V 2N 1D, 8 buts marqués / 5 encaissés sur 5) · US Avellino : forme V-V-N-V-N (3V 2N 0D, 9 buts marqués / 3 encaissés sur 5). Classement : Catanzaro 17e (12 pts), US Avellino 5e (22 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 70.0%, Over 2.5 30.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.2 / 2: 2.75 · Over 2.5: 1.87. Fiabilité 84.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.3,
+        "homeLambda": 1.5,
+        "awayLambda": 1,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.2,
+        "away": 2.75,
+        "over25": 1.87,
+        "under25": 1.87
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-D-N-N",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 8,
+        "goalsAgainst": 5,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-N-V-N",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 9,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Juve Stabia",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Palermo",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Cesena",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Padova",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Benevento",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Cremonese",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Mantova",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Benevento",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Pisa",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Virtus Entella",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 17,
+        "points": 12,
+        "played": 13,
+        "gf": 17,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 5,
+        "points": 22,
+        "played": 13,
+        "gf": 21,
+        "ga": 12
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.3,
+      "homeLambda": 1.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "US Avellino présente un taux d'Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
+      "ai_analysis": "L'analyse des statistiques montre une contradiction nette entre le taux de BTTS empirique (70%) et le taux d'Over 2.5 (30%). US Avellino affiche une excellente solidité défensive récente (seulement 3 buts encaissés) couplée à un très faible taux d'Over de 20%. En raison de ces signaux contradictoires et de la règle stricte applicable, nous choisissons l'abstention.",
+      "ai_analysis_en": "Statistical analysis shows a clear contradiction between the empirical BTTS rate (70%) and the Over 2.5 rate (30%). US Avellino displays excellent recent defensive solidity (only 3 goals conceded) coupled with a very low Over rate of 20%. Due to these conflicting signals and strict rules, we choose to abstain.",
+      "ai_form_summary": "Catanzaro (2W-2D-1L) et US Avellino (3W-2D-0L) présentent des profils de matchs fermés.",
+      "ai_form_summary_en": "Catanzaro (2W-2D-1L) and US Avellino (3W-2D-0L) present low-scoring match profiles.",
+      "ai_reasons": [
+        "Taux empirique d'Over 2.5 très faible à 30%.",
+        "Taux d'Over 2.5 de US Avellino extrêmement bas à 20% sur la forme récente."
+      ],
+      "ai_risks": [
+        "Taux de BTTS empirique à 70% qui contredit le faible taux d'Over 2.5.",
+        "Faible moyenne de buts combinée pour US Avellino (1 but par match)."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "cagliari-vs-acmilan-2026-11-30",
+      "match": "Cagliari vs AC Milan",
+      "home": "Cagliari",
+      "away": "AC Milan",
+      "league": "Serie A",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "cagliari-vs-acmilan-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76.25,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.67,
+      "xgAway": 1.67,
+      "xgTotal": 2.34,
+      "formBTTS": 60,
+      "analysis": "Cagliari : forme D-V-D-D-D (1V 0N 4D, 4 buts marqués / 10 encaissés sur 5) · AC Milan : forme V-V-V-D-V (4V 0N 1D, 14 buts marqués / 7 encaissés sur 5). Classement : Cagliari 11e (16 pts), AC Milan 4e (27 pts). Stats empiriques (forme récente) : buts moy. 2.34, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.5 / N: 3.7 / 2: 1.67 · Over 2.5: 1.83. Fiabilité 76.25%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 0.67,
+        "awayLambda": 1.67,
+        "xgTotal": 2.34
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.5,
+        "draw": 3.7,
+        "away": 1.67,
+        "over25": 1.83,
+        "under25": 1.91
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-D-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 10,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Lazio",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "AS Roma",
+          "venue": "A",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Genoa",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Udinese",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 16,
+        "played": 12,
+        "gf": 10,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 27,
+        "played": 12,
+        "gf": 28,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 0.67,
+      "awayLambda": 1.67,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "AC Milan a inscrit 14 buts lors de ses 5 derniers matchs mais concède aussi 7 buts sur la même période.",
+      "ai_analysis": "La confrontation entre Cagliari et l'AC Milan offre un profil contrasté. Si l'AC Milan porte le match avec un taux de BTTS de 80% sur sa forme récente et une attaque prolifique, la faiblesse offensive de Cagliari constitue le principal risque pour valider ce marché.",
+      "ai_analysis_en": "The clash between Cagliari and AC Milan offers a contrasting profile. While AC Milan drives the match with an 80% BTTS rate on recent form and a prolific attack, Cagliari's offensive weakness represents the main risk to validating this market.",
+      "ai_form_summary": "Cagliari : 1W-0D-4L (4 buts pour, 10 contre). AC Milan : 4W-0D-1L (14 buts pour, 7 contre).",
+      "ai_form_summary_en": "Cagliari: 1W-0D-4L (4 GF, 10 GA). AC Milan: 4W-0D-1L (14 GF, 7 GA).",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60% sur l'échantillon disponible.",
+        "AC Milan affiche une excellente forme offensive (14 buts en 5 matchs) avec un taux de BTTS de 80%.",
+        "Cagliari encaisse régulièrement (17 buts en 12 matchs)."
+      ],
+      "ai_risks": [
+        "Faible production offensive de Cagliari (0.67 but par match en moyenne, 4 buts sur ses 5 derniers matchs).",
+        "Cagliari a un taux BTTS récent limité à 40%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "yorkcity-vs-shrewsbu-2026-12-01",
+      "match": "York City vs Shrewsbury Town",
+      "home": "York City",
+      "away": "Shrewsbury Town",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "19:45",
+      "matchSemantic": "yorkcity-vs-shrewsbu-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/315.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/302.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 2.25,
+      "xgTotal": 3.25,
+      "formBTTS": 70,
+      "analysis": "York City : forme N-V-D-D-V (2V 1N 2D, 6 buts marqués / 8 encaissés sur 5) · Shrewsbury Town : forme D-V-D-N-V (2V 1N 2D, 10 buts marqués / 12 encaissés sur 5). Classement : York City 5e (24 pts), Shrewsbury Town 13e (21 pts). Stats empiriques (forme récente) : buts moy. 3.25, BTTS 70.0%, Over 2.5 70.0%. Affinage AI ensuite. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1,
+        "awayLambda": 2.25,
+        "xgTotal": 3.25
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "N-V-D-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 8,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 3,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-N-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 12,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Colchester United",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Walsall",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Rochdale",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Grimsby Town",
+          "venue": "A",
+          "score": "2-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Barnet",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Cheltenham Town",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Chesterfield",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Oldham Athletic",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Gillingham",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Rotherham United",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 24,
+        "played": 16,
+        "gf": 25,
+        "ga": 21
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 21,
+        "played": 16,
+        "gf": 20,
+        "ga": 27
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1,
+      "awayLambda": 2.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Shrewsbury Town enregistre un taux de 100% sur l'Over 2.5 et le BTTS lors de ses 5 derniers matchs.",
+      "ai_analysis": "Les derniers matchs de Shrewsbury Town se caractérisent par une forte animation offensive, atteignant 100% d'Over 2.5 et de BTTS sur ses 5 dernières sorties avec une moyenne de 2.25 buts. Couplé au taux empirique d'Over 2.5 de 70% pour York City, les statistiques soutiennent un scénario de match ouvert avec plus de 2.5 buts.",
+      "ai_analysis_en": "Shrewsbury Town's recent matches are characterized by high scoring, hitting 100% on both BTTS and Over 2.5 in their last 5 outings alongside a 2.25 goals average. Combined with York City's 70% empirical Over 2.5 rate, the conditions support an open match exceeding 2.5 goals.",
+      "ai_form_summary": "York : 2W-1D-2L, 6 buts pour, 8 contre (Over25 40%). Shrewsbury : 2W-1D-2L, 10 buts pour, 12 contre (Over25 100%).",
+      "ai_form_summary_en": "York: 2W-1D-2L, 6 GF, 8 GA (Over25 40%). Shrewsbury: 2W-1D-2L, 10 GF, 12 GA (Over25 100%).",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 à 70% pour York City",
+        "Shrewsbury Town affiche un taux de BTTS et d'Over 2.5 de 100% sur ses 5 derniers matchs",
+        "Moyenne de buts de 2.25 par match pour Shrewsbury sur l'échantillon"
+      ],
+      "ai_risks": [
+        "York City présente des taux récents plus faibles avec 40% de BTTS et d'Over 2.5 sur ses 5 derniers matchs",
+        "La moyenne de buts de York City reste modérée à 1.0 sur l'échantillon"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.7
+        }
+      ],
+      "over25Prob": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    },
+    {
+      "id": "leytonor-vs-peterbor-2026-12-01",
+      "match": "Leyton Orient vs Peterborough United",
+      "home": "Leyton Orient",
+      "away": "Peterborough United",
+      "league": "English League One",
+      "date": "2026-12-01",
+      "type": "Over 2.5",
+      "time": "19:00",
+      "matchSemantic": "leytonor-vs-peterbor-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2.25,
+      "xgAway": 1.4,
+      "xgTotal": 3.65,
+      "formBTTS": 60,
+      "analysis": "Leyton Orient : forme V-V-V-D-D (3V 0N 2D, 10 buts marqués / 5 encaissés sur 5) · Peterborough United : forme D-V-D-N-D (1V 1N 3D, 5 buts marqués / 9 encaissés sur 5). Classement : Leyton Orient 11e (23 pts), Peterborough United 22e (13 pts). Stats empiriques (forme récente) : buts moy. 3.65, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 3.55 / 2: 3. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 2.25,
+        "awayLambda": 1.4,
+        "xgTotal": 3.65
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.55,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Stockport County",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "AFC Wimbledon",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Burton Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Reading",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Cambridge United",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Plymouth Argyle",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Luton Town",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bromley",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Huddersfield Town",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 23,
+        "played": 15,
+        "gf": 25,
+        "ga": 16
+      },
+      "standingsAway": {
+        "rank": 22,
+        "points": 13,
+        "played": 15,
+        "gf": 14,
+        "ga": 25
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 2.25,
+      "awayLambda": 1.4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Leyton Orient affiche 80% d'Over 2.5 sur ses 5 derniers matchs.",
+      "ai_analysis": "Leyton Orient montre de belles dispositions offensives à la maison, ce qui compense la forme plus timide de Peterborough. Les indicateurs statistiques soutiennent un scénario avec au moins trois buts inscrits.",
+      "ai_analysis_en": "Leyton Orient shows strong offensive capabilities at home, which compensates for Peterborough's more timid form. Statistical indicators support a scenario with at least three goals scored.",
+      "ai_form_summary": "Leyton Orient : 3V-0N-2D, 10 buts pour, 5 contre. Peterborough : 1V-1N-3D, 5 buts pour, 9 contre.",
+      "ai_form_summary_en": "Leyton Orient: 3W-0D-2L, 10 goals for, 5 against. Peterborough: 1W-1D-3L, 5 goals for, 9 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique à 60%.",
+        "Leyton Orient enregistre 80% d'Over 2.5 sur sa forme récente.",
+        "Moyenne offensive solide à domicile pour Leyton Orient (2.25 buts par match)."
+      ],
+      "ai_risks": [
+        "Peterborough United affiche un taux Over 2.5 plus faible à 40% sur ses 5 derniers matchs.",
+        "L'attaque extérieure de Peterborough est limitée à 1.4 but par match."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 62,
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.62
+        }
+      ],
+      "over25Prob": 0.62,
+      "prediction": "Oui",
+      "proba": 0.62,
+      "confidence": 62,
+      "status": "PENDING"
+    },
+    {
+      "id": "chesterf-vs-exeterci-2026-12-01",
+      "match": "Chesterfield vs Exeter City",
+      "home": "Chesterfield",
+      "away": "Exeter City",
+      "league": "English League Two",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "chesterf-vs-exeterci-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.33,
+      "xgAway": 0.75,
+      "xgTotal": 4.08,
+      "formBTTS": 60,
+      "analysis": "Chesterfield : forme V-V-V-D-V (4V 0N 1D, 14 buts marqués / 6 encaissés sur 5) · Exeter City : forme N-N-V-D-V (2V 2N 1D, 5 buts marqués / 4 encaissés sur 5). Classement : Chesterfield 3e (28 pts), Exeter City 8e (24 pts). Stats empiriques (forme récente) : buts moy. 4.08, BTTS 60.0%, Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.56 / N: 4.1 / 2: 5.5 · Over 2.5: 1.77. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 3.33,
+        "awayLambda": 0.75,
+        "xgTotal": 4.08
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.56,
+        "draw": 4.1,
+        "away": 5.5,
+        "over25": 1.77,
+        "under25": 1.91
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-N-V-D-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Swindon Town",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Shrewsbury Town",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Bristol Rovers",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Newport County",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Crewe Alexandra",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Crawley Town",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Oldham Athletic",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Cheltenham Town",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Salford City",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Fleetwood Town",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 3,
+        "points": 28,
+        "played": 17,
+        "gf": 32,
+        "ga": 22
+      },
+      "standingsAway": {
+        "rank": 8,
+        "points": 24,
+        "played": 17,
+        "gf": 13,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 3.33,
+      "awayLambda": 0.75,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Exeter City affiche une moyenne de seulement 0.75 buts à l'extérieur.",
+      "ai_analysis": "Bien que Chesterfield affiche de superbes statistiques à domicile avec une moyenne de 3.33 buts, les chiffres d'Exeter City à l'extérieur sont particulièrement fermés (0.75 buts par match, 40% d'Over 2.5). Cette opposition de style entre une attaque locale prolifique et un profil extérieur prudent incite à l'abstention.",
+      "ai_analysis_en": "Although Chesterfield shows superb home statistics with an average of 3.33 goals, Exeter City's away figures are particularly low-scoring (0.75 goals per match, 40% Over 2.5). This clash of styles between a prolific home attack and a cautious away profile encourages abstention.",
+      "ai_form_summary": "Chesterfield : 4V-0D-1L (14 buts pour, 6 contre). Exeter : 2W-2D-1L (5 buts pour, 4 contre).",
+      "ai_form_summary_en": "Chesterfield: 4W-0D-1L (14 GF, 6 GA). Exeter: 2W-2D-1L (5 GF, 4 GA).",
+      "ai_reasons": [
+        "Exeter City possède un taux Over 2.5 faible à 40%.",
+        "Moyenne de buts à l'extérieur d'Exeter limitée à 0.75 par match.",
+        "Taux empirique Over 2.5 de 50% qui ne se détache pas nettement."
+      ],
+      "ai_risks": [
+        "Chesterfield est très performant à domicile mais la faiblesse offensive d'Exeter crée une incertitude.",
+        "Les taux BTTS et Over 2.5 ne montrent pas de signal unanime et tranché."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "blackpoo-vs-lutontow-2026-12-01",
+      "match": "Blackpool vs Luton Town",
+      "home": "Blackpool",
+      "away": "Luton Town",
+      "league": "English League One",
+      "date": "2026-12-01",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "blackpoo-vs-lutontow-2026-12-01",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
+      "tier": "GOLD",
+      "reliabilityScore": 84.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.25,
+      "xgAway": 1.5,
+      "xgTotal": 2.75,
+      "formBTTS": 70,
+      "analysis": "Blackpool : forme N-N-D-D-N (0V 3N 2D, 3 buts marqués / 5 encaissés sur 5) · Luton Town : forme N-V-N-V-V (3V 2N 0D, 10 buts marqués / 5 encaissés sur 5). Classement : Blackpool 20e (14 pts), Luton Town 4e (28 pts). Stats empiriques (forme récente) : buts moy. 2.75, BTTS 70.0%, Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.3 / N: 4.1 / 2: 1.69. Fiabilité 84.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1.25,
+        "awayLambda": 1.5,
+        "xgTotal": 2.75
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.3,
+        "draw": 4.1,
+        "away": 1.69,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-D-D-N",
+        "wins": 0,
+        "draws": 3,
+        "losses": 2,
+        "goalsFor": 3,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-N-V-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 5,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Stevenage",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Leicester City",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Wigan Athletic",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "AFC Wimbledon",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Sheffield Wednesday",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Oxford United",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Burton Albion",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Huddersfield Town",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Peterborough United",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Doncaster Rovers",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 20,
+        "points": 14,
+        "played": 16,
+        "gf": 19,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 28,
+        "played": 16,
+        "gf": 31,
+        "ga": 24
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1.25,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Blackpool n'a inscrit que 3 buts lors de ses 5 derniers matchs avec un taux Over 2.5 de seulement 20%.",
+      "ai_analysis": "Bien que Luton Town présente des statistiques offensives intéressantes et un taux de BTTS de 80% sur ses 5 derniers matchs, l'inefficacité offensive chronique de Blackpool (3 buts en 5 matchs, 20% d'Over 2.5) crée des signaux contradictoires. Le taux empirique global d'Over 2.5 reste bas à 40%. Par conséquent, la prudence l'emporte et nous choisissons de nous abstenir sur ce match.",
+      "ai_analysis_en": "Although Luton Town shows interesting offensive statistics and an 80% BTTS rate over their last 5 matches, Blackpool's chronic offensive inefficiency (3 goals in 5 games, 20% Over 2.5) creates mixed signals. The overall empirical Over 2.5 rate remains low at 40%. Therefore, caution prevails and we choose to abstain on this match.",
+      "ai_form_summary": "Blackpool : 0V-3D-2L, 3 buts pour, 5 buts contre, 20% Over 2.5. Luton Town : 3V-2D-0L, 10 buts pour, 5 buts contre, 60% Over 2.5.",
+      "ai_form_summary_en": "Blackpool: 0W-3D-2L, 3 goals for, 5 goals against, 20% Over 2.5. Luton Town: 3W-2D-0L, 10 goals for, 5 goals against, 60% Over 2.5.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 faible à 40% et taux Over 2.5 de Blackpool à 20% sur les 5 derniers matchs.",
+        "Faible production offensive récente de Blackpool avec seulement 3 buts inscrits en 5 matchs."
+      ],
+      "ai_risks": [
+        "Luton Town affiche un taux de BTTS élevé à 80% sur ses 5 derniers matchs.",
+        "Écart important au classement entre Luton (4e) et Blackpool (20e) pouvant influencer la physionomie du match."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "realsoci-vs-realmadr-2026-12-02",
+      "match": "Real Sociedad vs Real Madrid",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "league": "LaLiga",
+      "date": "2026-12-02",
+      "type": "Over 2.5",
+      "time": "18:00",
+      "matchSemantic": "realsoci-vs-realmadr-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.4,
+      "xgTotal": 3.9,
+      "formBTTS": 70,
+      "analysis": "Real Sociedad : forme D-V-D-V-V (3V 0N 2D, 11 buts marqués / 8 encaissés sur 5) · Real Madrid : forme V-V-V-V-V (5V 0N 0D, 14 buts marqués / 3 encaissés sur 5). Classement : Real Sociedad 5e (22 pts), Real Madrid 2e (33 pts). Stats empiriques (forme récente) : buts moy. 3.9, BTTS 70.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 6 / N: 5.25 / 2: 1.42. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.5,
+        "awayLambda": 2.4,
+        "xgTotal": 3.9
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 6,
+        "draw": 5.25,
+        "away": 1.42,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 14,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 1,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Sevilla",
+          "venue": "H",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Rayo Vallecano",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Athletic Club",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Levante",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Alavés",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Celta Vigo",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Valencia",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Racing Santander",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 22,
+        "played": 13,
+        "gf": 23,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 33,
+        "played": 13,
+        "gf": 33,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.5,
+      "awayLambda": 2.4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique atteint 0.9 pour cette confrontation de haut de tableau.",
+      "ai_analysis": "L'analyse des données de ce match entre la Real Sociedad et le Real Madrid met en évidence une tendance très nette vers les buts. Avec un taux empirique d'Over 2.5 de 0.9 et des visiteurs madrilènes affichant 100% de matchs au-dessus de cette ligne sur leurs cinq dernières sorties, les conditions statistiques sont réunies. De plus, la moyenne offensive du Real Madrid s'établit à 2.4 buts par match, renforçant l'attrait de cette option.",
+      "ai_analysis_en": "Analysis of the data for this match between Real Sociedad and Real Madrid highlights a very clear trend towards goals. With an empirical Over 2.5 rate of 0.9 and visiting Madrid boasting 100% of matches over this line in their last five outings, the statistical conditions are met. In addition, Real Madrid's attacking average stands at 2.4 goals per game, reinforcing the appeal of this option.",
+      "ai_form_summary": "Real Sociedad: 3V-0D-2D, 11 buts pour, 8 encaissés. Real Madrid: 5V-0D-0D, 14 buts pour, 3 encaissés.",
+      "ai_form_summary_en": "Real Sociedad: 3W-0D-2L, 11 goals for, 8 against. Real Madrid: 5W-0D-0L, 14 goals for, 3 against.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique global très élevé à 0.9.",
+        "Real Madrid affiche un taux Over 2.5 de 1.0 sur ses 5 derniers matchs.",
+        "Real Sociedad présente une moyenne de buts de 1.5 et Real Madrid de 2.4."
+      ],
+      "ai_risks": [
+        "La solidité défensive de Real Madrid (3 buts encaissés sur les 5 derniers matchs)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 76,
+          "proba": 0.76,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.76
+        }
+      ],
+      "over25Prob": 0.76,
+      "prediction": "Oui",
+      "proba": 0.76,
+      "confidence": 76,
+      "status": "PENDING"
+    },
+    {
+      "id": "dundee-vs-celtic-2026-12-02",
+      "match": "Dundee vs Celtic",
+      "home": "Dundee",
+      "away": "Celtic",
+      "league": "Scottish Premiership",
+      "date": "2026-12-02",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "dundee-vs-celtic-2026-12-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      "tier": "GOLD",
+      "reliabilityScore": 82.5,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.67,
+      "xgAway": 1.25,
+      "xgTotal": 2.92,
+      "formBTTS": 60,
+      "analysis": "Dundee : forme D-D-D-D-V (1V 0N 4D, 5 buts marqués / 15 encaissés sur 5) · Celtic : forme D-V-V-D-N (2V 1N 2D, 8 buts marqués / 8 encaissés sur 5). Classement : Dundee 8e (17 pts), Celtic 2e (34 pts). Stats empiriques (forme récente) : buts moy. 2.92, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 7.5 / N: 5.5 / 2: 1.32. Fiabilité 82.5%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.67,
+        "awayLambda": 1.25,
+        "xgTotal": 2.92
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 7.5,
+        "draw": 5.5,
+        "away": 1.32,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-V",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 15,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-V-D-N",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 8,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Aberdeen",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Hibernian",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Heart of Midlothian",
+          "venue": "H",
+          "score": "0-8",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "St Johnstone",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Kilmarnock",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Heart of Midlothian",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "St Mirren",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Kilmarnock",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Falkirk",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Dundee United",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 17,
+        "played": 15,
+        "gf": 19,
+        "ga": 27
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 34,
+        "played": 15,
+        "gf": 33,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.67,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Celtic possède la deuxième place avec 34 points et seulement 14 buts encaissés.",
+      "ai_analysis": "Bien que le taux BTTS empirique atteigne 60 %, l'écart de niveau entre Dundee et Celtic, combiné à la solidité défensive des visiteurs, ne permet pas de dégager un pronostic fiable sur le marché BTTS ou Over. L'abstention est recommandée.",
+      "ai_analysis_en": "Although the empirical BTTS rate reaches 60%, the gap in quality between Dundee and Celtic, combined with the visitors' defensive solidity, prevents a reliable prediction on the BTTS or Over market. Abstention is recommended.",
+      "ai_form_summary": "Dundee (1W-0D-4L) marque peu et encaisse beaucoup, face à un Celtic (2W-1D-2L) plus régulier.",
+      "ai_form_summary_en": "Dundee (1W-0D-4L) scores little and concedes often, facing a more consistent Celtic (2W-1D-2L).",
+      "ai_reasons": [
+        "Écart important au classement entre Dundee (8e) et Celtic (2e).",
+        "Taux BTTS empirique modéré à 60 % combiné à des cotes très déséquilibrées (Celtic à 1.32)."
+      ],
+      "ai_risks": [
+        "Probabilité de domination unilatérale de Celtic pouvant limiter les buts de Dundee.",
+        "Cote de Celtic très basse réduisant l'intérêt du pari."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "alhilal-vs-aldiriya-2026-12-03",
+      "match": "Al Hilal vs Al Diriyah",
+      "home": "Al Hilal",
+      "away": "Al Diriyah",
+      "league": "Saudi Pro League",
+      "date": "2026-12-03",
+      "type": "BTTS",
+      "time": "17:30",
+      "matchSemantic": "alhilal-vs-aldiriya-2026-12-03",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
+      "tier": "GOLD",
+      "reliabilityScore": 80,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 1,
+      "xgTotal": 2.5,
+      "formBTTS": 60,
+      "analysis": "Al Hilal : forme V-V-V-V-V (5V 0N 0D, 12 buts marqués / 5 encaissés sur 5) · Al Diriyah : forme N-D-D-V-N (1V 2N 2D, 5 buts marqués / 7 encaissés sur 5). Classement : Al Hilal 1e (33 pts), Al Diriyah 9e (16 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 60.0%, Over 2.5 50.0%. Affinage AI ensuite. Fiabilité 80%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 1.5,
+        "awayLambda": 1,
+        "xgTotal": 2.5
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-D-V-N",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 5,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Al Ettifaq",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Al Fateh",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Qadsiah",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-19",
+          "opponent": "Al Hazem",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Al Ittihad",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Al Faisaly",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Neom SC",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Ittihad",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Al Riyadh",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Al Taawoun",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 1,
+        "points": 33,
+        "played": 12,
+        "gf": 35,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 16,
+        "played": 13,
+        "gf": 12,
+        "ga": 15
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 1.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Al Diriyah affiche une moyenne de buts de 1.0 sur l'échantillon avec un taux d'Over 2.5 de 40%.",
+      "ai_analysis": "Malgré la domination d'Al Hilal en tête du classement, les statistiques de ce match présentent des signaux contradictoires entre le marché du BTTS (60%) et celui de l'Over 2.5 (50%). La faible moyenne offensive de l'équipe visiteuse et la solidité de l'arrière-garde locale incitent à la prudence. Par conséquent, il est préférable de s'abstenir sur cette rencontre.",
+      "ai_analysis_en": "Despite Al Hilal's dominance at the top of the standings, the match statistics show conflicting signals between the BTTS market (60%) and the Over 2.5 market (50%). The visitor's low offensive average and the local defense's solidity suggest caution. Therefore, it is wiser to abstain from this fixture.",
+      "ai_form_summary": "Al Hilal : 5V-0N-0D (12 buts marqués, 5 encaissés). Al Diriyah : 1V-2N-2D (5 buts marqués, 7 encaissés).",
+      "ai_form_summary_en": "Al Hilal: 5W-0D-0L (12 goals scored, 5 conceded). Al Diriyah: 1W-2D-2L (5 goals scored, 7 conceded).",
+      "ai_reasons": [
+        "Taux empirique d'Over 2.5 limité à 50%, insuffisant pour un pari sûr.",
+        "Al Hilal présente une défense très solide (5 buts encaissés en 5 matchs) limitant le profil ouvert du match.",
+        "L'équipe extérieure a une production offensive faible (1 but de moyenne)."
+      ],
+      "ai_risks": [
+        "Faible moyenne de buts pour Al Diriyah (1.0).",
+        "Indicateurs partagés entre un taux BTTS à 60% et un Over 2.5 à seulement 50%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "altaawou-vs-abha-2026-12-03",
+      "match": "Al Taawoun vs Abha",
+      "home": "Al Taawoun",
+      "away": "Abha",
+      "league": "Saudi Pro League",
+      "date": "2026-12-03",
+      "type": "BTTS",
+      "time": "14:45",
+      "matchSemantic": "altaawou-vs-abha-2026-12-03",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+      "tier": "SILVER",
+      "reliabilityScore": 72.5,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.33,
+      "xgAway": 0.5,
+      "xgTotal": 0.83,
+      "formBTTS": 60,
+      "analysis": "Al Taawoun : forme D-N-D-D-N (0V 2N 3D, 4 buts marqués / 8 encaissés sur 5) · Abha : forme D-N-D-D-D (0V 1N 4D, 2 buts marqués / 7 encaissés sur 5). Classement : Al Taawoun 17e (5 pts), Abha 18e (3 pts). Stats empiriques (forme récente) : buts moy. 0.83, BTTS 60.0%, Over 2.5 30.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.77 / N: 3.65 / 2: 4.1 · Over 2.5: 1.87. Fiabilité 72.5%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.3,
+        "homeLambda": 0.33,
+        "awayLambda": 0.5,
+        "xgTotal": 0.83
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.77,
+        "draw": 3.65,
+        "away": 4.1,
+        "over25": 1.87,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-D-D-N",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 4,
+        "goalsAgainst": 8,
+        "bttsRate": 0.8,
+        "over25Rate": 0.4,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-N-D-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 2,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.2,
+        "cleanSheets": 0,
+        "failedToScore": 3,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Al Ahli",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Al Ettifaq",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Al Riyadh",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Al Qadsiah",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-17",
+          "opponent": "Al Diriyah",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Al Shabab",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Al Ittihad",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Al Faisaly",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Neom SC",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-16",
+          "opponent": "Al Qadsiah",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 17,
+        "points": 5,
+        "played": 13,
+        "gf": 7,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 18,
+        "points": 3,
+        "played": 12,
+        "gf": 7,
+        "ga": 20
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.3,
+      "homeLambda": 0.33,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Al Taawoun et Abha occupent les deux dernières places du classement avec seulement 7 buts marqués chacun.",
+      "ai_analysis": "Bien que le taux de BTTS sur les 5 derniers matchs d'Al Taawoun atteigne 80%, les moyennes globales de buts (0.33 et 0.5) et le taux d'Over 2.5 de 30% signalent une inefficacité offensive chronique. La confrontation entre les deux pires attaques du championnat ne présente pas assez de garanties pour un pari serein.",
+      "ai_analysis_en": "Although Al Taawoun's last 5 matches show an 80% BTTS rate, overall low goal averages (0.33 and 0.5) and a 30% Over 2.5 rate point to chronic offensive inefficiency. The clash between the league's two worst attacks does not offer enough reliability for a confident bet.",
+      "ai_form_summary": "Al Taawoun (0W-2D-3L) et Abha (0W-1D-4L) traversent une période difficile offensivement.",
+      "ai_form_summary_en": "Al Taawoun (0W-2D-3L) and Abha (0W-1D-4L) are going through a difficult offensive period.",
+      "ai_reasons": [
+        "Moyennes de buts très faibles (0.33 pour Al Taawoun, 0.5 pour Abha)",
+        "Faible taux d'Over 2.5 empirique à 30%",
+        "Classement bas (17ème et 18ème) avec des attaques peu prolifiques"
+      ],
+      "ai_risks": [
+        "Al Taawoun a un taux de BTTS de 80% sur ses 5 derniers matchs malgré ses faibles moyennes globales"
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "alahli-vs-alfaisal-2026-12-04",
+      "match": "Al Ahli vs Al Faisaly",
+      "home": "Al Ahli",
+      "away": "Al Faisaly",
+      "league": "Saudi Pro League",
+      "date": "2026-12-04",
+      "type": "Over 2.5",
+      "time": "15:15",
+      "matchSemantic": "alahli-vs-alfaisal-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
+      "tier": "GOLD",
+      "reliabilityScore": 93.75,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.25,
+      "xgAway": 1,
+      "xgTotal": 4.25,
+      "formBTTS": 90,
+      "analysis": "Al Ahli : forme V-V-D-V-V (4V 0N 1D, 14 buts marqués / 11 encaissés sur 5) · Al Faisaly : forme N-D-V-D-N (1V 2N 2D, 7 buts marqués / 11 encaissés sur 5). Classement : Al Ahli 4e (27 pts), Al Faisaly 14e (11 pts). Stats empiriques (forme récente) : buts moy. 4.25, BTTS 90.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.26 / N: 6 / 2: 8.5. Fiabilité 93.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 3.25,
+        "awayLambda": 1,
+        "xgTotal": 4.25
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.26,
+        "draw": 6,
+        "away": 8.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-D-V-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 11,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-V-D-N",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Al Taawoun",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-20",
+          "opponent": "Al Nassr",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Al Shabab",
+          "venue": "A",
+          "score": "1-6",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Khaleej",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-19",
+          "opponent": "Al Fayha",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Al Diriyah",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Al Fayha",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "Abha",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "Al Nassr",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-19",
+          "opponent": "Al Shabab",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 27,
+        "played": 13,
+        "gf": 34,
+        "ga": 21
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 11,
+        "played": 13,
+        "gf": 15,
+        "ga": 26
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 3.25,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Al Ahli affiche un taux de 100% d'Over 2.5 et 34 buts marqués en 13 matchs.",
+      "ai_analysis": "Al Ahli est une machine à buts à domicile avec une moyenne de 3.25 réalisations par rencontre et un taux d'Over 2.5 de 100% sur ses 5 dernières sorties. Face à une équipe d'Al Faisaly qui encaisse 26 buts en 13 matchs, les conditions statistiques sont réunies pour voir au moins trois buts dans cette rencontre.",
+      "ai_analysis_en": "Al Ahli is a home scoring machine with an average of 3.25 goals per game and a 100% Over 2.5 rate over their last 5 outings. Facing an Al Faisaly side that has conceded 26 goals in 13 matches, statistical conditions point towards at least three goals in this fixture.",
+      "ai_form_summary": "Al Ahli (4W-0D-1L) brille offensivement, Al Faisaly (1W-2D-2L) est en difficulté défensive.",
+      "ai_form_summary_en": "Al Ahli (4W-0D-1L) shines offensively, Al Faisaly (1W-2D-2L) struggles defensively.",
+      "ai_reasons": [
+        "Taux d'Over 2.5 empirique exceptionnel de 90%",
+        "Taux d'Over 2.5 à 100% pour Al Ahli sur ses 5 derniers matchs",
+        "Moyenne de buts de 3.25 par match pour Al Ahli à domicile"
+      ],
+      "ai_risks": [
+        "Al Faisaly a une moyenne de buts à l'extérieur plus faible (1 but par match)"
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.78
+        }
+      ],
+      "over25Prob": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78,
       "status": "PENDING"
     }
   ],
