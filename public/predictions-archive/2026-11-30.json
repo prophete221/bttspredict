@@ -9993,7 +9993,8 @@
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "abstain",
+      "status": "PENDING"
     },
     {
       "id": "realsoci-vs-realmadr-2026-12-02",
@@ -10370,7 +10371,8 @@
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "abstain",
+      "status": "PENDING"
     },
     {
       "id": "alhilal-vs-aldiriya-2026-12-03",
@@ -10727,7 +10729,8 @@
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "abstain",
+      "status": "PENDING"
     },
     {
       "id": "alahli-vs-alfaisal-2026-12-04",
@@ -10922,7 +10925,762 @@
       "over25Prob": 0.78,
       "prediction": "Oui",
       "proba": 0.78,
-      "confidence": 78
+      "confidence": 78,
+      "status": "PENDING"
+    },
+    {
+      "id": "cagliari-vs-acmilan-2026-11-30",
+      "match": "Cagliari vs AC Milan",
+      "home": "Cagliari",
+      "away": "AC Milan",
+      "league": "Serie A",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "cagliari-vs-acmilan-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76.25,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.67,
+      "xgAway": 1.67,
+      "xgTotal": 2.34,
+      "formBTTS": 60,
+      "analysis": "Cagliari : forme D-V-D-D-D (1V 0N 4D, 4 buts marqués / 10 encaissés sur 5) · AC Milan : forme V-V-V-D-V (4V 0N 1D, 14 buts marqués / 7 encaissés sur 5). Classement : Cagliari 10e (16 pts), AC Milan 5e (27 pts). Stats empiriques (forme récente) : buts moy. 2.34, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.4 / N: 3.55 / 2: 1.74 · Over 2.5: 1.83. Fiabilité 76.25%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 0.67,
+        "awayLambda": 1.67,
+        "xgTotal": 2.34
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.4,
+        "draw": 3.55,
+        "away": 1.74,
+        "over25": 1.83,
+        "under25": 1.95
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-D-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 10,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Lazio",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "AS Roma",
+          "venue": "A",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Genoa",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Udinese",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 10,
+        "points": 16,
+        "played": 12,
+        "gf": 10,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 5,
+        "points": 27,
+        "played": 12,
+        "gf": 28,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 0.67,
+      "awayLambda": 1.67,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Cagliari a inscrit seulement 4 buts lors de ses 5 derniers matchs.",
+      "ai_analysis": "L'analyse des statistiques montre une divergence entre la forte dynamique offensive de l'AC Milan et la faiblesse offensive de Cagliari à domicile (moyenne de 0.67). Les taux empiriques ne fournissent pas de garantie suffisante pour positionner un pari fiable.",
+      "ai_analysis_en": "Statistical analysis shows a divergence between AC Milan's strong offensive momentum and Cagliari's low home scoring average of 0.67. Empirical rates do not provide enough certainty for a reliable bet.",
+      "ai_form_summary": "Cagliari: 1V-0D-4N, 4 buts pour, 10 buts contre (BTTS 40%). AC Milan: 4V-0D-1N, 14 buts pour, 7 buts contre (BTTS 80%).",
+      "ai_form_summary_en": "Cagliari: 1W-0D-4L, 4 goals for, 10 goals against (BTTS 40%). AC Milan: 4W-0D-1L, 14 goals for, 7 goals against (BTTS 80%).",
+      "ai_reasons": [
+        "Cagliari affiche une moyenne de buts faible à domicile (0.67).",
+        "Le taux BTTS empirique global est modéré à 60%."
+      ],
+      "ai_risks": [
+        "AC Milan présente une forme offensive solide avec 14 buts inscrits et un taux BTTS de 80%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain"
+    },
+    {
+      "id": "benfica-vs-fcfamali-2026-11-30",
+      "match": "Benfica vs FC Famalicao",
+      "home": "Benfica",
+      "away": "FC Famalicao",
+      "league": "Liga Portugal",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "20:15",
+      "matchSemantic": "benfica-vs-fcfamali-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76.25,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 2.5,
+      "xgTotal": 4.5,
+      "formBTTS": 40,
+      "analysis": "Benfica : forme V-V-V-V-D (4V 0N 1D, 9 buts marqués / 6 encaissés sur 5) · FC Famalicao : forme V-D-V-D-V (3V 0N 2D, 10 buts marqués / 7 encaissés sur 5). Classement : Benfica 2e (28 pts), FC Famalicao 11e (13 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 40.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.17 / N: 8 / 2: 14. Fiabilité 76.25%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.4,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 2,
+        "awayLambda": 2.5,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.17,
+        "draw": 8,
+        "away": 14,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-V-D",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 9,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-D-V-D-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 0.2,
+        "over25Rate": 0.8,
+        "cleanSheets": 3,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-08",
+          "opponent": "Estrela",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-26",
+          "opponent": "Santa Clara",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-11",
+          "opponent": "Vitória de Guimaraes",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-20",
+          "opponent": "FC Porto",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-06",
+          "opponent": "Arouca",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Braga",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Rio Ave",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-12",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "C.D. Nacional",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 2,
+        "points": 28,
+        "played": 11,
+        "gf": 30,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 11,
+        "points": 13,
+        "played": 11,
+        "gf": 15,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.4,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 2,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Le taux BTTS de l'équipe visiteuse FC Famalicao est de seulement 20% sur ses derniers matchs.",
+      "ai_analysis": "Bien que le taux Over 2.5 empirique atteigne 70%, le taux BTTS empirique reste bas à 40% et l'indicateur formBTTS est également de 40. Cette contradiction entre le marché des buts totaux et les deux équipes marquent justifie une abstention.",
+      "ai_analysis_en": "Although the empirical Over 2.5 rate reaches 70%, the empirical BTTS rate remains low at 40% and formBTTS is also 40%. This contradiction between total goals and both teams scoring warrants abstention.",
+      "ai_form_summary": "Benfica: 4V-0D-1N, 9 buts pour, 6 buts contre (BTTS 60%). FC Famalicao: 3V-0D-2N, 10 buts pour, 7 buts contre (BTTS 20%).",
+      "ai_form_summary_en": "Benfica: 4W-0D-1L, 9 goals for, 6 goals against (BTTS 60%). FC Famalicao: 3W-0D-2L, 10 goals for, 7 goals against (BTTS 20%).",
+      "ai_reasons": [
+        "Le taux BTTS empirique de Benfica vs FC Famalicao est faible à 40%.",
+        "Le formBTTS est bas à 40."
+      ],
+      "ai_risks": [
+        "Le taux Over 2.5 empirique est de 70%, ce qui contredit le faible taux BTTS."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "lecce-vs-atalanta-2026-11-30",
+      "match": "Lecce vs Atalanta",
+      "home": "Lecce",
+      "away": "Atalanta",
+      "league": "Serie A",
+      "date": "2026-11-30",
+      "type": "Over 2.5",
+      "time": "17:30",
+      "matchSemantic": "lecce-vs-atalanta-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      "tier": "SILVER",
+      "reliabilityScore": 72.5,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.67,
+      "xgAway": 1.25,
+      "xgTotal": 1.92,
+      "formBTTS": 60,
+      "analysis": "Lecce : forme D-N-D-D-D (0V 1N 4D, 3 buts marqués / 13 encaissés sur 5) · Atalanta : forme N-V-D-N-N (1V 3N 1D, 11 buts marqués / 13 encaissés sur 5). Classement : Lecce 15e (10 pts), Atalanta 12e (15 pts). Stats empiriques (forme récente) : buts moy. 1.92, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.45 / N: 3.65 / 2: 1.91 · Over 2.5: 1.59. Fiabilité 72.5%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 0.67,
+        "awayLambda": 1.25,
+        "xgTotal": 1.92
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.45,
+        "draw": 3.65,
+        "away": 1.91,
+        "over25": 1.59,
+        "under25": 2.25
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-D-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 3,
+        "goalsAgainst": 13,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-D-N-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 13,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Lazio",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Torino",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Genoa",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-29",
+          "opponent": "Frosinone",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Juventus",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "4-4",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Monza",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Parma",
+          "venue": "H",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-29",
+          "opponent": "Fiorentina",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "4-4",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 10,
+        "played": 12,
+        "gf": 12,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 12,
+        "points": 15,
+        "played": 12,
+        "gf": 21,
+        "ga": 24
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 0.67,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Atalanta possède un taux Over 2.5 de 80% sur ses 5 derniers matchs avec 13 buts encaissés.",
+      "ai_analysis": "L'analyse des statistiques de ce match de Serie A met en évidence une nette propension aux matchs ouverts pour l'Atalanta, dont le taux d'Over 2.5 atteint 80% sur ses cinq dernières sorties. Lecce, de son côté, affiche une défense particulièrement perméable avec 25 buts concédés en 12 matchs. Bien que l'attaque de Lecce soit limitée, le profil défensif des deux formations soutient la sélection Over 2.5.",
+      "ai_analysis_en": "The analysis of these Serie A statistics highlights a clear tendency towards open games for Atalanta, whose Over 2.5 rate reaches 80% over their last five outings. Lecce, on the other hand, shows a particularly vulnerable defense with 25 goals conceded in 12 matches. Although Lecce's attack is limited, the defensive profiles of both teams support the Over 2.5 selection.",
+      "ai_form_summary": "Lecce est en grande difficulté (0V-1N-4D sur les 5 derniers), tandis qu'Atalanta montre un profil plus prolifique (1V-3N-1D).",
+      "ai_form_summary_en": "Lecce is struggling significantly (0W-1D-4L in last 5), while Atalanta shows a more prolific profile (1W-3D-1L).",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique élevé à 70% sur l'ensemble des données fournies.",
+        "Atalanta affiche un taux Over 2.5 de 80% sur ses 5 derniers matchs et 24 buts encaissés en 12 matchs de Serie A.",
+        "Lecce présente des difficultés défensives majeures avec déjà 25 buts encaissés en 12 rencontres."
+      ],
+      "ai_risks": [
+        "Lecce a une moyenne de buts marqués faible à domicile (0.67 par match).",
+        "La forme récente de Lecce est difficile avec quatre défaites sur les cinq derniers matchs."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.68
+        }
+      ],
+      "over25Prob": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
+      "status": "PENDING"
+    },
+    {
+      "id": "bayernmu-vs-scpaderb-2026-12-04",
+      "match": "Bayern Munich vs SC Paderborn 07",
+      "home": "Bayern Munich",
+      "away": "SC Paderborn 07",
+      "league": "Bundesliga",
+      "date": "2026-12-04",
+      "type": "BTTS",
+      "time": "19:30",
+      "matchSemantic": "bayernmu-vs-scpaderb-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 4,
+      "xgAway": 0.67,
+      "xgTotal": 4.67,
+      "formBTTS": 60,
+      "analysis": "Bayern Munich : forme N-N-V-N-V (2V 3N 0D, 8 buts marqués / 5 encaissés sur 5) · SC Paderborn 07 : forme V-D-N-N-V (2V 2N 1D, 11 buts marqués / 7 encaissés sur 5). Classement : Bayern Munich 2e (23 pts), SC Paderborn 07 11e (13 pts). Stats empiriques (forme récente) : buts moy. 4.67, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.17 / N: 7.5 / 2: 9.5. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 4,
+        "awayLambda": 0.67,
+        "xgTotal": 4.67
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.17,
+        "draw": 7.5,
+        "away": 9.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-V-N-V",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 8,
+        "goalsAgainst": 5,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-D-N-N-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Hamburg SV",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-20",
+          "opponent": "FC Cologne",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Mainz",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Borussia Dortmund",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "SC Freiburg",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Schalke 04",
+          "venue": "H",
+          "score": "8-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Bayer Leverkusen",
+          "venue": "A",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Eintracht Frankfurt",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Borussia Mönchengladbach",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Hamburg SV",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 2,
+        "points": 23,
+        "played": 11,
+        "gf": 30,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 11,
+        "points": 13,
+        "played": 11,
+        "gf": 16,
+        "ga": 16
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 4,
+      "awayLambda": 0.67,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Bayern Munich affiche un taux BTTS de 80% sur ses 5 derniers matchs avec une moyenne de 4 buts marqués.",
+      "ai_analysis": "Bien que SC Paderborn 07 montre des statistiques de BTTS un peu plus basses récemment (0.4), le Bayern Munich affiche de solides indicateurs avec 80% de matchs BTTS sur ses 5 dernières rencontres et une moyenne offensive de 4 buts. Le taux empirique global de 0.6 soutient une probabilité correcte pour que les deux équipes marquent, malgré le net statut de favori du Bayern.",
+      "ai_analysis_en": "Although SC Paderborn 07 shows lower recent BTTS stats (0.4), Bayern Munich displays solid indicators with an 80% BTTS rate over their last 5 games and a 4-goal offensive average. The overall empirical rate of 0.6 supports a fair probability for both teams to score, despite Bayern's clear favoritism.",
+      "ai_form_summary": "Bayern Munich : N-N-V-N-V (2W-3D-0L, 8 buts pour, 5 contre). SC Paderborn 07 : V-D-N-N-V (2W-2D-1L, 11 buts pour, 7 contre).",
+      "ai_form_summary_en": "Bayern Munich: N-N-V-N-V (2W-3D-0L, 8 GF, 5 GA). SC Paderborn 07: V-D-N-N-V (2W-2D-1L, 11 GF, 7 GA).",
+      "ai_reasons": [
+        "Bayern Munich affiche un taux BTTS de 0.8 sur ses 5 derniers matchs.",
+        "Le taux BTTS empirique global du match est de 0.6.",
+        "Bayern possède une moyenne offensive très élevée (4 buts par match sur l'échantillon)."
+      ],
+      "ai_risks": [
+        "SC Paderborn 07 a un taux BTTS plus faible de 0.4 sur ses 5 derniers matchs.",
+        "La différence de niveau au classement (2e contre 11e) peut déséquilibrer la physionomie de la rencontre."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58
     }
   ],
   "fixtures": [
@@ -23489,6 +24247,762 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
+      "status": "PENDING"
+    },
+    {
+      "id": "cagliari-vs-acmilan-2026-11-30",
+      "match": "Cagliari vs AC Milan",
+      "home": "Cagliari",
+      "away": "AC Milan",
+      "league": "Serie A",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "19:45",
+      "matchSemantic": "cagliari-vs-acmilan-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76.25,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.67,
+      "xgAway": 1.67,
+      "xgTotal": 2.34,
+      "formBTTS": 60,
+      "analysis": "Cagliari : forme D-V-D-D-D (1V 0N 4D, 4 buts marqués / 10 encaissés sur 5) · AC Milan : forme V-V-V-D-V (4V 0N 1D, 14 buts marqués / 7 encaissés sur 5). Classement : Cagliari 10e (16 pts), AC Milan 5e (27 pts). Stats empiriques (forme récente) : buts moy. 2.34, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.4 / N: 3.55 / 2: 1.74 · Over 2.5: 1.83. Fiabilité 76.25%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 0.67,
+        "awayLambda": 1.67,
+        "xgTotal": 2.34
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.4,
+        "draw": 3.55,
+        "away": 1.74,
+        "over25": 1.83,
+        "under25": 1.95
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-D-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 10,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Lazio",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-27",
+          "opponent": "AS Roma",
+          "venue": "A",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Genoa",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-28",
+          "opponent": "Bologna",
+          "venue": "H",
+          "score": "2-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Udinese",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 10,
+        "points": 16,
+        "played": 12,
+        "gf": 10,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 5,
+        "points": 27,
+        "played": 12,
+        "gf": 28,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 0.67,
+      "awayLambda": 1.67,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Cagliari a inscrit seulement 4 buts lors de ses 5 derniers matchs.",
+      "ai_analysis": "L'analyse des statistiques montre une divergence entre la forte dynamique offensive de l'AC Milan et la faiblesse offensive de Cagliari à domicile (moyenne de 0.67). Les taux empiriques ne fournissent pas de garantie suffisante pour positionner un pari fiable.",
+      "ai_analysis_en": "Statistical analysis shows a divergence between AC Milan's strong offensive momentum and Cagliari's low home scoring average of 0.67. Empirical rates do not provide enough certainty for a reliable bet.",
+      "ai_form_summary": "Cagliari: 1V-0D-4N, 4 buts pour, 10 buts contre (BTTS 40%). AC Milan: 4V-0D-1N, 14 buts pour, 7 buts contre (BTTS 80%).",
+      "ai_form_summary_en": "Cagliari: 1W-0D-4L, 4 goals for, 10 goals against (BTTS 40%). AC Milan: 4W-0D-1L, 14 goals for, 7 goals against (BTTS 80%).",
+      "ai_reasons": [
+        "Cagliari affiche une moyenne de buts faible à domicile (0.67).",
+        "Le taux BTTS empirique global est modéré à 60%."
+      ],
+      "ai_risks": [
+        "AC Milan présente une forme offensive solide avec 14 buts inscrits et un taux BTTS de 80%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "benfica-vs-fcfamali-2026-11-30",
+      "match": "Benfica vs FC Famalicao",
+      "home": "Benfica",
+      "away": "FC Famalicao",
+      "league": "Liga Portugal",
+      "date": "2026-11-30",
+      "type": "BTTS",
+      "time": "20:15",
+      "matchSemantic": "benfica-vs-fcfamali-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76.25,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 2.5,
+      "xgTotal": 4.5,
+      "formBTTS": 40,
+      "analysis": "Benfica : forme V-V-V-V-D (4V 0N 1D, 9 buts marqués / 6 encaissés sur 5) · FC Famalicao : forme V-D-V-D-V (3V 0N 2D, 10 buts marqués / 7 encaissés sur 5). Classement : Benfica 2e (28 pts), FC Famalicao 11e (13 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 40.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.17 / N: 8 / 2: 14. Fiabilité 76.25%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.4,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 2,
+        "awayLambda": 2.5,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.17,
+        "draw": 8,
+        "away": 14,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-V-D",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 9,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-D-V-D-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 0.2,
+        "over25Rate": 0.8,
+        "cleanSheets": 3,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-08",
+          "opponent": "Estrela",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-26",
+          "opponent": "Santa Clara",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-11",
+          "opponent": "Vitória de Guimaraes",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-20",
+          "opponent": "FC Porto",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-06",
+          "opponent": "Arouca",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Braga",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Rio Ave",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-12",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "C.D. Nacional",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 2,
+        "points": 28,
+        "played": 11,
+        "gf": 30,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 11,
+        "points": 13,
+        "played": 11,
+        "gf": 15,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.4,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 2,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Le taux BTTS de l'équipe visiteuse FC Famalicao est de seulement 20% sur ses derniers matchs.",
+      "ai_analysis": "Bien que le taux Over 2.5 empirique atteigne 70%, le taux BTTS empirique reste bas à 40% et l'indicateur formBTTS est également de 40. Cette contradiction entre le marché des buts totaux et les deux équipes marquent justifie une abstention.",
+      "ai_analysis_en": "Although the empirical Over 2.5 rate reaches 70%, the empirical BTTS rate remains low at 40% and formBTTS is also 40%. This contradiction between total goals and both teams scoring warrants abstention.",
+      "ai_form_summary": "Benfica: 4V-0D-1N, 9 buts pour, 6 buts contre (BTTS 60%). FC Famalicao: 3V-0D-2N, 10 buts pour, 7 buts contre (BTTS 20%).",
+      "ai_form_summary_en": "Benfica: 4W-0D-1L, 9 goals for, 6 goals against (BTTS 60%). FC Famalicao: 3W-0D-2L, 10 goals for, 7 goals against (BTTS 20%).",
+      "ai_reasons": [
+        "Le taux BTTS empirique de Benfica vs FC Famalicao est faible à 40%.",
+        "Le formBTTS est bas à 40."
+      ],
+      "ai_risks": [
+        "Le taux Over 2.5 empirique est de 70%, ce qui contredit le faible taux BTTS."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "abstain",
+      "status": "PENDING"
+    },
+    {
+      "id": "lecce-vs-atalanta-2026-11-30",
+      "match": "Lecce vs Atalanta",
+      "home": "Lecce",
+      "away": "Atalanta",
+      "league": "Serie A",
+      "date": "2026-11-30",
+      "type": "Over 2.5",
+      "time": "17:30",
+      "matchSemantic": "lecce-vs-atalanta-2026-11-30",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      "tier": "SILVER",
+      "reliabilityScore": 72.5,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 0.67,
+      "xgAway": 1.25,
+      "xgTotal": 1.92,
+      "formBTTS": 60,
+      "analysis": "Lecce : forme D-N-D-D-D (0V 1N 4D, 3 buts marqués / 13 encaissés sur 5) · Atalanta : forme N-V-D-N-N (1V 3N 1D, 11 buts marqués / 13 encaissés sur 5). Classement : Lecce 15e (10 pts), Atalanta 12e (15 pts). Stats empiriques (forme récente) : buts moy. 1.92, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.45 / N: 3.65 / 2: 1.91 · Over 2.5: 1.59. Fiabilité 72.5%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 0.67,
+        "awayLambda": 1.25,
+        "xgTotal": 1.92
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.45,
+        "draw": 3.65,
+        "away": 1.91,
+        "over25": 1.59,
+        "under25": 2.25
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-D-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 3,
+        "goalsAgainst": 13,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-D-N-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 13,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Lazio",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Torino",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Genoa",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-29",
+          "opponent": "Frosinone",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Juventus",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-22",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "4-4",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Monza",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Parma",
+          "venue": "H",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-29",
+          "opponent": "Fiorentina",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Frosinone",
+          "venue": "H",
+          "score": "4-4",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 10,
+        "played": 12,
+        "gf": 12,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 12,
+        "points": 15,
+        "played": 12,
+        "gf": 21,
+        "ga": 24
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 0.67,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Atalanta possède un taux Over 2.5 de 80% sur ses 5 derniers matchs avec 13 buts encaissés.",
+      "ai_analysis": "L'analyse des statistiques de ce match de Serie A met en évidence une nette propension aux matchs ouverts pour l'Atalanta, dont le taux d'Over 2.5 atteint 80% sur ses cinq dernières sorties. Lecce, de son côté, affiche une défense particulièrement perméable avec 25 buts concédés en 12 matchs. Bien que l'attaque de Lecce soit limitée, le profil défensif des deux formations soutient la sélection Over 2.5.",
+      "ai_analysis_en": "The analysis of these Serie A statistics highlights a clear tendency towards open games for Atalanta, whose Over 2.5 rate reaches 80% over their last five outings. Lecce, on the other hand, shows a particularly vulnerable defense with 25 goals conceded in 12 matches. Although Lecce's attack is limited, the defensive profiles of both teams support the Over 2.5 selection.",
+      "ai_form_summary": "Lecce est en grande difficulté (0V-1N-4D sur les 5 derniers), tandis qu'Atalanta montre un profil plus prolifique (1V-3N-1D).",
+      "ai_form_summary_en": "Lecce is struggling significantly (0W-1D-4L in last 5), while Atalanta shows a more prolific profile (1W-3D-1L).",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique élevé à 70% sur l'ensemble des données fournies.",
+        "Atalanta affiche un taux Over 2.5 de 80% sur ses 5 derniers matchs et 24 buts encaissés en 12 matchs de Serie A.",
+        "Lecce présente des difficultés défensives majeures avec déjà 25 buts encaissés en 12 rencontres."
+      ],
+      "ai_risks": [
+        "Lecce a une moyenne de buts marqués faible à domicile (0.67 par match).",
+        "La forme récente de Lecce est difficile avec quatre défaites sur les cinq derniers matchs."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.68
+        }
+      ],
+      "over25Prob": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
+      "status": "PENDING"
+    },
+    {
+      "id": "bayernmu-vs-scpaderb-2026-12-04",
+      "match": "Bayern Munich vs SC Paderborn 07",
+      "home": "Bayern Munich",
+      "away": "SC Paderborn 07",
+      "league": "Bundesliga",
+      "date": "2026-12-04",
+      "type": "BTTS",
+      "time": "19:30",
+      "matchSemantic": "bayernmu-vs-scpaderb-2026-12-04",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 4,
+      "xgAway": 0.67,
+      "xgTotal": 4.67,
+      "formBTTS": 60,
+      "analysis": "Bayern Munich : forme N-N-V-N-V (2V 3N 0D, 8 buts marqués / 5 encaissés sur 5) · SC Paderborn 07 : forme V-D-N-N-V (2V 2N 1D, 11 buts marqués / 7 encaissés sur 5). Classement : Bayern Munich 2e (23 pts), SC Paderborn 07 11e (13 pts). Stats empiriques (forme récente) : buts moy. 4.67, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.17 / N: 7.5 / 2: 9.5. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 4,
+        "awayLambda": 0.67,
+        "xgTotal": 4.67
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.17,
+        "draw": 7.5,
+        "away": 9.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-V-N-V",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 8,
+        "goalsAgainst": 5,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-D-N-N-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Hamburg SV",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-20",
+          "opponent": "FC Cologne",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Mainz",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Borussia Dortmund",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "SC Freiburg",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Schalke 04",
+          "venue": "H",
+          "score": "8-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Bayer Leverkusen",
+          "venue": "A",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Eintracht Frankfurt",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Borussia Mönchengladbach",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Hamburg SV",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 2,
+        "points": 23,
+        "played": 11,
+        "gf": 30,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 11,
+        "points": 13,
+        "played": 11,
+        "gf": 16,
+        "ga": 16
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 4,
+      "awayLambda": 0.67,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Bayern Munich affiche un taux BTTS de 80% sur ses 5 derniers matchs avec une moyenne de 4 buts marqués.",
+      "ai_analysis": "Bien que SC Paderborn 07 montre des statistiques de BTTS un peu plus basses récemment (0.4), le Bayern Munich affiche de solides indicateurs avec 80% de matchs BTTS sur ses 5 dernières rencontres et une moyenne offensive de 4 buts. Le taux empirique global de 0.6 soutient une probabilité correcte pour que les deux équipes marquent, malgré le net statut de favori du Bayern.",
+      "ai_analysis_en": "Although SC Paderborn 07 shows lower recent BTTS stats (0.4), Bayern Munich displays solid indicators with an 80% BTTS rate over their last 5 games and a 4-goal offensive average. The overall empirical rate of 0.6 supports a fair probability for both teams to score, despite Bayern's clear favoritism.",
+      "ai_form_summary": "Bayern Munich : N-N-V-N-V (2W-3D-0L, 8 buts pour, 5 contre). SC Paderborn 07 : V-D-N-N-V (2W-2D-1L, 11 buts pour, 7 contre).",
+      "ai_form_summary_en": "Bayern Munich: N-N-V-N-V (2W-3D-0L, 8 GF, 5 GA). SC Paderborn 07: V-D-N-N-V (2W-2D-1L, 11 GF, 7 GA).",
+      "ai_reasons": [
+        "Bayern Munich affiche un taux BTTS de 0.8 sur ses 5 derniers matchs.",
+        "Le taux BTTS empirique global du match est de 0.6.",
+        "Bayern possède une moyenne offensive très élevée (4 buts par match sur l'échantillon)."
+      ],
+      "ai_risks": [
+        "SC Paderborn 07 a un taux BTTS plus faible de 0.4 sur ses 5 derniers matchs.",
+        "La différence de niveau au classement (2e contre 11e) peut déséquilibrer la physionomie de la rencontre."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58,
       "status": "PENDING"
     }
   ],
