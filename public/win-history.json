@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-11-30T12:47:08.381Z",
+  "generatedAt": "2026-11-30T16:04:58.605Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 756,
+    "total": 749,
     "won": 575,
-    "lost": 181,
-    "pending": 83,
-    "unverifiable": 333,
+    "lost": 174,
+    "pending": 77,
+    "unverifiable": 346,
     "archivedTotal": 1172,
-    "rate": 76.1,
+    "rate": 76.8,
     "gold": {
-      "total": 601,
+      "total": 594,
       "won": 462,
-      "lost": 139,
-      "rate": 76.9
+      "lost": 132,
+      "rate": 77.8
     },
     "standard": {
       "total": 155,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 572,
+        "total": 568,
         "won": 442,
-        "lost": 130,
-        "rate": 77.3
+        "lost": 126,
+        "rate": 77.8
       },
       "over25": {
-        "total": 184,
+        "total": 181,
         "won": 133,
-        "lost": 51,
-        "rate": 72.3
+        "lost": 48,
+        "rate": 73.5
       }
     },
     "trend14": [
@@ -142,10 +142,10 @@
       },
       {
         "date": "2026-11-29",
-        "total": 34,
+        "total": 27,
         "won": 18,
-        "lost": 16,
-        "rate": 52.9
+        "lost": 9,
+        "rate": 66.7
       }
     ],
     "period": {
@@ -155,71 +155,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-11-29",
-      "match": "FC Porto vs Sporting CP",
-      "league": "Liga Portugal",
-      "market": "btts",
-      "tier": "GOLD",
-      "proba": 0.62,
-      "status": "LOST",
-      "finalScore": "2-0",
-      "verifiedAt": "2026-11-30T02:27:26.685Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
-    {
-      "date": "2026-11-29",
-      "match": "NEC Nijmegen vs FC Twente",
-      "league": "Eredivisie",
-      "market": "btts",
-      "tier": "GOLD",
-      "proba": 0.68,
-      "status": "LOST",
-      "finalScore": "0-1",
-      "verifiedAt": "2026-11-30T02:27:26.685Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
-    {
-      "date": "2026-11-29",
-      "match": "Almería vs Sporting Gijón",
-      "league": "LaLiga 2",
-      "market": "btts",
-      "tier": "GOLD",
-      "proba": 0.58,
-      "status": "LOST",
-      "finalScore": "1-0",
-      "verifiedAt": "2026-11-30T02:27:26.682Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
-    {
-      "date": "2026-11-29",
-      "match": "FC Porto vs Sporting CP",
-      "league": "Liga Portugal",
-      "market": "over25",
-      "tier": "GOLD",
-      "proba": 0.68,
-      "status": "LOST",
-      "finalScore": "2-0",
-      "verifiedAt": "2026-11-30T02:27:26.682Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
-    {
-      "date": "2026-11-29",
-      "match": "NEC Nijmegen vs FC Twente",
-      "league": "Eredivisie",
-      "market": "over25",
-      "tier": "GOLD",
-      "proba": 0.72,
-      "status": "LOST",
-      "finalScore": "0-1",
-      "verifiedAt": "2026-11-30T02:27:26.681Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
     {
       "date": "2026-11-29",
       "match": "Real Sociedad vs Sevilla",
@@ -235,19 +170,6 @@
     },
     {
       "date": "2026-11-29",
-      "match": "Modena vs Padova",
-      "league": "Serie B",
-      "market": "over25",
-      "tier": "GOLD",
-      "proba": 0.72,
-      "status": "LOST",
-      "finalScore": "3-0",
-      "verifiedAt": "2026-11-29T19:47:36.176Z",
-      "source": "ESPN public",
-      "prediction": "Non"
-    },
-    {
-      "date": "2026-11-29",
       "match": "ADO Den Haag vs FC Utrecht",
       "league": "Eredivisie",
       "market": "btts",
@@ -258,18 +180,6 @@
       "verifiedAt": "2026-11-29T19:47:31.791Z",
       "source": "ESPN public",
       "prediction": "Oui"
-    },
-    {
-      "date": "2026-11-29",
-      "match": "Mallorca vs Castellón",
-      "league": "LaLiga 2",
-      "market": "btts",
-      "tier": "GOLD",
-      "proba": 0.62,
-      "status": "LOST",
-      "finalScore": "0-0",
-      "verifiedAt": "2026-11-29T19:47:27.091Z",
-      "source": "ESPN public"
     },
     {
       "date": "2026-11-29",

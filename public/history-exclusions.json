@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Matchs exclus de l'historique public (ne sont jamais comptés comme LOST/WON). Clé = date|match|marché. Respecté par scripts/update-win-history.mjs.",
-  "updatedAt": "2026-11-25T07:07:24Z",
+  "updatedAt": "2026-11-30T16:04:58Z",
   "entries": [
     {
       "key": "2026-11-05|Bayer Leverkusen vs Marseille|btts",
@@ -4255,6 +4255,55 @@
       "match": "Tottenham Hotspur vs Ipswich Town",
       "market": "btts",
       "excludedAt": "2026-11-25"
+    },
+    {
+      "key": "2026-11-29|FC Porto vs Sporting CP|btts",
+      "date": "2026-11-29",
+      "match": "FC Porto vs Sporting CP",
+      "market": "btts",
+      "excludedAt": "2026-11-30"
+    },
+    {
+      "key": "2026-11-29|NEC Nijmegen vs FC Twente|btts",
+      "date": "2026-11-29",
+      "match": "NEC Nijmegen vs FC Twente",
+      "market": "btts",
+      "excludedAt": "2026-11-30"
+    },
+    {
+      "key": "2026-11-29|Almería vs Sporting Gijón|btts",
+      "date": "2026-11-29",
+      "match": "Almería vs Sporting Gijón",
+      "market": "btts",
+      "excludedAt": "2026-11-30"
+    },
+    {
+      "key": "2026-11-29|FC Porto vs Sporting CP|over25",
+      "date": "2026-11-29",
+      "match": "FC Porto vs Sporting CP",
+      "market": "over25",
+      "excludedAt": "2026-11-30"
+    },
+    {
+      "key": "2026-11-29|NEC Nijmegen vs FC Twente|over25",
+      "date": "2026-11-29",
+      "match": "NEC Nijmegen vs FC Twente",
+      "market": "over25",
+      "excludedAt": "2026-11-30"
+    },
+    {
+      "key": "2026-11-29|Modena vs Padova|over25",
+      "date": "2026-11-29",
+      "match": "Modena vs Padova",
+      "market": "over25",
+      "excludedAt": "2026-11-30"
+    },
+    {
+      "key": "2026-11-29|Mallorca vs Castellón|btts",
+      "date": "2026-11-29",
+      "match": "Mallorca vs Castellón",
+      "market": "btts",
+      "excludedAt": "2026-11-30"
     }
   ]
 }
