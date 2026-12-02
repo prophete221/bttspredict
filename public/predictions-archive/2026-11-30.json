@@ -15246,7 +15246,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-02T00:49:27.198Z"
     },
     {
       "id": "leytonor-vs-peterbor-2026-12-01",

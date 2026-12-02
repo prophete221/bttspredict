@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-01T05:28:53.477Z",
+  "generatedAt": "2026-12-02T00:52:32.418Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 760,
+    "total": 762,
     "won": 582,
-    "lost": 178,
-    "pending": 85,
+    "lost": 180,
+    "pending": 99,
     "unverifiable": 349,
-    "archivedTotal": 1194,
-    "rate": 76.6,
+    "archivedTotal": 1210,
+    "rate": 76.4,
     "gold": {
-      "total": 601,
+      "total": 603,
       "won": 466,
-      "lost": 135,
-      "rate": 77.5
+      "lost": 137,
+      "rate": 77.3
     },
     "standard": {
       "total": 159,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 575,
+        "total": 576,
         "won": 446,
-        "lost": 129,
-        "rate": 77.6
+        "lost": 130,
+        "rate": 77.4
       },
       "over25": {
-        "total": 185,
+        "total": 186,
         "won": 136,
-        "lost": 49,
-        "rate": 73.5
+        "lost": 50,
+        "rate": 73.1
       }
     },
     "trend14": [
-      {
-        "date": "2026-11-14",
-        "total": 4,
-        "won": 2,
-        "lost": 2,
-        "rate": 50
-      },
       {
         "date": "2026-11-15",
         "total": 5,
@@ -146,15 +139,48 @@
         "won": 7,
         "lost": 4,
         "rate": 63.6
+      },
+      {
+        "date": "2026-12-01",
+        "total": 2,
+        "won": 0,
+        "lost": 2,
+        "rate": 0
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-01",
-      "days": 103
+      "to": "2026-12-02",
+      "days": 104
     }
   },
   "history": [
+    {
+      "date": "2026-12-01",
+      "match": "Coventry City vs Ipswich Town",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-02T00:49:41.111Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-01",
+      "match": "Coventry City vs Ipswich Town",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-02T00:49:27.198Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-11-30",
       "match": "Real Oviedo vs RC Celta Fortuna",
