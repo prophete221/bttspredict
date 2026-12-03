@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-02T00:52:32.418Z",
+  "generatedAt": "2026-12-03T01:29:30.047Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,47 +15,40 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 762,
-    "won": 582,
-    "lost": 180,
-    "pending": 99,
+    "total": 783,
+    "won": 598,
+    "lost": 185,
+    "pending": 83,
     "unverifiable": 349,
-    "archivedTotal": 1210,
+    "archivedTotal": 1215,
     "rate": 76.4,
     "gold": {
-      "total": 603,
-      "won": 466,
-      "lost": 137,
-      "rate": 77.3
+      "total": 622,
+      "won": 480,
+      "lost": 142,
+      "rate": 77.2
     },
     "standard": {
-      "total": 159,
-      "won": 116,
+      "total": 161,
+      "won": 118,
       "lost": 43,
-      "rate": 73
+      "rate": 73.3
     },
     "byType": {
       "btts": {
-        "total": 576,
-        "won": 446,
-        "lost": 130,
+        "total": 589,
+        "won": 456,
+        "lost": 133,
         "rate": 77.4
       },
       "over25": {
-        "total": 186,
-        "won": 136,
-        "lost": 50,
-        "rate": 73.1
+        "total": 194,
+        "won": 142,
+        "lost": 52,
+        "rate": 73.2
       }
     },
     "trend14": [
-      {
-        "date": "2026-11-15",
-        "total": 5,
-        "won": 2,
-        "lost": 3,
-        "rate": 40
-      },
       {
         "date": "2026-11-16",
         "total": 2,
@@ -146,15 +139,292 @@
         "won": 0,
         "lost": 2,
         "rate": 0
+      },
+      {
+        "date": "2026-12-02",
+        "total": 21,
+        "won": 16,
+        "lost": 5,
+        "rate": 76.2
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-02",
-      "days": 104
+      "to": "2026-12-03",
+      "days": 105
     }
   },
   "history": [
+    {
+      "date": "2026-12-02",
+      "match": "Manchester City vs Leeds United",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-03T01:26:34.249Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Kilmarnock vs Hibernian",
+      "league": "Scottish Premiership",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-03T01:26:34.247Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Barcelona vs Atlético Madrid",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-03T01:26:18.603Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Falkirk vs Motherwell",
+      "league": "Scottish Premiership",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-03T01:26:18.602Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Dundee vs Celtic",
+      "league": "Scottish Premiership",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.74,
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-03T01:26:18.600Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Rangers vs Dundee United",
+      "league": "Scottish Premiership",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-03T01:26:18.600Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Real Sociedad vs Real Madrid",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "LOST",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-03T01:26:18.600Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Brentford vs Arsenal",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.62,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-03T01:26:11.364Z",
+      "source": "ESPN public"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Chelsea vs Crystal Palace",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.62,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-03T01:26:11.364Z",
+      "source": "ESPN public"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Newcastle United vs Manchester United",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.62,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-03T01:26:11.364Z",
+      "source": "ESPN public"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Aston Villa vs Everton",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-03T01:26:05.459Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Dundee vs Celtic",
+      "league": "Scottish Premiership",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-03T01:26:05.459Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Heart of Midlothian vs Aberdeen",
+      "league": "Scottish Premiership",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-03T01:26:05.459Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Hull City vs Nottingham Forest",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-03T01:26:05.459Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Kilmarnock vs Hibernian",
+      "league": "Scottish Premiership",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-03T01:26:05.459Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Manchester City vs Leeds United",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-03T01:26:05.459Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "St Johnstone vs St Mirren",
+      "league": "Scottish Premiership",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-03T01:26:05.459Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Barcelona vs Atlético Madrid",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-03T01:26:05.458Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Falkirk vs Motherwell",
+      "league": "Scottish Premiership",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.55,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-03T01:26:05.458Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Rangers vs Dundee United",
+      "league": "Scottish Premiership",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-03T01:26:05.457Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-02",
+      "match": "Real Sociedad vs Real Madrid",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.76,
+      "status": "WON",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-03T01:26:05.457Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-01",
       "match": "Coventry City vs Ipswich Town",

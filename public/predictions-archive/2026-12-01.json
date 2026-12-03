@@ -15326,7 +15326,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-03T01:26:05.457Z"
     },
     {
       "id": "realsoci-vs-realmadr-2026-12-02",
@@ -15522,7 +15524,9 @@
       "prediction": "Oui",
       "proba": 0.76,
       "confidence": 76,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-03T01:26:05.457Z"
     },
     {
       "id": "barcelon-vs-atlticom-2026-12-02",
@@ -15719,7 +15723,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-03T01:26:05.458Z"
     },
     {
       "id": "falkirk-vs-motherwe-2026-12-02",
@@ -15901,7 +15907,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-03T01:26:05.458Z"
     },
     {
       "id": "kilmarno-vs-hibernia-2026-12-02",
@@ -16091,7 +16099,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-03T01:26:05.459Z"
     },
     {
       "id": "stjohnst-vs-stmirren-2026-12-02",
@@ -16287,7 +16297,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-03T01:26:05.459Z"
     },
     {
       "id": "dundee-vs-celtic-2026-12-02",
@@ -16469,7 +16481,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-03T01:26:05.459Z"
     },
     {
       "id": "manchest-vs-leedsuni-2026-12-02",
@@ -16665,7 +16679,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-03T01:26:05.459Z"
     },
     {
       "id": "sanjosee-vs-houstond-2026-12-03",
