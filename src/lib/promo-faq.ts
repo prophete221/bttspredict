@@ -14,7 +14,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
   linebet: {
     fr: [
       { q: 'Quel est le code promo Linebet ?', a: 'Le code exact présenté par BTTSPredict est VISION221 (respectez les majuscules).' },
-      { q: 'Vous cherchez le code promo Linebet Sénégal ?', a: 'Le code présenté est VISION221. La page conserve son URL historique liée au Sénégal, mais la disponibilité réelle du code dépend du pays et du compte ; confirmez son acceptation directement auprès de Linebet avant tout dépôt.' },
+      { q: 'Vous cherchez le code promo Linebet Sénégal ?', a: 'Le code présenté est VISION221 ; la page conserve son URL historique liée au Sénégal, mais la disponibilité réelle du code dépend du pays et du compte ; confirmez son acceptation directement auprès de Linebet avant tout dépôt.' },
       { q: 'Quels avantages sont associés à VISION221 ?', a: 'L’offre présentée comprend un bonus de dépôt annoncé à 300 %, du cashback et des bonus hebdomadaires. Les conditions détaillées doivent être vérifiées auprès de Linebet.' },
       { q: 'Le code VISION221 est-il réservé au Sénégal ?', a: 'Le code est communiqué comme international, mais sa disponibilité dépend du pays et du compte. Vérifiez sa reconnaissance directement auprès de Linebet avant tout dépôt.' },
       { q: 'Comment utiliser le code VISION221 ?', a: 'Copiez VISION221 exactement, consultez l’offre sur Linebet et vérifiez que les conditions et le code sont bien reconnus avant tout dépôt. BTTSPredict ne peut pas appliquer le code à votre compte.' },
@@ -93,7 +93,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
-      { q: 'What is the 888Starz bonus code?', a: 'The code presented for the advertised 888Starz bonus is btts221. The offer is described as a 300% deposit bonus, cashback and weekly bonuses; check the current terms and account eligibility with 888Starz.' },
+      { q: 'What is the 888Starz bonus code?', a: 'The code presented for the advertised 888Starz bonus is btts221, and the offer is described as a 300% deposit bonus, cashback and weekly bonuses; check the current terms and account eligibility with 888Starz.' },
       { q: 'What does the 888Starz offer include?', a: 'The offer presented includes an advertised 300% deposit bonus, cashback and weekly bonuses. Check the detailed terms with 888Starz.' },
       { q: 'Does btts221 guarantee a free bet?', a: 'No separate free bet or no-deposit bonus is confirmed here. The bonus percentage alone does not specify caps or withdrawal terms.' },
       { q: 'How can I check whether btts221 was applied?', a: 'Copy btts221, open the official 888Starz interface and check whether a promo-code field or matching offer is displayed. Clicking a link or downloading an app does not prove activation.' },
