@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-04T03:56:58.213Z",
+  "generatedAt": "2026-12-04T14:23:25.218Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 788,
+    "total": 789,
     "won": 602,
-    "lost": 186,
-    "pending": 76,
+    "lost": 187,
+    "pending": 82,
     "unverifiable": 372,
-    "archivedTotal": 1236,
-    "rate": 76.4,
+    "archivedTotal": 1243,
+    "rate": 76.3,
     "gold": {
-      "total": 625,
+      "total": 626,
       "won": 482,
-      "lost": 143,
-      "rate": 77.1
+      "lost": 144,
+      "rate": 77
     },
     "standard": {
       "total": 163,
@@ -42,20 +42,13 @@
         "rate": 77.4
       },
       "over25": {
-        "total": 195,
+        "total": 196,
         "won": 143,
-        "lost": 52,
-        "rate": 73.3
+        "lost": 53,
+        "rate": 73
       }
     },
     "trend14": [
-      {
-        "date": "2026-11-20",
-        "total": 17,
-        "won": 11,
-        "lost": 6,
-        "rate": 64.7
-      },
       {
         "date": "2026-11-21",
         "total": 18,
@@ -146,6 +139,13 @@
         "won": 4,
         "lost": 1,
         "rate": 80
+      },
+      {
+        "date": "2026-12-04",
+        "total": 1,
+        "won": 0,
+        "lost": 1,
+        "rate": 0
       }
     ],
     "period": {
@@ -155,6 +155,19 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-04",
+      "match": "FC Tokyo vs Kawasaki Frontale",
+      "league": "Japanese J.League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-04T14:20:32.061Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-03",
       "match": "New England Revolution vs Philadelphia Union",
