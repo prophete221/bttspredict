@@ -93,6 +93,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
+      { q: 'What is the 888Starz bonus code?', a: 'The code presented for the advertised 888Starz bonus is btts221. The offer is described as a 300% deposit bonus, cashback and weekly bonuses; check the current terms and account eligibility with 888Starz.' },
       { q: 'What does the 888Starz offer include?', a: 'The offer presented includes an advertised 300% deposit bonus, cashback and weekly bonuses. Check the detailed terms with 888Starz.' },
       { q: 'Does btts221 guarantee a free bet?', a: 'No separate free bet or no-deposit bonus is confirmed here. The bonus percentage alone does not specify caps or withdrawal terms.' },
       { q: 'How can I check whether btts221 was applied?', a: 'Copy btts221, open the official 888Starz interface and check whether a promo-code field or matching offer is displayed. Clicking a link or downloading an app does not prove activation.' },
