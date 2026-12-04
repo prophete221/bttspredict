@@ -7,8 +7,8 @@ import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-1xbet'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo 1xBet vipbtts : bonus 300 % annoncé'
-const DESCRIPTION = 'Code promo 1xBet vipbtts : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez les conditions de votre pays et de votre compte avant dépôt. 18+'
+const TITLE = 'Code promo 1xBet vipbtts : bonus et conditions'
+const DESCRIPTION = 'Code promo 1xBet vipbtts : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Consultez les conditions de l’offre et vérifiez l’éligibilité de votre compte avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
