@@ -24,7 +24,8 @@ describe('promo verification guide structure and factual safeguards', () => {
         expect(html).toContain(`<bdi dir="ltr">${code}</bdi>`)
         expect(html).toContain('<dl')
         expect(html).toContain('<ol')
-        expect(html).toContain('<details open')
+        expect(html).toContain('<details')
+        expect(html).not.toContain('<details open')
         expect(html).not.toMatch(/data-promo-verification=".*-undefined/)
       })
     }
