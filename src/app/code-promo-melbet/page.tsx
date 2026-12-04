@@ -7,8 +7,8 @@ import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-melbet'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Melbet Bttswin : bonus 300 % annoncé'
-const DESCRIPTION = 'Code promo Melbet Bttswin : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez les conditions de votre pays et de votre compte avant dépôt. 18+.'
+const TITLE = 'Code promo Melbet Bttswin : bonus et conditions'
+const DESCRIPTION = 'Code promo Melbet Bttswin : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez le B majuscule, l’éligibilité de votre compte et les conditions avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = 'Code Melbet Bttswin : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez les conditions applicables à votre pays et votre compte chez Melbet. 18+.'
 

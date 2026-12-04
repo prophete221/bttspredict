@@ -9,8 +9,8 @@ const Btts221PromoClient = dynamic(() => import('@/components/bttsbet/Btts221Pro
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz-btts221'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code 888Starz btts221 : où le saisir et vérifier l’offre'
-const DESCRIPTION = 'Où saisir le code 888Starz btts221 ? Suivez les étapes pour repérer le champ promo, vérifier l’application du code et consulter les conditions. 18+.'
+const TITLE = 'Code 888Starz btts221 : comment l’utiliser ?'
+const DESCRIPTION = 'Où saisir le code 888Starz btts221 ? Ce guide explique comment repérer le champ promo, vérifier l’application du code et lire les conditions avant toute inscription ou dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = 'Guide 888Starz btts221 : où saisir le code, comment vérifier son application et quelles conditions consulter avant de l’utiliser. 18+.'
 

@@ -14,6 +14,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
   linebet: {
     fr: [
       { q: 'Quel est le code promo Linebet ?', a: 'Le code exact présenté par BTTSPredict est VISION221 (respectez les majuscules).' },
+      { q: 'Vous cherchez le code promo Linebet Sénégal ?', a: 'Le code présenté est VISION221 ; la page conserve son URL historique liée au Sénégal, mais la disponibilité réelle du code dépend du pays et du compte ; confirmez son acceptation directement auprès de Linebet avant tout dépôt.' },
       { q: 'Quels avantages sont associés à VISION221 ?', a: 'L’offre présentée comprend un bonus de dépôt annoncé à 300 %, du cashback et des bonus hebdomadaires. Les conditions détaillées doivent être vérifiées auprès de Linebet.' },
       { q: 'Le code VISION221 est-il réservé au Sénégal ?', a: 'Le code est communiqué comme international, mais sa disponibilité dépend du pays et du compte. Vérifiez sa reconnaissance directement auprès de Linebet avant tout dépôt.' },
       { q: 'Comment utiliser le code VISION221 ?', a: 'Copiez VISION221 exactement, consultez l’offre sur Linebet et vérifiez que les conditions et le code sont bien reconnus avant tout dépôt. BTTSPredict ne peut pas appliquer le code à votre compte.' },
@@ -74,6 +75,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
     ],
     ar: [
       { q: 'ما هو رمز Melbet الترويجي؟', a: 'الرمز الدقيق المعروض لـ Melbet هو Bttswin ويبدأ بحرف B كبير.' },
+      { q: 'هل يوفر برومو كود MelBet رهانًا مجانيًا؟', a: 'لا يوجد تأكيد على أن برومو كود MelBet Bttswin يمنح رهانًا مجانيًا أو مكافأة دون إيداع. المزايا المعلنة هي مكافأة إيداع بنسبة 300% واسترداد نقدي ومكافآت أسبوعية؛ تحقق من الشروط لدى MelBet قبل الإيداع.' },
       { q: 'ما الذي يتضمنه عرض Bttswin؟', a: 'تتضمن المزايا المعلنة مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من الشروط لدى Melbet قبل الإيداع.' },
       { q: 'هل يتضمن Bttswin رهانًا مجانيًا منفصلًا؟', a: 'لا يوجد هنا تأكيد لرهان مجاني منفصل أو مكافأة دون إيداع. المزايا المعروضة هي مكافأة إيداع واسترداد نقدي ومكافآت أسبوعية.' },
       { q: 'كيف أستخدم رمز Bttswin؟', a: 'انسخ Bttswin مع كتابة الحرف الأول B كبيرًا، وراجع العرض لدى Melbet، وتأكد من قبول الرمز وملاءمة الشروط لك قبل الإيداع.' },
@@ -83,6 +85,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
   '888starz': {
     fr: [
       { q: 'Quel est le code promo 888Starz ?', a: 'Le code exact présenté pour 888Starz est btts221, en minuscules.' },
+      { q: 'Quel bonus 888Starz est associé au code btts221 ?', a: 'L’offre communiquée annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. Ces avantages doivent être confirmés dans les conditions affichées par 888Starz pour votre pays et votre compte.' },
       { q: 'Quels avantages comprend l’offre 888Starz ?', a: 'L’offre présentée comprend un bonus de dépôt annoncé à 300 %, du cashback et des bonus hebdomadaires. Vérifiez les conditions détaillées auprès de 888Starz.' },
       { q: 'Le code btts221 garantit-il un pari gratuit ?', a: 'Aucun pari gratuit distinct ni bonus sans dépôt n’est confirmé ici. Le pourcentage du bonus ne précise pas à lui seul les plafonds ou les conditions de retrait.' },
       { q: 'Comment vérifier que btts221 est appliqué ?', a: 'Copiez btts221, consultez l’interface officielle de 888Starz et vérifiez qu’un champ de code ou une offre correspondante est bien affiché. Un clic sur un lien ou un téléchargement ne prouve pas l’activation.' },
@@ -90,6 +93,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
+      { q: 'What is the 888Starz bonus code?', a: 'The code presented for the advertised 888Starz bonus is btts221, and the offer is described as a 300% deposit bonus, cashback and weekly bonuses; check the current terms and account eligibility with 888Starz.' },
       { q: 'What does the 888Starz offer include?', a: 'The offer presented includes an advertised 300% deposit bonus, cashback and weekly bonuses. Check the detailed terms with 888Starz.' },
       { q: 'Does btts221 guarantee a free bet?', a: 'No separate free bet or no-deposit bonus is confirmed here. The bonus percentage alone does not specify caps or withdrawal terms.' },
       { q: 'How can I check whether btts221 was applied?', a: 'Copy btts221, open the official 888Starz interface and check whether a promo-code field or matching offer is displayed. Clicking a link or downloading an app does not prove activation.' },

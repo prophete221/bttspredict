@@ -11,8 +11,8 @@ const Star888Client = dynamic(() => import('./Star888Client'), { loading: () => 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo 888Starz btts221 : bonus 300 % annoncé'
-const DESCRIPTION = 'Code promo 888Starz btts221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez l’application du code et les conditions de votre compte avant dépôt. 18+.'
+const TITLE = 'Code promo 888Starz btts221 : bonus et conditions'
+const DESCRIPTION = 'Code promo 888Starz btts221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Découvrez les avantages annoncés et vérifiez l’application du code et les conditions avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = 'Code 888Starz btts221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Découvrez comment vérifier l’application du code et les conditions. 18+.'
 

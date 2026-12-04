@@ -492,3 +492,243 @@
   .promoRedesign :global(*),
   .starRedesign :global(*) { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* December 2026 — premium partner landing system, isolated to promo routes. */
+.promoRedesign {
+  --promo-bg: #07090e;
+  --promo-panel: #0d111a;
+  --promo-panel-2: #121a27;
+  --promo-line: rgba(155, 177, 211, .16);
+  --promo-muted: #a7b3c5;
+  --promo-text: #f4f7fc;
+  --promo-blue: #397cff;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(57,124,255,.11), transparent 34%),
+    linear-gradient(180deg, #07090e 0%, #090d14 52%, #07090e 100%);
+}
+.promoRedesign :global(.bp-promo__main) {
+  width: min(1160px, 100%);
+  gap: 16px;
+  padding-top: clamp(18px, 3vw, 34px);
+}
+.promoRedesign :global(.bp-promo__hero) {
+  grid-template-columns: minmax(0, 1.12fr) minmax(310px, .88fr);
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 34px);
+  min-height: 0;
+  padding: clamp(20px, 3.2vw, 38px);
+  border-color: rgba(145, 170, 207, .17);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(57,124,255,.12), transparent 45%),
+    linear-gradient(145deg, #111722 0%, #0b1019 72%, #0a0e15 100%);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.045);
+}
+.promoRedesign :global(.bp-promo__identity) { margin-bottom: 26px; }
+.promoRedesign :global(.bp-promo__badge) {
+  color: #dbe7fb;
+  background: rgba(57,124,255,.09);
+  border-color: rgba(93,145,255,.28);
+  letter-spacing: .045em;
+}
+.promoRedesign :global(.bp-promo__logo) {
+  min-width: 112px;
+  min-height: 54px;
+  background: #f7f9fc;
+  border-color: rgba(255,255,255,.16);
+}
+.promoRedesign :global(.bp-promo__overline) {
+  color: #7fa9f5;
+  letter-spacing: .13em;
+}
+.promoRedesign :global(.bp-promo__copy h1) {
+  max-width: 660px;
+  font-size: clamp(29px, 3.7vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.028em;
+}
+.promoRedesign :global(.bp-promo__intro) {
+  max-width: 650px;
+  margin-top: 18px;
+  color: #b9c5d6;
+  line-height: 1.78;
+}
+.promoRedesign :global(.bp-promo__code) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 13px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 27px);
+  border: 1px solid rgba(91,145,255,.3);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(57,124,255,.14), transparent 64%),
+    linear-gradient(160deg, #111c2d, #0b111c 78%);
+  box-shadow: 0 16px 38px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.06);
+}
+.promoRedesign :global(.bp-promo__code-label) {
+  color: #aabbd5;
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+.promoRedesign :global(.bp-promo__copy-button) {
+  min-height: 76px;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px dashed rgba(112,160,255,.62);
+  border-radius: 14px;
+  background: rgba(3,8,16,.56);
+}
+.promoRedesign :global(.bp-promo__copy-button bdi) {
+  font-size: clamp(25px, 2.6vw, 34px);
+  letter-spacing: .06em;
+}
+.promoRedesign :global(.bp-promo__copy-button span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c5d8ff;
+  white-space: nowrap;
+}
+.promoRedesign :global(.bp-promo__actions) {
+  grid-template-columns: minmax(0,1fr);
+  gap: 9px;
+  margin-top: 0;
+}
+.promoRedesign :global(.bp-promo__actions a) { min-height: 49px; }
+.promoRedesign :global(.bp-promo__actions a:first-child) {
+  color: #fff;
+  background: #397cff;
+  border-color: #397cff;
+  box-shadow: 0 9px 24px rgba(57,124,255,.22);
+}
+.promoRedesign :global(.bp-promo__actions a:last-child) {
+  color: #dce6f5;
+  border-color: rgba(160,180,211,.2);
+  background: rgba(255,255,255,.035);
+}
+.promoRedesign :global(.bp-promo__disclosure) {
+  padding-top: 2px;
+  color: #8e9db2;
+  font-size: 10px;
+}
+.promoRedesign :global(.bp-promo__offer),
+.promoRedesign :global(.bp-promo__steps),
+.promoRedesign :global(.bp-promo__faq),
+.promoRedesign :global(.bp-promo__other) {
+  border-color: rgba(145,170,207,.14);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(17,23,34,.96), rgba(11,16,25,.98));
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+.promoRedesign :global(.bp-promo__offer > div > span),
+.promoRedesign :global(.bp-promo__steps header p) { color: #7fa9f5; }
+.promoRedesign :global(.bp-promo__offer li),
+.promoRedesign :global(.bp-promo__steps li),
+.promoRedesign :global(.bp-promo__faq article),
+.promoRedesign :global(.bp-promo__other a) {
+  border-color: rgba(145,170,207,.13);
+  background: rgba(255,255,255,.025);
+}
+.promoRedesign :global(.bp-promo__offer li i),
+.promoRedesign :global(.bp-promo__steps li > span),
+.promoRedesign :global(.bp-promo__faq article button b) { color: #83adff; }
+.promoRedesign :global(.bp-promo__faq article button:focus-visible),
+.promoRedesign :global(.bp-promo__copy-button:focus-visible),
+.promoRedesign :global(.bp-promo__actions a:focus-visible),
+.promoRedesign :global(.bp-promo__other a:focus-visible) {
+  outline: 2px solid #8ab2ff;
+  outline-offset: 3px;
+}
+.promoRedesign :global(.bp-promo__footer) {
+  color: #8795a9;
+  padding-inline: 4px;
+}
+.promoRedesign:global([dir="rtl"]) :global(.bp-promo__badge) { letter-spacing: 0; }
+.promoRedesign:global([dir="rtl"]) :global(.bp-promo__overline) { letter-spacing: 0; }
+
+/* 888Starz shares the same graphite/blue system; its red remains a restrained brand detail. */
+.starRedesign {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(57,124,255,.1), transparent 36%),
+    linear-gradient(180deg, #07090e, #090d14 55%, #07090e);
+}
+.starRedesign:global([data-888starz-promo] > section),
+.starRedesign:global([data-888starz-promo] > section[data-promo-steps]),
+.starRedesign:global([data-888starz-promo] > section[data-promo-faq]) {
+  border-color: rgba(145,170,207,.16) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, #111722, #0b1019) !important;
+  box-shadow: 0 20px 55px rgba(0,0,0,.3) !important;
+}
+.starRedesign:global([data-888starz-promo] > section:first-of-type > div > div) {
+  background-color: transparent;
+}
+.starRedesign:global([data-888starz-promo] [data-promo-highlights] > div),
+.starRedesign:global([data-888starz-promo] [data-promo-steps] > div > div),
+.starRedesign:global([data-888starz-promo] [data-promo-faq] > div > div) {
+  border-color: rgba(145,170,207,.14) !important;
+  background: rgba(255,255,255,.03) !important;
+}
+.starRedesign:global([data-888starz-promo] [data-promo-highlights] span) { color: #83adff !important; }
+.starRedesign:global([data-888starz-promo] button[data-cta^="promo-copy-"]) {
+  border-color: rgba(112,160,255,.68) !important;
+  background: rgba(3,8,16,.58) !important;
+}
+.starRedesign:global([data-888starz-promo] a[data-cta^="promo-signup-"]) {
+  background: #397cff !important;
+  box-shadow: 0 10px 26px rgba(57,124,255,.24) !important;
+}
+.starRedesign:global([data-888starz-promo] a[data-cta^="promo-apk-"]) {
+  border-color: rgba(145,170,207,.2) !important;
+  background: rgba(255,255,255,.035) !important;
+}
+.starRedesign:global([data-888starz-promo] a:hover),
+.starRedesign:global([data-888starz-promo] button:hover) { filter: brightness(1.08); }
+.starRedesign:global([data-888starz-promo] h1) {
+  font-size: clamp(29px, 3.7vw, 46px) !important;
+  line-height: 1.1 !important;
+}
+.starRedesign:global([data-888starz-promo] p) { color: #b9c5d6; }
+.starRedesign:global([data-888starz-promo] [data-affiliate-disclosure]) { color: #8e9db2 !important; }
+.starRedesign:global([data-888starz-promo] a:focus-visible),
+.starRedesign:global([data-888starz-promo] button:focus-visible) {
+  outline: 2px solid #8ab2ff;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .promoRedesign :global(.bp-promo__hero) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+  .promoRedesign :global(.bp-promo__code) { padding: 17px; }
+  .promoRedesign :global(.bp-promo__copy-button) { min-height: 66px; }
+}
+@media (max-width: 390px) {
+  .promoRedesign :global(.bp-promo__identity) { align-items: flex-start; }
+  .promoRedesign :global(.bp-promo__badge) { font-size: 9px; }
+}
+
+/* Remove the legacy lime/teal treatment from the verification companion panel. */
+.verificationRedesign :global(.border-s-2) { border-inline-start-color: #397cff !important; }
+.verificationRedesign :global(.text-\[\#63D471\]) { color: #8fb5ff !important; }
+.verificationRedesign :global(a) { color: #8fb5ff !important; }
+.verificationRedesign :global(summary:focus-visible) { outline: 2px solid #8ab2ff; outline-offset: 3px; }
+
+/* Retire the old bright-red 888Starz treatment while keeping its logo recognizable. */
+.starRedesign:global([data-888starz-promo] [class*="D9164C"]) {
+  border-color: rgba(112,160,255,.28) !important;
+}
+.starRedesign:global([data-888starz-promo] [class*="FF7A9C"]) {
+  color: #8fb5ff !important;
+}
+.starRedesign:global([data-888starz-promo] [class*="D9164C"]) {
+  background-color: rgba(57,124,255,.1) !important;
+}
+.starRedesign:global([data-888starz-promo] a[data-cta^="promo-signup-"]) {
+  background: #397cff !important;
+}

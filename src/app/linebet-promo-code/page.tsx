@@ -22,8 +22,8 @@ const TARGET = '/code-promo-linebet-senegal'
 const SITE_URL = 'https://bttspredict.com'
 
 export const metadata: Metadata = {
-  title: 'Code promo Linebet VISION221 : bonus mondial 300 %',
-  description: 'Code promo Linebet VISION221 valable dans le monde entier : bonus de dépôt de 300 %, cashback et bonus hebdomadaires. 18+.',
+  title: 'Code promo Linebet VISION221 : bonus et conditions',
+  description: 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez la disponibilité selon votre pays et votre compte avant dépôt. 18+.',
   robots: { index: true, follow: true },
   alternates: {
     // (2026-09-28) Canonical vers la page principale — conformément à
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Code promo Linebet VISION221 | BTTSPredict',
-    description: 'Code promo Linebet VISION221 valable dans le monde entier : bonus de dépôt de 300 %, cashback et bonus hebdomadaires. 18+.',
+    description: 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez la disponibilité selon votre pays et votre compte avant dépôt. 18+.',
     url: `${SITE_URL}${TARGET}`,
     type: 'website',
   },
@@ -60,17 +60,18 @@ export default function LinebetPromoCodePage() {
           Code promo Linebet VISION221
         </h1>
         <p style={{ fontSize: '0.875rem', marginBottom: '1.5rem', color: '#9DABBB', lineHeight: 1.6 }}>
-          Le code <strong style={{ color: '#63D471' }}>VISION221</strong> est valable dans le monde entier. Retrouvez les conditions et les étapes d’utilisation sur notre page dédiée.
+          Le code <strong style={{ color: '#8fb5ff' }}>VISION221</strong> est présenté comme international dans les pays où Linebet l’accepte. Vérifiez sa disponibilité et les conditions de votre compte avant tout dépôt.
         </p>
         <a
           href={TARGET}
           style={{
             display: 'inline-block',
             padding: '0.75rem 1.5rem',
-            backgroundColor: '#63D471',
-            color: '#071009',
+            backgroundColor: '#397cff',
+            color: '#ffffff',
             fontWeight: 700,
-            borderRadius: '0.5rem',
+            borderRadius: '0.75rem',
+            boxShadow: '0 12px 28px rgba(57,124,255,.24)',
             textDecoration: 'none',
             fontSize: '0.875rem',
           }}

@@ -37,7 +37,7 @@ const COPY: Record<Lang, {
     dir: 'ltr',
     badge: 'OFFRE 888STARZ',
     title: 'Code promo 888Starz btts221 : bonus 300 % annoncé',
-    positioning: 'L’offre communiquée pour 888Starz btts221 annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte : vérifiez la reconnaissance du code et les conditions auprès de 888Starz avant tout dépôt.',
+    positioning: 'Vous recherchez le code promo 888Starz ou le bonus 888Starz lié à btts221 ? L’offre communiquée annonce un bonus de dépôt de 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte : vérifiez la reconnaissance du code et les conditions auprès de 888Starz avant tout dépôt.',
     offer: 'Bonus de dépôt annoncé à 300 %',
     highlights: ['Cashback', 'Bonus hebdomadaires', 'Code exact : btts221'],
     guideTitle: 'Comment utiliser ce guide',
@@ -60,7 +60,7 @@ const COPY: Record<Lang, {
     dir: 'ltr',
     badge: '888STARZ OFFER',
     title: '888Starz Promo Code btts221: Advertised 300% Bonus',
-    positioning: 'The 888Starz btts221 offer is advertised with a 300% deposit bonus, cashback and weekly bonuses. Availability depends on country and account; confirm that the code is recognised and review the terms with 888Starz before depositing.',
+    positioning: 'Looking for the 888Starz promo code or the 888Starz bonus linked to btts221? The advertised offer includes a 300% deposit bonus, cashback and weekly bonuses. Availability depends on country and account; confirm that the code is recognised and review the terms with 888Starz before depositing.',
     offer: 'Advertised 300% Deposit Bonus',
     highlights: ['Cashback', 'Weekly bonuses', 'Exact code: btts221'],
     guideTitle: 'How to use this guide',
@@ -83,7 +83,7 @@ const COPY: Record<Lang, {
     dir: 'rtl',
     badge: 'عرض 888Starz',
     title: 'برومو كود 888Starz btts221: مكافأة معلنة 300%',
-    positioning: 'تتضمن المزايا المعلنة لرمز 888Starz ‏btts221 مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من قبول الرمز والشروط لدى 888Starz قبل الإيداع.',
+    positioning: 'هل تبحث عن برومو كود 888Starz أو عن مكافأة 888Starz المرتبطة بالرمز btts221؟ تشمل المزايا المعلنة مكافأة إيداع بنسبة 300% واستردادًا نقديًا ومكافآت أسبوعية. يعتمد التوفر على البلد والحساب؛ تحقق من قبول الرمز والشروط لدى 888Starz قبل الإيداع.',
     offer: 'مكافأة إيداع معلنة 300%',
     highlights: ['استرداد نقدي', 'مكافآت أسبوعية', 'الرمز الدقيق: btts221'],
     guideTitle: 'طريقة استخدام هذا الدليل',
@@ -292,7 +292,7 @@ export default function Star888PromoClient({
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#9FB6BB]">
               <span>{copy.disclosure}</span>
               <span aria-hidden="true">·</span>
-              <a href={lang === 'fr' ? '/jouer-responsable' : '/en/jouer-responsable'} className="font-semibold text-white underline underline-offset-2 hover:text-[#FF7A9C]">{copy.responsible}</a>
+              <a href={lang === 'fr' ? '/jouer-responsable' : `/${lang}/jouer-responsable`} className="font-semibold text-white underline underline-offset-2 hover:text-[#FF7A9C]">{copy.responsible}</a>
             </div>
           </div>
         </div>
