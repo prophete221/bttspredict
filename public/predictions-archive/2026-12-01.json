@@ -16878,7 +16878,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-04T03:53:55.194Z"
     },
     {
       "id": "stlouisc-vs-lafc-2026-12-03",
@@ -17068,7 +17070,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-04T03:53:48.082Z"
     },
     {
       "id": "alshabab-vs-alettifa-2026-12-03",
@@ -17623,7 +17627,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-04T03:53:41.349Z"
     },
     {
       "id": "altaawou-vs-abha-2026-12-03",
