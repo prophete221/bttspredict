@@ -720,13 +720,13 @@
 .verificationRedesign :global(summary:focus-visible) { outline: 2px solid #8ab2ff; outline-offset: 3px; }
 
 /* Retire the old bright-red 888Starz treatment while keeping its logo recognizable. */
-.starRedesign:global([data-888starz-promo] [class*="border-\\[\\#D9164C\\]"]) {
+.starRedesign:global([data-888starz-promo] [class*="D9164C"]) {
   border-color: rgba(112,160,255,.28) !important;
 }
-.starRedesign:global([data-888starz-promo] [class*="text-\\[\\#FF7A9C\\]"]) {
+.starRedesign:global([data-888starz-promo] [class*="FF7A9C"]) {
   color: #8fb5ff !important;
 }
-.starRedesign:global([data-888starz-promo] [class*="bg-\\[\\#D9164C\\]"]) {
+.starRedesign:global([data-888starz-promo] [class*="D9164C"]) {
   background-color: rgba(57,124,255,.1) !important;
 }
 .starRedesign:global([data-888starz-promo] a[data-cta^="promo-signup-"]) {
