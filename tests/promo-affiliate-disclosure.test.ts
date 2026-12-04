@@ -37,16 +37,16 @@ describe('Divulgation affiliée sur les pages promotionnelles', () => {
       expect(ctaIndex).toBeGreaterThanOrEqual(0)
       expect(disclosureIndex).toBeGreaterThan(ctaIndex)
       expect(html.slice(disclosureIndex, disclosureIndex + 500)).toContain(lang === 'fr'
-        ? 'Les liens vers l’opérateur sont affiliés ; BTTSPredict peut percevoir une commission si vous les utilisez.'
+        ? 'Les liens vers l’opérateur sont affiliés. BTTSPredict peut percevoir une commission, sans modifier le prix payé.'
         : lang === 'en'
-          ? 'Links to the operator are affiliate links; BTTSPredict may receive a commission if you use them.'
-          : 'روابط المشغّل تابعة؛ قد تحصل BTTSPredict على عمولة عند استخدامها.')
+          ? 'Operator links are affiliate links. BTTSPredict may receive a commission; this does not change the price you pay.'
+          : 'روابط المشغّل تابعة؛ قد تحصل BTTSPredict على عمولة، دون تغيير السعر الذي تدفعه.')
     }
 
     const source = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
     expect(source).toContain('data-affiliate-disclosure')
     expect(source).toContain('{L.affiliateDisclosure}')
-    expect(source).toContain('Links to the operator are affiliate links')
+    expect(source).toContain('Operator links are affiliate links')
     expect(source).toContain('Les liens vers l’opérateur sont affiliés')
     expect(source).toContain('روابط المشغّل تابعة')
   })
