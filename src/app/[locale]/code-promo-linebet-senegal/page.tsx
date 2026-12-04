@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
@@ -22,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? 'Linebet Promo Code VISION221: Bonus & Terms' : 'برومو كود Linebet VISION221: المكافأة والشروط'
+  const title = isEnglish ? 'Linebet Promo Code VISION221: Bonus 300% Guide (2026)' : 'برومو كود Linebet VISION221: دليل مكافأة 300% (2026)'
   const description = isEnglish
-    ? 'Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Looking for Linebet in Senegal? Check country and account eligibility and terms before depositing. 18+.'
-    : 'برومو كود Linebet هو VISION221: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. تحقق من توفر العرض وأهلية بلدك وحسابك والشروط قبل الإيداع. +18.'
+    ? 'Copy Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Step-by-step activation, country eligibility and checks before depositing. 18+.'
+    : 'انسخ برومو كود Linebet وهو VISION221: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. التفعيل خطوة بخطوة والأهلية حسب البلد والتحقق قبل الإيداع. +18.'
   return {
     title,
     description,
@@ -57,6 +58,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <LocalizedPromoClient bookmaker="linebet" />
       <PromoVerificationGuide bookmaker="linebet" lang={lang} />
+      <PromoValueContent bookmaker="linebet" lang={lang} />
     </>
   )
 }

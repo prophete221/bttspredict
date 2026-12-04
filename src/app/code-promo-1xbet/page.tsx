@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
 import XbetClient from './XbetClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-1xbet'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo 1xBet vipbtts : bonus et conditions'
-const DESCRIPTION = 'Code promo 1xBet vipbtts : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Consultez les conditions de l’offre et vérifiez l’éligibilité de votre compte avant dépôt. 18+.'
+const TITLE = 'Code promo 1xBet vipbtts : bonus 300 % et activation (2026)'
+const DESCRIPTION = 'Utilisez le code 1xBet vipbtts : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Où saisir le code, vérifier son application et lire les conditions avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
@@ -65,6 +66,7 @@ export default function CodePromo1xbetPage() {
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <XbetClient />
         <PromoVerificationGuide bookmaker="1xbet" lang="fr" />
+        <PromoValueContent bookmaker="1xbet" lang="fr" />
       </main>
       <Footer />
     </div>

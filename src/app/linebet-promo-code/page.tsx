@@ -1,40 +1,37 @@
 import type { Metadata } from 'next'
 
 /**
- * Page /linebet-promo-code — page indexable avec H1
+ * Page /linebet-promo-code — cible la requête anglaise "linebet promo code".
  *
- * Anciennement page de redirection noindex, cette page est désormais
- * indexable pour résoudre les erreurs Bing Webmaster Tools :
- *   1. noindex retiré → robots: { index: true, follow: true }
- *   2. Bug d'encodage meta robots corrigé (le champ `other` de Next.js
- *      générait des balises <meta name="http-equiv"> invalides au lieu de
- *      <meta http-equiv="refresh"> — le champ `other` est supprimé)
- *   3. H1 ajouté : "Linebet Promo Code Sénégal"
+ * Historique : ancienne page de redirection noindex, devenue indexable pour
+ * résoudre des erreurs Bing Webmaster Tools. La redirection .htaccess 301
+ * serveur reste le mécanisme principal vers /code-promo-linebet-senegal.
  *
- * Le canonical pointe vers /code-promo-linebet-senegal pour éviter le
- * duplicate content (Bing consolidera les signaux sur la page canonique).
- *
- * La redirection .htaccess 301 reste active côté serveur pour les
- * utilisateurs qui accèdent directement à cette URL.
+ * Éditorial (2026-12) : la page cible désormais la requête EN "linebet promo
+ * code". Le contenu visible est en anglais et le title est différencié du
+ * title FR de la page principale, afin qu'aucun doublon de titre n'apparaisse
+ * dans les SERP si la page est servie avant la redirection. Le canonical
+ * continue de consolider les signaux SEO sur /code-promo-linebet-senegal
+ * pour éviter le duplicate content.
  */
 
 const TARGET = '/code-promo-linebet-senegal'
 const SITE_URL = 'https://bttspredict.com'
 
 export const metadata: Metadata = {
-  title: 'Code promo Linebet VISION221 : bonus et conditions',
-  description: 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez la disponibilité selon votre pays et votre compte avant dépôt. 18+.',
+  title: 'Linebet Promo Code VISION221 — How to Activate the 300% Offer',
+  description: 'Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Where to enter the code, how to verify it and what to check before depositing. 18+.',
   robots: { index: true, follow: true },
   alternates: {
-    // (2026-09-28) Canonical vers la page principale — conformément à
-    // l'intention documentée en tête de fichier. La 301 serveur (.htaccess)
-    // reste le mécanisme principal ; ce canonical consolide les signaux
-    // SEO sur /code-promo-linebet-senegal si le fichier statique est servi.
+    // Canonical vers la page principale — conformément à l'intention
+    // documentée en tête de fichier. La 301 serveur (.htaccess) reste le
+    // mécanisme principal ; ce canonical consolide les signaux SEO sur
+    // /code-promo-linebet-senegal si le fichier statique est servi.
     canonical: `${SITE_URL}${TARGET}`,
   },
   openGraph: {
-    title: 'Code promo Linebet VISION221 | BTTSPredict',
-    description: 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez la disponibilité selon votre pays et votre compte avant dépôt. 18+.',
+    title: 'Linebet Promo Code VISION221 | BTTSPredict',
+    description: 'Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Verify availability and terms for your country and account before depositing. 18+.',
     url: `${SITE_URL}${TARGET}`,
     type: 'website',
   },
@@ -57,10 +54,10 @@ export default function LinebetPromoCodePage() {
     >
       <div style={{ maxWidth: '500px' }}>
         <h1 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1rem', color: '#F2F6FA' }}>
-          Code promo Linebet VISION221
+          Linebet Promo Code VISION221
         </h1>
         <p style={{ fontSize: '0.875rem', marginBottom: '1.5rem', color: '#9DABBB', lineHeight: 1.6 }}>
-          Le code <strong style={{ color: '#8fb5ff' }}>VISION221</strong> est présenté comme international dans les pays où Linebet l’accepte. Vérifiez sa disponibilité et les conditions de votre compte avant tout dépôt.
+          The code <strong style={{ color: '#8fb5ff' }}>VISION221</strong> is presented as international in the countries where Linebet accepts it. Check its availability and the terms of your account before any deposit.
         </p>
         <a
           href={TARGET}
@@ -76,10 +73,10 @@ export default function LinebetPromoCodePage() {
             fontSize: '0.875rem',
           }}
         >
-          Voir le code promo Linebet
+          Open the Linebet promo guide
         </a>
         <p style={{ fontSize: '0.75rem', marginTop: '1.5rem', color: '#9DABBB' }}>
-          18+ · Lien d&apos;affiliation rémunéré · Aucun gain garanti
+          18+ · Paid affiliate link · No winnings guaranteed
         </p>
       </div>
       {/* Redirection JavaScript — fallback si .htaccess 301 non atteint */}

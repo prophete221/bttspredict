@@ -177,9 +177,13 @@ export default function Home() {
         </section>
 
         <section className="bp-internal-links" aria-label="Guides et offres">
-          <a href="/bonus-888starz" className="text-[#9DABBB] hover:text-[#2F7DFF] transition-colors">Bonus 888Starz</a>
-          <span className="text-[#223041]">·</span>
           <a href="/code-promo-linebet-senegal" className="text-[#9DABBB] hover:text-[#2F7DFF] transition-colors">Code Promo Linebet</a>
+          <span className="text-[#223041]">·</span>
+          <a href="/code-promo-1xbet" className="text-[#9DABBB] hover:text-[#2F7DFF] transition-colors">Code Promo 1xBet</a>
+          <span className="text-[#223041]">·</span>
+          <a href="/code-promo-melbet" className="text-[#9DABBB] hover:text-[#2F7DFF] transition-colors">Code Promo Melbet</a>
+          <span className="text-[#223041]">·</span>
+          <a href="/bonus-888starz" className="text-[#9DABBB] hover:text-[#2F7DFF] transition-colors">Bonus 888Starz</a>
           <span className="text-[#223041]">·</span>
           <a href="/btts-c-est-quoi" className="text-[#9DABBB] hover:text-[#2F7DFF] transition-colors">BTTS signification</a>
         </section>

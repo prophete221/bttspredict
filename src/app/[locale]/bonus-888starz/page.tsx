@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
@@ -22,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? '888Starz Promo Code btts221: Bonus & Terms' : 'برومو كود 888Starz btts221: المكافأة والشروط'
+  const title = isEnglish ? '888Starz Promo Code btts221: 300% Bonus Guide (2026)' : 'برومو كود 888Starz btts221: دليل مكافأة 300% (2026)'
   const description = isEnglish
-    ? '888Starz promo code btts221: advertised 300% deposit bonus, cashback and weekly bonuses. See the advertised benefits and check code acceptance, country eligibility and current terms before depositing. 18+.'
-    : 'برومو كود 888Starz هو btts221: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. تحقق من قبول الرمز وأهلية بلدك وحسابك والشروط قبل الإيداع. +18.'
+    ? 'Use 888Starz promo code btts221: advertised 300% deposit bonus, cashback and weekly bonuses. How to activate the offer, check eligibility and read the terms before depositing. 18+.'
+    : 'استخدم برومو كود 888Starz وهو btts221: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. كيفية تفعيل العرض والتحقق من الأهلية وقراءة الشروط قبل الإيداع. +18.'
   return {
     title,
     description,
@@ -57,6 +58,7 @@ export default async function Localized888StarzPage({ params }: { params: Promis
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <LocalizedPromoClient bookmaker="888starz" />
       <PromoVerificationGuide bookmaker="888starz" lang={lang} variant="offer" />
+      <PromoValueContent bookmaker="888starz" lang={lang} />
     </>
   )
 }

@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
 import MelbetClient from './MelbetClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-melbet'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Melbet Bttswin : bonus et conditions'
-const DESCRIPTION = 'Code promo Melbet Bttswin : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez le B majuscule, l’éligibilité de votre compte et les conditions avant dépôt. 18+.'
+const TITLE = 'Code promo Melbet Bttswin : bonus 300 % expliqué (2026)'
+const DESCRIPTION = 'Code Melbet Bttswin (B majuscule) : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Inscription, champ promo et conditions à vérifier avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = 'Code Melbet Bttswin : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez les conditions applicables à votre pays et votre compte chez Melbet. 18+.'
 
@@ -65,6 +66,7 @@ export default function CodePromoMelbetPage() {
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <MelbetClient />
         <PromoVerificationGuide bookmaker="melbet" lang="fr" />
+        <PromoValueContent bookmaker="melbet" lang="fr" />
       </main>
       <Footer />
     </div>

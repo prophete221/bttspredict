@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
 import LinebetClient from './LinebetClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Linebet VISION221 : bonus et conditions'
-const DESCRIPTION = 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vous cherchez Linebet Sénégal ? Vérifiez l’éligibilité et les conditions avant tout dépôt. 18+.'
+const TITLE = 'Code promo Linebet VISION221 : guide du bonus 300 % (2026)'
+const DESCRIPTION = 'Copiez le code Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Activation pas à pas, éligibilité par pays et vérifications avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
@@ -65,6 +66,7 @@ export default function CodePromoLinebetSenegalPage() {
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <LinebetClient />
         <PromoVerificationGuide bookmaker="linebet" lang="fr" />
+        <PromoValueContent bookmaker="linebet" lang="fr" />
       </main>
       <Footer />
     </div>

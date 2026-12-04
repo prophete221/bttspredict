@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
@@ -22,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? 'Melbet Promo Code Bttswin: Bonus & Terms' : 'برومو كود MelBet Bttswin: هل يوجد رهان مجاني؟'
+  const title = isEnglish ? 'Melbet Promo Code Bttswin: 300% Bonus Explained (2026)' : 'برومو كود Melbet Bttswin: شرح مكافأة 300% (2026)'
   const description = isEnglish
-    ? 'Melbet promo code Bttswin: advertised 300% deposit bonus, cashback and weekly bonuses. No separate free bet is confirmed here. Check the capital B, eligibility and current terms before depositing. 18+.'
-    : 'هل يوفر برومو كود MelBet Bttswin رهانًا مجانيًا؟ لا يوجد تأكيد على رهان مجاني أو مكافأة دون إيداع. المزايا المعلنة تشمل مكافأة إيداع 300% واستردادًا نقديًا ومكافآت أسبوعية؛ تحقق من الشروط والأهلية. +18.'
+    ? 'Melbet promo code Bttswin (capital B): advertised 300% deposit bonus, cashback and weekly bonuses. Sign-up, promo-code field and terms to check before depositing. 18+.'
+    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. التسجيل وحقل الرمز والشروط التي تتحقق منها قبل الإيداع. +18.'
   return {
     title,
     description,
@@ -57,6 +58,7 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <LocalizedPromoClient bookmaker="melbet" />
       <PromoVerificationGuide bookmaker="melbet" lang={lang} />
+      <PromoValueContent bookmaker="melbet" lang={lang} />
     </>
   )
 }

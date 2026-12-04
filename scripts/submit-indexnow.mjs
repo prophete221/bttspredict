@@ -12,34 +12,46 @@ const HOST = 'bttspredict.com'
 const KEY_LOCATION = `https://${HOST}/${INDEXNOW_KEY}.txt`
 
 // URLs prioritaires à signaler à l'indexation après publication.
+// Liste resynchronisée le 2026-12-05 (accord propriétaire) : retrait des URLs
+// mortes (/blog, /bookmakers, /equipe, /presse, anciens slugs 301) et ajout
+// des cinq pages promotionnelles dans leurs trois langues FR / EN / AR.
 const URLS = [
+  // Accueil + pages principales FR
   'https://bttspredict.com/',
   'https://bttspredict.com/pronostics',
   'https://bttspredict.com/vip',
   'https://bttspredict.com/statistiques',
-  'https://bttspredict.com/bookmakers',
   'https://bttspredict.com/methodologie',
   'https://bttspredict.com/historique',
+  'https://bttspredict.com/resultats-verifies',
   'https://bttspredict.com/btts-c-est-quoi',
   'https://bttspredict.com/guide-que-signifie-btts',
+  'https://bttspredict.com/btts-and-over-2-5-predictions-today',
+  'https://bttspredict.com/ai-correct-score-predictions',
+  'https://bttspredict.com/aviator',
+  'https://bttspredict.com/competitions',
+  'https://bttspredict.com/btts/predictions/today',
+  'https://bttspredict.com/over-2-5/predictions/today',
+  // Pages promotionnelles FR
   'https://bttspredict.com/code-promo-linebet-senegal',
+  'https://bttspredict.com/code-promo-1xbet',
+  'https://bttspredict.com/code-promo-melbet',
   'https://bttspredict.com/bonus-888starz',
-  'https://bttspredict.com/equipe',
-  'https://bttspredict.com/presse',
-  'https://bttspredict.com/blog',
-  'https://bttspredict.com/blog/comment-analyser-match-btts',
-  'https://bttspredict.com/blog/strategie-mise-over-2-5',
-  'https://bttspredict.com/blog/gestion-bankroll-paris-sportifs',
-  'https://bttspredict.com/blog/meilleurs-championnats-btts',
-  'https://bttspredict.com/blog/guide-linebet-inscription',
-  'https://bttspredict.com/over-2-5-predictions',
-  'https://bttspredict.com/correct-score-predictions',
-  'https://bttspredict.com/football-predictions-today',
-  'https://bttspredict.com/betting-tips',
-  'https://bttspredict.com/league-predictions',
-  'https://bttspredict.com/team-predictions',
-  'https://bttspredict.com/match-predictions',
-  'https://bttspredict.com/linebet-promo-code'
+  'https://bttspredict.com/bonus-888starz-btts221',
+  // Pages promotionnelles EN
+  'https://bttspredict.com/en',
+  'https://bttspredict.com/en/code-promo-linebet-senegal',
+  'https://bttspredict.com/en/code-promo-1xbet',
+  'https://bttspredict.com/en/code-promo-melbet',
+  'https://bttspredict.com/en/bonus-888starz',
+  'https://bttspredict.com/en/bonus-888starz-btts221',
+  // Pages promotionnelles AR (arabe réservé aux pages promo)
+  'https://bttspredict.com/ar',
+  'https://bttspredict.com/ar/code-promo-linebet-senegal',
+  'https://bttspredict.com/ar/code-promo-1xbet',
+  'https://bttspredict.com/ar/code-promo-melbet',
+  'https://bttspredict.com/ar/bonus-888starz',
+  'https://bttspredict.com/ar/bonus-888starz-btts221',
 ]
 
 async function submitToIndexNow() {

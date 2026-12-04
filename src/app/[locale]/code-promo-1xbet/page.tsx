@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
@@ -22,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? '1xBet Promo Code vipbtts: Bonus & Terms' : 'برومو كود 1xBet vipbtts: المكافأة والشروط'
+  const title = isEnglish ? '1xBet Promo Code vipbtts: 300% Bonus & Activation (2026)' : 'برومو كود 1xBet vipbtts: مكافأة 300% والتفعيل (2026)'
   const description = isEnglish
-    ? '1xBet promo code vipbtts: advertised 300% deposit bonus, cashback and weekly bonuses. Review the current offer terms and confirm country and account eligibility before depositing. 18+.'
-    : 'برومو كود 1xBet هو vipbtts: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. راجع شروط العرض وتحقق من أهلية بلدك وحسابك قبل الإيداع. +18.'
+    ? 'Use 1xBet promo code vipbtts: advertised 300% deposit bonus, cashback and weekly bonuses. Where to enter the code, verify it applies and read the terms before depositing. 18+.'
+    : 'استخدم برومو كود 1xBet وهو vipbtts: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. مكان إدخال الرمز والتحقق من تطبيقه وقراءة الشروط قبل الإيداع. +18.'
   return {
     title,
     description,
@@ -57,6 +58,7 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <LocalizedPromoClient bookmaker="1xbet" />
       <PromoVerificationGuide bookmaker="1xbet" lang={lang} />
+      <PromoValueContent bookmaker="1xbet" lang={lang} />
     </>
   )
 }

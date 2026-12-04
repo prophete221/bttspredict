@@ -19,6 +19,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Le code VISION221 est-il réservé au Sénégal ?', a: 'Le code est communiqué comme international, mais sa disponibilité dépend du pays et du compte. Vérifiez sa reconnaissance directement auprès de Linebet avant tout dépôt.' },
       { q: 'Comment utiliser le code VISION221 ?', a: 'Copiez VISION221 exactement, consultez l’offre sur Linebet et vérifiez que les conditions et le code sont bien reconnus avant tout dépôt. BTTSPredict ne peut pas appliquer le code à votre compte.' },
       { q: 'Que faire si Linebet refuse le code ?', a: 'Vérifiez l’orthographe et les majuscules, puis contrôlez l’éligibilité de votre pays et de votre compte auprès de Linebet. Si l’offre reste incertaine, contactez son assistance avant de déposer.' },
+      { q: 'Le code VISION221 fonctionne-t-il en Côte d’Ivoire, au Cameroun ou ailleurs ?', a: 'Le code est présenté comme international, dans les pays où Linebet l’accepte. L’éligibilité réelle dépend de votre pays et de votre compte : demandez confirmation à l’assistance Linebet avant de déposer.' },
+      { q: 'Le code promo Linebet VISION221 expire-t-il ?', a: 'Aucune date d’expiration n’est confirmée ici. Les offres peuvent évoluer : contrôlez la validité du code et les conditions directement chez Linebet avant tout dépôt.' },
+      { q: 'Puis-je utiliser VISION221 sur l’application Linebet ?', a: 'Le site et l’APK sont deux accès distincts au même opérateur. Saisissez VISION221 là où Linebet demande un code promo, puis vérifiez que l’offre correspondante s’affiche avant de déposer.' },
     ],
     en: [
       { q: 'What is the Linebet promo code?', a: 'The exact code presented by BTTSPredict is VISION221 (case-sensitive). VISION221 is described as an international code, but availability depends on the country and account. Confirm recognition directly with Linebet before depositing.' },
@@ -26,6 +29,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Is VISION221 only for Senegal?', a: 'The code is described as international, but availability depends on the country and account. Confirm recognition directly with Linebet before depositing.' },
       { q: 'How do I use the VISION221 code?', a: 'Copy VISION221 exactly, review the offer on Linebet and make sure the code and terms are recognised before depositing. BTTSPredict cannot apply a code to your account.' },
       { q: 'What if Linebet rejects the code?', a: 'Check the spelling and capital letters, then confirm your country and account eligibility with Linebet. If the offer is unclear, contact its support before depositing.' },
+      { q: 'Does VISION221 work in Côte d’Ivoire, Cameroon or other countries?', a: 'The code is described as international, in countries where Linebet accepts it. Actual eligibility depends on your country and account: ask Linebet support for confirmation before depositing.' },
+      { q: 'Does the Linebet promo code VISION221 expire?', a: 'No expiry date is confirmed here. Offers can change: check the code validity and terms directly with Linebet before depositing.' },
+      { q: 'Can I use VISION221 in the Linebet app?', a: 'The website and the APK are two separate access routes. Enter VISION221 where Linebet asks for a promo code, then check that the matching offer is displayed before depositing.' },
     ],
     ar: [
       { q: 'ما هو رمز Linebet الترويجي؟', a: 'الرمز الدقيق الذي تعرضه BTTSPredict هو VISION221 (مع مراعاة الأحرف الكبيرة).' },
@@ -33,6 +39,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'هل يقتصر الرمز VISION221 على السنغال؟', a: 'لا. يُعرض VISION221 بوصفه عرضًا دوليًا، لكن Linebet هي التي تحدد التوافر والأهلية لكل بلد وحساب.' },
       { q: 'كيف أستخدم الرمز VISION221؟', a: 'انسخ VISION221 كما هو، وراجع العرض لدى Linebet، وتأكد من قبول الرمز وظهور الشروط قبل أي إيداع. لا تستطيع BTTSPredict تطبيق الرمز على حسابك.' },
       { q: 'ماذا أفعل إذا رفضت Linebet الرمز؟', a: 'تحقق من كتابة الرمز والأحرف الكبيرة، ثم اسأل Linebet عن أهلية بلدك وحسابك. إذا لم تكن الشروط واضحة، فتواصل مع الدعم قبل الإيداع.' },
+      { q: 'هل يعمل الرمز VISION221 في كوت ديفوار أو الكاميرون أو بلدان أخرى؟', a: 'يُقدَّم الرمز كعرض دولي في البلدان التي تقبله Linebet. تعتمد الأهلية الفعلية على بلدك وحسابك؛ اطلب التأكيد من دعم Linebet قبل الإيداع.' },
+      { q: 'هل تنتهي صلاحية برومو كود Linebet VISION221؟', a: 'لا يوجد تاريخ انتهاء مؤكد هنا. قد تتغير العروض: تحقق من صلاحية الرمز والشروط لدى Linebet مباشرة قبل الإيداع.' },
+      { q: 'هل أستخدم VISION221 في تطبيق Linebet؟', a: 'الموقع وملف APK مدخلان منفصلان لنفس المشغّل. أدخل VISION221 حيث تطلب Linebet رمزًا ترويجيًا، ثم تحقق من ظهور العرض المطابق قبل الإيداع.' },
     ],
   },
   '1xbet': {
@@ -42,6 +51,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Le code vipbtts donne-t-il un pari gratuit sans dépôt ?', a: 'Non. Les informations disponibles décrivent un bonus de dépôt, du cashback et des bonus hebdomadaires ; elles ne confirment pas un pari gratuit distinct ou une offre sans dépôt.' },
       { q: 'Comment utiliser vipbtts ?', a: 'Copiez vipbtts en minuscules, ouvrez 1xBet et suivez les indications affichées pour le code. Vérifiez que l’offre correspondante apparaît et lisez ses conditions avant de déposer.' },
       { q: 'Pourquoi le code 1xBet peut-il être refusé ?', a: 'Une erreur de saisie, l’éligibilité du compte ou les conditions locales peuvent empêcher son application. Vérifiez ces points auprès de 1xBet avant tout dépôt.' },
+      { q: 'Le code vipbtts est-il valable dans tous les pays ?', a: 'La disponibilité dépend du pays et du compte. Demandez à 1xBet si le code et l’offre annoncée s’appliquent à votre situation avant de déposer.' },
+      { q: 'Le code promo 1xBet expire-t-il ?', a: 'Aucune date d’expiration n’est confirmée ici. Contrôlez la validité de vipbtts et les conditions en vigueur sur 1xBet avant tout dépôt.' },
+      { q: 'Où saisir vipbtts lors de l’inscription ?', a: 'Le champ de code promo apparaît selon le parcours affiché par 1xBet, à l’inscription ou au dépôt. Recopiez vipbtts en minuscules, puis vérifiez que l’offre correspondante s’affiche.' },
     ],
     en: [
       { q: 'What is the 1xBet promo code?', a: 'The exact code presented for 1xBet is vipbtts, in lowercase.' },
@@ -49,6 +61,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Does vipbtts provide a no-deposit free bet?', a: 'No. The available information describes a deposit bonus, cashback and weekly bonuses; it does not confirm a separate free bet or no-deposit offer.' },
       { q: 'How do I use vipbtts?', a: 'Copy vipbtts in lowercase, open 1xBet and follow the instructions shown for the code. Check that the matching offer appears and read its terms before depositing.' },
       { q: 'Why might 1xBet reject the code?', a: 'A typing error, account eligibility or local terms may prevent the code from being applied. Check these points with 1xBet before depositing.' },
+      { q: 'Is vipbtts valid in every country?', a: 'Availability depends on the country and account. Ask 1xBet whether the code and the advertised offer apply to your situation before depositing.' },
+      { q: 'Does the 1xBet promo code expire?', a: 'No expiry date is confirmed here. Check the validity of vipbtts and the current terms on 1xBet before depositing.' },
+      { q: 'Where do I enter vipbtts at sign-up?', a: 'The promo-code field appears where 1xBet displays it, at registration or deposit. Copy vipbtts in lowercase, then check that the matching offer is shown.' },
     ],
     ar: [
       { q: 'ما هو رمز 1xBet الترويجي؟', a: 'الرمز الدقيق المعروض لـ 1xBet هو vipbtts بالأحرف الصغيرة.' },
@@ -56,6 +71,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'هل يمنح الرمز vipbtts رهانًا مجانيًا دون إيداع؟', a: 'لا. المعلومات المتاحة تصف مكافأة إيداع واستردادًا نقديًا ومكافآت أسبوعية؛ ولا تؤكد رهانًا مجانيًا منفصلًا أو عرضًا دون إيداع.' },
       { q: 'كيف أستخدم الرمز vipbtts؟', a: 'انسخ vipbtts بالأحرف الصغيرة، وافتح 1xBet، واتبع التعليمات الظاهرة للرمز. تأكد من ظهور العرض المطابق واقرأ شروطه قبل الإيداع.' },
       { q: 'لماذا قد ترفض 1xBet الرمز؟', a: 'قد يمنع خطأ الكتابة أو أهلية الحساب أو الشروط المحلية تطبيق الرمز. تحقق من هذه الأمور لدى 1xBet قبل الإيداع.' },
+      { q: 'هل الرمز vipbtts صالح في كل البلدان؟', a: 'يعتمد التوفر على البلد والحساب. اسأل 1xBet عما إذا كان الرمز والعرض المعلن ينطبقان على وضعك قبل الإيداع.' },
+      { q: 'هل تنتهي صلاحية برومو كود 1xBet؟', a: 'لا يوجد تاريخ انتهاء مؤكد هنا. تحقق من صلاحية vipbtts والشروط السارية لدى 1xBet قبل الإيداع.' },
+      { q: 'أين أُدخل vipbtts عند التسجيل؟', a: 'يظهر حقل الرمز الترويجي حيث تعرضه 1xBet، عند التسجيل أو الإيداع. انسخ vipbtts بالأحرف الصغيرة، ثم تحقق من ظهور العرض المطابق.' },
     ],
   },
   melbet: {
@@ -65,6 +83,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Bttswin inclut-il un pari gratuit distinct ?', a: 'Aucun pari gratuit distinct ni bonus sans dépôt n’est confirmé ici. Les avantages présentés sont un bonus de dépôt, du cashback et des bonus hebdomadaires.' },
       { q: 'Comment utiliser le code Bttswin ?', a: 'Copiez Bttswin en respectant le B majuscule, consultez l’offre sur Melbet et vérifiez que le code est reconnu et que les conditions vous conviennent avant de déposer.' },
       { q: 'Que faire si Bttswin ne fonctionne pas ?', a: 'Vérifiez le B majuscule et l’absence d’espace, puis demandez à Melbet de confirmer l’éligibilité de votre compte et les conditions applicables.' },
+      { q: 'Bttswin fonctionne-t-il sur l’application Melbet ?', a: 'Le site et l’application sont deux parcours distincts. Saisissez Bttswin avec son B majuscule là où Melbet demande un code promo, puis vérifiez que l’offre correspondante s’affiche.' },
+      { q: 'Le code promo Melbet expire-t-il ?', a: 'Aucune date d’expiration n’est confirmée ici. Vérifiez la validité de Bttswin et les conditions applicables à votre pays et votre compte auprès de Melbet.' },
+      { q: 'Puis-je cumuler Bttswin avec le cashback ou les bonus hebdomadaires ?', a: 'Le cumul n’est pas confirmé ici. Avant de déposer, demandez à Melbet si le bonus s’ajoute au cashback et aux bonus hebdomadaires ou s’il les remplace.' },
     ],
     en: [
       { q: 'What is the Melbet promo code?', a: 'The exact code presented for Melbet is Bttswin, with an initial capital B.' },
@@ -72,6 +93,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Does Bttswin include a separate free bet?', a: 'No separate free bet or no-deposit bonus is confirmed here. The benefits presented are a deposit bonus, cashback and weekly bonuses.' },
       { q: 'How do I use the Bttswin code?', a: 'Copy Bttswin with its initial capital B, review the offer on Melbet and confirm that the code is recognised and the terms suit you before depositing.' },
       { q: 'What if Bttswin does not work?', a: 'Check the capital B and remove any extra spaces, then ask Melbet to confirm your account eligibility and the applicable terms.' },
+      { q: 'Does Bttswin work in the Melbet app?', a: 'The website and the app are two separate routes. Enter Bttswin with its capital B where Melbet asks for a promo code, then check that the matching offer is displayed.' },
+      { q: 'Does the Melbet promo code expire?', a: 'No expiry date is confirmed here. Check the validity of Bttswin and the terms that apply to your country and account with Melbet.' },
+      { q: 'Can I combine Bttswin with cashback or weekly bonuses?', a: 'Stacking is not confirmed here. Before depositing, ask Melbet whether the bonus adds to the cashback and weekly bonuses or replaces them.' },
     ],
     ar: [
       { q: 'ما هو رمز Melbet الترويجي؟', a: 'الرمز الدقيق المعروض لـ Melbet هو Bttswin ويبدأ بحرف B كبير.' },
@@ -80,6 +104,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'هل يتضمن Bttswin رهانًا مجانيًا منفصلًا؟', a: 'لا يوجد هنا تأكيد لرهان مجاني منفصل أو مكافأة دون إيداع. المزايا المعروضة هي مكافأة إيداع واسترداد نقدي ومكافآت أسبوعية.' },
       { q: 'كيف أستخدم رمز Bttswin؟', a: 'انسخ Bttswin مع كتابة الحرف الأول B كبيرًا، وراجع العرض لدى Melbet، وتأكد من قبول الرمز وملاءمة الشروط لك قبل الإيداع.' },
       { q: 'ماذا أفعل إذا لم يعمل Bttswin؟', a: 'تحقق من الحرف B الكبير واحذف أي مسافات إضافية، ثم اطلب من Melbet تأكيد أهلية حسابك والشروط المطبقة.' },
+      { q: 'هل يعمل Bttswin في تطبيق Melbet؟', a: 'الموقع والتطبيق مساران منفصلان. أدخل Bttswin بحرف B كبير حيث تطلب Melbet رمزًا ترويجيًا، ثم تحقق من ظهور العرض المطابق.' },
+      { q: 'هل تنتهي صلاحية برومو كود Melbet؟', a: 'لا يوجد تاريخ انتهاء مؤكد هنا. تحقق من صلاحية Bttswin والشروط المنطبقة على بلدك وحسابك لدى Melbet.' },
+      { q: 'هل أجمع Bttswin مع الاسترداد النقدي أو المكافآت الأسبوعية؟', a: 'لا يوجد تأكيد للجمع هنا. قبل الإيداع، اسأل Melbet عما إذا كانت المكافأة تُضاف إلى الاسترداد النقدي والمكافآت الأسبوعية أم تحل محلها.' },
     ],
   },
   '888starz': {
@@ -90,6 +117,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Le code btts221 garantit-il un pari gratuit ?', a: 'Aucun pari gratuit distinct ni bonus sans dépôt n’est confirmé ici. Le pourcentage du bonus ne précise pas à lui seul les plafonds ou les conditions de retrait.' },
       { q: 'Comment vérifier que btts221 est appliqué ?', a: 'Copiez btts221, consultez l’interface officielle de 888Starz et vérifiez qu’un champ de code ou une offre correspondante est bien affiché. Un clic sur un lien ou un téléchargement ne prouve pas l’activation.' },
       { q: 'Que faire si 888Starz ne reconnaît pas btts221 ?', a: 'Vérifiez la saisie exacte et demandez à l’assistance officielle si le code est disponible pour votre pays et votre compte. Ne déposez pas uniquement dans l’espoir de l’activer.' },
+      { q: 'Le code btts221 est-il réservé aux nouveaux inscrits ?', a: 'Les informations disponibles ne précisent pas l’éligibilité. Demandez à 888Starz si btts221 s’applique à votre situation avant tout dépôt.' },
+      { q: 'Le code promo 888Starz expire-t-il ?', a: 'Aucune date d’expiration n’est confirmée ici. Contrôlez la validité de btts221 et les conditions en vigueur directement chez 888Starz.' },
+      { q: 'btts221 fonctionne-t-il sur mobile ?', a: 'Le code s’applique là où 888Starz propose un champ promo, sur site ou sur application. Saisissez btts221 en minuscules et vérifiez que l’offre correspondante s’affiche.' },
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
@@ -98,6 +128,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Does btts221 guarantee a free bet?', a: 'No separate free bet or no-deposit bonus is confirmed here. The bonus percentage alone does not specify caps or withdrawal terms.' },
       { q: 'How can I check whether btts221 was applied?', a: 'Copy btts221, open the official 888Starz interface and check whether a promo-code field or matching offer is displayed. Clicking a link or downloading an app does not prove activation.' },
       { q: 'What if 888Starz does not recognise btts221?', a: 'Check the exact spelling and ask official support whether the code is available for your country and account. Do not deposit solely in the hope of activating it.' },
+      { q: 'Is btts221 reserved for new customers?', a: 'The available information does not state eligibility. Ask 888Starz whether btts221 applies to your situation before depositing.' },
+      { q: 'Does the 888Starz promo code expire?', a: 'No expiry date is confirmed here. Check the validity of btts221 and the current terms directly with 888Starz.' },
+      { q: 'Does btts221 work on mobile?', a: 'The code applies wherever 888Starz shows a promo field, on site or app. Enter btts221 in lowercase and check that the matching offer is displayed.' },
     ],
     ar: [
       { q: 'ما هو الرمز الترويجي لـ 888Starz؟', a: 'الرمز الدقيق المعروض لـ 888Starz هو btts221 بالأحرف الصغيرة.' },
@@ -105,6 +138,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'هل يضمن الرمز btts221 رهانًا مجانيًا؟', a: 'لا يوجد هنا تأكيد لرهان مجاني منفصل أو مكافأة دون إيداع. نسبة المكافأة وحدها لا تحدد السقف أو شروط السحب.' },
       { q: 'كيف أتحقق من تطبيق الرمز btts221؟', a: 'انسخ btts221 وافتح واجهة 888Starz الرسمية، ثم تحقق من ظهور حقل للرمز أو عرض مطابق. فتح الرابط أو تنزيل التطبيق لا يثبت تفعيل الرمز.' },
       { q: 'ماذا أفعل إذا لم يتعرف 888Starz على btts221؟', a: 'تحقق من كتابة الرمز بدقة، واسأل الدعم الرسمي عما إذا كان متاحًا لبلدك وحسابك. لا تودع المال لمجرد الأمل في تفعيله.' },
+      { q: 'هل الرمز btts221 مخصص للعملاء الجدد فقط؟', a: 'المعلومات المتاحة لا تحدد الأهلية. اسأل 888Starz عما إذا كان btts221 ينطبق على وضعك قبل الإيداع.' },
+      { q: 'هل تنتهي صلاحية برومو كود 888Starz؟', a: 'لا يوجد تاريخ انتهاء مؤكد هنا. تحقق من صلاحية btts221 والشروط السارية لدى 888Starz مباشرة.' },
+      { q: 'هل يعمل btts221 على الهاتف؟', a: 'ينطبق الرمز حيث تعرض 888Starz خانة للرمز، على الموقع أو التطبيق. أدخل btts221 بالأحرف الصغيرة وتحقق من ظهور العرض المطابق.' },
     ],
   },
 }

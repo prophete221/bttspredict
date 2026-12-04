@@ -12,7 +12,11 @@ const frozenFiles = {
   // modifiée ni supprimée.
   'src/app/sitemap.ts': '97dddf701e97cdac9cf4538b241ef3bd9cddfee6d87cc9131ad55b2f886827b5',
   'public/robots.txt': 'b4b9f8f614a1db2b109474b66dad46ae8c981f8f979b4df63beaaf653b61e25b',
-  'scripts/submit-indexnow.mjs': 'f427299dae1ca9b41d56506945e91eb55fcd3185d79d2b5077e6a5ae8ffe142d',
+  // Hash mis à jour le 2026-12-05 (accord propriétaire, feu vert trafic) :
+  // liste IndexNow resynchronisée — retrait des URLs mortes (/blog, /bookmakers,
+  // /equipe, /presse, anciens slugs 301) et ajout des cinq pages promotionnelles
+  // FR / EN / AR pour accélérer l'indexation Bing des pages promo.
+  'scripts/submit-indexnow.mjs': 'd6cca18de3de98a94d83bde5f1894dea2cca68b62ff9968bffbcf4796207a6c0',
 }
 const frozenMetadata = {
   'src/app/layout.tsx': '00ed1e3d4fe5ad47d253833d6b2d0b31faca98a28e596efa0bf96b6082ceaaf3',

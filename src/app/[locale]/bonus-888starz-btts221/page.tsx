@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Btts221PromoClient from '@/components/bttsbet/Btts221PromoClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
+import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 
@@ -23,10 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') notFound()
-  const title = isEnglish ? '888Starz Code btts221: How to Use It' : 'برومو كود 888Starz btts221: كيفية استخدامه؟'
+  const title = isEnglish ? 'Where to Enter the 888Starz btts221 Code — Step-by-Step' : 'أين تُدخل رمز 888Starz btts221؟ خطوة بخطوة'
   const description = isEnglish
-    ? 'Where do you enter 888Starz code btts221? Learn how to find the promo field, check whether the code is applied and review the offer terms before registering or depositing. 18+.'
-    : 'أين تدخل برومو كود 888Starz btts221؟ تعرّف على مكان خانة الرمز وكيفية التحقق من تطبيقه ومراجعة شروط العرض قبل التسجيل أو الإيداع. +18.'
+    ? 'Can’t find the 888Starz promo field? btts221 tutorial: where to enter the code at sign-up, how to verify it applied and which terms to read before depositing. 18+.'
+    : 'خانة الرمز 888Starz لا تظهر؟ دليل btts221: مكان إدخال الرمز عند التسجيل والتحقق من تطبيقه والشروط التي تقرأها قبل الإيداع. +18.'
   return {
     title,
     description,
@@ -87,6 +88,7 @@ export default async function LocalizedBtts221Page({ params }: { params: Promise
       {localizedStructuredData(lang).map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}
       <Btts221PromoClient lang={lang} />
       <PromoVerificationGuide bookmaker="888starz" lang={lang} variant="code" />
+      <PromoValueContent bookmaker="888starz" lang={lang} />
     </>
   )
 }
