@@ -60,17 +60,18 @@ export default function LinebetPromoCodePage() {
           Code promo Linebet VISION221
         </h1>
         <p style={{ fontSize: '0.875rem', marginBottom: '1.5rem', color: '#9DABBB', lineHeight: 1.6 }}>
-          Le code <strong style={{ color: '#63D471' }}>VISION221</strong> est valable dans le monde entier. Retrouvez les conditions et les étapes d’utilisation sur notre page dédiée.
+          Le code <strong style={{ color: '#8fb5ff' }}>VISION221</strong> est présenté comme international dans les pays où Linebet l’accepte. Vérifiez sa disponibilité et les conditions de votre compte avant tout dépôt.
         </p>
         <a
           href={TARGET}
           style={{
             display: 'inline-block',
             padding: '0.75rem 1.5rem',
-            backgroundColor: '#63D471',
-            color: '#071009',
+            backgroundColor: '#397cff',
+            color: '#ffffff',
             fontWeight: 700,
-            borderRadius: '0.5rem',
+            borderRadius: '0.75rem',
+            boxShadow: '0 12px 28px rgba(57,124,255,.24)',
             textDecoration: 'none',
             fontSize: '0.875rem',
           }}
