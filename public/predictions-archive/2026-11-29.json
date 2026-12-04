@@ -27591,7 +27591,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-04T23:18:55.143Z"
     },
     {
       "id": "telstar-vs-fcgronin-2026-12-04",
@@ -27787,7 +27789,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-04T23:18:51.094Z"
     },
     {
       "id": "alahli-vs-alfaisal-2026-12-04",
@@ -28371,7 +28375,9 @@
       "prediction": "Oui",
       "proba": 0.64,
       "confidence": 64,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "arminiab-vs-dynamodr-2026-12-04",
@@ -28561,7 +28567,9 @@
       "prediction": "Oui",
       "proba": 0.74,
       "confidence": 74,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "clermont-vs-metz-2026-12-04",
@@ -28758,7 +28766,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "bayernmu-vs-scpaderb-2026-12-04",
@@ -28940,7 +28950,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-04T23:19:25.105Z"
     },
     {
       "id": "asroma-vs-monza-2026-11-29",
@@ -32819,7 +32831,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "rangers-vs-dundeeun-2026-12-02",
@@ -33590,7 +33604,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-6",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "pisa-vs-sampdori-2026-12-04",
@@ -33765,7 +33781,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-04T23:19:25.106Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

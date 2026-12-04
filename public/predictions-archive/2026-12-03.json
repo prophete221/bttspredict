@@ -9066,7 +9066,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-04T23:18:51.094Z"
     },
     {
       "id": "alahli-vs-alfaisal-2026-12-04",
@@ -9460,7 +9462,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-04T23:19:30.405Z"
     },
     {
       "id": "scrheind-vs-rbsalzbu-2026-12-04",
@@ -9650,7 +9654,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-6",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "alkhalee-vs-alittiha-2026-12-04",
@@ -10037,7 +10043,9 @@
       "prediction": "Oui",
       "proba": 0.64,
       "confidence": 64,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "clermont-vs-metz-2026-12-04",
@@ -10234,7 +10242,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-04T23:18:55.144Z"
     },
     {
       "id": "bayernmu-vs-scpaderb-2026-12-04",
@@ -10431,7 +10441,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-04T23:19:25.105Z"
     },
     {
       "id": "celtic-vs-stjohnst-2026-12-05",
