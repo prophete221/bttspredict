@@ -22,8 +22,8 @@ const TARGET = '/code-promo-linebet-senegal'
 const SITE_URL = 'https://bttspredict.com'
 
 export const metadata: Metadata = {
-  title: 'Code promo Linebet VISION221 : bonus mondial 300 %',
-  description: 'Code promo Linebet VISION221 valable dans le monde entier : bonus de dépôt de 300 %, cashback et bonus hebdomadaires. 18+.',
+  title: 'Code promo Linebet VISION221 : bonus et conditions',
+  description: 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez la disponibilité selon votre pays et votre compte avant dépôt. 18+.',
   robots: { index: true, follow: true },
   alternates: {
     // (2026-09-28) Canonical vers la page principale — conformément à
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Code promo Linebet VISION221 | BTTSPredict',
-    description: 'Code promo Linebet VISION221 valable dans le monde entier : bonus de dépôt de 300 %, cashback et bonus hebdomadaires. 18+.',
+    description: 'Code promo Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Vérifiez la disponibilité selon votre pays et votre compte avant dépôt. 18+.',
     url: `${SITE_URL}${TARGET}`,
     type: 'website',
   },
