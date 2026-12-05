@@ -26,7 +26,7 @@ const COPY = {
     questions: [
       ['Quel est le code promo Linebet ?', 'Le code présenté sur cette page est VISION221. Vérifiez sa reconnaissance par Linebet avant tout dépôt.'],
       ['Vous cherchez « Linebet code promo » ?', 'La formulation désigne la même recherche : le code affiché par BTTSPredict est VISION221. Son acceptation dépend de votre pays et de votre compte.'],
-      ['Le code promo Linebet est-il valable en 2026 ?', 'L’export Google Search Console montre des recherches sur cette variante, mais il ne confirme pas la validité du code. Vérifiez l’offre actuelle directement auprès de Linebet.'],
+      ['Le code promo Linebet expire-t-il ?', 'Aucune date d’expiration n’est confirmée ici. Vérifiez la validité de VISION221 et les conditions actuelles directement auprès de Linebet.'],
       ['Que faire si Linebet refuse VISION221 ?', 'Vérifiez la saisie, l’éligibilité de votre compte et les conditions de votre pays avec l’assistance officielle avant tout dépôt.'],
     ],
     note: '18+ · Les paris sportifs comportent un risque de perte. Aucun gain n’est garanti. BTTSPredict peut percevoir une commission via ses liens affiliés.',
@@ -54,7 +54,7 @@ const COPY = {
     questions: [
       ['What is the Linebet promo code?', 'The code shown on this page is VISION221. Check that Linebet recognises it before depositing.'],
       ['Does Linebet accept VISION221 in my country?', 'Availability depends on your country and account. Confirm acceptance and the current terms with Linebet directly.'],
-      ['Is the Linebet promo code valid in 2026?', 'Google Search Console shows searches for this wording, but search data does not confirm code validity. Check the current offer with Linebet.'],
+      ['Does the Linebet promo code expire?', 'No expiry date is confirmed here. Check the validity of VISION221 and the current terms directly with Linebet.'],
       ['What if Linebet rejects VISION221?', 'Check the spelling, account eligibility and country-specific terms with official support before depositing.'],
     ],
     note: '18+ · Sports betting carries a risk of loss. No winnings are guaranteed. BTTSPredict may earn a commission from affiliate links.',
@@ -82,7 +82,7 @@ const COPY = {
     questions: [
       ['ما هو رمز Linebet الترويجي؟', 'الرمز المعروض في هذه الصفحة هو VISION221. تحقق من قبوله لدى Linebet قبل الإيداع.'],
       ['هل تقبل Linebet الرمز VISION221 في بلدي؟', 'يعتمد التوافر على بلدك وحسابك. تأكد من القبول والشروط الحالية مباشرة لدى Linebet.'],
-      ['هل رمز Linebet الترويجي صالح في 2026؟', 'تُظهر بيانات Google Search Console عمليات بحث بهذه الصياغة، لكنها لا تثبت صلاحية الرمز. تحقق من العرض الحالي لدى Linebet.'],
+      ['هل تنتهي صلاحية رمز Linebet الترويجي؟', 'لا يوجد تاريخ انتهاء مؤكد هنا. تحقق من صلاحية VISION221 والشروط الحالية مباشرة لدى Linebet.'],
       ['ماذا أفعل إذا رفضت Linebet الرمز VISION221؟', 'تحقق من كتابة الرمز وأهلية الحساب وشروط بلدك مع الدعم الرسمي قبل الإيداع.'],
     ],
     note: '+18 · المراهنات الرياضية تنطوي على خطر الخسارة. لا توجد أرباح مضمونة. قد تحصل BTTSPredict على عمولة من روابط الإحالة.',
