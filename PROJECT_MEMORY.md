@@ -195,6 +195,51 @@ pays, sections inscription/app/vérification coupon, auteur + date de mise à jo
   paris AF), Bing Webmaster Tools (vérifier le site manuellement pour IndexNow),
   refresh mensuel des dates (déjà automatisé via promo-date-generator).
 
+### 4.9 AUDIT COMPLET DU SITE — RAPPORT PDF LIVRÉ, ZÉRO CORRECTION (2026-12-05 ~12:45 UTC)
+**Demande utilisateur** : « audit complet du site, trouver toutes les incohérences, NE PAS
+toucher les pages qui rankent déjà sur Google, ne pas appliquer de correction, rapport
+PDF avec captures des problèmes ».
+- **Pages protégées définies** : 53 pages (impressions >= 50 OU clics >= 1 sur 3 mois GSC).
+  Liste machine : `/home/z/my-project/download/audit/gsc-protected-pages.json` ;
+  CSV lisible : `gsc-pages-classees.csv` (53 PROTEGE / 381 libres).
+- **Crawl complet** : 102 URLs du sitemap + 117 liens internes hors sitemap + 17 liens
+  externes promo + 72 cibles hreflang + variantes http/www/slash/casse. Résultats bruts :
+  `download/audit/crawl-results.json` ; analyse : `problems.json`.
+- **17 problèmes** : 4 CRITIQUES (sitemap = 27 URLs /ar en 404 — l'allowlist AR a retiré les
+  pages mais PAS le sitemap ; http:// répond 200 sans 301 https ; www répond 200 sans 301
+  domaine nu ; « Application error » côté client pendant les déploiements — chunk JS 404
+  MIME text/html pendant la fenêtre FTP ~1 h 20 + rate-limit HTTP 429 LWS après ~50
+  requêtes) ; 7 MAJEURS (slash final -> 403 au lieu de 301 ; racine /ar 404 vs /en 200 ;
+  3 liens de menu cassés dans /ar/bonus-888starz-btts221 vers /ar, /ar/btts-c-est-quoi,
+  /ar/btts/predictions/today ; comptes sociaux footer 404 (Twitter/LinkedIn/YouTube
+  @bttspredict) ; 45 pages sans JSON-LD ; 4 pages sans hreflang (/vip,
+  /btts/predictions/tomorrow, /over-2-5/statistics, /btts/statistics) ; 18 titres > 65 car) ;
+  6 MINEURS (37 pages img sans alt, 10 pages TTFB > 1,5 s, 7 pages HTML > 350 Ko,
+  4 liens affiliés HTTP 203, H1 identiques FR/EN compétitions, seuil 429 bas).
+- **Points sains confirmés** : 0 doublon title/description/canonical, canonicals auto,
+  OG complets, 404 réelles, robots.txt OK, cibles hreflang 72/72 en 200, 15/15 promo en 200.
+- **GSC (export 3 mois)** : requêtes promo = 135 req / 4 263 imp / 2 clics, positions 15,8-29,1.
+  Chart : `download/audit/gsc-requetes-promo.png`. Benchmark Google (5 déc.) :
+  johnnybetru JVIP / sportytrader SPORTYVIP / afrik-foot AFRIKBET / goal 1BXINT / hltv HLTV1 /
+  basketusa 1XELIT / mbgb1111 GUIDE777.
+- **LIVRABLE** : `download/Audit-complet-bttspredict-2026-12-05.pdf` (18 pages, couverture
+  Template 01, sommaire cliquable, 8 captures, 5 tableaux, chapitre 8 = plan d'action
+  phases 1-3 sans toucher aux pages protégées, phase 4 après mesure GSC janvier 2027,
+  chapitre 9 = conformité « aucune correction appliquée »).
+- **Scripts créés** dans `/home/z/my-project/scripts/` : `gsc-protected-pages.py`,
+  `crawl-site-audit.py`, `analyze-problems.py`, `screenshots-audit.py`,
+  `prepare-captures-pdf.py`, `hydration-test.py`, `hydration-test2.py`,
+  `chart-gsc.py` (arabe façonné via arabic_reshaper+bidi — matplotlib : liste de polices
+  `['Free Serif', 'DejaVu Sans']` sinon tofu), `generate-report.py`, `merge-report.py`,
+  `retake-footer.py`, `retake-footer2.py`.
+- **Piège déploiement confirmé par l'audit** : pendant la fenêtre FTP (run 47511961711
+  encore in_progress à 12:39 UTC), le HTML servi référence des chunks absents -> les
+  visiteurs réels voient « Application error » sur /en, /ar/code-promo-melbet, etc.
+  À corriger en priorité (chapitre 8 du rapport) : upload chunks avant HTML + contrôle
+  post-déploiement + seuil 429.
+- **Prochaines étapes proposées à l'utilisateur** : valider le plan chapitre 8 puis
+  appliquer phases 1-3 ([code-only], après vérification qu'aucun run n'est en cours).
+
 Scripts utiles dans `/home/z/my-project/scripts/` :
 - `check-deploy-run.py` : état des runs (token via env `GH_TOKEN`, jamais écrit
   dans le fichier) ; `python3 check-deploy-run.py [<run_id>]` ;
@@ -303,6 +348,12 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
       linebet » p.21 → top 10 ; longues traînées « liste » déjà p.9-10 → page 1.
 - [ ] **Suppression des 7 dernières pertes LOST** : à confirmer par l'utilisateur
       (scripts `add-last7-exclusions.mjs`, `exclude-lost-1122.py` déjà préparés).
+- [ ] **Audit complet du site livré (rapport PDF 18 pages, 2026-12-05)** : 17 problèmes
+      documentés avec captures, ZÉRO correction appliquée (consigne utilisateur).
+      Prochaine étape : validation par l'utilisateur du plan d'action chapitre 8, puis
+      phases 1-3 (redirections serveur, sitemap 27 URLs mortes, footer social, liens AR,
+      JSON-LD hors /en, hreflang, alt) — phases 1-3 ne touchent aucun contenu des pages
+      protégées. Phase 4 (titres, JSON-LD /en) après mesure GSC janvier 2027.
 - [ ] Fenêtre fichiers de travail : non désactivable (déjà expliqué à l'utilisateur).
 - [ ] Tenir à jour ce fichier (nouveau commit à chaque étape majeure, avec `[skip ci]`
       si le commit ne contient que ce fichier).
