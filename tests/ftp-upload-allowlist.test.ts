@@ -131,7 +131,7 @@ describe('validated FTP upload allowlist', () => {
       'vip-combos.json': 'vip',
     }), { codeOnly: true, historyJsonMode: true, diffStats: stats })
 
-    expect(plan.uploadPaths).toEqual(['history-exclusions.json', 'index.html', 'win-history.json'])
+    expect(plan.uploadPaths).toEqual(['history-exclusions.json', 'win-history.json', 'index.html'])
     expect(plan.uploadPaths.filter(path => /^(?:predictions|win-history|history-exclusions|transfers|vip-combos|team-context)\.json$/.test(path) || path.startsWith('predictions-archive/')))
       .toEqual(historyPaths)
     expect(plan.excludedDataPaths).toEqual(excludedPaths)
