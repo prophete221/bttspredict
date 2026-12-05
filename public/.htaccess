@@ -39,7 +39,7 @@ RewriteRule ^ar/?$ /404.html [L,R=404]
 RewriteRule ^ar\.html/?$ /404.html [L,R=404]
 
 # Même si un ancien fichier existe encore sur le serveur, ne publier que les cinq promos arabes.
-RewriteCond %{REQUEST_URI} !^/ar/(code-promo-1xbet|code-promo-linebet-senegal|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)(\.html)?/?$
+RewriteCond %{REQUEST_URI} !^/ar/(code-promo-1xbet|code-promo-linebet|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)(\.html)?/?$
 RewriteRule ^ar/.+ - [L,R=404]
 
 # ─── Routing HTML statique ───
