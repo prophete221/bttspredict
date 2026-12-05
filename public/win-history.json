@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-04T23:22:18.077Z",
+  "generatedAt": "2026-12-05T05:10:18.562Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -18,9 +18,9 @@
     "total": 810,
     "won": 613,
     "lost": 197,
-    "pending": 64,
-    "unverifiable": 373,
-    "archivedTotal": 1247,
+    "pending": 85,
+    "unverifiable": 377,
+    "archivedTotal": 1272,
     "rate": 75.7,
     "gold": {
       "total": 641,
@@ -150,8 +150,8 @@
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-04",
-      "days": 106
+      "to": "2026-12-05",
+      "days": 107
     }
   },
   "history": [
