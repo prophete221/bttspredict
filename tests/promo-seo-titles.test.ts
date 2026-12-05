@@ -9,15 +9,15 @@ const OUT = resolve(ROOT, 'out')
 const PROMO_FILES: Array<{ file: string; code: string }> = [
   { file: 'src/app/code-promo-1xbet/page.tsx', code: 'vipbtts' },
   { file: 'src/app/code-promo-1xbet/XbetClient.tsx', code: 'vipbtts' },
-  { file: 'src/app/code-promo-linebet-senegal/page.tsx', code: 'VISION221' },
-  { file: 'src/app/code-promo-linebet-senegal/LinebetClient.tsx', code: 'VISION221' },
+  { file: 'src/app/code-promo-linebet/page.tsx', code: 'VISION221' },
+  { file: 'src/app/code-promo-linebet/LinebetClient.tsx', code: 'VISION221' },
   { file: 'src/app/code-promo-melbet/page.tsx', code: 'Bttswin' },
   { file: 'src/app/code-promo-melbet/MelbetClient.tsx', code: 'Bttswin' },
   { file: 'src/app/bonus-888starz/page.tsx', code: 'btts221' },
   { file: 'src/app/bonus-888starz-btts221/page.tsx', code: 'btts221' },
   { file: 'src/app/linebet-promo-code/page.tsx', code: 'VISION221' },
   { file: 'src/app/[locale]/code-promo-1xbet/page.tsx', code: 'vipbtts' },
-  { file: 'src/app/[locale]/code-promo-linebet-senegal/page.tsx', code: 'VISION221' },
+  { file: 'src/app/[locale]/code-promo-linebet/page.tsx', code: 'VISION221' },
   { file: 'src/app/[locale]/code-promo-melbet/page.tsx', code: 'Bttswin' },
   { file: 'src/app/[locale]/bonus-888starz/page.tsx', code: 'btts221' },
   { file: 'src/app/[locale]/bonus-888starz-btts221/page.tsx', code: 'btts221' },
@@ -32,15 +32,15 @@ const PROMO_FILES: Array<{ file: string; code: string }> = [
 const PROMO_COPY_FILES = [
   'src/app/code-promo-1xbet/page.tsx',
   'src/app/code-promo-1xbet/XbetClient.tsx',
-  'src/app/code-promo-linebet-senegal/page.tsx',
-  'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
+  'src/app/code-promo-linebet/page.tsx',
+  'src/app/code-promo-linebet/LinebetClient.tsx',
   'src/app/code-promo-melbet/page.tsx',
   'src/app/code-promo-melbet/MelbetClient.tsx',
   'src/app/bonus-888starz/page.tsx',
   'src/app/bonus-888starz-btts221/page.tsx',
   'src/app/linebet-promo-code/page.tsx',
   'src/app/[locale]/code-promo-1xbet/page.tsx',
-  'src/app/[locale]/code-promo-linebet-senegal/page.tsx',
+  'src/app/[locale]/code-promo-linebet/page.tsx',
   'src/app/[locale]/code-promo-melbet/page.tsx',
   'src/app/[locale]/bonus-888starz/page.tsx',
   'src/app/[locale]/bonus-888starz-btts221/page.tsx',
@@ -64,10 +64,10 @@ describe('Promo page integrity', () => {
     expect(source).not.toMatch(/100\s*free spins|100\s*لفة مجانية|no wagering requirements|sans condition de mise|بدون شروط مراهنة|first deposit|premier dépôt|dépôt de 1\s*€/i)
   })
 
-  it('keeps the historic Linebet route and does not restrict the code to Senegal', () => {
-    const page = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/page.tsx'), 'utf8')
-    const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/LinebetClient.tsx'), 'utf8')
-    expect(page).toContain("const SLUG = 'code-promo-linebet-senegal'")
+  it('uses the international Linebet route and does not restrict the code to Senegal', () => {
+    const page = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/page.tsx'), 'utf8')
+    const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/LinebetClient.tsx'), 'utf8')
+    expect(page).toContain("const PAGE_URL = `${SITE_URL}/code-promo-linebet`")
     expect(client).not.toMatch(/réservé(?:e)? au Sénégal|uniquement au Sénégal/i)
   })
 
@@ -111,11 +111,11 @@ describe('Promo page integrity', () => {
   it('adds dateModified freshness to the promo Article JSON-LD (FR root + localized pages)', () => {
     for (const page of [
       'src/app/code-promo-1xbet/page.tsx',
-      'src/app/code-promo-linebet-senegal/page.tsx',
+      'src/app/code-promo-linebet/page.tsx',
       'src/app/code-promo-melbet/page.tsx',
       'src/app/bonus-888starz/page.tsx',
       'src/app/[locale]/code-promo-1xbet/page.tsx',
-      'src/app/[locale]/code-promo-linebet-senegal/page.tsx',
+      'src/app/[locale]/code-promo-linebet/page.tsx',
       'src/app/[locale]/code-promo-melbet/page.tsx',
       'src/app/[locale]/bonus-888starz/page.tsx',
       'src/app/[locale]/bonus-888starz-btts221/page.tsx',
