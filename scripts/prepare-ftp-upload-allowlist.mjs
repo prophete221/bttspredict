@@ -188,7 +188,15 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
     }
     uploadPaths.push(rel)
   }
-  const uniqueUploadPaths = [...new Set(uploadPaths)].sort()
+  // Publish every non-HTML dependency before replacing any HTML shell.
+  // This prevents a new page from referencing chunks/media that are still in
+  // the FTP queue while the old HTML remains live.
+  const uniqueUploadPaths = [...new Set(uploadPaths)].sort((a, b) => {
+    const aIsHtml = /\.html$/i.test(a)
+    const bIsHtml = /\.html$/i.test(b)
+    if (aIsHtml !== bIsHtml) return aIsHtml ? 1 : -1
+    return a.localeCompare(b)
+  })
   if (uniqueUploadPaths.length !== uploadPaths.length) throw new Error('Diff invalide: chemins d’upload dupliqués')
   if (historyJsonMode) {
     const dataUploadPaths = uniqueUploadPaths.filter(isCodeOnlyDataPath).sort()
@@ -222,7 +230,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
     explicitRootFiles,
     protectedRootFiles,
     remoteManifestUpdated: !codeOnly,
-    policy: 'Transfert strictement différentiel par commandes LFTP put exactes issues du diff v2 validé contre le manifeste distant complet, une commande par fichier. Aucun mirror/delete. En code-only, les données et archives sont exclues; le mode history-json n’autorise que win-history.json et history-exclusions.json, et le manifeste distant n’est pas remplacé. robots.txt et sitemap.xml sont envoyés explicitement après les actifs; .htaccess est exclu et publié séparément après succès.',
+    policy: 'Transfert strictement différentiel par commandes LFTP put exactes issues du diff v2 validé contre le manifeste distant complet, une commande par fichier. Les dépendances non-HTML (chunks, médias, données) sont envoyées avant les shells HTML; robots.txt et sitemap.xml suivent, puis .htaccess est publié séparément après succès. Aucun mirror/delete. En code-only, les données et archives sont exclues; le mode history-json n’autorise que win-history.json et history-exclusions.json, et le manifeste distant n’est pas remplacé.',
   }
   if (historyJsonMode) assertHistoryJsonOnlyPlan(plan, diffStats)
   return plan
