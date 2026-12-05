@@ -323,7 +323,7 @@ function main() {
   }
   stateReport.htaccessSource = 'build/.htaccess; excluded from FTP-Deploy and published after success through the historical temporary-upload + rename method'
   stateReport.robotsSource = 'build/public/robots.txt; its state entry is omitted so the new content is uploaded'
-  stateReport.sitemapSource = 'build sitemap merged with the previous remote sitemap; all existing EN/AR Match targets are retained because their URLs remain live; its state entry is omitted so the new content is uploaded'
+  stateReport.sitemapSource = 'build sitemap merged with the previous remote sitemap; Match routes and Arabic routes outside the five-page promo allowlist are removed, while current build URLs replace their previous entries; its state entry is omitted so the filtered sitemap is uploaded'
   fs.writeFileSync(path.join(outDir, 'ftp-action-state-report.json'), `${JSON.stringify(stateReport, null, 2)}\n`)
 
   console.log(`[ftp-plan] state=${baseStateSource}; local=${stateReport.currentExportFileCount} published paths; ${stateReport.retainedRecordCount}/${stateReport.baseRecordCount} state records retained; ${stateReport.droppedRemoteOnlyRecordCount} remote-only records excluded from action; force uploads=${[...FORCE_UPLOAD].join(', ')}`)
