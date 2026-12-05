@@ -46,7 +46,7 @@ describe('bookmakers data guardrails', () => {
     for (const path of ['/code-promo-1xbet', '/code-promo-linebet', '/code-promo-melbet', '/bonus-888starz']) {
       expect(sitemap).toContain(`'${path}'`)
     }
-    for (const path of ['code-promo-1xbet', 'code-promo-melbet', 'code-promo-linebet-senegal']) {
+    for (const path of ['code-promo-1xbet', 'code-promo-melbet', 'code-promo-linebet']) {
       expect(sitemap.includes('LOCALIZED_PATHS') && sitemap.includes(`'/${path}'`), `${path} doit être dans LOCALIZED_PATHS`).toBe(true)
     }
   })
