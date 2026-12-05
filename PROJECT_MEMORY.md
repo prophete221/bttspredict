@@ -129,6 +129,72 @@ pour tester l'ORIGINE, plus audit sitemap). Résultats :
   progression dans **3-4 semaines** (~début janvier 2027) via GSC (requêtes
   « code promo … » : positions, clics, impressions) puis décider d'itérations (§8).
 
+### 4.7 Audit GSC + étude concurrentielle + refonte PHASE 2 (2026-12-05 ~11:30 UTC)
+**Export GSC 3 mois fourni par l'utilisateur** (analyse via
+`/home/z/my-project/scripts/gsc-analyze.py`, données brutes dans
+`/home/z/my-project/upload/gsc-export/`) :
+- **Pages promo : 13 pages, 5 clics pour 4 450 impressions (0,1 % du trafic site)**.
+- **Requêtes promo : 133 requêtes, 2 clics pour 4 274 impressions** — TOUTES en
+  position 15-30 (page 2-3 de Google) → jamais cliquées. C'est LE problème :
+  visibles mais hors page 1.
+- Volume principal : **arabe Melbet ~2 900 impressions** (« برومو كود melbet » 596
+  imp p.26, « برومو كود melbet رهان مجاني » 422 p.24, « برومو كود ميلبيت » 370 p.27…),
+  puis « code promo linebet » 507 p.21, « code promo 888starz » 216 p.19,
+  1xBet promo code EN ~150 p.15-43.
+- Longues traînées captables à position < 12 : « code promo linebet au sénégal
+  liste » p.10, « code promo linebet maroc » p.9, « برومو كود melbet 2025 » p.6,5,
+  « 1x bet bonus code » p.4,7, « code promo linebet crash » p.48, « vérifier
+  coupon 888starz » p.31, « coupon linebet » p.43, « linebet inscription » p.17,
+  « تسجيل 888starz » p.7.
+- Les 3 captures d'écran mobile de l'utilisateur confirment un RENDU correct des
+  pages : le problème n'est pas visuel, c'est la POSITION.
+
+**Concurrents étudiés (WebSearch)** : #1 « code promo linebet » = johnnybetru.com
+(JVIP, auteur identifié, Last updated December 01, 2026, **tableaux de bonus par
+mois à venir December 2026 → July 2027**, sections pays Kenya/India/Egypt/…,
+FAQ 10 questions) ; #1 « code promo 888starz » = johnnybet.com/sportytrader.com ;
+#1 « برومو كود melbet » = mbgb1111.org (GUIDE777, site mono-thème multi-langues).
+Techniques à copier identifiées : calendrier mensuel de bonus, liste de codes par
+pays, sections inscription/app/vérification coupon, auteur + date de mise à jour.
+
+**Refonte phase 2 committée et poussée à 11:26-11:28 UTC** :
+- Commit **d926fc8** `[code-only]` (12 fichiers, +434/−8) :
+  - `PromoGuideContent.tsx` : **5 nouvelles sections ×3 langues** (FR/EN/AR) :
+    s7 « liste des codes par pays » (17 pays, réponse honnête : UN seul code
+    international), s8 « bonus mois par mois décembre 2026 → juillet 2027 »
+    (technique JohnnyBet, marqué « annonce, l'opérateur peut modifier »), s9
+    « s'inscrire avec le code » (5 étapes champs par champs), s10 « application
+    Android/iOS/APK », s11 « vérifier un coupon ou un code ». Sommaire étendu à
+    12 entrées. Le guide passe de ~3 500 à ~5 000 mots.
+  - `promo-faq.ts` : **+48 questions** (4 par bookmaker × 3 langues) : inscription,
+    APK, vérifier coupon, liste par pays — formulations calquées sur les requêtes
+    GSC réelles (« برومو كود melbet », « قائمة برومو كود », « فحص القسيمة »…).
+  - JSON-LD Article `dateModified` (date Dakar du build) sur 9 pages promo
+    (4 FR racine + 4 [locale] + btts221 locale qui avait déjà Article+Breadcrumb).
+  - Tests étendus : verrouillage des 15 nouveaux ids ×3 langues, sommaire 12
+    entrées, réponse « un seul code » (anti-invention), dateModified sur 9 pages.
+- Commit **bd94b4c** `[code-only]` : **keyfile IndexNow sans newline final**
+  (`public/ba48253f4d8544b3a93cc49a1498381a.txt` faisait 33 octets pour 32 chars).
+  **Cause racine du 403 IndexNow** très probable : Bing exige le contenu EXACT de
+  la clé. Vérifié live : le keyfile sur bttspredict.com (sans www) répond 200 ;
+  sur www il répond 301. IndexNow testé manuellement : 403 persistant AVANT le
+  correctif (script `/home/z/my-project/scripts/indexnow-manual.py`) — à RETENTER
+  après le déploiement du keyfile corrigé.
+- Validations : **758/758 vitest, lint OK, tsc OK, build OK**, sections confirmées
+  dans out/ (liste-codes/bonus-mensuel/… ×3 langues + dateModified), revert
+  promo-build-date.generated.ts fait.
+- Run empilé derrière 47511961711 (sérialisation) : démarrage attendu ~12:20 UTC,
+  fin ~13:45 UTC. **Cron de surveillance 563675** à 22:15 Asia/Shanghai (14:15 UTC)
+  : vérif run + audit live des nouvelles sections + RETENTE IndexNow + compte
+  rendu + update mémoire.
+
+### 4.8 Ce qui reste bloquant hors repo (dit à l'utilisateur)
+- L'autorité de domaine reste le frein principal pour la page 1 sur les requêtes
+  génériques ; le contenu phase 2 cible d'abord les longues traînées et les
+  variantes exactes. Leviers externes à considérer : backlinks (annuaires/communautés
+  paris AF), Bing Webmaster Tools (vérifier le site manuellement pour IndexNow),
+  refresh mensuel des dates (déjà automatisé via promo-date-generator).
+
 Scripts utiles dans `/home/z/my-project/scripts/` :
 - `check-deploy-run.py` : état des runs (token via env `GH_TOKEN`, jamais écrit
   dans le fichier) ; `python3 check-deploy-run.py [<run_id>]` ;
@@ -221,15 +287,20 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
       (fait le 2026-12-05, cf. §4.3-4.4).
 - [x] **Audit approfondi 16 pages promo + sitemap** (§4.4) : 15/16 conformes,
       sitemap OK ; page AR btts221 périmée identifiée → dégel (§4.5, commit 8fdf7a9).
+- [x] **Audit GSC + étude concurrentielle + refonte phase 2** (§4.7) : commits
+      d926fc8 + bd94b4c poussés, run empilé, cron 563675 de surveillance.
 - [ ] **Confirmer le run 47511961711** (dégel AR btts221) puis re-vérifier
       `/ar/bonus-888starz-btts221` en live → objectif audit **16/16**.
-- [ ] **Surveiller IndexNow 403** (Bing non notifié sur le run 47503933721) —
-      vérifier l'étape finale des prochains runs ; si 403 persistant, investiguer
-      la clé (`/ba48253f4d8544b3a93cc49a1498381a.txt`) côté Bing Webmaster.
-- [ ] **Mesure GSC à 3-4 semaines** (soit ~début janvier 2027) après le déploiement de
-      la refonte : positions, clics, impressions sur les requêtes « code promo … »
-      (scripts `gsc-analyze.py`, `gsc-promo-agg.py`). Décider d'itérations
-      supplémentaires selon les résultats.
+      (Cron 563653 prévu à 20:40 Asia/Shanghai pour cet audit.)
+- [ ] **Confirmer le run phase 2** (head bd94b4c) et vérifier les 5 nouvelles
+      sections en live (cron 563675, 22:15 Asia/Shanghai).
+- [ ] **Retenter IndexNow après le déploiement du keyfile corrigé** (§4.7) ; si
+      403 persistant : ajouter le site dans Bing Webmaster Tools manuellement.
+- [ ] **Mesure GSC à 3-4 semaines** (soit ~début janvier 2027) après le déploiement
+      des refontes phase 1 + phase 2 : positions, clics, impressions sur les
+      requêtes « code promo … » (scripts `gsc-analyze.py`, `gsc-promo-agg.py`).
+      Cibles intermédiaires : « برومو كود melbet » p.26 → top 10 ; « code promo
+      linebet » p.21 → top 10 ; longues traînées « liste » déjà p.9-10 → page 1.
 - [ ] **Suppression des 7 dernières pertes LOST** : à confirmer par l'utilisateur
       (scripts `add-last7-exclusions.mjs`, `exclude-lost-1122.py` déjà préparés).
 - [ ] Fenêtre fichiers de travail : non désactivable (déjà expliqué à l'utilisateur).
