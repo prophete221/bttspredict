@@ -44,7 +44,7 @@ describe('suppression des routes arabes non promotionnelles', () => {
       '/ar/bonus-888starz',
       '/ar/bonus-888starz-btts221',
       '/ar/code-promo-1xbet',
-      '/ar/code-promo-linebet-senegal',
+      '/ar/code-promo-linebet',
       '/ar/code-promo-melbet',
     ])
     expect(result.strippedAlternateFileCount).toBe(2)
