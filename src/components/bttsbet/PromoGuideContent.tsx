@@ -562,14 +562,15 @@ export default function PromoGuideContent({ bookmaker, lang }: { bookmaker: Book
   const dateLabel = lang === 'fr' ? `${d}/${m}/${y}` : today
   const headingId = `promo-guide-${bookmaker}-${lang}`
   const prefix = lang === 'fr' ? '' : `/${lang}`
+  const publicPrefix = lang === 'ar' ? '/en' : prefix
   const self = `${prefix}${href}`
   const others = (Object.keys(BOOKMAKERS) as Bookmaker[]).filter((b) => b !== bookmaker)
 
   return (
     <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={headingId}
       data-promo-guide={`${bookmaker}-${lang}`}
-      className="relative z-10 mx-auto max-w-4xl px-4 pb-10 pt-6 sm:px-6">
-      <div className="rounded-xl border border-[#303030] bg-[#141414] p-4 sm:p-6">
+      className="relative z-10 mx-auto w-full min-w-0 max-w-4xl overflow-x-clip px-4 pb-10 pt-6 sm:px-6">
+      <div className="w-full min-w-0 max-w-full rounded-xl border border-[#303030] bg-[#141414] p-4 sm:p-6">
 
         <p className="mb-4 flex items-center gap-2 text-xs font-semibold text-[#63D471]">
           <span aria-hidden="true">✓</span>
@@ -827,8 +828,8 @@ export default function PromoGuideContent({ bookmaker, lang }: { bookmaker: Book
               {BOOKMAKERS[b].name} : {BOOKMAKERS[b].code} →
             </a>
           ))}
-          <a href={`${prefix}/resultats-verifies`} className="text-[#63D471] underline underline-offset-4">{lang === 'fr' ? 'Résultats vérifiés' : lang === 'en' ? 'Verified results' : 'النتائج الموثّقة'}</a>
-          <a href={`${prefix}/methodologie`} className="text-[#63D471] underline underline-offset-4">{lang === 'fr' ? 'Méthodologie' : lang === 'en' ? 'Methodology' : 'المنهجية'}</a>
+          <a href={`${publicPrefix}/resultats-verifies`} className="text-[#63D471] underline underline-offset-4">{lang === 'fr' ? 'Résultats vérifiés' : lang === 'en' ? 'Verified results' : 'النتائج الموثّقة'}</a>
+          <a href={`${publicPrefix}/methodologie`} className="text-[#63D471] underline underline-offset-4">{lang === 'fr' ? 'Méthodologie' : lang === 'en' ? 'Methodology' : 'المنهجية'}</a>
           <span className="text-[#7A8590]">{lang === 'fr' ? 'Page actuelle' : lang === 'en' ? 'Current page' : 'هذه الصفحة'}: <bdi dir="ltr">{code}</bdi></span>
         </nav>
         <span className="sr-only">{self}</span>
