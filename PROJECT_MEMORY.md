@@ -259,6 +259,9 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
 - L'artefact `sitemap-match-filter.json` confirme le défaut restant : 75 URLs du build + 27 URLs héritées conservées, dont les anciennes routes AR. L'ancien filtre excluait les routes Match mais conservait les anciennes routes AR.
 - PR #151 ouverte sur `fix/technical-audit-mobile-arabic-links-2026-12-05`, non fusionnée / non déployée à ce stade. Elle corrige le filtre sitemap AR, les liens internes AR vers des pages non traduites, le footer social 404, le slash 1xBet, le hreflang /vip et le débordement mobile des pages promo.
 - La PR ajoute des contrôles post-build JSON-LD/alt et des vérifications post-FTP du sitemap et des redirections canoniques. Attendre tests, lint, TypeScript et build avant fusion.
+- Le plan FTP est renforcé : tous les fichiers non-HTML (chunks, médias, polices, données) partent avant les shells HTML ; un test verrouille cet ordre pour éviter une page neuve qui référence un actif encore en attente.
+- Le contrôle live AR est réduit à 16 routes représentatives (5 autorisées + 11 interdites) au lieu de 49 requêtes ; les 36 slugs historiques restent connus localement et le sitemap live contrôle l'absence de toutes les routes AR hors allowlist. Cela limite le risque de rate-limit LWS.
+- Validation CI déjà observée sur le commit `a41af5ec` / run `47532286337` : 109 fichiers de tests, 779 tests passés ; lint et build réussis ; post-build sur 216 pages HTML, 333 blocs JSON-LD (0 invalide) et 2 623 images (0 attribut alt manquant). Les commits ultérieurs doivent repasser le pipeline complet avant fusion.
 - Ne pas prétendre que ces corrections sont en production avant fusion + run FTP réussi + rapports post-FTP verts.
 
 ## 5. Garde-fous et tests (état APRÈS la refonte — respecter)
