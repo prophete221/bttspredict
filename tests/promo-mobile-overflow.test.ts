@@ -8,6 +8,8 @@ describe('promo pages stay inside the mobile viewport', () => {
     expect(css).toContain('overflow-x: clip;')
     expect(css).toContain('.promoRedesign :global(.bp-promo__main > *)')
     expect(css).toContain('.promoRedesign :global([data-promo-guide] .overflow-x-auto)')
+    expect(css).toContain('.verificationRedesign dl > div')
+    expect(css).toContain('overflow-wrap: anywhere;')
     expect(css).toContain('overscroll-behavior-x: contain;')
     expect(css).toContain('-webkit-overflow-scrolling: touch;')
   })
