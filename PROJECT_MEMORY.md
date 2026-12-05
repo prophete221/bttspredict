@@ -253,6 +253,14 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
 - scripts historiques du repo : `crawl-live.sh`, `monitor-html.sh`,
   `gsc-analyze.py`, `gsc-promo-agg.py` (à recréer si le sandbox les perd).
 
+### 4.10 Reprise technique après épuisement du quota GLM (2026-12-05 ~14:45 UTC)
+- Correction propriétaire du périmètre protégé : 5 pages seulement, listées au §4.9 et §5 ; les 53 pages GSC ne sont PAS protégées.
+- Run phase 2 `47514464277` : succès FTP, 1 975 fichiers transférés, 61 063 861 octets ; contrôle AR : 5 routes promo en 200 et 44 routes interdites en 404 (49/49 conformes).
+- L'artefact `sitemap-match-filter.json` confirme le défaut restant : 75 URLs du build + 27 URLs héritées conservées, dont les anciennes routes AR. L'ancien filtre excluait les routes Match mais conservait les anciennes routes AR.
+- PR #151 ouverte sur `fix/technical-audit-mobile-arabic-links-2026-12-05`, non fusionnée / non déployée à ce stade. Elle corrige le filtre sitemap AR, les liens internes AR vers des pages non traduites, le footer social 404, le slash 1xBet, le hreflang /vip et le débordement mobile des pages promo.
+- La PR ajoute des contrôles post-build JSON-LD/alt et des vérifications post-FTP du sitemap et des redirections canoniques. Attendre tests, lint, TypeScript et build avant fusion.
+- Ne pas prétendre que ces corrections sont en production avant fusion + run FTP réussi + rapports post-FTP verts.
+
 ## 5. Garde-fous et tests (état APRÈS la refonte — respecter)
 
 ### Périmètre exact des pages protégées — correction propriétaire
@@ -341,11 +349,8 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
       sitemap OK ; page AR btts221 périmée identifiée → dégel (§4.5, commit 8fdf7a9).
 - [x] **Audit GSC + étude concurrentielle + refonte phase 2** (§4.7) : commits
       d926fc8 + bd94b4c poussés, run empilé, cron 563675 de surveillance.
-- [ ] **Confirmer le run 47511961711** (dégel AR btts221) puis re-vérifier
-      `/ar/bonus-888starz-btts221` en live → objectif audit **16/16**.
-      (Cron 563653 prévu à 20:40 Asia/Shanghai pour cet audit.)
-- [ ] **Confirmer le run phase 2** (head bd94b4c) et vérifier les 5 nouvelles
-      sections en live (cron 563675, 22:15 Asia/Shanghai).
+- [x] **Confirmer le run 47511961711** (dégel AR btts221) : completed/success à 12:50 UTC ; les cinq pages promo AR ont ensuite été confirmées en HTTP 200.
+- [x] **Confirmer le run phase 2** (head d926fc8) : run 47514464277 completed/success à 14:42 UTC ; FTP exit 0, 1 975 fichiers / 61 063 861 octets transférés ; allowlist AR 49/49 vérifiée. L'artefact a révélé 27 anciennes URLs AR conservées dans le sitemap par l'ancien filtre ; correction en cours dans PR #151.
 - [ ] **Retenter IndexNow après le déploiement du keyfile corrigé** (§4.7) ; si
       403 persistant : ajouter le site dans Bing Webmaster Tools manuellement.
 - [ ] **Mesure GSC à 3-4 semaines** (soit ~début janvier 2027) après le déploiement
