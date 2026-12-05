@@ -388,6 +388,13 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
 - Date de référence des contenus : décembre 2026 (titres datés à maintenir à jour
   chaque mois pour la fraîcheur SEO — voir `promo-date-generator.test.ts`).
 
+### 4.11 PR #151 fusionnée et publication code-only demandée (2026-12-05 ~15:22 UTC)
+- PR #151 fusionnée par squash dans `main` : commit `6fd3585a748cebdeb2485b2bba2fc8ecf24c551b`.
+- Dernier CI PR : run `47533387706`, completed/success. Build validé sur le commit d'implémentation précédent : 216 pages HTML, 333 JSON-LD valides, 2 593 images avec alt.
+- Le run planifié concurrent `47532697901` a été annulé avant la fusion.
+- Commit technique sans changement de fichiers `044c6ef9fee91777876147bf3619a60b86f612f4` ajouté sur main pour provoquer une publication `[code-only]` sans rafraîchir les données de pronostics.
+- **Ne déclarer la production à jour qu'après un run GitHub Actions push terminé avec succès, FTP exit 0 et contrôles live sitemap/redirections/allowlist verts.** Le workflow n'était pas encore visible dans l'API Actions lors de la dernière vérification (15:24 UTC).
+
 ## 10. PLAN DE REPRISE (checklist de l'agent qui reprend)
 
 1. Cloner le repo frais (token fourni par l'utilisateur) + `git fetch`.
