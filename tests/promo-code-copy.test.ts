@@ -8,6 +8,7 @@ const CODES = ['vipbtts', 'VISION221', 'Bttswin', 'btts221'] as const
 /** Fichiers où la ponctuation collée à un code a été retirée (textes visibles). */
 const SOURCES = [
   'src/lib/promo-faq.ts',
+  'src/components/bttsbet/LinebetInternationalGuide.tsx',
   'src/app/code-promo-1xbet/XbetClient.tsx',
   'src/app/code-promo-linebet/LinebetClient.tsx',
   'src/app/code-promo-melbet/MelbetClient.tsx',
