@@ -58,9 +58,9 @@ describe('validated FTP upload allowlist', () => {
     const script = plan.commands.join('\n')
     expect(plan.uploadPaths).toEqual([
       '_next/static/chunks/app/[locale]/predictions.json/route.js',
+      'team-media/crest.jpg',
       'index.html',
       'partners/partner-page.html',
-      'team-media/crest.jpg',
     ])
     expect(plan.diffFileCount).toBe(paths.length)
     expect(plan.excludedDataPaths).toEqual(dataPaths.slice().sort())
@@ -84,6 +84,29 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.commands.indexOf("put 'robots.txt' -o './robots.txt'")).toBeGreaterThan(
       plan.commands.indexOf("put 'team-media/crest.jpg' -o './team-media/crest.jpg'"),
     )
+  })
+
+  it('uploads every non-HTML dependency before any HTML shell', () => {
+    const paths = [
+      'index.html',
+      'en/index.html',
+      'images/brand-logo.svg',
+      '_next/static/chunks/app/page.js',
+      'fonts/brand.woff2',
+    ]
+    const plan = buildUploadPlan(manifest({
+      '.htaccess': 'htaccess',
+      'robots.txt': 'robots',
+      'sitemap.xml': 'sitemap',
+      ...Object.fromEntries(paths.map((name, index) => [name, `hash-${index}`])),
+    }), { codeOnly: true, diffStats: diffStats(paths) })
+
+    const firstHtml = plan.uploadPaths.findIndex(path => /\.html$/i.test(path))
+    expect(firstHtml).toBeGreaterThan(0)
+    expect(plan.uploadPaths.slice(0, firstHtml).every(path => !/\.html$/i.test(path))).toBe(true)
+    expect(plan.uploadPaths.slice(firstHtml).every(path => /\.html$/i.test(path))).toBe(true)
+    expect(plan.commands.indexOf("put 'images/brand-logo.svg' -o './images/brand-logo.svg'"))
+      .toBeLessThan(plan.commands.indexOf("put 'index.html' -o './index.html'"))
   })
 
   it('allows exactly the two forced history JSON files in targeted code-only mode', () => {
@@ -225,7 +248,15 @@ describe('validated FTP upload allowlist', () => {
     const input = manifest(Object.fromEntries(paths.map((name, index) => [name, `hash-${index}`])))
     const plan = buildUploadPlan(input, { codeOnly: false, diffStats: diffStats(paths, { codeOnly: false }) })
 
-    expect(plan.uploadPaths).toEqual(allowedPaths.slice().sort())
+    expect(plan.uploadPaths).toEqual([
+      '_next/static/chunks/app/[locale]/code-promo-linebet-senegal/page-abc.js',
+      'ar/bonus-888starz-btts221.txt',
+      'ar/code-promo-1xbet/__next._full.txt',
+      'en/code-promo-linebet-senegal.txt',
+      'ar/code-promo-1xbet.html',
+      'en/bonus-888starz.html',
+      'en/code-promo-linebet-senegal.html',
+    ])
     expect(plan.excludedProtectedPaths.slice().sort()).toEqual(['.htaccess', ...protectedPaths].sort())
     expect(plan.commands.join('\n')).toContain('ar/code-promo-1xbet.html')
     expect(plan.commands.join('\n')).toContain('en/bonus-888starz.html')
