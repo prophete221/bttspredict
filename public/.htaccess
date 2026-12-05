@@ -10,8 +10,11 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 # ─── Redirects 301 legacy — avant toute résolution de fichier statique ───
 # Ces règles doivent précéder le routage HTML : sinon une page générée
 # (par exemple /linebet-promo-code.html) est servie en 200 avant d'atteindre la 301.
-# /linebet-promo-code est un doublon de /code-promo-linebet-senegal.
-RewriteRule ^linebet-promo-code/?$ /code-promo-linebet-senegal [R=301,L]
+# Migration SEO Linebet : anciennes URL vers les pages internationales.
+RewriteRule ^code-promo-linebet-senegal/?$ /code-promo-linebet [R=301,L]
+RewriteRule ^en/code-promo-linebet-senegal/?$ /en/code-promo-linebet [R=301,L]
+RewriteRule ^ar/code-promo-linebet-senegal/?$ /ar/code-promo-linebet [R=301,L]
+RewriteRule ^linebet-promo-code/?$ /en/code-promo-linebet [R=301,L]
 # Normalise la variante avec slash final qui renvoyait 403.
 RewriteRule ^code-promo-1xbet/$ /code-promo-1xbet [R=301,L]
 # /pronostics reste une route publique compatible, son canonical pointe vers le jour.
