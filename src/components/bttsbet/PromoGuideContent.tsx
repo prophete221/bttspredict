@@ -8,12 +8,13 @@
  * fiche opérateur pour confirmation finale. Trilingue FR / EN / AR.
  */
 import { getDakarDateString } from '@/lib/dakar-date'
+import LinebetInternationalGuide from './LinebetInternationalGuide'
 
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 
 const BOOKMAKERS = {
-  linebet: { name: 'Linebet', code: 'VISION221', href: '/code-promo-linebet-senegal' },
+  linebet: { name: 'Linebet', code: 'VISION221', href: '/code-promo-linebet' },
   '1xbet': { name: '1xBet', code: 'vipbtts', href: '/code-promo-1xbet' },
   melbet: { name: 'Melbet', code: 'Bttswin', href: '/code-promo-melbet' },
   '888starz': { name: '888Starz', code: 'btts221', href: '/bonus-888starz' },
@@ -565,6 +566,8 @@ export default function PromoGuideContent({ bookmaker, lang }: { bookmaker: Book
   const publicPrefix = lang === 'ar' ? '/en' : prefix
   const self = `${prefix}${href}`
   const others = (Object.keys(BOOKMAKERS) as Bookmaker[]).filter((b) => b !== bookmaker)
+
+  if (bookmaker === 'linebet') return <LinebetInternationalGuide lang={lang} />
 
   return (
     <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={headingId}
