@@ -6,12 +6,15 @@ import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
+import { getDakarDateString } from '@/lib/dakar-date'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
 const FR_URL = `${SITE_URL}/${SLUG}`
 const EN_URL = `${SITE_URL}/en/${SLUG}`
 const AR_URL = `${SITE_URL}/ar/${SLUG}`
+const TITLE_EN = 'Linebet Promo Code VISION221: Up to 300% Bonus (December 2026)'
+const TITLE_AR = 'برومو كود Linebet VISION221: مكافأة حتى 300% (ديسمبر 2026)'
 
 export const dynamicParams = false
 
@@ -23,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? 'Linebet Promo Code VISION221: Up to 300% Bonus (December 2026)' : 'برومو كود Linebet VISION221: مكافأة حتى 300% (ديسمبر 2026)'
+  const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
     ? 'Linebet promo code VISION221, international: deposit bonus of up to 300%, cashback and weekly bonuses. Activation in 4 steps, 17 African countries and Mobile Money. 18+.'
     : 'برومو كود Linebet الدولي VISION221: مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. تفعيل في 4 خطوات و17 بلدًا إفريقيًا والمحفظة النقالة. +18.'
@@ -53,9 +56,21 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
   if (!SUPPORTED_LOCALES.includes(locale as Locale) || locale === 'fr') notFound()
   const lang = locale === 'ar' ? 'ar' : 'en'
   const faqLd = buildPromoFaqJsonLd('linebet', lang)
+  const articleUrl = locale === 'en' ? EN_URL : AR_URL
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    url: articleUrl,
+    author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    dateModified: getDakarDateString(),
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <LocalizedPromoClient bookmaker="linebet" />
       <PromoVerificationGuide bookmaker="linebet" lang={lang} />
       <PromoValueContent bookmaker="linebet" lang={lang} />

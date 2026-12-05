@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
+import { getDakarDateString } from '@/lib/dakar-date'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 
@@ -44,6 +45,7 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    dateModified: getDakarDateString(),
   }
 }
 

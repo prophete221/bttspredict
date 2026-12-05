@@ -4,6 +4,7 @@ import XbetClient from './XbetClient'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
+import { getDakarDateString } from '@/lib/dakar-date'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-1xbet'
@@ -40,6 +41,7 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    dateModified: getDakarDateString(),
   }
 }
 

@@ -6,12 +6,15 @@ import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
+import { getDakarDateString } from '@/lib/dakar-date'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz'
 const FR_URL = `${SITE_URL}/${SLUG}`
 const EN_URL = `${SITE_URL}/en/${SLUG}`
 const AR_URL = `${SITE_URL}/ar/${SLUG}`
+const TITLE_EN = '888Starz Promo Code btts221: Up to 300% Bonus (December 2026)'
+const TITLE_AR = 'برومو كود 888Starz btts221: مكافأة حتى 300% (ديسمبر 2026)'
 
 export const dynamicParams = false
 
@@ -23,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? '888Starz Promo Code btts221: Up to 300% Bonus (December 2026)' : 'برومو كود 888Starz btts221: مكافأة حتى 300% (ديسمبر 2026)'
+  const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
     ? '888Starz promo code btts221: deposit bonus of up to 300%, cashback and weekly bonuses. Activation in 4 steps, African countries and Mobile Money. 18+.'
     : 'برومو كود 888Starz وهو btts221: مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. تفعيل في 4 خطوات وبلدان إفريقيا والمحفظة النقالة. +18.'
@@ -53,9 +56,21 @@ export default async function Localized888StarzPage({ params }: { params: Promis
   if (!SUPPORTED_LOCALES.includes(locale as Locale) || locale === 'fr') notFound()
   const lang = locale === 'ar' ? 'ar' : 'en'
   const faqLd = buildPromoFaqJsonLd('888starz', lang)
+  const articleUrl = locale === 'en' ? EN_URL : AR_URL
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    url: articleUrl,
+    author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    dateModified: getDakarDateString(),
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <LocalizedPromoClient bookmaker="888starz" />
       <PromoVerificationGuide bookmaker="888starz" lang={lang} variant="offer" />
       <PromoValueContent bookmaker="888starz" lang={lang} />

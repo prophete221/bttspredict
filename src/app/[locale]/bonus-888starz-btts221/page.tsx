@@ -6,6 +6,7 @@ import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
+import { getDakarDateString } from '@/lib/dakar-date'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz-btts221'
@@ -66,6 +67,7 @@ function localizedStructuredData(lang: LocalizedLang) {
       author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
       publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+      dateModified: getDakarDateString(),
     },
     {
       '@context': 'https://schema.org',

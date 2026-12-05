@@ -78,6 +78,51 @@ describe('Promo page integrity', () => {
     const star888 = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
     expect(star888).toMatch(/affiliateDisclosure|data-affiliate-disclosure/)
   })
+
+  it('locks the phase-2 guide sections (code list, monthly bonus, sign-up, app, coupon check) in all languages', () => {
+    const source = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoGuideContent.tsx'), 'utf8')
+    const ids = [
+      // FR
+      'liste-codes', 'bonus-mensuel', 'inscription', 'application-apk', 'verifier-coupon',
+      // EN
+      'code-list', 'monthly-bonus', 'sign-up', 'mobile-app', 'coupon-check',
+      // AR
+      'قائمة-الرموز', 'المكافأة-الشهرية', 'التسجيل', 'التطبيق', 'فحص-القسيمة',
+    ]
+    for (const id of ids) {
+      expect(source).toContain(`id: '${id}'`)
+    }
+    // Sommaire étendu : 12 entrées dans les trois langues.
+    for (const anchors of [
+      "'le-code-aujourdhui', 'les-bonus', 'activation', 'pays', 'liste-codes', 'bonus-mensuel', 'depot', 'inscription', 'application-apk', 'verifier-coupon', 'code-refuse', 'verdict'",
+      "'the-code-today', 'the-bonuses', 'activation', 'countries', 'code-list', 'monthly-bonus', 'deposit', 'sign-up', 'mobile-app', 'coupon-check', 'code-rejected', 'verdict'",
+    ]) {
+      expect(source).toContain(anchors)
+    }
+  })
+
+  it('keeps the honest single-code answer (no invented per-country or per-month codes)', () => {
+    const faq = readFileSync(resolve(ROOT, 'src/lib/promo-faq.ts'), 'utf8')
+    // La liste par pays et le calendrier mensuel affirment un code unique international.
+    expect(faq).toMatch(/un seul code est présenté par BTTSPredict/)
+    expect(faq).toMatch(/a single code is presented by BTTSPredict/)
+  })
+
+  it('adds dateModified freshness to the promo Article JSON-LD (FR root + localized pages)', () => {
+    for (const page of [
+      'src/app/code-promo-1xbet/page.tsx',
+      'src/app/code-promo-linebet-senegal/page.tsx',
+      'src/app/code-promo-melbet/page.tsx',
+      'src/app/bonus-888starz/page.tsx',
+      'src/app/[locale]/code-promo-1xbet/page.tsx',
+      'src/app/[locale]/code-promo-linebet-senegal/page.tsx',
+      'src/app/[locale]/code-promo-melbet/page.tsx',
+      'src/app/[locale]/bonus-888starz/page.tsx',
+      'src/app/[locale]/bonus-888starz-btts221/page.tsx',
+    ]) {
+      expect(readFileSync(resolve(ROOT, page), 'utf8')).toContain('dateModified')
+    }
+  })
 })
 
 describe('Routes SEO protégées hors pages promotionnelles', () => {

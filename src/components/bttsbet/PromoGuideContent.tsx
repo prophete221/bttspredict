@@ -56,6 +56,11 @@ type Copy = {
   s4: { id: string; h2: string; intro: string; colCountry: string; colCurrency: string; colBonus: string; colPay: string; bonusCell: string; note: string }
   s5: { id: string; h2: string; intro: string; steps: string[] }
   s6: { id: string; h2: string; intro: string; checks: string[]; outro: string }
+  s7: { id: string; h2: string; intro: string; colCountry: string; colCode: string; colBonus: string; bonusCell: string; note: string }
+  s8: { id: string; h2: string; intro: string; colMonth: string; colCode: string; colBonus: string; bonusCell: string; months: string[]; note: string }
+  s9: { id: string; h2: string; intro: string; steps: Array<{ t: string; d: string }> }
+  s10: { id: string; h2: string; intro: string; points: string[] }
+  s11: { id: string; h2: string; intro: string; checks: string[]; note: string }
   verdict: { id: string; h2: string; p: string; pros: string[]; cons: string[]; who: string }
   responsible: { title: string; body: string }
   anchors: string[]
@@ -65,7 +70,7 @@ function makeCopy(bookmaker: Bookmaker, lang: Lang, brand: string, code: string)
   const fr: Copy = {
     verifiedBy: 'Guide vérifié par l’équipe BTTSPredict le',
     sommaire: 'Sommaire',
-    anchors: ['le-code-aujourdhui', 'les-bonus', 'activation', 'pays', 'depot', 'code-refuse', 'verdict'],
+    anchors: ['le-code-aujourdhui', 'les-bonus', 'activation', 'pays', 'liste-codes', 'bonus-mensuel', 'depot', 'inscription', 'application-apk', 'verifier-coupon', 'code-refuse', 'verdict'],
     s1: {
       id: 'le-code-aujourdhui',
       h2: `Quel est le meilleur code promo ${brand} aujourd’hui ?`,
@@ -144,6 +149,61 @@ function makeCopy(bookmaker: Bookmaker, lang: Lang, brand: string, code: string)
       ],
       outro: 'Ne déposez jamais uniquement dans l’espoir d’activer un code : si l’offre ne s’affiche pas avant le versement, elle ne s’appliquera pas après.',
     },
+    s7: {
+      id: 'liste-codes',
+      h2: `Liste des codes promo ${brand} par pays (Sénégal, Côte d’Ivoire, Maroc…)`,
+      intro: `Beaucoup de lecteurs cherchent une « liste de codes promo ${brand} » pour leur pays. La réponse tient en une ligne : un seul code est présenté par BTTSPredict, ${code}, et il est communiqué comme international. Voici la liste par pays, avec ce que l’opérateur annonce pour chacun :`,
+      colCountry: 'Pays',
+      colCode: 'Code recommandé par BTTSPredict',
+      colBonus: 'Bonus annoncé',
+      bonusCell: 'Jusqu’à 300 %',
+      note: `Le code ne change pas d’un pays à l’autre d’après les informations présentées ici : la seule variable est le plafond, exprimé dans la devise locale. L’éligibilité réelle reste à confirmer chez ${brand} pour votre compte.`,
+    },
+    s8: {
+      id: 'bonus-mensuel',
+      h2: `Code promo ${brand} : le bonus mois par mois (décembre 2026 à juillet 2027)`,
+      intro: `Les lecteurs cherchent le code du mois en cours ou des mois à venir. Le calendrier ci-dessous centralise la réponse : le code présenté reste ${code} sur la période, et l’annonce attachée reste le bonus de dépôt jusqu’à 300 % avec cashback et bonus hebdomadaires. Chaque mois, notre équipe relit la fiche opérateur et met cette page à jour si l’annonce change.`,
+      colMonth: 'Mois',
+      colCode: 'Code',
+      colBonus: 'Bonus annoncé',
+      bonusCell: 'Jusqu’à 300 % (annonce)',
+      months: ['Décembre 2026', 'Janvier 2027', 'Février 2027', 'Mars 2027', 'Avril 2027', 'Mai 2027', 'Juin 2027', 'Juillet 2027'],
+      note: `Le calendrier n’est pas une garantie de stabilité de l’offre : ${brand} peut modifier le plafond ou le rollover à tout moment. La fiche affichée sur votre compte après activation du code fait foi.`,
+    },
+    s9: {
+      id: 'inscription',
+      h2: `Comment s’inscrire chez ${brand} avec le code ${code} ?`,
+      intro: 'L’inscription est la seule fenêtre où le code peut être saisi et le bonus activé : voici chaque champ du formulaire, dans l’ordre, pour ne rien oublier.',
+      steps: [
+        { t: 'Ouvrez le formulaire d’inscription', d: `Depuis le lien officiel de ${brand} sur cette page, appuyez sur le bouton « Inscription ». Le formulaire s’ouvre par défaut sur le mode « Un clic » : basculez vers « Par téléphone » ou « Par e-mail » si vous préférez saisir directement vos coordonnées.` },
+        { t: 'Choisissez votre pays et votre devise', d: 'Sélectionnez le pays du compte et, si le champ est affiché, la devise locale (XOF, XAF, GHS, KES, NGN…) : c’est elle qui fixe le plafond du bonus et vos frais de retrait en Mobile Money.' },
+        { t: `Tapez le code ${code}`, d: `Repérez le champ « Code promotionnel » (parfois replié sous « Vous avez un code ? ») et recopiez ${code} exactement, sans espace ni changement de casse.` },
+        { t: 'Cochez « Participer aux offres bonus »', d: 'La case se trouve près du choix du bonus (sport ou casino). Sans elle, l’inscription aboutit à un compte sans bonus, même avec le code correctement saisi.' },
+        { t: 'Validez puis confirmez le compte', d: 'Validez le formulaire, saisissez le code de confirmation reçu par SMS ou e-mail, puis effectuez le dépôt d’ouverture pour voir le bonus apparaître dans votre solde bonus.' },
+      ],
+    },
+    s10: {
+      id: 'application-apk',
+      h2: `Application ${brand} : où saisir le code sur Android, iOS et mobile ?`,
+      intro: `Le code ${code} se saisit une seule fois, à la création du compte — sur le site mobile comme dans l’application. Voici les trois parcours et le comportement du champ promo dans chacun.`,
+      points: [
+        `Android (APK) : téléchargez le fichier via le bouton « Télécharger l’APK » de cette page, autorisez l’installation depuis le navigateur, puis connectez-vous ou créez votre compte ; le champ « Code promotionnel » y est identique à celui du site.`,
+        `iOS et ordinateur : si l’application n’est pas disponible dans le store de votre pays, jouez via le navigateur ; le formulaire d’inscription propose le même champ code et la même case bonus.`,
+        'Le champ promo peut être replié à l’inscription ou n’apparaître qu’au dépôt selon la version de l’application : basculez de mode d’inscription pour le faire afficher.',
+        'Si une mise à jour de l’application survient pendant votre inscription, terminez d’abord la création du compte avec le code avant d’installer la nouvelle version.',
+      ],
+    },
+    s11: {
+      id: 'verifier-coupon',
+      h2: `Comment vérifier un coupon ou un code chez ${brand} ?`,
+      intro: 'Deux vérifications ne doivent pas être confondues : celle du code promo à l’inscription, et celle du coupon de pari après avoir joué. Voici la marche à suivre pour chacune.',
+      checks: [
+        `Code promo : saisissez ${code} dans le champ dédié et cochez « Participer aux offres bonus » ; le code est reconnu si la fiche d’offre (pourcentage, plafond, rollover) s’affiche sur votre compte. Sans fiche affichée, le code n’est pas appliqué : contactez le support avant de déposer.`,
+        'Coupon de pari : connectez-vous, ouvrez « Mon compte » puis « Vérifier coupon » (ou l’historique des paris selon la version), et entrez le numéro du coupon pour afficher son statut et ses sélections en temps réel.',
+        'Coupon introuvable : contrôlez le numéro copié (chaque coupon possède un identifiant unique), puis envoyez au support la capture du coupon et du paiement correspondant.',
+      ],
+      note: `BTTSPredict ne peut pas lire vos coupons ni votre compte ${brand} : la vérification définitive se fait toujours dans votre espace client, et le support officiel tranche en cas de litige.`,
+    },
     verdict: {
       id: 'verdict',
       h2: `Notre verdict sur le code promo ${brand}`,
@@ -170,7 +230,7 @@ function makeCopy(bookmaker: Bookmaker, lang: Lang, brand: string, code: string)
   const en: Copy = {
     verifiedBy: 'Guide verified by the BTTSPredict team on',
     sommaire: 'Table of contents',
-    anchors: ['the-code-today', 'the-bonuses', 'activation', 'countries', 'deposit', 'code-rejected', 'verdict'],
+    anchors: ['the-code-today', 'the-bonuses', 'activation', 'countries', 'code-list', 'monthly-bonus', 'deposit', 'sign-up', 'mobile-app', 'coupon-check', 'code-rejected', 'verdict'],
     s1: {
       id: 'the-code-today',
       h2: `What is the best ${brand} promo code today?`,
@@ -249,6 +309,61 @@ function makeCopy(bookmaker: Bookmaker, lang: Lang, brand: string, code: string)
       ],
       outro: 'Never deposit only in the hope of activating a code: if the offer does not display before the payment, it will not apply afterwards.',
     },
+    s7: {
+      id: 'code-list',
+      h2: `${brand} promo code list by country (Senegal, Ivory Coast, Morocco…)`,
+      intro: `Many readers search for a “${brand} promo code list” for their country. The answer fits one line: a single code is presented by BTTSPredict, ${code}, and it is described as international. Here is the list by country, with what the operator advertises for each:`,
+      colCountry: 'Country',
+      colCode: 'Code recommended by BTTSPredict',
+      colBonus: 'Advertised bonus',
+      bonusCell: 'Up to 300%',
+      note: `The code does not change from one country to another based on the information presented here: the only variable is the cap, expressed in the local currency. Actual eligibility remains to be confirmed with ${brand} for your account.`,
+    },
+    s8: {
+      id: 'monthly-bonus',
+      h2: `${brand} promo code: the bonus month by month (December 2026 to July 2027)`,
+      intro: `Readers look for the current month’s code or for the months ahead. The calendar below gathers the answer: the presented code stays ${code} over the period, and the attached offer remains the deposit bonus of up to 300% with cashback and weekly bonuses. Every month, our team re-reads the operator page and updates this page if the offer changes.`,
+      colMonth: 'Month',
+      colCode: 'Code',
+      colBonus: 'Advertised bonus',
+      bonusCell: 'Up to 300% (advertised)',
+      months: ['December 2026', 'January 2027', 'February 2027', 'March 2027', 'April 2027', 'May 2027', 'June 2027', 'July 2027'],
+      note: `The calendar is not a guarantee of offer stability: ${brand} may change the cap or the rollover at any time. The page displayed on your account once the code is activated is the final reference.`,
+    },
+    s9: {
+      id: 'sign-up',
+      h2: `How to sign up at ${brand} with the ${code} code`,
+      intro: 'Sign-up is the only window where the code can be entered and the bonus activated: here is every field of the form, in order, so nothing is missed.',
+      steps: [
+        { t: 'Open the sign-up form', d: `From the official ${brand} link on this page, tap the “Sign up” button. The form opens on “One click” by default: switch to “By phone” or “By email” if you prefer to enter your details directly.` },
+        { t: 'Choose your country and currency', d: 'Select the account country and, if the field is shown, the local currency (XOF, XAF, GHS, KES, NGN…): it sets the bonus cap and your Mobile Money withdrawal fees.' },
+        { t: `Enter the ${code} code`, d: `Find the “Promo code” field (sometimes folded under “Got a code?”) and copy ${code} exactly, with no space or case change.` },
+        { t: 'Tick “Participate in bonus offers”', d: 'The box sits next to the bonus choice (sports or casino). Without it, sign-up ends with a no-bonus account, even with a correctly typed code.' },
+        { t: 'Submit then confirm the account', d: 'Submit the form, enter the confirmation code received by SMS or email, then make the opening deposit to see the bonus appear in your bonus balance.' },
+      ],
+    },
+    s10: {
+      id: 'mobile-app',
+      h2: `${brand} app: where to enter the code on Android, iOS and mobile`,
+      intro: `The ${code} code is entered once, at account creation — on mobile web as well as in the app. Here are the three routes and how the promo field behaves in each.`,
+      points: [
+        'Android (APK): download the file via the “Download the APK” button on this page, allow installation from the browser, then log in or create your account; the “Promo code” field is identical to the website’s.',
+        `iOS and desktop: if the app is not available in your country’s store, play through the browser; the sign-up form shows the same code field and the same bonus box.`,
+        'The promo field may be folded at sign-up or only appear at deposit depending on the app version: switch sign-up mode to reveal it.',
+        'If an app update lands during your sign-up, finish creating the account with the code first, then install the new version.',
+      ],
+    },
+    s11: {
+      id: 'coupon-check',
+      h2: `How to check a coupon or a code at ${brand}`,
+      intro: 'Two checks must not be confused: the promo code at sign-up, and the betting coupon after playing. Here is the route for each.',
+      checks: [
+        `Promo code: enter ${code} in the dedicated field and tick “Participate in bonus offers”; the code is recognised if the offer card (percentage, cap, rollover) displays on your account. With no card shown, the code is not applied: contact support before depositing.`,
+        'Betting coupon: log in, open “My account” then “Check coupon” (or the bet history depending on the version), and enter the coupon number to display its status and selections in real time.',
+        'Coupon not found: check the copied number (each coupon has a unique identifier), then send support the coupon screenshot and the matching payment receipt.',
+      ],
+      note: `BTTSPredict cannot read your coupons or your ${brand} account: the final check always happens in your player account, and official support decides any dispute.`,
+    },
     verdict: {
       id: 'verdict',
       h2: `Our verdict on the ${brand} promo code`,
@@ -275,7 +390,7 @@ function makeCopy(bookmaker: Bookmaker, lang: Lang, brand: string, code: string)
   const ar: Copy = {
     verifiedBy: 'دليل موثّق من فريق BTTSPredict في',
     sommaire: 'المحتويات',
-    anchors: ['الرمز-اليوم', 'المكافآت', 'التفعيل', 'البلدان', 'الإيداع', 'رمز-مرفوض', 'الرأي'],
+    anchors: ['الرمز-اليوم', 'المكافآت', 'التفعيل', 'البلدان', 'قائمة-الرموز', 'المكافأة-الشهرية', 'الإيداع', 'التسجيل', 'التطبيق', 'فحص-القسيمة', 'رمز-مرفوض', 'الرأي'],
     s1: {
       id: 'الرمز-اليوم',
       h2: `ما هو أفضل برومو كود ${brand} اليوم؟`,
@@ -354,6 +469,61 @@ function makeCopy(bookmaker: Bookmaker, lang: Lang, brand: string, code: string)
       ],
       outro: 'لا تودع المال أبدًا على أمل تفعيل رمز: إن لم يظهر العرض قبل الدفع فلن يُطبق بعده.',
     },
+    s7: {
+      id: 'قائمة-الرموز',
+      h2: `قائمة برومو كود ${brand} لكل بلد (السنغال، كوت ديفوار، المغرب…)`,
+      intro: `يبحث كثير من القراء عن « قائمة برومو كود ${brand} » لكل بلد. الجواب في سطر واحد: رمز واحد فقط يعرضه BTTSPredict وهو ${code} ويُقدَّم كرمز دولي. هذه القائمة حسب البلد مع ما يُعلنه المشغّل لكل منها:`,
+      colCountry: 'البلد',
+      colCode: 'الرمز الموصى به من BTTSPredict',
+      colBonus: 'المكافأة المعلنة',
+      bonusCell: 'حتى 300%',
+      note: `الرمز لا يتغير من بلد إلى آخر بحسب المعلومات المعروضة هنا: المتغير الوحيد هو السقف بعملة كل بلد. تبقى الأهلية الفعلية للتأكيد لدى ${brand} لحسابك.`,
+    },
+    s8: {
+      id: 'المكافأة-الشهرية',
+      h2: `برومو كود ${brand} شهرًا بشهر (ديسمبر 2026 إلى يوليو 2027)`,
+      intro: `يبحث القراء عن رمز الشهر الجاري أو الأشهر القادمة. يجيب الجدول أدناه: الرمز المعروض يبقى ${code} طوال الفترة، والعرض المعلن يبقى مكافأة إيداع تصل إلى 300% مع استرداد نقدي ومكافآت أسبوعية. كل شهر يعيد فريقنا قراءة صفحة المشغّل ويحدّث هذه الصفحة إذا تغيّر العرض.`,
+      colMonth: 'الشهر',
+      colCode: 'الرمز',
+      colBonus: 'المكافأة المعلنة',
+      bonusCell: 'حتى 300% (معلنة)',
+      months: ['ديسمبر 2026', 'يناير 2027', 'فبراير 2027', 'مارس 2027', 'أبريل 2027', 'مايو 2027', 'يونيو 2027', 'يوليو 2027'],
+      note: `الجدول ليس ضمانًا لثبات العرض: يمكن لـ ${brand} تعديل السقف أو شرط المراهنة في أي وقت. الصفحة المعروضة على حسابك بعد تفعيل الرمز هي المرجع.`,
+    },
+    s9: {
+      id: 'التسجيل',
+      h2: `كيف تسجّل في ${brand} مع الرمز ${code}؟`,
+      intro: 'التسجيل هو الفرصة الوحيدة لإدخال الرمز وتفعيل المكافأة: هذه حقول النموذج بالترتيب كي لا تنسى شيئًا.',
+      steps: [
+        { t: 'افتح نموذج التسجيل', d: `من رابط ${brand} الرسمي في هذه الصفحة، اضغط زر « التسجيل ». يفتح النموذج افتراضيًا على « بنقرة واحدة »: بدّل إلى « برقم الهاتف » أو « بالبريد الإلكتروني » إن أردت إدخال بياناتك مباشرة.` },
+        { t: 'اختر بلدك وعملتك', d: 'اختر بلد الحساب وإذا ظهر الحقل العملة المحلية (XOF أو XAF أو GHS أو KES أو NGN…): هي التي تحدد سقف المكافأة ورسوم السحب بالمحفظة النقالة.' },
+        { t: `اكتب الرمز ${code}`, d: `ابحث عن خانة « الرمز الترويجي » (قد تكون مطوية تحت « لديك رمز؟ ») واكتب ${code} بدقة دون مسافات ودون تغيير حالة الأحرف.` },
+        { t: 'ضع علامة « المشاركة في عروض المكافآت »', d: 'الخانة قرب اختيار المكافأة (رياضة أو كازينو). بدونها ينتهي التسجيل إلى حساب بلا مكافأة حتى مع كتابة الرمز بدقة.' },
+        { t: 'أكّد ثم فعّل الحساب', d: 'أكّد النموذج، وأدخل رمز التأكيد الوارد بالرسالة القصيرة أو البريد، ثم أجرِ إيداع الافتتاح لترى المكافأة في رصيد المكافآت.' },
+      ],
+    },
+    s10: {
+      id: 'التطبيق',
+      h2: `تطبيق ${brand}: أين تُدخل الرمز على أندرويد وiOS والهاتف؟`,
+      intro: `الرمز ${code} يُدخل مرة واحدة عند إنشاء الحساب، على الموقع النقال أو التطبيق. هذه المسارات الثلاثة وسلوك خانة الرمز في كل منها.`,
+      points: [
+        'أندرويد (APK): نزّل الملف عبر زر « تنزيل الـ APK » في هذه الصفحة، واسمح بالتثبيت من المتصفح، ثم سجّل الدخول أو أنشئ حسابك؛ خانة « الرمز الترويجي » هي نفسها في الموقع.',
+        'iOS والحاسوب: إن لم يكن التطبيق متاحًا في متجر بلدك فاستخدم المتصفح؛ نموذج التسجيل يعرض الخانة نفسها وخانة المكافأة نفسها.',
+        'قد تكون خانة الرمز مطوية عند التسجيل أو تظهر عند الإيداع حسب نسخة التطبيق: بدّل طريقة التسجيل لإظهارها.',
+        'إذا تحدّث التطبيق أثناء التسجيل، أكمل أولًا إنشاء الحساب بالرمز قبل تثبيت النسخة الجديدة.',
+      ],
+    },
+    s11: {
+      id: 'فحص-القسيمة',
+      h2: `كيف تتحقق من قسيمة أو رمز لدى ${brand}؟`,
+      intro: 'هناك تحققان يجب عدم الخلط بينهما: تحقق الرمز الترويجي عند التسجيل، وتحقق القسيمة بعد اللعب. هذه الخطوات لكل منهما.',
+      checks: [
+        `الرمز الترويجي: أدخل ${code} في الخانة المخصصة وضع علامة « المشاركة في عروض المكافآت »؛ يُقبل الرمز إذا ظهرت بطاقة العرض (النسبة والسقف والمراهنة) على حسابك. إن لم تظهر البطاقة فالرمز غير مطبق: اتصل بالدعم قبل الإيداع.`,
+        'القسيمة: سجّل الدخول، وافتح « حسابي » ثم « فحص القسيمة » (أو سجل الرهانات حسب النسخة)، وأدخل رقم القسيمة لعرض حالتها واختياراتها مباشرة.',
+        'القسيمة غير موجودة: تأكد من الرقم المنسوخ (لكل قسيمة معرّف فريد)، ثم أرسل للدعم صورة القسيمة ورسالة الدفع المقابلة.',
+      ],
+      note: `لا يمكن لـ BTTSPredict قراءة قسائمتك أو حساب ${brand}: التحقق النهائي يتم دائمًا في مساحة العميل، والدعم الرسمي هو من يفصل في أي خلاف.`,
+    },
     verdict: {
       id: 'الرأي',
       h2: `رأينا في برومو كود ${brand}`,
@@ -409,7 +579,7 @@ export default function PromoGuideContent({ bookmaker, lang }: { bookmaker: Book
         <nav aria-label={copy.sommaire} className="mb-6 rounded-lg border border-white/10 bg-[#191919] p-4">
           <h2 className="text-sm font-bold text-white">{copy.sommaire}</h2>
           <ol className="mt-2 grid gap-1 text-xs text-[#63D471] sm:grid-cols-2">
-            {[copy.s1, copy.s2, copy.s3, copy.s4, copy.s5, copy.s6, copy.verdict].map((s) => (
+            {[copy.s1, copy.s2, copy.s3, copy.s4, copy.s7, copy.s8, copy.s5, copy.s9, copy.s10, copy.s11, copy.s6, copy.verdict].map((s) => (
               <li key={s.id}><a href={`#${s.id}`} className="underline underline-offset-4">{s.h2}</a></li>
             ))}
           </ol>
@@ -512,12 +682,105 @@ export default function PromoGuideContent({ bookmaker, lang }: { bookmaker: Book
           <p className="mt-3 text-xs leading-5 text-[#7A8590]">{copy.s4.note}</p>
         </article>
 
+        <article id={copy.s7.id} className="mt-8">
+          <h3 className="text-lg font-bold text-white sm:text-xl">{copy.s7.h2}</h3>
+          <p className="mt-2 text-sm leading-6 text-[#C9CDD2]">{copy.s7.intro}</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[420px] border-collapse text-start text-xs">
+              <thead>
+                <tr className="border-b border-[#303030] text-[#63D471]">
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{copy.s7.colCountry}</th>
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{copy.s7.colCode}</th>
+                  <th scope="col" className="py-2 text-start font-semibold">{copy.s7.colBonus}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COUNTRIES.map((c) => (
+                  <tr key={`list-${c.currency}-${c.en}`} className="border-b border-[#242424] align-top">
+                    <th scope="row" className="py-2 pe-3 text-start font-semibold text-white">{countryName(c, lang)}</th>
+                    <td className="py-2 pe-3"><bdi dir="ltr" className="text-white">{code}</bdi></td>
+                    <td className="py-2 text-[#63D471]">{copy.s7.bonusCell}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-[#7A8590]">{copy.s7.note}</p>
+        </article>
+
+        <article id={copy.s8.id} className="mt-8">
+          <h3 className="text-lg font-bold text-white sm:text-xl">{copy.s8.h2}</h3>
+          <p className="mt-2 text-sm leading-6 text-[#C9CDD2]">{copy.s8.intro}</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[380px] border-collapse text-start text-xs">
+              <thead>
+                <tr className="border-b border-[#303030] text-[#63D471]">
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{copy.s8.colMonth}</th>
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{copy.s8.colCode}</th>
+                  <th scope="col" className="py-2 text-start font-semibold">{copy.s8.colBonus}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {copy.s8.months.map((month) => (
+                  <tr key={month} className="border-b border-[#242424] align-top">
+                    <th scope="row" className="py-2 pe-3 text-start font-semibold text-white">{month}</th>
+                    <td className="py-2 pe-3"><bdi dir="ltr" className="text-white">{code}</bdi></td>
+                    <td className="py-2 text-[#63D471]">{copy.s8.bonusCell}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-[#7A8590]">{copy.s8.note}</p>
+        </article>
+
         <article id={copy.s5.id} className="mt-8">
           <h3 className="text-lg font-bold text-white sm:text-xl">{copy.s5.h2}</h3>
           <p className="mt-2 text-sm leading-6 text-[#C9CDD2]">{copy.s5.intro}</p>
           <ol className="mt-3 list-decimal space-y-1 ps-5 text-sm leading-6 text-[#C9CDD2]">
             {copy.s5.steps.map((step) => <li key={step}>{step}</li>)}
           </ol>
+        </article>
+
+        <article id={copy.s9.id} className="mt-8">
+          <h3 className="text-lg font-bold text-white sm:text-xl">{copy.s9.h2}</h3>
+          <p className="mt-2 text-sm leading-6 text-[#C9CDD2]">{copy.s9.intro}</p>
+          <ol className="mt-4 grid gap-3">
+            {copy.s9.steps.map((step, i) => (
+              <li key={step.t} className="flex gap-3 rounded-lg border border-white/10 bg-[#191919] p-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#63D471] text-xs font-bold text-dark-900">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h4 className="text-sm font-semibold text-white">{step.t}</h4>
+                  <p className="mt-1 text-xs leading-5 text-[#A4A4A4]">{step.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article id={copy.s10.id} className="mt-8">
+          <h3 className="text-lg font-bold text-white sm:text-xl">{copy.s10.h2}</h3>
+          <p className="mt-2 text-sm leading-6 text-[#C9CDD2]">{copy.s10.intro}</p>
+          <ul className="mt-3 grid gap-2">
+            {copy.s10.points.map((point) => (
+              <li key={point} className="flex gap-2 text-sm leading-6 text-[#C9CDD2]">
+                <span aria-hidden="true" className="text-[#63D471]">→</span>{point}
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article id={copy.s11.id} className="mt-8">
+          <h3 className="text-lg font-bold text-white sm:text-xl">{copy.s11.h2}</h3>
+          <p className="mt-2 text-sm leading-6 text-[#C9CDD2]">{copy.s11.intro}</p>
+          <ul className="mt-3 grid gap-2">
+            {copy.s11.checks.map((check) => (
+              <li key={check} className="flex gap-2 text-sm leading-6 text-[#C9CDD2]">
+                <span aria-hidden="true" className="text-[#63D471]">→</span>{check}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 border-s-2 border-[#63D471] ps-3 text-xs leading-5 text-[#A4A4A4]">{copy.s11.note}</p>
         </article>
 
         <article id={copy.s6.id} className="mt-8">
