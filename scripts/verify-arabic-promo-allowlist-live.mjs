@@ -32,6 +32,10 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
   if (!Array.isArray(slugs) || slugs.length !== 36 || slugs.some(slug => typeof slug !== 'string')) {
     throw new Error('La liste doit contenir exactement les 36 slugs AR historiques connus')
   }
+  // Check representative historical match URLs only. The .htaccess rule
+  // blocks the entire /ar/match prefix; testing all 36 slugs adds load to LWS
+  // without increasing coverage of that prefix rule.
+  const representativeSlugs = slugs.slice(0, 3)
   const forbidden = [
     '/ar',
     '/ar/',
@@ -41,7 +45,7 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
     '/ar/index.html',
     '/ar/match',
     '/ar/match/',
-    ...slugs.map(slug => `/ar/match/${encodeURIComponent(slug)}`),
+    ...representativeSlugs.map(slug => `/ar/match/${encodeURIComponent(slug)}`),
   ]
   const allowed = [...ARABIC_PROMO_PATHS].map(route => `/ar${route}`)
   return [
