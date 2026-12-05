@@ -107,12 +107,15 @@ export default function LinebetInternationalGuide({ lang }: { lang: Lang }) {
         <article className="mt-7">
           <h2 className="text-lg font-bold text-white sm:text-xl">{copy.useTitle}</h2>
           <ol className="mt-3 grid gap-3">
-            {copy.use.map(([title, body], index) => (
+            {copy.use.map((step, index) => {
+              const [title, body] = step
+              return (
               <li key={title} className="flex gap-3 rounded-lg border border-white/10 bg-[#191919] p-3">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2F7DFF] text-xs font-bold text-white">{String(index + 1).padStart(2, '0')}</span>
                 <div><h3 className="text-sm font-semibold text-white">{title}</h3><p className="mt-1 text-xs leading-5 text-[#A4A4A4]">{body}</p></div>
               </li>
-            ))}
+              )
+            })}
           </ol>
         </article>
         <article className="mt-7">
@@ -134,12 +137,15 @@ export default function LinebetInternationalGuide({ lang }: { lang: Lang }) {
         <article className="mt-7">
           <h2 className="text-lg font-bold text-white sm:text-xl">{copy.questionsTitle}</h2>
           <div className="mt-3 space-y-3">
-            {copy.questions.map(([question, answer]) => (
+            {copy.questions.map((item) => {
+              const [question, answer] = item
+              return (
               <div key={question} className="rounded-lg border border-white/10 bg-[#191919] p-3">
                 <h3 className="text-sm font-semibold text-white">{question}</h3>
                 <p className="mt-1 text-xs leading-5 text-[#A4A4A4]">{answer}</p>
               </div>
-            ))}
+              )
+            })}
           </div>
         </article>
         <p className="mt-7 border-s-2 border-[#2F7DFF] ps-3 text-xs leading-5 text-[#A4A4A4]">{copy.note}</p>
