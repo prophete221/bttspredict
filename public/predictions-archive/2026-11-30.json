@@ -21848,7 +21848,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-05T22:34:00.211Z"
     },
     {
       "id": "villarre-vs-realsoci-2026-12-05",
@@ -22244,7 +22246,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-05T22:34:00.211Z"
     },
     {
       "id": "catanzar-vs-usavelli-2026-11-30",

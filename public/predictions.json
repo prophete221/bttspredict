@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "lastUpdated": "2026-12-05T20:38:44.722Z",
+  "lastUpdated": "2026-12-05T22:27:25.895Z",
   "source": "ESPN + TheSportsDB",
   "free": [
     {
@@ -2500,12 +2500,12 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Taux empiriques exacts de 50% à la fois pour le BTTS et l'Over 2.5.",
-      "ai_form_summary": "Rodez Aveyron : 3V-0D-2L, 6 buts pour, 6 buts contre. Stade de Reims : 2V-1D-2L, 9 buts pour, 7 buts contre.",
-      "ai_form_summary_en": "Rodez Aveyron: 3W-0D-2L, 6 GF, 6 GA. Stade de Reims: 2W-1D-2L, 9 GF, 7 GA.",
+      "ai_key_fact": "Les données statistiques montrent un profil de match équilibré sans tendance claire vers l'Over ou le BTTS.",
+      "ai_form_summary": "Rodez (3W-0D-2L, 6-6 buts) et Reims (2W-1D-2L, 9-7 buts) affichent des bilans récents très proches et modérés.",
+      "ai_form_summary_en": "Rodez (3W-0D-2L, 6-6 goals) and Reims (2W-1D-2L, 9-7 goals) display very close and moderate recent records.",
       "ai_reasons": [
         "Taux empiriques BTTS et Over 2.5 strictement équilibrés à 50%.",
-        "Statistiques de forme et de buts très proches entre les deux formations."
+        "Formes récentes et moyennes de buts parfaitement alignées sur des scores serrés (1.0 vs 1.25 buts par match)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -2655,19 +2655,29 @@
         "ga": 20
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Taux d'Over 2.5 empirique limité à 40% pour Alverca vs Moreirense.",
-      "ai_form_summary": "Alverca : 2V-1D-2L, 7 buts pour, 5 buts contre. Moreirense : 2V-0D-3L, 5 buts pour, 6 buts contre.",
-      "ai_form_summary_en": "Alverca: 2W-1D-2L, 7 GF, 5 GA. Moreirense: 2W-0D-3L, 5 GF, 6 GA.",
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Alverca montre une propension modérée au BTTS à domicile malgré des moyennes de buts assez basses.",
+      "ai_form_summary": "Alverca (2W-1D-2L, 7-5 buts) et Moreirense (2W-0D-3L, 5-6 buts) ont des dynamiques de buts assez proches et mesurées.",
+      "ai_form_summary_en": "Alverca (2W-1D-2L, 7-5 goals) and Moreirense (2W-0D-3L, 5-6 goals) share quite close and measured scoring dynamics.",
       "ai_reasons": [
-        "Taux empirique Over 2.5 faible à 40%.",
-        "Moyennes de buts relativement basses (Alverca à 0.75 à domicile, Moreirense à 1.33)."
+        "Taux BTTS récent de 60% pour Alverca lors de ses 5 derniers matchs.",
+        "Alverca a un taux BTTS empirique global de 50% sur l'échantillon."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.55,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.55
     },
     {
       "id": "swanseac-vs-boltonwa-2026-12-08",
@@ -3293,13 +3303,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Queens Park Rangers n'affiche que 20% de taux Over 2.5 sur son échantillon récent.",
-      "ai_form_summary": "Queens Park Rangers (2V-2N-1D) et Wolverhampton Wanderers (3V-2N-0D) affichent de belles séries mais des profils statistiques peu prolifiques en Over.",
-      "ai_form_summary_en": "Queens Park Rangers (2W-2D-1L) and Wolverhampton Wanderers (3W-2D-0L) show good runs but statistical profiles that are low in Over markets.",
+      "ai_key_fact": "QPR affiche un taux d'Over 2.5 de 20% et Wolves encaisse peu, limitant la visibilité.",
+      "ai_form_summary": "Queens Park Rangers (2W-2D-1L) a un taux d'Over de 20%. Wolverhampton (3W-2D-0L) n'a encaissé que 3 buts.",
+      "ai_form_summary_en": "Queens Park Rangers (2W-2D-1L) has a 20% Over rate. Wolverhampton (3W-2D-0L) conceded only 3 goals.",
       "ai_reasons": [
-        "Taux Over 2.5 très faible à 40% pour les deux formations.",
-        "Taux BTTS empirique modéré à 60% couplé à une moyenne de buts adverse faible (Wolverhampton à 1 but).",
-        "Faible propension aux matchs ouverts selon l'échantillon Over 2.5 de QPR (20%)."
+        "Taux empirique BTTS modéré à 60% et Over 2.5 faible à 40%.",
+        "Queens Park Rangers présente un taux d'Over 2.5 de seulement 20% en forme récente.",
+        "Wolverhampton encaisse peu de buts (3 sur les 5 derniers matchs) malgré sa position de leader."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -3472,7 +3482,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.75,
+      "status": "PENDING"
     },
     {
       "id": "ascoli-vs-juvestab-2026-12-08",
@@ -3633,7 +3644,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68
+      "proba": 0.68,
+      "status": "PENDING"
     },
     {
       "id": "millwall-vs-sheffiel-2026-12-08",
@@ -3757,7 +3769,7 @@
         }
       ],
       "standingsHome": {
-        "rank": 16,
+        "rank": 17,
         "points": 21,
         "played": 19,
         "gf": 26,
@@ -3771,31 +3783,20 @@
         "ga": 22
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Sheffield United affiche un taux BTTS de 80% lors de ses 5 derniers matchs.",
-      "ai_form_summary": "Millwall (1V-0N-4D, 3 buts marqués, 8 encaissés) vs Sheffield United (1V-3N-1D, 8 buts marqués, 5 encaissés).",
-      "ai_form_summary_en": "Millwall (1W-0D-4L, 3 goals scored, 8 conceded) vs Sheffield United (1W-3D-1L, 8 goals scored, 5 conceded).",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Millwall n'a inscrit que 3 buts lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Millwall : 1V-0N-4D (3 buts pour, 8 contre). Sheffield United : 1V-3N-1L (8 buts pour, 5 contre).",
+      "ai_form_summary_en": "Millwall: 1W-0D-4L (3 GF, 8 GA). Sheffield United: 1W-3D-1L (8 GF, 5 GA).",
       "ai_reasons": [
-        "Taux BTTS empirique à 60% sur l'échantillon global.",
-        "Taux BTTS de l'équipe à l'extérieur (Sheffield United) élevé à 80% sur ses 5 derniers matchs.",
-        "Moyennes de buts honorables : 1.33 pour Millwall et 1.67 pour Sheffield United à domicile et à l'extérieur."
+        "Taux BTTS empirique modéré à 60% et taux Over 2.5 à 50%.",
+        "Millwall affiche un taux BTTS de seulement 40% sur ses 5 derniers matchs.",
+        "Faible production offensive récente de Millwall avec seulement 3 buts en 5 matchs."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.58,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.58,
-      "status": "PENDING"
+      "ai_response_status": "abstain"
     },
     {
       "id": "asroma-vs-sporting-2026-12-08",
@@ -4285,7 +4286,7 @@
       "away": "Real Madrid",
       "league": "UEFA Champions League",
       "date": "2026-12-09",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "20:00",
       "matchSemantic": "arsenal-vs-realmadr-2026-12-09",
       "source": "empirical-form-data",
@@ -4422,14 +4423,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Real Madrid affiche 100% de taux Over 2.5 sur ses 5 derniers matchs.",
-      "ai_form_summary": "Arsenal (7e) : 3V-2D-0N sur les 5 derniers (9 buts pour, 4 contre). Real Madrid (1er) : 5V-0D-0N sur les 5 derniers (18 buts pour, 8 contre).",
-      "ai_form_summary_en": "Arsenal (7th): 3W-2D-0L in last 5 (9 goals for, 4 against). Real Madrid (1st): 5W-0D-0L in last 5 (18 goals for, 8 against).",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Real Madrid affiche 100% de BTTS et 18 buts marqués sur ses 5 derniers matchs.",
+      "ai_form_summary": "Arsenal (3W-2D-0L, 9-4 buts) et Real Madrid (5W-0D-0L, 18-8 buts).",
+      "ai_form_summary_en": "Arsenal (3W-2D-0L, 9-4 goals) and Real Madrid (5W-0D-0L, 18-8 goals).",
       "ai_reasons": [
-        "Real Madrid affiche un taux Over 2.5 de 100% sur ses 5 derniers matchs",
-        "Moyenne de buts très élevée pour le Real Madrid à l'extérieur avec 3.5 buts par match",
-        "Taux empirique global et formBTTS très hauts à respectivement 80% et 80%"
+        "Taux empirique BTTS élevé à 80% pour ce match de Ligue des Champions",
+        "Real Madrid affiche un taux BTTS de 100% sur ses 5 derniers matchs",
+        "Arsenal présente un taux BTTS de 60% et un total de 9 buts marqués pour 4 encaissés"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -4437,14 +4438,15 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
           "proba": 0.75,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.75,
+      "status": "PENDING"
     },
     {
       "id": "southamp-vs-burnley-2026-12-09",
@@ -4585,12 +4587,12 @@
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
       "ai_key_fact": "Southampton affiche un taux Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
-      "ai_form_summary": "Southampton (7e) : 2V-1D-2N sur les 5 derniers (6 buts pour, 6 contre). Burnley (22e) : 1V-2D-2N sur les 5 derniers (8 buts pour, 10 contre).",
-      "ai_form_summary_en": "Southampton (7th): 2W-1D-2L in last 5 (6 goals for, 6 against). Burnley (22nd): 1W-2D-2L in last 5 (8 goals for, 10 against).",
+      "ai_form_summary": "Southampton: 2V-1D-2L sur 5 matchs (6 BP, 6 BC). Burnley: 1V-2D-2L sur 5 matchs (8 BP, 10 BC).",
+      "ai_form_summary_en": "Southampton: 2W-1D-2L in 5 matches (6 GF, 6 GA). Burnley: 1W-2D-2L in 5 matches (8 GF, 10 GA).",
       "ai_reasons": [
-        "Taux BTTS empirique modéré à 50% pour cette rencontre de Championship",
-        "Taux Over 2.5 empirique faible établi à 30%",
-        "Southampton affiche un taux Over 2.5 de seulement 20% sur ses 5 derniers matchs"
+        "Taux BTTS empirique à 50% et Over 2.5 faible à 30%.",
+        "Southampton présente un taux Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
+        "Indicateurs partagés ne permettant pas de dégager une tendance claire."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -4767,156 +4769,6 @@
       "status": "PENDING"
     },
     {
-      "id": "granada-vs-tenerife-2026-12-09",
-      "match": "Granada vs Tenerife",
-      "home": "Granada",
-      "away": "Tenerife",
-      "league": "LaLiga 2",
-      "date": "2026-12-09",
-      "type": "BTTS",
-      "time": "20:00",
-      "matchSemantic": "granada-vs-tenerife-2026-12-09",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 50,
-      "odds": null,
-      "oddsSource": null,
-      "formHome": {
-        "last5String": "V-N-V-V-V",
-        "wins": 4,
-        "draws": 1,
-        "losses": 0,
-        "goalsFor": 9,
-        "goalsAgainst": 3,
-        "bttsRate": 0.6,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 0,
-        "count": 5
-      },
-      "formAway": {
-        "last5String": "D-N-V-N-N",
-        "wins": 1,
-        "draws": 3,
-        "losses": 1,
-        "goalsFor": 5,
-        "goalsAgainst": 7,
-        "bttsRate": 0.4,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 2,
-        "count": 5
-      },
-      "last5Home": [
-        {
-          "date": "2026-11-29",
-          "opponent": "Ceuta",
-          "venue": "H",
-          "score": "3-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "CD Sabadell",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-15",
-          "opponent": "Las Palmas",
-          "venue": "H",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "Eldense",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-23",
-          "opponent": "Real Valladolid",
-          "venue": "H",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-11-28",
-          "opponent": "Albacete",
-          "venue": "A",
-          "score": "0-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "Mallorca",
-          "venue": "H",
-          "score": "0-0",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-15",
-          "opponent": "Ceuta",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-02",
-          "opponent": "FC Andorra",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "CD Sabadell",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 3,
-        "points": 30,
-        "played": 15,
-        "gf": 25,
-        "ga": 16
-      },
-      "standingsAway": {
-        "rank": 15,
-        "points": 19,
-        "played": 15,
-        "gf": 17,
-        "ga": 21
-      },
-      "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Tenerife a marqué seulement 5 buts lors de ses 5 derniers matchs.",
-      "ai_form_summary": "Granada : 4V, 1N, 0D, 9 buts pour, 3 contre. Tenerife : 1V, 3N, 1D, 5 buts pour, 7 contre.",
-      "ai_form_summary_en": "Granada: 4W, 1D, 0L, 9 goals for, 3 against. Tenerife: 1W, 3D, 1L, 5 goals for, 7 against.",
-      "ai_reasons": [
-        "Le taux empirique Over 2.5 est faible à 40%.",
-        "Granada montre une forte solidité défensive (3 buts encaissés sur les 5 derniers matchs)."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
-    },
-    {
       "id": "fcandorr-vs-mallorca-2026-12-09",
       "match": "FC Andorra vs Mallorca",
       "home": "FC Andorra",
@@ -5085,7 +4937,7 @@
       "away": "Internazionale",
       "league": "UEFA Champions League",
       "date": "2026-12-09",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "20:00",
       "matchSemantic": "borussia-vs-internaz-2026-12-09",
       "source": "empirical-form-data",
@@ -5222,13 +5074,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Borussia Dortmund présente un taux BTTS de 80% sur ses 5 derniers matchs.",
-      "ai_form_summary": "Borussia Dortmund : 3V, 1N, 1D, 8 buts pour, 6 contre. Internazionale : 3V, 0N, 2D, 10 buts pour, 6 contre.",
-      "ai_form_summary_en": "Borussia Dortmund: 3W, 1D, 1L, 8 goals for, 6 against. Internazionale: 3W, 0D, 2L, 10 goals for, 6 against.",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Borussia Dortmund et Internazionale affichent tous deux un taux de Over 2.5 de 60% sur leur échantillon récent.",
+      "ai_form_summary": "Borussia Dortmund: 3V-1N-1D, 8 buts pour, 6 buts contre. Internazionale: 3V-0N-2L, 10 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "Borussia Dortmund: 3W-1D-1L, 8 goals for, 6 goals against. Internazionale: 3W-0D-2L, 10 goals for, 6 goals against.",
       "ai_reasons": [
-        "Borussia Dortmund a un taux BTTS de 80% sur ses 5 derniers matchs.",
-        "Les deux équipes affichent de bonnes moyennes offensives en Ligue des Champions (2.5 buts/match pour Dortmund, 2 pour l'Inter)."
+        "Taux empirique Over 2.5 de 60% pour cette affiche.",
+        "Moyennes de buts par match de 2.5 pour Dortmund et 2 pour Internazionale.",
+        "Taux Over 2.5 récent de 60% pour les deux formations."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -5236,14 +5089,182 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.62,
+          "proba": 0.6,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.62
+      "proba": 0.6
+    },
+    {
+      "id": "liverpoo-vs-fcporto-2026-12-09",
+      "match": "Liverpool vs FC Porto",
+      "home": "Liverpool",
+      "away": "FC Porto",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "liverpoo-vs-fcporto-2026-12-09",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "formBTTS": 60,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.5,
+        "draw": 4.7,
+        "away": 5.75,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-V-V-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 17,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-D-D-D",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Club Brugge",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Fenerbahce",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Villarreal",
+          "venue": "H",
+          "score": "4-3",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "LASK Linz",
+          "venue": "A",
+          "score": "6-3",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Atlético Madrid",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Feyenoord Rotterdam",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Napoli",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "PSV Eindhoven",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Real Betis",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "Manchester City",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 12,
+        "played": 5,
+        "gf": 17,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 22,
+        "points": 6,
+        "played": 5,
+        "gf": 7,
+        "ga": 7
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Liverpool a atteint un taux de Over 2.5 de 100% lors de ses 5 dernières sorties avec 17 buts marqués.",
+      "ai_form_summary": "Liverpool: 4V-0N-1D, 17 buts pour, 10 buts contre. FC Porto: 2V-0N-3L, 7 buts pour, 7 buts contre.",
+      "ai_form_summary_en": "Liverpool: 4W-0D-1L, 17 goals for, 10 goals against. FC Porto: 2W-0D-3L, 7 goals for, 7 goals against.",
+      "ai_reasons": [
+        "Taux Over 2.5 de 100% pour Liverpool sur ses 5 derniers matchs.",
+        "Moyenne de buts élevée pour Liverpool atteignant 3 buts par match.",
+        "Taux empirique Over 2.5 global de 70% pour cette rencontre de Ligue des Champions."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.72
     },
     {
       "id": "alfaisal-vs-alkhalee-2026-12-10",
@@ -5705,19 +5726,31 @@
         "ga": 7
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Jagiellonia Bialystok n'a marqué que 5 buts lors de ses 5 derniers matchs de forme.",
-      "ai_form_summary": "Jagiellonia : 1W-1D-3L, 5 buts marqués, 8 encaissés. Crystal Palace : 2W-2D-1L, 11 buts marqués, 7 encaissés.",
-      "ai_form_summary_en": "Jagiellonia: 1W-1D-3L, 5 goals for, 8 against. Crystal Palace: 2W-2D-1L, 11 goals for, 7 against.",
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Crystal Palace affiche 80% de taux BTTS et une moyenne de 2 buts par match sur sa forme récente.",
+      "ai_form_summary": "Jagiellonia Bialystok : 1W-1D-3L, 5 buts pour, 8 buts contre. Crystal Palace : 2W-2D-1L, 11 buts pour, 7 buts contre.",
+      "ai_form_summary_en": "Jagiellonia Bialystok: 1W-1D-3L, 5 goals for, 8 goals against. Crystal Palace: 2W-2D-1L, 11 goals for, 7 goals against.",
       "ai_reasons": [
-        "Taux empiriques modérés (BTTS à 70%, Over 2.5 à 70%).",
-        "Jagiellonia Bialystok présente des statistiques de buts limitées (5 buts marqués en 5 matchs)."
+        "Taux empirique BTTS de 70% pour la rencontre.",
+        "Crystal Palace présente un taux BTTS de 80% sur ses 5 derniers matchs.",
+        "Moyennes de buts correctes avec 1.5 pour Jagiellonia Bialystok et 2 pour Crystal Palace."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.6,
+      "status": "PENDING"
     },
     {
       "id": "omoniani-vs-celtic-2026-12-10",
@@ -5726,7 +5759,7 @@
       "away": "Celtic",
       "league": "UEFA Europa League",
       "date": "2026-12-10",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "17:45",
       "matchSemantic": "omoniani-vs-celtic-2026-12-10",
       "source": "empirical-form-data",
@@ -5863,14 +5896,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Celtic et Omonia Nicosia ont toutes deux des bilans défensifs fragiles avec 12 et 11 buts encaissés en 5 matchs.",
-      "ai_form_summary": "Omonia Nicosia : 2W-0D-3L, 7 buts pour, 11 buts contre. Celtic : 2W-0D-3L, 8 buts pour, 12 buts contre.",
-      "ai_form_summary_en": "Omonia Nicosia: 2W-0D-3L, 7 goals for, 11 goals against. Celtic: 2W-0D-3L, 8 goals for, 12 goals against.",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Celtic affiche un taux d'Over 2.5 de 100% avec 12 buts encaissés lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Omonia Nicosia : 2W-0D-3L (7 buts pour, 11 contre, 80% Over 2.5) ; Celtic : 2W-0D-3L (8 buts pour, 12 contre, 100% Over 2.5).",
+      "ai_form_summary_en": "Omonia Nicosia: 2W-0D-3L (7 GF, 11 GA, 80% Over 2.5); Celtic: 2W-0D-3L (8 GF, 12 GA, 100% Over 2.5).",
       "ai_reasons": [
-        "Taux empirique BTTS élevé à 80% pour cette confrontation européenne.",
-        "Celtic affiche un taux BTTS parfait de 100% sur ses 5 derniers matchs.",
-        "Défenses perméables avec 11 buts concédés par Omonia Nicosia et 12 par le Celtic en 5 matchs."
+        "Taux empirique d'Over 2.5 très élevé à 90%.",
+        "Celtic affiche un taux d'Over 2.5 de 100% sur sa forme récente.",
+        "Défenses perméables avec Omonia Nicosia (11 buts encaissés) et Celtic (12 buts encaissés)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -5878,15 +5911,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.68,
+          "proba": 0.78,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68,
-      "status": "PENDING"
+      "proba": 0.78
     },
     {
       "id": "realsoci-vs-torreens-2026-12-10",
@@ -7019,16 +7051,6 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png"
     },
     {
-      "match": "Alverca vs Moreirense",
-      "home": "Alverca",
-      "away": "Moreirense",
-      "league": "Liga Portugal",
-      "date": "2026-12-07",
-      "time": "20:15",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png"
-    },
-    {
       "match": "Dempo Sports Club vs Rajasthan United FC",
       "home": "Dempo Sports Club",
       "away": "Rajasthan United FC",
@@ -7197,6 +7219,16 @@
       "time": "19:30",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21979.png"
+    },
+    {
+      "match": "Millwall vs Sheffield United",
+      "home": "Millwall",
+      "away": "Sheffield United",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png"
     },
     {
       "match": "Queens Park Rangers vs Wolverhampton Wanderers",
@@ -7449,16 +7481,6 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png"
     },
     {
-      "match": "Liverpool vs FC Porto",
-      "home": "Liverpool",
-      "away": "FC Porto",
-      "league": "UEFA Champions League",
-      "date": "2026-12-09",
-      "time": "20:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png"
-    },
-    {
       "match": "PSV Eindhoven vs Atlético Madrid",
       "home": "PSV Eindhoven",
       "away": "Atlético Madrid",
@@ -7577,16 +7599,6 @@
       "time": "17:45",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png"
-    },
-    {
-      "match": "Jagiellonia Bialystok vs Crystal Palace",
-      "home": "Jagiellonia Bialystok",
-      "away": "Crystal Palace",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "17:45",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11505.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
     },
     {
       "match": "KuPS Kuopio vs CSKA Sofia",
@@ -8030,12 +8042,12 @@
     }
   ],
   "stats": {
-    "avgReliability": 75.66,
+    "avgReliability": 75.67,
     "totalAnalyzed": 183,
-    "totalRejected": 24,
-    "totalAccepted": 159,
+    "totalRejected": 25,
+    "totalAccepted": 158,
     "freeCount": 40,
-    "fixtureCount": 149
+    "fixtureCount": 147
   },
   "predictions": [
     {
@@ -10535,12 +10547,12 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Taux empiriques exacts de 50% à la fois pour le BTTS et l'Over 2.5.",
-      "ai_form_summary": "Rodez Aveyron : 3V-0D-2L, 6 buts pour, 6 buts contre. Stade de Reims : 2V-1D-2L, 9 buts pour, 7 buts contre.",
-      "ai_form_summary_en": "Rodez Aveyron: 3W-0D-2L, 6 GF, 6 GA. Stade de Reims: 2W-1D-2L, 9 GF, 7 GA.",
+      "ai_key_fact": "Les données statistiques montrent un profil de match équilibré sans tendance claire vers l'Over ou le BTTS.",
+      "ai_form_summary": "Rodez (3W-0D-2L, 6-6 buts) et Reims (2W-1D-2L, 9-7 buts) affichent des bilans récents très proches et modérés.",
+      "ai_form_summary_en": "Rodez (3W-0D-2L, 6-6 goals) and Reims (2W-1D-2L, 9-7 goals) display very close and moderate recent records.",
       "ai_reasons": [
         "Taux empiriques BTTS et Over 2.5 strictement équilibrés à 50%.",
-        "Statistiques de forme et de buts très proches entre les deux formations."
+        "Formes récentes et moyennes de buts parfaitement alignées sur des scores serrés (1.0 vs 1.25 buts par match)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -10690,19 +10702,29 @@
         "ga": 20
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Taux d'Over 2.5 empirique limité à 40% pour Alverca vs Moreirense.",
-      "ai_form_summary": "Alverca : 2V-1D-2L, 7 buts pour, 5 buts contre. Moreirense : 2V-0D-3L, 5 buts pour, 6 buts contre.",
-      "ai_form_summary_en": "Alverca: 2W-1D-2L, 7 GF, 5 GA. Moreirense: 2W-0D-3L, 5 GF, 6 GA.",
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Alverca montre une propension modérée au BTTS à domicile malgré des moyennes de buts assez basses.",
+      "ai_form_summary": "Alverca (2W-1D-2L, 7-5 buts) et Moreirense (2W-0D-3L, 5-6 buts) ont des dynamiques de buts assez proches et mesurées.",
+      "ai_form_summary_en": "Alverca (2W-1D-2L, 7-5 goals) and Moreirense (2W-0D-3L, 5-6 goals) share quite close and measured scoring dynamics.",
       "ai_reasons": [
-        "Taux empirique Over 2.5 faible à 40%.",
-        "Moyennes de buts relativement basses (Alverca à 0.75 à domicile, Moreirense à 1.33)."
+        "Taux BTTS récent de 60% pour Alverca lors de ses 5 derniers matchs.",
+        "Alverca a un taux BTTS empirique global de 50% sur l'échantillon."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.55,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.55
     },
     {
       "id": "swanseac-vs-boltonwa-2026-12-08",
@@ -11328,13 +11350,13 @@
       "statsOnly": true,
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
-      "ai_key_fact": "Queens Park Rangers n'affiche que 20% de taux Over 2.5 sur son échantillon récent.",
-      "ai_form_summary": "Queens Park Rangers (2V-2N-1D) et Wolverhampton Wanderers (3V-2N-0D) affichent de belles séries mais des profils statistiques peu prolifiques en Over.",
-      "ai_form_summary_en": "Queens Park Rangers (2W-2D-1L) and Wolverhampton Wanderers (3W-2D-0L) show good runs but statistical profiles that are low in Over markets.",
+      "ai_key_fact": "QPR affiche un taux d'Over 2.5 de 20% et Wolves encaisse peu, limitant la visibilité.",
+      "ai_form_summary": "Queens Park Rangers (2W-2D-1L) a un taux d'Over de 20%. Wolverhampton (3W-2D-0L) n'a encaissé que 3 buts.",
+      "ai_form_summary_en": "Queens Park Rangers (2W-2D-1L) has a 20% Over rate. Wolverhampton (3W-2D-0L) conceded only 3 goals.",
       "ai_reasons": [
-        "Taux Over 2.5 très faible à 40% pour les deux formations.",
-        "Taux BTTS empirique modéré à 60% couplé à une moyenne de buts adverse faible (Wolverhampton à 1 but).",
-        "Faible propension aux matchs ouverts selon l'échantillon Over 2.5 de QPR (20%)."
+        "Taux empirique BTTS modéré à 60% et Over 2.5 faible à 40%.",
+        "Queens Park Rangers présente un taux d'Over 2.5 de seulement 20% en forme récente.",
+        "Wolverhampton encaisse peu de buts (3 sur les 5 derniers matchs) malgré sa position de leader."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -11507,7 +11529,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.75,
+      "status": "PENDING"
     },
     {
       "id": "ascoli-vs-juvestab-2026-12-08",
@@ -11668,7 +11691,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68
+      "proba": 0.68,
+      "status": "PENDING"
     },
     {
       "id": "millwall-vs-sheffiel-2026-12-08",
@@ -11792,7 +11816,7 @@
         }
       ],
       "standingsHome": {
-        "rank": 16,
+        "rank": 17,
         "points": 21,
         "played": 19,
         "gf": 26,
@@ -11806,31 +11830,20 @@
         "ga": 22
       },
       "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Sheffield United affiche un taux BTTS de 80% lors de ses 5 derniers matchs.",
-      "ai_form_summary": "Millwall (1V-0N-4D, 3 buts marqués, 8 encaissés) vs Sheffield United (1V-3N-1D, 8 buts marqués, 5 encaissés).",
-      "ai_form_summary_en": "Millwall (1W-0D-4L, 3 goals scored, 8 conceded) vs Sheffield United (1W-3D-1L, 8 goals scored, 5 conceded).",
+      "ai_abstain": true,
+      "ai_market": "ABSTAIN",
+      "ai_key_fact": "Millwall n'a inscrit que 3 buts lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Millwall : 1V-0N-4D (3 buts pour, 8 contre). Sheffield United : 1V-3N-1L (8 buts pour, 5 contre).",
+      "ai_form_summary_en": "Millwall: 1W-0D-4L (3 GF, 8 GA). Sheffield United: 1W-3D-1L (8 GF, 5 GA).",
       "ai_reasons": [
-        "Taux BTTS empirique à 60% sur l'échantillon global.",
-        "Taux BTTS de l'équipe à l'extérieur (Sheffield United) élevé à 80% sur ses 5 derniers matchs.",
-        "Moyennes de buts honorables : 1.33 pour Millwall et 1.67 pour Sheffield United à domicile et à l'extérieur."
+        "Taux BTTS empirique modéré à 60% et taux Over 2.5 à 50%.",
+        "Millwall affiche un taux BTTS de seulement 40% sur ses 5 derniers matchs.",
+        "Faible production offensive récente de Millwall avec seulement 3 buts en 5 matchs."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.58,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.58,
-      "status": "PENDING"
+      "ai_response_status": "abstain"
     },
     {
       "id": "asroma-vs-sporting-2026-12-08",
@@ -12320,7 +12333,7 @@
       "away": "Real Madrid",
       "league": "UEFA Champions League",
       "date": "2026-12-09",
-      "type": "Over 2.5",
+      "type": "BTTS",
       "time": "20:00",
       "matchSemantic": "arsenal-vs-realmadr-2026-12-09",
       "source": "empirical-form-data",
@@ -12457,14 +12470,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "OVER_25",
-      "ai_key_fact": "Real Madrid affiche 100% de taux Over 2.5 sur ses 5 derniers matchs.",
-      "ai_form_summary": "Arsenal (7e) : 3V-2D-0N sur les 5 derniers (9 buts pour, 4 contre). Real Madrid (1er) : 5V-0D-0N sur les 5 derniers (18 buts pour, 8 contre).",
-      "ai_form_summary_en": "Arsenal (7th): 3W-2D-0L in last 5 (9 goals for, 4 against). Real Madrid (1st): 5W-0D-0L in last 5 (18 goals for, 8 against).",
+      "ai_market": "BTTS",
+      "ai_key_fact": "Real Madrid affiche 100% de BTTS et 18 buts marqués sur ses 5 derniers matchs.",
+      "ai_form_summary": "Arsenal (3W-2D-0L, 9-4 buts) et Real Madrid (5W-0D-0L, 18-8 buts).",
+      "ai_form_summary_en": "Arsenal (3W-2D-0L, 9-4 goals) and Real Madrid (5W-0D-0L, 18-8 goals).",
       "ai_reasons": [
-        "Real Madrid affiche un taux Over 2.5 de 100% sur ses 5 derniers matchs",
-        "Moyenne de buts très élevée pour le Real Madrid à l'extérieur avec 3.5 buts par match",
-        "Taux empirique global et formBTTS très hauts à respectivement 80% et 80%"
+        "Taux empirique BTTS élevé à 80% pour ce match de Ligue des Champions",
+        "Real Madrid affiche un taux BTTS de 100% sur ses 5 derniers matchs",
+        "Arsenal présente un taux BTTS de 60% et un total de 9 buts marqués pour 4 encaissés"
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -12472,14 +12485,15 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "Over 2.5",
+          "type": "BTTS",
           "prediction": "Oui",
           "proba": 0.75,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.75
+      "proba": 0.75,
+      "status": "PENDING"
     },
     {
       "id": "southamp-vs-burnley-2026-12-09",
@@ -12620,12 +12634,12 @@
       "ai_abstain": true,
       "ai_market": "ABSTAIN",
       "ai_key_fact": "Southampton affiche un taux Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
-      "ai_form_summary": "Southampton (7e) : 2V-1D-2N sur les 5 derniers (6 buts pour, 6 contre). Burnley (22e) : 1V-2D-2N sur les 5 derniers (8 buts pour, 10 contre).",
-      "ai_form_summary_en": "Southampton (7th): 2W-1D-2L in last 5 (6 goals for, 6 against). Burnley (22nd): 1W-2D-2L in last 5 (8 goals for, 10 against).",
+      "ai_form_summary": "Southampton: 2V-1D-2L sur 5 matchs (6 BP, 6 BC). Burnley: 1V-2D-2L sur 5 matchs (8 BP, 10 BC).",
+      "ai_form_summary_en": "Southampton: 2W-1D-2L in 5 matches (6 GF, 6 GA). Burnley: 1W-2D-2L in 5 matches (8 GF, 10 GA).",
       "ai_reasons": [
-        "Taux BTTS empirique modéré à 50% pour cette rencontre de Championship",
-        "Taux Over 2.5 empirique faible établi à 30%",
-        "Southampton affiche un taux Over 2.5 de seulement 20% sur ses 5 derniers matchs"
+        "Taux BTTS empirique à 50% et Over 2.5 faible à 30%.",
+        "Southampton présente un taux Over 2.5 de seulement 20% sur ses 5 derniers matchs.",
+        "Indicateurs partagés ne permettant pas de dégager une tendance claire."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -12802,156 +12816,6 @@
       "status": "PENDING"
     },
     {
-      "id": "granada-vs-tenerife-2026-12-09",
-      "match": "Granada vs Tenerife",
-      "home": "Granada",
-      "away": "Tenerife",
-      "league": "LaLiga 2",
-      "date": "2026-12-09",
-      "type": "BTTS",
-      "time": "20:00",
-      "matchSemantic": "granada-vs-tenerife-2026-12-09",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 50,
-      "odds": null,
-      "oddsSource": null,
-      "formHome": {
-        "last5String": "V-N-V-V-V",
-        "wins": 4,
-        "draws": 1,
-        "losses": 0,
-        "goalsFor": 9,
-        "goalsAgainst": 3,
-        "bttsRate": 0.6,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 0,
-        "count": 5
-      },
-      "formAway": {
-        "last5String": "D-N-V-N-N",
-        "wins": 1,
-        "draws": 3,
-        "losses": 1,
-        "goalsFor": 5,
-        "goalsAgainst": 7,
-        "bttsRate": 0.4,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 2,
-        "count": 5
-      },
-      "last5Home": [
-        {
-          "date": "2026-11-29",
-          "opponent": "Ceuta",
-          "venue": "H",
-          "score": "3-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "CD Sabadell",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-15",
-          "opponent": "Las Palmas",
-          "venue": "H",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "Eldense",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-23",
-          "opponent": "Real Valladolid",
-          "venue": "H",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-11-28",
-          "opponent": "Albacete",
-          "venue": "A",
-          "score": "0-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "Mallorca",
-          "venue": "H",
-          "score": "0-0",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-15",
-          "opponent": "Ceuta",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-02",
-          "opponent": "FC Andorra",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "CD Sabadell",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 3,
-        "points": 30,
-        "played": 15,
-        "gf": 25,
-        "ga": 16
-      },
-      "standingsAway": {
-        "rank": 15,
-        "points": 19,
-        "played": 15,
-        "gf": 17,
-        "ga": 21
-      },
-      "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Tenerife a marqué seulement 5 buts lors de ses 5 derniers matchs.",
-      "ai_form_summary": "Granada : 4V, 1N, 0D, 9 buts pour, 3 contre. Tenerife : 1V, 3N, 1D, 5 buts pour, 7 contre.",
-      "ai_form_summary_en": "Granada: 4W, 1D, 0L, 9 goals for, 3 against. Tenerife: 1W, 3D, 1L, 5 goals for, 7 against.",
-      "ai_reasons": [
-        "Le taux empirique Over 2.5 est faible à 40%.",
-        "Granada montre une forte solidité défensive (3 buts encaissés sur les 5 derniers matchs)."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
-    },
-    {
       "id": "fcandorr-vs-mallorca-2026-12-09",
       "match": "FC Andorra vs Mallorca",
       "home": "FC Andorra",
@@ -13120,7 +12984,7 @@
       "away": "Internazionale",
       "league": "UEFA Champions League",
       "date": "2026-12-09",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "20:00",
       "matchSemantic": "borussia-vs-internaz-2026-12-09",
       "source": "empirical-form-data",
@@ -13257,13 +13121,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Borussia Dortmund présente un taux BTTS de 80% sur ses 5 derniers matchs.",
-      "ai_form_summary": "Borussia Dortmund : 3V, 1N, 1D, 8 buts pour, 6 contre. Internazionale : 3V, 0N, 2D, 10 buts pour, 6 contre.",
-      "ai_form_summary_en": "Borussia Dortmund: 3W, 1D, 1L, 8 goals for, 6 against. Internazionale: 3W, 0D, 2L, 10 goals for, 6 against.",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Borussia Dortmund et Internazionale affichent tous deux un taux de Over 2.5 de 60% sur leur échantillon récent.",
+      "ai_form_summary": "Borussia Dortmund: 3V-1N-1D, 8 buts pour, 6 buts contre. Internazionale: 3V-0N-2L, 10 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "Borussia Dortmund: 3W-1D-1L, 8 goals for, 6 goals against. Internazionale: 3W-0D-2L, 10 goals for, 6 goals against.",
       "ai_reasons": [
-        "Borussia Dortmund a un taux BTTS de 80% sur ses 5 derniers matchs.",
-        "Les deux équipes affichent de bonnes moyennes offensives en Ligue des Champions (2.5 buts/match pour Dortmund, 2 pour l'Inter)."
+        "Taux empirique Over 2.5 de 60% pour cette affiche.",
+        "Moyennes de buts par match de 2.5 pour Dortmund et 2 pour Internazionale.",
+        "Taux Over 2.5 récent de 60% pour les deux formations."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -13271,14 +13136,182 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.62,
+          "proba": 0.6,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.62
+      "proba": 0.6
+    },
+    {
+      "id": "liverpoo-vs-fcporto-2026-12-09",
+      "match": "Liverpool vs FC Porto",
+      "home": "Liverpool",
+      "away": "FC Porto",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "liverpoo-vs-fcporto-2026-12-09",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "tier": "GOLD",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "formBTTS": 60,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.5,
+        "draw": 4.7,
+        "away": 5.75,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-V-V-V",
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goalsFor": 17,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-D-D-D",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Club Brugge",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Fenerbahce",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Villarreal",
+          "venue": "H",
+          "score": "4-3",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "LASK Linz",
+          "venue": "A",
+          "score": "6-3",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Atlético Madrid",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Feyenoord Rotterdam",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Napoli",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "PSV Eindhoven",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Real Betis",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "Manchester City",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 5,
+        "points": 12,
+        "played": 5,
+        "gf": 17,
+        "ga": 10
+      },
+      "standingsAway": {
+        "rank": 22,
+        "points": 6,
+        "played": 5,
+        "gf": 7,
+        "ga": 7
+      },
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Liverpool a atteint un taux de Over 2.5 de 100% lors de ses 5 dernières sorties avec 17 buts marqués.",
+      "ai_form_summary": "Liverpool: 4V-0N-1D, 17 buts pour, 10 buts contre. FC Porto: 2V-0N-3L, 7 buts pour, 7 buts contre.",
+      "ai_form_summary_en": "Liverpool: 4W-0D-1L, 17 goals for, 10 goals against. FC Porto: 2W-0D-3L, 7 goals for, 7 goals against.",
+      "ai_reasons": [
+        "Taux Over 2.5 de 100% pour Liverpool sur ses 5 derniers matchs.",
+        "Moyenne de buts élevée pour Liverpool atteignant 3 buts par match.",
+        "Taux empirique Over 2.5 global de 70% pour cette rencontre de Ligue des Champions."
+      ],
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.72
     },
     {
       "id": "alfaisal-vs-alkhalee-2026-12-10",
@@ -13740,19 +13773,31 @@
         "ga": 7
       },
       "statsOnly": true,
-      "ai_abstain": true,
-      "ai_market": "ABSTAIN",
-      "ai_key_fact": "Jagiellonia Bialystok n'a marqué que 5 buts lors de ses 5 derniers matchs de forme.",
-      "ai_form_summary": "Jagiellonia : 1W-1D-3L, 5 buts marqués, 8 encaissés. Crystal Palace : 2W-2D-1L, 11 buts marqués, 7 encaissés.",
-      "ai_form_summary_en": "Jagiellonia: 1W-1D-3L, 5 goals for, 8 against. Crystal Palace: 2W-2D-1L, 11 goals for, 7 against.",
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Crystal Palace affiche 80% de taux BTTS et une moyenne de 2 buts par match sur sa forme récente.",
+      "ai_form_summary": "Jagiellonia Bialystok : 1W-1D-3L, 5 buts pour, 8 buts contre. Crystal Palace : 2W-2D-1L, 11 buts pour, 7 buts contre.",
+      "ai_form_summary_en": "Jagiellonia Bialystok: 1W-1D-3L, 5 goals for, 8 goals against. Crystal Palace: 2W-2D-1L, 11 goals for, 7 goals against.",
       "ai_reasons": [
-        "Taux empiriques modérés (BTTS à 70%, Over 2.5 à 70%).",
-        "Jagiellonia Bialystok présente des statistiques de buts limitées (5 buts marqués en 5 matchs)."
+        "Taux empirique BTTS de 70% pour la rencontre.",
+        "Crystal Palace présente un taux BTTS de 80% sur ses 5 derniers matchs.",
+        "Moyennes de buts correctes avec 1.5 pour Jagiellonia Bialystok et 2 pour Crystal Palace."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
-      "ai_response_status": "abstain"
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite"
+        }
+      ],
+      "prediction": "Oui",
+      "proba": 0.6,
+      "status": "PENDING"
     },
     {
       "id": "omoniani-vs-celtic-2026-12-10",
@@ -13761,7 +13806,7 @@
       "away": "Celtic",
       "league": "UEFA Europa League",
       "date": "2026-12-10",
-      "type": "BTTS",
+      "type": "Over 2.5",
       "time": "17:45",
       "matchSemantic": "omoniani-vs-celtic-2026-12-10",
       "source": "empirical-form-data",
@@ -13898,14 +13943,14 @@
       },
       "statsOnly": true,
       "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_key_fact": "Celtic et Omonia Nicosia ont toutes deux des bilans défensifs fragiles avec 12 et 11 buts encaissés en 5 matchs.",
-      "ai_form_summary": "Omonia Nicosia : 2W-0D-3L, 7 buts pour, 11 buts contre. Celtic : 2W-0D-3L, 8 buts pour, 12 buts contre.",
-      "ai_form_summary_en": "Omonia Nicosia: 2W-0D-3L, 7 goals for, 11 goals against. Celtic: 2W-0D-3L, 8 goals for, 12 goals against.",
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Celtic affiche un taux d'Over 2.5 de 100% avec 12 buts encaissés lors de ses 5 derniers matchs.",
+      "ai_form_summary": "Omonia Nicosia : 2W-0D-3L (7 buts pour, 11 contre, 80% Over 2.5) ; Celtic : 2W-0D-3L (8 buts pour, 12 contre, 100% Over 2.5).",
+      "ai_form_summary_en": "Omonia Nicosia: 2W-0D-3L (7 GF, 11 GA, 80% Over 2.5); Celtic: 2W-0D-3L (8 GF, 12 GA, 100% Over 2.5).",
       "ai_reasons": [
-        "Taux empirique BTTS élevé à 80% pour cette confrontation européenne.",
-        "Celtic affiche un taux BTTS parfait de 100% sur ses 5 derniers matchs.",
-        "Défenses perméables avec 11 buts concédés par Omonia Nicosia et 12 par le Celtic en 5 matchs."
+        "Taux empirique d'Over 2.5 très élevé à 90%.",
+        "Celtic affiche un taux d'Over 2.5 de 100% sur sa forme récente.",
+        "Défenses perméables avec Omonia Nicosia (11 buts encaissés) et Celtic (12 buts encaissés)."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -13913,15 +13958,14 @@
       "ai_response_status": "pick",
       "predictions": [
         {
-          "type": "BTTS",
+          "type": "Over 2.5",
           "prediction": "Oui",
-          "proba": 0.68,
+          "proba": 0.78,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.68,
-      "status": "PENDING"
+      "proba": 0.78
     },
     {
       "id": "realsoci-vs-torreens-2026-12-10",
