@@ -10633,7 +10633,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "5-1",
+      "verifiedAt": "2026-12-05T20:44:36.480Z"
     },
     {
       "id": "fcandorr-vs-realovie-2026-12-05",
@@ -10830,7 +10832,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-05T20:44:36.480Z"
     },
     {
       "id": "lens-vs-lehavrea-2026-12-05",
