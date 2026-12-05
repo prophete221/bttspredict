@@ -125,12 +125,12 @@ function main() {
   for (const block of built.blocks) {
     const target = getBlockPath(block)
     if (!target) continue
-    if (isUnsupportedArabicPath(target)) {
-      removedArabicUrlPaths.add(target)
-      continue
-    }
     if (isMatchRoutePath(target)) {
       excludedMatchPaths.add(target)
+      continue
+    }
+    if (isUnsupportedArabicPath(target)) {
+      removedArabicUrlPaths.add(target)
       continue
     }
     if (!builtPathToBlock.has(target)) builtPathToBlock.set(target, block)
@@ -142,13 +142,13 @@ function main() {
   let retainedPreviousUrlCount = 0
   for (const block of previous.blocks) {
     const target = getBlockPath(block)
-    if (target && isUnsupportedArabicPath(target)) {
-      removedArabicUrlPaths.add(target)
-      continue
-    }
     if (target && isMatchRoutePath(target)) {
       excludedMatchPaths.add(target)
       if (fileDeletionPaths.has(target)) removedUrlPaths.add(target)
+      continue
+    }
+    if (target && isUnsupportedArabicPath(target)) {
+      removedArabicUrlPaths.add(target)
       continue
     }
 
