@@ -168,6 +168,7 @@ describe('nettoyage des anciennes routes arabes du sitemap', () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://bttspredict.com/</loc></url>
   <url><loc>https://bttspredict.com/ar</loc></url>
+  <url><loc>https://bttspredict.com/ar.html</loc></url>
   <url><loc>https://bttspredict.com/ar/vip</loc></url>
   <url><loc>https://bttspredict.com/ar/code-promo-melbet</loc></url>
   <url><loc>https://bttspredict.com/legacy-valid-route</loc><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/vip" /><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/code-promo-1xbet" /></url>
@@ -191,11 +192,12 @@ describe('nettoyage des anciennes routes arabes du sitemap', () => {
     expect(output).toContain('https://bttspredict.com/ar/code-promo-1xbet')
     expect(output).toContain('https://bttspredict.com/ar/code-promo-melbet')
     expect(output).not.toContain('<loc>https://bttspredict.com/ar</loc>')
+    expect(output).not.toContain('<loc>https://bttspredict.com/ar.html</loc>')
     expect(output).not.toContain('<loc>https://bttspredict.com/ar/vip</loc>')
     expect(output).not.toContain('href="https://bttspredict.com/ar/vip"')
     expect(output).toContain('href="https://bttspredict.com/ar/code-promo-1xbet"')
-    expect(report.removedArabicUrlCount).toBe(2)
-    expect(report.removedArabicUrlPaths).toEqual(['/ar', '/ar/vip'])
+    expect(report.removedArabicUrlCount).toBe(3)
+    expect(report.removedArabicUrlPaths).toEqual(['/ar', '/ar.html', '/ar/vip'])
     expect(report.removedArabicAlternateCount).toBe(1)
   })
 })
