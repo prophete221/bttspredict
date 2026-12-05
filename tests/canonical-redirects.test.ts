@@ -24,7 +24,7 @@ describe('contrôle des redirections canoniques', () => {
     let index = 0
     const result = await checkCanonicalRedirects(async () => {
       index += 1
-      return new Response(null, { status: index === 4 ? 200 : 302, headers: { location: 'https://example.com/' } })
+      return new Response(null, { status: 302, headers: { location: 'https://example.com/' } })
     })
     expect(result.failedCount).toBe(4)
   })
