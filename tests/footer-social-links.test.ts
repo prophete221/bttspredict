@@ -7,5 +7,8 @@ describe('liens sociaux du footer', () => {
     expect(footer).not.toContain('twitter.com/bttspredict')
     expect(footer).not.toContain('www.linkedin.com/company/bttspredict')
     expect(footer).not.toContain('www.youtube.com/@bttspredict')
+    const social = footer.slice(footer.indexOf('{/* Réseaux sociaux vérifiés */}'), footer.indexOf('{/* Affiliation disclaimer */}'))
+    expect((social.match(/<a\\b/g) ?? [])).toHaveLength(2)
+    expect((social.match(/<\\/a>/g) ?? [])).toHaveLength(2)
   })
 })
