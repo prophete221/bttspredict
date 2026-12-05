@@ -46,6 +46,7 @@ const PROMO_COPY_FILES = [
   'src/app/[locale]/bonus-888starz-btts221/page.tsx',
   'src/components/bttsbet/LocalizedPromoClient.tsx',
   'src/components/bttsbet/Star888PromoClient.tsx',
+  'src/components/bttsbet/LinebetInternationalGuide.tsx',
   'src/components/bttsbet/PromoLandingShell.tsx',
   'src/components/bttsbet/PromoVerificationGuide.tsx',
   'src/components/bttsbet/PromoGuideContent.tsx',
@@ -69,6 +70,9 @@ describe('Promo page integrity', () => {
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/LinebetClient.tsx'), 'utf8')
     expect(page).toContain("const PAGE_URL = `${SITE_URL}/code-promo-linebet`")
     expect(client).not.toMatch(/réservé(?:e)? au Sénégal|uniquement au Sénégal/i)
+    const guide = readFileSync(resolve(ROOT, 'src/components/bttsbet/LinebetInternationalGuide.tsx'), 'utf8')
+    expect(guide).toContain('Code promo Linebet')
+    expect(guide).not.toMatch(/Sénégal|Senegal|Orange Money|Wave|MTN|M-Pesa|rollover|cote minimale/i)
   })
 
   it('keeps affiliate disclosure in the shared promo shell and the standalone 888Starz client', () => {
