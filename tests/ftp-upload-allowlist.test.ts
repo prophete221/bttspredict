@@ -210,10 +210,10 @@ describe('validated FTP upload allowlist', () => {
 
   it('uploads refreshed localized promo shells and preserves remaining protected promos', () => {
     const protectedPaths = [
-      'ar/bonus-888starz-btts221.txt',
       'linebet-promo-code.html',
     ]
     const allowedPaths = [
+      'ar/bonus-888starz-btts221.txt',
       'ar/code-promo-1xbet.html',
       'ar/code-promo-1xbet/__next._full.txt',
       'en/bonus-888starz.html',
@@ -229,7 +229,7 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.excludedProtectedPaths.slice().sort()).toEqual(['.htaccess', ...protectedPaths].sort())
     expect(plan.commands.join('\n')).toContain('ar/code-promo-1xbet.html')
     expect(plan.commands.join('\n')).toContain('en/bonus-888starz.html')
-    expect(plan.commands.join('\n')).not.toContain('ar/bonus-888starz-btts221')
+    expect(plan.commands.join('\n')).toContain('ar/bonus-888starz-btts221.txt')
     expect(plan.commands.join('\n')).not.toContain('linebet-promo-code')
     expect(plan.uploadPaths).toContain('ar/code-promo-1xbet.html')
     expect(plan.uploadPaths).toContain('ar/code-promo-1xbet/__next._full.txt')
