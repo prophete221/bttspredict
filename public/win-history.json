@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-05T05:10:18.562Z",
+  "generatedAt": "2026-12-05T15:01:54.023Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 810,
-    "won": 613,
-    "lost": 197,
-    "pending": 85,
-    "unverifiable": 377,
-    "archivedTotal": 1272,
-    "rate": 75.7,
+    "total": 814,
+    "won": 615,
+    "lost": 199,
+    "pending": 88,
+    "unverifiable": 380,
+    "archivedTotal": 1282,
+    "rate": 75.6,
     "gold": {
-      "total": 641,
-      "won": 488,
-      "lost": 153,
-      "rate": 76.1
+      "total": 645,
+      "won": 490,
+      "lost": 155,
+      "rate": 76
     },
     "standard": {
       "total": 169,
@@ -36,10 +36,10 @@
     },
     "byType": {
       "btts": {
-        "total": 607,
-        "won": 467,
-        "lost": 140,
-        "rate": 76.9
+        "total": 611,
+        "won": 469,
+        "lost": 142,
+        "rate": 76.8
       },
       "over25": {
         "total": 203,
@@ -49,13 +49,6 @@
       }
     },
     "trend14": [
-      {
-        "date": "2026-11-21",
-        "total": 18,
-        "won": 18,
-        "lost": 0,
-        "rate": 100
-      },
       {
         "date": "2026-11-22",
         "total": 17,
@@ -146,6 +139,13 @@
         "won": 11,
         "lost": 11,
         "rate": 50
+      },
+      {
+        "date": "2026-12-05",
+        "total": 4,
+        "won": 2,
+        "lost": 2,
+        "rate": 50
       }
     ],
     "period": {
@@ -155,6 +155,58 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-05",
+      "match": "Bolton Wanderers vs Blackburn Rovers",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-05T14:58:41.964Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-05",
+      "match": "Dunkerque vs Red Star FC 93",
+      "league": "Ligue 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-05T14:58:41.963Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-05",
+      "match": "Chelsea vs Liverpool",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-05T14:58:41.962Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-05",
+      "match": "Real Sociedad II vs Leganés",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-05T14:58:41.962Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-04",
       "match": "Bologna vs AS Roma",
