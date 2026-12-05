@@ -12,6 +12,8 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 # (par exemple /linebet-promo-code.html) est servie en 200 avant d'atteindre la 301.
 # /linebet-promo-code est un doublon de /code-promo-linebet-senegal.
 RewriteRule ^linebet-promo-code/?$ /code-promo-linebet-senegal [R=301,L]
+# Normalise la variante avec slash final qui renvoyait 403.
+RewriteRule ^code-promo-1xbet/$ /code-promo-1xbet [R=301,L]
 # /pronostics reste une route publique compatible, son canonical pointe vers le jour.
 RewriteRule ^betting-tips/?$ / [R=301,L]
 RewriteRule ^bookmakers/?$ / [R=301,L]
