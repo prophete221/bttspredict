@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? 'Linebet Promo Code VISION221: Bonus 300% Guide (2026)' : 'برومو كود Linebet VISION221: دليل مكافأة 300% (2026)'
+  const title = isEnglish ? 'Linebet Promo Code VISION221: Up to 300% Bonus (December 2026)' : 'برومو كود Linebet VISION221: مكافأة حتى 300% (ديسمبر 2026)'
   const description = isEnglish
-    ? 'Copy Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Step-by-step activation, country eligibility and checks before depositing. 18+.'
-    : 'انسخ برومو كود Linebet وهو VISION221: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. التفعيل خطوة بخطوة والأهلية حسب البلد والتحقق قبل الإيداع. +18.'
+    ? 'Linebet promo code VISION221, international: deposit bonus of up to 300%, cashback and weekly bonuses. Activation in 4 steps, 17 African countries and Mobile Money. 18+.'
+    : 'برومو كود Linebet الدولي VISION221: مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. تفعيل في 4 خطوات و17 بلدًا إفريقيًا والمحفظة النقالة. +18.'
   return {
     title,
     description,

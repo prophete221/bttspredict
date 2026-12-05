@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
-  const title = isEnglish ? '888Starz Promo Code btts221: 300% Bonus Guide (2026)' : 'برومو كود 888Starz btts221: دليل مكافأة 300% (2026)'
+  const title = isEnglish ? '888Starz Promo Code btts221: Up to 300% Bonus (December 2026)' : 'برومو كود 888Starz btts221: مكافأة حتى 300% (ديسمبر 2026)'
   const description = isEnglish
-    ? 'Use 888Starz promo code btts221: advertised 300% deposit bonus, cashback and weekly bonuses. How to activate the offer, check eligibility and read the terms before depositing. 18+.'
-    : 'استخدم برومو كود 888Starz وهو btts221: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. كيفية تفعيل العرض والتحقق من الأهلية وقراءة الشروط قبل الإيداع. +18.'
+    ? '888Starz promo code btts221: deposit bonus of up to 300%, cashback and weekly bonuses. Activation in 4 steps, African countries and Mobile Money. 18+.'
+    : 'برومو كود 888Starz وهو btts221: مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. تفعيل في 4 خطوات وبلدان إفريقيا والمحفظة النقالة. +18.'
   return {
     title,
     description,

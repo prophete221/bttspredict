@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') notFound()
-  const title = isEnglish ? 'Where to Enter the 888Starz btts221 Code — Step-by-Step' : 'أين تُدخل رمز 888Starz btts221؟ خطوة بخطوة'
+  const title = isEnglish ? 'Where to Enter the 888Starz btts221 Code — Tutorial (December 2026)' : 'أين تُدخل رمز 888Starz btts221؟ دليل التطبيق (ديسمبر 2026)'
   const description = isEnglish
     ? 'Can’t find the 888Starz promo field? btts221 tutorial: where to enter the code at sign-up, how to verify it applied and which terms to read before depositing. 18+.'
     : 'خانة الرمز 888Starz لا تظهر؟ دليل btts221: مكان إدخال الرمز عند التسجيل والتحقق من تطبيقه والشروط التي تقرأها قبل الإيداع. +18.'

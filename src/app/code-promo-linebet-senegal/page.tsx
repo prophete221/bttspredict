@@ -8,8 +8,8 @@ import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Linebet VISION221 : guide du bonus 300 % (2026)'
-const DESCRIPTION = 'Copiez le code Linebet VISION221 : bonus de dépôt annoncé à 300 %, cashback et bonus hebdomadaires. Activation pas à pas, éligibilité par pays et vérifications avant dépôt. 18+.'
+const TITLE = 'Code promo Linebet VISION221 : jusqu’à 300 % de bonus (décembre 2026)'
+const DESCRIPTION = 'Code Linebet VISION221 international : bonus de dépôt jusqu’à 300 %, cashback, bonus hebdo. Activation en 4 étapes, Sénégal, Côte d’Ivoire et 15 autres pays. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 

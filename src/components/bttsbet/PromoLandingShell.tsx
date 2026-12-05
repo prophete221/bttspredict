@@ -3,6 +3,8 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
+import PromoCodeFeedback from './PromoCodeFeedback'
+import PromoGuideContent from './PromoGuideContent'
 import styles from './PromoPageRedesign.module.css'
 
 export type PromoLandingProps = {
@@ -117,6 +119,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
                 <img src="/logos/google-play.svg" alt="" width={20} height={20} />{L.download}<span aria-hidden="true">↓</span>
               </a>
             </div>
+            <PromoCodeFeedback lang={p.lang} bookmaker={p.bookmakerId} />
             <p className="bp-promo__disclosure" data-affiliate-disclosure>{L.affiliateDisclosure}</p>
           </section>
         </section>
@@ -140,6 +143,8 @@ export default function PromoLandingShell(p: PromoLandingProps) {
             {openFaq === index && <p>{item.a}</p>}
           </article>)}</div>
         </section>
+
+        <PromoGuideContent bookmaker={p.bookmakerId} lang={p.lang} />
 
         {p.crossLinks.length > 0 && <nav className="bp-promo__other" aria-label={L.others}>
           <h2>{L.others}</h2><div>{p.crossLinks.map(link => <a href={link.href} key={link.href}>{link.label}<span aria-hidden="true">→</span></a>)}</div>

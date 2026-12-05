@@ -23,6 +23,10 @@ const PROMO_FILES: Array<{ file: string; code: string }> = [
   { file: 'src/app/[locale]/bonus-888starz-btts221/page.tsx', code: 'btts221' },
   { file: 'src/components/bttsbet/LocalizedPromoClient.tsx', code: 'VISION221' },
   { file: 'src/components/bttsbet/Star888PromoClient.tsx', code: 'btts221' },
+  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'VISION221' },
+  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'vipbtts' },
+  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'Bttswin' },
+  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'btts221' },
 ]
 
 const PROMO_COPY_FILES = [
@@ -44,6 +48,8 @@ const PROMO_COPY_FILES = [
   'src/components/bttsbet/Star888PromoClient.tsx',
   'src/components/bttsbet/PromoLandingShell.tsx',
   'src/components/bttsbet/PromoVerificationGuide.tsx',
+  'src/components/bttsbet/PromoGuideContent.tsx',
+  'src/components/bttsbet/PromoCodeFeedback.tsx',
   'src/lib/promo-faq.ts',
 ] as const
 
