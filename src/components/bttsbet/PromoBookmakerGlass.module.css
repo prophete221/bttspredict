@@ -1,6 +1,9 @@
 .glassPage {
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
   --glass-accent: #8dbaff;
   --glass-highlight: #a8ccff;
   --glass-border: rgba(101, 160, 242, 0.3);
