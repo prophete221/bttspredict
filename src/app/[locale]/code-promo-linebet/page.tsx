@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title,
     description,
     alternates: {
-      canonical: url,
+      canonical: isEnglish ? EN_URL : AR_URL,
       languages: { fr: FR_URL, en: EN_URL, ar: AR_URL, 'x-default': FR_URL },
     },
     openGraph: { title, description, url, siteName: 'BTTSPredict', type: 'article', locale: isEnglish ? 'en_US' : 'ar', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }] },
