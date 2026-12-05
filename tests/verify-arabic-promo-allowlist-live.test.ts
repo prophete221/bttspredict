@@ -28,7 +28,7 @@ describe('vérification live de l’allowlist arabe', () => {
     expect(forbidden.map(check => check.path)).toContain('/ar/')
     expect(forbidden.map(check => check.path)).toContain('/ar.html')
     expect(forbidden.map(check => check.path)).toContain('/ar/vip')
-    expect(forbidden.map(check => check.path)).toContain('/ar/match/troyes-vs-le-havre-ac-2026-11-20')
+    expect(forbidden.map(check => check.path)).toContain(`/ar/match/${encodeURIComponent(LEGACY_AR_MATCH_SLUGS[LEGACY_AR_MATCH_SLUGS.length - 1])}`)
   })
 
   it('réussit uniquement si les promos répondent 200 HTML et les autres routes 404', async () => {
