@@ -6,7 +6,7 @@ import { ARABIC_PROMO_PATHS } from '../src/lib/arabic-promo-routes.ts'
 
 const BASE = 'https://bttspredict.com'
 const PROMO_SLUGS = [
-  '/code-promo-linebet-senegal',
+  '/code-promo-linebet',
   '/code-promo-1xbet',
   '/code-promo-melbet',
   '/bonus-888starz',

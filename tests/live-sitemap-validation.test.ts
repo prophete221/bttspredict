@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fetchAndValidateSitemap, validateSitemap } from '../scripts/verify-live-sitemap.mjs'
 
 const promoSlugs = [
-  '/code-promo-linebet-senegal',
+  '/code-promo-linebet',
   '/code-promo-1xbet',
   '/code-promo-melbet',
   '/bonus-888starz',

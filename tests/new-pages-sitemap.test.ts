@@ -66,7 +66,7 @@ describe('routes publiques demandées', () => {
       'https://bttspredict.com/en/btts-and-over-2-5-predictions-today',
       'https://bttspredict.com/en/over-2-5/predictions/today',
       'https://bttspredict.com/en/ai-correct-score-predictions',
-      'https://bttspredict.com/code-promo-linebet-senegal',
+      'https://bttspredict.com/code-promo-linebet',
       'https://bttspredict.com/bonus-888starz',
     ]) expect(urls.has(url)).toBe(true)
   })

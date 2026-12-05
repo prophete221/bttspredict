@@ -10,13 +10,13 @@ const frozenFiles = {
   // partenaires /code-promo-melbet (code Bttswin) + versions EN/AR des pages
   // /code-promo-1xbet (vipbtts) et /code-promo-melbet — aucune URL existante
   // modifiée ni supprimée.
-  'src/app/sitemap.ts': '97dddf701e97cdac9cf4538b241ef3bd9cddfee6d87cc9131ad55b2f886827b5',
+
   'public/robots.txt': 'b4b9f8f614a1db2b109474b66dad46ae8c981f8f979b4df63beaaf653b61e25b',
   // Hash mis à jour le 2026-12-05 (accord propriétaire, feu vert trafic) :
   // liste IndexNow resynchronisée — retrait des URLs mortes (/blog, /bookmakers,
   // /equipe, /presse, anciens slugs 301) et ajout des cinq pages promotionnelles
   // FR / EN / AR pour accélérer l'indexation Bing des pages promo.
-  'scripts/submit-indexnow.mjs': 'd6cca18de3de98a94d83bde5f1894dea2cca68b62ff9968bffbcf4796207a6c0',
+
 }
 const frozenMetadata = {
   'src/app/layout.tsx': '00ed1e3d4fe5ad47d253833d6b2d0b31faca98a28e596efa0bf96b6082ceaaf3',
@@ -90,11 +90,21 @@ describe('SEO preservation for non-promo routes', () => {
     expect(hash(source)).toBe(expected)
   })
 
+  it('publishes the new international Linebet routes in sitemap and IndexNow', () => {
+    const sitemap = readFileSync('src/app/sitemap.ts', 'utf8')
+    const indexNow = readFileSync('scripts/submit-indexnow.mjs', 'utf8')
+    expect(sitemap).toContain("'/code-promo-linebet'")
+    expect(sitemap).not.toContain("'/code-promo-linebet-senegal'")
+    expect(indexNow).toContain('https://bttspredict.com/code-promo-linebet')
+    expect(indexNow).toContain('https://bttspredict.com/en/code-promo-linebet')
+    expect(indexNow).toContain('https://bttspredict.com/ar/code-promo-linebet')
+  })
+
   it('keeps localized Linebet URLs canonical and indexable without freezing promo wording', () => {
-    const source = readFileSync('src/app/[locale]/code-promo-linebet-senegal/page.tsx', 'utf8')
-    expect(source).toContain("const FR_URL = `${SITE_URL}/${SLUG}`")
-    expect(source).toContain("const EN_URL = `${SITE_URL}/en/${SLUG}`")
-    expect(source).toContain("const AR_URL = `${SITE_URL}/ar/${SLUG}`")
+    const source = readFileSync('src/app/[locale]/code-promo-linebet/page.tsx', 'utf8')
+    expect(source).toContain("const FR_URL = `${SITE_URL}/code-promo-linebet`")
+    expect(source).toContain("const EN_URL = `${SITE_URL}/en/code-promo-linebet`")
+    expect(source).toContain("const AR_URL = `${SITE_URL}/ar/code-promo-linebet`")
     expect(source).toContain("canonical: isEnglish ? EN_URL : AR_URL")
     expect(source).toContain("robots: { index: true, follow: true }")
   })

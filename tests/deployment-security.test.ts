@@ -187,7 +187,7 @@ describe('deployment safety gates', () => {
     const root404 = htaccess.indexOf('RewriteRule ^ar/?$ /404.html [L,R=404]')
     const flatRoot404 = htaccess.indexOf('RewriteRule ^ar\\.html/?$ /404.html [L,R=404]')
     const staticFallback = htaccess.indexOf('RewriteRule ^(.+)/?$ /$1.html [L]')
-    const allowlist = '(code-promo-1xbet|code-promo-linebet-senegal|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)'
+    const allowlist = '(code-promo-1xbet|code-promo-linebet|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)'
     expect(root404).toBeGreaterThanOrEqual(0)
     expect(flatRoot404).toBeGreaterThanOrEqual(0)
     expect(root404).toBeLessThan(staticFallback)

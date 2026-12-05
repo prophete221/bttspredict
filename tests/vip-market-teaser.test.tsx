@@ -125,7 +125,7 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
     expect(arabic).toEqual([
       'https://bttspredict.com/ar/bonus-888starz',
       'https://bttspredict.com/ar/code-promo-1xbet',
-      'https://bttspredict.com/ar/code-promo-linebet-senegal',
+      'https://bttspredict.com/ar/code-promo-linebet',
       'https://bttspredict.com/ar/code-promo-melbet',
       'https://bttspredict.com/ar/bonus-888starz-btts221',
     ].sort())

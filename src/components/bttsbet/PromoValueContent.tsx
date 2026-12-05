@@ -12,7 +12,7 @@ type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 
 const PARTNERS: Record<Bookmaker, { name: string; code: string; href: string }> = {
-  linebet: { name: 'Linebet', code: 'VISION221', href: '/code-promo-linebet-senegal' },
+  linebet: { name: 'Linebet', code: 'VISION221', href: '/code-promo-linebet' },
   '1xbet': { name: '1xBet', code: 'vipbtts', href: '/code-promo-1xbet' },
   melbet: { name: 'Melbet', code: 'Bttswin', href: '/code-promo-melbet' },
   '888starz': { name: '888Starz', code: 'btts221', href: '/bonus-888starz' },

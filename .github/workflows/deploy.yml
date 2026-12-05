@@ -622,7 +622,7 @@ jobs:
           # Arbres éligibles à la purge d'orphelins + promos arabes protégées
           # (le .htaccess ne publie que ces 5 pages sous ar/)
           ORPHAN_PREFIXES = ('match/', 'en/', 'ar/')
-          AR_PROMO = re.compile(r'^ar/(?:code-promo-1xbet|code-promo-linebet-senegal|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)(?:\.html)?(?:/|$)')
+          AR_PROMO = re.compile(r'^ar/(?:code-promo-1xbet|code-promo-linebet|code-promo-linebet-senegal|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)(?:\.html)?(?:/|$)')
           prev = json.load(open('out/deploy-manifest.prev.json', encoding='utf-8'))['files']
           cur = json.load(open('out/deploy-manifest.json', encoding='utf-8'))['files']
           known = set(prev) | set(cur)

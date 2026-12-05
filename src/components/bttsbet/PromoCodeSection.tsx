@@ -19,7 +19,7 @@ type Lang = 'fr' | 'en' | 'ar'
 
 const LINKS: { href: string; label: Record<Lang, string>; sub: Record<Lang, string> }[] = [
   {
-    href: '/code-promo-linebet-senegal',
+    href: '/code-promo-linebet',
     label: { fr: 'Code promo Linebet VISION221', en: 'Linebet promo code VISION221', ar: 'برومو كود Linebet VISION221' },
     sub: { fr: 'Guide d’activation et vérifications avant dépôt', en: 'Activation guide and checks before deposit', ar: 'دليل التفعيل والتحقق قبل الإيداع' },
   },

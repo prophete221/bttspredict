@@ -15,13 +15,13 @@ import type { Metadata } from 'next'
  * pour éviter le duplicate content.
  */
 
-const TARGET = '/code-promo-linebet-senegal'
+const TARGET = '/en/code-promo-linebet'
 const SITE_URL = 'https://bttspredict.com'
 
 export const metadata: Metadata = {
-  title: 'Linebet Promo Code VISION221 — How to Activate the 300% Offer',
+  title: 'Linebet promo code VISION221 | BTTSPredict',
   description: 'Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Where to enter the code, how to verify it and what to check before depositing. 18+.',
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
   alternates: {
     // Canonical vers la page principale — conformément à l'intention
     // documentée en tête de fichier. La 301 serveur (.htaccess) reste le
@@ -80,7 +80,7 @@ export default function LinebetPromoCodePage() {
         </p>
       </div>
       {/* Redirection JavaScript — fallback si .htaccess 301 non atteint */}
-      <script dangerouslySetInnerHTML={{ __html: `window.location.href='${TARGET}';` }} />
+      <script dangerouslySetInnerHTML={{ __html: `window.location.replace('${TARGET}');` }} />
     </div>
   )
 }
