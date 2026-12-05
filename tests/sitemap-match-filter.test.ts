@@ -58,6 +58,7 @@ function runFilter(deletions: Array<{ path: string; status: string }>, currentPa
   writeFileSync(reportPath, JSON.stringify({ deletions }))
   writeFileSync(manifestPath, JSON.stringify({ files: Object.fromEntries(currentPaths.map(path => [path, { hash: 'current', size: 1 }])) }))
   execFileSync(process.execPath, [
+    '--experimental-strip-types',
     sourceScript,
     `--input=${builtPath}`,
     `--previous=${previousPath}`,
@@ -178,6 +179,7 @@ describe('nettoyage des anciennes routes arabes du sitemap', () => {
     writeFileSync(deletionPath, JSON.stringify({ deletions: [] }))
     writeFileSync(manifestPath, JSON.stringify({ files: {} }))
     execFileSync(process.execPath, [
+      '--experimental-strip-types',
       sourceScript,
       `--input=${builtPath}`,
       `--previous=${previousPath}`,
