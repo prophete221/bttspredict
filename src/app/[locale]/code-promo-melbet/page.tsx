@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const title = isEnglish ? 'Melbet Promo Code Bttswin: 300% Bonus Explained (2026)' : 'برومو كود Melbet Bttswin: شرح مكافأة 300% (2026)'
   const description = isEnglish
     ? 'Melbet promo code Bttswin (capital B): advertised 300% deposit bonus, cashback and weekly bonuses. Sign-up, promo-code field and terms to check before depositing. 18+.'
-    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. التسجيل وحقل الرمز والشروط التي تتحقق منها قبل الإيداع. +18.'
+    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة 300% واسترداد نقدي ومكافآت أسبوعية. وهل يمنح رهانًا مجانيًا؟ الإجابة الموثّقة داخل الدليل، مع خطوات التسجيل والتحقق قبل الإيداع. +18.'
   return {
     title,
     description,
