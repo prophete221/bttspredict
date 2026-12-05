@@ -35,7 +35,7 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
   // Check representative historical match URLs only. The .htaccess rule
   // blocks the entire /ar/match prefix; testing all 36 slugs adds load to LWS
   // without increasing coverage of that prefix rule.
-  const representativeSlugs = slugs.slice(0, 3)
+  const representativeSlugs = [slugs[0], slugs[14], slugs[slugs.length - 1]]
   const forbidden = [
     '/ar',
     '/ar/',
