@@ -66,6 +66,7 @@ function isMatchRoutePath(pathname) {
 const ARABIC_PROMO_PATH_SET = new Set(ARABIC_PROMO_PATHS)
 
 function isUnsupportedArabicPath(pathname) {
+  if (pathname === '/ar.html') return true
   if (pathname !== '/ar' && !pathname.startsWith('/ar/')) return false
   const localizedPath = pathname.slice(3) || '/'
   return !ARABIC_PROMO_PATH_SET.has(localizedPath)
