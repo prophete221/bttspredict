@@ -85,39 +85,60 @@ promo — methode des pages #1 » (21 fichiers, +787/−155). Contenu :
   JSON-LD aligné ; garde-fous étendus aux nouveaux fichiers ; disclosures conservées.
 - Fichiers protégés intouchables : sitemap, layout, robots, home.
 
-### 4.3 Déploiement de la refonte — TERMINÉ EN SUCCÈS ✅
+### 4.3 Déploiement de la refonte — TERMINÉ EN SUCCÈS
 - Run GitHub Actions **47503933721** (head `8c1d096`) : **completed/success**
-  (vérifié le 2026-12-05 vers 10:35 UTC ; démarré 09:22:39 UTC).
-- IndexNow notifié automatiquement par le workflow (étape finale du pipeline).
+  (09:22:39 -> 10:30:30 UTC). FTP OK, .htaccess OK, allowlist AR vérifiée OK.
 - Historique : baseline live 0/12 à 10:05 UTC (ancien contenu servi avant la fin du
   FTP) — résorbée dès la fin du déploiement.
 
-### 4.4 Vérification live de la refonte — FAITE ET VALIDÉE ✅ (2026-12-05 ~10:35 UTC)
-Script dédié : `python3 /home/z/my-project/scripts/verify-refonte-live.py`
-→ **12/12 pages conformes** en production :
-- FR `/code-promo-linebet-senegal`, `/code-promo-1xbet`, `/code-promo-melbet`,
-  `/bonus-888starz` : title daté « (décembre 2026) », sommaire, case
-  « Participer aux offres bonus », Mobile Money, widget
-  « Le code a-t-il fonctionné », 18+, code exact présent ;
-- EN `/en/...` (4 pages) : titles « (December 2026) », « Did the code work? » ;
-- AR `/ar/...` (4 pages) : titles « (ديسمبر 2026) », sommaire « المحتويات ».
-- La refonte complète est DONC en ligne et vérifiée — ne pas refaire ces vérifications.
+### 4.4 Audit approfondi des 16 pages promo + sitemap (2026-12-05 ~10:45 UTC)
+Script complet : `python3 /home/z/my-project/scripts/audit-promo-live.py`
+(16 pages = 6 FR + 5 EN + 5 AR, titles EXACTS sans suffixe template, marqueurs
+sommaire/tableau pays/code refusé/verdict/feedback/disclosure/18+, cache-buster
+pour tester l'ORIGINE, plus audit sitemap). Résultats :
+- **15/16 pages conformes** : 5 FR (dont btts221 tutoriel) + 5 EN + 4 AR +
+  /linebet-promo-code = 301 serveur vers la page principale (voulu).
+- **Sitemap OK** : 102 URLs, 0 doublon, 15/15 URLs promo présentes avec
+  lastmod >= 2026-12-05 ; /linebet-promo-code correctement EXCLUE (page 301,
+  sitemap gelé volontaire — NE PAS l'y ajouter).
+- **1 page NON conforme** : `/ar/bonus-888starz-btts221` servait encore l'ancien
+  shell AR (title d'avant-refonte, pas de guide).
+- Cache CDN LWS : `/code-promo-1xbet` (et brièvement d'autres) servait du cache
+  edge périmé SANS cache-buster ; max-age=0 → se résorbe tout seul (vérifié FRAIS
+  avec cache-buster = contenu d'origine à jour).
+- **IndexNow du run 47503933721 : 403 Forbidden** (Bing non notifié, étape non
+  bloquante). À re-vérifier sur les runs suivants ; Bing recrawl de toute façon.
 
-### 4.5 Prochaine étape SEO
-- Laisser Google indexer/rafraîchir (IndexNow déjà envoyé). Mesurer la progression
-  dans **3-4 semaines** (~début janvier 2027) via GSC (requêtes « code promo … » :
-  positions, clics, impressions) puis décider d'itérations (§8).
+### 4.5 Cause racine page AR périmée + correctif déployé (2026-12-05 ~10:57 UTC)
+- Cause : `scripts/protected-promo-routes.mjs` gelait `ar/bonus-888starz-btts221`
+  (`PRESERVED_PROMO_ROUTE_PREFIXES`, commit transitoire c4edb7b du 2026-11-23) :
+  l'empreinte live était réinjectée dans le diff ET l'allowlist excluait le fichier
+  → la refonte ne pouvait JAMAIS se publier sur cette page.
+- Correctif : commit **8fdf7a9** « fix(deploy): degel de ar/bonus-888starz-btts221 »
+  (dégel + garde-fous mis à jour : `protected-promo-routes.test.ts`,
+  `ftp-upload-allowlist.test.ts`). `linebet-promo-code` reste gelée (301 serveur).
+- Validations : 755/755 vitest, lint OK, tsc OK, build OK, revert
+  promo-build-date.generated.ts OK.
+- Run **47511961711** (head 8fdf7a9) démarré 10:57:16 UTC — fin attendue ~12:20 UTC.
+  À la fin : re-vérifier `/ar/bonus-888starz-btts221` (title AR attendu :
+  « أين تُدخل رمز 888Starz btts221؟ دليل التطبيق (ديسمبر 2026) », + sommaire AR,
+  id="البلدان", widget feedback) → audit 16/16 attendu.
+
+### 4.6 Prochaine étape SEO
+- Laisser Google indexer/rafraîchir (IndexNow 403 à surveiller). Mesurer la
+  progression dans **3-4 semaines** (~début janvier 2027) via GSC (requêtes
+  « code promo … » : positions, clics, impressions) puis décider d'itérations (§8).
 
 Scripts utiles dans `/home/z/my-project/scripts/` :
-- `check-deploy-run.py` : état des runs (token via env `GH_TOKEN`, jamais écrit dans
-  le fichier) ; `python3 check-deploy-run.py [<run_id>]` ;
-- `verify-refonte-live.py` : vérification live de la refonte (4 FR + 4 EN + 4 AR,
-  sortie « N/12 pages conformes ») ;
-- scripts historiques toujours présents : `verify-live-v5.py`, `crawl-live.sh`,
-  `monitor-html.sh`, `gsc-analyze.py`, `gsc-promo-agg.py` (GSC).
-- Cron de reprise one-time **563573** (2026-12-05 11:15 UTC / 19:15 tz
-  Asia/Shanghai) : re-vérification redondante déjà programmée — si ce fichier dit
-  tout validé, ce run peut se contenter de confirmer sans refaire de corrections.
+- `check-deploy-run.py` : état des runs (token via env `GH_TOKEN`, jamais écrit
+  dans le fichier) ; `python3 check-deploy-run.py [<run_id>]` ;
+- `audit-promo-live.py` : AUDIT DE RÉFÉRENCE — 16 pages promo + sitemap
+  (cache-buster origin, titles exacts, marqueurs guide, cache CDN, exit 0 si tout
+  vert) ; utiliser `--json` pour un rapport machine ;
+- `verify-live-v6.py` (12 pages, marqueurs souples) et `verify-refonte-live.py`
+  (créé par le run cron, 12 pages) : contrôles rapides moins stricts ;
+- scripts historiques du repo : `crawl-live.sh`, `monitor-html.sh`,
+  `gsc-analyze.py`, `gsc-promo-agg.py` (à recréer si le sandbox les perd).
 
 ## 5. Garde-fous et tests (état APRÈS la refonte — respecter)
 
@@ -198,6 +219,13 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
 
 - [x] **Refonte complète déployée (run 47503933721, succès) et vérifiée live 12/12**
       (fait le 2026-12-05, cf. §4.3-4.4).
+- [x] **Audit approfondi 16 pages promo + sitemap** (§4.4) : 15/16 conformes,
+      sitemap OK ; page AR btts221 périmée identifiée → dégel (§4.5, commit 8fdf7a9).
+- [ ] **Confirmer le run 47511961711** (dégel AR btts221) puis re-vérifier
+      `/ar/bonus-888starz-btts221` en live → objectif audit **16/16**.
+- [ ] **Surveiller IndexNow 403** (Bing non notifié sur le run 47503933721) —
+      vérifier l'étape finale des prochains runs ; si 403 persistant, investiguer
+      la clé (`/ba48253f4d8544b3a93cc49a1498381a.txt`) côté Bing Webmaster.
 - [ ] **Mesure GSC à 3-4 semaines** (soit ~début janvier 2027) après le déploiement de
       la refonte : positions, clics, impressions sur les requêtes « code promo … »
       (scripts `gsc-analyze.py`, `gsc-promo-agg.py`). Décider d'itérations
