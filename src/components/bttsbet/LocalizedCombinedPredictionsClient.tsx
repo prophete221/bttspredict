@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
 import { useLanguage } from './LanguageSwitcher'
 import VipButtons from './VipButtons'
+import PromoCodeSection from './PromoCodeSection'
 
 export default function LocalizedCombinedPredictionsClient() {
   const { lang } = useLanguage()
@@ -77,6 +78,8 @@ export default function LocalizedCombinedPredictionsClient() {
             ].map(([href, label]) => <Link key={href} href={href}>{label}<span aria-hidden="true">→</span></Link>)}
           </div>
         </nav>
+
+        <PromoCodeSection lang={lang} />
       </main>
       <Footer />
     </div>

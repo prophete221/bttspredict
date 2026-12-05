@@ -6,6 +6,7 @@ import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import { translationsFor, localizedPath } from '@/lib/i18n'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import BookmakerCardLinks from '@/components/bttsbet/BookmakerCardLinks'
+import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -80,6 +81,8 @@ export default function AICorrectScorePage() {
         <div className="max-w-5xl mx-auto px-4 py-5" aria-label={lang === 'fr' ? 'Partenaires' : lang === 'en' ? 'Partners' : 'الشركاء'}>
           <BookmakerCardLinks locale={lang} placement="exact-score-partner-rail" compact />
         </div>
+
+        <PromoCodeSection lang={lang} />
       </main>
       <Footer />
     </div>

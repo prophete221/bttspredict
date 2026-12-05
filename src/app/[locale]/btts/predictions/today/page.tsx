@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale } from '@/lib/i18n'
+import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -37,6 +38,7 @@ export default async function LocalizedBttsTodayPage({ params }: { params: Promi
       <main id="main-content" className="flex-1">
         <h1 className="sr-only">BTTS Predictions Today</h1>
         <BttsTodayDashboard initialLocale={value as Locale} />
+        <PromoCodeSection lang="en" />
       </main>
       <Footer />
     </div>

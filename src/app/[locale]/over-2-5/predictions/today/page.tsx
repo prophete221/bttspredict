@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale, translationsFor } from '@/lib/i18n'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import VipButtons from '@/components/bttsbet/VipButtons'
+import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -55,6 +56,8 @@ export default async function LocalizedOver25TodayPage({ params }: { params: Pro
         <section className="over25-results-section page-design__feed max-w-5xl mx-auto px-4 pb-12">
           <FreePredictions initialLocale={value as Locale} marketFilter="over25" />
         </section>
+
+        <PromoCodeSection lang="en" />
       </main>
       <Footer />
     </div>

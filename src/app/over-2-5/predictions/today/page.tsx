@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { getDakarDateString } from '@/lib/dakar-date'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import VipButtons from '@/components/bttsbet/VipButtons'
+import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -127,6 +128,8 @@ export default function Over25PredictionsTodayPage() {
             </Link>
           </div>
         </section>
+
+        <PromoCodeSection lang="fr" />
       </main>
       <Footer />
     </div>
