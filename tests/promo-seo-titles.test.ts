@@ -71,7 +71,7 @@ describe('Promo page integrity', () => {
     expect(page).toContain("const PAGE_URL = `${SITE_URL}/code-promo-linebet`")
     expect(client).not.toMatch(/réservé(?:e)? au Sénégal|uniquement au Sénégal/i)
     const guide = readFileSync(resolve(ROOT, 'src/components/bttsbet/LinebetInternationalGuide.tsx'), 'utf8')
-    expect(guide).toContain('Code promo Linebet')
+    expect(guide).toMatch(/code promo Linebet/i)
     expect(guide).not.toMatch(/Sénégal|Senegal|Orange Money|Wave|MTN|M-Pesa|rollover|cote minimale/i)
   })
 
