@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 export const ARABIC_PROMO_PATHS = new Set([
   '/code-promo-1xbet',
-  '/code-promo-linebet-senegal',
+  '/code-promo-linebet',
   '/code-promo-melbet',
   '/bonus-888starz',
   '/bonus-888starz-btts221',
