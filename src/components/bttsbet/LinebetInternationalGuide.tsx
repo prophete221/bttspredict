@@ -6,7 +6,7 @@ const COPY = {
   fr: {
     updated: 'Guide mis à jour le',
     introTitle: 'Quel est le code promo Linebet ?',
-    intro: 'Le code promo Linebet présenté par BTTSPredict est VISION221. Cette page explique comment le vérifier et où le saisir si Linebet propose un champ de code pour votre inscription. Le fait qu’un code soit présenté comme international ne garantit pas son acceptation dans chaque pays ou pour chaque compte.',
+    intro: 'Le code promo Linebet présenté par BTTSPredict est VISION221 — Cette page explique comment le vérifier et où le saisir si Linebet propose un champ de code pour votre inscription. Le fait qu’un code soit présenté comme international ne garantit pas son acceptation dans chaque pays ou pour chaque compte.',
     useTitle: 'Comment utiliser le code promo Linebet VISION221 ?',
     use: [
       ['Vérifier votre éligibilité', 'Ouvrez Linebet depuis le lien officiel et vérifiez que le service et l’offre sont disponibles pour votre pays et votre compte.'],
@@ -24,8 +24,8 @@ const COPY = {
     coupon: 'Un code promo comme VISION221 concerne une offre liée à l’inscription ou au compte. Un coupon de pari est un ticket contenant une ou plusieurs sélections. Ce sont deux éléments différents : vérifiez le code dans le parcours d’inscription et le coupon dans l’historique des paris.',
     questionsTitle: 'Questions fréquentes sur le code promo Linebet',
     questions: [
-      ['Quel est le code promo Linebet ?', 'Le code présenté sur cette page est VISION221. Vérifiez sa reconnaissance par Linebet avant tout dépôt.'],
-      ['Vous cherchez « Linebet code promo » ?', 'La formulation désigne la même recherche : le code affiché par BTTSPredict est VISION221. Son acceptation dépend de votre pays et de votre compte.'],
+      ['Quel est le code promo Linebet ?', 'Le code présenté sur cette page est VISION221 — Vérifiez sa reconnaissance par Linebet avant tout dépôt.'],
+      ['Vous cherchez « Linebet code promo » ?', 'La formulation désigne la même recherche : le code affiché par BTTSPredict est VISION221 — Son acceptation dépend de votre pays et de votre compte.'],
       ['Le code promo Linebet expire-t-il ?', 'Aucune date d’expiration n’est confirmée ici. Vérifiez la validité de VISION221 et les conditions actuelles directement auprès de Linebet.'],
       ['Que faire si Linebet refuse VISION221 ?', 'Vérifiez la saisie, l’éligibilité de votre compte et les conditions de votre pays avec l’assistance officielle avant tout dépôt.'],
     ],
@@ -34,7 +34,7 @@ const COPY = {
   en: {
     updated: 'Guide updated on',
     introTitle: 'What is the Linebet promo code?',
-    intro: 'The Linebet promo code presented by BTTSPredict is VISION221. This guide explains how to check it and where to enter it if Linebet provides a promo-code field during registration. Calling a code international does not guarantee acceptance in every country or on every account.',
+    intro: 'The Linebet promo code presented by BTTSPredict is VISION221 — This guide explains how to check it and where to enter it if Linebet provides a promo-code field during registration. Calling a code international does not guarantee acceptance in every country or on every account.',
     useTitle: 'How do you use the Linebet promo code VISION221?',
     use: [
       ['Check availability', 'Open Linebet through its official link and check that the service and offer are available for your country and account.'],
@@ -52,7 +52,7 @@ const COPY = {
     coupon: 'A promo code such as VISION221 relates to an offer connected with registration or an account. A betting coupon is a ticket containing one or more selections. They are different: check the promo code during registration and the coupon in your bet history.',
     questionsTitle: 'Linebet promo code FAQs',
     questions: [
-      ['What is the Linebet promo code?', 'The code shown on this page is VISION221. Check that Linebet recognises it before depositing.'],
+      ['What is the Linebet promo code?', 'The code shown on this page is VISION221 — Check that Linebet recognises it before depositing.'],
       ['Does Linebet accept VISION221 in my country?', 'Availability depends on your country and account. Confirm acceptance and the current terms with Linebet directly.'],
       ['Does the Linebet promo code expire?', 'No expiry date is confirmed here. Check the validity of VISION221 and the current terms directly with Linebet.'],
       ['What if Linebet rejects VISION221?', 'Check the spelling, account eligibility and country-specific terms with official support before depositing.'],
@@ -62,7 +62,7 @@ const COPY = {
   ar: {
     updated: 'آخر تحديث للدليل في',
     introTitle: 'ما هو الرمز الترويجي لـ Linebet؟',
-    intro: 'الرمز الترويجي الذي تعرضه BTTSPredict لـ Linebet هو VISION221. يشرح هذا الدليل كيفية التحقق منه وأين يمكن إدخاله إذا وفّرت Linebet خانة للرمز أثناء التسجيل. وصف الرمز بأنه دولي لا يضمن قبوله في كل بلد أو لكل حساب.',
+    intro: 'الرمز الترويجي الذي تعرضه BTTSPredict لـ Linebet هو VISION221 — يشرح هذا الدليل كيفية التحقق منه وأين يمكن إدخاله إذا وفّرت Linebet خانة للرمز أثناء التسجيل. وصف الرمز بأنه دولي لا يضمن قبوله في كل بلد أو لكل حساب.',
     useTitle: 'كيف تستخدم رمز Linebet الترويجي VISION221؟',
     use: [
       ['تحقق من التوافر', 'افتح Linebet عبر الرابط الرسمي وتحقق من توفر الخدمة والعرض لبلدك وحسابك.'],
@@ -80,7 +80,7 @@ const COPY = {
     coupon: 'الرمز الترويجي مثل VISION221 يتعلق بعرض مرتبط بالتسجيل أو الحساب. أما قسيمة الرهان فهي تذكرة تضم اختيارًا واحدًا أو أكثر. هذان شيئان مختلفان: تحقق من الرمز أثناء التسجيل ومن القسيمة في سجل رهاناتك.',
     questionsTitle: 'الأسئلة الشائعة حول رمز Linebet الترويجي',
     questions: [
-      ['ما هو رمز Linebet الترويجي؟', 'الرمز المعروض في هذه الصفحة هو VISION221. تحقق من قبوله لدى Linebet قبل الإيداع.'],
+      ['ما هو رمز Linebet الترويجي؟', 'الرمز المعروض في هذه الصفحة هو VISION221 — تحقق من قبوله لدى Linebet قبل الإيداع.'],
       ['هل تقبل Linebet الرمز VISION221 في بلدي؟', 'يعتمد التوافر على بلدك وحسابك. تأكد من القبول والشروط الحالية مباشرة لدى Linebet.'],
       ['هل تنتهي صلاحية رمز Linebet الترويجي؟', 'لا يوجد تاريخ انتهاء مؤكد هنا. تحقق من صلاحية VISION221 والشروط الحالية مباشرة لدى Linebet.'],
       ['ماذا أفعل إذا رفضت Linebet الرمز VISION221؟', 'تحقق من كتابة الرمز وأهلية الحساب وشروط بلدك مع الدعم الرسمي قبل الإيداع.'],
