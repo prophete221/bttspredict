@@ -295,7 +295,7 @@ export default function Star888PromoClient({
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#9FB6BB]">
               <span>{copy.disclosure}</span>
               <span aria-hidden="true">·</span>
-              <a href={lang === 'fr' ? '/jouer-responsable' : `/${lang}/jouer-responsable`} className="font-semibold text-white underline underline-offset-2 hover:text-[#FF7A9C]">{copy.responsible}</a>
+              <a href={lang === 'fr' ? '/jouer-responsable' : '/en/jouer-responsable'} className="font-semibold text-white underline underline-offset-2 hover:text-[#FF7A9C]">{copy.responsible}</a>
             </div>
           </div>
         </div>
