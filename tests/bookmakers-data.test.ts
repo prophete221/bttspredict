@@ -16,14 +16,14 @@ import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 
 const FR_PROMO_PAGES: Record<string, string> = {
   '1xbet': 'src/app/code-promo-1xbet/page.tsx',
-  linebet: 'src/app/code-promo-linebet-senegal/page.tsx',
+  linebet: 'src/app/code-promo-linebet/page.tsx',
   melbet: 'src/app/code-promo-melbet/page.tsx',
   '888starz': 'src/app/bonus-888starz/page.tsx',
 }
 
 const LOCALIZED_PROMO_PAGES: Record<string, string> = {
   '1xbet': 'src/app/[locale]/code-promo-1xbet/page.tsx',
-  linebet: 'src/app/[locale]/code-promo-linebet-senegal/page.tsx',
+  linebet: 'src/app/[locale]/code-promo-linebet/page.tsx',
   melbet: 'src/app/[locale]/code-promo-melbet/page.tsx',
   '888starz': 'src/app/[locale]/bonus-888starz/page.tsx',
 }
@@ -43,7 +43,7 @@ describe('bookmakers data guardrails', () => {
 
   it('lists every promo page in the sitemap (FR + EN + AR alternates)', () => {
     const sitemap = readFileSync('src/app/sitemap.ts', 'utf8')
-    for (const path of ['/code-promo-1xbet', '/code-promo-linebet-senegal', '/code-promo-melbet', '/bonus-888starz']) {
+    for (const path of ['/code-promo-1xbet', '/code-promo-linebet', '/code-promo-melbet', '/bonus-888starz']) {
       expect(sitemap).toContain(`'${path}'`)
     }
     for (const path of ['code-promo-1xbet', 'code-promo-melbet', 'code-promo-linebet-senegal']) {
@@ -61,7 +61,7 @@ describe('bookmakers data guardrails', () => {
   it('renders the real logo inside each FR promo page client', () => {
     const clients: Record<string, string> = {
       '1xbet': 'src/app/code-promo-1xbet/XbetClient.tsx',
-      linebet: 'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
+      linebet: 'src/app/code-promo-linebet/LinebetClient.tsx',
       melbet: 'src/app/code-promo-melbet/MelbetClient.tsx',
       '888starz': 'src/components/bttsbet/Star888PromoClient.tsx',
     }
@@ -75,7 +75,7 @@ describe('bookmakers data guardrails', () => {
     const clients = [
       'src/app/code-promo-1xbet/XbetClient.tsx',
       'src/app/code-promo-melbet/MelbetClient.tsx',
-      'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
+      'src/app/code-promo-linebet/LinebetClient.tsx',
       'src/components/bttsbet/Star888PromoClient.tsx',
     ]
     const reffUrls = /https?:\/\/(reffpa|refpa3665|lb-aff|888ghta)\.com[^'"]*/
@@ -111,10 +111,10 @@ describe('bookmakers data guardrails', () => {
   })
 
   it('keeps the localized Linebet route canonical and indexable without freezing its copy', () => {
-    const page = readFileSync('src/app/[locale]/code-promo-linebet-senegal/page.tsx', 'utf8')
-    expect(page).toContain("const FR_URL = `${SITE_URL}/${SLUG}`")
-    expect(page).toContain("const EN_URL = `${SITE_URL}/en/${SLUG}`")
-    expect(page).toContain("const AR_URL = `${SITE_URL}/ar/${SLUG}`")
+    const page = readFileSync('src/app/[locale]/code-promo-linebet/page.tsx', 'utf8')
+    expect(page).toContain("const FR_URL = `${SITE_URL}/code-promo-linebet`")
+    expect(page).toContain("const EN_URL = `${SITE_URL}/en/code-promo-linebet`")
+    expect(page).toContain("const AR_URL = `${SITE_URL}/ar/code-promo-linebet`")
     expect(page).toContain("canonical: isEnglish ? EN_URL : AR_URL")
     expect(page).toContain("robots: { index: true, follow: true }")
   })
