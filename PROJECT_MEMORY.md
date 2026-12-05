@@ -85,12 +85,16 @@ promo — methode des pages #1 » (21 fichiers, +787/−155). Contenu :
   JSON-LD aligné ; garde-fous étendus aux nouveaux fichiers ; disclosures conservées.
 - Fichiers protégés intouchables : sitemap, layout, robots, home.
 
-### 4.3 Déploiement de la refonte — EN COURS au moment de la rédaction
+### 4.3 Déploiement de la refonte — EN COURS (dernier point : 2026-12-05 10:05 UTC)
 - Run GitHub Actions **47503933721** (head `8c1d096`), démarré 09:22:39 UTC.
-- Au 09:2x UTC : tests, lint, typecheck, build static export **déjà passés** ;
-  étape FTP « Prune obsolete remote assets » en cours.
+- À 10:02 UTC : tests, lint, typecheck, build static export **passés** ; étape FTP
+  « Prune obsolete remote assets » toujours en cours ; étapes FTP restantes non
+  exécutées (upload allowlist, .htaccess, vérifs AR, IndexNow).
 - Fin attendue ~10:45 UTC. Vérifier l'état avec :
   `python3 /home/z/my-project/scripts/check-deploy-run.py`
+- **Baseline live à 10:05 UTC** : 0/12 pages OK (script `verify-live-v6.py`) —
+  le site servait encore l'ANCIEN contenu (ex. title 1xBet FR :
+  « … 300 % et activation (2026) | BTTSPredict »), normal avant la fin du FTP.
 
 ### 4.4 À faire immédiatement (prochaines actions de l'agent)
 1. **Vérifier le run 47503933721** (script ci-dessus). S'il a échoué : lire les logs
@@ -101,9 +105,19 @@ promo — methode des pages #1 » (21 fichiers, +787/−155). Contenu :
      sections « code refusé », verdict, widget feedback ;
    - variantes `/en/...` et `/ar/...` mêmes éléments ;
    - IndexNow est notifié automatiquement par le workflow (étape finale).
-3. Scripts utiles déjà présents dans `/home/z/my-project/scripts/` :
-   `check-deploy-run.py` (état des runs), `verify-live-v5.py`, `crawl-live.sh`,
-   `monitor-html.sh`, `gsc-analyze.py`, `gsc-promo-agg.py` (GSC).
+3. Scripts utiles (recréés le 2026-12-05 ~10:05 UTC après recyclage du sandbox) dans
+   `/home/z/my-project/scripts/` :
+   - `check-deploy-run.py` : état des runs (token via env `GH_TOKEN`, jamais écrit
+     dans le fichier) ; `python3 check-deploy-run.py <run_id>` pour un run précis ;
+   - `verify-live-v6.py` : vérification live des 12 pages (4 FR + 4 EN + 4 AR),
+     marqueurs attendus codés en dur (titles déc. 2026, Sommaire/Table of contents,
+     id="pays", code-refuse, verdict, data-promo-feedback, disclosure, 18+) ;
+     exit 0 si 12/12 ;
+   - (`crawl-live.sh`, `monitor-html.sh`, `gsc-analyze.py`, `gsc-promo-agg.py`
+     n'ont PAS encore été recréés — à recréer au besoin).
+4. **Cron de reprise programmé** : job one-time 563573, déclenchement
+   2026-12-05 19:15 tz Asia/Shanghai (= 11:15 UTC) — message autonome inclus
+   (clone frais, check run, vérif live, compte rendu FR, update mémoire).
 
 ## 5. Garde-fous et tests (état APRÈS la refonte — respecter)
 
