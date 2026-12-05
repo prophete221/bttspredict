@@ -35,7 +35,7 @@ describe('validation du sitemap en production', () => {
 
   it('signale les doublons et les URLs hors domaine canonique', () => {
     const locations = ['/', '/', ...promoSlugs, ...promoSlugs.map(path => `/en${path}`), ...promoSlugs.map(path => `/ar${path}`)]
-    const xml = sitemap(locations).replace('https://bttspredict.com/', 'https://www.bttspredict.com/')
+    const xml = sitemap(locations).replace('</urlset>', '<url><loc>https://www.bttspredict.com/</loc></url></urlset>')
     const result = validateSitemap(xml)
     expect(result.errors.some(error => error.includes('URL en doublon'))).toBe(true)
     expect(result.errors.some(error => error.includes('hors domaine canonique'))).toBe(true)
