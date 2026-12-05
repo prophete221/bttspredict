@@ -199,9 +199,11 @@ pays, sections inscription/app/vérification coupon, auteur + date de mise à jo
 **Demande utilisateur** : « audit complet du site, trouver toutes les incohérences, NE PAS
 toucher les pages qui rankent déjà sur Google, ne pas appliquer de correction, rapport
 PDF avec captures des problèmes ».
-- **Pages protégées définies** : 53 pages (impressions >= 50 OU clics >= 1 sur 3 mois GSC).
-  Liste machine : `/home/z/my-project/download/audit/gsc-protected-pages.json` ;
-  CSV lisible : `gsc-pages-classees.csv` (53 PROTEGE / 381 libres).
+- **Correction de périmètre confirmée par le propriétaire (2026-12-05)** : les 53 pages sélectionnées par GSC (impressions >= 50 OU clics >= 1 sur 3 mois) sont des pages à visibilité, PAS des pages protégées par le propriétaire. L'ancienne classification `53 PROTEGE / 381 libres` était une mauvaise interprétation de GLM : ne plus l'utiliser comme verrou de modification.
+- Les seules pages protégées explicitement par le propriétaire sont : `/`, `/en`, `/en/btts-and-over-2-5-predictions-today`, `/en/over-2-5/predictions/today`, `/en/ai-correct-score-predictions`.
+- Pour ces 5 pages : préserver URL, SEO title, H1, meta description, canonical, contenu stratégique, redirections et positionnement.
+- Les autres pages, y compris les 53 pages GSC, peuvent recevoir les corrections techniques et les refontes demandées, sans changement SEO stratégique des 5 pages protégées.
+- Ancienne liste machine : `/home/z/my-project/download/audit/gsc-protected-pages.json` ; ne pas interpréter son champ `PROTEGE` comme une consigne du propriétaire.
 - **Crawl complet** : 102 URLs du sitemap + 117 liens internes hors sitemap + 17 liens
   externes promo + 72 cibles hreflang + variantes http/www/slash/casse. Résultats bruts :
   `download/audit/crawl-results.json` ; analyse : `problems.json`.
@@ -252,6 +254,11 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
   `gsc-analyze.py`, `gsc-promo-agg.py` (à recréer si le sandbox les perd).
 
 ## 5. Garde-fous et tests (état APRÈS la refonte — respecter)
+
+### Périmètre exact des pages protégées — correction propriétaire
+- Seules 5 pages sont protégées : `/`, `/en`, `/en/btts-and-over-2-5-predictions-today`, `/en/over-2-5/predictions/today`, `/en/ai-correct-score-predictions`.
+- Les 53 pages issues du filtre GSC ne sont PAS protégées automatiquement. Elles ont des impressions/clics ; GLM a confondu visibilité GSC et protection propriétaire.
+- Ne jamais restaurer un gel global des 53 pages. Préserver strictement les éléments SEO stratégiques des 5 URLs ci-dessus.
 
 - `tests/promo-code-copy.test.ts` :
   - codes exacts obligatoires dans tous les fichiers promo (liste §2) ;
