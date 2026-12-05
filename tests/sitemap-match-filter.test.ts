@@ -147,3 +147,55 @@ describe('filtre sitemap Match sans suppression des pages du site', () => {
     ], [`en/match/${oldSlug}.html`])).toThrow()
   })
 })
+
+describe('nettoyage des anciennes routes arabes du sitemap', () => {
+  it('retire les anciennes URLs AR et leurs alternates sans toucher aux cinq promos autorisées', () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'btts-sitemap-ar-filter-'))
+    tempRoots.push(root)
+    const builtPath = path.join(root, 'built.xml')
+    const previousPath = path.join(root, 'previous.xml')
+    const deletionPath = path.join(root, 'deletions.json')
+    const manifestPath = path.join(root, 'manifest.json')
+    const outputPath = path.join(root, 'output.xml')
+    const reportPath = path.join(root, 'report.json')
+    const built = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://bttspredict.com/</loc></url>
+  <url><loc>https://bttspredict.com/ar/code-promo-1xbet</loc></url>
+  <url><loc>https://bttspredict.com/ar/code-promo-melbet</loc></url>
+</urlset>`
+    const previous = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://bttspredict.com/</loc></url>
+  <url><loc>https://bttspredict.com/ar</loc></url>
+  <url><loc>https://bttspredict.com/ar/vip</loc></url>
+  <url><loc>https://bttspredict.com/ar/code-promo-melbet</loc></url>
+  <url><loc>https://bttspredict.com/legacy-valid-route</loc><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/vip" /><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/code-promo-1xbet" /></url>
+</urlset>`
+    writeFileSync(builtPath, built)
+    writeFileSync(previousPath, previous)
+    writeFileSync(deletionPath, JSON.stringify({ deletions: [] }))
+    writeFileSync(manifestPath, JSON.stringify({ files: {} }))
+    execFileSync(process.execPath, [
+      sourceScript,
+      `--input=${builtPath}`,
+      `--previous=${previousPath}`,
+      `--deletions=${deletionPath}`,
+      `--current-manifest=${manifestPath}`,
+      `--output=${outputPath}`,
+      `--report=${reportPath}`,
+      '--now=2026-12-05T12:00:00.000Z',
+    ], { cwd: path.resolve('.'), encoding: 'utf8' })
+    const output = readFileSync(outputPath, 'utf8')
+    const report = JSON.parse(readFileSync(reportPath, 'utf8'))
+    expect(output).toContain('https://bttspredict.com/ar/code-promo-1xbet')
+    expect(output).toContain('https://bttspredict.com/ar/code-promo-melbet')
+    expect(output).not.toContain('<loc>https://bttspredict.com/ar</loc>')
+    expect(output).not.toContain('<loc>https://bttspredict.com/ar/vip</loc>')
+    expect(output).not.toContain('href="https://bttspredict.com/ar/vip"')
+    expect(output).toContain('href="https://bttspredict.com/ar/code-promo-1xbet"')
+    expect(report.removedArabicUrlCount).toBe(2)
+    expect(report.removedArabicUrlPaths).toEqual(['/ar', '/ar/vip'])
+    expect(report.removedArabicAlternateCount).toBe(1)
+  })
+})
