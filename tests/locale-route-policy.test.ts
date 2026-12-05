@@ -6,7 +6,7 @@ describe('politique des routes localisées', () => {
   it('autorise Arabic only on the exact five promotional routes', () => {
     expect(ARABIC_PROMO_PATHS).toEqual([
       '/code-promo-1xbet',
-      '/code-promo-linebet-senegal',
+      '/code-promo-linebet',
       '/code-promo-melbet',
       '/bonus-888starz',
       '/bonus-888starz-btts221',
