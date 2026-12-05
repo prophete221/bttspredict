@@ -122,7 +122,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       benefits: ['Code présenté : VISION221', 'Bonus de dépôt annoncé jusqu’à 300 %', 'Cashback annoncé', 'Bonus hebdomadaires annoncés'],
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Recopiez le code en respectant les majuscules, sans espace.' },
-        { n: '02', title: 'Cocher les offres bonus', desc: 'Tapez VISION221 dans le champ « Code promotionnel » puis cochez « Participer aux offres bonus » avant de valider.' },
+        { n: '02', title: 'Vérifier l’offre pendant l’inscription', desc: 'Si Linebet propose un champ de code promo, saisissez VISION221 puis vérifiez que l’offre et ses conditions s’affichent pour votre compte.' },
       ],
     },
     en: {
@@ -134,7 +134,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       benefits: ['Code presented: VISION221', 'Deposit bonus advertised up to 300%', 'Cashback advertised', 'Weekly bonuses advertised'],
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Copy the code respecting capital letters, with no spaces.' },
-        { n: '02', title: 'Tick the bonus offers box', desc: 'Type VISION221 in the “Promo code” field then tick “Participate in bonus offers” before submitting.' },
+        { n: '02', title: 'Check the offer during sign-up', desc: 'If Linebet provides a promo-code field, enter VISION221 and check that the offer and its terms appear for your account.' },
       ],
     },
     ar: {
@@ -146,7 +146,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       benefits: ['الرمز المعروض: VISION221', 'مكافأة إيداع معلنة حتى 300%', 'استرداد نقدي معلن', 'مكافآت أسبوعية معلنة'],
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'انسخ الرمز مع مراعاة الأحرف الكبيرة، دون مسافات.' },
-        { n: '02', title: 'ضع علامة عروض المكافآت', desc: 'اكتب VISION221 في خانة « الرمز الترويجي » ثم ضع علامة « المشاركة في عروض المكافآت » قبل التأكيد.' },
+        { n: '02', title: 'تحقق من العرض أثناء التسجيل', desc: 'إذا وفّرت Linebet خانة للرمز الترويجي، فأدخل VISION221 وتحقق من ظهور العرض وشروطه لحسابك.' },
       ],
     },
   },
