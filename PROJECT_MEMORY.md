@@ -254,7 +254,7 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
   `gsc-analyze.py`, `gsc-promo-agg.py` (à recréer si le sandbox les perd).
 
 ### 4.10 Reprise technique après épuisement du quota GLM (2026-12-05 ~14:45 UTC)
-- Correction propriétaire du périmètre protégé : 5 pages seulement, listées au §4.9 et §5 ; les 53 pages GSC ne sont PAS protégées.
+- Correction propriétaire du périmètre protégé : 5 pages seulement, listées au §5 ; les 53 pages GSC ne sont PAS protégées.
 - Run phase 2 `47514464277` : succès FTP, 1 975 fichiers transférés, 61 063 861 octets ; contrôle AR : 5 routes promo en 200 et 44 routes interdites en 404 (49/49 conformes).
 - L'artefact `sitemap-match-filter.json` confirme le défaut restant : 75 URLs du build + 27 URLs héritées conservées, dont les anciennes routes AR. L'ancien filtre excluait les routes Match mais conservait les anciennes routes AR.
 - PR #151 ouverte sur `fix/technical-audit-mobile-arabic-links-2026-12-05`, non fusionnée / non déployée à ce stade. Elle corrige le filtre sitemap AR, les liens internes AR vers des pages non traduites, le footer social 404, le slash 1xBet, le hreflang /vip et le débordement mobile des pages promo.
