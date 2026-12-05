@@ -90,9 +90,9 @@ describe('validated FTP upload allowlist', () => {
     const paths = [
       'index.html',
       'en/index.html',
-      'images/brand-logo.svg',
+      'team-media/crest.jpg',
       '_next/static/chunks/app/page.js',
-      'fonts/brand.woff2',
+      'ar/bonus-888starz-btts221.txt',
     ]
     const plan = buildUploadPlan(manifest({
       '.htaccess': 'htaccess',
@@ -105,7 +105,7 @@ describe('validated FTP upload allowlist', () => {
     expect(firstHtml).toBeGreaterThan(0)
     expect(plan.uploadPaths.slice(0, firstHtml).every(path => !/\.html$/i.test(path))).toBe(true)
     expect(plan.uploadPaths.slice(firstHtml).every(path => /\.html$/i.test(path))).toBe(true)
-    expect(plan.commands.indexOf("put 'images/brand-logo.svg' -o './images/brand-logo.svg'"))
+    expect(plan.commands.indexOf("put 'team-media/crest.jpg' -o './team-media/crest.jpg'"))
       .toBeLessThan(plan.commands.indexOf("put 'index.html' -o './index.html'"))
   })
 
