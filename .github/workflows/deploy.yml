@@ -617,13 +617,12 @@ jobs:
             exit 0
           fi
           python3 - <<'PY'
-          import json, sys
-          sys.path.insert(0, 'scripts')
-          from remote_prune_policy import select_remote_orphans
+          import json, re
           PREFIX = '_next/static/'
           # Arbres éligibles à la purge d'orphelins + promos arabes protégées
-          # (les fichiers AR hors des cinq pages promo autorisées sont purgés, même s'ils figurent dans l'ancien manifeste)
+          # (le .htaccess ne publie que ces 5 pages sous ar/)
           ORPHAN_PREFIXES = ('match/', 'en/', 'ar/')
+          AR_PROMO = re.compile(r'^ar/(?:code-promo-1xbet|code-promo-linebet-senegal|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)(?:\.html)?(?:/|$)')
           prev = json.load(open('out/deploy-manifest.prev.json', encoding='utf-8'))['files']
           cur = json.load(open('out/deploy-manifest.json', encoding='utf-8'))['files']
           known = set(prev) | set(cur)
@@ -654,7 +653,7 @@ jobs:
           # live ni build courant) : pages/payloads abandonnés par les générations
           # antérieures et jamais retirés par la politique no-delete. Garde de
           # fiabilité par arbre (>=90 % des fichiers live de chaque arbre doivent
-          # apparaître dans le listing) ; seules les cinq pages promo AR exactes restent protégées.
+          # apparaître dans le listing) ; promos arabes toujours protégées.
           orphans = []
           tree_stats = {}
           for tree in ('match/', 'en/', 'ar/'):
@@ -665,7 +664,7 @@ jobs:
                   print(f"::warning::Listing distant non fiable pour {tree} ({len(tree_found)}/{len(tree_live_prev)} fichiers live vus) — arbre sauté.")
                   tree_stats[tree.rstrip('/')] = 'garde-fiabilité: sauté'
                   continue
-              cand = select_remote_orphans(tree, tree_files, prev, cur)
+              cand = sorted({p for p in tree_files if p not in known and not AR_PROMO.match(p)})
               orphans.extend(cand)
               tree_stats[tree.rstrip('/')] = f"{len(tree_files)} distants, {len(cand)} orphelins"
           total_candidates = len(obsolete) + len(orphans)
