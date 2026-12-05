@@ -78,8 +78,10 @@ export function validateSitemap(xml) {
 }
 
 export async function fetchAndValidateSitemap(fetchImpl = fetch) {
-  const response = await fetchImpl(`${BASE}/sitemap.xml`, {
-    headers: { 'cache-control': 'no-cache' },
+  const sitemapUrl = new URL(`${BASE}/sitemap.xml`)
+  sitemapUrl.searchParams.set('_verify', String(Date.now()))
+  const response = await fetchImpl(sitemapUrl.href, {
+    headers: { 'cache-control': 'no-cache, no-store, max-age=0' },
   })
   if (!response.ok) {
     return { httpStatus: response.status, urlCount: 0, alternateCount: 0, promoRouteCount: 0, errors: [`sitemap.xml répond HTTP ${response.status}`] }
