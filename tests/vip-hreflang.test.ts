@@ -9,6 +9,8 @@ describe('métadonnées de la page VIP française', () => {
 
   it('ne traite pas les 53 pages GSC comme des pages protégées par le propriétaire', () => {
     const memory = readFileSync('PROJECT_MEMORY.md', 'utf8')
+    expect(memory).toContain("`/`")
+    expect(memory).toContain("`/en`")
     expect(memory).toContain("`/en/btts-and-over-2-5-predictions-today`")
     expect(memory).toContain("`/en/over-2-5/predictions/today`")
     expect(memory).toContain("`/en/ai-correct-score-predictions`")
