@@ -65,6 +65,7 @@ describe('suppression des routes arabes non promotionnelles', () => {
     expect(rules).toMatch(/^RewriteRule \^ar\/\?\$ \/404\.html \[L,R=404\]$/m)
     expect(rules).toContain(String.raw`RewriteRule ^ar\.html/?$ /404.html [L,R=404]`)
     expect(rules).toContain('Options -Indexes')
+    expect(rules).toContain('RewriteRule ^code-promo-1xbet/$ /code-promo-1xbet [R=301,L]')
     const rootOnly = /^ar\/?$/
     expect(['ar', 'ar/'].every(route => rootOnly.test(route))).toBe(true)
     expect([...ARABIC_PROMO_PATHS].every(route => !rootOnly.test(`ar${route}`))).toBe(true)

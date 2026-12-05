@@ -109,18 +109,19 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
   const copy = COPY[lang]
   const today = getDakarDateString()
   const prefix = lang === 'fr' ? '' : `/${lang}`
+  const publicPrefix = lang === 'ar' ? '/en' : prefix
   const headingId = `promo-value-${bookmaker}-${lang}`
 
   return (
     <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={headingId}
       data-promo-value={`${bookmaker}-${lang}`}
-      className="relative z-10 mx-auto max-w-4xl px-4 pb-10 pt-2 sm:px-6">
-      <div className="rounded-xl border border-[#303030] bg-[#191919] p-4 sm:p-5">
+      className="relative z-10 mx-auto w-full min-w-0 max-w-4xl overflow-x-clip px-4 pb-10 pt-2 sm:px-6">
+      <div className="w-full min-w-0 max-w-full rounded-xl border border-[#303030] bg-[#191919] p-4 sm:p-5">
         <p className="mb-3 text-xs text-[#9DABBB]">{copy.updated} <time dateTime={today}>{formatUpdatedDate(today, lang)}</time></p>
 
         <h2 id={headingId} className="text-lg font-bold text-white sm:text-xl">{copy.offerTitle}</h2>
         <p className="mt-2 text-xs leading-5 text-[#A4A4A4]">{copy.offerIntro}</p>
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 min-w-0 max-w-full overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse text-start text-xs">
             <thead>
               <tr className="border-b border-[#303030] text-[#63D471]">
@@ -143,7 +144,7 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
 
         <h3 className="mt-6 text-base font-bold text-white sm:text-lg">{copy.compareTitle}</h3>
         <p className="mt-2 text-xs leading-5 text-[#A4A4A4]">{copy.compareIntro}</p>
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 min-w-0 max-w-full overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse text-start text-xs">
             <thead>
               <tr className="border-b border-[#303030] text-[#63D471]">
@@ -178,9 +179,9 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
         <h3 className="mt-6 text-base font-bold text-white sm:text-lg">{copy.trustTitle}</h3>
         <p className="mt-2 text-xs leading-5 text-[#A4A4A4]">{copy.trustBody}</p>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-          <a href={`${prefix}/resultats-verifies`} className="text-[#63D471] underline underline-offset-4">{copy.linkResults}</a>
-          <a href={`${prefix}/historique`} className="text-[#63D471] underline underline-offset-4">{copy.linkHistory}</a>
-          <a href={`${prefix}/methodologie`} className="text-[#63D471] underline underline-offset-4">{copy.linkMethod}</a>
+          <a href={`${publicPrefix}/resultats-verifies`} className="text-[#63D471] underline underline-offset-4">{copy.linkResults}</a>
+          <a href={`${publicPrefix}/historique`} className="text-[#63D471] underline underline-offset-4">{copy.linkHistory}</a>
+          <a href={`${publicPrefix}/methodologie`} className="text-[#63D471] underline underline-offset-4">{copy.linkMethod}</a>
         </p>
 
         <p className="mt-5 border-s-2 border-[#63D471] ps-3 text-xs leading-5 text-[#A4A4A4]">{copy.disclaimer}</p>

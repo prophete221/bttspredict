@@ -22,13 +22,13 @@ describe('vérification live de l’allowlist arabe', () => {
 
     expect(allowed.map(check => check.path).sort()).toEqual([...ARABIC_PROMO_PATHS].map(route => `/ar${route}`).sort())
     expect(allowed.every(check => check.expectedStatus === 200)).toBe(true)
-    expect(forbidden).toHaveLength(8 + LEGACY_AR_MATCH_SLUGS.length)
+    expect(forbidden).toHaveLength(11)
     expect(forbidden.every(check => check.expectedStatus === 404)).toBe(true)
     expect(forbidden.map(check => check.path)).toContain('/ar')
     expect(forbidden.map(check => check.path)).toContain('/ar/')
     expect(forbidden.map(check => check.path)).toContain('/ar.html')
     expect(forbidden.map(check => check.path)).toContain('/ar/vip')
-    expect(forbidden.map(check => check.path)).toContain('/ar/match/troyes-vs-le-havre-ac-2026-11-20')
+    expect(forbidden.map(check => check.path)).toContain(`/ar/match/${encodeURIComponent(LEGACY_AR_MATCH_SLUGS[LEGACY_AR_MATCH_SLUGS.length - 1])}`)
   })
 
   it('réussit uniquement si les promos répondent 200 HTML et les autres routes 404', async () => {
@@ -42,7 +42,7 @@ describe('vérification live de l’allowlist arabe', () => {
 
     expect(report.outcome).toBe('verified')
     expect(report.allowedPromoCount).toBe(5)
-    expect(report.routeCount).toBe(5 + 8 + LEGACY_AR_MATCH_SLUGS.length)
+    expect(report.routeCount).toBe(16)
     expect(report.failedCount).toBe(0)
   })
 

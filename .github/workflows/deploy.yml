@@ -765,6 +765,18 @@ jobs:
         timeout-minutes: 7
         run: node scripts/verify-arabic-promo-allowlist-live.mjs --report=out/ar-promo-allowlist-live-check.json
 
+      - name: Verify canonical host and trailing-slash redirects
+        id: canonical-redirect-check
+        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
+        timeout-minutes: 3
+        run: node scripts/verify-live-canonical-redirects.mjs --report=out/canonical-redirect-check.json
+
+      - name: Verify published sitemap URLs and hreflang
+        id: live-sitemap-check
+        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
+        timeout-minutes: 3
+        run: node --experimental-strip-types scripts/verify-live-sitemap.mjs --report=out/live-sitemap-check.json
+
       - name: Confirm exact AR candidate presence after route check
         id: ar-presence
         if: ${{ false }}
@@ -849,6 +861,8 @@ jobs:
             out/orphan-review.json
             out/sitemap-match-filter.json
             out/ar-promo-allowlist-live-check.json
+            out/canonical-redirect-check.json
+            out/live-sitemap-check.json
             out/ftp-action-state-report.json
             out/ar-match-popup-cleanup-plan.json
             out/ar-match-popup-cleanup.lftp

@@ -7,6 +7,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { getDakarDateString } from '../src/lib/dakar-date.ts'
+import { ARABIC_PROMO_PATHS } from '../src/lib/arabic-promo-routes.ts'
 
 const URL_BLOCK_RE = /<url(?:\s[^>]*)?>[\s\S]*?<\/url\s*>/gi
 const URLSET_OPEN_RE = /<urlset\b[^>]*>/i
@@ -62,6 +63,15 @@ function isMatchRoutePath(pathname) {
   return MATCH_ROUTE_PATH_RE.test(pathname)
 }
 
+const ARABIC_PROMO_PATH_SET = new Set(ARABIC_PROMO_PATHS)
+
+function isUnsupportedArabicPath(pathname) {
+  if (pathname === '/ar.html') return true
+  if (pathname !== '/ar' && !pathname.startsWith('/ar/')) return false
+  const localizedPath = pathname.slice(3) || '/'
+  return !ARABIC_PROMO_PATH_SET.has(localizedPath)
+}
+
 function readUrlset(xml, label) {
   const open = URLSET_OPEN_RE.exec(xml)
   const close = URLSET_CLOSE_RE.exec(xml)
@@ -111,11 +121,16 @@ function main() {
 
   const builtPathToBlock = new Map()
   const excludedMatchPaths = new Set()
+  const removedArabicUrlPaths = new Set()
   for (const block of built.blocks) {
     const target = getBlockPath(block)
     if (!target) continue
     if (isMatchRoutePath(target)) {
       excludedMatchPaths.add(target)
+      continue
+    }
+    if (isUnsupportedArabicPath(target)) {
+      removedArabicUrlPaths.add(target)
       continue
     }
     if (!builtPathToBlock.has(target)) builtPathToBlock.set(target, block)
@@ -130,6 +145,10 @@ function main() {
     if (target && isMatchRoutePath(target)) {
       excludedMatchPaths.add(target)
       if (fileDeletionPaths.has(target)) removedUrlPaths.add(target)
+      continue
+    }
+    if (target && isUnsupportedArabicPath(target)) {
+      removedArabicUrlPaths.add(target)
       continue
     }
 
@@ -152,14 +171,21 @@ function main() {
   }
 
   let removedAlternateCount = 0
+  let removedArabicAlternateCount = 0
   const output = `${built.prefix}\n${outputBlocks.map(block => block.replace(/<xhtml:link\b[^>]*\/?\s*>/gi, link => {
     const href = link.match(/\bhref\s*=\s*(["'])(.*?)\1/i)
     if (!href) return link
     const alternatePath = canonicalSitemapPath(href[2])
-    if (!alternatePath || !isMatchRoutePath(alternatePath)) return link
-    excludedMatchPaths.add(alternatePath)
-    removedAlternateCount += 1
-    return ''
+    if (alternatePath && isMatchRoutePath(alternatePath)) {
+      excludedMatchPaths.add(alternatePath)
+      removedAlternateCount += 1
+      return ''
+    }
+    if (alternatePath && isUnsupportedArabicPath(alternatePath)) {
+      removedArabicAlternateCount += 1
+      return ''
+    }
+    return link
   })).join('\n')}\n${built.suffix}`
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true })
@@ -172,6 +198,9 @@ function main() {
     today,
     removedUrlCount: removedPathsSorted.length,
     removedUrlPaths: removedPathsSorted,
+    removedArabicUrlCount: removedArabicUrlPaths.size,
+    removedArabicUrlPaths: [...removedArabicUrlPaths].sort(),
+    removedArabicAlternateCount,
     excludedMatchUrlCount: excludedMatchPathsSorted.length,
     excludedMatchUrlPaths: excludedMatchPathsSorted,
     removedAlternateCount,
@@ -180,11 +209,11 @@ function main() {
     retainedPreviousUrlCount,
     currentExportFileCount: Object.keys(manifest.files).length,
     fileDeletionTargetsNotInSitemap: [...fileDeletionPaths].filter(target => !removedUrlPaths.has(target)).sort(),
-    policy: 'Toutes les routes Match (/match, /en/match, /ar/match et autres locales) sont exclues du sitemap, y compris les alternates, indépendamment de la présence des fichiers. Ce filtre ne supprime aucun fichier et conserve les autres routes selon le sitemap du build et le sitemap distant.',
+    policy: 'Toutes les routes Match sont exclues du sitemap. Les anciennes routes arabes hors allowlist promotionnelle sont aussi retirées des URLs et alternates conservés depuis le sitemap distant. Seules les cinq routes promo AR sont publiables. Ce filtre ne supprime aucun fichier du site.',
   }
   fs.mkdirSync(path.dirname(reportPath), { recursive: true })
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`)
-  console.log(`[sitemap-match-filter] Dakar=${today}; URL de fichiers supprimés retirées=${removedPathsSorted.length}; URL Match exclues=${excludedMatchPathsSorted.length}; URL de build mises à jour=${report.replacedWithBuildUrlCount}; autres URL distantes conservées=${retainedPreviousUrlCount}`)
+  console.log(`[sitemap-match-filter] Dakar=${today}; URL Match supprimées=${removedPathsSorted.length}; anciennes URLs AR supprimées=${removedArabicUrlPaths.size}; alternates AR supprimés=${removedArabicAlternateCount}; URL Match exclues=${excludedMatchPathsSorted.length}; URL de build mises à jour=${report.replacedWithBuildUrlCount}; autres URL distantes conservées=${retainedPreviousUrlCount}`)
 }
 
 try {

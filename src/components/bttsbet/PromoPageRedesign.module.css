@@ -11,6 +11,9 @@
   display: block;
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
   color: var(--promo-text);
   background:
     radial-gradient(ellipse at 50% -18%, rgba(57,124,255,.18), transparent 48%),
@@ -433,8 +436,23 @@
 
 .verificationRedesign {
   width: min(1120px, calc(100% - 28px));
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   margin: 18px auto 34px;
   color: var(--promo-text);
+}
+.verificationRedesign > div,
+.verificationRedesign dl > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.starRedesign:global([data-888starz-promo] > section),
+.starRedesign:global([data-888starz-promo] > section > div) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .verificationRedesign > div {
   padding: clamp(18px, 3vw, 28px) !important;
@@ -718,6 +736,46 @@
 .verificationRedesign :global(.text-\[\#63D471\]) { color: #8fb5ff !important; }
 .verificationRedesign :global(a) { color: #8fb5ff !important; }
 .verificationRedesign :global(summary:focus-visible) { outline: 2px solid #8ab2ff; outline-offset: 3px; }
+
+/* Mobile containment: wide comparison tables scroll inside their own viewport;
+   nested grid items must never widen the document itself. */
+.promoRedesign :global(.bp-promo__main),
+.promoRedesign :global(.bp-promo__main > *),
+.promoRedesign :global(.bp-promo__hero > *),
+.starRedesign :global(main),
+.starRedesign :global(main > *),
+.starRedesign :global(main [data-promo-guide]),
+.starRedesign :global(main [data-promo-value]) {
+  min-width: 0;
+  max-width: 100%;
+}
+.promoRedesign :global([data-promo-guide]),
+.promoRedesign :global([data-promo-value]),
+.starRedesign :global([data-promo-guide]),
+.starRedesign :global([data-promo-value]) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.promoRedesign :global([data-promo-guide] .overflow-x-auto),
+.promoRedesign :global([data-promo-value] .overflow-x-auto),
+.starRedesign :global([data-promo-guide] .overflow-x-auto),
+.starRedesign :global([data-promo-value] .overflow-x-auto) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.promoRedesign :global([data-promo-guide] > div),
+.promoRedesign :global([data-promo-value] > div),
+.starRedesign :global([data-promo-guide] > div),
+.starRedesign :global([data-promo-value] > div) {
+  min-width: 0;
+  max-width: 100%;
+}
 
 /* Retire the old bright-red 888Starz treatment while keeping its logo recognizable. */
 .starRedesign:global([data-888starz-promo] [class*="D9164C"]) {

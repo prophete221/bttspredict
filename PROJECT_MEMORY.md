@@ -199,9 +199,11 @@ pays, sections inscription/app/vérification coupon, auteur + date de mise à jo
 **Demande utilisateur** : « audit complet du site, trouver toutes les incohérences, NE PAS
 toucher les pages qui rankent déjà sur Google, ne pas appliquer de correction, rapport
 PDF avec captures des problèmes ».
-- **Pages protégées définies** : 53 pages (impressions >= 50 OU clics >= 1 sur 3 mois GSC).
-  Liste machine : `/home/z/my-project/download/audit/gsc-protected-pages.json` ;
-  CSV lisible : `gsc-pages-classees.csv` (53 PROTEGE / 381 libres).
+- **Correction de périmètre confirmée par le propriétaire (2026-12-05)** : les 53 pages sélectionnées par GSC (impressions >= 50 OU clics >= 1 sur 3 mois) sont des pages à visibilité, PAS des pages protégées par le propriétaire. L'ancienne classification `53 PROTEGE / 381 libres` était une mauvaise interprétation de GLM : ne plus l'utiliser comme verrou de modification.
+- Les seules pages protégées explicitement par le propriétaire sont : `/`, `/en`, `/en/btts-and-over-2-5-predictions-today`, `/en/over-2-5/predictions/today`, `/en/ai-correct-score-predictions`.
+- Pour ces 5 pages : préserver URL, SEO title, H1, meta description, canonical, contenu stratégique, redirections et positionnement.
+- Les autres pages, y compris les 53 pages GSC, peuvent recevoir les corrections techniques et les refontes demandées, sans changement SEO stratégique des 5 pages protégées.
+- Ancienne liste machine : `/home/z/my-project/download/audit/gsc-protected-pages.json` ; ne pas interpréter son champ `PROTEGE` comme une consigne du propriétaire.
 - **Crawl complet** : 102 URLs du sitemap + 117 liens internes hors sitemap + 17 liens
   externes promo + 72 cibles hreflang + variantes http/www/slash/casse. Résultats bruts :
   `download/audit/crawl-results.json` ; analyse : `problems.json`.
@@ -251,7 +253,23 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
 - scripts historiques du repo : `crawl-live.sh`, `monitor-html.sh`,
   `gsc-analyze.py`, `gsc-promo-agg.py` (à recréer si le sandbox les perd).
 
+### 4.10 Reprise technique après épuisement du quota GLM (2026-12-05 ~14:45 UTC)
+- Correction propriétaire du périmètre protégé : 5 pages seulement, listées au §5 ; les 53 pages GSC ne sont PAS protégées.
+- Run phase 2 `47514464277` : succès FTP, 1 975 fichiers transférés, 61 063 861 octets ; contrôle AR : 5 routes promo en 200 et 44 routes interdites en 404 (49/49 conformes).
+- L'artefact `sitemap-match-filter.json` confirme le défaut restant : 75 URLs du build + 27 URLs héritées conservées, dont les anciennes routes AR. L'ancien filtre excluait les routes Match mais conservait les anciennes routes AR.
+- PR #151 ouverte sur `fix/technical-audit-mobile-arabic-links-2026-12-05`, non fusionnée / non déployée à ce stade. Elle corrige le filtre sitemap AR, les liens internes AR vers des pages non traduites, le footer social 404, le slash 1xBet, le hreflang /vip et le débordement mobile des pages promo.
+- La PR ajoute des contrôles post-build JSON-LD/alt et des vérifications post-FTP du sitemap et des redirections canoniques. Attendre tests, lint, TypeScript et build avant fusion.
+- Le plan FTP est renforcé : tous les fichiers non-HTML (chunks, médias, polices, données) partent avant les shells HTML ; un test verrouille cet ordre pour éviter une page neuve qui référence un actif encore en attente.
+- Le contrôle live AR est réduit à 16 routes représentatives (5 autorisées + 11 interdites) au lieu de 49 requêtes ; les 36 slugs historiques restent connus localement et le sitemap live contrôle l'absence de toutes les routes AR hors allowlist. Cela limite le risque de rate-limit LWS.
+- Validation CI déjà observée sur le commit `a41af5ec` / run `47532286337` : 109 fichiers de tests, 779 tests passés ; lint et build réussis ; post-build sur 216 pages HTML, 333 blocs JSON-LD (0 invalide) et 2 593 images (0 attribut alt manquant). Les commits ultérieurs doivent repasser le pipeline complet avant fusion.
+- Ne pas prétendre que ces corrections sont en production avant fusion + run FTP réussi + rapports post-FTP verts.
+
 ## 5. Garde-fous et tests (état APRÈS la refonte — respecter)
+
+### Périmètre exact des pages protégées — correction propriétaire
+- Seules 5 pages sont protégées : `/`, `/en`, `/en/btts-and-over-2-5-predictions-today`, `/en/over-2-5/predictions/today`, `/en/ai-correct-score-predictions`.
+- Les 53 pages issues du filtre GSC ne sont PAS protégées automatiquement. Elles ont des impressions/clics ; GLM a confondu visibilité GSC et protection propriétaire.
+- Ne jamais restaurer un gel global des 53 pages. Préserver strictement les éléments SEO stratégiques des 5 URLs ci-dessus.
 
 - `tests/promo-code-copy.test.ts` :
   - codes exacts obligatoires dans tous les fichiers promo (liste §2) ;
@@ -334,11 +352,8 @@ Scripts utiles dans `/home/z/my-project/scripts/` :
       sitemap OK ; page AR btts221 périmée identifiée → dégel (§4.5, commit 8fdf7a9).
 - [x] **Audit GSC + étude concurrentielle + refonte phase 2** (§4.7) : commits
       d926fc8 + bd94b4c poussés, run empilé, cron 563675 de surveillance.
-- [ ] **Confirmer le run 47511961711** (dégel AR btts221) puis re-vérifier
-      `/ar/bonus-888starz-btts221` en live → objectif audit **16/16**.
-      (Cron 563653 prévu à 20:40 Asia/Shanghai pour cet audit.)
-- [ ] **Confirmer le run phase 2** (head bd94b4c) et vérifier les 5 nouvelles
-      sections en live (cron 563675, 22:15 Asia/Shanghai).
+- [x] **Confirmer le run 47511961711** (dégel AR btts221) : completed/success à 12:50 UTC ; les cinq pages promo AR ont ensuite été confirmées en HTTP 200.
+- [x] **Confirmer le run phase 2** (head d926fc8) : run 47514464277 completed/success à 14:42 UTC ; FTP exit 0, 1 975 fichiers / 61 063 861 octets transférés ; allowlist AR 49/49 vérifiée. L'artefact a révélé 27 anciennes URLs AR conservées dans le sitemap par l'ancien filtre ; correction en cours dans PR #151.
 - [ ] **Retenter IndexNow après le déploiement du keyfile corrigé** (§4.7) ; si
       403 persistant : ajouter le site dans Bing Webmaster Tools manuellement.
 - [ ] **Mesure GSC à 3-4 semaines** (soit ~début janvier 2027) après le déploiement
