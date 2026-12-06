@@ -22118,7 +22118,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-06T22:19:33.876Z"
     },
     {
       "id": "lazio-vs-atalanta-2026-12-06",
@@ -22512,7 +22514,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-06T22:19:33.878Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

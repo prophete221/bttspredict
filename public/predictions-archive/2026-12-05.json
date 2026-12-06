@@ -25469,7 +25469,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-06T22:19:33.877Z"
     },
     {
       "id": "lazio-vs-atalanta-2026-12-06",
@@ -25863,7 +25865,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-06T22:19:33.878Z"
     },
     {
       "id": "burgos-vs-cdiz-2026-12-07",
@@ -33322,7 +33326,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-06T22:19:33.876Z"
     },
     {
       "id": "rodezave-vs-stadeder-2026-12-07",
