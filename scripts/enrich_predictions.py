@@ -18,6 +18,7 @@ Sans clé, erreur fournisseur, JSON invalide ou abstention : aucun pick local.
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import random
@@ -134,10 +135,15 @@ Il n'y a PAS de modèle Poisson. Tu dois analyser ces stats et produire un prono
 {json.dumps(payload, ensure_ascii=False, indent=2)}
 
 # TÂCHE
-Pour chaque match, choisis :
-- market: "BTTS" | "OVER_25" | "ABSTAIN"
+Pour CHAQUE match, évalue séparément et indépendamment les DEUX marchés :
+A) BTTS (les deux équipes marquent)
+B) OVER_25 (plus de 2,5 buts au total)
+
+Retourne un objet par match avec "id" et "decisions", un tableau contenant exactement deux objets : un pour BTTS et un pour OVER_25.
+Chaque décision contient :
+- market: "BTTS" ou "OVER_25"
 - selection: "Yes" | "No" | null (null si ABSTAIN)
-- probability: nombre entre {PROBA_MIN} et {PROBA_MAX} (estimation calibrée, pas 90%+)
+- probability: nombre entre {PROBA_MIN} et {PROBA_MAX}, ou null si ABSTAIN
 - confidence: "low" | "medium" | "high"
 - primary_reasons: 2 à 4 raisons appuyées UNIQUEMENT sur les stats fournies
 - risks: 1 à 2 risques
@@ -148,28 +154,47 @@ Pour chaque match, choisis :
 
 # RÈGLES STRICTES
 1. N'invente AUCUNE stat, blessure, composition, H2H ou source absente du JSON.
-2. Si sample_home ou sample_away < {MIN_SAMPLE}, ou data_quality LOW avec signaux contradictoires → ABSTAIN.
-3. Si les taux empiriques BTTS et Over sont tous deux < 0.45 sans autre signal fort → ABSTAIN.
-4. Préfère ABSTAIN plutôt qu'un Oui faible.
-5. Choisis un seul marché. Ne combine jamais BTTS et Over 2.5 à partir d'une seule probabilité.
-6. probability doit être cohérente avec les taux empiriques (±0.15 max d'écart sauf justification dans reasons).
-7. Réponds UNIQUEMENT un tableau JSON valide.
+2. Évalue BTTS et OVER_25 indépendamment. Un bon signal sur un marché ne justifie jamais l'autre.
+3. Un marché peut être ABSTAIN tandis que l'autre est un pick valide. N'abstiens pas automatiquement sur les deux.
+4. Si sample_home ou sample_away < {MIN_SAMPLE}, abstiens-toi pour le marché concerné.
+5. Si les données empiriques d'un marché sont absentes ou contradictoires, ABSTAIN pour ce marché.
+6. Préfère ABSTAIN plutôt qu'un Oui/Non faible ou non étayé.
+7. Chaque probabilité doit être cohérente avec les données empiriques propres à son marché (±0.15 max sauf justification explicite).
+8. Ne réutilise jamais la probabilité BTTS pour OVER_25, ni inversement.
+9. Réponds UNIQUEMENT un tableau JSON valide. Un objet par match, avec deux décisions distinctes.
 
 # FORMAT
 [
   {{
     "id": 0,
-    "market": "BTTS",
-    "selection": "Yes",
-    "probability": 0.62,
-    "confidence": "medium",
-    "primary_reasons": ["...", "..."],
-    "risks": ["..."],
-    "key_fact": "...",
-    "analysis_fr": "...",
-    "analysis_en": "...",
-    "form_summary_fr": "...",
-    "form_summary_en": "..."
+    "decisions": [
+      {{
+        "market": "BTTS",
+        "selection": "Yes",
+        "probability": 0.62,
+        "confidence": "medium",
+        "primary_reasons": ["...", "..."],
+        "risks": ["..."],
+        "key_fact": "...",
+        "analysis_fr": "...",
+        "analysis_en": "...",
+        "form_summary_fr": "...",
+        "form_summary_en": "..."
+      }},
+      {{
+        "market": "OVER_25",
+        "selection": "No",
+        "probability": 0.54,
+        "confidence": "medium",
+        "primary_reasons": ["...", "..."],
+        "risks": ["..."],
+        "key_fact": "...",
+        "analysis_fr": "...",
+        "analysis_en": "...",
+        "form_summary_fr": "...",
+        "form_summary_en": "..."
+      }}
+    ]
   }}
 ]
 """
@@ -538,8 +563,17 @@ def call_gemini_batch(
             if response_id not in expected_ids:
                 print(f"[analyze] out-of-chunk Gemini id={response_id}; expected {sorted(expected_ids)}; skip")
                 continue
-            item["id"] = response_id
-            out.append(item)
+            # Nouveau format: une réponse par fixture, avec deux décisions
+            # indépendantes. Compatibilité conservée avec les anciennes réponses
+            # à une seule décision (market/selection/probability à la racine).
+            decisions = item.get("decisions", item.get("markets"))
+            if isinstance(decisions, list):
+                for decision in decisions:
+                    if isinstance(decision, dict):
+                        out.append({**decision, "id": response_id})
+            else:
+                item["id"] = response_id
+                out.append(item)
         chunk_errors = provider_errors[errors_before_chunk:]
         if any(code in {400, 401, 403, 404} for _, code in chunk_errors):
             print("[analyze] permanent API/model error; stop remaining chunks without retrying them")
@@ -600,7 +634,7 @@ def main():
             provider_errors.append((MODELS_TO_TRY[0], None))
 
         response_by_index = {}
-        duplicate_indices = set()
+        duplicate_market_keys = set()
         for item in enrichments:
             if not isinstance(item, dict):
                 continue
@@ -610,28 +644,55 @@ def main():
                 continue
             if not 0 <= idx < len(free_matches):
                 continue
-            if idx in duplicate_indices:
+            market = str(item.get("market") or "ABSTAIN").strip().upper().replace("OVER25", "OVER_25")
+            key = (idx, market)
+            if key in duplicate_market_keys:
                 continue
-            if idx in response_by_index:
-                duplicate_indices.add(idx)
-                response_by_index.pop(idx, None)
-                print(f"[analyze] duplicate Gemini response id={idx}; candidate stays no-pick")
+            if idx not in response_by_index:
+                response_by_index[idx] = {}
+            if market in response_by_index[idx]:
+                duplicate_market_keys.add(key)
+                response_by_index[idx].pop(market, None)
+                print(f"[analyze] duplicate Gemini response id={idx} market={market}; market stays no-pick")
                 continue
-            response_by_index[idx] = item
+            response_by_index[idx][market] = item
 
-        for idx, item in response_by_index.items():
-            apply_analysis(free_matches[idx], item)
-            if free_matches[idx].get("ai_response_status") in {"pick", "abstain", "rejected"}:
+        published_rows = []
+        for idx, decisions in response_by_index.items():
+            valid_rows = []
+            abstention_rows = []
+            for market, item in decisions.items():
+                candidate = copy.deepcopy(free_matches[idx])
+                if apply_analysis(candidate, item):
+                    status = candidate.get("ai_response_status")
+                    if status == "pick":
+                        valid_rows.append(candidate)
+                    elif status == "abstain":
+                        abstention_rows.append(candidate)
+            # Publish each verified market as its own row. This preserves the
+            # existing strict one-row/one-market schema and archive identity.
+            if valid_rows:
+                published_rows.extend(valid_rows)
+            elif abstention_rows:
+                published_rows.append(abstention_rows[0])
+            elif not decisions:
+                published_rows.append(free_matches[idx])
+            if decisions:
                 response_count += 1
                 print(
                     f"  [{idx+1}] {free_matches[idx].get('match')} → "
-                    f"{free_matches[idx].get('ai_response_status')}"
+                    f"{len(valid_rows)} verified market pick(s)"
                 )
 
+        # Fixtures with no provider response remain explicit no-pick rows; the
+        # current-feed filter will keep only verified abstentions or picks.
+        responded = set(response_by_index)
+        published_rows.extend(row for idx, row in enumerate(free_matches) if idx not in responded)
+        free_matches = published_rows
         picks = sum(1 for match in free_matches if match.get("ai_response_status") == "pick")
         abstentions = sum(1 for match in free_matches if match.get("ai_response_status") == "abstain")
         rejected = sum(1 for match in free_matches if match.get("ai_response_status") == "rejected")
-        no_response = len(free_matches) - response_count
+        no_response = max(0, len(data.get("free") or data.get("predictions") or []) - response_count)
         print(f"[analyze] Gemini responses={response_count}/{len(free_matches)}")
         print(
             f"[analyze] Gemini picks={picks}; explicit abstentions={abstentions}; "

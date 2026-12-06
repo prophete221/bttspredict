@@ -547,6 +547,56 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
         self.assertNotIn("predictions", insufficient)
         self.assertNotIn("prediction", insufficient)
 
+    def test_gemini_publishes_btts_and_over25_as_independent_market_rows(self):
+        decisions = [
+            {
+                "market": "BTTS", "selection": "Yes", "probability": 0.64,
+                "confidence": "medium", "analysis_fr": "BTTS analysis.",
+                "analysis_en": "BTTS analysis.",
+            },
+            {
+                "market": "OVER_25", "selection": "Yes", "probability": 0.59,
+                "confidence": "medium", "analysis_fr": "Over analysis.",
+                "analysis_en": "Over analysis.",
+            },
+        ]
+
+        class SuccessfulModels:
+            def generate_content(self, **_kwargs):
+                return type("Response", (), {"text": json.dumps([
+                    {"id": 0, "decisions": decisions}
+                ])})()
+
+        class Client:
+            models = SuccessfulModels()
+
+        with tempfile.TemporaryDirectory() as directory:
+            predictions_file = Path(directory) / "predictions.json"
+            predictions_file.write_text(json.dumps({"free": [{
+                "match": "Home FC vs Away FC", "home": "Home FC", "away": "Away FC",
+                "league": "Test League", "date": "2026-12-07", "time": "15:00",
+                "matchCountHome": 6, "matchCountAway": 5,
+                "bttsProb": 0.64, "over25Prob": 0.59,
+            }]}), encoding="utf-8")
+            with (
+                patch.object(enrich, "PREDICTIONS_FILE", predictions_file),
+                patch.object(enrich, "get_client", return_value=Client()),
+                patch.object(enrich.time, "sleep"),
+            ):
+                enrich.main()
+
+            saved = json.loads(predictions_file.read_text(encoding="utf-8"))
+            rows = saved["free"]
+            self.assertEqual(len(rows), 2)
+            self.assertEqual({row["ai_market"] for row in rows}, {"BTTS", "OVER_25"})
+            self.assertEqual({row["type"] for row in rows}, {"BTTS", "Over 2.5"})
+            self.assertTrue(all(row["ai_response_status"] == "pick" for row in rows))
+            self.assertTrue(all(len(row["predictions"]) == 1 for row in rows))
+            self.assertEqual(
+                {row["predictions"][0]["type"] for row in rows},
+                {"BTTS", "Over 2.5"},
+            )
+
     def test_prompt_bounds_gemini_decision_fields(self):
         prompt = enrich.build_batch_prompt([{"home": "A", "away": "B", "bttsProb": 0.6, "over25Prob": 0.5}])
         # aucun champ de prédiction interdit demandé à Gemini
