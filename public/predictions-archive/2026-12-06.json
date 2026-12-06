@@ -1,0 +1,4352 @@
+{
+  "date": "2026-12-06",
+  "lastUpdated": "2026-12-06T04:41:17.724Z",
+  "source": "ESPN + TheSportsDB",
+  "free": [
+    {
+      "id": "sksturmg-vs-austriav-2026-12-06",
+      "match": "SK Sturm Graz vs Austria Vienna",
+      "home": "SK Sturm Graz",
+      "away": "Austria Vienna",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "16:00",
+      "matchSemantic": "sksturmg-vs-austriav-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1382.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3,
+      "xgAway": 1.5,
+      "xgTotal": 4.5,
+      "formBTTS": 70,
+      "analysis": "SK Sturm Graz : forme D-D-D-N-N (0V 2N 3D, 7 buts marqués / 10 encaissés sur 5) · Austria Vienna : forme V-V-N-D-D (2V 1N 2D, 7 buts marqués / 6 encaissés sur 5). Classement : SK Sturm Graz 6e (19 pts), Austria Vienna 9e (14 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 70.0%, Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.83 / N: 3.75 / 2: 4.1 · Over 2.5: 1.74. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 3,
+        "awayLambda": 1.5,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.83,
+        "draw": 3.75,
+        "away": 4.1,
+        "over25": 1.74,
+        "under25": 2.05
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-N-N",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-N-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-29",
+          "opponent": "WSG Swarovski Tirol",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "SC Rheindorf Altach",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "RB Salzburg",
+          "venue": "H",
+          "score": "3-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Wolfsberger",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "SV Josko Ried",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Wolfsberger",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "RB Salzburg",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "WSG Swarovski Tirol",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Rapid Vienna",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "SC Rheindorf Altach",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 6,
+        "points": 19,
+        "played": 14,
+        "gf": 23,
+        "ga": 20
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 14,
+        "played": 14,
+        "gf": 16,
+        "ga": 24
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 3,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Sturm Graz affiche un taux de BTTS de 0.8 sur ses 5 derniers matchs.",
+      "ai_analysis": "Les statistiques observées montrent une forte propension des deux équipes à marquer et encaisser des buts. Sturm Graz présente un taux de BTTS de 0.8 sur ses 5 derniers matchs et le taux empirique global s'établit à 70%. Malgré la méforme des locaux, leur défense perméable (10 buts encaissés récemment) favorise un scénario ouvert.",
+      "ai_analysis_en": "Observed statistics show a strong propensity for both teams to score and concede. Sturm Graz has a 0.8 BTTS rate over their last 5 matches and the overall empirical rate sits at 70%. Despite the home side's poor form, their leaky defense of 10 recent goals conceded points toward an open game.",
+      "ai_form_summary": "Sturm Graz : 0W-2D-3L, 7 buts pour, 10 contre, 80% BTTS. Austria Vienna : 2W-1D-2L, 7 buts pour, 6 contre, 60% BTTS.",
+      "ai_form_summary_en": "Sturm Graz: 0W-2D-3L, 7 GF, 10 GA, 80% BTTS. Austria Vienna: 2W-1D-2L, 7 GF, 6 GA, 60% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS élevé à 70% pour ce match",
+        "Taux de BTTS de Sturm Graz à 0.8 sur ses derniers matchs",
+        "Indicateur formBTTS élevé à 70 pour les deux formations"
+      ],
+      "ai_risks": [
+        "Sturm Graz traverse une période difficile sans victoire (0W-2D-3L)",
+        "L'attaque d'Austria Vienna à l'extérieur tourne à 1.5 but par match"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.68
+        }
+      ],
+      "bttsProb": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68
+    },
+    {
+      "id": "vancouve-vs-sanjosee-2026-12-06",
+      "match": "Vancouver Whitecaps vs San Jose Earthquakes",
+      "home": "Vancouver Whitecaps",
+      "away": "San Jose Earthquakes",
+      "league": "MLS",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "23:30",
+      "matchSemantic": "vancouve-vs-sanjosee-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/191.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.67,
+      "xgAway": 1,
+      "xgTotal": 4.67,
+      "formBTTS": 70,
+      "analysis": "Vancouver Whitecaps : forme V-V-V-V-V (5V 0N 0D, 14 buts marqués / 2 encaissés sur 5) · San Jose Earthquakes : forme V-D-V-D-V (3V 0N 2D, 10 buts marqués / 9 encaissés sur 5). Classement : Vancouver Whitecaps 1e (64 pts), San Jose Earthquakes 4e (52 pts). Stats empiriques (forme récente) : buts moy. 4.67, BTTS 70.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.38 / N: 5 / 2: 6.5. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.67,
+        "awayLambda": 1,
+        "xgTotal": 4.67
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.38,
+        "draw": 5,
+        "away": 6.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 14,
+        "goalsAgainst": 2,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 3,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-D-V-D-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 9,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Real Salt Lake",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-23",
+          "opponent": "Real Salt Lake",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "CF Montréal",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Seattle Sounders FC",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-29",
+          "opponent": "San Diego FC",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-03",
+          "opponent": "Houston Dynamo FC",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Houston Dynamo FC",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Houston Dynamo FC",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Minnesota United FC",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Real Salt Lake",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 1,
+        "points": 64,
+        "played": 34,
+        "gf": 74,
+        "ga": 34
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 52,
+        "played": 34,
+        "gf": 57,
+        "ga": 51
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.67,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "San Jose Earthquakes enregistre un taux de BTTS de 1 sur ses 5 derniers matchs.",
+      "ai_analysis": "Bien que Vancouver affiche une défense solide avec seulement 2 buts encaissés sur ses 5 derniers matchs et un taux de BTTS de 0.4, les statistiques de San Jose penchent nettement vers des matchs ouverts avec un taux de BTTS de 1 et un taux empirique global de 70%. Cela offre une opportunité intéressante sur le marché des deux équipes marquent.",
+      "ai_analysis_en": "Although Vancouver shows a solid defense with only 2 goals conceded in their last 5 matches and a 0.4 BTTS rate, San Jose's stats lean heavily toward open games with a 1.0 BTTS rate and an overall empirical rate of 70%. This presents an interesting opportunity in the both teams to score market.",
+      "ai_form_summary": "Vancouver Whitecaps : 5W-0D-0L, 14 buts pour, 2 contre, 40% BTTS. San Jose Earthquakes : 3W-0D-2L, 10 buts pour, 9 contre, 100% BTTS.",
+      "ai_form_summary_en": "Vancouver Whitecaps: 5W-0D-0L, 14 GF, 2 GA, 40% BTTS. San Jose Earthquakes: 3W-0D-2L, 10 GF, 9 GA, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS de 70% basé sur les données historiques",
+        "San Jose Earthquakes affiche un taux de BTTS de 1 sur ses 5 derniers matchs",
+        "Indicateur formBTTS à 70 pour cette opposition"
+      ],
+      "ai_risks": [
+        "Vancouver Whitecaps n'a qu'un taux de BTTS de 0.4 sur ses 5 derniers matchs",
+        "La défense de Vancouver est très solide avec seulement 2 buts encaissés récemment"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65
+    },
+    {
+      "id": "gambaosa-vs-yokohama-2026-12-06",
+      "match": "Gamba Osaka vs Yokohama F. Marinos",
+      "home": "Gamba Osaka",
+      "away": "Yokohama F. Marinos",
+      "league": "Japanese J.League",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "06:00",
+      "matchSemantic": "gambaosa-vs-yokohama-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7102.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7116.png",
+      "tier": "GOLD",
+      "reliabilityScore": 88.75,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.33,
+      "xgAway": 1.25,
+      "xgTotal": 2.58,
+      "formBTTS": 80,
+      "analysis": "Gamba Osaka : forme V-D-D-N-N (1V 2N 2D, 6 buts marqués / 7 encaissés sur 5) · Yokohama F. Marinos : forme N-V-N-N-V (2V 3N 0D, 10 buts marqués / 7 encaissés sur 5). Classement : Gamba Osaka 19e (15 pts), Yokohama F. Marinos 7e (27 pts). Stats empiriques (forme récente) : buts moy. 2.58, BTTS 80.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.3 / N: 3.55 / 2: 2.9 · Over 2.5: 1.65. Fiabilité 88.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.8,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.33,
+        "awayLambda": 1.25,
+        "xgTotal": 2.58
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.3,
+        "draw": 3.55,
+        "away": 2.9,
+        "over25": 1.65,
+        "under25": 2.15
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-D-N-N",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-N-N-V",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 1,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Kawasaki Frontale",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Fagiano Okayama",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Cerezo Osaka",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Machida Zelvia",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Kyoto Sanga",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "FC Tokyo",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Avispa Fukuoka",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Sanfrecce Hiroshima",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Fagiano Okayama",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Kawasaki Frontale",
+          "venue": "H",
+          "score": "4-2",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 19,
+        "points": 15,
+        "played": 16,
+        "gf": 18,
+        "ga": 26
+      },
+      "standingsAway": {
+        "rank": 7,
+        "points": 27,
+        "played": 17,
+        "gf": 26,
+        "ga": 19
+      },
+      "empiricalBttsRate": 0.8,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.33,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Yokohama F. Marinos présente un taux de BTTS de 1 sur ses 5 derniers matchs.",
+      "ai_analysis": "Les données statistiques indiquent une forte probabilité de buts des deux côtés, soutenue par un taux empirique de BTTS de 80%. Yokohama F. Marinos se distingue avec un taux de BTTS de 1 sur ses 5 dernières rencontres et un score formBTTS de 80, ce qui renforce nettement la sélection.",
+      "ai_analysis_en": "Statistical data points to a high probability of goals at both ends, supported by an 80% empirical BTTS rate. Yokohama F. Marinos stands out with a 1.0 BTTS rate over their last 5 matches and a formBTTS score of 80, which strongly reinforces the selection.",
+      "ai_form_summary": "Gamba Osaka : 1W-2D-2L, 6 buts pour, 7 contre, 60% BTTS. Yokohama F. Marinos : 2W-3D-0L, 10 buts pour, 7 contre, 100% BTTS.",
+      "ai_form_summary_en": "Gamba Osaka: 1W-2D-2L, 6 GF, 7 GA, 60% BTTS. Yokohama F. Marinos: 2W-3D-0L, 10 GF, 7 GA, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS élevé à 80% pour cette affiche",
+        "Yokohama F. Marinos affiche un taux de BTTS de 1 sur ses 5 derniers matchs",
+        "Indicateur formBTTS fort atteignant 80"
+      ],
+      "ai_risks": [
+        "Gamba Osaka a un taux de BTTS de 0.6 sur ses 5 derniers matchs",
+        "Moyenne de buts de Gamba Osaka à domicile limitée à 1.33 par match"
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 72,
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.72
+        }
+      ],
+      "bttsProb": 0.72,
+      "prediction": "Oui",
+      "proba": 0.72,
+      "confidence": 72
+    },
+    {
+      "id": "everton-vs-fulham-2026-12-06",
+      "match": "Everton vs Fulham",
+      "home": "Everton",
+      "away": "Fulham",
+      "league": "Premier League",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "14:00",
+      "matchSemantic": "everton-vs-fulham-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.33,
+      "xgAway": 1,
+      "xgTotal": 2.33,
+      "formBTTS": 80,
+      "analysis": "Everton : forme D-N-D-V-V (2V 1N 2D, 6 buts marqués / 8 encaissés sur 5) · Fulham : forme N-D-N-N-N (0V 4N 1D, 5 buts marqués / 6 encaissés sur 5). Classement : Everton 13e (17 pts), Fulham 16e (12 pts). Stats empiriques (forme récente) : buts moy. 2.33, BTTS 80.0%, Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.35 / N: 3.4 / 2: 3.05 · Over 2.5: 1.95. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.8,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1.33,
+        "awayLambda": 1,
+        "xgTotal": 2.33
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.35,
+        "draw": 3.4,
+        "away": 3.05,
+        "over25": 1.95,
+        "under25": 1.83
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-D-V-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-N-N-N",
+        "wins": 0,
+        "draws": 4,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 6,
+        "bttsRate": 1,
+        "over25Rate": 0.2,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-02",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Liverpool",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-23",
+          "opponent": "Brentford",
+          "venue": "A",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-06",
+          "opponent": "Coventry City",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Newcastle United",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-03",
+          "opponent": "Tottenham Hotspur",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Newcastle United",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 13,
+        "points": 17,
+        "played": 13,
+        "gf": 14,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 16,
+        "points": 12,
+        "played": 13,
+        "gf": 13,
+        "ga": 16
+      },
+      "empiricalBttsRate": 0.8,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1.33,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Fulham affiche un taux de BTTS de 1 sur ses 5 derniers matchs.",
+      "ai_analysis": "Malgré un taux d'Over 2.5 faible pour Fulham (0.2), la dynamique récente montre que Fulham est impliqué dans des matchs où les deux équipes marquent (taux de BTTS de 1). Couplé à un taux empirique global de 80% et un formBTTS à 80, la sélection Oui se dégage logiquement.",
+      "ai_analysis_en": "Despite a low Over 2.5 rate for Fulham (0.2), recent momentum shows Fulham consistently involved in matches where both teams score (1.0 BTTS rate). Combined with an overall empirical rate of 80% and a formBTTS of 80, the Yes selection emerges logically.",
+      "ai_form_summary": "Everton : 2W-1D-2L, 6 buts pour, 8 contre, 60% BTTS. Fulham : 0W-4D-1L, 5 buts pour, 6 contre, 100% BTTS.",
+      "ai_form_summary_en": "Everton: 2W-1D-2L, 6 GF, 8 GA, 60% BTTS. Fulham: 0W-4D-1L, 5 GF, 6 GA, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS s'élevant à 80%",
+        "Fulham enregistre un taux de BTTS de 1 sur ses 5 derniers matchs",
+        "Indicateur formBTTS robuste positionné à 80"
+      ],
+      "ai_risks": [
+        "Taux d'Over 2.5 très bas à 0.2 pour Fulham sur ses 5 derniers matchs",
+        "Moyenne de buts de Fulham à l'extérieur limitée à 1 par match"
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.7
+        }
+      ],
+      "bttsProb": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70
+    }
+  ],
+  "fixtures": [
+    {
+      "match": "Kashiwa Reysol vs Avispa Fukuoka",
+      "home": "Kashiwa Reysol",
+      "away": "Avispa Fukuoka",
+      "league": "Japanese J.League",
+      "date": "2026-12-06",
+      "time": "07:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7476.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7107.png"
+    },
+    {
+      "match": "Machida Zelvia vs Fagiano Okayama",
+      "home": "Machida Zelvia",
+      "away": "Fagiano Okayama",
+      "league": "Japanese J.League",
+      "date": "2026-12-06",
+      "time": "07:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22167.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22522.png"
+    },
+    {
+      "match": "Heerenveen vs SC Cambuur",
+      "home": "Heerenveen",
+      "away": "SC Cambuur",
+      "league": "Eredivisie",
+      "date": "2026-12-06",
+      "time": "11:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3736.png"
+    },
+    {
+      "match": "Genoa vs Torino",
+      "home": "Genoa",
+      "away": "Torino",
+      "league": "Serie A",
+      "date": "2026-12-06",
+      "time": "11:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png"
+    },
+    {
+      "match": "Burnley vs Preston North End",
+      "home": "Burnley",
+      "away": "Preston North End",
+      "league": "Championship",
+      "date": "2026-12-06",
+      "time": "12:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png"
+    },
+    {
+      "match": "St. Pauli vs 1. FC Heidenheim 1846",
+      "home": "St. Pauli",
+      "away": "1. FC Heidenheim 1846",
+      "league": "2. Bundesliga",
+      "date": "2026-12-06",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/270.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6418.png"
+    },
+    {
+      "match": "SV Darmstadt 98 vs TSV Eintracht Braunschweig",
+      "home": "SV Darmstadt 98",
+      "away": "TSV Eintracht Braunschweig",
+      "league": "2. Bundesliga",
+      "date": "2026-12-06",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3067.png"
+    },
+    {
+      "match": "VfL Wolfsburg vs 1. FC Magdeburg",
+      "home": "VfL Wolfsburg",
+      "away": "1. FC Magdeburg",
+      "league": "2. Bundesliga",
+      "date": "2026-12-06",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/138.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10382.png"
+    },
+    {
+      "match": "Osasuna vs Elche",
+      "home": "Osasuna",
+      "away": "Elche",
+      "league": "LaLiga",
+      "date": "2026-12-06",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
+    },
+    {
+      "match": "RC Celta Fortuna vs Mallorca",
+      "home": "RC Celta Fortuna",
+      "away": "Mallorca",
+      "league": "LaLiga 2",
+      "date": "2026-12-06",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131858.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png"
+    },
+    {
+      "match": "Ajax Amsterdam vs FC Utrecht",
+      "home": "Ajax Amsterdam",
+      "away": "FC Utrecht",
+      "league": "Eredivisie",
+      "date": "2026-12-06",
+      "time": "13:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png"
+    },
+    {
+      "match": "Go Ahead Eagles vs FC Twente",
+      "home": "Go Ahead Eagles",
+      "away": "FC Twente",
+      "league": "Eredivisie",
+      "date": "2026-12-06",
+      "time": "13:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png"
+    },
+    {
+      "match": "SV Josko Ried vs WSG Swarovski Tirol",
+      "home": "SV Josko Ried",
+      "away": "WSG Swarovski Tirol",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-06",
+      "time": "13:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3759.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18794.png"
+    },
+    {
+      "match": "Wolfsberger vs Austria Lustenau",
+      "home": "Wolfsberger",
+      "away": "Austria Lustenau",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-06",
+      "time": "13:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13294.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21540.png"
+    },
+    {
+      "match": "Cremonese vs Catanzaro",
+      "home": "Cremonese",
+      "away": "Catanzaro",
+      "league": "Serie B",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4050.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3257.png"
+    },
+    {
+      "match": "Lazio vs Atalanta",
+      "home": "Lazio",
+      "away": "Atalanta",
+      "league": "Serie A",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png"
+    },
+    {
+      "match": "Newcastle United vs Sunderland",
+      "home": "Newcastle United",
+      "away": "Sunderland",
+      "league": "Premier League",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "match": "Troyes vs Lyon",
+      "home": "Troyes",
+      "away": "Lyon",
+      "league": "Ligue 1",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png"
+    },
+    {
+      "match": "US Avellino vs Sudtirol",
+      "home": "US Avellino",
+      "away": "Sudtirol",
+      "league": "Serie B",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4055.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11139.png"
+    },
+    {
+      "match": "Schalke 04 vs Borussia Dortmund",
+      "home": "Schalke 04",
+      "away": "Borussia Dortmund",
+      "league": "Bundesliga",
+      "date": "2026-12-06",
+      "time": "14:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
+    },
+    {
+      "match": "Athletic Club vs Real Madrid",
+      "home": "Athletic Club",
+      "away": "Real Madrid",
+      "league": "LaLiga",
+      "date": "2026-12-06",
+      "time": "15:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+    },
+    {
+      "match": "Castellón vs Almería",
+      "home": "Castellón",
+      "away": "Almería",
+      "league": "LaLiga 2",
+      "date": "2026-12-06",
+      "time": "15:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png"
+    },
+    {
+      "match": "Estrela vs Gil Vicente",
+      "home": "Estrela",
+      "away": "Gil Vicente",
+      "league": "Liga Portugal",
+      "date": "2026-12-06",
+      "time": "15:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png"
+    },
+    {
+      "match": "Rio Ave vs Casa Pia",
+      "home": "Rio Ave",
+      "away": "Casa Pia",
+      "league": "Liga Portugal",
+      "date": "2026-12-06",
+      "time": "15:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png"
+    },
+    {
+      "match": "ADO Den Haag vs Excelsior",
+      "home": "ADO Den Haag",
+      "away": "Excelsior",
+      "league": "Eredivisie",
+      "date": "2026-12-06",
+      "time": "15:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png"
+    },
+    {
+      "match": "Hellas Verona vs Palermo",
+      "home": "Hellas Verona",
+      "away": "Palermo",
+      "league": "Serie B",
+      "date": "2026-12-06",
+      "time": "16:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/119.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png"
+    },
+    {
+      "match": "Stade Rennais vs Brest",
+      "home": "Stade Rennais",
+      "away": "Brest",
+      "league": "Ligue 1",
+      "date": "2026-12-06",
+      "time": "16:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png"
+    },
+    {
+      "match": "SV Elversberg vs VfB Stuttgart",
+      "home": "SV Elversberg",
+      "away": "VfB Stuttgart",
+      "league": "Bundesliga",
+      "date": "2026-12-06",
+      "time": "16:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+    },
+    {
+      "match": "Tottenham Hotspur vs Arsenal",
+      "home": "Tottenham Hotspur",
+      "away": "Arsenal",
+      "league": "Premier League",
+      "date": "2026-12-06",
+      "time": "16:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
+    },
+    {
+      "match": "Charlotte FC vs FC Cincinnati",
+      "home": "Charlotte FC",
+      "away": "FC Cincinnati",
+      "league": "MLS",
+      "date": "2026-12-06",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21300.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18267.png"
+    },
+    {
+      "match": "Juventus vs Udinese",
+      "home": "Juventus",
+      "away": "Udinese",
+      "league": "Serie A",
+      "date": "2026-12-06",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png"
+    },
+    {
+      "match": "Ceuta vs Albacete",
+      "home": "Ceuta",
+      "away": "Albacete",
+      "league": "LaLiga 2",
+      "date": "2026-12-06",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png"
+    },
+    {
+      "match": "Getafe vs Valencia",
+      "home": "Getafe",
+      "away": "Valencia",
+      "league": "LaLiga",
+      "date": "2026-12-06",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
+    },
+    {
+      "match": "Sporting Gijón vs Granada",
+      "home": "Sporting Gijón",
+      "away": "Granada",
+      "league": "LaLiga 2",
+      "date": "2026-12-06",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png"
+    },
+    {
+      "match": "Estoril vs Vitória de Guimaraes",
+      "home": "Estoril",
+      "away": "Vitória de Guimaraes",
+      "league": "Liga Portugal",
+      "date": "2026-12-06",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png"
+    },
+    {
+      "match": "Virtus Entella vs Empoli",
+      "home": "Virtus Entella",
+      "away": "Empoli",
+      "league": "Serie B",
+      "date": "2026-12-06",
+      "time": "18:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11137.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2574.png"
+    },
+    {
+      "match": "AC Milan vs Parma",
+      "home": "AC Milan",
+      "away": "Parma",
+      "league": "Serie A",
+      "date": "2026-12-06",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
+    },
+    {
+      "match": "Marseille vs Nice",
+      "home": "Marseille",
+      "away": "Nice",
+      "league": "Ligue 1",
+      "date": "2026-12-06",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png"
+    },
+    {
+      "match": "Atlético Madrid vs Real Betis",
+      "home": "Atlético Madrid",
+      "away": "Real Betis",
+      "league": "LaLiga",
+      "date": "2026-12-06",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
+    },
+    {
+      "match": "Girona vs Real Valladolid",
+      "home": "Girona",
+      "away": "Real Valladolid",
+      "league": "LaLiga 2",
+      "date": "2026-12-06",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/9812.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/95.png"
+    },
+    {
+      "match": "FC Dallas vs St. Louis CITY SC",
+      "home": "FC Dallas",
+      "away": "St. Louis CITY SC",
+      "league": "MLS",
+      "date": "2026-12-06",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/185.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21812.png"
+    },
+    {
+      "match": "FC Famalicao vs Académico de Viseu",
+      "home": "FC Famalicao",
+      "away": "Académico de Viseu",
+      "league": "Liga Portugal",
+      "date": "2026-12-06",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png"
+    },
+    {
+      "match": "Atlanta vs Deportivo Madryn",
+      "home": "Atlanta",
+      "away": "Deportivo Madryn",
+      "league": "Argentine Nacional B",
+      "date": "2026-12-06",
+      "time": "22:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10146.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18260.png"
+    },
+    {
+      "match": "Tristán Suárez vs Colón (Santa Fe)",
+      "home": "Tristán Suárez",
+      "away": "Colón (Santa Fe)",
+      "league": "Argentine Nacional B",
+      "date": "2026-12-07",
+      "time": "00:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10163.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
+    },
+    {
+      "match": "Oita Trinita vs Roasso Kumamoto",
+      "home": "Oita Trinita",
+      "away": "Roasso Kumamoto",
+      "league": "Club Friendly",
+      "date": "2026-12-07",
+      "time": "02:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7105.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21761.png"
+    },
+    {
+      "match": "Nagaland United SC vs Chanmari FC",
+      "home": "Nagaland United SC",
+      "away": "Chanmari FC",
+      "league": "Indian Football League",
+      "date": "2026-12-07",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/134034.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131707.png"
+    },
+    {
+      "match": "Abha vs Al Kholood",
+      "home": "Abha",
+      "away": "Al Kholood",
+      "league": "Saudi Pro League",
+      "date": "2026-12-07",
+      "time": "13:40",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png"
+    },
+    {
+      "match": "Burgos vs Cádiz",
+      "home": "Burgos",
+      "away": "Cádiz",
+      "league": "LaLiga 2",
+      "date": "2026-12-07",
+      "time": "15:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png"
+    },
+    {
+      "match": "Córdoba vs Las Palmas",
+      "home": "Córdoba",
+      "away": "Las Palmas",
+      "league": "LaLiga 2",
+      "date": "2026-12-07",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png"
+    },
+    {
+      "match": "Venezia vs Sassuolo",
+      "home": "Venezia",
+      "away": "Sassuolo",
+      "league": "Serie A",
+      "date": "2026-12-07",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+    },
+    {
+      "match": "Fiorentina vs Cagliari",
+      "home": "Fiorentina",
+      "away": "Cagliari",
+      "league": "Serie A",
+      "date": "2026-12-07",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png"
+    },
+    {
+      "match": "Rodez Aveyron vs Stade de Reims",
+      "home": "Rodez Aveyron",
+      "away": "Stade de Reims",
+      "league": "Ligue 2",
+      "date": "2026-12-07",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png"
+    },
+    {
+      "match": "Hibernian vs Rangers",
+      "home": "Hibernian",
+      "away": "Rangers",
+      "league": "Scottish Premiership",
+      "date": "2026-12-07",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png"
+    },
+    {
+      "match": "Sevilla vs Málaga",
+      "home": "Sevilla",
+      "away": "Málaga",
+      "league": "LaLiga",
+      "date": "2026-12-07",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
+    },
+    {
+      "match": "Alverca vs Moreirense",
+      "home": "Alverca",
+      "away": "Moreirense",
+      "league": "Liga Portugal",
+      "date": "2026-12-07",
+      "time": "20:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png"
+    },
+    {
+      "match": "Dempo Sports Club vs Rajasthan United FC",
+      "home": "Dempo Sports Club",
+      "away": "Rajasthan United FC",
+      "league": "Indian Football League",
+      "date": "2026-12-08",
+      "time": "10:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22473.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21312.png"
+    },
+    {
+      "match": "Benevento vs Padova",
+      "home": "Benevento",
+      "away": "Padova",
+      "league": "Serie B",
+      "date": "2026-12-08",
+      "time": "11:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4059.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3952.png"
+    },
+    {
+      "match": "Gokulam Kerala FC vs Real Kashmir",
+      "home": "Gokulam Kerala FC",
+      "away": "Real Kashmir",
+      "league": "Indian Football League",
+      "date": "2026-12-08",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18896.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19341.png"
+    },
+    {
+      "match": "Carrarese vs Pisa",
+      "home": "Carrarese",
+      "away": "Pisa",
+      "league": "Serie B",
+      "date": "2026-12-08",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3988.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png"
+    },
+    {
+      "match": "Vicenza vs Mantova",
+      "home": "Vicenza",
+      "away": "Mantova",
+      "league": "Serie B",
+      "date": "2026-12-08",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3991.png"
+    },
+    {
+      "match": "Ascoli vs Juve Stabia",
+      "home": "Ascoli",
+      "away": "Juve Stabia",
+      "league": "Serie B",
+      "date": "2026-12-08",
+      "time": "16:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3346.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3975.png"
+    },
+    {
+      "match": "Viking FK vs Feyenoord Rotterdam",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png"
+    },
+    {
+      "match": "Villarreal vs Sabah FK",
+      "home": "Villarreal",
+      "away": "Sabah FK",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png"
+    },
+    {
+      "match": "Sampdoria vs Modena",
+      "home": "Sampdoria",
+      "away": "Modena",
+      "league": "Serie B",
+      "date": "2026-12-08",
+      "time": "18:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png"
+    },
+    {
+      "match": "Accrington Stanley vs Tranmere Rovers",
+      "home": "Accrington Stanley",
+      "away": "Tranmere Rovers",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2731.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/345.png"
+    },
+    {
+      "match": "Cambridge United vs Exeter City",
+      "home": "Cambridge United",
+      "away": "Exeter City",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png"
+    },
+    {
+      "match": "Chesterfield vs Oldham Athletic",
+      "home": "Chesterfield",
+      "away": "Oldham Athletic",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png"
+    },
+    {
+      "match": "Huddersfield Town vs Newcastle United U21",
+      "home": "Huddersfield Town",
+      "away": "Newcastle United U21",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/335.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18781.png"
+    },
+    {
+      "match": "Milton Keynes Dons vs Chelsea U21",
+      "home": "Milton Keynes Dons",
+      "away": "Chelsea U21",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18775.png"
+    },
+    {
+      "match": "Oxford United vs Brentford U21",
+      "home": "Oxford United",
+      "away": "Brentford U21",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/311.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132923.png"
+    },
+    {
+      "match": "Stevenage vs Gillingham",
+      "home": "Stevenage",
+      "away": "Gillingham",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/389.png"
+    },
+    {
+      "match": "Stockport County vs Port Vale",
+      "home": "Stockport County",
+      "away": "Port Vale",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/348.png"
+    },
+    {
+      "match": "Wigan Athletic vs Doncaster Rovers",
+      "home": "Wigan Athletic",
+      "away": "Doncaster Rovers",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/350.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/279.png"
+    },
+    {
+      "match": "Bradford City vs Nottingham Forest U21",
+      "home": "Bradford City",
+      "away": "Nottingham Forest U21",
+      "league": "English EFL Trophy",
+      "date": "2026-12-08",
+      "time": "19:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21979.png"
+    },
+    {
+      "match": "Blackburn Rovers vs Norwich City",
+      "home": "Blackburn Rovers",
+      "away": "Norwich City",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png"
+    },
+    {
+      "match": "Millwall vs Sheffield United",
+      "home": "Millwall",
+      "away": "Sheffield United",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png"
+    },
+    {
+      "match": "Queens Park Rangers vs Wolverhampton Wanderers",
+      "home": "Queens Park Rangers",
+      "away": "Wolverhampton Wanderers",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png"
+    },
+    {
+      "match": "Swansea City vs Bolton Wanderers",
+      "home": "Swansea City",
+      "away": "Bolton Wanderers",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png"
+    },
+    {
+      "match": "West Bromwich Albion vs Cardiff City",
+      "home": "West Bromwich Albion",
+      "away": "Cardiff City",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png"
+    },
+    {
+      "match": "Wrexham vs Charlton Athletic",
+      "home": "Wrexham",
+      "away": "Charlton Athletic",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png"
+    },
+    {
+      "match": "AEK Athens vs Galatasaray",
+      "home": "AEK Athens",
+      "away": "Galatasaray",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png"
+    },
+    {
+      "match": "AS Roma vs Sporting CP",
+      "home": "AS Roma",
+      "away": "Sporting CP",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png"
+    },
+    {
+      "match": "Aston Villa vs Paris Saint-Germain",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+    },
+    {
+      "match": "Barcelona vs Manchester City",
+      "home": "Barcelona",
+      "away": "Manchester City",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+    },
+    {
+      "match": "Bayern Munich vs Slavia Prague",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png"
+    },
+    {
+      "match": "Birmingham City vs Watford",
+      "home": "Birmingham City",
+      "away": "Watford",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
+    },
+    {
+      "match": "Manchester United vs RB Leipzig",
+      "home": "Manchester United",
+      "away": "RB Leipzig",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+    },
+    {
+      "match": "Napoli vs Club Brugge",
+      "home": "Napoli",
+      "away": "Club Brugge",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png"
+    },
+    {
+      "match": "West Ham United vs Middlesbrough",
+      "home": "West Ham United",
+      "away": "Middlesbrough",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png"
+    },
+    {
+      "match": "Bengaluru United FC vs Shillong Lajong FC",
+      "home": "Bengaluru United FC",
+      "away": "Shillong Lajong FC",
+      "league": "Indian Football League",
+      "date": "2026-12-09",
+      "time": "10:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/134033.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18898.png"
+    },
+    {
+      "match": "Real Betis vs Como",
+      "home": "Real Betis",
+      "away": "Como",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png"
+    },
+    {
+      "match": "Slovan Bratislava vs Shakhtar Donetsk",
+      "home": "Slovan Bratislava",
+      "away": "Shakhtar Donetsk",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png"
+    },
+    {
+      "match": "Hellas Verona vs US Avellino",
+      "home": "Hellas Verona",
+      "away": "US Avellino",
+      "league": "Serie B",
+      "date": "2026-12-09",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/119.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4055.png"
+    },
+    {
+      "match": "Arezzo vs Cesena",
+      "home": "Arezzo",
+      "away": "Cesena",
+      "league": "Serie B",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3345.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3337.png"
+    },
+    {
+      "match": "Catanzaro vs Virtus Entella",
+      "home": "Catanzaro",
+      "away": "Virtus Entella",
+      "league": "Serie B",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3257.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11137.png"
+    },
+    {
+      "match": "Empoli vs Sudtirol",
+      "home": "Empoli",
+      "away": "Sudtirol",
+      "league": "Serie B",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2574.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11139.png"
+    },
+    {
+      "match": "Palermo vs Cremonese",
+      "home": "Palermo",
+      "away": "Cremonese",
+      "league": "Serie B",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4050.png"
+    },
+    {
+      "match": "Plymouth Argyle vs Peterborough United",
+      "home": "Plymouth Argyle",
+      "away": "Peterborough United",
+      "league": "English EFL Trophy",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/307.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png"
+    },
+    {
+      "match": "Rayo Vallecano vs Athletic Club",
+      "home": "Rayo Vallecano",
+      "away": "Athletic Club",
+      "league": "LaLiga",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
+    },
+    {
+      "match": "Derby County vs Bristol City",
+      "home": "Derby County",
+      "away": "Bristol City",
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png"
+    },
+    {
+      "match": "Lincoln City vs Stoke City",
+      "home": "Lincoln City",
+      "away": "Stoke City",
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png"
+    },
+    {
+      "match": "Preston North End vs Portsmouth",
+      "home": "Preston North End",
+      "away": "Portsmouth",
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png"
+    },
+    {
+      "match": "Arsenal vs Real Madrid",
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+    },
+    {
+      "match": "Borussia Dortmund vs Internazionale",
+      "home": "Borussia Dortmund",
+      "away": "Internazionale",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png"
+    },
+    {
+      "match": "Castellón vs Eibar",
+      "home": "Castellón",
+      "away": "Eibar",
+      "league": "LaLiga 2",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png"
+    },
+    {
+      "match": "FC Andorra vs Mallorca",
+      "home": "FC Andorra",
+      "away": "Mallorca",
+      "league": "LaLiga 2",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png"
+    },
+    {
+      "match": "Granada vs Tenerife",
+      "home": "Granada",
+      "away": "Tenerife",
+      "league": "LaLiga 2",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png"
+    },
+    {
+      "match": "LASK Linz vs Fenerbahce",
+      "home": "LASK Linz",
+      "away": "Fenerbahce",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png"
+    },
+    {
+      "match": "Lens vs Bodo/Glimt",
+      "home": "Lens",
+      "away": "Bodo/Glimt",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png"
+    },
+    {
+      "match": "Liverpool vs FC Porto",
+      "home": "Liverpool",
+      "away": "FC Porto",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png"
+    },
+    {
+      "match": "PSV Eindhoven vs Atlético Madrid",
+      "home": "PSV Eindhoven",
+      "away": "Atlético Madrid",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png"
+    },
+    {
+      "match": "Southampton vs Burnley",
+      "home": "Southampton",
+      "away": "Burnley",
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png"
+    },
+    {
+      "match": "VfB Stuttgart vs Lille",
+      "home": "VfB Stuttgart",
+      "away": "Lille",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png"
+    },
+    {
+      "match": "Peru vs Panama",
+      "home": "Peru",
+      "away": "Panama",
+      "league": "International Friendly",
+      "date": "2026-12-09",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/countries/500/per.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/countries/500/pan.png"
+    },
+    {
+      "match": "Abha vs Al Riyadh",
+      "home": "Abha",
+      "away": "Al Riyadh",
+      "league": "Saudi Pro League",
+      "date": "2026-12-10",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png"
+    },
+    {
+      "match": "Al Faisaly vs Al Khaleej",
+      "home": "Al Faisaly",
+      "away": "Al Khaleej",
+      "league": "Saudi Pro League",
+      "date": "2026-12-10",
+      "time": "14:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png"
+    },
+    {
+      "match": "Kairat Almaty vs Universitatea Craiova",
+      "home": "Kairat Almaty",
+      "away": "Universitatea Craiova",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "15:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2528.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png"
+    },
+    {
+      "match": "Al Diriyah vs Al Fayha",
+      "home": "Al Diriyah",
+      "away": "Al Fayha",
+      "league": "Saudi Pro League",
+      "date": "2026-12-10",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png"
+    },
+    {
+      "match": "Anderlecht vs TSG Hoffenheim",
+      "home": "Anderlecht",
+      "away": "TSG Hoffenheim",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
+    },
+    {
+      "match": "Ararat-Armenia vs NEC Nijmegen",
+      "home": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
+    },
+    {
+      "match": "AZ Alkmaar vs SK Sturm Graz",
+      "home": "AZ Alkmaar",
+      "away": "SK Sturm Graz",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png"
+    },
+    {
+      "match": "F.C. København vs FC Lugano",
+      "home": "F.C. København",
+      "away": "FC Lugano",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png"
+    },
+    {
+      "match": "Getafe vs Inter D'Escaldes",
+      "home": "Getafe",
+      "away": "Inter D'Escaldes",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png"
+    },
+    {
+      "match": "Hapoel Be'er vs Juventus",
+      "home": "Hapoel Be'er",
+      "away": "Juventus",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png"
+    },
+    {
+      "match": "Iberia 1999 vs Red Star Belgrade",
+      "home": "Iberia 1999",
+      "away": "Red Star Belgrade",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png"
+    },
+    {
+      "match": "Jagiellonia Bialystok vs Crystal Palace",
+      "home": "Jagiellonia Bialystok",
+      "away": "Crystal Palace",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11505.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
+    },
+    {
+      "match": "KuPS Kuopio vs CSKA Sofia",
+      "home": "KuPS Kuopio",
+      "away": "CSKA Sofia",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png"
+    },
+    {
+      "match": "Lincoln Red Imps vs FC Midtjylland",
+      "home": "Lincoln Red Imps",
+      "away": "FC Midtjylland",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/572.png"
+    },
+    {
+      "match": "Marseille vs Celta Vigo",
+      "home": "Marseille",
+      "away": "Celta Vigo",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png"
+    },
+    {
+      "match": "NK Celje vs Olympiacos",
+      "home": "NK Celje",
+      "away": "Olympiacos",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3362.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png"
+    },
+    {
+      "match": "Omonia Nicosia vs Celtic",
+      "home": "Omonia Nicosia",
+      "away": "Celtic",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/617.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png"
+    },
+    {
+      "match": "Riga FC vs Atalanta",
+      "home": "Riga FC",
+      "away": "Atalanta",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png"
+    },
+    {
+      "match": "SC Freiburg vs Panathinaikos",
+      "home": "SC Freiburg",
+      "away": "Panathinaikos",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png"
+    },
+    {
+      "match": "SK Brann vs Braga",
+      "home": "SK Brann",
+      "away": "Braga",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png"
+    },
+    {
+      "match": "Stade Rennais vs Dinamo Zagreb",
+      "home": "Stade Rennais",
+      "away": "Dinamo Zagreb",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/597.png"
+    },
+    {
+      "match": "Trabzonspor vs Jablonec",
+      "home": "Trabzonspor",
+      "away": "Jablonec",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png"
+    },
+    {
+      "match": "AC Milan vs Sunderland",
+      "home": "AC Milan",
+      "away": "Sunderland",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "match": "AFC Bournemouth vs Viktoria Plzen",
+      "home": "AFC Bournemouth",
+      "away": "Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
+    {
+      "match": "AGF vs FC Twente",
+      "home": "AGF",
+      "away": "FC Twente",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7853.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png"
+    },
+    {
+      "match": "Bayer Leverkusen vs Besiktas",
+      "home": "Bayer Leverkusen",
+      "away": "Besiktas",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
+    },
+    {
+      "match": "Benfica vs OFI Crete",
+      "home": "Benfica",
+      "away": "OFI Crete",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png"
+    },
+    {
+      "match": "Brighton & Hove Albion vs AS Monaco",
+      "home": "Brighton & Hove Albion",
+      "away": "AS Monaco",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png"
+    },
+    {
+      "match": "Egnatia vs Kauno Zalgiris",
+      "home": "Egnatia",
+      "away": "Kauno Zalgiris",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21943.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20028.png"
+    },
+    {
+      "match": "FC Thun vs KAA Gent",
+      "home": "FC Thun",
+      "away": "KAA Gent",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3024.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png"
+    },
+    {
+      "match": "Hajduk Split vs FC Nordsjælland",
+      "home": "Hajduk Split",
+      "away": "FC Nordsjælland",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/489.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3101.png"
+    },
+    {
+      "match": "Heart of Midlothian vs Borac Banja Luka",
+      "home": "Heart of Midlothian",
+      "away": "Borac Banja Luka",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20710.png"
+    },
+    {
+      "match": "Lech Poznan vs Ferencvaros",
+      "home": "Lech Poznan",
+      "away": "Ferencvaros",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
+    },
+    {
+      "match": "Leicester City vs Sheffield Wednesday",
+      "home": "Leicester City",
+      "away": "Sheffield Wednesday",
+      "league": "English League One",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/375.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/399.png"
+    },
+    {
+      "match": "Levski Sofia vs Lillestrom",
+      "home": "Levski Sofia",
+      "away": "Lillestrom",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/490.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png"
+    },
+    {
+      "match": "Lyon vs Union St.-Gilloise",
+      "home": "Lyon",
+      "away": "Union St.-Gilloise",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png"
+    },
+    {
+      "match": "Mjällby AIF vs Pafos",
+      "home": "Mjällby AIF",
+      "away": "Pafos",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22281.png"
+    },
+    {
+      "match": "RB Salzburg vs Sparta Prague",
+      "home": "RB Salzburg",
+      "away": "Sparta Prague",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2790.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/433.png"
+    },
+    {
+      "match": "Real Sociedad vs Torreense",
+      "home": "Real Sociedad",
+      "away": "Torreense",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png"
+    },
+    {
+      "match": "Sint-Truidense vs Ajax Amsterdam",
+      "home": "Sint-Truidense",
+      "away": "Ajax Amsterdam",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png"
+    },
+    {
+      "match": "FC Sellier & Bellot Vla'im vs Dukla Prague",
+      "home": "FC Sellier & Bellot Vla'im",
+      "away": "Dukla Prague",
+      "league": "Club Friendly",
+      "date": "2026-12-11",
+      "time": "10:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132496.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22172.png"
+    },
+    {
+      "match": "Al Qadsiah vs Al Fateh",
+      "home": "Al Qadsiah",
+      "away": "Al Fateh",
+      "league": "Saudi Pro League",
+      "date": "2026-12-11",
+      "time": "11:40",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png"
+    },
+    {
+      "match": "Al Kholood vs Al Hilal",
+      "home": "Al Kholood",
+      "away": "Al Hilal",
+      "league": "Saudi Pro League",
+      "date": "2026-12-11",
+      "time": "14:50",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png"
+    },
+    {
+      "match": "1. FC Magdeburg vs 1. FC Nürnberg",
+      "home": "1. FC Magdeburg",
+      "away": "1. FC Nürnberg",
+      "league": "2. Bundesliga",
+      "date": "2026-12-11",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10382.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png"
+    },
+    {
+      "match": "Al Ittihad vs Al Ahli",
+      "home": "Al Ittihad",
+      "away": "Al Ahli",
+      "league": "Saudi Pro League",
+      "date": "2026-12-11",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png"
+    },
+    {
+      "match": "Arminia Bielefeld vs Kaiserslautern",
+      "home": "Arminia Bielefeld",
+      "away": "Kaiserslautern",
+      "league": "2. Bundesliga",
+      "date": "2026-12-11",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2506.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/130.png"
+    },
+    {
+      "match": "Austria Lustenau vs TSV Hartberg",
+      "home": "Austria Lustenau",
+      "away": "TSV Hartberg",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-11",
+      "time": "18:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21540.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6907.png"
+    },
+    {
+      "match": "AS Nancy Lorraine vs Clermont Foot",
+      "home": "AS Nancy Lorraine",
+      "away": "Clermont Foot",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3267.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png"
+    },
+    {
+      "match": "Boulogne vs Rodez Aveyron",
+      "home": "Boulogne",
+      "away": "Rodez Aveyron",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7869.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png"
+    },
+    {
+      "match": "Guingamp vs Dijon FCO",
+      "home": "Guingamp",
+      "away": "Dijon FCO",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3170.png"
+    },
+    {
+      "match": "Nantes vs Annecy",
+      "home": "Nantes",
+      "away": "Annecy",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png"
+    },
+    {
+      "match": "Stade Laval vs Dunkerque",
+      "home": "Stade Laval",
+      "away": "Dunkerque",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3266.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png"
+    },
+    {
+      "match": "Almería vs Albacete",
+      "home": "Almería",
+      "away": "Albacete",
+      "league": "LaLiga 2",
+      "date": "2026-12-11",
+      "time": "19:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png"
+    },
+    {
+      "match": "Hamburg SV vs Schalke 04",
+      "home": "Hamburg SV",
+      "away": "Schalke 04",
+      "league": "Bundesliga",
+      "date": "2026-12-11",
+      "time": "19:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png"
+    },
+    {
+      "match": "AJ Auxerre vs Toulouse",
+      "home": "AJ Auxerre",
+      "away": "Toulouse",
+      "league": "Ligue 1",
+      "date": "2026-12-11",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png"
+    },
+    {
+      "match": "Racing Genk vs OH Leuven",
+      "home": "Racing Genk",
+      "away": "OH Leuven",
+      "league": "Jupiler Pro League",
+      "date": "2026-12-11",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png"
+    },
+    {
+      "match": "Udinese vs Frosinone",
+      "home": "Udinese",
+      "away": "Frosinone",
+      "league": "Serie A",
+      "date": "2026-12-11",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png"
+    },
+    {
+      "match": "Bolton Wanderers vs Wrexham",
+      "home": "Bolton Wanderers",
+      "away": "Wrexham",
+      "league": "Championship",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png"
+    },
+    {
+      "match": "Elche vs Sevilla",
+      "home": "Elche",
+      "away": "Sevilla",
+      "league": "LaLiga",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png"
+    },
+    {
+      "match": "Paris FC vs Marseille",
+      "home": "Paris FC",
+      "away": "Marseille",
+      "league": "French Première Ligue",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21640.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131298.png"
+    },
+    {
+      "match": "Académico de Viseu vs Arouca",
+      "home": "Académico de Viseu",
+      "away": "Arouca",
+      "league": "Liga Portugal",
+      "date": "2026-12-11",
+      "time": "20:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png"
+    },
+    {
+      "match": "Cerezo Osaka vs Machida Zelvia",
+      "home": "Cerezo Osaka",
+      "away": "Machida Zelvia",
+      "league": "Japanese J.League",
+      "date": "2026-12-12",
+      "time": "05:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7109.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22167.png"
+    },
+    {
+      "match": "Shimizu S-Pulse vs Vissel Kobe",
+      "home": "Shimizu S-Pulse",
+      "away": "Vissel Kobe",
+      "league": "Japanese J.League",
+      "date": "2026-12-12",
+      "time": "05:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7104.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7477.png"
+    },
+    {
+      "match": "Gamba Osaka vs Tokyo Verdy 1969",
+      "home": "Gamba Osaka",
+      "away": "Tokyo Verdy 1969",
+      "league": "Japanese J.League",
+      "date": "2026-12-12",
+      "time": "07:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7102.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3393.png"
+    },
+    {
+      "match": "FC Lahti vs FC Reipas Lahti",
+      "home": "FC Lahti",
+      "away": "FC Reipas Lahti",
+      "league": "Club Friendly",
+      "date": "2026-12-12",
+      "time": "11:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3885.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132616.png"
+    },
+    {
+      "match": "Hertha Berlin vs SV Darmstadt 98",
+      "home": "Hertha Berlin",
+      "away": "SV Darmstadt 98",
+      "league": "2. Bundesliga",
+      "date": "2026-12-12",
+      "time": "12:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/129.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png"
+    },
+    {
+      "match": "Holstein Kiel vs Hannover 96",
+      "home": "Holstein Kiel",
+      "away": "Hannover 96",
+      "league": "2. Bundesliga",
+      "date": "2026-12-12",
+      "time": "12:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7884.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2428.png"
+    },
+    {
+      "match": "TSV Eintracht Braunschweig vs Karlsruher SC",
+      "home": "TSV Eintracht Braunschweig",
+      "away": "Karlsruher SC",
+      "league": "2. Bundesliga",
+      "date": "2026-12-12",
+      "time": "12:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3067.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4471.png"
+    },
+    {
+      "match": "Burton Albion vs Reading",
+      "home": "Burton Albion",
+      "away": "Reading",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/338.png"
+    },
+    {
+      "match": "Chesterfield vs Grimsby Town",
+      "home": "Chesterfield",
+      "away": "Grimsby Town",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png"
+    },
+    {
+      "match": "Preston North End vs Middlesbrough",
+      "home": "Preston North End",
+      "away": "Middlesbrough",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png"
+    },
+    {
+      "match": "Queens Park Rangers vs Watford",
+      "home": "Queens Park Rangers",
+      "away": "Watford",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
+    },
+    {
+      "match": "Stevenage vs Stockport County",
+      "home": "Stevenage",
+      "away": "Stockport County",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png"
+    },
+    {
+      "match": "Stoke City vs West Bromwich Albion",
+      "home": "Stoke City",
+      "away": "West Bromwich Albion",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png"
+    },
+    {
+      "match": "Tranmere Rovers vs York City",
+      "home": "Tranmere Rovers",
+      "away": "York City",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/345.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/315.png"
+    },
+    {
+      "match": "Neom SC vs Al Taawoun",
+      "home": "Neom SC",
+      "away": "Al Taawoun",
+      "league": "Saudi Pro League",
+      "date": "2026-12-12",
+      "time": "12:40",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png"
+    },
+    {
+      "match": "Jippo vs KuPS Akatemia",
+      "home": "Jippo",
+      "away": "KuPS Akatemia",
+      "league": "Club Friendly",
+      "date": "2026-12-12",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/134014.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/133334.png"
+    },
+    {
+      "match": "Leganés vs Ceuta",
+      "home": "Leganés",
+      "away": "Ceuta",
+      "league": "LaLiga 2",
+      "date": "2026-12-12",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png"
+    },
+    {
+      "match": "Levante vs Alavés",
+      "home": "Levante",
+      "away": "Alavés",
+      "league": "LaLiga",
+      "date": "2026-12-12",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
+    },
+    {
+      "match": "Pau vs Saint-Étienne",
+      "home": "Pau",
+      "away": "Saint-Étienne",
+      "league": "Ligue 2",
+      "date": "2026-12-12",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10678.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/178.png"
+    },
+    {
+      "match": "Red Star FC 93 vs Grenoble",
+      "home": "Red Star FC 93",
+      "away": "Grenoble",
+      "league": "Ligue 2",
+      "date": "2026-12-12",
+      "time": "13:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6994.png"
+    },
+    {
+      "match": "Cagliari vs Venezia",
+      "home": "Cagliari",
+      "away": "Venezia",
+      "league": "Serie A",
+      "date": "2026-12-12",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png"
+    },
+    {
+      "match": "Juve Stabia vs Padova",
+      "home": "Juve Stabia",
+      "away": "Padova",
+      "league": "Serie B",
+      "date": "2026-12-12",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3975.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3952.png"
+    },
+    {
+      "match": "Mantova vs Benevento",
+      "home": "Mantova",
+      "away": "Benevento",
+      "league": "Serie B",
+      "date": "2026-12-12",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3991.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4059.png"
+    },
+    {
+      "match": "Pisa vs Ascoli",
+      "home": "Pisa",
+      "away": "Ascoli",
+      "league": "Serie B",
+      "date": "2026-12-12",
+      "time": "14:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3346.png"
+    },
+    {
+      "match": "Al Ettifaq vs Al Hazem",
+      "home": "Al Ettifaq",
+      "away": "Al Hazem",
+      "league": "Saudi Pro League",
+      "date": "2026-12-12",
+      "time": "14:25",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png"
+    },
+    {
+      "match": "Borussia Dortmund vs FC Augsburg",
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "league": "Bundesliga",
+      "date": "2026-12-12",
+      "time": "14:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png"
+    },
+    {
+      "match": "FC Cologne vs RB Leipzig",
+      "home": "FC Cologne",
+      "away": "RB Leipzig",
+      "league": "Bundesliga",
+      "date": "2026-12-12",
+      "time": "14:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+    },
+    {
+      "match": "SC Paderborn 07 vs SV Elversberg",
+      "home": "SC Paderborn 07",
+      "away": "SV Elversberg",
+      "league": "Bundesliga",
+      "date": "2026-12-12",
+      "time": "14:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png"
+    },
+    {
+      "match": "VfB Stuttgart vs 1. FC Union Berlin",
+      "home": "VfB Stuttgart",
+      "away": "1. FC Union Berlin",
+      "league": "Bundesliga",
+      "date": "2026-12-12",
+      "time": "14:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png"
+    },
+    {
+      "match": "Barnet vs Northampton Town",
+      "home": "Barnet",
+      "away": "Northampton Town",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/280.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/353.png"
+    },
+    {
+      "match": "Blackburn Rovers vs Derby County",
+      "home": "Blackburn Rovers",
+      "away": "Derby County",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
+    },
+    {
+      "match": "Bradford City vs AFC Wimbledon",
+      "home": "Bradford City",
+      "away": "AFC Wimbledon",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3802.png"
+    },
+    {
+      "match": "Bristol Rovers vs Accrington Stanley",
+      "home": "Bristol Rovers",
+      "away": "Accrington Stanley",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/308.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2731.png"
+    },
+    {
+      "match": "Cardiff City vs Southampton",
+      "home": "Cardiff City",
+      "away": "Southampton",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
+    },
+    {
+      "match": "Charlton Athletic vs Swansea City",
+      "home": "Charlton Athletic",
+      "away": "Swansea City",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png"
+    },
+    {
+      "match": "Cheltenham Town vs Crewe Alexandra",
+      "home": "Cheltenham Town",
+      "away": "Crewe Alexandra",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/320.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/396.png"
+    },
+    {
+      "match": "Crawley Town vs Newport County",
+      "home": "Crawley Town",
+      "away": "Newport County",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2594.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/635.png"
+    },
+    {
+      "match": "Doncaster Rovers vs Bromley",
+      "home": "Doncaster Rovers",
+      "away": "Bromley",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/279.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3129.png"
+    },
+    {
+      "match": "Dundee United vs St Mirren",
+      "home": "Dundee United",
+      "away": "St Mirren",
+      "league": "Scottish Premiership",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png"
+    },
+    {
+      "match": "Exeter City vs Rochdale",
+      "home": "Exeter City",
+      "away": "Rochdale",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/303.png"
+    },
+    {
+      "match": "Falkirk vs Aberdeen",
+      "home": "Falkirk",
+      "away": "Aberdeen",
+      "league": "Scottish Premiership",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png"
+    },
+    {
+      "match": "Fleetwood Town vs Swindon Town",
+      "home": "Fleetwood Town",
+      "away": "Swindon Town",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3891.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/341.png"
+    },
+    {
+      "match": "Fulham vs Brentford",
+      "home": "Fulham",
+      "away": "Brentford",
+      "league": "Premier League",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    {
+      "match": "Huddersfield Town vs Leyton Orient",
+      "home": "Huddersfield Town",
+      "away": "Leyton Orient",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/335.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png"
+    },
+    {
+      "match": "Ipswich Town vs Newcastle United",
+      "home": "Ipswich Town",
+      "away": "Newcastle United",
+      "league": "Premier League",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
+    },
+    {
+      "match": "Kilmarnock vs Dundee",
+      "home": "Kilmarnock",
+      "away": "Dundee",
+      "league": "Scottish Premiership",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png"
+    },
+    {
+      "match": "KV Kortrijk vs Lommel SK",
+      "home": "KV Kortrijk",
+      "away": "Lommel SK",
+      "league": "Jupiler Pro League",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22269.png"
+    },
+    {
+      "match": "Liverpool vs Leeds United",
+      "home": "Liverpool",
+      "away": "Leeds United",
+      "league": "Premier League",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    {
+      "match": "Luton Town vs Wigan Athletic",
+      "home": "Luton Town",
+      "away": "Wigan Athletic",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/350.png"
+    },
+    {
+      "match": "Mansfield Town vs Wycombe Wanderers",
+      "home": "Mansfield Town",
+      "away": "Wycombe Wanderers",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/344.png"
+    },
+    {
+      "match": "Milton Keynes Dons vs Cambridge United",
+      "home": "Milton Keynes Dons",
+      "away": "Cambridge United",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png"
+    },
+    {
+      "match": "Notts County vs Plymouth Argyle",
+      "home": "Notts County",
+      "away": "Plymouth Argyle",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/340.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/307.png"
+    },
+    {
+      "match": "Oldham Athletic vs Gillingham",
+      "home": "Oldham Athletic",
+      "away": "Gillingham",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/389.png"
+    },
+    {
+      "match": "Oxford United vs Blackpool",
+      "home": "Oxford United",
+      "away": "Blackpool",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/311.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png"
+    },
+    {
+      "match": "Peterborough United vs Barnsley",
+      "home": "Peterborough United",
+      "away": "Barnsley",
+      "league": "English League One",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png"
+    },
+    {
+      "match": "Portsmouth vs Birmingham City",
+      "home": "Portsmouth",
+      "away": "Birmingham City",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png"
+    },
+    {
+      "match": "Rotherham United vs Walsall",
+      "home": "Rotherham United",
+      "away": "Walsall",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/402.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/401.png"
+    },
+    {
+      "match": "Salford City vs Colchester United",
+      "home": "Salford City",
+      "away": "Colchester United",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4703.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/339.png"
+    },
+    {
+      "match": "Sheffield United vs Burnley",
+      "home": "Sheffield United",
+      "away": "Burnley",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png"
+    },
+    {
+      "match": "Shrewsbury Town vs Port Vale",
+      "home": "Shrewsbury Town",
+      "away": "Port Vale",
+      "league": "English League Two",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/302.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/348.png"
+    },
+    {
+      "match": "West Ham United vs Bristol City",
+      "home": "West Ham United",
+      "away": "Bristol City",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png"
+    },
+    {
+      "match": "Wolverhampton Wanderers vs Millwall",
+      "home": "Wolverhampton Wanderers",
+      "away": "Millwall",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png"
+    },
+    {
+      "match": "Cádiz vs CD Sabadell",
+      "home": "Cádiz",
+      "away": "CD Sabadell",
+      "league": "LaLiga 2",
+      "date": "2026-12-12",
+      "time": "15:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11487.png"
+    },
+    {
+      "match": "Villarreal vs Rayo Vallecano",
+      "home": "Villarreal",
+      "away": "Rayo Vallecano",
+      "league": "LaLiga",
+      "date": "2026-12-12",
+      "time": "15:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png"
+    },
+    {
+      "match": "Estoril vs Santa Clara",
+      "home": "Estoril",
+      "away": "Santa Clara",
+      "league": "Liga Portugal",
+      "date": "2026-12-12",
+      "time": "15:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png"
+    },
+    {
+      "match": "FC Utrecht vs Fortuna Sittard",
+      "home": "FC Utrecht",
+      "away": "Fortuna Sittard",
+      "league": "Eredivisie",
+      "date": "2026-12-12",
+      "time": "15:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png"
+    },
+    {
+      "match": "WSG Swarovski Tirol vs SC Rheindorf Altach",
+      "home": "WSG Swarovski Tirol",
+      "away": "SC Rheindorf Altach",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18794.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4405.png"
+    },
+    {
+      "match": "Cesena vs Palermo",
+      "home": "Cesena",
+      "away": "Palermo",
+      "league": "Serie B",
+      "date": "2026-12-12",
+      "time": "16:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3337.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png"
+    },
+    {
+      "match": "Paris Saint-Germain vs Paris FC",
+      "home": "Paris Saint-Germain",
+      "away": "Paris FC",
+      "league": "Ligue 1",
+      "date": "2026-12-12",
+      "time": "16:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png"
+    },
+    {
+      "match": "FC Fleury 91 vs Le Havre AC",
+      "home": "FC Fleury 91",
+      "away": "Le Havre AC",
+      "league": "French Première Ligue",
+      "date": "2026-12-12",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21637.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21635.png"
+    },
+    {
+      "match": "Lecce vs Sassuolo",
+      "home": "Lecce",
+      "away": "Sassuolo",
+      "league": "Serie A",
+      "date": "2026-12-12",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+    },
+    {
+      "match": "Montpellier vs Strasbourg",
+      "home": "Montpellier",
+      "away": "Strasbourg",
+      "league": "French Première Ligue",
+      "date": "2026-12-12",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21638.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22329.png"
+    },
+    {
+      "match": "Saint-Malo vs Lens",
+      "home": "Saint-Malo",
+      "away": "Lens",
+      "league": "French Première Ligue",
+      "date": "2026-12-12",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131875.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131297.png"
+    },
+    {
+      "match": "Toulouse vs Paris Saint-Germain",
+      "home": "Toulouse",
+      "away": "Paris Saint-Germain",
+      "league": "French Première Ligue",
+      "date": "2026-12-12",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131876.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19258.png"
+    },
+    {
+      "match": "RAAL La Louvière vs Antwerp",
+      "home": "RAAL La Louvière",
+      "away": "Antwerp",
+      "league": "Jupiler Pro League",
+      "date": "2026-12-12",
+      "time": "17:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131235.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17544.png"
+    },
+    {
+      "match": "Al Nassr vs Al Shabab",
+      "home": "Al Nassr",
+      "away": "Al Shabab",
+      "league": "Saudi Pro League",
+      "date": "2026-12-12",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png"
+    },
+    {
+      "match": "Borussia Mönchengladbach vs Eintracht Frankfurt",
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "league": "Bundesliga",
+      "date": "2026-12-12",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png"
+    },
+    {
+      "match": "Málaga vs Barcelona",
+      "home": "Málaga",
+      "away": "Barcelona",
+      "league": "LaLiga",
+      "date": "2026-12-12",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png"
+    },
+    {
+      "match": "Manchester City vs Chelsea",
+      "home": "Manchester City",
+      "away": "Chelsea",
+      "league": "Premier League",
+      "date": "2026-12-12",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+    },
+    {
+      "match": "Real Oviedo vs Real Sociedad II",
+      "home": "Real Oviedo",
+      "away": "Real Sociedad II",
+      "league": "LaLiga 2",
+      "date": "2026-12-12",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png"
+    },
+    {
+      "match": "Heerenveen vs Go Ahead Eagles",
+      "home": "Heerenveen",
+      "away": "Go Ahead Eagles",
+      "league": "Eredivisie",
+      "date": "2026-12-12",
+      "time": "17:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png"
+    },
+    {
+      "match": "Maritimo vs Rio Ave",
+      "home": "Maritimo",
+      "away": "Rio Ave",
+      "league": "Liga Portugal",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png"
+    },
+    {
+      "match": "Rapid Vienna vs SV Josko Ried",
+      "home": "Rapid Vienna",
+      "away": "SV Josko Ried",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-12",
+      "time": "18:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/519.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3759.png"
+    },
+    {
+      "match": "Sampdoria vs Vicenza",
+      "home": "Sampdoria",
+      "away": "Vicenza",
+      "league": "Serie B",
+      "date": "2026-12-12",
+      "time": "18:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png"
+    },
+    {
+      "match": "Metz vs Stade de Reims",
+      "home": "Metz",
+      "away": "Stade de Reims",
+      "league": "Ligue 2",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/177.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png"
+    },
+    {
+      "match": "Dynamo Dresden vs Energie Cottbus",
+      "home": "Dynamo Dresden",
+      "away": "Energie Cottbus",
+      "league": "2. Bundesliga",
+      "date": "2026-12-12",
+      "time": "19:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7017.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/123.png"
+    },
+    {
+      "match": "Angers vs Strasbourg",
+      "home": "Angers",
+      "away": "Strasbourg",
+      "league": "Ligue 1",
+      "date": "2026-12-12",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png"
+    },
+    {
+      "match": "Brest vs Troyes",
+      "home": "Brest",
+      "away": "Troyes",
+      "league": "Ligue 1",
+      "date": "2026-12-12",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png"
+    },
+    {
+      "match": "Como vs Bologna",
+      "home": "Como",
+      "away": "Bologna",
+      "league": "Serie A",
+      "date": "2026-12-12",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png"
+    },
+    {
+      "match": "Le Havre AC vs Le Mans",
+      "home": "Le Havre AC",
+      "away": "Le Mans",
+      "league": "Ligue 1",
+      "date": "2026-12-12",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png"
+    },
+    {
+      "match": "Nice vs Lens",
+      "home": "Nice",
+      "away": "Lens",
+      "league": "Ligue 1",
+      "date": "2026-12-12",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png"
+    },
+    {
+      "match": "Waasland-Beveren vs Cercle Brugge KSV",
+      "home": "Waasland-Beveren",
+      "away": "Cercle Brugge KSV",
+      "league": "Jupiler Pro League",
+      "date": "2026-12-12",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13450.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3610.png"
+    },
+    {
+      "match": "Zulte-Waregem vs Standard Liege",
+      "home": "Zulte-Waregem",
+      "away": "Standard Liege",
+      "league": "Jupiler Pro League",
+      "date": "2026-12-12",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4691.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/559.png"
+    },
+    {
+      "match": "Isidro Metapán vs CD FAS",
+      "home": "Isidro Metapán",
+      "away": "CD FAS",
+      "league": "Salvadoran Primera Division",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7224.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7229.png"
+    },
+    {
+      "match": "Las Palmas vs RC Celta Fortuna",
+      "home": "Las Palmas",
+      "away": "RC Celta Fortuna",
+      "league": "LaLiga 2",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131858.png"
+    },
+    {
+      "match": "Luis Ángel Firpo vs Internacional Santa Tecla",
+      "home": "Luis Ángel Firpo",
+      "away": "Internacional Santa Tecla",
+      "league": "Salvadoran Primera Division",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7232.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131295.png"
+    },
+    {
+      "match": "Nantes vs OL Lyonnes",
+      "home": "Nantes",
+      "away": "OL Lyonnes",
+      "league": "French Première Ligue",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22328.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19256.png"
+    },
+    {
+      "match": "PEC Zwolle vs Excelsior",
+      "home": "PEC Zwolle",
+      "away": "Excelsior",
+      "league": "Eredivisie",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png"
+    },
+    {
+      "match": "Real Betis vs Racing Santander",
+      "home": "Real Betis",
+      "away": "Racing Santander",
+      "league": "LaLiga",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png"
+    },
+    {
+      "match": "Gil Vicente vs Sporting CP",
+      "home": "Gil Vicente",
+      "away": "Sporting CP",
+      "league": "Liga Portugal",
+      "date": "2026-12-12",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png"
+    },
+    {
+      "match": "Yokohama F. Marinos vs V-Varen Nagasaki",
+      "home": "Yokohama F. Marinos",
+      "away": "V-Varen Nagasaki",
+      "league": "Japanese J.League",
+      "date": "2026-12-13",
+      "time": "04:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7116.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19001.png"
+    }
+  ],
+  "stats": {
+    "avgReliability": 76.79,
+    "totalAnalyzed": 280,
+    "totalRejected": 29,
+    "totalAccepted": 251,
+    "freeCount": 4,
+    "fixtureCount": 276
+  },
+  "predictions": [
+    {
+      "id": "sksturmg-vs-austriav-2026-12-06",
+      "match": "SK Sturm Graz vs Austria Vienna",
+      "home": "SK Sturm Graz",
+      "away": "Austria Vienna",
+      "league": "Austrian Bundesliga",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "16:00",
+      "matchSemantic": "sksturmg-vs-austriav-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1382.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3,
+      "xgAway": 1.5,
+      "xgTotal": 4.5,
+      "formBTTS": 70,
+      "analysis": "SK Sturm Graz : forme D-D-D-N-N (0V 2N 3D, 7 buts marqués / 10 encaissés sur 5) · Austria Vienna : forme V-V-N-D-D (2V 1N 2D, 7 buts marqués / 6 encaissés sur 5). Classement : SK Sturm Graz 6e (19 pts), Austria Vienna 9e (14 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 70.0%, Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.83 / N: 3.75 / 2: 4.1 · Over 2.5: 1.74. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 3,
+        "awayLambda": 1.5,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.83,
+        "draw": 3.75,
+        "away": 4.1,
+        "over25": 1.74,
+        "under25": 2.05
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-N-N",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-N-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-29",
+          "opponent": "WSG Swarovski Tirol",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "SC Rheindorf Altach",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "RB Salzburg",
+          "venue": "H",
+          "score": "3-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Wolfsberger",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "SV Josko Ried",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Wolfsberger",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "RB Salzburg",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "WSG Swarovski Tirol",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Rapid Vienna",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-23",
+          "opponent": "SC Rheindorf Altach",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 6,
+        "points": 19,
+        "played": 14,
+        "gf": 23,
+        "ga": 20
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 14,
+        "played": 14,
+        "gf": 16,
+        "ga": 24
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 3,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Sturm Graz affiche un taux de BTTS de 0.8 sur ses 5 derniers matchs.",
+      "ai_analysis": "Les statistiques observées montrent une forte propension des deux équipes à marquer et encaisser des buts. Sturm Graz présente un taux de BTTS de 0.8 sur ses 5 derniers matchs et le taux empirique global s'établit à 70%. Malgré la méforme des locaux, leur défense perméable (10 buts encaissés récemment) favorise un scénario ouvert.",
+      "ai_analysis_en": "Observed statistics show a strong propensity for both teams to score and concede. Sturm Graz has a 0.8 BTTS rate over their last 5 matches and the overall empirical rate sits at 70%. Despite the home side's poor form, their leaky defense of 10 recent goals conceded points toward an open game.",
+      "ai_form_summary": "Sturm Graz : 0W-2D-3L, 7 buts pour, 10 contre, 80% BTTS. Austria Vienna : 2W-1D-2L, 7 buts pour, 6 contre, 60% BTTS.",
+      "ai_form_summary_en": "Sturm Graz: 0W-2D-3L, 7 GF, 10 GA, 80% BTTS. Austria Vienna: 2W-1D-2L, 7 GF, 6 GA, 60% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS élevé à 70% pour ce match",
+        "Taux de BTTS de Sturm Graz à 0.8 sur ses derniers matchs",
+        "Indicateur formBTTS élevé à 70 pour les deux formations"
+      ],
+      "ai_risks": [
+        "Sturm Graz traverse une période difficile sans victoire (0W-2D-3L)",
+        "L'attaque d'Austria Vienna à l'extérieur tourne à 1.5 but par match"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.68
+        }
+      ],
+      "bttsProb": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
+      "status": "PENDING"
+    },
+    {
+      "id": "vancouve-vs-sanjosee-2026-12-06",
+      "match": "Vancouver Whitecaps vs San Jose Earthquakes",
+      "home": "Vancouver Whitecaps",
+      "away": "San Jose Earthquakes",
+      "league": "MLS",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "23:30",
+      "matchSemantic": "vancouve-vs-sanjosee-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/191.png",
+      "tier": "GOLD",
+      "reliabilityScore": 89.38,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 3.67,
+      "xgAway": 1,
+      "xgTotal": 4.67,
+      "formBTTS": 70,
+      "analysis": "Vancouver Whitecaps : forme V-V-V-V-V (5V 0N 0D, 14 buts marqués / 2 encaissés sur 5) · San Jose Earthquakes : forme V-D-V-D-V (3V 0N 2D, 10 buts marqués / 9 encaissés sur 5). Classement : Vancouver Whitecaps 1e (64 pts), San Jose Earthquakes 4e (52 pts). Stats empiriques (forme récente) : buts moy. 4.67, BTTS 70.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.38 / N: 5 / 2: 6.5. Fiabilité 89.38%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.67,
+        "awayLambda": 1,
+        "xgTotal": 4.67
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.38,
+        "draw": 5,
+        "away": 6.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-V-V",
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 14,
+        "goalsAgainst": 2,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 3,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-D-V-D-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 9,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-28",
+          "opponent": "Real Salt Lake",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-23",
+          "opponent": "Real Salt Lake",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "CF Montréal",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Seattle Sounders FC",
+          "venue": "H",
+          "score": "5-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-29",
+          "opponent": "San Diego FC",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-03",
+          "opponent": "Houston Dynamo FC",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Houston Dynamo FC",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Houston Dynamo FC",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Minnesota United FC",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Real Salt Lake",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 1,
+        "points": 64,
+        "played": 34,
+        "gf": 74,
+        "ga": 34
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 52,
+        "played": 34,
+        "gf": 57,
+        "ga": 51
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.67,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "San Jose Earthquakes enregistre un taux de BTTS de 1 sur ses 5 derniers matchs.",
+      "ai_analysis": "Bien que Vancouver affiche une défense solide avec seulement 2 buts encaissés sur ses 5 derniers matchs et un taux de BTTS de 0.4, les statistiques de San Jose penchent nettement vers des matchs ouverts avec un taux de BTTS de 1 et un taux empirique global de 70%. Cela offre une opportunité intéressante sur le marché des deux équipes marquent.",
+      "ai_analysis_en": "Although Vancouver shows a solid defense with only 2 goals conceded in their last 5 matches and a 0.4 BTTS rate, San Jose's stats lean heavily toward open games with a 1.0 BTTS rate and an overall empirical rate of 70%. This presents an interesting opportunity in the both teams to score market.",
+      "ai_form_summary": "Vancouver Whitecaps : 5W-0D-0L, 14 buts pour, 2 contre, 40% BTTS. San Jose Earthquakes : 3W-0D-2L, 10 buts pour, 9 contre, 100% BTTS.",
+      "ai_form_summary_en": "Vancouver Whitecaps: 5W-0D-0L, 14 GF, 2 GA, 40% BTTS. San Jose Earthquakes: 3W-0D-2L, 10 GF, 9 GA, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS de 70% basé sur les données historiques",
+        "San Jose Earthquakes affiche un taux de BTTS de 1 sur ses 5 derniers matchs",
+        "Indicateur formBTTS à 70 pour cette opposition"
+      ],
+      "ai_risks": [
+        "Vancouver Whitecaps n'a qu'un taux de BTTS de 0.4 sur ses 5 derniers matchs",
+        "La défense de Vancouver est très solide avec seulement 2 buts encaissés récemment"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "gambaosa-vs-yokohama-2026-12-06",
+      "match": "Gamba Osaka vs Yokohama F. Marinos",
+      "home": "Gamba Osaka",
+      "away": "Yokohama F. Marinos",
+      "league": "Japanese J.League",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "06:00",
+      "matchSemantic": "gambaosa-vs-yokohama-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7102.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7116.png",
+      "tier": "GOLD",
+      "reliabilityScore": 88.75,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.33,
+      "xgAway": 1.25,
+      "xgTotal": 2.58,
+      "formBTTS": 80,
+      "analysis": "Gamba Osaka : forme V-D-D-N-N (1V 2N 2D, 6 buts marqués / 7 encaissés sur 5) · Yokohama F. Marinos : forme N-V-N-N-V (2V 3N 0D, 10 buts marqués / 7 encaissés sur 5). Classement : Gamba Osaka 19e (15 pts), Yokohama F. Marinos 7e (27 pts). Stats empiriques (forme récente) : buts moy. 2.58, BTTS 80.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.3 / N: 3.55 / 2: 2.9 · Over 2.5: 1.65. Fiabilité 88.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.8,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.33,
+        "awayLambda": 1.25,
+        "xgTotal": 2.58
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.3,
+        "draw": 3.55,
+        "away": 2.9,
+        "over25": 1.65,
+        "under25": 2.15
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-D-N-N",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-N-N-V",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 1,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-29",
+          "opponent": "Kawasaki Frontale",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Fagiano Okayama",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Cerezo Osaka",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Machida Zelvia",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-24",
+          "opponent": "Kyoto Sanga",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-29",
+          "opponent": "FC Tokyo",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Avispa Fukuoka",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Sanfrecce Hiroshima",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Fagiano Okayama",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Kawasaki Frontale",
+          "venue": "H",
+          "score": "4-2",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 19,
+        "points": 15,
+        "played": 16,
+        "gf": 18,
+        "ga": 26
+      },
+      "standingsAway": {
+        "rank": 7,
+        "points": 27,
+        "played": 17,
+        "gf": 26,
+        "ga": 19
+      },
+      "empiricalBttsRate": 0.8,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.33,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Yokohama F. Marinos présente un taux de BTTS de 1 sur ses 5 derniers matchs.",
+      "ai_analysis": "Les données statistiques indiquent une forte probabilité de buts des deux côtés, soutenue par un taux empirique de BTTS de 80%. Yokohama F. Marinos se distingue avec un taux de BTTS de 1 sur ses 5 dernières rencontres et un score formBTTS de 80, ce qui renforce nettement la sélection.",
+      "ai_analysis_en": "Statistical data points to a high probability of goals at both ends, supported by an 80% empirical BTTS rate. Yokohama F. Marinos stands out with a 1.0 BTTS rate over their last 5 matches and a formBTTS score of 80, which strongly reinforces the selection.",
+      "ai_form_summary": "Gamba Osaka : 1W-2D-2L, 6 buts pour, 7 contre, 60% BTTS. Yokohama F. Marinos : 2W-3D-0L, 10 buts pour, 7 contre, 100% BTTS.",
+      "ai_form_summary_en": "Gamba Osaka: 1W-2D-2L, 6 GF, 7 GA, 60% BTTS. Yokohama F. Marinos: 2W-3D-0L, 10 GF, 7 GA, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS élevé à 80% pour cette affiche",
+        "Yokohama F. Marinos affiche un taux de BTTS de 1 sur ses 5 derniers matchs",
+        "Indicateur formBTTS fort atteignant 80"
+      ],
+      "ai_risks": [
+        "Gamba Osaka a un taux de BTTS de 0.6 sur ses 5 derniers matchs",
+        "Moyenne de buts de Gamba Osaka à domicile limitée à 1.33 par match"
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 72,
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.72
+        }
+      ],
+      "bttsProb": 0.72,
+      "prediction": "Oui",
+      "proba": 0.72,
+      "confidence": 72,
+      "status": "PENDING"
+    },
+    {
+      "id": "everton-vs-fulham-2026-12-06",
+      "match": "Everton vs Fulham",
+      "home": "Everton",
+      "away": "Fulham",
+      "league": "Premier League",
+      "date": "2026-12-06",
+      "type": "BTTS",
+      "time": "14:00",
+      "matchSemantic": "everton-vs-fulham-2026-12-06",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.33,
+      "xgAway": 1,
+      "xgTotal": 2.33,
+      "formBTTS": 80,
+      "analysis": "Everton : forme D-N-D-V-V (2V 1N 2D, 6 buts marqués / 8 encaissés sur 5) · Fulham : forme N-D-N-N-N (0V 4N 1D, 5 buts marqués / 6 encaissés sur 5). Classement : Everton 13e (17 pts), Fulham 16e (12 pts). Stats empiriques (forme récente) : buts moy. 2.33, BTTS 80.0%, Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.35 / N: 3.4 / 2: 3.05 · Over 2.5: 1.95. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.8,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1.33,
+        "awayLambda": 1,
+        "xgTotal": 2.33
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.35,
+        "draw": 3.4,
+        "away": 3.05,
+        "over25": 1.95,
+        "under25": 1.83
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-D-V-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 6,
+        "goalsAgainst": 8,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-N-N-N",
+        "wins": 0,
+        "draws": 4,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 6,
+        "bttsRate": 1,
+        "over25Rate": 0.2,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-02",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Liverpool",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-23",
+          "opponent": "Brentford",
+          "venue": "A",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-06",
+          "opponent": "Coventry City",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Newcastle United",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-03",
+          "opponent": "Tottenham Hotspur",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Newcastle United",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-31",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 13,
+        "points": 17,
+        "played": 13,
+        "gf": 14,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 16,
+        "points": 12,
+        "played": 13,
+        "gf": 13,
+        "ga": 16
+      },
+      "empiricalBttsRate": 0.8,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1.33,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Fulham affiche un taux de BTTS de 1 sur ses 5 derniers matchs.",
+      "ai_analysis": "Malgré un taux d'Over 2.5 faible pour Fulham (0.2), la dynamique récente montre que Fulham est impliqué dans des matchs où les deux équipes marquent (taux de BTTS de 1). Couplé à un taux empirique global de 80% et un formBTTS à 80, la sélection Oui se dégage logiquement.",
+      "ai_analysis_en": "Despite a low Over 2.5 rate for Fulham (0.2), recent momentum shows Fulham consistently involved in matches where both teams score (1.0 BTTS rate). Combined with an overall empirical rate of 80% and a formBTTS of 80, the Yes selection emerges logically.",
+      "ai_form_summary": "Everton : 2W-1D-2L, 6 buts pour, 8 contre, 60% BTTS. Fulham : 0W-4D-1L, 5 buts pour, 6 contre, 100% BTTS.",
+      "ai_form_summary_en": "Everton: 2W-1D-2L, 6 GF, 8 GA, 60% BTTS. Fulham: 0W-4D-1L, 5 GF, 6 GA, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique de BTTS s'élevant à 80%",
+        "Fulham enregistre un taux de BTTS de 1 sur ses 5 derniers matchs",
+        "Indicateur formBTTS robuste positionné à 80"
+      ],
+      "ai_risks": [
+        "Taux d'Over 2.5 très bas à 0.2 pour Fulham sur ses 5 derniers matchs",
+        "Moyenne de buts de Fulham à l'extérieur limitée à 1 par match"
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.7
+        }
+      ],
+      "bttsProb": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    }
+  ],
+  "analysisEngine": "gemini-stats-v1"
+}
