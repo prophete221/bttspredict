@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-06T11:44:54.306Z",
+  "generatedAt": "2026-12-06T13:58:49.777Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 845,
-    "won": 633,
+    "total": 847,
+    "won": 635,
     "lost": 212,
-    "pending": 107,
-    "unverifiable": 382,
-    "archivedTotal": 1334,
-    "rate": 74.9,
+    "pending": 134,
+    "unverifiable": 383,
+    "archivedTotal": 1364,
+    "rate": 75,
     "gold": {
-      "total": 673,
-      "won": 506,
+      "total": 675,
+      "won": 508,
       "lost": 167,
-      "rate": 75.2
+      "rate": 75.3
     },
     "standard": {
       "total": 172,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 631,
-        "won": 479,
+        "total": 632,
+        "won": 480,
         "lost": 152,
         "rate": 75.9
       },
       "over25": {
-        "total": 214,
-        "won": 154,
+        "total": 215,
+        "won": 155,
         "lost": 60,
-        "rate": 72
+        "rate": 72.1
       }
     },
     "trend14": [
@@ -142,10 +142,10 @@
       },
       {
         "date": "2026-12-06",
-        "total": 1,
-        "won": 0,
+        "total": 3,
+        "won": 2,
         "lost": 1,
-        "rate": 0
+        "rate": 66.7
       }
     ],
     "period": {
@@ -155,6 +155,32 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-06",
+      "match": "Heerenveen vs SC Cambuur",
+      "league": "Eredivisie",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-06T13:55:10.752Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-06",
+      "match": "Heerenveen vs SC Cambuur",
+      "league": "Eredivisie",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-06T13:55:05.212Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-06",
       "match": "Gamba Osaka vs Yokohama F. Marinos",

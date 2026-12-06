@@ -24675,7 +24675,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-06T13:55:05.212Z"
     },
     {
       "id": "ajaxamst-vs-fcutrech-2026-12-06",
