@@ -94,14 +94,23 @@ describe('Gemini-only current feed filter', () => {
     expect(result.metrics.unverifiedOrMissing).toBe(1)
   })
 
-  it('withholds duplicate or unidentifiable fixtures without blocking other decisions', () => {
-    const duplicateA = pick('BTTS', 'Oui', 0.62, FIXTURE_A)
-    const duplicateB = pick('OVER_25', 'Non', 0.58, FIXTURE_A)
+  it('allows BTTS and Over 2.5 picks for the same fixture while withholding duplicate markets', () => {
+    const btts = pick('BTTS', 'Oui', 0.62, FIXTURE_A)
+    const over25 = pick('OVER_25', 'Non', 0.58, FIXTURE_A)
+    const duplicateOver25 = pick('OVER_25', 'Oui', 0.60, FIXTURE_A)
     const unique = noPickResponse('abstain', FIXTURE_B)
     const unidentifiable = pick('BTTS', 'Oui', 0.60, { ...FIXTURE_C, league: '' })
-    const result = filterGeminiCurrentPicks({ date: '2026-11-05', free: [duplicateA, duplicateB, unique, unidentifiable] })
-    expect(result.payload.free).toEqual([unique])
-    expect(result.metrics).toMatchObject({ duplicateFixtures: 2, unidentifiable: 1, published: 1 })
+    const result = filterGeminiCurrentPicks({ date: '2026-11-05', free: [btts, over25, duplicateOver25, unique, unidentifiable] })
+    expect(result.payload.free).toEqual([btts, unique])
+    expect(result.metrics).toMatchObject({ duplicateFixtures: 2, unidentifiable: 1, published: 2 })
+  })
+
+  it('publishes both independently validated markets for one fixture', () => {
+    const btts = pick('BTTS', 'Oui', 0.64, FIXTURE_A)
+    const over25 = pick('OVER_25', 'Oui', 0.59, FIXTURE_A)
+    const result = filterGeminiCurrentPicks({ date: '2026-11-05', free: [btts, over25] })
+    expect(result.payload.free).toEqual([btts, over25])
+    expect(result.metrics).toMatchObject({ candidates: 2, directPicks: 2, duplicateFixtures: 0, published: 2 })
   })
 
   it('allows an empty candidate set without creating a local pick', () => {
