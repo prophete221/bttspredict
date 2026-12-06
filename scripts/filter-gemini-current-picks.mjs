@@ -21,12 +21,18 @@ function normalizeSelection(value) {
   return ''
 }
 
-function fixtureKey(row) {
+function fixtureIdentityKey(row) {
   const date = String(row?.date ?? '').trim()
   const league = normalizeText(row?.league)
   const home = normalizeText(row?.home)
   const away = normalizeText(row?.away)
   return date && league && home && away ? `${date}|${league}|${home}|${away}` : null
+}
+
+function fixtureKey(row) {
+  const fixture = fixtureIdentityKey(row)
+  const market = canonicalMarket(row?.ai_market || row?.type)
+  return fixture && market ? `${fixture}|market:${market}` : null
 }
 
 export function isCurrentGeminiPick(row) {
@@ -114,12 +120,12 @@ export function filterGeminiCurrentPicks(payload) {
   }
 
   const pickedFixtureKeys = new Set(
-    selected.filter(isCurrentGeminiPick).map(fixtureKey).filter(Boolean),
+    selected.filter(isCurrentGeminiPick).map(fixtureIdentityKey).filter(Boolean),
   )
   const fixtureOnly = new Map()
   for (const row of Array.isArray(payload.fixtures) ? payload.fixtures : []) {
     if (!row || typeof row !== 'object' || !hasNoPickValues(row)) continue
-    const key = fixtureKey(row)
+    const key = fixtureIdentityKey(row)
     if (!key || pickedFixtureKeys.has(key) || fixtureOnly.has(key)) continue
     fixtureOnly.set(key, row)
   }
