@@ -594,7 +594,7 @@ jobs:
       - name: Prune obsolete remote assets and expired match pages (LWS file-count quota)
         if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[skip-prune-once]')) }}
         id: ftp-prune
-        timeout-minutes: 60
+        timeout-minutes: 120
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -696,10 +696,38 @@ jobs:
           print(f"[LWS quota prune] _next/static: {len(next_files)} distants, reliques: {len(obsolete)}; orphelins contenu: {len(orphans)} ({tree_stats}); nouveaux fichiers du build: {total_additions} (dont {next_additions} sous _next); candidats totaux: {total_candidates} (limite compte LWS: 10000 fichiers)")
           PY
           if grep -q "^rm -f " out/prune-commands.lftp; then
-            set +e
-            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "source out/prune-commands.lftp" "ftp://${FTP_SERVER}" 2>&1 | tee out/prune-transfer.log
-            set -e
-            echo "Purge exécutée : $(grep -c "^rm -f " out/prune-commands.lftp) fichiers supprimés (reliques _next/static + pages match expirées) — rapport : out/prune-report.json."
+            # LWS traite les DELE FTP séquentiels trop lentement sur une seule
+            # connexion. Répartir les chemins exacts en 4 lots indépendants,
+            # sans élargir les motifs ni toucher aux fichiers gérés.
+            python3 - <<'PY'
+          from pathlib import Path
+          lines = Path("out/prune-commands.lftp").read_text(encoding="utf-8").splitlines()
+          deletes = [line for line in lines if line.startswith("rm -f ")]
+          header = [line for line in lines if not line.startswith("rm -f ") and line != "bye"]
+          batches = [[] for _ in range(4)]
+          for index, command in enumerate(deletes):
+              batches[index % len(batches)].append(command)
+          for index, batch in enumerate(batches, start=1):
+              Path(f"out/prune-commands-{index}.lftp").write_text(
+                  "\n".join(header + batch + ["bye"]) + "\n", encoding="utf-8"
+              )
+          print(f"[LWS quota prune] {len(deletes)} suppressions exactes réparties sur 4 connexions FTP.")
+          PY
+            pids=()
+            for i in 1 2 3 4; do
+              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "source out/prune-commands-$i.lftp" "ftp://${FTP_SERVER}" > "out/prune-transfer-$i.log" 2>&1 &
+              pids+=("$!")
+            done
+            status=0
+            for pid in "${pids[@]}"; do
+              wait "$pid" || status=1
+            done
+            for i in 1 2 3 4; do cat "out/prune-transfer-$i.log"; done
+            if [ "$status" -ne 0 ]; then
+              echo "::error::Au moins un lot de nettoyage FTP a échoué; transfert principal bloqué par sécurité."
+              exit 1
+            fi
+            echo "Purge exécutée : $(grep -c "^rm -f " out/prune-commands.lftp) fichiers supprimés en 4 lots FTP — rapport : out/prune-report.json."
           else
             echo "Purge : aucun fichier obsolète à supprimer — web root déjà propre."
           fi
