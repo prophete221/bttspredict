@@ -21127,7 +21127,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-06T16:11:32.411Z"
     },
     {
       "id": "heerenve-vs-sccambuu-2026-12-06",
@@ -21522,7 +21524,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-06T16:11:32.411Z"
     },
     {
       "id": "svjoskor-vs-wsgswaro-2026-12-06",
@@ -21718,7 +21722,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-06T16:11:32.412Z"
     },
     {
       "id": "stpauli-vs-fcheiden-2026-12-06",
@@ -21914,7 +21920,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-06T16:11:32.412Z"
     },
     {
       "id": "girona-vs-realvall-2026-12-06",
@@ -22306,7 +22314,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-06T16:11:32.413Z"
     },
     {
       "id": "marseill-vs-nice-2026-12-06",
