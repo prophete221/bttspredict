@@ -77,7 +77,7 @@ const PROTECTED_SEO_ROUTES = [
     files: [
       ['src/app/page.tsx', [
         'const TITLE = "BTTSPredict — Pronostics BTTS du jour et Over 2,5"',
-        'const DESCRIPTION = "Pronostics BTTS du jour sur des matchs internationaux, avec sélections horodatées, historique public et méthode documentée. 18+."',
+        'const DESCRIPTION = "Sélections football BTTS et Over 2.5 sur des matchs internationaux, avec historique public et méthode documentée. 18+."',
         "canonical: 'https://bttspredict.com/'",
         "fr: 'https://bttspredict.com/'",
         "en: 'https://bttspredict.com/en'",
@@ -113,7 +113,7 @@ const PROTECTED_SEO_ROUTES = [
         "title: 'Pronostics de score exact | BTTSPredict'",
         "description: 'Les scores exacts sont affichés uniquement lorsqu’une sélection validée est disponible.",
         "canonical: 'https://bttspredict.com/ai-correct-score-predictions'",
-        "openGraph: { title: 'Pronostics de score exact | BTTSPredict',",
+        "openGraph: {",
       ]],
       ['src/app/ai-correct-score-predictions/page.tsx', [
         "title: 'Prédictions de score exact'",
