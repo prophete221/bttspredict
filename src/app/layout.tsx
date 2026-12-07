@@ -65,7 +65,7 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://bttspredict.com/"),
   title: {
-    default: "BTTSPredict — Sélections BTTS et Over 2,5",
+    default: "BTTSPredict — Pronostics BTTS, Over 2,5 et Score exact",
     template: "%s | BTTSPredict",
   },
   description: "Pronostics BTTS et Over 2,5 sur des matchs internationaux. Sélections vérifiées, historique public et méthode documentée. 18+.",
