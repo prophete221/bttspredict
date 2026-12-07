@@ -53,7 +53,7 @@ export default function CompetitionIndexContent({ locale, initialFeed }: { local
               <Link key={competition.slug} href={localizedPath(`/competitions/${competition.slug}`, locale)} className="group min-w-0 rounded-2xl border p-4 sm:p-5 transition-colors hover:border-[#4A90FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A90FF]" style={{ borderColor: '#223041', background: 'linear-gradient(145deg,#141C25,#10161E)' }}>
                 <div className="flex items-start justify-between gap-3"><h2 className="min-w-0 break-words text-lg font-bold">{competition.displayName[locale]}</h2><ArrowUpRight size={17} className="shrink-0 text-[#5BA9FF]" aria-hidden="true" /></div>
                 <p className="mt-2 text-xs text-[#9DABBB]">{feed.status === 'ready' ? copy.count(feed.matches[competition.slug].length) : feed.status === 'loading' ? copy.loading : copy.error}</p>
-                <p className="mt-4 text-xs font-semibold text-[#7FB2FF]">{copy.open} <span aria-hidden="true">→</span></p>
+                <p className="mt-4 text-xs font-semibold text-[#7FB2FF]">{copy.open} </p>
               </Link>
             ))}
           </section>

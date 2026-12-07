@@ -113,10 +113,10 @@ export default function PromoLandingShell(p: PromoLandingProps) {
             {copyFailed && <p className="bp-promo__copy-error" role="alert">{L.copyFailed}</p>}
             <div className="bp-promo__actions">
               <a href={p.signupUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction(p.bookmakerId, 'signup_cta_click', `promo-hero-${p.lang}`)} data-cta={`promo-signup-${p.bookmakerId}`}>
-                <img src={p.logo} alt="" width={22} height={22} />{L.signup}<span aria-hidden="true">↗</span>
+                <img src={p.logo} alt="" width={22} height={22} />{L.signup}
               </a>
               <a href={p.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction(p.bookmakerId, 'download_click', `promo-apk-${p.lang}`)} data-cta={`promo-apk-${p.bookmakerId}`}>
-                <img src="/logos/google-play.svg" alt="" width={20} height={20} />{L.download}<span aria-hidden="true">↓</span>
+                <img src="/logos/google-play.svg" alt="" width={20} height={20} />{L.download}
               </a>
             </div>
             <PromoCodeFeedback lang={p.lang} bookmaker={p.bookmakerId} />
@@ -147,7 +147,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
         <PromoGuideContent bookmaker={p.bookmakerId} lang={p.lang} />
 
         {p.crossLinks.length > 0 && <nav className="bp-promo__other" aria-label={L.others}>
-          <h2>{L.others}</h2><div>{p.crossLinks.map(link => <a href={link.href} key={link.href}>{link.label}<span aria-hidden="true">→</span></a>)}</div>
+          <h2>{L.others}</h2><div>{p.crossLinks.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}</div>
         </nav>}
 
         <footer className="bp-promo__footer">

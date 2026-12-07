@@ -559,7 +559,7 @@ function MatchCard({ m, index, lang, results, nowTs }: {
       {matchHref && (
         <a className="hp-mc-open btx-cta" href={matchHref} data-cta={`mc-open-${index}`}>
           <span>{t.home2.mcOpen}</span>
-          <span aria-hidden="true">↗</span>
+          
         </a>
       )}
     </article>
