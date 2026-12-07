@@ -242,6 +242,7 @@ async function health(env) {
     telegramInviteMode: 'manual-approval-private-status',
     telegramEnabled: false,
     inviteSent: false,
+    cryptoCheckoutConfigured: ['VIP_WALLET_USDT_TRC20', 'VIP_WALLET_TRX', 'VIP_WALLET_BTC'].every(name => typeof env[name] === 'string' && env[name].length > 20),
     vipPublicationConfigured: publicationConfigured(env),
     vipPublicationTimezone: 'Africa/Dakar',
     vipPublicationTimes: VIP_PUBLICATION_TIMES,
