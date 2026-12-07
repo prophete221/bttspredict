@@ -748,7 +748,7 @@ export default function VipUnlockModal({
                 <button type="button" onClick={receipt ? () => onCloseRef.current() : goBack} className="vip-access-flow__secondary">{receipt ? copy.close : step === 1 ? copy.close : copy.back}</button>
                 {step === 4 && !receipt && isSubmitting && <span className="sr-only" role="status" aria-live="polite">{copy.submitting}</span>}
                 {step < 4 ? (
-                  <button type="button" disabled={!canContinue} onClick={next} className="vip-access-flow__primary" style={{ opacity: canContinue ? 1 : 0.48 }}>{copy.next} <span aria-hidden="true">→</span></button>
+                  <button type="button" disabled={!canContinue} onClick={next} className="vip-access-flow__primary" style={{ opacity: canContinue ? 1 : 0.48 }}>{copy.next} </button>
                 ) : receipt ? (
                   <span className="vip-access-flow__manual-label">{copy.waitTitle}</span>
                 ) : (
@@ -762,7 +762,7 @@ export default function VipUnlockModal({
                         <span>{copy.submitting}</span>
                       </span>
                     ) : copy.submit}
-                    <span aria-hidden="true">→</span>
+                    
                   </button>
                 )}
               </div>

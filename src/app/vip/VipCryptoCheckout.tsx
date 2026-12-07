@@ -71,6 +71,17 @@ const ASSETS: { id: Asset; label: keyof typeof COPY.fr; icon: string; color: str
   { id: 'DOGE', label: 'doge', icon: 'dogecoin', color: 'C2A633' },
 ]
 
+
+function ContactMark({ channel }: { channel: Channel }) {
+  return channel === 'telegram'
+    ? <svg className="vip-contact-mark vip-contact-mark--telegram" viewBox="0 0 24 24" role="img" aria-label="Telegram"><path fill="currentColor" d="M21.7 3.3 18.4 20c-.25 1.18-.9 1.47-1.82.92l-5.03-3.7-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.62-.2L5.64 13.6.68 12.05c-1.08-.34-1.1-1.08.23-1.6L20.3 2.9c.9-.33 1.68.22 1.4.4Z"/></svg>
+    : <svg className="vip-contact-mark vip-contact-mark--whatsapp" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="currentColor" d="M12.04 2a9.8 9.8 0 0 0-8.42 14.82L2.2 22l5.32-1.39A9.9 9.9 0 1 0 12.04 2Zm0 17.9a8.1 8.1 0 0 1-4.12-1.12l-.3-.18-3.16.83.84-3.08-.2-.32A8.1 8.1 0 1 1 12.04 19.9Zm4.45-6.07c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.3.98 2.46c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
+}
+function CryptoMark({ asset }: { asset: Asset }) {
+  const symbols: Record<Asset, string> = { USDT_TRC20: '₮', TRX: 'TRX', BTC: '₿', SOL: '◎', DOGE: 'Ð' }
+  return <span className={`vip-crypto-mark vip-crypto-mark--${asset.toLowerCase()}`} aria-hidden="true">{symbols[asset]}</span>
+}
+
 export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Locale; plan: Plan; onClose: () => void }) {
   const t = COPY[lang]
   const [asset, setAsset] = useState<Asset>('USDT_TRC20')
@@ -172,11 +183,11 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <strong>{t.delivery}</strong>
             <div className="vip-crypto-channels">
               <button type="button" className={channel === 'telegram' ? 'selected' : ''} aria-pressed={channel === 'telegram'} onClick={() => setChannel('telegram')}>
-                <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="" width="34" height="34" />
+                <ContactMark channel="telegram" />
                 <span>{t.telegram}</span>
               </button>
               <button type="button" className={channel === 'whatsapp' ? 'selected' : ''} aria-pressed={channel === 'whatsapp'} onClick={() => setChannel('whatsapp')}>
-                <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="34" height="34" />
+                <ContactMark channel="whatsapp" />
                 <span>{t.whatsapp}</span>
               </button>
             </div>
@@ -186,7 +197,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <strong>{t.asset}</strong>
             <div className="vip-crypto-assets" role="group" aria-label={t.asset}>
               {ASSETS.map(item => <button key={item.id} type="button" className={`vip-crypto-asset${asset === item.id ? ' selected' : ''}`} aria-pressed={asset === item.id} onClick={() => setAsset(item.id)}>
-                <img src={`https://cdn.simpleicons.org/${item.icon}/${item.color}`} alt="" width="25" height="25" /><span>{t[item.label]}</span>
+                <CryptoMark asset={item.id} /><span>{t[item.label]}</span>
               </button>)}
             </div>
             <button type="button" disabled={busy || !contactValid} onClick={createOrder}>{busy ? t.creating : t.create}</button>
@@ -204,34 +215,13 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             {order.status === 'awaiting_payment' && <button type="button" disabled={busy} onClick={confirmPayment}>{busy ? t.sending : t.sent}</button>}
             {order.status !== 'awaiting_payment' && <p className="vip-crypto-status" aria-live="polite">{statusText}</p>}
             {order.status === 'submitted' && <button type="button" disabled={busy} onClick={refreshOrder}>{busy ? t.sending : t.refresh}</button>}
-            {order.status === 'active' && order.contactChannel === 'telegram' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="" width="20" height="20" />{t.telegramJoin}</a>}
-            {order.status === 'active' && order.contactChannel === 'whatsapp' && order.whatsappChannelUrl && <a className="vip-crypto-invite" href={order.whatsappChannelUrl} target="_blank" rel="noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="20" height="20" />{t.whatsappJoin}</a>}
+            {order.status === 'active' && order.contactChannel === 'telegram' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer"><ContactMark channel="telegram" />{t.telegramJoin}</a>}
+            {order.status === 'active' && order.contactChannel === 'whatsapp' && order.whatsappChannelUrl && <a className="vip-crypto-invite" href={order.whatsappChannelUrl} target="_blank" rel="noreferrer"><ContactMark channel="whatsapp" />{t.whatsappJoin}</a>}
             {order.status === 'active' && order.paidUntil && <p>{t.expiry} : {new Date(order.paidUntil * 1000).toLocaleString(lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US')}</p>}
             {order.status === 'expired' || order.status === 'rejected' ? <button type="button" onClick={() => setOrder(null)}>{t.startAgain}</button> : null}
           </div>
         )}
         {error && <p className="vip-crypto-error" role="alert">{error}</p>}
-        <style jsx>{`
-          .vip-crypto-backdrop{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;isolation:isolate}
-          .vip-crypto-dialog{position:relative;align-self:center;justify-self:center;width:min(100%,560px);max-height:min(90dvh,820px);overflow:auto;background:#10151d;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;color:#f4f6fa;box-shadow:0 24px 80px #000}
-          .vip-crypto-close{position:absolute;right:14px;top:10px;background:transparent;border:0;color:#fff;font-size:28px;cursor:pointer}
-          .vip-crypto-dialog h2{font-size:1.55rem;font-weight:800;margin:12px 0 8px}.vip-crypto-dialog p{color:#b7c0ce;line-height:1.5}
-          .vip-crypto-form,.vip-crypto-order{display:grid;gap:14px;margin-top:18px}.vip-crypto-form label{display:grid;gap:7px;font-weight:700}
-          .vip-crypto-form input{width:100%;padding:12px;border-radius:10px;background:#080d14;color:#fff;border:1px solid #394454}
-          .vip-crypto-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-          .vip-crypto-channels button{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid #394454;border-radius:12px;background:#080d14;color:#fff;font-weight:800}
-          .vip-crypto-channels button.selected{border-color:#d7b75a;background:#282316;box-shadow:0 0 0 1px #d7b75a}
-          .vip-crypto-assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-          .vip-crypto-asset{display:flex;align-items:center;gap:9px;text-align:left;padding:11px;border:1px solid #394454;border-radius:11px;background:#080d14;color:#f4f6fa;font-size:.85rem}
-          .vip-crypto-asset.selected{border-color:#d7b75a;background:#282316;box-shadow:0 0 0 1px #d7b75a}
-          .vip-crypto-form>button,.vip-crypto-order>button{padding:13px;border:0;border-radius:10px;background:#d7b75a;color:#111;font-weight:800;cursor:pointer}
-          button:disabled{opacity:.5;cursor:not-allowed}.vip-crypto-warning{padding:12px;border-radius:10px;background:#3a2b16;color:#ffe0a0!important;font-size:.86rem}
-          .vip-crypto-address{display:flex;gap:8px;align-items:center;background:#080d14;border:1px solid #394454;padding:10px;border-radius:10px;overflow-wrap:anywhere}
-          .vip-crypto-address code{flex:1;overflow-wrap:anywhere;font-size:.8rem}.vip-crypto-address button{padding:8px;border:1px solid #566174;border-radius:8px;background:#202a38;color:white}
-          .vip-crypto-status{padding:12px;background:#18283a;border-radius:10px;color:#d9e8ff!important}.vip-crypto-invite{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:10px;background:#202a38;color:#fff;font-weight:800}
-          .vip-crypto-error{font-size:.85rem;color:#ff9b9b!important}
-          @media(max-width:480px){.vip-crypto-dialog{padding:22px 16px}.vip-crypto-address{align-items:stretch;flex-direction:column}}
-        `}</style>
       </section>
     </div>
   ), document.body)
