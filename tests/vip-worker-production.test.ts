@@ -20,7 +20,7 @@ function approvedRow() {
   const now = Math.floor(Date.now() / 1000)
   return {
     id: REQUEST_ID,
-    contact_channel: 'telegram',
+    contact_channel: 'telegram' as 'telegram' | 'whatsapp',
     status: 'approved_pending_telegram',
     created_at: new Date(now * 1000).toISOString(),
     reviewed_at: new Date(now * 1000).toISOString(),
