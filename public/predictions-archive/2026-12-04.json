@@ -23604,7 +23604,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-3",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "crdoba-vs-laspalma-2026-12-07",
@@ -23793,7 +23795,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "hibernia-vs-rangers-2026-12-07",
@@ -23982,7 +23986,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "sevilla-vs-mlaga-2026-12-07",
@@ -24179,7 +24185,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "6-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "fiorenti-vs-cagliari-2026-12-07",
@@ -24376,7 +24384,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-07T22:04:27.666Z"
     },
     {
       "id": "rodezave-vs-stadeder-2026-12-07",
@@ -24559,7 +24569,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-07T22:04:27.667Z"
     },
     {
       "id": "blackbur-vs-norwichc-2026-12-08",

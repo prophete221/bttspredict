@@ -47881,7 +47881,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-3",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "burgos-vs-cdiz-2026-12-07",
@@ -48077,7 +48079,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-3",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "crdoba-vs-laspalma-2026-12-07",
@@ -48266,7 +48270,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "hibernia-vs-rangers-2026-12-07",
@@ -48455,7 +48461,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "sevilla-vs-mlaga-2026-12-07",
@@ -48652,7 +48660,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "6-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "abha-vs-alkholoo-2026-12-07",
@@ -49234,7 +49244,9 @@
       "prediction": "Oui",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-07T22:04:27.666Z"
     },
     {
       "id": "fiorenti-vs-cagliari-2026-12-07",
@@ -49431,7 +49443,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-07T22:04:27.666Z"
     },
     {
       "id": "rodezave-vs-stadeder-2026-12-07",
@@ -49626,7 +49640,9 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-07T22:04:27.667Z"
     },
     {
       "id": "rodezave-vs-stadeder-2026-12-07",
@@ -49823,7 +49839,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-07T22:04:27.667Z"
     },
     {
       "id": "alverca-vs-moreiren-2026-12-07",
@@ -54825,7 +54843,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "hibernia-vs-rangers-2026-12-07",
@@ -55022,7 +55042,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-07T22:04:58.422Z"
     },
     {
       "id": "hellasve-vs-usavelli-2026-12-09",

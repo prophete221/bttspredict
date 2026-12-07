@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-07T16:25:33.786Z",
+  "generatedAt": "2026-12-07T22:09:42.891Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,47 +15,40 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 875,
-    "won": 664,
-    "lost": 211,
-    "pending": 104,
+    "total": 887,
+    "won": 672,
+    "lost": 215,
+    "pending": 93,
     "unverifiable": 412,
-    "archivedTotal": 1391,
-    "rate": 75.9,
+    "archivedTotal": 1392,
+    "rate": 75.8,
     "gold": {
-      "total": 700,
-      "won": 534,
-      "lost": 166,
-      "rate": 76.3
+      "total": 710,
+      "won": 541,
+      "lost": 169,
+      "rate": 76.2
     },
     "standard": {
-      "total": 175,
-      "won": 130,
-      "lost": 45,
-      "rate": 74.3
+      "total": 177,
+      "won": 131,
+      "lost": 46,
+      "rate": 74
     },
     "byType": {
       "btts": {
-        "total": 644,
-        "won": 493,
-        "lost": 151,
-        "rate": 76.6
+        "total": 650,
+        "won": 496,
+        "lost": 154,
+        "rate": 76.3
       },
       "over25": {
-        "total": 231,
-        "won": 171,
-        "lost": 60,
-        "rate": 74
+        "total": 237,
+        "won": 176,
+        "lost": 61,
+        "rate": 74.3
       }
     },
     "trend14": [
-      {
-        "date": "2026-11-23",
-        "total": 8,
-        "won": 4,
-        "lost": 4,
-        "rate": 50
-      },
       {
         "date": "2026-11-24",
         "total": 15,
@@ -146,6 +139,13 @@
         "won": 31,
         "lost": 0,
         "rate": 100
+      },
+      {
+        "date": "2026-12-07",
+        "total": 12,
+        "won": 8,
+        "lost": 4,
+        "rate": 66.7
       }
     ],
     "period": {
@@ -155,6 +155,161 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-07",
+      "match": "Burgos vs Cádiz",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "4-3",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Burgos vs Cádiz",
+      "league": "LaLiga 2",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "4-3",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Córdoba vs Las Palmas",
+      "league": "LaLiga 2",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Córdoba vs Las Palmas",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.52,
+      "status": "LOST",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Hibernian vs Rangers",
+      "league": "Scottish Premiership",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Hibernian vs Rangers",
+      "league": "Scottish Premiership",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.52,
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Sevilla vs Málaga",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "6-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Sevilla vs Málaga",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.55,
+      "status": "LOST",
+      "finalScore": "6-1",
+      "verifiedAt": "2026-12-07T22:04:58.422Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Rodez Aveyron vs Stade de Reims",
+      "league": "Ligue 2",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.62,
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-07T22:04:27.667Z",
+      "source": "ESPN public"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Rodez Aveyron vs Stade de Reims",
+      "league": "Ligue 2",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.52,
+      "status": "WON",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-07T22:04:27.667Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Fiorentina vs Cagliari",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-07T22:04:27.666Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Fiorentina vs Cagliari",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.55,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-07T22:04:27.666Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-06",
       "match": "FC Famalicao vs Académico de Viseu",
