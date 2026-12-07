@@ -28,11 +28,12 @@ describe('affiliate link consolidation', () => {
     expect(widget).not.toContain('BookmakerCardLinks')
   })
 
-  it('shows a partner logo on each active VIP modal signup button', () => {
-    const modal = source('src/components/bttsbet/VipLevelModal.tsx')
-    expect(modal).toContain('src="/logos/1xbet-logo.png"')
-    expect(modal).toContain('src="/logos/linebet-logo.jpg"')
-    expect(modal).toContain('src="/logos/888starz-logo.jpg"')
+  it('uses the current Telegram-reviewed VIP application flow for bookmaker selection', () => {
+    const modal = source('src/app/vip/VipJourneyModal.tsx')
+    expect(modal).toContain('BOOKMAKERS.map')
+    expect(modal).toContain('item.logoFull')
+    expect(modal).toContain('telegramUsername')
+    expect(modal).not.toContain('wa.me/')
   })
 
   it('shows both the partner logo and Google Play icon in APK CTAs', () => {

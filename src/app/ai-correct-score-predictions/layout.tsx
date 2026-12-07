@@ -4,8 +4,8 @@ import type { Metadata } from 'next'
 // héritait du canonical racine (deindexation) alors qu'elle figure au sitemap.
 // Ce layout fournit les metadata complètes ; canonical self-contenu.
 export const metadata: Metadata = {
-  title: 'Pronostics de score exact par IA | BTTSPredict',
-  description: 'Les scores exacts ne sont publiés que si une sélection passe les contrôles de validation. Aucun calcul local ou modèle de Poisson n’est utilisé pour inventer des pronostics. 18+.',
+  title: 'Pronostics de score exact | BTTSPredict',
+  description: 'Les scores exacts sont affichés uniquement lorsqu’une sélection validée est disponible. Aucune sélection de score exact n’est actuellement publiée. 18+.',
   alternates: {
     canonical: 'https://bttspredict.com/ai-correct-score-predictions',
     languages: {
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Pronostics de score exact par IA | BTTSPredict',
-    description: 'Les scores exacts ne sont publiés que si une sélection passe les contrôles de validation. Aucun calcul local ou modèle de Poisson n’est utilisé pour inventer des pronostics. 18+.',
+    title: 'Pronostics de score exact | BTTSPredict',
+    description: 'Les scores exacts sont affichés uniquement lorsqu’une sélection validée est disponible. Aucune sélection de score exact n’est actuellement publiée. 18+.',
     url: 'https://bttspredict.com/ai-correct-score-predictions',
     type: 'article',
   },

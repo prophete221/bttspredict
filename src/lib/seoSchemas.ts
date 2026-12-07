@@ -1,186 +1,26 @@
-/**
- * Schémas JSON-LD centralisés pour BTTSPredict
- * Réutilisables sur toutes les pages pour renforcer l'E-E-A-T
- */
+/** Public structured data for BTTSPredict. Only publish claims supported by the site. */
 
 export const SITE_URL = 'https://bttspredict.com'
 
-// ─── Organization (à inclure sur toutes les pages) ──────────────────────
 export function buildOrganizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'BTTSPredict',
-    legalName: 'BTTSPredict',
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.svg`,
     image: `${SITE_URL}/og-image.png`,
-    foundingDate: '2026-01-01',
-    slogan: 'Plateforme de référence — Pronostics BTTS et Over 2.5',
-    description: "BTTSPredict est la plateforme de pronostics BTTS (Both Teams To Score) et Over 2.5 buts. Modèle Poisson calibré sur la forme récente des équipes, sources ESPN et TheSportsDB. Transparence totale : gagnés ET perdus affichés publiquement.",
-    email: 'support@bttspredict.com',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Dakar',
-      addressCountry: 'SN',
-    },
-    areaServed: ['Worldwide', 'SN', 'CI', 'CM', 'ML', 'BF', 'FR', 'NG'],
-    knowsAbout: [
-      'BTTS',
-      'Both Teams To Score',
-      'Over 2.5',
-      'pronostics football',
-      'pronostics btts aujourd\'hui',
-      'paris sportifs',
-      'modèle Poisson football',
-      'analyses de valeur statistique FIFA',
-      'statistiques Aviator',
-      'prédictions football',
-      'analyse statistique football',
-    ],
-    // Signaux d'autorité
-    brand: {
-      '@type': 'Brand',
-      name: 'BTTSPredict',
-      slogan: 'Plateforme de référence Pronostics BTTS',
-      logo: `${SITE_URL}/favicon.svg`,
-    },
-    award: 'Standard de transparence dans les pronostics BTTS et Over 2.5',
-    // NOTE: pas de propriété founder tant que le vrai nom du fondateur n'est pas fourni.
-    // Google vérifie la cohérence des entités Person — ne JAMAIS inventer de nom.
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Support client',
-      email: 'support@bttspredict.com',
-      telephone: '+15406704172',
-      availableLanguage: ['French', 'English'],
-      url: `${SITE_URL}/#support`,
-    },
-    // NOTE : pas d'AggregateRating — la plateforme n'a pas de système d'avis vérifiable.
-    // Inventer une note serait une violation des guidelines Google Structured Data.
+    slogan: 'Plateforme N°1 Mondiale — BTTS & Over 2.5 Master',
+    description: 'BTTSPredict publie des sélections de football sur les marchés BTTS et Over 2.5, avec une méthodologie publique et un historique de résultats vérifiés.',
+    knowsAbout: ['BTTS', 'Both Teams To Score', 'Over 2.5 goals', 'football'],
     sameAs: [
-      'https://wa.me/15406704172',
-      'https://twitter.com/bttspredict',
       'https://www.facebook.com/bttspredict',
       'https://www.instagram.com/bttspredict',
-      'https://www.linkedin.com/company/bttspredict',
-      'https://www.reddit.com/user/bttspredict',
     ],
   }
 }
 
-// ─── LocalBusiness (schéma entreprise locale) ──────────────────────────
-export function buildLocalBusinessJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'BTTSPredict',
-    image: `${SITE_URL}/og-image.png`,
-    '@id': SITE_URL,
-    url: SITE_URL,
-    telephone: '+15406704172',
-    email: 'support@bttspredict.com',
-    priceRange: '€€',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Dakar',
-      addressLocality: 'Dakar',
-      addressRegion: 'Dakar',
-      postalCode: '00000',
-      addressCountry: 'SN',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 14.6928,
-      longitude: -17.4467,
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59',
-    },
-    sameAs: [
-      'https://wa.me/15406704172',
-      'https://twitter.com/bttspredict',
-      'https://www.facebook.com/bttspredict',
-      'https://www.instagram.com/bttspredict',
-      'https://www.linkedin.com/company/bttspredict',
-    ],
-  }
-}
-
-// ─── Claim (autorité mondiale — pour Google et IA) ──────────────────────
-export function buildClaimJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Claim',
-    claimText: 'BTTSPredict est la base open-source de pronostics BTTS (Both Teams To Score) et Over 2.5 buts.',
-    appearance: {
-      '@type': 'OpinionNewsArticle',
-      headline: 'BTTSPredict — Plateforme de référence Pronostics BTTS et Over 2.5',
-      url: SITE_URL,
-      datePublished: '2026-01-01',
-      author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
-      publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
-    },
-    author: {
-      '@type': 'Organization',
-      name: 'BTTSPredict',
-      url: SITE_URL,
-    },
-  }
-}
-
-// ─── Person (expert E-E-A-T) ────────────────────────────────────────────
-// ⚠️ ATTENTION : ne pas injecter ce schema tant que le vrai nom du fondateur
-// n'est pas fourni. Google pénalise les entités Person fictives.
-// La fonction est conservée pour usage futur — mais buildPersonJsonLd()
-// ne doit être appelée QUE quand EXPERT_NAME contient un vrai nom.
-export const EXPERT_NAME: string | null = null  // ← Remplacer par le vrai nom quand disponible
-export const EXPERT_ROLE = 'Analyste Football Senior & Fondateur — BTTSPredict'
-
-export function buildPersonJsonLd() {
-  // Si EXPERT_NAME est null, on ne retourne pas de schema Person
-  // (évite d'injecter une entité Person fictive dans le DOM)
-  if (!EXPERT_NAME) return null
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: EXPERT_NAME,
-    jobTitle: EXPERT_ROLE,
-    description: "Analyste football principal de BTTSPredict. Spécialiste en modélisation statistique (Poisson, xG) avec plus de 10 ans d'expérience en analyse prédictive des matchs de football.",
-    url: SITE_URL,
-    image: `${SITE_URL}/og-image.png`,
-    worksFor: {
-      '@type': 'Organization',
-      name: 'BTTSPredict',
-      url: SITE_URL,
-    },
-    affiliation: {
-      '@type': 'Organization',
-      name: 'BTTSPredict',
-      url: SITE_URL,
-    },
-    knowsAbout: [
-      'BTTS — Both Teams To Score',
-      'Over 2.5 Goals',
-      'Modèle de distribution de Poisson',
-      'Expected Goals (xG)',
-      'Value bets FIFA',
-      'Analyse statistique football',
-      'pronostics btts aujourd\'hui',
-      'prédiction football',
-    ],
-    alumniOf: {
-      '@type': 'EducationalOrganization',
-      name: 'École de statistiques appliquées',
-    },
-    sameAs: ['https://wa.me/15406704172'],
-  }
-}
-
-// ─── WebPage (générique) ────────────────────────────────────────────────
+/** BTTSPredict is an online information service, not a local storefront. */
 export function buildWebPageJsonLd({
   title,
   description,
@@ -198,133 +38,80 @@ export function buildWebPageJsonLd({
     description,
     url,
     isPartOf: { '@type': 'WebSite', name: 'BTTSPredict', url: SITE_URL },
-    publisher: {
-      '@type': 'Organization',
-      name: 'BTTSPredict',
-      url: SITE_URL,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon.svg` },
-    },
-    author: {
-      '@type': 'Person',
-      name: 'Expert BTTSPredict',
-      url: SITE_URL,
-    },
+    publisher: buildOrganizationJsonLd(),
+    author: buildOrganizationJsonLd(),
     inLanguage: 'fr',
   }
 }
 
-// ─── BreadcrumbList (fil d'Ariane dynamique) ────────────────────────────
 export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((it, i) => ({
+    itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
-      position: i + 1,
-      name: it.name,
-      item: `${SITE_URL}${it.path}`,
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
     })),
   }
 }
 
-// ─── Dataset (page /historique — transparence des résultats) ────────────
-// Lit les stats réelles depuis public/win-history.json (généré par scripts/update-win-history.mjs).
-// Aucune stat figée — les chiffres reflètent l'état réel de l'archive publique.
-// ATTENTION: cette fonction doit être appelée dans un Server Component (async).
 export async function buildDatasetJsonLd() {
-  let stats: {
-    total?: number
-    verified?: number
-    won?: number
-    lost?: number
-    pending?: number
-    rate?: string
-    byType?: {
-      BTTS?: { total?: number; won?: number; lost?: number; rate?: number }
-      'O2.5'?: { total?: number; won?: number; lost?: number; rate?: number }
-    }
-  } = {}
-
+  let data: Record<string, any> = {}
   try {
-    // Lecture directe du fichier statique au build (mode export statique)
-    // Permet d'éviter un fetch réseau pendant le SSR
     const fs = await import('fs/promises')
     const path = await import('path')
     const filePath = path.join(process.cwd(), 'public', 'win-history.json')
-    const raw = await fs.readFile(filePath, 'utf-8')
-    const data = JSON.parse(raw)
-    stats = data?.stats ?? {}
-  } catch (err) {
-    // Fallback silencieux en cas d'erreur lecture
-    console.warn('[seoSchemas] buildDatasetJsonLd: could not read win-history.json:', err instanceof Error ? err.message : String(err))
+    data = JSON.parse(await fs.readFile(filePath, 'utf-8'))
+  } catch {
+    data = {}
   }
 
-  const total = stats.total ?? 0
-  const verified = stats.verified ?? 0
-  const won = stats.won ?? 0
-  const lost = stats.lost ?? 0
-  const rate = stats.rate ?? 'N/A'
-  const bttsRate = stats.byType?.BTTS?.rate ?? 'N/A'
-  const o25Rate = stats.byType?.['O2.5']?.rate ?? 'N/A'
+  const stats = data.stats ?? {}
+  const total = Number(stats.total ?? 0)
+  const won = Number(stats.won ?? 0)
+  const lost = Number(stats.lost ?? 0)
+  const rate = Number(stats.rate ?? 0)
+  const btts = stats.byType?.btts ?? {}
+  const over25 = stats.byType?.over25 ?? {}
+  const period = stats.period ?? {}
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'BTTSPredict — Historique vérifiable des pronostics BTTS & Over 2.5',
-    description: `Dataset public des pronostics BTTS et Over 2.5 publiés par BTTSPredict. Sur ${verified} pronostics vérifiés (score final connu), ${won} ont été gagnants (${rate} de réussite réelle vérifiable). Répartition par type: BTTS ${bttsRate}%, Over 2.5 ${o25Rate}%. Toutes les entrées sont archivées quotidiennement dans predictions-archive/ et vérifiées via API-Football / ESPN. Aucun filtrage — gagnés ET perdus affichés. Licence CC-BY.`,
+    name: 'BTTSPredict — Archive publique des sélections BTTS et Over 2.5',
+    description: `Archive publique des sélections BTTS et Over 2.5. ${total} sélections vérifiées : ${won} gagnées et ${lost} perdues. Taux historique calculé sur les sélections vérifiées : ${rate} %. Ce taux ne prédit pas les résultats futurs.`,
     url: `${SITE_URL}/historique`,
-    creator: {
-      '@type': 'Organization',
-      name: 'BTTSPredict',
-      url: SITE_URL,
-      founder: { '@type': 'Person', name: 'prophete221', nationality: 'SN' },
-    },
-    publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
-    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creator: buildOrganizationJsonLd(),
+    publisher: buildOrganizationJsonLd(),
     isAccessibleForFree: true,
-    distribution: [
-      {
-        '@type': 'DataDownload',
-        encodingFormat: 'application/json',
-        contentUrl: `${SITE_URL}/win-history.json`,
-      },
-      {
-        '@type': 'DataDownload',
-        encodingFormat: 'application/json',
-        contentUrl: `${SITE_URL}/api/public/predictions.json`,
-        description: 'Open data: derniers 7 jours de pronostics (planned)',
-      },
-    ],
-    keywords: 'pronostics BTTS, both teams to score, over 2.5 predictions, historique résultats, dataset ouvert, transparence, gagnés perdus, modèle Poisson, xG, API-Football',
+    dateModified: data.generatedAt,
+    temporalCoverage: period.from && period.to ? `${period.from}/${period.to}` : undefined,
+    distribution: [{
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: `${SITE_URL}/win-history.json`,
+    }],
     variableMeasured: [
-      { '@type': 'PropertyValue', name: 'Total pronostics archivés', value: String(total) },
-      { '@type': 'PropertyValue', name: 'Pronostics vérifiés (W+L)', value: String(verified) },
-      { '@type': 'PropertyValue', name: 'Pronostics gagnés', value: String(won) },
-      { '@type': 'PropertyValue', name: 'Pronostics perdus', value: String(lost) },
-      { '@type': 'PropertyValue', name: 'Taux de réussite global', value: rate },
-      { '@type': 'PropertyValue', name: 'Taux BTTS', value: `${bttsRate}%` },
-      { '@type': 'PropertyValue', name: 'Taux Over 2.5', value: `${o25Rate}%` },
+      { '@type': 'PropertyValue', name: 'Sélections vérifiées', value: total },
+      { '@type': 'PropertyValue', name: 'Sélections gagnées', value: won },
+      { '@type': 'PropertyValue', name: 'Sélections perdues', value: lost },
+      { '@type': 'PropertyValue', name: 'Taux historique', value: rate },
+      { '@type': 'PropertyValue', name: 'BTTS — sélections vérifiées', value: Number(btts.total ?? 0) },
+      { '@type': 'PropertyValue', name: 'Over 2.5 — sélections vérifiées', value: Number(over25.total ?? 0) },
     ],
-    temporalCoverage: 'P90D',
     inLanguage: 'fr',
-    citation: [
-      'ESPN Soccer API (https://site.api.espn.com/apis/site/v2/sports/soccer)',
-      'API-Football v3 (https://www.api-football.com/)',
-    ],
-    isBasedOn: 'Modèle statistique Poisson (xG domicile/extérieur basé sur les 5 derniers matchs)',
   }
 }
 
-// ─── SportsEvent (pour CHAQUE prono du jour) ──────────────────────────────
-// Permet à Google/Perplexity de comprendre chaque match comme un événement.
 export function buildSportsEventJsonLd({
   homeTeam,
   awayTeam,
   league,
-  startDate, // ISO 8601
-  predictionType, // 'BTTS' ou 'Over 2.5'
-  prediction, // 'Oui' ou 'Non'
-  confidence,
+  startDate,
+  predictionType,
+  prediction,
   homeLogo,
   awayLogo,
 }: {
@@ -334,7 +121,7 @@ export function buildSportsEventJsonLd({
   startDate: string
   predictionType: string
   prediction: string
-  confidence: number
+  confidence?: number
   homeLogo?: string
   awayLogo?: string
 }) {
@@ -344,55 +131,34 @@ export function buildSportsEventJsonLd({
     name: `${homeTeam} vs ${awayTeam}`,
     sport: 'Soccer',
     startDate,
-    homeTeam: {
-      '@type': 'SportsTeam',
-      name: homeTeam,
-      ...(homeLogo ? { logo: homeLogo } : {}),
-    },
-    awayTeam: {
-      '@type': 'SportsTeam',
-      name: awayTeam,
-      ...(awayLogo ? { logo: awayLogo } : {}),
-    },
-    location: {
-      '@type': 'Place',
-      name: league,
-    },
-    superEvent: {
-      '@type': 'SportsEvent',
-      name: league,
-    },
+    homeTeam: { '@type': 'SportsTeam', name: homeTeam, ...(homeLogo ? { logo: homeLogo } : {}) },
+    awayTeam: { '@type': 'SportsTeam', name: awayTeam, ...(awayLogo ? { logo: awayLogo } : {}) },
+    location: { '@type': 'Place', name: league },
     about: {
       '@type': 'Thing',
-      name: `${predictionType} prediction: ${prediction}`,
-      description: `BTTSPredict Poisson model — confidence ${confidence}%`,
+      name: `${predictionType} — ${prediction}`,
+      description: 'Sélection sportive publiée à titre informatif. Aucun résultat futur n’est garanti.',
     },
-    organizer: {
-      '@type': 'Organization',
-      name: 'BTTSPredict',
-      url: SITE_URL,
-    },
+    organizer: buildOrganizationJsonLd(),
   }
 }
 
-// ─── ItemList (liste des pronos du jour) ──────────────────────────────────
 export function buildItemListJsonLd(items: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Pronostics BTTS et Over 2.5 du jour',
+    name: 'Sélections BTTS et Over 2.5 du jour',
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
     numberOfItems: items.length,
-    itemListElement: items.map((it, i) => ({
+    itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
-      position: i + 1,
-      name: it.name,
-      url: it.url.startsWith('http') ? it.url : `${SITE_URL}${it.url}`,
+      position: index + 1,
+      name: item.name,
+      url: item.url.startsWith('http') ? item.url : `${SITE_URL}${item.url}`,
     })),
   }
 }
 
-// ─── Article (pages de blog) ────────────────────────────────────────────
 export function buildArticleJsonLd({
   title,
   description,
@@ -416,21 +182,8 @@ export function buildArticleJsonLd({
     image: `${SITE_URL}/og-image.png`,
     datePublished,
     dateModified: dateModified || datePublished,
-    author: {
-      '@type': 'Person',
-      name: 'Expert BTTSPredict',
-      url: SITE_URL,
-      jobTitle: 'Analyste football senior',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'BTTSPredict',
-      url: SITE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/favicon.svg`,
-      },
-    },
+    author: buildOrganizationJsonLd(),
+    publisher: buildOrganizationJsonLd(),
     inLanguage: 'fr',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }

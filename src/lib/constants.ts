@@ -7,8 +7,8 @@ export const SITE = {
   url: 'https://bttspredict.com',
   tagline: 'Sélections football BTTS & Over 2,5 vérifiées, avec historique public consultable',
   promoCode: 'VISION221',
-  accuracy: 'Calculé en temps réel depuis l\'archive publique',
-  vipAccuracy: 'Calculé en temps réel depuis l\'archive publique',
+  accuracy: 'Voir /historique',
+  vipAccuracy: 'Voir /historique',
   historyRate: 'Voir /historique',
   last30Rate: 'Voir /historique',
 }
@@ -35,12 +35,14 @@ export const AFFILIATE = {
   rel: 'sponsored nofollow',
 }
 
-// L’accès VIP reste verrouillé jusqu’à une confirmation manuelle du propriétaire.
+// Offre publique actuelle : essai sur demande, validation manuelle, paiement payant non ouvert.
 export const VIP_POLICY = {
   partners: ['1xbet', 'linebet', 'melbet', '888starz'],
-  access: 'locked',
-  approval: 'manual-owner-confirmation',
-  publicData: 'none',
+  access: '72-hour-trial-request',
+  approval: 'manual-review',
+  trialDurationHours: 72,
+  paidCheckout: 'not-available',
+  publicData: 'request-status-only',
 } as const
 
 // Ordre de priorité des partenaires : 1xbet et Linebet d'abord (affiliation
@@ -90,22 +92,23 @@ export const HERO_STATS = [
 ]
 
 export const FAQ_ITEMS = [
-  { q: "Qu'est-ce que le BTTS ?", a: `BTTS signifie "Both Teams To Score" (les deux équipes marquent) : chaque équipe inscrit au moins un but. Sur BTTSPredict, un pick BTTS public n'est affiché que s'il fait partie des sélections publiques et passe les contrôles de validation; aucun résultat futur n'est garanti.` },
-  { q: "Comment fonctionne l'analyse de BTTSPredict ?", a: 'Les sélections publiques BTTS et Over 2,5 sont publiées après avoir passé les contrôles de validation; le site ne les recalcule pas avec Poisson ou une heuristique locale. Les résultats historiques sont consultables dans l’archive publique; les performances passées ne garantissent pas les résultats futurs.' },
+  { q: "Qu'est-ce que le BTTS ?", a: 'BTTS signifie "Both Teams To Score" : chaque équipe doit marquer au moins un but. Le marché Over 2.5 correspond à au moins trois buts dans le match.' },
+  { q: "Comment fonctionne l'analyse de BTTSPredict ?", a: 'Les sélections publiques BTTS et Over 2.5 proviennent du flux de publication validé. Les données de forme, de calendrier et de statistiques servent de contexte ; elles ne créent pas un pronostic lorsqu’aucun pick valide n’est disponible. La méthode complète et ses limites sont publiées sur la page Méthodologie.' },
   { q: 'Où consulter les informations promotionnelles des partenaires ?', a: 'Les informations et éventuelles conditions promotionnelles figurent sur les guides dédiés à chaque partenaire. Vérifiez toujours les conditions affichées par l’opérateur avant toute inscription ou dépôt.' },
-  { q: 'Les pronostics gratuits sont-ils fiables ?', a: 'Les pronostics affichés sont publiés uniquement après les contrôles de validation. Leur disponibilité varie selon les matchs et les marchés; aucun résultat futur n’est garanti. Consultez l’historique pour les résultats archivés.' },
-  { q: 'Quels championnats sont couverts ?', a: 'Onze compétitions sont configurées pour les pages dédiées. Le flux public n’est pas un calendrier exhaustif et les matchs disponibles varient; seuls les picks validés sont affichés.' },
-  { q: 'Comment utiliser les pronostics BTTSPredict ?', a: "Nos pronostics sont des outils d'aide à la décision, pas des garanties de gain. Pour les utiliser au mieux, consultez nos pronostics gratuits chaque jour, vérifiez l'indice de confiance associé, et croisez avec votre propre analyse. Nous vous recommandons de toujours respecter votre gestion de bankroll et de ne jamais miser plus que ce que vous pouvez vous permettre de perdre. Les résultats passés ne garantissent pas les résultats futurs." },
-  { q: 'Peut-on prédire Aviator ou une faille de cotes FIFA ?', a: "Non. Aviator est un jeu 100% aléatoire basé sur un générateur certifié 'provably fair' — aucun outil au monde ne peut prédire le multiplicateur d'un round futur. Nos statistiques Aviator permettent d'observer l'historique des rounds et les tendances passées, mais ne constituent en aucun cas des prédictions. Concernant les 'Analyses de valeur FIFA (expérimental)', il s'agit d'estimations statistiques comparant les cotes des bookmakers à nos probabilités calculées — ce sont des outils d'analyse, pas des garanties de gain. Tout pari comporte un risque de perte." },
+  { q: 'Les pronostics gratuits garantissent-ils un résultat ?', a: 'Non. Les sélections et les taux historiques sont informatifs. Les résultats vérifiés sont consultables dans l’archive publique ; aucune sélection ne garantit un résultat futur.' },
+  { q: 'Quels marchés sont suivis dans les statistiques publiques ?', a: 'L’archive publique et ses statistiques suivent les marchés BTTS et Over 2.5. La page dédiée au score exact indique actuellement qu’aucune sélection de score exact n’est validée dans le flux public ; ce marché n’entre pas dans les totaux de l’archive.' },
+  { q: 'Quelles compétitions sont couvertes ?', a: 'Onze compétitions sont configurées avec des pages dédiées. Les calendriers publiés ne sont pas exhaustifs et les sélections ne sont affichées que lorsqu’un pick valide existe dans le flux public.' },
+  { q: 'BTTSPredict prend-il des paris ou des dépôts bookmaker ?', a: 'Non. BTTSPredict ne prend pas de paris sportifs et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement des abonnements VIP n’est pas encore ouvert.' },
+  { q: 'Comment demander l’accès VIP ?', a: 'La page VIP présente un essai gratuit de 72 heures soumis à validation manuelle, ainsi que les formules Gold et Diamond+. Le paiement des abonnements payants n’est pas encore disponible ; aucun paiement ne doit être envoyé avant l’ouverture officielle du parcours.' },
 ]
 
 export const HOME_FAQ_ITEMS = [FAQ_ITEMS[0], FAQ_ITEMS[1], FAQ_ITEMS[3], FAQ_ITEMS[2]]
 
-export const VIP_DESCRIPTION = 'Accès VIP verrouillé jusqu’à confirmation manuelle du propriétaire.'
+export const VIP_DESCRIPTION = 'Essai gratuit de 72 heures sur demande, soumis à validation manuelle. Le paiement des abonnements payants n’est pas encore ouvert.'
 export const LONASE = { name: 'LONASE', description: 'Loterie Nationale du Sénégal' }
 
 export const LEGAL = {
-  disclaimer: "Les paris sportifs comportent des risques financiers. Ne misez jamais plus que ce que vous pouvez vous permettre de perdre. Les picks publics passent des contrôles de validation avant publication. Les données historiques affichées distinguent les picks enregistrés des résultats source sans sélection; les performances passées ne garantissent aucun résultat futur. BTTSPredict fournit des informations et des liens d’affiliation; ce site ne permet pas de placer un pari. Jouez de manière responsable (18+).",
+  disclaimer: "Les paris sportifs comportent des risques financiers. Ne misez jamais plus que ce que vous pouvez vous permettre de perdre. Les picks publics passent des contrôles de validation avant publication. Les données historiques affichées distinguent les picks enregistrés des résultats source sans sélection; les performances passées ne garantissent aucun résultat futur. BTTSPredict fournit des informations et des liens d’affiliation; ce site ne permet pas de placer un pari et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement des abonnements VIP n’est pas encore ouvert. Jouez de manière responsable (18+).",
   responsible: "Si vous ou un proche êtes affecté par les jeux d’argent, contactez un service d’aide qualifié disponible dans votre région. Les ressources et numéros d’assistance varient selon le pays.",
   copyright: `© ${new Date().getFullYear()} BTTSPredict. Tous droits réservés.`,
   links: [

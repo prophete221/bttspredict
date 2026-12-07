@@ -23,7 +23,8 @@ function approvedRow() {
     status: 'approved_pending_telegram',
     created_at: new Date(now * 1000).toISOString(),
     reviewed_at: new Date(now * 1000).toISOString(),
-    expires_at: now + 86_400,
+    expires_at: now + 7 * 86_400,
+    trial_expires_at: now + 72 * 60 * 60,
     telegram_invite_link: null as string | null,
     telegram_invite_expires_at: null as number | null,
   }
@@ -39,7 +40,7 @@ function createStatusDb(initialRow: ReturnType<typeof approvedRow>, receipt: str
         bind(...values: unknown[]) {
           return {
             async first() {
-              if (!sql.includes('SELECT id, status, created_at, reviewed_at, expires_at, telegram_invite_link')) {
+              if (!sql.includes('SELECT id, status, created_at, reviewed_at, expires_at, trial_expires_at')) {
                 throw new Error(`Unexpected mock query: ${sql}`)
               }
               const [requestId, receiptHash, now] = values
@@ -82,10 +83,10 @@ function createApprovalDb() {
                 const [hash] = values
                 return hash === tokenHash(ADMIN_TOKEN) ? { token_hash: hash, expires_at: Math.floor(Date.now() / 1000) + 3600 } : null
               }
-              if (sql.includes('SELECT status, expires_at FROM vip_requests')) {
+              if (sql.includes('SELECT status, expires_at, trial_expires_at FROM vip_requests')) {
                 const [requestId, now] = values
                 return requestId === REQUEST_ID && row.expires_at > Number(now)
-                  ? { status: row.status, expires_at: row.expires_at }
+                  ? { status: row.status, expires_at: row.expires_at, trial_expires_at: row.trial_expires_at }
                   : null
               }
               throw new Error(`Unexpected mock query: ${sql}`)
@@ -93,10 +94,11 @@ function createApprovalDb() {
             async run() {
               if (!sql.includes("SET status = 'approved_pending_telegram'")) throw new Error(`Unexpected mock update: ${sql}`)
               updates.push(values)
-              const [reviewedAt, link, expiry, requestId] = values
+              const [reviewedAt, trialExpiry, link, expiry, requestId] = values
               if (requestId !== REQUEST_ID || row.status !== 'pending_review') return { meta: { changes: 0 } }
               row.status = 'approved_pending_telegram'
               row.reviewed_at = String(reviewedAt)
+              row.trial_expires_at = Number(trialExpiry)
               row.telegram_invite_link = String(link)
               row.telegram_invite_expires_at = Number(expiry)
               return { meta: { changes: 1 } }
@@ -221,6 +223,7 @@ describe('VIP production Worker domain and private Telegram flow', () => {
       expect(body.chat_id).toBe(CHANNEL_ID)
       expect(body.member_limit).toBe(1)
       expect(typeof body.expire_date).toBe('number')
+      expect(body.expire_date).toBe(mockDb.row.trial_expires_at)
       return new Response(JSON.stringify({ ok: true, result: { invite_link: INVITE_LINK } }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
@@ -238,6 +241,8 @@ describe('VIP production Worker domain and private Telegram flow', () => {
       status: 'approved_pending_telegram',
       inviteReady: true,
       inviteLink: INVITE_LINK,
+      trialExpiresAt: mockDb.row.trial_expires_at,
+      trialExpired: false,
       telegramInviteMode: 'manual-approval-private-status',
       telegramEnabled: false,
       inviteSent: false,
@@ -251,6 +256,29 @@ describe('VIP production Worker domain and private Telegram flow', () => {
     expect((await refreshed.json()).inviteLink).toBe(INVITE_LINK)
     expect(mockDb.updates).toHaveLength(1)
     expect(telegramFetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not renew or expose an invitation after the fixed 72-hour trial has expired', async () => {
+    const expired = approvedRow()
+    expired.trial_expires_at = Math.floor(Date.now() / 1000) - 1
+    expired.telegram_invite_link = INVITE_LINK
+    expired.telegram_invite_expires_at = expired.trial_expires_at
+    const mockDb = createStatusDb(expired, RECEIPT_TOKEN)
+    const telegramFetch = vi.fn()
+    vi.stubGlobal('fetch', telegramFetch)
+
+    const response = await worker.fetch(statusRequest(RECEIPT_TOKEN), envFor(mockDb.DB) as never)
+    const result = await response.json()
+    expect(response.status).toBe(200)
+    expect(result).toMatchObject({
+      inviteReady: false,
+      trialExpired: true,
+      inviteLink: null,
+      inviteExpiresAt: null,
+    })
+    expect(result.trialExpiresAt).toBe(expired.trial_expires_at)
+    expect(mockDb.updates).toHaveLength(0)
+    expect(telegramFetch).not.toHaveBeenCalled()
   })
 
   it('does not create or reveal an invite while a request is pending', async () => {
@@ -307,6 +335,9 @@ describe('VIP production Worker domain and private Telegram flow', () => {
     expect(JSON.stringify(result)).not.toContain(INVITE_LINK)
     expect(mockDb.row.status).toBe('approved_pending_telegram')
     expect(mockDb.row.telegram_invite_link).toBe(INVITE_LINK)
+    const remainingTrialSeconds = Number(mockDb.row.trial_expires_at) - Math.floor(Date.now() / 1000)
+    expect(remainingTrialSeconds).toBeGreaterThan(259_190)
+    expect(remainingTrialSeconds).toBeLessThanOrEqual(259_200)
     expect(mockDb.updates).toHaveLength(1)
     expect(telegramFetch).toHaveBeenCalledTimes(1)
   })

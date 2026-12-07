@@ -32,7 +32,9 @@ describe('homepage SEO structure and market styling', () => {
   })
 
   it('preserves structured SEO fields and does not attach an unverified Linebet bonus to the home link', () => {
-    expect(homepage).toContain("datePublished: '2026-01-01'")
+    expect(homepage).not.toContain("datePublished: '2026-01-01'")
+    expect(homepage).not.toContain('license:')
+    expect(homepage).not.toContain('pronostics Sénégal')
     expect(homepage).toContain('dateModified: new Date().toISOString().slice(0, 10)')
     expect(homepage).toContain('keywords:')
     expect(homepage).toContain('Code Promo Linebet</a>')

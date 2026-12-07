@@ -13,7 +13,8 @@ const MAX_SUBMISSIONS_PER_WINDOW = 5
 const MAX_LOGIN_FAILURES = 5
 const SESSION_TTL_SECONDS = 3600
 const RETENTION_SECONDS = 7 * 24 * 60 * 60
-const INVITE_LINK_TTL_SECONDS = 7 * 24 * 60 * 60
+const TRIAL_DURATION_SECONDS = 72 * 60 * 60
+const INVITE_LINK_TTL_SECONDS = TRIAL_DURATION_SECONDS
 const PARTNERS = new Set(['linebet', '888starz', '1xbet', 'melbet'])
 const PARTNER_PROMO_CODES = { '1xbet': 'vipbtts', linebet: 'VISION221', melbet: 'Bttswin', '888starz': 'btts221' }
 const CONSENT_VERSION = 'vip-request-v1'
@@ -419,14 +420,14 @@ async function applicantStatus(requestId, request, env, headers) {
   const receiptHash = await sha256Hex(match[1])
   const now = nowSeconds()
   let row = await env.DB.prepare(`
-    SELECT id, status, created_at, reviewed_at, expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
+    SELECT id, status, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
     WHERE id = ? AND receipt_hash = ? AND expires_at > ?
   `).bind(requestId, receiptHash, now).first()
   if (!row) fail(404, 'request_not_found')
   let inviteLink = row.telegram_invite_link
   let inviteExpiresAt = Number(row.telegram_invite_expires_at || 0)
-  if (row.status === 'approved_pending_telegram' && (!inviteLink || inviteExpiresAt <= now)) {
-    const nextExpiry = Math.min(Number(row.expires_at), now + INVITE_LINK_TTL_SECONDS)
+  if (row.status === 'approved_pending_telegram' && Number(row.trial_expires_at) > now && (!inviteLink || inviteExpiresAt <= now)) {
+    const nextExpiry = Math.min(Number(row.trial_expires_at), Number(row.expires_at))
     const candidateLink = await createTelegramInviteLink(env, nextExpiry)
     let update
     try {
@@ -445,7 +446,7 @@ async function applicantStatus(requestId, request, env, headers) {
     } else {
       await revokeTelegramInvite(env, candidateLink)
       row = await env.DB.prepare(`
-        SELECT id, status, created_at, reviewed_at, expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
+        SELECT id, status, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
         WHERE id = ? AND receipt_hash = ? AND expires_at > ?
       `).bind(requestId, receiptHash, nowSeconds()).first()
       if (!row) fail(404, 'request_not_found')
@@ -454,6 +455,7 @@ async function applicantStatus(requestId, request, env, headers) {
     }
   }
   const inviteReady = row.status === 'approved_pending_telegram'
+    && Number(row.trial_expires_at) > nowSeconds()
     && typeof inviteLink === 'string'
     && inviteExpiresAt > nowSeconds()
   return jsonResponse({
@@ -463,6 +465,8 @@ async function applicantStatus(requestId, request, env, headers) {
     createdAt: row.created_at,
     reviewedAt: row.reviewed_at,
     inviteReady,
+    trialExpiresAt: Number(row.trial_expires_at || 0) || null,
+    trialExpired: row.status === 'approved_pending_telegram' && Number(row.trial_expires_at || 0) <= nowSeconds(),
     inviteLink: inviteReady ? inviteLink : null,
     inviteExpiresAt: inviteReady ? inviteExpiresAt : null,
     telegramInviteMode: 'manual-approval-private-status',
@@ -555,7 +559,7 @@ async function adminDecision(requestId, request, env, headers) {
   if (!['approve', 'reject'].includes(decision)) fail(422, 'invalid_decision')
   const now = nowSeconds()
   const requestRow = await env.DB.prepare(`
-    SELECT status, expires_at FROM vip_requests WHERE id = ? AND expires_at > ?
+    SELECT status, expires_at, trial_expires_at FROM vip_requests WHERE id = ? AND expires_at > ?
   `).bind(requestId, now).first()
   if (!requestRow) fail(404, 'request_not_found')
   if (requestRow.status !== 'pending_review') fail(409, 'request_not_pending')
@@ -569,15 +573,16 @@ async function adminDecision(requestId, request, env, headers) {
     return jsonResponse({ ok: true, requestId, status: 'rejected', reviewedAt, inviteReady: false, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
   }
 
-  const inviteExpiresAt = Math.min(Number(requestRow.expires_at), now + INVITE_LINK_TTL_SECONDS)
+  const trialExpiresAt = now + TRIAL_DURATION_SECONDS
+  const inviteExpiresAt = Math.min(Number(requestRow.expires_at), trialExpiresAt)
   const inviteLink = await createTelegramInviteLink(env, inviteExpiresAt)
   let result
   try {
     result = await env.DB.prepare(`
       UPDATE vip_requests
-      SET status = 'approved_pending_telegram', reviewed_at = ?, telegram_invite_link = ?, telegram_invite_expires_at = ?
+      SET status = 'approved_pending_telegram', reviewed_at = ?, trial_expires_at = ?, telegram_invite_link = ?, telegram_invite_expires_at = ?
       WHERE id = ? AND status = 'pending_review' AND expires_at > ? AND telegram_invite_link IS NULL
-    `).bind(reviewedAt, inviteLink, inviteExpiresAt, requestId, nowSeconds()).run()
+    `).bind(reviewedAt, trialExpiresAt, inviteLink, inviteExpiresAt, requestId, nowSeconds()).run()
   } catch {
     await revokeTelegramInvite(env, inviteLink)
     fail(503, 'storage_unavailable')

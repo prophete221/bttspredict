@@ -122,14 +122,14 @@ export default function MethodologiePage() {
               Le flux peut fournir des éléments de contexte comme la forme récente, les cotes, la compétition ou le nombre de matchs disponibles. Ces champs ne sont pas des sélections et ne remplacent jamais un marché validé. Les informations absentes ne sont pas inventées.
             </p>
             <p className="text-sm text-[#9DABBB] leading-relaxed">
-              Le flux public ne représente pas le calendrier complet des championnats. Une rencontre n&apos;apparaît comme pronostic que si un pick valide existe ; les dates et marchés visibles dépendent donc des données effectivement publiées.
+              Onze compétitions sont configurées avec des pages dédiées. Le flux public ne représente pas le calendrier complet des championnats. Une rencontre n&apos;apparaît comme pronostic que si un pick valide existe ; les dates et marchés visibles dépendent donc des données effectivement publiées.
             </p>
           </section>
 
-          {/* Section 5 — Calibration et contrôle qualité */}
+          {/* Section 5 — Contrôles avant publication */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              5. Calibration et contrôle qualité
+              5. Contrôles avant publication
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
               Les contrôles du flux public portent notamment sur :
