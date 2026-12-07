@@ -300,7 +300,7 @@ describe('transport strictement simulé vers l’API de production', () => {
     expect(within(submittedDialog).getByRole('heading', { name: 'Résumé et statut de ta demande' })).toBeTruthy()
     expect(within(submittedDialog).getByText('Référence')).toBeTruthy()
     expect(within(submittedDialog).getByText('Statut')).toBeTruthy()
-    expect(within(submittedDialog).getByText('En attente d’examen')).toBeTruthy()
+    expect(within(submittedDialog).getByText('Demande reçue')).toBeTruthy()
     expect(within(submittedDialog).getByRole('button', { name: 'Actualiser le statut de la demande' })).toBeTruthy()
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
     expect(sessionStorage.getItem(STORAGE_KEY)).toContain('VIP-TEST-42')
@@ -341,7 +341,7 @@ describe('transport strictement simulé vers l’API de production', () => {
     const dialog = screen.getByRole('dialog')
     expect(await within(dialog).findByRole('heading', { name: 'Résumé et statut de ta demande' })).toBeTruthy()
     expect(within(dialog).getByText('VIP-RESTORED-7')).toBeTruthy()
-    expect(within(dialog).getByText('En attente d’examen')).toBeTruthy()
+    expect(within(dialog).getByText('Demande reçue')).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Actualiser le statut de la demande' }))
     expect(await within(dialog).findByText('Approuvée — accès Telegram en attente')).toBeTruthy()
     expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
