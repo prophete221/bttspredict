@@ -62,7 +62,7 @@ const LABELS: Record<Locale, {
     deliveryTitle: 'Où souhaites-tu recevoir tes pronostics VIP ?', telegramOption: 'Telegram', whatsappOption: 'WhatsApp', whatsappTitle: 'Numéro WhatsApp', whatsappHelp: 'Ajoute ton numéro avec l’indicatif du pays, par exemple +221771234567.', whatsappInvite: 'Rejoindre le canal WhatsApp', telegramTitle: 'Nom d’utilisateur Telegram', telegramHelp: 'Indique ton nom Telegram, avec ou sans @, pour recevoir tes pronostics VIP.',
     proofTitle: 'Capture après confirmation du dépôt', proofHelp: 'Image PNG ou JPEG. Masque les informations inutiles. N’envoie jamais de mot de passe, PIN, code OTP, pièce d’identité ou données de carte.',
     proofLocal: 'Aperçu local uniquement; la capture sera envoyée avec ta demande.', removeProof: 'Retirer',
-    consent: 'J’accepte que ces informations soient utilisées uniquement pour examiner ma demande VIP. Elles sont visibles par l’administration et supprimées au plus tard après 7 jours.',
+    consent: 'J’accepte que ces informations soient utilisées uniquement pour traiter ma demande VIP et supprimées au plus tard après 7 jours.',
     privacy: 'Ce dépôt concerne uniquement l’essai gratuit de 72 heures et est effectué auprès du bookmaker, pas auprès de BTTSPredict.',
     submit: 'Envoyer ma demande', submitting: 'Envoi…', close: 'Fermer', back: 'Retour', next: 'Continuer',
     waitTitle: 'Suivi de ta demande', requestSummary: 'Résumé et statut de ta demande', pendingStatus: 'Ta demande a bien été reçue. Tu recevras une confirmation dès que ton accès sera prêt.',
@@ -89,7 +89,7 @@ const LABELS: Record<Locale, {
     deliveryTitle: 'Where would you like to receive your VIP picks?', telegramOption: 'Telegram', whatsappOption: 'WhatsApp', whatsappTitle: 'WhatsApp number', whatsappHelp: 'Enter your number with its country code, e.g. +221771234567.', whatsappInvite: 'Join the WhatsApp channel', telegramTitle: 'Telegram username', telegramHelp: 'Enter your Telegram username, with or without @, to receive your VIP picks.',
     proofTitle: 'Screenshot after deposit confirmation', proofHelp: 'PNG or JPEG image. Hide unnecessary information. Never send a password, PIN, OTP, identity document or card details.',
     proofLocal: 'Local preview only; the screenshot is sent with your request.', removeProof: 'Remove',
-    consent: 'I agree that this information is used only to review my VIP request. It is visible to the administration and deleted within 7 days.',
+    consent: 'I agree that this information is used only to process my VIP request and is deleted within 7 days.',
     privacy: 'This deposit applies only to the 72-hour free trial and is made with the bookmaker, not BTTSPredict.',
     submit: 'Send my request', submitting: 'Sending…', close: 'Close', back: 'Back', next: 'Continue',
     waitTitle: 'Request status', requestSummary: 'Application summary and status', pendingStatus: 'Your request has been received. You will get a confirmation when your access is ready.',
@@ -536,7 +536,7 @@ export default function VipUnlockModal({
   }
 
   const statusLabel = requestStatus?.status === 'pending_review'
-    ? lang === 'en' ? 'Pending review' : lang === 'ar' ? 'قيد المراجعة' : 'En attente d’examen'
+    ? lang === 'en' ? 'Request received' : lang === 'ar' ? 'تم استلام الطلب' : 'Demande reçue'
     : requestStatus?.status === 'approved_pending_telegram'
       ? lang === 'en' ? 'Approved — Telegram access pending' : lang === 'ar' ? 'مقبول — بانتظار وصول تيليغرام' : 'Approuvée — accès Telegram en attente'
       : requestStatus?.status === 'rejected'
@@ -716,8 +716,7 @@ export default function VipUnlockModal({
                       <div><dt>{lang === 'en' ? 'Reference' : lang === 'ar' ? 'المرجع' : 'Référence'}</dt><dd>{receipt.requestId}</dd></div>
                       <div><dt>{lang === 'en' ? 'Status' : lang === 'ar' ? 'الحالة' : 'Statut'}</dt><dd>{statusLabel}</dd></div>
                       <div><dt>{lang === 'en' ? 'Submitted' : lang === 'ar' ? 'تاريخ الإرسال' : 'Envoyée le'}</dt><dd>{formatDate(requestStatus?.createdAt || null)}</dd></div>
-                      <div><dt>{lang === 'en' ? 'Reviewed' : lang === 'ar' ? 'تاريخ المراجعة' : 'Examinée le'}</dt><dd>{formatDate(requestStatus?.reviewedAt || null)}</dd></div>
-                    </dl>
+                                          </dl>
                     {statusMessage && <p className="vip-access-flow__message" role="status" data-error={String(statusError)}>{statusMessage}</p>}
                     <button type="button" onClick={() => void refreshStatus(receipt)} disabled={isRefreshing} aria-busy={isRefreshing} className="vip-access-flow__refresh">
                       {isRefreshing ? copy.refreshing : copy.refresh}
