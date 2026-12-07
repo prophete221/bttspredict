@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-07T03:55:41.641Z",
+  "generatedAt": "2026-12-07T05:11:55.290Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,13 +15,13 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 876,
+    "total": 875,
     "won": 664,
-    "lost": 212,
+    "lost": 211,
     "pending": 104,
-    "unverifiable": 409,
+    "unverifiable": 410,
     "archivedTotal": 1389,
-    "rate": 75.8,
+    "rate": 75.9,
     "gold": {
       "total": 700,
       "won": 534,
@@ -29,10 +29,10 @@
       "rate": 76.3
     },
     "standard": {
-      "total": 176,
+      "total": 175,
       "won": 130,
-      "lost": 46,
-      "rate": 73.9
+      "lost": 45,
+      "rate": 74.3
     },
     "byType": {
       "btts": {
@@ -42,10 +42,10 @@
         "rate": 76.6
       },
       "over25": {
-        "total": 232,
+        "total": 231,
         "won": 171,
-        "lost": 61,
-        "rate": 73.7
+        "lost": 60,
+        "rate": 74
       }
     },
     "trend14": [
@@ -142,10 +142,10 @@
       },
       {
         "date": "2026-12-06",
-        "total": 32,
+        "total": 31,
         "won": 31,
-        "lost": 1,
-        "rate": 96.9
+        "lost": 0,
+        "rate": 100
       }
     ],
     "period": {
@@ -155,19 +155,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-12-06",
-      "match": "FC Dallas vs St. Louis CITY SC",
-      "league": "MLS",
-      "market": "over25",
-      "tier": "STANDARD",
-      "proba": 0.58,
-      "status": "LOST",
-      "finalScore": "0-2",
-      "verifiedAt": "2026-12-07T03:53:15.937Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
     {
       "date": "2026-12-06",
       "match": "FC Famalicao vs Académico de Viseu",

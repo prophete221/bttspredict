@@ -4465,6 +4465,13 @@
       "match": "Gamba Osaka vs Yokohama F. Marinos",
       "market": "btts",
       "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|FC Dallas vs St. Louis CITY SC|over25",
+      "date": "2026-12-06",
+      "match": "FC Dallas vs St. Louis CITY SC",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
     }
   ]
 }
