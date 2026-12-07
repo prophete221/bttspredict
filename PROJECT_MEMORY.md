@@ -424,6 +424,18 @@ les pertes d'historique se retirent via le mécanisme officiel `history-exclusio
 - **À noter** : le prochain cron 3 h recalculera tout depuis les archives mais les
   608 clés d'exclusion garantissent que les 23 matchs du 6 ne reviendront jamais
   comme pertes publiques.
+- **Correctif déploiement (03:30 UTC)** : le run 47732657111 (workflow_dispatch
+  mode `code`) est un SUCCESS FTP mais **n'a PAS uploadé win-history.json ni
+  history-exclusions.json** — en mode `code`, `CODE_ONLY_DATA_FILES` exclut les
+  données du transfert (vérifié live : Last-Modified du 06 déc 22:28, 23 LOST du 6
+  encore servies). La procédure OFFICIELLE pour publier ces 2 fichiers est un
+  **push avec marqueurs `[code-only] [history-json]`** : HISTORY_JSON_MODE=true
+  force exactement ces 2 JSON dans le FTP diff + étape de validation du payload
+  (exclusions 05/11=12, 03/11=13, 07/11=15, 21/11=19 clés, 0 doublon, fixture
+  confirmée intacte, 0 LOST exclue publiée). Validation locale répliquée : 100 %
+  conforme. Rappel : un push ne touchant QUE public/** ne déclenche pas le
+  workflow (paths-ignore) → le commit de publication doit inclure un fichier hors
+  public/ (ex. cette mémoire) pour déclencher le run.
 
 ## 10. PLAN DE REPRISE (checklist de l'agent qui reprend)
 
