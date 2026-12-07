@@ -7,7 +7,7 @@ Le Worker `bttspredict-vip-production-api` utilise une D1 dédiée : `bttspredic
 - Origine autorisée : `https://bttspredict.com`.
 - API prévue par la page VIP et l’administration : `https://bttspredict-vip-production-api.luxxdii.workers.dev`.
 - `workers.dev` activé pour ce seul Worker; URLs de prévisualisation désactivées. Aucune modification DNS du domaine `.com` n’est nécessaire.
-- Secrets runtime Cloudflare : `ADMIN_PASSWORD` (au moins 16 caractères), `TELEGRAM_BOT_TOKEN`, `VIP_WALLET_USDT_TRC20`, `VIP_WALLET_TRX`, `VIP_WALLET_BTC`, `VIP_WALLET_SOL` et `VIP_WALLET_DOGE`. Ne jamais les placer dans GitHub Actions, le frontend ou les fichiers du dépôt. Les adresses de réception sont configurées uniquement dans l'environnement privé du Worker.
+- Secrets runtime Cloudflare : `ADMIN_PASSWORD` (au moins 16 caractères), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL_ID` et `TELEGRAM_OWNER_CHAT_ID`. Ne jamais les placer dans GitHub Actions, le frontend ou les fichiers du dépôt. Variables runtime Worker (adresses publiques, jamais de clés privées) : `VIP_WALLET_USDT_TRC20`, `VIP_WALLET_TRX`, `VIP_WALLET_BTC`, `VIP_WALLET_SOL`, `VIP_WALLET_DOGE` et `WHATSAPP_CHANNEL_URL` (format `https://whatsapp.com/channel/...`).
 - `TELEGRAM_CHANNEL_ID` est nécessaire pour créer les invitations du canal VIP Telegram. `WHATSAPP_CHANNEL_URL` contient le lien d'invitation du canal WhatsApp à afficher après activation. `TELEGRAM_OWNER_CHAT_ID` est facultatif pour les alertes privées de nouvelles demandes et de paiements. Ces identifiants ne sont pas inclus dans le dépôt.
 
 ## Paiements VIP par crypto
