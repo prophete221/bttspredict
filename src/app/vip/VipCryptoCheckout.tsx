@@ -20,7 +20,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     pending: 'Paiement en attente de vérification. Ton accès n’est pas encore actif.',
     active: 'Paiement validé. Voici ton invitation VIP personnelle :', rejected: 'Paiement refusé. Contacte le support avec la référence de commande.',
     submitted: 'TXID reçu. Vérification en cours par l’administration.', error: 'Impossible de traiter la demande. Réessaie.',
-    close: 'Fermer', ref: 'Référence', manual: 'L’accès est activé après vérification du transfert sur la blockchain.',
+    refresh: 'Actualiser le statut', close: 'Fermer', ref: 'Référence', manual: 'L’accès est activé après vérification du transfert sur la blockchain.',
   },
   en: {
     title: 'VIP crypto payment', intro: 'Choose the exact network, create your invoice, then send the displayed amount.',
@@ -33,7 +33,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     pending: 'Payment is awaiting verification. Your access is not active yet.',
     active: 'Payment approved. Your personal VIP invitation:', rejected: 'Payment rejected. Contact support with your order reference.',
     submitted: 'TXID received. The administrator is reviewing the transfer.', error: 'Could not process the request. Try again.',
-    close: 'Close', ref: 'Reference', manual: 'Access is activated only after the transfer is verified on the blockchain.',
+    refresh: 'Refresh status', close: 'Close', ref: 'Reference', manual: 'Access is activated only after the transfer is verified on the blockchain.',
   },
   ar: {
     title: 'الدفع عبر العملات الرقمية', intro: 'اختر الأصل والشبكة الصحيحة، ثم أنشئ الفاتورة وأرسل المبلغ المحدد.',
@@ -47,7 +47,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'تمت الموافقة على الدفع. رابط دعوة VIP الخاص بك:',
     rejected: 'تم رفض الدفع. تواصل مع الدعم باستخدام رقم الطلب.',
     submitted: 'تم استلام TXID. الإدارة تتحقق من التحويل.', error: 'تعذرت معالجة الطلب. حاول مرة أخرى.',
-    close: 'إغلاق', ref: 'المرجع', manual: 'يتم تفعيل الوصول فقط بعد التحقق من التحويل على البلوكشين.',
+    refresh: 'تحديث الحالة', close: 'إغلاق', ref: 'المرجع', manual: 'يتم تفعيل الوصول فقط بعد التحقق من التحويل على البلوكشين.',
   },
 }
 
@@ -90,6 +90,17 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
     } catch { setError(t.error) } finally { setBusy(false) }
   }
 
+  async function refreshOrder() {
+    if (!order) return
+    setBusy(true); setError('')
+    try {
+      const response = await fetch(`${API}/crypto/orders/${encodeURIComponent(order.id)}/status`, { headers: { Authorization: `Bearer ${order.receiptToken}` }, cache: 'no-store' })
+      const result = await response.json()
+      if (!response.ok || !result.ok) throw new Error('status_failed')
+      setOrder({ ...order, ...result.order, receiptToken: order.receiptToken })
+    } catch { setError(t.error) } finally { setBusy(false) }
+  }
+
   async function copy(value: string, kind: string) {
     await navigator.clipboard.writeText(value)
     setCopied(kind)
@@ -129,6 +140,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
               <button type="button" disabled={busy || txid.trim().length < 20} onClick={submitTx}>{busy ? t.submitting : t.submit}</button>
             </>}
             <p className="vip-crypto-status" aria-live="polite">{statusText}</p>
+            {order.status !== 'awaiting_payment' && <button type="button" disabled={busy} onClick={refreshOrder}>{t.refresh}</button>}
             {order.status === 'active' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer">{order.inviteLink}</a>}
             <p className="vip-crypto-muted">{t.manual}</p>
           </div>
