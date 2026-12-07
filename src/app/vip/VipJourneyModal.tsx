@@ -303,7 +303,7 @@ export default function VipUnlockModal({
         || typeof result.inviteReady !== 'boolean' || result.telegramInviteMode !== 'manual-approval-private-status'
         || result.telegramEnabled !== false || result.inviteSent !== false
         || (result.inviteReady && (result.status !== 'approved_pending_telegram' || (!validTelegramLink && !validWhatsAppLink)))
-        || (!result.inviteReady && (result.inviteLink !== null || result.whatsappChannelUrl !== null))) throw new Error('status_unavailable')
+        || (!result.inviteReady && (result.inviteLink != null || result.whatsappChannelUrl != null))) throw new Error('status_unavailable')
       setRequestStatus({
         requestId: savedReceipt.requestId,
         status: result.status,
