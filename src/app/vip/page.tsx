@@ -27,11 +27,6 @@ export default function VipPage() {
     <div className="vipx vipx-clean" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <Navbar />
       <main id="main-content" className="vipx-clean__main">
-        <header className="vipx-clean__intro vipx-shell">
-          <span className="vipx-eyebrow">BTTSPredict · VIP</span>
-          <h1>{locale === 'fr' ? 'Choisis ton accès VIP' : locale === 'ar' ? 'اختر اشتراك VIP' : 'Choose your VIP access'}</h1>
-          <p>{locale === 'fr' ? 'Trois formules. Un accès clair. Aucun mélange entre essai gratuit et abonnements crypto.' : locale === 'ar' ? 'ثلاث باقات واضحة، مع فصل التجربة المجانية عن الاشتراكات بالعملات الرقمية.' : 'Three clear plans. The free trial and crypto subscriptions stay separate.'}</p>
-        </header>
         <VipPlans lang={locale} onStartTrial={() => setTrialOpen(true)} onStartPaid={setCryptoPlan} />
         <section className="vipx-clean__footnote vipx-shell">
           <p>{locale === 'fr'
