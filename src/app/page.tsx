@@ -12,7 +12,7 @@ const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: (
 const ErrorBoundary = dynamic(() => import('@/components/bttsbet/ErrorBoundary'), { loading: () => null })
 
 const TITLE = "BTTSPredict — Pronostics BTTS du jour et Over 2,5"
-const DESCRIPTION = "Sélections football BTTS et Over 2.5 sur des matchs internationaux, avec historique public et méthode documentée. 18+."
+const DESCRIPTION = "Pronostics BTTS du jour sur des matchs internationaux, avec sélections horodatées, historique public et méthode documentée. 18+."
 checkSeo('homepage', TITLE, DESCRIPTION)
 
 export const metadata: Metadata = {
@@ -68,6 +68,7 @@ const organizationJsonLd = {
   description: 'Site informatif consacré aux sélections BTTS et Over 2,5, aux analyses de matchs et aux résultats vérifiés.',
   knowsAbout: ['BTTS', 'Over 2.5', 'football', 'analyse des données de football'],
   sameAs: [
+    'https://twitter.com/bttspredict',
     'https://www.facebook.com/bttspredict',
     'https://www.instagram.com/bttspredict',
   ],
@@ -97,8 +98,9 @@ const webPageJsonLd = {
   ],
   author: { '@type': 'Organization', name: 'BTTSPredict', url: 'https://bttspredict.com' },
   publisher: { '@type': 'Organization', name: 'BTTSPredict', url: 'https://bttspredict.com' },
+  datePublished: '2026-01-01',
   dateModified: new Date().toISOString().slice(0, 10),
-  keywords: 'BTTS, Over 2.5, football predictions, public results archive, verified selections, match analysis',
+  keywords: 'BTTS, Over 2.5, pronostics btts aujourd’hui, analyse de football, code promo VISION221, Linebet, 888starz, pronostics football gratuits, pronostics Sénégal, both teams to score',
   inLanguage: 'fr',
 }
 
@@ -109,6 +111,7 @@ const datasetJsonLd = {
   description: 'Archive des sélections publiées et de leurs résultats vérifiés, gagnés comme perdus. Les taux indiquent leur période et leur dénominateur; aucun résultat futur n’est garanti.',
   url: 'https://bttspredict.com/win-history.json',
   creator: { '@type': 'Organization', name: 'BTTSPredict', url: 'https://bttspredict.com' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
   isAccessibleForFree: true,
   keywords: 'pronostics BTTS, historique résultats, taux de réussite, transparence, gagnés perdus, sélections vérifiées',
   distribution: [{
