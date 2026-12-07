@@ -622,7 +622,7 @@ const CRYPTO_ORDER_TTL_SECONDS = 30 * 60
 const PAID_ACCESS_SECONDS = 30 * 24 * 60 * 60
 
 function configuredWhatsAppChannelUrl(env) {
-  const value = configuredWhatsAppChannelUrl(env).trim()
+  const value = String(env.WHATSAPP_CHANNEL_URL || '').trim()
   try {
     const url = new URL(value)
     if (url.protocol === 'https:' && ['whatsapp.com', 'www.whatsapp.com'].includes(url.hostname)
