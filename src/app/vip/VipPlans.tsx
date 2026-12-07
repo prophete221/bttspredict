@@ -110,11 +110,11 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__price span{font-size:.8rem;font-weight:500;letter-spacing:0;color:#9ca3af}
         .vip-plans__tag{display:inline-block;color:#e7c96c;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
         .vip-plans__card button{width:100%;border:0;border-radius:10px;padding:12px 14px;background:#d7b75a;color:#151515;font-weight:800;cursor:pointer;margin-top:12px}
-        .vip-plans__payment{display:grid;gap:6px;margin-top:auto;padding-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.83rem}
+        .vip-plans__payment{display:grid;gap:6px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.83rem}
         .vip-plans__payment span{color:#b9bdc7;line-height:1.5}
         .vip-plans__payment button{border:0;border-radius:9px;padding:10px 12px;background:#d7b75a;color:#151515;font-weight:800;cursor:pointer}
         .vip-plans__note{font-size:.78rem;line-height:1.5;color:#9ca3af;margin-top:14px}
-        @media(max-width:760px){.vip-plans__grid{grid-template-columns:1fr;gap:10px}.vip-plans__card{padding:15px}.vip-plans__card p{margin:5px 0 12px}.vip-plans__payment{margin-top:0;padding-top:10px}.vip-plans__note{margin-top:10px}}
+        @media(max-width:760px){.vip-plans{padding-top:12px}.vip-plans__heading{margin-bottom:12px}.vip-plans__heading h2{font-size:1.35rem}.vip-plans__heading p{font-size:.76rem}.vip-plans__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.vip-plans__card{padding:10px 7px;border-radius:12px}.vip-plans__card h3{font-size:.76rem;line-height:1.2;min-height:2.1em;margin-bottom:7px}.vip-plans__card p{font-size:.68rem;line-height:1.35;margin:6px 0 9px}.vip-plans__price,.vip-plans__card>h3~strong{font-size:1.45rem}.vip-plans__price span{display:block;font-size:.58rem;line-height:1.2;margin-top:3px}.vip-plans__tag{font-size:.57rem;margin-bottom:7px}.vip-plans__card button{font-size:.62rem;line-height:1.2;padding:8px 4px;margin-top:auto;min-height:37px}.vip-plans__payment{gap:5px;margin-top:auto;padding-top:8px;font-size:.58rem}.vip-plans__payment span{font-size:.58rem;line-height:1.3}.vip-plans__payment button{font-size:.62rem;padding:8px 4px}.vip-plans__note{font-size:.66rem;margin-top:9px}}
       `}</style>
     </section>
   )
