@@ -60,21 +60,24 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState('')
+  const [storageReady, setStorageReady] = useState(false)
 
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(`bttspredict.vip.crypto.${plan}.v1`)
       if (saved) setOrder(JSON.parse(saved) as Order)
     } catch { /* Ignore invalid or unavailable browser storage. */ }
+    setStorageReady(true)
   }, [plan])
 
   useEffect(() => {
+    if (!storageReady) return
     try {
       const key = `bttspredict.vip.crypto.${plan}.v1`
       if (order) sessionStorage.setItem(key, JSON.stringify(order))
       else sessionStorage.removeItem(key)
     } catch { /* The order remains available in the current view. */ }
-  }, [order, plan])
+  }, [order, plan, storageReady])
 
   async function createOrder() {
     setBusy(true); setError('')
