@@ -2,7 +2,7 @@
 
 import type { Locale } from '@/lib/i18n'
 
-type Props = { lang: Locale; onStartTrial: () => void }
+type Props = { lang: Locale; onStartTrial: () => void; onStartPaid: (plan: 'gold' | 'diamond') => void }
 
 const COPY = {
   fr: {
@@ -19,8 +19,8 @@ const COPY = {
     goldBody: 'Accès VIP pendant 30 jours.',
     diamondBody: 'Accès VIP pendant 30 jours.',
     paymentLabel: 'Paiement des abonnements',
-    paymentDescription: 'Moyen de paiement annoncé à l’ouverture du service.',
-    soon: 'Paiement en cours de mise en place',
+    paymentDescription: 'USDT TRC20 · TRX · Bitcoin. Paiement vérifié avant activation.',
+    soon: 'Payer en crypto',
     start: 'Demander l’essai gratuit',
     note: 'Aucun paiement ne doit être envoyé avant l’ouverture officielle du paiement sécurisé. L’accès payant ne sera activé qu’après vérification de la transaction.',
   },
@@ -38,8 +38,8 @@ const COPY = {
     goldBody: 'VIP access for 30 days.',
     diamondBody: 'VIP access for 30 days.',
     paymentLabel: 'Subscription payment',
-    paymentDescription: 'Payment method will be announced when the service opens.',
-    soon: 'Payments are being prepared',
+    paymentDescription: 'USDT TRC20 · TRX · Bitcoin. Payment is verified before activation.',
+    soon: 'Pay with crypto',
     start: 'Request free trial',
     note: 'Do not send any payment until secure checkout is officially available. Paid access will only activate after transaction verification.',
   },
@@ -57,14 +57,14 @@ const COPY = {
     goldBody: 'وصول VIP لمدة 30 يومًا.',
     diamondBody: 'وصول VIP لمدة 30 يومًا.',
     paymentLabel: 'دفع الاشتراك',
-    paymentDescription: 'سيتم الإعلان عن طريقة الدفع عند إطلاق الخدمة.',
-    soon: 'يجري تجهيز الدفع',
+    paymentDescription: 'USDT TRC20 · TRX · Bitcoin. يتم التحقق من الدفع قبل التفعيل.',
+    soon: 'الدفع بالعملات الرقمية',
     start: 'طلب التجربة المجانية',
     note: 'لا ترسل أي دفعة قبل إتاحة الدفع الآمن رسميًا. لن يتم تفعيل الوصول المدفوع إلا بعد التحقق من المعاملة.',
   },
 } satisfies Record<Locale, Record<string, string>>
 
-export default function VipPlans({ lang, onStartTrial }: Props) {
+export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
   const t = COPY[lang]
   return (
     <section className="vip-plans vipx-shell" aria-labelledby="vip-plans-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -85,13 +85,13 @@ export default function VipPlans({ lang, onStartTrial }: Props) {
           <h3>{t.gold}</h3>
           <div className="vip-plans__price">$10<span>{t.month}</span></div>
           <p>{t.goldBody}</p>
-          <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.paymentDescription}</span><small>{t.soon}</small></div>
+          <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.paymentDescription}</span><button type="button" onClick={() => onStartPaid('gold')}>{t.soon}</button></div>
         </article>
         <article className="vip-plans__card vip-plans__card--diamond">
           <h3>{t.diamond}</h3>
           <div className="vip-plans__price">$30<span>{t.month}</span></div>
           <p>{t.diamondBody}</p>
-          <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.paymentDescription}</span><small>{t.soon}</small></div>
+          <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.paymentDescription}</span><button type="button" onClick={() => onStartPaid('diamond')}>{t.soon}</button></div>
         </article>
       </div>
       <p className="vip-plans__note">{t.note}</p>
@@ -112,7 +112,7 @@ export default function VipPlans({ lang, onStartTrial }: Props) {
         .vip-plans__card button{width:100%;border:0;border-radius:10px;padding:12px 14px;background:#d7b75a;color:#151515;font-weight:800;cursor:pointer;margin-top:12px}
         .vip-plans__payment{display:grid;gap:6px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.83rem}
         .vip-plans__payment span{color:#b9bdc7;line-height:1.5}
-        .vip-plans__payment small{color:#e7c96c;font-weight:700}
+        .vip-plans__payment button{border:0;border-radius:9px;padding:10px 12px;background:#d7b75a;color:#151515;font-weight:800;cursor:pointer}
         .vip-plans__note{font-size:.78rem;line-height:1.5;color:#9ca3af;margin-top:14px}
         @media(max-width:760px){.vip-plans__grid{grid-template-columns:1fr}.vip-plans__card{padding:17px}}
       `}</style>
