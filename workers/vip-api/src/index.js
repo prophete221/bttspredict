@@ -201,9 +201,6 @@ async function pruneExpired(env, now) {
   await env.DB.prepare('DELETE FROM vip_requests WHERE expires_at <= ?').bind(now).run()
   await env.DB.prepare('DELETE FROM vip_admin_sessions WHERE expires_at <= ? OR revoked_at IS NOT NULL').bind(now).run()
   await env.DB.prepare('DELETE FROM vip_rate_limits WHERE window_start < ?').bind(now - 24 * 60 * 60).run()
-  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'awaiting_payment' AND expires_at <= ?").bind(now).run()
-  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'active' AND paid_until <= ?").bind(now).run()
-  await env.DB.prepare('DELETE FROM vip_crypto_rate_limits WHERE window_start < ?').bind(now - 24 * 60 * 60).run()
 }
 
 async function getAdminSession(request, env) {
