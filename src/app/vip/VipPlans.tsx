@@ -127,6 +127,16 @@ function CheckIcon() {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
+function CryptoPaymentMarks() {
+  return <span className="vip-plans__crypto-marks" aria-label="USDT TRC20, TRX, Bitcoin, Solana et Dogecoin">
+    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--usdt" aria-label="Tether USDT">₮</span>
+    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--trx" aria-label="TRON TRX">T</span>
+    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--btc" aria-label="Bitcoin">₿</span>
+    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--sol" aria-label="Solana">≋</span>
+    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--doge" aria-label="Dogecoin">Ð</span>
+  </span>
+}
+
 export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
   const t = COPY[lang]
   return (
@@ -171,7 +181,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <p className="vip-plans__description">{t.goldBody}</p>
           <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li><li><CheckIcon />{t.validation}</li></ul>
           <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.assets}</span></div>
-          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('gold')}>{t.chooseGold}</button>
+          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('gold')}><span>{t.chooseGold}</span><CryptoPaymentMarks /></button>
         </article>
 
         <article className="vip-plans__card vip-plans__card--diamond">
@@ -182,7 +192,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <p className="vip-plans__description">{t.diamondBody}</p>
           <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li><li><CheckIcon />{t.validation}</li></ul>
           <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.assets}</span></div>
-          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('diamond')}>{t.chooseDiamond}</button>
+          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('diamond')}><span>{t.chooseDiamond}</span><CryptoPaymentMarks /></button>
         </article>
       </div>
 
@@ -236,7 +246,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__payment span{font-size:.67rem;line-height:1.5;color:#928d81;overflow-wrap:anywhere}
         .vip-plans__button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px;padding:13px 15px;border:0;border-radius:11px;background:linear-gradient(115deg,#ead8a6,#bd994d);color:#17130b;font-size:.78rem;font-weight:850;cursor:pointer;transition:transform .18s,filter .18s}
         .vip-plans__button:hover{transform:translateY(-2px);filter:brightness(1.07)}
-        .vip-plans__button span{font-size:1rem}
+        .vip-plans__button>span:first-child{min-width:0}.vip-plans__crypto-marks{display:flex;align-items:center;gap:4px;flex:0 0 auto}.vip-plans__crypto-mark{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#171717;color:#fff;font-size:14px;font-weight:900;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.16)}.vip-plans__crypto-mark--usdt{color:#26a17b}.vip-plans__crypto-mark--trx{color:#ef0027;font-size:11px}.vip-plans__crypto-mark--btc{color:#f7931a}.vip-plans__crypto-mark--sol{color:#b18aff;font-size:19px}.vip-plans__crypto-mark--doge{color:#c2a633}
         .vip-plans__button--outline{border:1px solid rgba(226,190,105,.45);background:rgba(226,190,105,.07);color:#e7d5a3}
         .vip-plans__how{display:grid;grid-template-columns:.7fr 1.3fr;gap:28px;align-items:center;margin-top:42px;padding:24px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(255,255,255,.025)}
         .vip-plans__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
