@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 // Protect non-promotional SEO metadata; promotional copy and titles are intentionally editable.
 const frozenFiles = {
+  'src/lib/seoSchemas.ts': '7444b699bce53a5ec32112791b0350b8a17b1f3de688cca1bf2bb0bdb111d103',
   // Hash mis à jour à la demande du propriétaire (2026-11) : ajout des pages
   // partenaires /code-promo-melbet (code Bttswin) + versions EN/AR des pages
   // /code-promo-1xbet (vipbtts) et /code-promo-melbet — aucune URL existante
@@ -34,7 +35,6 @@ const hash = (value: string) => createHash('sha256').update(value).digest('hex')
 // Owner-approved 2026-11-24: heroTitle2 gains a non-breaking space in "Over\u00A02.5"
 // (FR/EN/AR) so the phrase never splits across lines on mobile; rendered copy is identical.
 
-// Owner-approved 2026-12-07: the site-wide title no longer advertises exact-score picks that are not validated in the public feed.
 describe('SEO preservation for non-promo routes', () => {
   it.each(Object.entries(frozenFiles))('preserves %s byte for byte', (file, expected) => {
     let source = readFileSync(file, 'utf8')
@@ -116,10 +116,6 @@ describe('SEO preservation for non-promo routes', () => {
       (ts.isVariableStatement(node) && node.declarationList.declarations.some(declaration => declaration.name.getText(ast) === 'metadata')),
     ).map(node => node.getText(ast)).join('\n')
     if (file === 'src/app/layout.tsx') {
-      const approvedTitle = 'default: "BTTSPredict — Sélections BTTS et Over 2,5",'
-      const originalTitle = 'default: "BTTSPredict — Pronostics BTTS, Over 2,5 et Score exact",'
-      expect(selected.split(approvedTitle).length - 1).toBe(1)
-      selected = selected.replace(approvedTitle, originalTitle)
       const filtered = "      'en': 'https://bttspredict.com/en',\n      'x-default': 'https://bttspredict.com/',"
       const original = "      'en': 'https://bttspredict.com/en',\n      'ar': 'https://bttspredict.com/ar',\n      'x-default': 'https://bttspredict.com/',"
       expect(selected.split(filtered).length - 1).toBe(1)
