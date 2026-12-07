@@ -592,7 +592,7 @@ jobs:
           JS
 
       - name: Prune obsolete remote assets and expired match pages (LWS file-count quota)
-        if: ${{ !(github.event_name == 'push' && (contains(github.event.head_commit.message || '', '[skip-prune-once]') || contains(github.event.head_commit.message || '', '[code-only]'))) }}
+        if: ${{ !((github.event_name == 'push' && (contains(github.event.head_commit.message || '', '[skip-prune-once]') || contains(github.event.head_commit.message || '', '[code-only]'))) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code')) }}
         id: ftp-prune
         timeout-minutes: 120
         env:
