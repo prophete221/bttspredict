@@ -7,7 +7,7 @@ type Plan = 'gold' | 'diamond'
 type Asset = 'USDT_TRC20' | 'TRX' | 'BTC' | 'SOL' | 'DOGE'
 type Channel = 'telegram' | 'whatsapp'
 type Order = {
-  id: string; receiptToken: string; asset: Asset; network: string; amount: string
+  id: string; receiptToken: string; plan: Plan; asset: Asset; network: string; amount: string
   walletAddress: string; expiresAt: number; status: string; contactChannel: Channel
   telegramUsername?: string | null; whatsappPhone?: string | null
   paidUntil?: number | null; inviteLink?: string | null; whatsappChannelUrl?: string | null
