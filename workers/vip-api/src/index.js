@@ -571,6 +571,7 @@ async function adminDecision(requestId, request, env, headers) {
   `).bind(requestId, now).first()
   if (!requestRow) fail(404, 'request_not_found')
   if (requestRow.status !== 'pending_review') fail(409, 'request_not_pending')
+  if (decision === 'approve' && requestRow.contact_channel === 'whatsapp' && !configuredWhatsAppChannelUrl(env)) fail(503, 'whatsapp_channel_not_configured')
   const reviewedAt = new Date().toISOString()
   if (decision === 'reject') {
     const result = await env.DB.prepare(`
@@ -833,6 +834,7 @@ async function adminCryptoDecision(orderId, request, env, headers) {
     SELECT id, status, telegram_username, contact_channel FROM vip_crypto_orders WHERE id = ?
   `).bind(orderId).first()
   if (!order || order.status !== 'submitted') fail(409, 'order_not_reviewable')
+  if (data.decision === 'approve' && order.contact_channel === 'whatsapp' && !configuredWhatsAppChannelUrl(env)) fail(503, 'whatsapp_channel_not_configured')
   const reviewedAt = new Date(now * 1000).toISOString()
   if (data.decision === 'reject') {
     const result = await env.DB.prepare(`
