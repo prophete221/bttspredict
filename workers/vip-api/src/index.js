@@ -626,7 +626,7 @@ function configuredWhatsAppChannelUrl(env) {
   try {
     const url = new URL(value)
     if (url.protocol === 'https:' && ['whatsapp.com', 'www.whatsapp.com'].includes(url.hostname)
-      && /^\\/channel\\/[A-Za-z0-9_-]+\\/?$/.test(url.pathname)) return url.toString()
+      && /^\/channel\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) return url.toString()
   } catch { /* An invalid or group invite URL is not a WhatsApp Channel link. */ }
   return ''
 }
