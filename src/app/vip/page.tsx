@@ -34,14 +34,6 @@ export default function VipPage() {
       <main id="main-content" className="vipx-clean__main" data-vip-partners={VIP_PARTNERS.join(',')}>
         <VipPlans lang={locale} onStartTrial={() => setTrialOpen(true)} onStartPaid={setCryptoPlan} />
         <VipWinHistory onUnlock={() => setTrialOpen(true)} />
-        <section className="vipx-clean__footnote vipx-shell">
-          <p>{locale === 'fr'
-            ? 'L’essai gratuit de 72 h conserve le parcours bookmaker existant et son dépôt minimum de 3 $. Gold et Diamond+ se règlent séparément en crypto. L’accès payant est activé uniquement après vérification réelle du paiement.'
-            : locale === 'ar'
-              ? 'تحتفظ التجربة المجانية لمدة 72 ساعة بمسار شركة المراهنات الحالي وإيداعه الأدنى البالغ 3 دولارات. يتم دفع Gold وDiamond+ بشكل منفصل ولا يتم التفعيل إلا بعد التحقق من الدفع.'
-              : 'The 72-hour free trial keeps the existing bookmaker route and its $3 minimum deposit. Gold and Diamond+ are paid separately in crypto and activated only after the payment is actually verified.'}</p>
-          <p>18+ · {locale === 'fr' ? 'Les paris comportent des risques. Aucun gain n’est garanti.' : locale === 'ar' ? 'المراهنات تنطوي على مخاطر. لا توجد أرباح مضمونة.' : 'Betting involves risk. No winnings are guaranteed.'}</p>
-        </section>
       </main>
       <Footer />
       <VipJourneyModal isOpen={trialOpen} onClose={() => setTrialOpen(false)} />
