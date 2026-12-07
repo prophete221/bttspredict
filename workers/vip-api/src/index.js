@@ -593,11 +593,11 @@ async function adminDecision(requestId, request, env, headers) {
       WHERE id = ? AND status = 'pending_review' AND expires_at > ? AND telegram_invite_link IS NULL
     `).bind(reviewedAt, trialExpiresAt, inviteLink, inviteExpiresAt, requestId, nowSeconds()).run()
   } catch {
-    await revokeTelegramInvite(env, inviteLink)
+    if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     fail(503, 'storage_unavailable')
   }
   if (Number(result.meta?.changes || 0) !== 1) {
-    await revokeTelegramInvite(env, inviteLink)
+    if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     fail(409, 'request_not_pending')
   }
   return jsonResponse({ ok: true, requestId, status: 'approved_pending_telegram', reviewedAt, inviteReady: true, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
@@ -779,7 +779,7 @@ async function cryptoOrderStatus(orderId, request, env, headers) {
   const receiptHash = await sha256Hex(match[1])
   const now = nowSeconds()
   const row = await env.DB.prepare(`
-    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, status,
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, contact_channel, telegram_username, whatsapp_phone, status,
            created_at, expires_at, submitted_at, paid_until, telegram_invite_link, telegram_invite_expires_at
     FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
   `).bind(orderId, receiptHash).first()
@@ -797,7 +797,9 @@ async function cryptoOrderStatus(orderId, request, env, headers) {
     id: row.id, plan: row.plan, priceUsd: row.price_usd, asset: row.asset, network: row.network,
     amount: row.expected_amount, walletAddress: row.wallet_address, status,
     expiresAt: row.expires_at, paidUntil: row.paid_until,
-    contactChannel: row.contact_channel, telegramUsername: row.telegram_username || null, whatsappPhone: row.whatsapp_phone || null,\n    inviteLink: status === 'active' && row.contact_channel === 'telegram' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,\n    whatsappChannelUrl: status === 'active' && row.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null,
+    contactChannel: row.contact_channel, telegramUsername: row.telegram_username || null, whatsappPhone: row.whatsapp_phone || null,
+    inviteLink: status === 'active' && row.contact_channel === 'telegram' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,
+    whatsappChannelUrl: status === 'active' && row.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null,
   } }, 200, headers)
 }
 
@@ -807,7 +809,7 @@ async function adminCryptoOrders(env, headers) {
   await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'active' AND paid_until <= ?").bind(now).run()
   const result = await env.DB.prepare(`
     SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username,
-           txid, status, created_at, expires_at, submitted_at, reviewed_at, paid_until
+status, created_at, expires_at, submitted_at, reviewed_at, paid_until
     FROM vip_crypto_orders ORDER BY created_at DESC LIMIT 100
   `).all()
   return jsonResponse({ ok: true, orders: result.results || [] }, 200, headers)
@@ -840,11 +842,11 @@ async function adminCryptoDecision(orderId, request, env, headers) {
       WHERE id = ? AND status = 'submitted'
     `).bind(reviewedAt, paidUntil, inviteLink, inviteLink ? paidUntil : null, orderId).run()
     if (Number(result.meta?.changes || 0) !== 1) {
-      await revokeTelegramInvite(env, inviteLink)
+      if (inviteLink) await revokeTelegramInvite(env, inviteLink)
       fail(409, 'order_not_reviewable')
     }
   } catch (error) {
-    await revokeTelegramInvite(env, inviteLink)
+    if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     if (error instanceof ApiError) throw error
     fail(503, 'order_storage_unavailable')
   }
