@@ -17,9 +17,9 @@ export default function AICorrectScorePage() {
   const home = lang === 'fr' ? '/' : `/${lang}`
   const copy = lang === 'fr'
     ? {
-        title: 'Prédictions de score exact',
+        title: 'Prédictions de score exact par IA',
         badge: 'Marché score exact · Disponibilité',
-        message: 'Aucune sélection de score exact validée n’est actuellement publiée. Aucun score n’est ajouté artificiellement pour remplir la page.',
+        message: 'Aucune sélection de score exact validée n’est actuellement publiée. BTTSPredict ne complète pas ce marché avec un calcul local ou un modèle de Poisson.',
         next: 'Consultez les marchés publics disponibles :',
         btts: 'Pronostics BTTS',
         over: 'Pronostics Plus de 2,5 buts',
@@ -27,16 +27,16 @@ export default function AICorrectScorePage() {
       }
     : lang === 'en'
       ? {
-          title: 'Correct Score Predictions',
+          title: 'AI Correct Score Predictions',
           badge: 'Correct-score market · Availability',
-          message: 'There is currently no validated correct-score pick in the public selections. No score is added just to fill the page.',
+          message: 'There is currently no validated correct-score pick in the public selections. BTTSPredict does not fill this market with a local calculation or a Poisson model.',
           next: 'See the public markets currently available:',
           btts: 'BTTS predictions',
           over: 'Over 2.5 predictions',
           warning: 'Other markets remain uncertain and no future outcome is guaranteed. 18+.',
         }
       : {
-          title: 'توقعات النتيجة الدقيقة',
+          title: 'توقعات النتيجة الدقيقة بالذكاء الاصطناعي',
           badge: 'سوق النتيجة الدقيقة · التوفر',
           message: 'لا يوجد حالياً اختيار موثّق للنتيجة الدقيقة ضمن الاختيارات العامة. لا تكمل BTTSPredict هذا السوق بحساب محلي أو بنموذج بواسون.',
           next: 'اطّلع على الأسواق العامة المتاحة حالياً:',
@@ -52,7 +52,7 @@ export default function AICorrectScorePage() {
         <nav aria-label={lang === 'en' ? 'Breadcrumb' : lang === 'ar' ? 'مسار التنقل' : "Fil d'Ariane"} className="text-xs text-cendre mb-4 max-w-5xl mx-auto px-4 pt-8">
           <Link href={home} className="hover:text-primary">{t.common.home}</Link>
           <span className="mx-1">/</span>
-          <span>{lang === 'fr' ? 'Score exact' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Correct Score'}</span>
+          <span>{lang === 'fr' ? 'Score exact IA' : lang === 'ar' ? 'النتيجة الدقيقة بالذكاء الاصطناعي' : 'AI Correct Score'}</span>
         </nav>
 
         <section className="max-w-5xl mx-auto px-4 pt-4 pb-6">
