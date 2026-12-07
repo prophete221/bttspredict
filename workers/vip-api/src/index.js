@@ -365,7 +365,7 @@ async function createRequest(request, env, headers) {
   const depositUsd = Number(depositRaw)
   const contactChannel = String(form.get('contactChannel') || '')
   const telegramUsername = String(form.get('telegramUsername') || '').trim().replace(/^@/, '')
-  const whatsappPhone = String(form.get('whatsappPhone') || '').trim()
+  const whatsappPhone = String(form.get('whatsappPhone') || '').trim().replace(/[\s().-]/g, '')
   const requestConsent = String(form.get('consent') || '') === 'yes'
   const contactConsent = String(form.get('contactConsent') || '') === 'yes'
   const invalid = !PARTNERS.has(partner)
@@ -590,7 +590,7 @@ async function adminDecision(requestId, request, env, headers) {
       UPDATE vip_requests
       SET status = 'approved_pending_telegram', reviewed_at = ?, trial_expires_at = ?, telegram_invite_link = ?, telegram_invite_expires_at = ?
       WHERE id = ? AND status = 'pending_review' AND expires_at > ? AND telegram_invite_link IS NULL
-    `).bind(reviewedAt, trialExpiresAt, inviteLink, inviteExpiresAt, requestId, nowSeconds()).run()
+    `).bind(reviewedAt, trialExpiresAt, inviteLink, inviteLink ? inviteExpiresAt : null, requestId, nowSeconds()).run()
   } catch {
     if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     fail(503, 'storage_unavailable')
