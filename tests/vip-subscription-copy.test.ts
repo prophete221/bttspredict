@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 const page = readFileSync('src/app/vip/page.tsx', 'utf8')
 const plans = readFileSync('src/app/vip/VipPlans.tsx', 'utf8')
+const checkout = readFileSync('src/app/vip/VipCryptoCheckout.tsx', 'utf8')
 
 describe('VIP subscription offer copy', () => {
   it('does not promise lifetime access in any supported locale', () => {
@@ -22,5 +23,19 @@ describe('VIP subscription offer copy', () => {
     expect(plans).toContain('USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.')
     expect(plans).toContain('Pay with crypto')
     expect(plans).toContain('Payer en crypto')
+  })
+  it('centers crypto checkout above the page and only shows the pending receipt after confirmation', () => {
+    expect(checkout).toContain('createPortal')
+    expect(checkout).toContain('document.body')
+    expect(checkout).toContain("order.status !== 'awaiting_payment'")
+  })
+
+  it('shows a focused three-plan landing page without legacy tutorials or video sections', () => {
+    expect(page).toContain('<VipPlans')
+    expect(page).not.toContain('vip-hero-walkthrough-video')
+    expect(page).toContain("import VipWinHistory from './VipWinHistory'")
+    expect(page).toContain('<VipWinHistory onUnlock={() => setTrialOpen(true)} />')
+    expect(page).not.toContain('vipx-benefits')
+    expect(page).not.toContain('vipx-faq')
   })
 })

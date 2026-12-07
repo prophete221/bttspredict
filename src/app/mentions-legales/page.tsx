@@ -165,7 +165,7 @@ export default function MentionsLegalesPage() {
                     <strong className="text-gold">Nom du site :</strong> BTTSPredict
                   </p>
                   <p>
-                    <strong className="text-gold">Nature du site :</strong> Site informatif et d&apos;affiliation. BTTSPredict ne prend pas de paris sportifs, ne reçoit pas de dépôts destinés aux bookmakers et n&apos;agit pas comme bookmaker. La page VIP présente un essai gratuit de 72 heures et deux formules d&apos;abonnement numérique. Le paiement des abonnements n&apos;est pas encore ouvert : aucun paiement ne doit être envoyé avant la disponibilité du parcours officiel.
+                    <strong className="text-gold">Nature du site :</strong> Site informatif et d&apos;affiliation. BTTSPredict ne prend pas de paris sportifs, ne reçoit pas de dépôts destinés aux bookmakers et n&apos;agit pas comme bookmaker. La page VIP présente un essai gratuit de 72 heures et deux formules d&apos;abonnement numérique. Les formules payantes utilisent le paiement crypto officiel. Envoyez uniquement le montant exact à l&apos;adresse générée par une commande active dans le checkout du site ; l&apos;accès est activé après vérification du paiement. Si aucune commande ni adresse n&apos;est générée, n&apos;envoyez aucun fonds.
                   </p>
                   <p>
                     <strong className="text-gold">Contact :</strong>{' '}
@@ -226,7 +226,7 @@ export default function MentionsLegalesPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    BTTSPredict publie des informations, des analyses et des sélections sportives. Les abonnements VIP, lorsqu&apos;ils seront disponibles à l&apos;achat, donneront accès à du contenu numérique. Ils ne constituent ni une mise ni un dépôt auprès d&apos;un bookmaker. Les pronostics et statistiques sont fournis à titre informatif et ne garantissent aucun résultat.
+                    BTTSPredict publie des informations, des analyses et des sélections sportives. Les abonnements VIP donnent accès à du contenu numérique et sont réglés via le paiement crypto officiel. Ils ne constituent ni une mise ni un dépôt auprès d&apos;un bookmaker ; l&apos;accès est activé uniquement après vérification du paiement. Les pronostics et statistiques sont fournis à titre informatif et ne garantissent aucun résultat.
                   </p>
                   <p>
                     Les paris sportifs comportent des risques financiers importants. Les utilisateurs sont seuls responsables de leurs décisions de jeu et des sommes qu&apos;ils engagent. Les statistiques de précision affichées sur le site (voir /historique) sont basées sur des données historiques et ne garantissent en aucun cas des résultats futurs. Les performances passées ne préjugent pas des performances futures.

@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import type { Locale } from '@/lib/i18n'
 
 type Plan = 'gold' | 'diamond'
@@ -86,6 +87,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
 
   useEffect(() => {
     try {
@@ -156,7 +158,9 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
     ? /^[A-Za-z0-9_]{5,32}$/.test(telegram.trim().replace(/^@/, ''))
     : /^\+[1-9][0-9]{7,14}$/.test(phone.trim().replace(/[\s().-]/g, ''))
 
-  return (
+  if (!mounted) return null
+
+  return createPortal((
     <div className="vip-crypto-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
       <section className="vip-crypto-dialog" role="dialog" aria-modal="true" aria-labelledby="vip-crypto-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <button className="vip-crypto-close" type="button" onClick={onClose} aria-label={t.close}>×</button>
@@ -198,7 +202,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <p className="vip-crypto-warning">{t.warning}</p>
             <p><strong>{t.expiry} :</strong> {new Date(order.expiresAt * 1000).toLocaleString(lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US')}</p>
             {order.status === 'awaiting_payment' && <button type="button" disabled={busy} onClick={confirmPayment}>{busy ? t.sending : t.sent}</button>}
-            <p className="vip-crypto-status" aria-live="polite">{statusText}</p>
+            {order.status !== 'awaiting_payment' && <p className="vip-crypto-status" aria-live="polite">{statusText}</p>}
             {order.status === 'submitted' && <button type="button" disabled={busy} onClick={refreshOrder}>{busy ? t.sending : t.refresh}</button>}
             {order.status === 'active' && order.contactChannel === 'telegram' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="" width="20" height="20" />{t.telegramJoin}</a>}
             {order.status === 'active' && order.contactChannel === 'whatsapp' && order.whatsappChannelUrl && <a className="vip-crypto-invite" href={order.whatsappChannelUrl} target="_blank" rel="noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="20" height="20" />{t.whatsappJoin}</a>}
@@ -208,8 +212,8 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
         )}
         {error && <p className="vip-crypto-error" role="alert">{error}</p>}
         <style jsx>{`
-          .vip-crypto-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}
-          .vip-crypto-dialog{position:relative;width:min(100%,560px);max-height:90vh;overflow:auto;background:#10151d;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;color:#f4f6fa;box-shadow:0 24px 80px #000}
+          .vip-crypto-backdrop{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;isolation:isolate}
+          .vip-crypto-dialog{position:relative;align-self:center;justify-self:center;width:min(100%,560px);max-height:min(90dvh,820px);overflow:auto;background:#10151d;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;color:#f4f6fa;box-shadow:0 24px 80px #000}
           .vip-crypto-close{position:absolute;right:14px;top:10px;background:transparent;border:0;color:#fff;font-size:28px;cursor:pointer}
           .vip-crypto-dialog h2{font-size:1.55rem;font-weight:800;margin:12px 0 8px}.vip-crypto-dialog p{color:#b7c0ce;line-height:1.5}
           .vip-crypto-form,.vip-crypto-order{display:grid;gap:14px;margin-top:18px}.vip-crypto-form label{display:grid;gap:7px;font-weight:700}
@@ -230,5 +234,5 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
         `}</style>
       </section>
     </div>
-  )
+  ), document.body)
 }

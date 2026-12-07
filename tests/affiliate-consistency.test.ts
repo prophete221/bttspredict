@@ -23,7 +23,7 @@ describe('affiliate and VIP consistency', () => {
     expect(VIP_POLICY.access).toBe('72-hour-trial-request')
     expect(VIP_POLICY.approval).toBe('manual-review')
     expect(VIP_POLICY.trialDurationHours).toBe(72)
-    expect(VIP_POLICY.paidCheckout).toBe('not-available')
+    expect(VIP_POLICY.paidCheckout).toBe('crypto-checkout')
     expect(VIP_POLICY.publicData).toBe('request-status-only')
   })
 
