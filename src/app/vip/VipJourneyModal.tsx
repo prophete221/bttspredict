@@ -517,6 +517,7 @@ export default function VipUnlockModal({
         reviewedAt: null,
         inviteReady: false,
         inviteLink: null,
+        whatsappChannelUrl: null,
         inviteExpiresAt: null,
       })
       setProofFile(null)
