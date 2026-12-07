@@ -378,7 +378,7 @@ async function createRequest(request, env, headers) {
     || !['telegram', 'whatsapp'].includes(contactChannel)
   if (invalid) fail(422, 'invalid_request')
   if (contactChannel === 'telegram' && (!/^[A-Za-z0-9_]{5,32}$/.test(telegramUsername) || whatsappPhone || form.get('whatsappConsent'))) fail(422, 'invalid_request')
-  if (contactChannel === 'whatsapp' && (!/^\+[1-9][0-9]{7,14}$/.test(whatsappPhone) || String(form.get('whatsappConsent') || '') !== 'yes' || telegramUsername)) fail(422, 'invalid_request')
+    : contactChannel === 'whatsapp' && /^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
 
   const now = nowSeconds()
   await pruneExpired(env, now)
@@ -680,10 +680,10 @@ async function createCryptoOrder(request, env, headers) {
   const asset = data.asset
   const contactChannel = data.contactChannel === 'whatsapp' ? 'whatsapp' : data.contactChannel === 'telegram' ? 'telegram' : ''
   const telegramUsername = typeof data.telegramUsername === 'string' ? data.telegramUsername.trim().replace(/^@/, '') : ''
-  const whatsappPhone = typeof data.whatsappPhone === 'string' ? data.whatsappPhone.trim().replace(/[\\s().-]/g, '') : ''
+  const whatsappPhone = typeof data.whatsappPhone === 'string' ? data.whatsappPhone.trim().replace(/[\s().-]/g, '') : ''
   const validContact = contactChannel === 'telegram'
     ? /^[A-Za-z0-9_]{5,32}$/.test(telegramUsername)
-    : contactChannel === 'whatsapp' && /^\\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
+    : contactChannel === 'whatsapp' && /^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
   if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC', 'SOL', 'DOGE'].includes(asset) || !validContact) fail(422, 'invalid_order')
   const walletAddress = cryptoWallet(env, asset)
   if (!validWallet(asset, walletAddress)) fail(503, 'wallet_not_configured')
@@ -756,7 +756,7 @@ async function sendCryptoOwnerAlert(env, order) {
     contact,
     `Déclaration : ${submittedAt}`,
     `Adresse de réception : ${cryptoWallet(env, order.asset)}`,
-    `Revue admin : ${String(env.UI_ORIGIN || '').replace(/\\/+$/, '')}/vip-admin/admin.html`,
+    \`Revue admin : \${String(env.UI_ORIGIN || '').replace(/\/+$/, '')}/vip-admin/admin.html\`,
   ].join('\\n')
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 8000)
@@ -879,7 +879,7 @@ async function route(request, env, executionContext) {
 
   if (path === '/requests' && request.method === 'POST') return createRequest(request, env, headers)
   if (path === '/crypto/orders' && request.method === 'POST') return createCryptoOrder(request, env, headers)
-  const cryptoConfirmMatch = path.match(/^\\/crypto\\/orders\\/([0-9a-f-]{36})\\/confirm$/i)
+  const cryptoConfirmMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/confirm$/i)
   if (cryptoConfirmMatch && request.method === 'POST') return confirmCryptoPayment(cryptoConfirmMatch[1], request, env, headers)
   const cryptoStatusMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/status$/i)
   if (cryptoStatusMatch && request.method === 'GET') return cryptoOrderStatus(cryptoStatusMatch[1], request, env, headers)
