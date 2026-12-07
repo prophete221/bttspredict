@@ -32,7 +32,7 @@ La page VIP présente actuellement :
 - VIP Gold : 10 USD pour 30 jours.
 - VIP Diamond+ : 30 USD pour 30 jours.
 
-Le paiement des abonnements n'est pas encore ouvert. Aucun fonds ne doit être envoyé avant la mise à disposition du parcours officiel. L'accès payant ne peut être activé qu'après vérification du paiement. Ne pas présenter le paiement comme déjà opérationnel.
+Les abonnements payants utilisent le checkout crypto officiel de BTTSPredict. Envoyez uniquement le montant exact à l'adresse générée par une commande active dans le checkout du site ; n'utilisez jamais une adresse reçue dans un message ou sur une page tierce. L'accès est activé uniquement après vérification du paiement. Si le checkout ne génère pas de commande et d'adresse de paiement, n'envoyez aucun fonds.
 
 ## Affiliation et jeu responsable
 
