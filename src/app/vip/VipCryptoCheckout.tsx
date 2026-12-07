@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import type { Locale } from '@/lib/i18n'
 
 type Plan = 'gold' | 'diamond'
-type Asset = 'USDT_TRC20' | 'TRX' | 'BTC'
+type Asset = 'USDT_TRC20' | 'TRX' | 'BTC' | 'SOL' | 'DOGE'
 type Order = { id: string; receiptToken: string; asset: Asset; network: string; amount: string; walletAddress: string; expiresAt: number; status: string; paidUntil?: number | null; inviteLink?: string | null }
 
 const API = 'https://bttspredict-vip-production-api.luxxdii.workers.dev'
@@ -18,7 +18,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     warning: 'N’envoie que l’actif et le réseau sélectionnés. Un transfert sur un autre réseau peut être définitivement perdu.',
     usdtWarning: 'Envoyez uniquement de l’USDT sur le réseau TRON (TRC20) à cette adresse. Tout envoi depuis un autre réseau peut être définitivement perdu.',
     btcWarning: 'Bitcoin mainnet uniquement. Les BTC wrapped ou bridgés sur un autre réseau ne sont pas acceptés.',
-    usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
+    usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet', sol: 'Solana — SOL mainnet', doge: 'Dogecoin — DOGE mainnet', sol: 'Solana — SOL mainnet', doge: 'Dogecoin — DOGE mainnet', sol: 'Solana — SOL mainnet', doge: 'Dogecoin — DOGE mainnet',
     pending: 'Paiement en attente de vérification. Ton accès n’est pas encore actif.',
     active: 'Paiement validé. Voici ton invitation VIP personnelle :', rejected: 'Paiement refusé. Contacte le support avec la référence de commande.',
     submitted: 'TXID reçu. Vérification en cours par l’administration.', expired: 'Facture ou abonnement expiré. Crée une nouvelle facture si tu souhaites continuer.', error: 'Impossible de traiter la demande. Réessaie.',
@@ -140,11 +140,12 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
         {!order ? (
           <div className="vip-crypto-form">
             <label>{t.telegram}<input value={telegram} onChange={event => setTelegram(event.target.value)} placeholder={t.telegramHint} autoComplete="username" /></label>
-            <label>{t.asset}<select value={asset} onChange={event => setAsset(event.target.value as Asset)}>
-              <option value="USDT_TRC20">{t.usdt}</option><option value="TRX">{t.trx}</option><option value="BTC">{t.btc}</option>
-            </select></label>
-            {asset === 'USDT_TRC20' && <p className="vip-crypto-warning">{t.usdtWarning}</p>}
-            {asset === 'BTC' && <p className="vip-crypto-warning">{t.btcWarning}</p>}
+            <label>{t.asset}</label>
+            <div className="vip-crypto-assets" role="group" aria-label={t.asset}>
+              {([{ id: 'USDT_TRC20', label: t.usdt, icon: 'tether', color: '26A17B' }, { id: 'TRX', label: t.trx, icon: 'tron', color: 'EF0027' }, { id: 'BTC', label: t.btc, icon: 'bitcoin', color: 'F7931A' }, { id: 'SOL', label: t.sol, icon: 'solana', color: '9945FF' }, { id: 'DOGE', label: t.doge, icon: 'dogecoin', color: 'C2A633' }] as const).map(item => <button key={item.id} type="button" className={`vip-crypto-asset${asset === item.id ? ' selected' : ''}`} aria-pressed={asset === item.id} onClick={() => setAsset(item.id)}><img src={`https://cdn.simpleicons.org/${item.icon}/${item.color}`} alt="" width="25" height="25" /><span>{item.label}</span></button>)}
+            </div>
+            {(asset === 'USDT_TRC20' || asset === 'TRX') && <p className="vip-crypto-warning">{t.usdtWarning}</p>}
+            {asset === 'BTC' && <p className="vip-crypto-warning">{t.btcWarning}</p>
             <button type="button" disabled={busy || telegram.trim().replace(/^@/, '').length < 5} onClick={createOrder}>{busy ? t.creating : t.create}</button>
           </div>
         ) : (
@@ -175,6 +176,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
           .vip-crypto-dialog h2{font-size:1.55rem;font-weight:800;margin:12px 0 8px}.vip-crypto-dialog p{color:#b7c0ce;line-height:1.5}
           .vip-crypto-form,.vip-crypto-order{display:grid;gap:14px;margin-top:18px}.vip-crypto-form label,.vip-crypto-order label{display:grid;gap:7px;font-weight:700}
           .vip-crypto-form input,.vip-crypto-form select,.vip-crypto-order input{width:100%;padding:12px;border-radius:10px;background:#080d14;color:#fff;border:1px solid #394454}
+          .vip-crypto-assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.vip-crypto-asset{display:flex;align-items:center;gap:9px;text-align:left;padding:11px;border:1px solid #394454;border-radius:11px;background:#080d14;color:#f4f6fa;font-size:.85rem}.vip-crypto-asset img{flex:0 0 25px}.vip-crypto-asset.selected{border-color:#d7b75a;background:#282316;box-shadow:0 0 0 1px #d7b75a}
           .vip-crypto-form>button,.vip-crypto-order>button{padding:13px;border:0;border-radius:10px;background:#d7b75a;color:#111;font-weight:800;cursor:pointer}
           button:disabled{opacity:.5;cursor:not-allowed}.vip-crypto-warning{padding:12px;border-radius:10px;background:#3a2b16;color:#ffe0a0!important;font-size:.86rem}
           .vip-crypto-address{display:flex;gap:8px;align-items:center;background:#080d14;border:1px solid #394454;padding:10px;border-radius:10px;overflow-wrap:anywhere}
