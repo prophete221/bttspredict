@@ -242,7 +242,7 @@ async function health(env) {
     telegramInviteMode: 'manual-approval-private-status',
     telegramEnabled: false,
     inviteSent: false,
-    cryptoCheckoutConfigured: ['VIP_WALLET_USDT_TRC20', 'VIP_WALLET_TRX', 'VIP_WALLET_BTC'].every(name => typeof env[name] === 'string' && env[name].length > 20),
+    cryptoCheckoutConfigured: ['VIP_WALLET_USDT_TRC20', 'VIP_WALLET_TRX', 'VIP_WALLET_BTC', 'VIP_WALLET_SOL', 'VIP_WALLET_DOGE'].every(name => typeof env[name] === 'string' && env[name].length > 20),
     vipPublicationConfigured: publicationConfigured(env),
     vipPublicationTimezone: 'Africa/Dakar',
     vipPublicationTimes: VIP_PUBLICATION_TIMES,
@@ -618,12 +618,16 @@ function cryptoWallet(env, asset) {
   if (asset === 'USDT_TRC20') return String(env.VIP_WALLET_USDT_TRC20 || '')
   if (asset === 'TRX') return String(env.VIP_WALLET_TRX || '')
   if (asset === 'BTC') return String(env.VIP_WALLET_BTC || '')
+  if (asset === 'SOL') return String(env.VIP_WALLET_SOL || '')
+  if (asset === 'DOGE') return String(env.VIP_WALLET_DOGE || '')
   return ''
 }
 
 function validWallet(asset, address) {
   if (asset === 'USDT_TRC20' || asset === 'TRX') return /^T[A-Za-z0-9]{33}$/.test(address)
   if (asset === 'BTC') return /^bc1[a-z0-9]{25,87}$/.test(address)
+  if (asset === 'SOL') return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)
+  if (asset === 'DOGE') return /^D[1-9A-HJ-NP-Za-km-z]{33}$/.test(address)
   return false
 }
 
@@ -642,7 +646,7 @@ async function cryptoRateLimit(env, request) {
 
 async function cryptoUsdPrice(asset) {
   if (asset === 'USDT_TRC20') return 1
-  const coin = asset === 'TRX' ? 'tron' : 'bitcoin'
+  const coin = asset === 'TRX' ? 'tron' : asset === 'BTC' ? 'bitcoin' : asset === 'SOL' ? 'solana' : 'dogecoin'
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 7000)
   try {
@@ -667,13 +671,13 @@ async function createCryptoOrder(request, env, headers) {
   const plan = data.plan
   const asset = data.asset
   const telegramUsername = typeof data.telegramUsername === 'string' ? data.telegramUsername.trim().replace(/^@/, '') : ''
-  if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC'].includes(asset)
+  if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC', 'SOL', 'DOGE'].includes(asset)
     || !/^[A-Za-z0-9_]{5,32}$/.test(telegramUsername)) fail(422, 'invalid_order')
   const walletAddress = cryptoWallet(env, asset)
   if (!validWallet(asset, walletAddress)) fail(503, 'wallet_not_configured')
   const priceUsd = plan === 'gold' ? 10 : 30
   const usdRate = await cryptoUsdPrice(asset)
-  const decimals = asset === 'USDT_TRC20' ? 2 : asset === 'TRX' ? 6 : 8
+  const decimals = asset === 'USDT_TRC20' ? 2 : asset === 'TRX' ? 6 : asset === 'SOL' ? 9 : 8
   const [rateWhole, rateFraction = ''] = String(usdRate).split('.')
   const rateScale = 10n ** BigInt(rateFraction.length)
   const rateUnits = BigInt(`${rateWhole}${rateFraction}`)
@@ -692,18 +696,18 @@ async function createCryptoOrder(request, env, headers) {
       (id, receipt_hash, plan, price_usd, asset, network, expected_amount, wallet_address,
        telegram_username, status, created_at, expires_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)
-    `).bind(id, receiptHash, plan, priceUsd, asset, asset === 'BTC' ? 'BITCOIN' : 'TRON',
+    `).bind(id, receiptHash, plan, priceUsd, asset, asset === 'BTC' ? 'BITCOIN' : asset === 'SOL' ? 'SOLANA' : asset === 'DOGE' ? 'DOGECOIN' : 'TRON',
       amount, walletAddress, telegramUsername, now, expiresAt).run()
   } catch { fail(503, 'order_storage_unavailable') }
   return jsonResponse({
     ok: true,
-    order: { id, receiptToken, plan, priceUsd, asset, network: asset === 'BTC' ? 'Bitcoin mainnet' : 'TRON',
+    order: { id, receiptToken, plan, priceUsd, asset, network: asset === 'BTC' ? 'Bitcoin mainnet' : asset === 'SOL' ? 'Solana mainnet' : asset === 'DOGE' ? 'Dogecoin mainnet' : 'TRON',
       amount, walletAddress, expiresAt, status: 'awaiting_payment' },
   }, 201, headers)
 }
 
 function validTxid(asset, txid) {
-  if (asset === 'BTC') return /^[a-fA-F0-9]{64}$/.test(txid)
+  if (asset === 'SOL') return /^[1-9A-HJ-NP-Za-km-z]{87,88}$/.test(txid)
   return /^[a-fA-F0-9]{64}$/.test(txid)
 }
 
@@ -734,8 +738,8 @@ async function submitCryptoTx(orderId, request, env, headers) {
     if (String(error?.message || '').includes('UNIQUE')) fail(409, 'txid_already_used')
     fail(503, 'order_storage_unavailable')
   }
-  await sendCryptoOwnerAlert(env, { id: orderId, plan: order.plan, asset: order.asset, amount: order.expected_amount, txid: txid.toLowerCase(), telegram: order.telegram_username })
-  return jsonResponse({ ok: true, status: 'submitted' }, 200, headers)
+  const ownerAlertSent = await sendCryptoOwnerAlert(env, { id: orderId, plan: order.plan, asset: order.asset, amount: order.expected_amount, txid: txid.toLowerCase(), telegram: order.telegram_username })
+  return jsonResponse({ ok: true, status: 'submitted', ownerAlertSent }, 200, headers)
 }
 
 async function sendCryptoOwnerAlert(env, order) {
@@ -750,6 +754,7 @@ async function sendCryptoOwnerAlert(env, order) {
     `Montant attendu : ${order.amount}`,
     `TXID : ${order.txid}`,
     `Telegram : @${order.telegram}`,
+    `Revue admin : ${String(env.UI_ORIGIN || '').replace(/\\/+$/, '')}/vip-admin/admin.html`,
     'Vérifier le réseau, le destinataire, le montant et les confirmations avant validation.',
   ].join('\n')
   const controller = new AbortController()
