@@ -201,13 +201,21 @@ describe('VIP production Worker domain and private Telegram flow', () => {
     expect(missingContactDb.state.insert).toBeUndefined()
 
     const acceptedDb = createSubmissionDb()
+    let ownerMessage = ''
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init?: RequestInit) => {
+      ownerMessage = String(init?.body || '')
+      return new Response(JSON.stringify({ ok: true, result: { chat: { id: 123456789 } } }), { status: 200 })
+    }))
     const accepted = await worker.fetch(
       submissionRequest(true),
-      { DB: acceptedDb.DB, UI_ORIGIN, ADMIN_PASSWORD: 'mock-admin-password-over-16' } as never,
+      { DB: acceptedDb.DB, UI_ORIGIN, ADMIN_PASSWORD: 'mock-admin-password-over-16', TELEGRAM_BOT_TOKEN: 't'.repeat(30), TELEGRAM_OWNER_CHAT_ID: '123456789' } as never,
     )
     const result = await accepted.json()
     expect(accepted.status).toBe(201)
-    expect(result).toMatchObject({ ok: true, status: 'pending_review', telegramEnabled: false, inviteSent: false })
+    expect(result).toMatchObject({ ok: true, status: 'pending_review', telegramEnabled: false, inviteSent: false, ownerAlertSent: true })
+    expect(ownerMessage).toContain('Nouvelle demande d’essai VIP 72 h à vérifier')
+    expect(ownerMessage).toContain('10.00 USD')
+    expect(ownerMessage).toContain('account-test-123')
     expect(acceptedDb.state.insert?.sql).toContain('consent_version, consented_at, contact_consented_at')
     expect(acceptedDb.state.insert?.values[9]).toBe('vip-request-v1')
     expect(typeof acceptedDb.state.insert?.values[10]).toBe('string')
