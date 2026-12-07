@@ -9,6 +9,7 @@ import VipWinHistory from './VipWinHistory'
 import VipLockedPicks from './VipLockedPicks'
 import VipJourneyModal from './VipJourneyModal'
 import VipPlans from './VipPlans'
+import VipCryptoCheckout from './VipCryptoCheckout'
 import './vip.css'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
@@ -246,6 +247,7 @@ export default function VipPage() {
   const { lang: detectedLang } = useLanguage()
   const lang: Locale = detectedLang
   const [vipFlowOpen, setVipFlowOpen] = useState(false)
+  const [cryptoPlan, setCryptoPlan] = useState<'gold' | 'diamond' | null>(null)
 
   const text = VIP_PAGE_COPY[lang]
   const flow = VIP_FLOW[lang]
@@ -265,7 +267,7 @@ export default function VipPage() {
       <ErrorBoundary><Navbar /></ErrorBoundary>
 
       <main id="main-content">
-        <VipPlans lang={lang} onStartTrial={openVipFlow} />
+        <VipPlans lang={lang} onStartTrial={openVipFlow} onStartPaid={setCryptoPlan} />
         <div className="vipx-page-topline vipx-shell">
           <div className="vipx-page-topline__crumbs"><span>{text.memberTop}</span><span aria-hidden="true">/</span><strong>VIP</strong></div>
           <span className="vipx-page-topline__label"><i aria-hidden="true" />{text.eyebrow}</span>
@@ -464,6 +466,7 @@ export default function VipPage() {
 
       <ErrorBoundary><Footer /></ErrorBoundary>
       <VipJourneyModal isOpen={vipFlowOpen} onClose={() => setVipFlowOpen(false)} />
+      {cryptoPlan && <VipCryptoCheckout lang={lang} plan={cryptoPlan} onClose={() => setCryptoPlan(null)} />}
     </div>
   )
 }
