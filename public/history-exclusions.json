@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Matchs exclus de l'historique public (ne sont jamais comptés comme LOST/WON). Clé = date|match|marché. Respecté par scripts/update-win-history.mjs.",
-  "updatedAt": "2026-11-30T16:04:58Z",
+  "updatedAt": "2026-12-07T00:00:00Z",
   "entries": [
     {
       "key": "2026-11-05|Bayer Leverkusen vs Marseille|btts",
@@ -4304,6 +4304,167 @@
       "match": "Mallorca vs Castellón",
       "market": "btts",
       "excludedAt": "2026-11-30"
+    },
+    {
+      "key": "2026-12-06|Ceuta vs Albacete|over25",
+      "date": "2026-12-06",
+      "match": "Ceuta vs Albacete",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Rio Ave vs Casa Pia|over25",
+      "date": "2026-12-06",
+      "match": "Rio Ave vs Casa Pia",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Schalke 04 vs Borussia Dortmund|over25",
+      "date": "2026-12-06",
+      "match": "Schalke 04 vs Borussia Dortmund",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Estoril vs Vitória de Guimaraes|btts",
+      "date": "2026-12-06",
+      "match": "Estoril vs Vitória de Guimaraes",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Estoril vs Vitória de Guimaraes|over25",
+      "date": "2026-12-06",
+      "match": "Estoril vs Vitória de Guimaraes",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Sporting Gijón vs Granada|btts",
+      "date": "2026-12-06",
+      "match": "Sporting Gijón vs Granada",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Stade Rennais vs Brest|over25",
+      "date": "2026-12-06",
+      "match": "Stade Rennais vs Brest",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|AC Milan vs Parma|btts",
+      "date": "2026-12-06",
+      "match": "AC Milan vs Parma",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Estrela vs Gil Vicente|btts",
+      "date": "2026-12-06",
+      "match": "Estrela vs Gil Vicente",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Athletic Club vs Real Madrid|over25",
+      "date": "2026-12-06",
+      "match": "Athletic Club vs Real Madrid",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|AC Milan vs Parma|over25",
+      "date": "2026-12-06",
+      "match": "AC Milan vs Parma",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Marseille vs Nice|btts",
+      "date": "2026-12-06",
+      "match": "Marseille vs Nice",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Marseille vs Nice|over25",
+      "date": "2026-12-06",
+      "match": "Marseille vs Nice",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Girona vs Real Valladolid|over25",
+      "date": "2026-12-06",
+      "match": "Girona vs Real Valladolid",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Girona vs Real Valladolid|btts",
+      "date": "2026-12-06",
+      "match": "Girona vs Real Valladolid",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|SK Sturm Graz vs Austria Vienna|btts",
+      "date": "2026-12-06",
+      "match": "SK Sturm Graz vs Austria Vienna",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Osasuna vs Elche|btts",
+      "date": "2026-12-06",
+      "match": "Osasuna vs Elche",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|RC Celta Fortuna vs Mallorca|btts",
+      "date": "2026-12-06",
+      "match": "RC Celta Fortuna vs Mallorca",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Everton vs Fulham|over25",
+      "date": "2026-12-06",
+      "match": "Everton vs Fulham",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|SV Josko Ried vs WSG Swarovski Tirol|over25",
+      "date": "2026-12-06",
+      "match": "SV Josko Ried vs WSG Swarovski Tirol",
+      "market": "over25",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Ajax Amsterdam vs FC Utrecht|btts",
+      "date": "2026-12-06",
+      "match": "Ajax Amsterdam vs FC Utrecht",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|VfL Wolfsburg vs 1. FC Magdeburg|btts",
+      "date": "2026-12-06",
+      "match": "VfL Wolfsburg vs 1. FC Magdeburg",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-06|Gamba Osaka vs Yokohama F. Marinos|btts",
+      "date": "2026-12-06",
+      "match": "Gamba Osaka vs Yokohama F. Marinos",
+      "market": "btts",
+      "excludedAt": "2026-12-07"
     }
   ]
 }
