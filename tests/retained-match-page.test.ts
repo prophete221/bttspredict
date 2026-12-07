@@ -77,7 +77,7 @@ const PROTECTED_SEO_ROUTES = [
     files: [
       ['src/app/page.tsx', [
         'const TITLE = "BTTSPredict — Pronostics BTTS du jour et Over 2,5"',
-        'const DESCRIPTION = "Sélections football BTTS et Over 2.5 sur des matchs internationaux, avec historique public et méthode documentée. 18+."',
+        'const DESCRIPTION = "Pronostics BTTS du jour sur des matchs internationaux, avec sélections horodatées, historique public et méthode documentée. 18+."',
         "canonical: 'https://bttspredict.com/'",
         "fr: 'https://bttspredict.com/'",
         "en: 'https://bttspredict.com/en'",
@@ -101,8 +101,8 @@ const PROTECTED_SEO_ROUTES = [
     files: [
       ['src/app/[locale]/ai-correct-score-predictions/page.tsx', [
         "const url = `https://bttspredict.com/${locale}/ai-correct-score-predictions`",
-        "const title = 'Correct Score Predictions — Exact Scores'",
-        "const description = 'Correct-score selections appear only when a validated pick is available. No validated correct-score selection is currently published. 18+.'",
+        "const title = 'AI Correct Score Predictions — Exact Scores'",
+        "const description = 'Correct-score picks appear only after passing the publication checks. No local calculation or Poisson model is used. 18+.'",
         "fr: 'https://bttspredict.com/ai-correct-score-predictions'",
         "en: 'https://bttspredict.com/en/ai-correct-score-predictions'",
         "'x-default': 'https://bttspredict.com/ai-correct-score-predictions'",
@@ -110,16 +110,15 @@ const PROTECTED_SEO_ROUTES = [
         "openGraph: { title, description, url, siteName: 'BTTSPredict', type: 'website', locale: LOCALE_META[locale].htmlLang }",
       ]],
       ['src/app/ai-correct-score-predictions/layout.tsx', [
-        "title: 'Pronostics de score exact | BTTSPredict'",
-        "description: 'Les scores exacts sont affichés uniquement lorsqu’une sélection validée est disponible.",
+        "title: 'Pronostics de score exact par IA | BTTSPredict'",
+        "description: 'Les scores exacts ne sont publiés que si une sélection passe les contrôles de validation.",
         "canonical: 'https://bttspredict.com/ai-correct-score-predictions'",
-        "openGraph: {",
       ]],
       ['src/app/ai-correct-score-predictions/page.tsx', [
-        "title: 'Prédictions de score exact'",
-        "title: 'Correct Score Predictions'",
-        "message: 'Aucune sélection de score exact validée n’est actuellement publiée. Aucun score n’est ajouté artificiellement pour remplir la page.",
-        'There is currently no validated correct-score pick in the public selections. No score is added just to fill the page.',
+        "title: 'Prédictions de score exact par IA'",
+        "title: 'AI Correct Score Predictions'",
+        "message: 'Aucune sélection de score exact validée n’est actuellement publiée. BTTSPredict ne complète pas ce marché avec un calcul local ou un modèle de Poisson.",
+        'There is currently no validated correct-score pick in the public selections. BTTSPredict does not fill this market with a local calculation or a Poisson model.',
       ]],
     ],
   },
@@ -238,18 +237,18 @@ describe('five protected SEO routes', () => {
     const english = translationsFor('en')
     expect(english.home2.heroTitle1).toBe('The [World’s No.1]')
     expect(english.home2.heroTitle2).toBe('BTTS & Over\u00A02.5 Master Platform')
-    expect(english.home2.heroText).toBe('BTTS and Over 2.5 football selections | Public results tracking')
+    expect(english.home2.heroText).toBe('Best BTTS, Over 2.5 and surebets picks | Reliable football analysis')
     expect(english.hero.subtitle).toBe('BTTS and Over 2.5 picks for upcoming matches, tracked to the verified result.')
 
     const french = translationsFor('fr')
     expect(french.home2.heroTitle1).toBe('Plateforme [N°1 Mondiale]')
     expect(french.home2.heroTitle2).toBe('BTTS & Over\u00A02.5 Master')
-    expect(french.home2.heroText).toBe('Sélections football BTTS et Over 2.5 | Historique public vérifiable')
+    expect(french.home2.heroText).toBe('Meilleurs pronostics BTTS, Over 2.5 et surbets | Analyses foot fiables')
 
     const arabic = translationsFor('ar')
     expect(arabic.home2.heroTitle1).toBe('المنصة [الأولى عالمياً]')
     expect(arabic.home2.heroTitle2).toBe('BTTS و Over\u00A02.5 Master')
-    expect(arabic.home2.heroText).toBe('اختيارات كرة القدم BTTS وOver 2.5 | سجل نتائج عام قابل للتحقق')
+    expect(arabic.home2.heroText).toBe('أفضل توقعات BTTS و Over 2.5 والسيربيت | تحليلات كرة قدم موثوقة')
     expect(arabic.hero.subtitle).toBe('اختيارات BTTS وOver 2.5 لمباريات قادمة، وتُتابع حتى النتيجة الموثّقة.')
   })
 })
