@@ -13,7 +13,8 @@ const MAX_SUBMISSIONS_PER_WINDOW = 5
 const MAX_LOGIN_FAILURES = 5
 const SESSION_TTL_SECONDS = 3600
 const RETENTION_SECONDS = 7 * 24 * 60 * 60
-const INVITE_LINK_TTL_SECONDS = 7 * 24 * 60 * 60
+const TRIAL_DURATION_SECONDS = 72 * 60 * 60
+const INVITE_LINK_TTL_SECONDS = TRIAL_DURATION_SECONDS
 const PARTNERS = new Set(['linebet', '888starz', '1xbet', 'melbet'])
 const PARTNER_PROMO_CODES = { '1xbet': 'vipbtts', linebet: 'VISION221', melbet: 'Bttswin', '888starz': 'btts221' }
 const CONSENT_VERSION = 'vip-request-v1'
@@ -241,13 +242,14 @@ async function health(env) {
     telegramInviteMode: 'manual-approval-private-status',
     telegramEnabled: false,
     inviteSent: false,
+    cryptoCheckoutConfigured: ['VIP_WALLET_USDT_TRC20', 'VIP_WALLET_TRX', 'VIP_WALLET_BTC', 'VIP_WALLET_SOL', 'VIP_WALLET_DOGE'].every(name => typeof env[name] === 'string' && env[name].length > 20),
     vipPublicationConfigured: publicationConfigured(env),
     vipPublicationTimezone: 'Africa/Dakar',
     vipPublicationTimes: VIP_PUBLICATION_TIMES,
   }
 }
 
-async function sendOwnerTelegramAlert(env, requestId) {
+async function sendOwnerTelegramAlert(env, requestId, details = {}) {
   const token = env.TELEGRAM_BOT_TOKEN
   const chatId = String(env.TELEGRAM_OWNER_CHAT_ID || '')
   const origin = String(env.UI_ORIGIN || '').replace(/\/+$/, '')
@@ -262,7 +264,15 @@ async function sendOwnerTelegramAlert(env, requestId) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: chatId,
-        text: [`Référence : ${requestId}`, `Revue admin : ${origin}/vip-admin/admin.html`].join('\n'),
+        text: [
+          'Nouvelle demande d’essai VIP 72 h à vérifier',
+          `Référence : ${requestId}`,
+          `Bookmaker : ${details.partner || '—'} · Code : ${details.promoCode || '—'}`,
+          `Dépôt déclaré : ${Number(details.depositUsd || 0).toFixed(2)} USD`,
+          `Identifiant bookmaker : ${details.accountIdentifier || '—'}`,
+          `Contact : ${details.contactChannel === 'telegram' ? `@${details.telegramUsername || ''}` : details.whatsappPhone || '—'}`,
+          `Revue admin : ${origin}/vip-admin/admin.html`,
+        ].join('\n'),
         disable_web_page_preview: true,
       }),
       signal: controller.signal,
@@ -355,7 +365,7 @@ async function createRequest(request, env, headers) {
   const depositUsd = Number(depositRaw)
   const contactChannel = String(form.get('contactChannel') || '')
   const telegramUsername = String(form.get('telegramUsername') || '').trim().replace(/^@/, '')
-  const whatsappPhone = String(form.get('whatsappPhone') || '').trim()
+  const whatsappPhone = String(form.get('whatsappPhone') || '').trim().replace(/[\s().-]/g, '')
   const requestConsent = String(form.get('consent') || '') === 'yes'
   const contactConsent = String(form.get('contactConsent') || '') === 'yes'
   const invalid = !PARTNERS.has(partner)
@@ -368,7 +378,7 @@ async function createRequest(request, env, headers) {
     || !['telegram', 'whatsapp'].includes(contactChannel)
   if (invalid) fail(422, 'invalid_request')
   if (contactChannel === 'telegram' && (!/^[A-Za-z0-9_]{5,32}$/.test(telegramUsername) || whatsappPhone || form.get('whatsappConsent'))) fail(422, 'invalid_request')
-  if (contactChannel === 'whatsapp' && (!/^\+[1-9][0-9]{7,14}$/.test(whatsappPhone) || String(form.get('whatsappConsent') || '') !== 'yes' || telegramUsername)) fail(422, 'invalid_request')
+  if (contactChannel === 'whatsapp' && !/^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)) fail(422, 'invalid_request')
 
   const now = nowSeconds()
   await pruneExpired(env, now)
@@ -398,7 +408,7 @@ async function createRequest(request, env, headers) {
     if (message.includes('UNIQUE constraint failed')) fail(409, 'duplicate_active_request')
     fail(503, 'storage_unavailable')
   }
-  const ownerAlertSent = await sendOwnerTelegramAlert(env, requestId)
+  const ownerAlertSent = await sendOwnerTelegramAlert(env, requestId, { partner, promoCode, depositUsd, accountIdentifier, contactChannel, telegramUsername, whatsappPhone })
   return jsonResponse({
     ok: true,
     requestId,
@@ -419,14 +429,14 @@ async function applicantStatus(requestId, request, env, headers) {
   const receiptHash = await sha256Hex(match[1])
   const now = nowSeconds()
   let row = await env.DB.prepare(`
-    SELECT id, status, created_at, reviewed_at, expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
+    SELECT id, status, contact_channel, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
     WHERE id = ? AND receipt_hash = ? AND expires_at > ?
   `).bind(requestId, receiptHash, now).first()
   if (!row) fail(404, 'request_not_found')
   let inviteLink = row.telegram_invite_link
   let inviteExpiresAt = Number(row.telegram_invite_expires_at || 0)
-  if (row.status === 'approved_pending_telegram' && (!inviteLink || inviteExpiresAt <= now)) {
-    const nextExpiry = Math.min(Number(row.expires_at), now + INVITE_LINK_TTL_SECONDS)
+  if (row.status === 'approved_pending_telegram' && row.contact_channel === 'telegram' && Number(row.trial_expires_at) > now && (!inviteLink || inviteExpiresAt <= now)) {
+    const nextExpiry = Math.min(Number(row.trial_expires_at), Number(row.expires_at))
     const candidateLink = await createTelegramInviteLink(env, nextExpiry)
     let update
     try {
@@ -445,7 +455,7 @@ async function applicantStatus(requestId, request, env, headers) {
     } else {
       await revokeTelegramInvite(env, candidateLink)
       row = await env.DB.prepare(`
-        SELECT id, status, created_at, reviewed_at, expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
+        SELECT id, status, contact_channel, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
         WHERE id = ? AND receipt_hash = ? AND expires_at > ?
       `).bind(requestId, receiptHash, nowSeconds()).first()
       if (!row) fail(404, 'request_not_found')
@@ -453,9 +463,8 @@ async function applicantStatus(requestId, request, env, headers) {
       inviteExpiresAt = Number(row.telegram_invite_expires_at || 0)
     }
   }
-  const inviteReady = row.status === 'approved_pending_telegram'
-    && typeof inviteLink === 'string'
-    && inviteExpiresAt > nowSeconds()
+  const whatsappChannelUrl = row.status === 'approved_pending_telegram' && row.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : ''
+  const inviteReady = row.status === 'approved_pending_telegram' && Number(row.trial_expires_at) > nowSeconds() && (row.contact_channel === 'whatsapp' ? Boolean(whatsappChannelUrl) : typeof inviteLink === 'string' && inviteExpiresAt > nowSeconds())
   return jsonResponse({
     ok: true,
     requestId: row.id,
@@ -463,8 +472,11 @@ async function applicantStatus(requestId, request, env, headers) {
     createdAt: row.created_at,
     reviewedAt: row.reviewed_at,
     inviteReady,
-    inviteLink: inviteReady ? inviteLink : null,
-    inviteExpiresAt: inviteReady ? inviteExpiresAt : null,
+    trialExpiresAt: Number(row.trial_expires_at || 0) || null,
+    trialExpired: row.status === 'approved_pending_telegram' && Number(row.trial_expires_at || 0) <= nowSeconds(),
+    inviteLink: inviteReady && row.contact_channel === 'telegram' ? inviteLink : null,
+    whatsappChannelUrl: inviteReady && row.contact_channel === 'whatsapp' ? whatsappChannelUrl : null,
+    inviteExpiresAt: inviteReady && row.contact_channel === 'telegram' ? inviteExpiresAt : null,
     telegramInviteMode: 'manual-approval-private-status',
     telegramEnabled: false,
     inviteSent: false,
@@ -555,10 +567,11 @@ async function adminDecision(requestId, request, env, headers) {
   if (!['approve', 'reject'].includes(decision)) fail(422, 'invalid_decision')
   const now = nowSeconds()
   const requestRow = await env.DB.prepare(`
-    SELECT status, expires_at FROM vip_requests WHERE id = ? AND expires_at > ?
+    SELECT status, expires_at, trial_expires_at, contact_channel FROM vip_requests WHERE id = ? AND expires_at > ?
   `).bind(requestId, now).first()
   if (!requestRow) fail(404, 'request_not_found')
   if (requestRow.status !== 'pending_review') fail(409, 'request_not_pending')
+  if (decision === 'approve' && requestRow.contact_channel === 'whatsapp' && !configuredWhatsAppChannelUrl(env)) fail(503, 'whatsapp_channel_not_configured')
   const reviewedAt = new Date().toISOString()
   if (decision === 'reject') {
     const result = await env.DB.prepare(`
@@ -569,24 +582,25 @@ async function adminDecision(requestId, request, env, headers) {
     return jsonResponse({ ok: true, requestId, status: 'rejected', reviewedAt, inviteReady: false, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
   }
 
-  const inviteExpiresAt = Math.min(Number(requestRow.expires_at), now + INVITE_LINK_TTL_SECONDS)
-  const inviteLink = await createTelegramInviteLink(env, inviteExpiresAt)
+  const trialExpiresAt = now + TRIAL_DURATION_SECONDS
+  const inviteExpiresAt = Math.min(Number(requestRow.expires_at), trialExpiresAt)
+  const inviteLink = requestRow.contact_channel === 'telegram' ? await createTelegramInviteLink(env, inviteExpiresAt) : null
   let result
   try {
     result = await env.DB.prepare(`
       UPDATE vip_requests
-      SET status = 'approved_pending_telegram', reviewed_at = ?, telegram_invite_link = ?, telegram_invite_expires_at = ?
+      SET status = 'approved_pending_telegram', reviewed_at = ?, trial_expires_at = ?, telegram_invite_link = ?, telegram_invite_expires_at = ?
       WHERE id = ? AND status = 'pending_review' AND expires_at > ? AND telegram_invite_link IS NULL
-    `).bind(reviewedAt, inviteLink, inviteExpiresAt, requestId, nowSeconds()).run()
+    `).bind(reviewedAt, trialExpiresAt, inviteLink, inviteLink ? inviteExpiresAt : null, requestId, nowSeconds()).run()
   } catch {
-    await revokeTelegramInvite(env, inviteLink)
+    if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     fail(503, 'storage_unavailable')
   }
   if (Number(result.meta?.changes || 0) !== 1) {
-    await revokeTelegramInvite(env, inviteLink)
+    if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     fail(409, 'request_not_pending')
   }
-  return jsonResponse({ ok: true, requestId, status: 'approved_pending_telegram', reviewedAt, inviteReady: true, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
+  return jsonResponse({ ok: true, requestId, status: 'approved_pending_telegram', reviewedAt, inviteReady: requestRow.contact_channel === 'telegram', whatsappChannelUrl: requestRow.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : null, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
 }
 
 async function adminDelete(requestId, env, headers) {
@@ -602,6 +616,252 @@ async function adminLogout(session, env, headers) {
   const result = await env.DB.prepare('UPDATE vip_admin_sessions SET revoked_at = ? WHERE token_hash = ? AND revoked_at IS NULL')
     .bind(nowSeconds(), session.tokenHash).run()
   return jsonResponse({ ok: true, loggedOut: Number(result.meta?.changes || 0) === 1 }, 200, headers)
+}
+
+
+const CRYPTO_ORDER_TTL_SECONDS = 30 * 60
+const PAID_ACCESS_SECONDS = 30 * 24 * 60 * 60
+
+function configuredWhatsAppChannelUrl(env) {
+  const value = String(env.WHATSAPP_CHANNEL_URL || '').trim()
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' && ['whatsapp.com', 'www.whatsapp.com'].includes(url.hostname)
+      && /^\/channel\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) return url.toString()
+  } catch { /* An invalid or group invite URL is not a WhatsApp Channel link. */ }
+  return ''
+}
+
+function cryptoWallet(env, asset) {
+  if (asset === 'USDT_TRC20') return String(env.VIP_WALLET_USDT_TRC20 || '')
+  if (asset === 'TRX') return String(env.VIP_WALLET_TRX || '')
+  if (asset === 'BTC') return String(env.VIP_WALLET_BTC || '')
+  if (asset === 'SOL') return String(env.VIP_WALLET_SOL || '')
+  if (asset === 'DOGE') return String(env.VIP_WALLET_DOGE || '')
+  return ''
+}
+
+function validWallet(asset, address) {
+  if (asset === 'USDT_TRC20' || asset === 'TRX') return /^T[A-Za-z0-9]{33}$/.test(address)
+  if (asset === 'BTC') return /^bc1[a-z0-9]{25,87}$/.test(address)
+  if (asset === 'SOL') return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)
+  if (asset === 'DOGE') return /^D[1-9A-HJ-NP-Za-km-z]{33}$/.test(address)
+  return false
+}
+
+async function cryptoRateLimit(env, request) {
+  const ipHash = await sha256Hex(`crypto-order:${clientIp(request)}`)
+  const now = nowSeconds()
+  const row = await env.DB.prepare(`
+    INSERT INTO vip_crypto_rate_limits (ip_hash, window_start, hits) VALUES (?, ?, 1)
+    ON CONFLICT(ip_hash) DO UPDATE SET
+      hits = CASE WHEN vip_crypto_rate_limits.window_start <= ? THEN 1 ELSE vip_crypto_rate_limits.hits + 1 END,
+      window_start = CASE WHEN vip_crypto_rate_limits.window_start <= ? THEN ? ELSE vip_crypto_rate_limits.window_start END
+    RETURNING hits
+  `).bind(ipHash, now, now - RATE_WINDOW_SECONDS, now - RATE_WINDOW_SECONDS, now).first()
+  if (Number(row?.hits || 0) > 5) fail(429, 'rate_limited')
+}
+
+async function cryptoUsdPrice(asset) {
+  if (asset === 'USDT_TRC20') return 1
+  const coin = asset === 'TRX' ? 'tron' : asset === 'BTC' ? 'bitcoin' : asset === 'SOL' ? 'solana' : 'dogecoin'
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 7000)
+  try {
+    const response = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coin}&vs_currencies=usd`, {
+      headers: { Accept: 'application/json' }, signal: controller.signal,
+    })
+    if (!response.ok) fail(503, 'price_quote_unavailable')
+    const data = await response.json()
+    const price = Number(data?.[coin]?.usd)
+    if (!Number.isFinite(price) || price <= 0) fail(503, 'price_quote_unavailable')
+    return price
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    fail(503, 'price_quote_unavailable')
+  } finally { clearTimeout(timeout) }
+}
+
+async function createCryptoOrder(request, env, headers) {
+  if (request.method !== 'POST') fail(405, 'method_not_allowed')
+  await cryptoRateLimit(env, request)
+  const data = await readJson(request, 4096)
+  const plan = data.plan
+  const asset = data.asset
+  const contactChannel = data.contactChannel === 'whatsapp' ? 'whatsapp' : data.contactChannel === 'telegram' ? 'telegram' : ''
+  const telegramUsername = typeof data.telegramUsername === 'string' ? data.telegramUsername.trim().replace(/^@/, '') : ''
+  const whatsappPhone = typeof data.whatsappPhone === 'string' ? data.whatsappPhone.trim().replace(/[\s().-]/g, '') : ''
+  const validContact = contactChannel === 'telegram'
+    ? /^[A-Za-z0-9_]{5,32}$/.test(telegramUsername)
+    : contactChannel === 'whatsapp' && /^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
+  if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC', 'SOL', 'DOGE'].includes(asset) || !validContact) fail(422, 'invalid_order')
+  const walletAddress = cryptoWallet(env, asset)
+  if (!validWallet(asset, walletAddress)) fail(503, 'wallet_not_configured')
+  const priceUsd = plan === 'gold' ? 10 : 30
+  const usdRate = await cryptoUsdPrice(asset)
+  const decimals = asset === 'USDT_TRC20' ? 2 : asset === 'TRX' ? 6 : asset === 'SOL' ? 9 : 8
+  const [rateWhole, rateFraction = ''] = String(usdRate).split('.')
+  const rateScale = 10n ** BigInt(rateFraction.length)
+  const rateUnits = BigInt(`${rateWhole}${rateFraction}`)
+  const unitScale = 10n ** BigInt(decimals)
+  const numerator = BigInt(priceUsd) * rateScale * unitScale
+  const amountUnits = (numerator + rateUnits - 1n) / rateUnits
+  const amount = `${amountUnits / unitScale}.${String(amountUnits % unitScale).padStart(decimals, '0')}`
+  const now = nowSeconds()
+  const expiresAt = now + CRYPTO_ORDER_TTL_SECONDS
+  const id = crypto.randomUUID()
+  const receiptToken = randomHex(32)
+  const receiptHash = await sha256Hex(receiptToken)
+  try {
+    await env.DB.prepare(`
+      INSERT INTO vip_crypto_orders
+      (id, receipt_hash, plan, price_usd, asset, network, expected_amount, wallet_address,
+       telegram_username, contact_channel, whatsapp_phone, status, created_at, expires_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)
+    `).bind(id, receiptHash, plan, priceUsd, asset, asset === 'BTC' ? 'BITCOIN' : asset === 'SOL' ? 'SOLANA' : asset === 'DOGE' ? 'DOGECOIN' : 'TRON',
+      amount, walletAddress, contactChannel === 'telegram' ? telegramUsername : '', contactChannel, contactChannel === 'whatsapp' ? whatsappPhone : '', now, expiresAt).run()
+  } catch { fail(503, 'order_storage_unavailable') }
+  return jsonResponse({
+    ok: true,
+    order: { id, receiptToken, plan, priceUsd, asset, network: asset === 'BTC' ? 'Bitcoin mainnet' : asset === 'SOL' ? 'Solana mainnet' : asset === 'DOGE' ? 'Dogecoin mainnet' : 'TRON',
+      amount, walletAddress, expiresAt, status: 'awaiting_payment', contactChannel, telegramUsername: contactChannel === 'telegram' ? telegramUsername : null, whatsappPhone: contactChannel === 'whatsapp' ? whatsappPhone : null },
+  }, 201, headers)
+}
+
+async function confirmCryptoPayment(orderId, request, env, headers) {
+  if (request.method !== 'POST') fail(405, 'method_not_allowed')
+  const auth = request.headers.get('Authorization') || ''
+  const match = auth.match(/^Bearer ([a-f0-9]{64})$/)
+  if (!match) fail(404, 'order_not_found')
+  const receiptHash = await sha256Hex(match[1])
+  const now = nowSeconds()
+  const order = await env.DB.prepare(`
+    SELECT id, plan, asset, network, expected_amount, telegram_username, contact_channel, whatsapp_phone, status, expires_at
+    FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
+  `).bind(orderId, receiptHash).first()
+  if (!order) fail(404, 'order_not_found')
+  if (order.status !== 'awaiting_payment' || Number(order.expires_at) <= now) fail(409, 'order_not_payable')
+  const submittedAt = now
+  const result = await env.DB.prepare(`
+    UPDATE vip_crypto_orders SET status = 'submitted', submitted_at = ?
+    WHERE id = ? AND receipt_hash = ? AND status = 'awaiting_payment' AND expires_at > ?
+  `).bind(submittedAt, orderId, receiptHash, now).run()
+  if (Number(result.meta?.changes || 0) !== 1) fail(409, 'order_not_payable')
+  const ownerAlertSent = await sendCryptoOwnerAlert(env, { ...order, submitted_at: submittedAt })
+  return jsonResponse({ ok: true, status: 'submitted', ownerAlertSent }, 200, headers)
+}
+
+async function sendCryptoOwnerAlert(env, order) {
+  const token = env.TELEGRAM_BOT_TOKEN
+  const chatId = String(env.TELEGRAM_OWNER_CHAT_ID || '')
+  if (typeof token !== 'string' || token.length < 20 || !/^[1-9][0-9]{5,14}$/.test(chatId)) return false
+  const submittedAt = new Date(Number(order.submitted_at) * 1000).toISOString().replace('T', ' ').replace('.000Z', ' UTC')
+  const contact = order.contact_channel === 'whatsapp'
+    ? 'WhatsApp : ' + order.whatsapp_phone
+    : 'Telegram : @' + order.telegram_username
+  const message = [
+    'Nouveau paiement VIP déclaré',
+    'Commande : ' + order.id,
+    'Offre : ' + (order.plan === 'gold' ? 'Gold — 10 USD' : 'Diamond+ — 30 USD'),
+    'Actif/réseau : ' + order.asset + ' — ' + order.network,
+    'Montant attendu : ' + order.expected_amount,
+    contact,
+    'Déclaration : ' + submittedAt,
+    'Adresse de réception : ' + cryptoWallet(env, order.asset),
+    'Revue admin : ' + String(env.UI_ORIGIN || '').replace(/\/+$/, '') + '/vip-admin/admin.html',
+  ].join('\n')
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 8000)
+  try {
+    const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: message, disable_web_page_preview: true }), signal: controller.signal,
+    })
+    const result = await response.json().catch(() => ({}))
+    return response.ok && result?.ok === true && String(result?.result?.chat?.id) === chatId
+  } catch { return false } finally { clearTimeout(timeout) }
+}
+
+async function cryptoOrderStatus(orderId, request, env, headers) {
+  const auth = request.headers.get('Authorization') || ''
+  const match = auth.match(/^Bearer ([a-f0-9]{64})$/)
+  if (!match) fail(404, 'order_not_found')
+  const receiptHash = await sha256Hex(match[1])
+  const now = nowSeconds()
+  const row = await env.DB.prepare(`
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, contact_channel, telegram_username, whatsapp_phone, status,
+           created_at, expires_at, submitted_at, paid_until, telegram_invite_link, telegram_invite_expires_at
+    FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
+  `).bind(orderId, receiptHash).first()
+  if (!row) fail(404, 'order_not_found')
+  let status = row.status
+  if (status === 'awaiting_payment' && Number(row.expires_at) <= now) {
+    await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE id = ? AND status = 'awaiting_payment'").bind(orderId).run()
+    status = 'expired'
+  }
+  if (status === 'active' && Number(row.paid_until) <= now) {
+    await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE id = ? AND status = 'active'").bind(orderId).run()
+    status = 'expired'
+  }
+  return jsonResponse({ ok: true, order: {
+    id: row.id, plan: row.plan, priceUsd: row.price_usd, asset: row.asset, network: row.network,
+    amount: row.expected_amount, walletAddress: row.wallet_address, status,
+    expiresAt: row.expires_at, paidUntil: row.paid_until,
+    contactChannel: row.contact_channel, telegramUsername: row.telegram_username || null, whatsappPhone: row.whatsapp_phone || null,
+    inviteLink: status === 'active' && row.contact_channel === 'telegram' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,
+    whatsappChannelUrl: status === 'active' && row.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : null,
+  } }, 200, headers)
+}
+
+async function adminCryptoOrders(env, headers) {
+  const now = nowSeconds()
+  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'awaiting_payment' AND expires_at <= ?").bind(now).run()
+  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'active' AND paid_until <= ?").bind(now).run()
+  const result = await env.DB.prepare(`
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username, contact_channel, whatsapp_phone,
+           status, created_at, expires_at, submitted_at, reviewed_at, paid_until
+    FROM vip_crypto_orders ORDER BY created_at DESC LIMIT 100
+  `).all()
+  return jsonResponse({ ok: true, orders: result.results || [] }, 200, headers)
+}
+
+async function adminCryptoDecision(orderId, request, env, headers) {
+  if (request.method !== 'POST') fail(405, 'method_not_allowed')
+  const data = await readJson(request, 4096)
+  if (!['approve', 'reject'].includes(data.decision)) fail(422, 'invalid_decision')
+  const now = nowSeconds()
+  const order = await env.DB.prepare(`
+    SELECT id, status, telegram_username, contact_channel FROM vip_crypto_orders WHERE id = ?
+  `).bind(orderId).first()
+  if (!order || order.status !== 'submitted') fail(409, 'order_not_reviewable')
+  if (data.decision === 'approve' && order.contact_channel === 'whatsapp' && !configuredWhatsAppChannelUrl(env)) fail(503, 'whatsapp_channel_not_configured')
+  const reviewedAt = new Date(now * 1000).toISOString()
+  if (data.decision === 'reject') {
+    const result = await env.DB.prepare(`
+      UPDATE vip_crypto_orders SET status = 'rejected', reviewed_at = ?
+      WHERE id = ? AND status = 'submitted'
+    `).bind(reviewedAt, orderId).run()
+    if (Number(result.meta?.changes || 0) !== 1) fail(409, 'order_not_reviewable')
+    return jsonResponse({ ok: true, status: 'rejected' }, 200, headers)
+  }
+  const paidUntil = now + PAID_ACCESS_SECONDS
+  const inviteLink = order.contact_channel === 'telegram' ? await createTelegramInviteLink(env, paidUntil) : null
+  try {
+    const result = await env.DB.prepare(`
+      UPDATE vip_crypto_orders SET status = 'active', reviewed_at = ?, paid_until = ?,
+        telegram_invite_link = ?, telegram_invite_expires_at = ?
+      WHERE id = ? AND status = 'submitted'
+    `).bind(reviewedAt, paidUntil, inviteLink, inviteLink ? paidUntil : null, orderId).run()
+    if (Number(result.meta?.changes || 0) !== 1) {
+      if (inviteLink) await revokeTelegramInvite(env, inviteLink)
+      fail(409, 'order_not_reviewable')
+    }
+  } catch (error) {
+    if (inviteLink) await revokeTelegramInvite(env, inviteLink)
+    if (error instanceof ApiError) throw error
+    fail(503, 'order_storage_unavailable')
+  }
+  return jsonResponse({ ok: true, status: 'active', paidUntil, deliveryChannel: order.contact_channel, whatsappChannelUrl: order.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : null }, 200, headers)
 }
 
 async function route(request, env, executionContext) {
@@ -633,10 +893,24 @@ async function route(request, env, executionContext) {
   if (origin !== env.UI_ORIGIN) return jsonResponse({ ok: false, error: 'origin_required' }, 403, headers)
 
   if (path === '/requests' && request.method === 'POST') return createRequest(request, env, headers)
+  if (path === '/crypto/orders' && request.method === 'POST') return createCryptoOrder(request, env, headers)
+  const cryptoConfirmMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/confirm$/i)
+  if (cryptoConfirmMatch && request.method === 'POST') return confirmCryptoPayment(cryptoConfirmMatch[1], request, env, headers)
+  const cryptoStatusMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/status$/i)
+  if (cryptoStatusMatch && request.method === 'GET') return cryptoOrderStatus(cryptoStatusMatch[1], request, env, headers)
   const statusMatch = path.match(/^\/requests\/([0-9a-f-]{36})\/status$/i)
   if (statusMatch && request.method === 'GET') return applicantStatus(statusMatch[1], request, env, headers)
   if (path === '/admin/session' && request.method === 'POST') return adminLogin(request, env, headers)
 
+  if (path === '/admin/crypto-orders' && request.method === 'GET') {
+    await requireAdmin(request, env)
+    return adminCryptoOrders(env, headers)
+  }
+  const cryptoDecisionMatch = path.match(/^\/admin\/crypto-orders\/([0-9a-f-]{36})\/decision$/i)
+  if (cryptoDecisionMatch && request.method === 'POST') {
+    await requireAdmin(request, env)
+    return adminCryptoDecision(cryptoDecisionMatch[1], request, env, headers)
+  }
   if (path === '/admin/requests' && request.method === 'GET') {
     await requireAdmin(request, env)
     return adminList(env, headers)

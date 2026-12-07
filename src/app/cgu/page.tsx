@@ -188,7 +188,7 @@ export default function CGUPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    BTTSPredict est un site web à vocation <strong className="text-emerald">informative et d&apos;affiliation</strong> spécialisé dans les pronostics sportifs, plus particulièrement sur les marchés BTTS (Both Teams To Score) et Over 2,5 buts. Le site utilise des algorithmes d&apos;analyse statistique pour analyser des données statistiques et générer des pronostics football.
+                    BTTSPredict est un site informatif et d&apos;affiliation consacré aux sélections de football sur les marchés BTTS (Both Teams To Score) et Over 2,5 buts. Les sélections publiques sont issues du flux de publication validé. Les données de contexte ne deviennent pas un pronostic lorsqu&apos;aucune sélection valide n&apos;est disponible.
                   </p>
 
                   <div className="bg-panel/40 border border-edge/30 rounded-xl p-4 my-3">
@@ -196,7 +196,7 @@ export default function CGUPage() {
                       ⚠️ Point essentiel
                     </p>
                     <p className="text-cendre text-sm">
-                      BTTSPredict <strong className="text-papier">ne prend aucun pari</strong>, ne collecte <strong className="text-papier">aucun fonds</strong>, ne gère <strong className="text-papier">aucun compte de jeu</strong> et n&apos;agit pas en tant que bookmaker, intermédiaire ou opérateur de jeux d&apos;argent. Les utilisateurs parient à leur entière discrétion et sous leur seule responsabilité sur les plateformes de leur choix.
+                      BTTSPredict <strong className="text-papier">ne prend pas de paris sportifs</strong> et ne reçoit pas de dépôts destinés aux bookmakers. La page VIP présente des formules d&apos;accès à du contenu numérique ; le paiement de ces abonnements n&apos;est pas encore ouvert. BTTSPredict n&apos;agit pas comme bookmaker.
                     </p>
                   </div>
 
@@ -204,17 +204,17 @@ export default function CGUPage() {
                     Les services proposés par BTTSPredict incluent :
                   </p>
                   <ul className="list-disc list-inside space-y-1 ml-4 text-cendre">
-                    <li>Pronostics gratuits basés sur l&apos;analyse IA (marchés BTTS et Over 2,5)</li>
-                    <li>Pronostics VIP avec un indice de confiance plus élevé</li>
+                    <li>Sélections publiques BTTS et Over 2,5 issues du flux validé</li>
+                    <li>Accès VIP selon les formules et modalités affichées sur la page VIP</li>
                     <li>Analyses statistiques et historiques des matchs de football</li>
                     <li>Contenu éditorial : articles, guides et stratégies de paris sportifs</li>
                     <li>Liens d&apos;affiliation vers des plateformes de paris sportifs partenaires</li>
-                    <li>Détection de cotes potentiellement erronées sur les matchs FIFA virtuels</li>
+                    
                   </ul>
                 </div>
               </article>
 
-              {/* 3. Affiliation avec Linebet */}
+              {/* 3. Liens d’affiliation et partenaires */}
               <article className="card p-6">
                 <h2
                   className="text-2xl text-papier mb-4"
@@ -224,10 +224,10 @@ export default function CGUPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    BTTSPredict participe au programme d&apos;affiliation de Linebet. À ce titre, le site diffuse des liens sponsorisés vers la plateforme Linebet. Lorsqu&apos;un utilisateur s&apos;inscrit sur Linebet via un lien d&apos;affiliation présent sur BTTSPredict et y saisit le code promo VISION221 alors BTTSPredict perçoit une commission d&apos;affiliation.
+                    BTTSPredict publie des liens d&apos;affiliation vers certains opérateurs partenaires, notamment Linebet. Lorsqu&apos;un visiteur suit un lien d&apos;affiliation et réalise une action éligible selon le programme de l&apos;opérateur, BTTSPredict peut recevoir une commission.
                   </p>
                   <p>
-                    Cette relation d&apos;affiliation n&apos;affecte en aucune manière l&apos;objectivité des pronostics diffusés sur le site. Les analyses et recommandations sont générées indépendamment par notre algorithme d&apos;analyse statistique et ne sont pas influencées par notre partenariat avec Linebet.
+                    Les liens d&apos;affiliation sont signalés sur les pages concernées. Les conditions des offres, leur disponibilité et l&apos;application d&apos;un code promotionnel relèvent de l&apos;opérateur et doivent être vérifiées directement auprès de celui-ci.
                   </p>
                   <p>
                     Il est important de noter que :
@@ -260,10 +260,10 @@ export default function CGUPage() {
                     </p>
                   </div>
                   <p>
-                    Nos pronostics sont le résultat d&apos;analyses statistiques effectuées par notre algorithme d&apos;analyse statistique. Bien que notre taux de précision soit calculé en temps réel depuis /historique, ce chiffre repose sur des données passées et <strong className="text-emerald">ne garantit pas les résultats futurs</strong>. Les performances passées ne préjugent pas des performances futures.
+                    Les sélections publiées et les résultats vérifiés sont consultables dans l&apos;historique public. Les taux affichés décrivent uniquement les résultats enregistrés pour la période et le périmètre indiqués ; ils ne prédisent pas les résultats futurs.
                   </p>
                   <p>
-                    De nombreux facteurs imprévisibles peuvent influencer le résultat d&apos;un match de football : blessures de dernière minute, conditions météorologiques, décisions arbitrales, motivation des équipes, événements imprévus, etc. Aucun algorithme, aussi sophistiqué soit-il, ne peut intégrer l&apos;ensemble de ces variables avec certitude absolue.
+                    Le résultat d&apos;un match dépend de nombreux facteurs et reste incertain. Une sélection sportive ne constitue jamais une garantie de résultat ou de gain.
                   </p>
                   <p>
                     Les utilisateurs sont seuls responsables de l&apos;utilisation qu&apos;ils font des pronostics et des décisions de jeu qu&apos;ils prennent. BTTSPredict ne saurait être tenu responsable des pertes financières résultant de l&apos;utilisation de ses pronostics.
@@ -308,13 +308,13 @@ export default function CGUPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    L&apos;ensemble des contenus du site BTTSPredict — textes, graphismes, logos, icônes, images, algorithmes, pronostics, analyses, mises en page et codes sources — est protégé par le droit d&apos;auteur et les droits de propriété intellectuelle. Ces contenus appartiennent exclusivement à BTTSPredict ou font l&apos;objet d&apos;une licence d&apos;utilisation.
+                    Les contenus propres à BTTSPredict — textes, graphismes, logos, icônes, images, analyses, mises en page et éléments du site — sont protégés par les règles applicables à la propriété intellectuelle. Les contenus de tiers restent soumis aux droits de leurs titulaires.
                   </p>
                   <p>
                     Sont notamment protégés :
                   </p>
                   <ul className="list-disc list-inside space-y-1 ml-4 text-cendre">
-                    <li>L&apos;algorithme d&apos;analyse statistique et les modèles prédictifs utilisés pour générer les pronostics</li>
+                    
                     <li>Les designs, interfaces et éléments visuels du site</li>
                     <li>Les articles, guides et contenus éditoriaux publiés sur le site et le blog</li>
                     <li>Le nom commercial « BTTSPredict » et les éléments de marque associés</li>
@@ -373,22 +373,7 @@ export default function CGUPage() {
                 </div>
               </article>
 
-              {/* 9. Droit applicable et juridiction compétente */}
-              <article className="card p-6">
-                <h2
-                  className="text-2xl text-papier mb-4"
-                  style={{ fontFamily: "var(--font-bebas-neue), 'Bebas Neue', sans-serif", letterSpacing: '0.03em' }}
-                >
-                  9. Droit applicable et juridiction compétente
-                </h2>
-                <div className="space-y-3 text-cendre text-sm leading-relaxed">
-                  <p>
-                    Le droit applicable et la juridiction compétente pour BTTSPredict n&apos;ont pas été établis dans cette page. Toute obligation juridique spécifique à une juridiction est non vérifiée; aucune loi nationale ou régionale ni aucun tribunal particulier n&apos;est désigné ici.
-                  </p>
-                </div>
-              </article>
-
-              {/* 10. Contact */}
+              {/* 9. Contact */}
               <article className="card p-6">
                 <h2
                   className="text-2xl text-papier mb-4"
@@ -431,14 +416,14 @@ export default function CGUPage() {
                     </li>
                   </ul>
                   <p>
-                    Nous ferons notre possible pour répondre aux demandes. Aucun délai particulier de réponse n&apos;est garanti par cette page; les obligations éventuelles propres à une juridiction ne sont pas établies ici.
+                    Pour toute question relative à ces conditions, utilisez l&apos;adresse de contact indiquée sur cette page.
                   </p>
                 </div>
               </article>
 
               {/* Last updated */}
               <p className="text-center text-xs text-cendre pt-4">
-                Dernière mise à jour : 16 novembre 2026
+                Dernière mise à jour : 7 décembre 2026
               </p>
             </div>
           </div>

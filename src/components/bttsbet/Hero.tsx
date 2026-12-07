@@ -5,7 +5,6 @@ import { useScrollAnimation } from '@/hooks/useAnimations'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
-import { matchMetricLabels } from '@/lib/matchMetricLabels'
 import AnimatedTitle from './HeroWordmark'
 import MovingGradientButton from './MovingGradientButton'
 import BookmakerCardLinks from './BookmakerCardLinks'
@@ -18,8 +17,8 @@ import { getDakarDayDiff, hasDakarKickoffPassed } from '@/lib/dakar-date'
  * puis bandeau défilant des grands clubs européens suivis (décoratif,
  * logos locaux, défilement infini, pause au survol, désactivable via
  * prefers-reduced-motion).
- * Colonne droite : carte « Signal en vedette » — un VRAI match du flux
- * predictions.json (marchés, xG, forme, fiabilité, horodatage GMT),
+ * Colonne droite : carte « Signal en vedette » — un match à venir du flux
+ * predictions.json, avec uniquement les marchés publics suivis (BTTS et Over 2.5).
  * sans aucune statistique inventée. Fallback si flux vide : pipeline
  * de traitement factuel (4 étapes de la méthode).
  * La carte « Centre de transparence » est supprimée (décision produit).
@@ -54,11 +53,6 @@ interface FeedItem {
   awayLogo?: string
   confidence?: number
   reliabilityScore?: number
-  xgHome?: number
-  xgAway?: number
-  xgTotal?: number
-  formBTTS?: number
-  ai_exact_score?: string
   predictions?: MarketPick[]
   type?: string
   prediction?: string
@@ -78,13 +72,20 @@ function formatDay(dateStr: string, lang: Locale): string {
 }
 
 /** Richesse de données réelles d'un match — sert à choisir la vedette. */
+function isTrackedMarket(type: string): boolean {
+  const market = type.toLowerCase().replace(/[^a-z0-9.]/g, '')
+  return market.includes('btts') || market.includes('bothteamstoscore') || market.includes('over2.5') || market.includes('over25')
+}
+
+function publicPicks(match: FeedItem): MarketPick[] {
+  const candidates = match.predictions?.length
+    ? match.predictions
+    : match.type ? [{ type: match.type, prediction: match.prediction || '', confidence: match.confidence }] : []
+  return candidates.filter((pick) => isTrackedMarket(pick.type)).slice(0, 2)
+}
+
 function dataRichness(m: FeedItem): number {
-  return (
-    (m.predictions?.length ? 8 : 0) +
-    (m.xgTotal !== undefined ? 4 : 0) +
-    (m.ai_exact_score ? 2 : 0) +
-    (m.reliabilityScore !== undefined ? 1 : 0)
-  )
+  return publicPicks(m).length * 8 + (m.reliabilityScore !== undefined ? 1 : 0)
 }
 
 function plainTitle(text: string) {
@@ -101,7 +102,6 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
-  const metricLabels = matchMetricLabels(lang)
 
   const [featured, setFeatured] = useState<FeedItem | null>(null)
   const [ready, setReady] = useState(false)
@@ -118,7 +118,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
           : Array.isArray(pred?.predictions) ? pred.predictions : []
         // Signal en vedette : prochain match à venir avec les données les plus riches
         const upcoming = raw
-          .filter(m => !hasDakarKickoffPassed(m.date, m.time))
+          .filter(m => !hasDakarKickoffPassed(m.date, m.time) && publicPicks(m).length > 0)
           .sort((a, b) => dataRichness(b) - dataRichness(a))
         setFeatured(upcoming[0] || null)
         setReady(true)
@@ -132,9 +132,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
     ? ''
     : diff === 0 ? t.home2.mcToday : diff === 1 ? t.home2.mcTomorrow : formatDay(m.date, lang)
 
-  const picks: MarketPick[] = m
-    ? (m.predictions?.length ? m.predictions : m.type ? [{ type: m.type, prediction: m.prediction || '', confidence: m.confidence }] : []).slice(0, 3)
-    : []
+  const picks: MarketPick[] = m ? publicPicks(m) : []
 
   const pickWord = (word: string) =>
     word === 'Oui' ? t.predictions.bttsYes : word === 'Non' ? t.predictions.bttsNo : word
@@ -142,10 +140,6 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
   const liveHref = m && m.home && m.away && m.date
     ? localizedPath(`/match/${generateMatchSlug(m.home, m.away, m.date)}`, lang)
     : ''
-
-  const loc = lang === 'en' ? 'en-GB' : lang === 'ar' ? 'ar' : 'fr-FR'
-  const num = (v?: number, digits = 2) =>
-    v === undefined ? null : v.toLocaleString(loc, { maximumFractionDigits: digits })
 
   const pipeline = [
     { n: '01', title: t.home2.met1T },
@@ -216,19 +210,15 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
             <ul className="hp-hero__trust" aria-label={lang === 'en' ? 'Platform signals' : lang === 'ar' ? 'إشارات المنصة' : 'Signaux plateforme'}>
               <li>
                 <span className="hp-hero__trust-k">{lang === 'en' ? 'Markets' : lang === 'ar' ? 'الأسواق' : 'Marchés'}</span>
-                <span className="hp-hero__trust-v">BTTS · O2.5 · CS</span>
+                <span className="hp-hero__trust-v">BTTS · O2.5</span>
               </li>
               <li>
                 <span className="hp-hero__trust-k">{lang === 'en' ? 'Method' : lang === 'ar' ? 'المنهج' : 'Méthode'}</span>
                 <span
                   className="hp-hero__trust-v"
-                  title={lang === 'en'
-                    ? 'λ = expected goals modelled from recent form (no third-party xG feed)'
-                    : lang === 'ar'
-                      ? 'λ = الأهداف المتوقعة المحسوبة من اللياقة الحديثة (دون بيانات xG من طرف ثالث)'
-                      : 'λ = buts attendus modélisés sur la forme récente (aucune donnée xG tierce)'}
+                  title={lang === 'en' ? 'Selections are displayed from the validated public feed.' : lang === 'ar' ? 'تُعرض الاختيارات من موجز النشر العام المعتمد.' : 'Les sélections sont affichées depuis le flux public validé.'}
                 >
-                  {lang === 'en' ? 'Recent form + λ' : lang === 'ar' ? 'اللياقة الحديثة + λ' : 'Forme récente + λ'}
+                  {lang === 'en' ? 'Validated feed' : lang === 'ar' ? 'موجز معتمد' : 'Flux validé'}
                 </span>
               </li>
               <li>
@@ -286,7 +276,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                     </div>
                   </div>
 
-                  {(picks.length > 0 || m.ai_exact_score) && (
+                  {picks.length > 0 && (
                     <div className="hp-live__markets">
                       {picks.map(p => (
                         <span key={p.type} className={`hp-live__pick${p.type === 'BTTS' ? ' is-btts' : p.type.includes('Over') ? ' is-over' : ''}`}>
@@ -295,30 +285,10 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                           {p.confidence !== undefined && p.confidence > 0 && p.confidence <= 100 && <i>{p.confidence}%</i>}
                         </span>
                       ))}
-                      {m.ai_exact_score && (
-                        <span className="hp-live__pick is-exact">
-                          <b>{t.home2.mcExact}</b>
-                          <span>{m.ai_exact_score}</span>
-                        </span>
-                      )}
                     </div>
                   )}
 
-                  {(m.xgTotal !== undefined || m.formBTTS !== undefined) && (
-                    <div className="hp-live__data">
-                      {m.xgHome !== undefined && m.xgAway !== undefined && (
-                        <span title={metricLabels.teamGoalsDescription}><i>{metricLabels.teamGoals}</i> {num(m.xgHome)}/{num(m.xgAway)}</span>
-                      )}
-                      {m.xgTotal !== undefined && (
-                        <span title={metricLabels.combinedGoalsDescription}><i>{metricLabels.combinedGoals}</i> {num(m.xgTotal, 1)}</span>
-                      )}
-                      {m.formBTTS !== undefined && (
-                        <span title={metricLabels.recentBttsDescription}><i>{metricLabels.recentBtts}</i> {m.formBTTS}%</span>
-                      )}
-                    </div>
-                  )}
-
-                  {(picks.length > 0 || m.ai_exact_score) && (
+                  {(picks.length > 0) && (
                     <div className="hp-live__bookmakers">
                       <BookmakerCardLinks locale={lang} placement="hero-featured-match" />
                     </div>

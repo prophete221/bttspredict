@@ -20,9 +20,11 @@ describe('affiliate and VIP consistency', () => {
     expect(melbet?.promoCode).toBe('Bttswin')
     expect(star888?.promoCode).toBe('btts221')
     expect(VIP_POLICY.partners).toEqual(['1xbet', 'linebet', 'melbet', '888starz'])
-    expect(VIP_POLICY.access).toBe('locked')
-    expect(VIP_POLICY.approval).toBe('manual-owner-confirmation')
-    expect(VIP_POLICY.publicData).toBe('none')
+    expect(VIP_POLICY.access).toBe('72-hour-trial-request')
+    expect(VIP_POLICY.approval).toBe('manual-review')
+    expect(VIP_POLICY.trialDurationHours).toBe(72)
+    expect(VIP_POLICY.paidCheckout).toBe('not-available')
+    expect(VIP_POLICY.publicData).toBe('request-status-only')
   })
 
   it('keeps affiliate destinations present for all partners', () => {

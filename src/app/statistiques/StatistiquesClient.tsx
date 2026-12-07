@@ -111,7 +111,7 @@ function makeCopy(lang: 'fr' | 'en' | 'ar') {
     tableLeague: 'Compétition', tableWin: 'WIN', tableLost: 'LOST', tableRate: 'Taux', tableSample: 'Échantillon',
     verifiedOn: 'Résultats de matchs vérifiés.', updated: 'Dernière mise à jour des données', method: 'Méthodologie', results: 'Résultats vérifiés →', today: 'Pronostics du jour →',
     loading: 'Chargement des statistiques…', error: 'Impossible de charger les données de statistiques.', retry: 'Réessayer',
-    disclaimer: '18+ · Les paris sportifs comportent un risque de perte. Aucun résultat futur n\'est garanti. BTTSPredict ne prend pas de paris et ne collecte pas de fonds.',
+    disclaimer: '18+ · Les paris sportifs comportent un risque de perte. Aucun résultat futur n\'est garanti. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP n’est pas encore ouvert.',
   }
 }
 

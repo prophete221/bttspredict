@@ -9,7 +9,7 @@ const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/politique-confidentialite`
 const TITLE = 'Politique de confidentialité et données personnelles'
 const DESCRIPTION =
-  'Politique de confidentialité de BTTSPredict : données personnelles, cookies, services tiers, liens d’affiliation et moyens de contact pour exercer vos droits.'
+  'Politique de confidentialité de BTTSPredict : données de navigation, formulaires VIP, préférences de mesure d’audience et liens d’affiliation.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -159,10 +159,10 @@ export default function PolitiqueConfidentialitePage() {
                     </a>.
                   </p>
                   <p>
-                    Cette page décrit les pratiques relatives aux données que BTTSPredict présente sur le site. Elle ne constitue pas une analyse de conformité juridique; l&apos;applicabilité de textes précis et les obligations qui pourraient en découler ne sont pas vérifiées ici.
+                    Cette politique présente les principales catégories de données utilisées lors de la navigation et de l&apos;envoi d&apos;une demande VIP.
                   </p>
                   <p>
-                    Aucune conformité au RGPD, à une loi nationale ou à un régime régional particulier n&apos;est revendiquée dans cette page. Toute obligation juridique spécifique en matière de données personnelles est non vérifiée.
+                    
                   </p>
                 </div>
               </article>
@@ -177,25 +177,25 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Le code examiné ne constitue pas un inventaire complet des données traitées par l&apos;hébergement ou les services tiers. Les éléments ci-dessous décrivent des fonctions présentes dans cette version, sans certifier la configuration active de chaque déploiement.
+                    Les données traitées dépendent des fonctions que vous utilisez et des informations que vous choisissez de transmettre.
                   </p>
 
                   <h3 className="text-lg text-gold font-semibold mt-4 mb-2">2.1 Données de navigation</h3>
                   <p>
-                    Le code contient un module Google Analytics 4. Il ne le charge que dans un build de production, si un identifiant de mesure est configuré et si le choix « analytics » est activé dans le panneau de consentement. Cela ne confirme pas que l&apos;outil est actif dans chaque déploiement ni ne décrit les journaux éventuellement conservés par l&apos;hébergeur.
+                    Google Analytics 4 peut être chargé en production lorsque l&apos;identifiant de mesure est configuré et que vous avez activé la préférence de mesure d&apos;audience dans le panneau de consentement.
                   </p>
 
                   <h3 className="text-lg text-gold font-semibold mt-4 mb-2">2.2 Cookies</h3>
                   <p>
-                    Le panneau de consentement propose d&apos;accepter, de refuser ou de personnaliser des préférences. Le code enregistre ce choix dans le stockage local du navigateur, qui est distinct d&apos;un cookie. Le code examiné ne fournit pas un inventaire des cookies que pourraient déposer l&apos;hébergement ou les services tiers.
+                    Le panneau de consentement permet d&apos;accepter, de refuser ou de personnaliser la mesure d&apos;audience. Votre choix est enregistré dans le stockage local du navigateur.
                   </p>
                   <p>
-                    L&apos;option visible dans le panneau décrit un choix d&apos;interface; elle ne prouve pas, à elle seule, qu&apos;un service ou un cookie correspondant est actif. Le chargement de l&apos;outil Analytics est conditionné comme indiqué ci-dessus.
+                    Le chargement de Google Analytics dépend de la configuration du site et de votre choix de consentement.
                   </p>
 
                   <h3 className="text-lg text-gold font-semibold mt-4 mb-2">2.3 Données de contact</h3>
                   <p>
-                    Si vous écrivez à l&apos;adresse publiée sur cette page, le message et les coordonnées que vous choisissez d&apos;y inclure sont transmis par le service de messagerie utilisé. Cette page ne précise pas de durée de conservation ni d&apos;utilisation ultérieure non vérifiée.
+                    Lors d&apos;une demande d&apos;accès VIP, les informations saisies dans le formulaire peuvent inclure le partenaire choisi, le montant de dépôt déclaré, l&apos;identifiant du compte bookmaker, une image de preuve et un identifiant Telegram. Ces informations sont utilisées pour examiner la demande et sont supprimées au plus tard après 7 jours. N&apos;envoyez jamais de mot de passe, de code PIN, de code OTP ou de document d&apos;identité.
                   </p>
                 </div>
               </article>
@@ -210,7 +210,7 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Les fonctions visibles comprennent l&apos;affichage des pages et pronostics, des formulaires de demande, des liens d&apos;affiliation et des événements Analytics soumis au choix de consentement décrit ci-dessus. Cette liste ne décrit pas les opérations éventuelles de l&apos;hébergeur ou de chaque prestataire.
+                    Les informations sont utilisées pour afficher le site, traiter les demandes VIP, gérer les préférences de mesure d&apos;audience et suivre les clics d&apos;affiliation lorsque le consentement requis est donné.
                   </p>
                 </div>
               </article>
@@ -230,15 +230,15 @@ export default function PolitiqueConfidentialitePage() {
 
                   <h3 className="text-lg text-gold font-semibold mt-4 mb-2">4.1 Service d&apos;analyse</h3>
                   <p>
-                    Le code charge Google Analytics 4 uniquement dans un build de production lorsque l&apos;identifiant de mesure est configuré et que la préférence Analytics est activée. La configuration envoyée au service comporte un paramètre `anonymize_ip` et désactive Google Signals ainsi que la personnalisation publicitaire; ces réglages ne certifient pas l&apos;anonymat de l&apos;ensemble des données ni une conformité juridique.
+                    Google Analytics 4 est utilisé uniquement lorsque la configuration du site le permet et que vous avez activé la mesure d&apos;audience. Les données transmises à Google sont également soumises aux conditions et à la politique de confidentialité de Google.
                   </p>
 
-                  <h3 className="text-lg text-gold font-semibold mt-4 mb-2">4.2 Programme d&apos;affiliation Linebet</h3>
+                  <h3 className="text-lg text-gold font-semibold mt-4 mb-2">4.2 Liens d&apos;affiliation partenaires</h3>
                   <p>
-                    Certains liens vers Linebet et d&apos;autres partenaires comprennent des paramètres de suivi. Le code du site peut envoyer un événement de clic à Google Analytics si la préférence Analytics est activée. Le code examiné ne permet pas de confirmer les cookies, données ou durées de conservation utilisés ensuite par un partenaire; consultez sa propre politique après redirection.
+                    Certains liens vers Linebet et d&apos;autres partenaires comprennent des paramètres de suivi. Un clic sur un lien partenaire peut être associé à un identifiant d&apos;affiliation. Après redirection, le traitement des données relève également de la politique de confidentialité de l&apos;opérateur concerné.
                   </p>
                   <p>
-                    Le site ne mesure pas lui-même la réalisation d&apos;une inscription ou d&apos;une conversion chez l&apos;opérateur. Les conditions de suivi et les données traitées après l&apos;ouverture d&apos;un lien relèvent de la configuration du partenaire et ne sont pas détaillées ici.
+                    BTTSPredict ne contrôle pas les données collectées par les sites partenaires après votre redirection. Consultez leurs politiques avant de créer un compte.
                   </p>
 
                   <h3 className="text-lg text-gold font-semibold mt-4 mb-2">4.3 Autres services</h3>
@@ -258,7 +258,7 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Pour poser une question au sujet d&apos;informations que vous avez envoyées à BTTSPredict, vous pouvez utiliser l&apos;adresse de contact ci-dessous. Cette page ne qualifie pas une demande comme un droit prévu par une loi particulière et ne fixe pas de délai de réponse.
+                    Pour toute question concernant les informations que vous avez transmises à BTTSPredict, vous pouvez utiliser l&apos;adresse de contact ci-dessous.
                   </p>
                   <p>
                     Contact :{' '}
@@ -282,10 +282,10 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Le panneau de consentement est présent dans l&apos;application. Il propose d&apos;accepter, de refuser ou de personnaliser les préférences; le choix est enregistré dans le stockage local du navigateur. Le code ne fixe pas de durée d&apos;expiration pour ce choix.
+                    Vous pouvez modifier votre choix de mesure d&apos;audience depuis les préférences disponibles sur le site. Le choix est enregistré dans le stockage local du navigateur.
                   </p>
                   <p>
-                    Les durées des cookies éventuellement déposés par l&apos;hébergement ou les services tiers ne sont pas établies dans le code examiné. Aucune durée de conservation précise n&apos;est annoncée ici.
+                    Les services tiers peuvent appliquer leurs propres règles de durée de conservation. Consultez leurs politiques pour plus d&apos;informations.
                   </p>
                   <p>
                     Vous pouvez également gérer vos cookies directement via les paramètres de votre navigateur. La désactivation de certains cookies peut affecter le fonctionnement et l&apos;expérience du site.
@@ -303,7 +303,7 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Cette page ne décrit ni ne certifie les mesures de sécurité, de stockage ou de contrôle d&apos;accès appliquées par l&apos;hébergement et les prestataires. L&apos;indication HTTPS du navigateur, si elle apparaît pour la connexion en cours, concerne le transport de cette connexion et ne certifie pas les pratiques de stockage ou de traitement.
+                    N&apos;envoyez jamais de mot de passe, de code PIN, de code OTP, de document d&apos;identité ou de clé privée dans un formulaire ou un message. Aucun service en ligne ne peut garantir un risque zéro.
                   </p>
                 </div>
               </article>
@@ -318,7 +318,7 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Cette page peut être mise à jour. Consultez le texte actuellement affiché pour connaître son contenu. La notification requise et l&apos;effet juridique d&apos;une modification ou de l&apos;utilisation continue du site ne sont pas vérifiés ici.
+                    Cette politique peut être mise à jour pour refléter l&apos;évolution du site. La date de dernière mise à jour figure au bas de cette page.
                   </p>
                 </div>
               </article>
@@ -333,7 +333,7 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Pour toute question ou demande concernant les données présentées dans cette politique, vous pouvez nous contacter. Les droits et délais juridiques éventuellement applicables ne sont pas vérifiés ici :
+                    Pour toute question concernant les données présentées dans cette politique, vous pouvez nous contacter :
                   </p>
                   <ul className="list-none space-y-2 ml-2">
                     <li className="flex items-center gap-2">

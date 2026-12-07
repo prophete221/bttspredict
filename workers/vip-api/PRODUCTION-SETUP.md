@@ -7,8 +7,16 @@ Le Worker `bttspredict-vip-production-api` utilise une D1 dédiée : `bttspredic
 - Origine autorisée : `https://bttspredict.com`.
 - API prévue par la page VIP et l’administration : `https://bttspredict-vip-production-api.luxxdii.workers.dev`.
 - `workers.dev` activé pour ce seul Worker; URLs de prévisualisation désactivées. Aucune modification DNS du domaine `.com` n’est nécessaire.
-- Secrets runtime Cloudflare : `ADMIN_PASSWORD` (au moins 16 caractères) et `TELEGRAM_BOT_TOKEN`. Ne jamais les placer dans GitHub Actions, le frontend ou les fichiers du dépôt.
-- `TELEGRAM_CHANNEL_ID` est nécessaire pour créer les invitations du canal VIP existant. `TELEGRAM_OWNER_CHAT_ID` est facultatif pour les alertes privées de nouvelles demandes. Ces identifiants ne sont pas inclus dans le dépôt.
+- Secrets runtime Cloudflare : `ADMIN_PASSWORD` (au moins 16 caractères), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL_ID` et `TELEGRAM_OWNER_CHAT_ID`. Ne jamais les placer dans GitHub Actions, le frontend ou les fichiers du dépôt. Variables runtime Worker (adresses publiques, jamais de clés privées) : `VIP_WALLET_USDT_TRC20`, `VIP_WALLET_TRX`, `VIP_WALLET_BTC`, `VIP_WALLET_SOL`, `VIP_WALLET_DOGE` et `WHATSAPP_CHANNEL_URL` (format `https://whatsapp.com/channel/...`).
+- `TELEGRAM_CHANNEL_ID` est nécessaire pour créer les invitations du canal VIP Telegram. `WHATSAPP_CHANNEL_URL` contient le lien d'invitation du canal WhatsApp à afficher après activation. `TELEGRAM_OWNER_CHAT_ID` est facultatif pour les alertes privées de nouvelles demandes et de paiements. Ces identifiants ne sont pas inclus dans le dépôt.
+
+## Paiements VIP par crypto
+
+- Gold : 10 USD / 30 jours. Diamond+ : 30 USD / 30 jours. Actifs acceptés : USDT TRC20 (TRON), TRX (TRON), BTC sur Bitcoin mainnet, SOL sur Solana mainnet et DOGE sur Dogecoin mainnet.
+- Le Worker crée une facture de 30 minutes et calcule le montant crypto à partir du cours USD public au moment de la création. Les montants sont arrondis vers le haut à la précision de l'actif.
+- Le client copie l'adresse, envoie le montant affiché puis clique simplement sur « J'ai effectué le paiement ». Le Worker enregistre automatiquement l'heure de déclaration et notifie le propriétaire sur Telegram avec l'offre, le réseau, le montant attendu, l'adresse de réception et le canal/coordonnée du client. Aucun TXID n'est demandé.
+- La demande passe à `submitted`. L'administrateur retrouve les transferts sur l'explorateur à partir de l'adresse, du montant et de l'heure déclarée. Ne jamais approuver sur la seule déclaration du client.
+- Après activation, les abonnés Telegram reçoivent un lien individuel. Les abonnés WhatsApp voient le lien du canal WhatsApp configuré dans `WHATSAPP_CHANNEL_URL`.
 
 ## Canal Telegram non configuré
 
@@ -16,7 +24,7 @@ Sans `TELEGRAM_CHANNEL_ID`, la connexion admin, la consultation des demandes, le
 
 ## Stockage et traitement privé
 
-Appliquer les migrations `0001` à `0005` dans l’ordre et conserver le journal `d1_migrations`. Les preuves restent dans D1, inaccessibles sans session admin. Le cron horaire `0 * * * *` exécute uniquement la purge des données expirées.
+Appliquer les migrations `0001` à `0010` dans l’ordre et conserver le journal `d1_migrations`. Les preuves restent dans D1, inaccessibles sans session admin. Le cron horaire `0 * * * *` exécute uniquement la purge des données expirées.
 
 L’analyse VIP est séparée de l’enrichisseur public : `enrich_vip_candidates.py` lit le flux gratuit existant et écrit seulement dans `.private/`. Le générateur et le Worker exigent une probabilité estimée de 70–78 %, des taux empiriques d’au moins 70 % au global et pour chaque équipe, les échantillons minimaux, une source fraîche et une confiance élevée. Aucun candidat n’est fabriqué si ces critères ne sont pas remplis.
 

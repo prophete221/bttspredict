@@ -11,7 +11,7 @@
   "trackingPeriod": {
     "startDate": "2026-08-08",
     "isPublicPeriod": true,
-    "disclaimer": "Nouvelle période de suivi lancée le 2026-08-08. Les résultats sont publiés et vérifiés progressivement. Le volume actuel est encore insuffisant pour évaluer statistiquement la performance du modèle. Aucun résultat futur n'est garanti.",
+    "disclaimer": "Le suivi public a commencé le 2026-08-08. Les totaux et taux sont calculés sur les sélections vérifiées comprises dans la période stats.period indiquée dans cette archive; le début du suivi et le début de la plage de données ne sont pas nécessairement identiques. Les éléments en attente et non vérifiables restent séparés. Aucun résultat futur n'est garanti.",
     "insufficientVolume": false
   },
   "stats": {

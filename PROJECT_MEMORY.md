@@ -448,3 +448,24 @@ les pertes d'historique se retirent via le mécanisme officiel `history-exclusio
 6. Si tout est bon : rendre compte à l'utilisateur en français (avec preuves URL),
    puis proposer la suite (itérations SEO, mesure GSC à 3-4 semaines).
 7. Mettre à jour ce fichier si l'état du projet change.
+
+
+### 4.13 Reprise VIP crypto : blocage Cloudflare / plan de continuité (2026-12-07 ~15:00 UTC)
+- Projet : BTTSPredict VIP, branche `chatgpt/vip-subscriptions-crypto-2026-12-07`, PR #156. Source relue : `docs/vip-subscriptions/PROJECT_CONTEXT.md`.
+- Parcours à préserver strictement : essai gratuit 72 h via l'inscription bookmaker existante, dépôt bookmaker minimum 3 $, preuve + revue manuelle. Ne pas rediriger ce dépôt vers BTTSPredict et ne pas altérer le Worker existant qui sert ce parcours.
+- Offres payantes voulues : Gold 10 $ / 30 jours; Diamond+ 30 $ / 30 jours. Paiement crypto séparé. Les wallets sont des secrets privés, jamais dans Git.
+- Important : la description actuelle de PR #156 dit que le paiement crypto reste désactivé jusqu'à implémentation d'une vérification blockchain indépendante et d'une authentification du compte; PR toujours open/draft/non-merged, head `012c5cd4029111afc099b1fd4c449e8691ddf8ec`. La description précise aussi qu'aucune ressource production, base D1, secret ou déploiement n'a été modifié. Des tentatives de mutation D1/secrets dans la session ont eu des retours masqués/non vérifiables : ne pas annoncer que les migrations 0008/0009 sont réellement appliquées ni que les secrets sont enregistrés sans lecture de confirmation.
+- L'utilisateur rapporte que sa connexion au dashboard Cloudflare semble perdue/déconnectée. Il veut que le VIP paid soit opérationnel aujourd'hui, et demande une alternative si Cloudflare est inaccessible, tout en gardant le Cloudflare déjà configuré pour l'essai bookmaker 72 h. Stratégie : diagnostiquer récupération d'accès Cloudflare; en parallèle étudier hébergement du seul nouveau checkout payant ailleurs (Render/Fly.io/VPS), sans changer DNS ni toucher au Worker trial. Évaluer le coût, l'accès aux secrets, DB, cron/webhooks, Telegram, TLS et compatibilité front avant de choisir.
+- Vérifier les réseaux réellement codés : code connu semble limité à USDT TRC20, TRX, BTC; ne pas annoncer SOL/DOGE pris en charge sans implémentation. Exiger vérification on-chain indépendante (réseau, adresse de destination, montant, confirmations, TXID non réutilisé) avant activation d'un abonnement; pas de simple validation manuelle d'un TXID non vérifié.
+- Adresses wallet : déjà fournies dans un échange antérieur selon le propriétaire; ne pas les redemander inutilement, mais ne pas les exposer ni les inscrire dans les fichiers du dépôt. Si les valeurs ne sont pas récupérables de façon fiable, demander leur saisie directement dans les secrets du nouvel hébergeur.
+- Aucun merge/deploy sans autorisation explicite. Protéger les 5 pages SEO/meta protégées. Répondre en français, bref et factuel.
+
+## BTTSPredict VIP — mise à jour 2026-12-07 15:25 UTC
+- Cloudflare `whoami` confirme l'accès API `luxxdii@gmail.com`; cela ne rétablit pas la session navigateur de l'utilisateur.
+- PR #156/branche `chatgpt/vip-subscriptions-crypto-2026-12-07` : checkout étendu à USDT TRC20, TRX, BTC mainnet, SOL mainnet et DOGE mainnet. Logos via Simple Icons, montant affiché, adresse copiable, soumission TXID. Backend calcule les cours SOL/DOGE, valide formats d'adresse/TXID et réseau; admin a les bons liens d'explorateur.
+- Migration `0010_vip_crypto_sol_doge.sql` créée mais PAS appliquée en production.
+- Notifications Telegram : demande trial bookmaker 72 h alerte le propriétaire avec détails; soumission TXID crypto envoie une alerte privée. Le propriétaire doit vérifier manuellement le TXID sur le bon explorateur (réseau, adresse, montant, succès, confirmations) avant validation. Pas de vérification automatique blockchain.
+- Les adresses publiques des cinq wallets ont été retrouvées depuis le contexte antérieur et formats conformes. La tentative d'écriture des secrets Worker a été bloquée par les contrôles de sécurité OpenAI; aucun secret wallet n'a été enregistré. Garder les adresses hors Git.
+- CI `47852921389` était encore pending lors de la vérification. PR #156 reste draft/open, non fusionnée et non déployée. Aucun fichier des pages SEO protégées n'a été modifié.
+- Aucun merge, deploy, migration production ou secret wallet sans autorisation explicite et confirmation vérifiable.
+

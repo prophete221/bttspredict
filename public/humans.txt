@@ -1,21 +1,11 @@
-/* TEAM */
-Équipe : Analystes BTTSPredict
-Site : https://bttspredict.com
-Localisation : Dakar, Sénégal
-Contact : support@bttspredict.com
+# BTTSPredict — site information
 
-/* FONDATEUR */
-Fondateur : Expert BTTSPredict
-Rôle : Analyste Football Senior & Fondateur
-Expertise : Modèle de Poisson, Expected Goals (xG), analyse statistique football
+Site: https://bttspredict.com
+Public focus: football selections for BTTS (Both Teams To Score) and Over 2.5 goals
+Public methodology: https://bttspredict.com/methodologie
+Public results archive: https://bttspredict.com/historique
+Machine-readable results: https://bttspredict.com/win-history.json
 
-/* MISSION */
-Mission : Devenir la plateforme de référence de prédiction BTTS et Over 2.5 en Afrique de l'Ouest & Maroc, en imposant un standard de transparence inégalé dans l'industrie des pronostics sportifs.
+The website publishes selections from its validated public feed. Contextual match information is not itself a selection. Results are recorded after matches and are not guarantees of future outcomes.
 
-/* TECHNOLOGIE */
-Modèle : Distribution de Poisson calibrée sur la forme récente des équipes (5 derniers matchs)
-Sources : ESPN API, TheSportsDB (données publiques uniquement)
-
-/* THANKS */
-Merci aux parieurs qui nous font confiance quotidiennement.
-Suivi public vérifiable depuis le 2026-08-08 : https://bttspredict.com/historique
+Public tracking period started: 2026-08-08

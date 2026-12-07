@@ -524,7 +524,7 @@ function run({ write, dir = DIR, now = Date.now(), includeFullHistory = false })
     trackingPeriod: {
       startDate: TRACKING_START,
       isPublicPeriod: true,
-      disclaimer: "Nouvelle période de suivi lancée le " + TRACKING_START + ". Les résultats sont publiés et vérifiés progressivement. Le volume actuel est encore insuffisant pour évaluer statistiquement la performance du modèle. Aucun résultat futur n'est garanti.",
+      disclaimer: "Le suivi public a commencé le " + TRACKING_START + ". Les totaux et taux sont calculés sur les sélections vérifiées comprises dans la période stats.period indiquée dans cette archive; le début du suivi et le début de la plage de données ne sont pas nécessairement identiques. Les éléments en attente et non vérifiables restent séparés. Aucun résultat futur n'est garanti.",
       insufficientVolume: newStats.total < 30,
     },
     stats: newStats,

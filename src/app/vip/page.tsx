@@ -8,6 +8,8 @@ import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import VipWinHistory from './VipWinHistory'
 import VipLockedPicks from './VipLockedPicks'
 import VipJourneyModal from './VipJourneyModal'
+import VipPlans from './VipPlans'
+import VipCryptoCheckout from './VipCryptoCheckout'
 import './vip.css'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
@@ -58,9 +60,6 @@ const Icon = {
   crown: () => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 18h20M4 18l-1.5-9 5.5 4 4-7 4 7 5.5-4L20 18" /></svg>
   ),
-  whatsapp: () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01-1.87-1.87-4.36-2.91-7.01-2.91zm0 1.67c2.2 0 4.27.86 5.82 2.42 1.56 1.56 2.42 3.63 2.42 5.82 0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.81-1.29-1.24-2.79-1.24-4.34 0-4.54 3.7-8.24 8.24-8.24z" /><path d="M9.1 7.3c-.2-.45-.42-.46-.6-.47l-.52-.01c-.18 0-.47.07-.72.34-.25.27-.94.92-.94 2.24 0 1.32.96 2.6 1.1 2.78.13.18 1.88 3 4.6 4.09 2.27.9 2.73.72 3.23.68.5-.05 1.6-.65 1.82-1.29.23-.63.23-1.17.16-1.29-.07-.11-.25-.18-.52-.32-.27-.13-1.6-.79-1.85-.88-.25-.09-.43-.13-.61.14-.18.27-.7.87-.86 1.05-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.72-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.13-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.47-.83-2.01z" /></svg>
-  ),
   spark: () => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" /></svg>
   ),
@@ -92,80 +91,80 @@ const VIP_PAGE_COPY: Record<Locale, VipPageText> = {
   fr: {
     eyebrow: 'Accès VIP privé', freeLink: 'Pronostics gratuits', trust1: 'Scores vérifiés ESPN',
     trust2: 'Historique VIP',
-    memberTop: 'BTTSPredict', memberKind: 'Accès à vie après examen de la demande',
+    memberTop: 'BTTSPredict', memberKind: 'Essai gratuit de 72 heures après confirmation',
     memberPerks: 'Pronostics · Statistiques complètes · Notifications · Alertes de signaux',
-    memberVerified: 'En attente de validation',
+    memberVerified: 'Accès en préparation',
     benefitsEyebrow: 'Espace VIP',
     benefitsTitle: 'L’accès VIP comprend les pronostics, les statistiques, les notifications et les alertes.',
-    b1Title: 'Accès VIP à vie', b1Desc: 'L’accès à vie est activé après validation de votre demande.',
+    b1Title: 'Essai VIP gratuit de 72 h', b1Desc: 'L’accès est disponible pendant 72 heures après confirmation de votre demande.',
     b2Title: 'Pronostics VIP', b2Desc: 'Les pronostics à venir sont réservés aux membres VIP.',
     b3Title: 'Statistiques complètes', b3Desc: 'Les statistiques complètes sont réservées à l’accès VIP approuvé; aucun chiffre de performance n’est promis ici.',
     b4Title: 'Notifications', b4Desc: 'Les notifications sont réservées aux membres dont l’accès VIP a été approuvé.',
     b5Title: 'Alertes de signaux', b5Desc: 'Les alertes de signaux sont réservées aux membres dont l’accès VIP a été approuvé.',
-    b6Title: 'Examen de la demande', b6Desc: 'L’accès est activé après examen de votre demande.',
+    b6Title: 'Activation de l’accès', b6Desc: 'Votre espace VIP devient accessible après confirmation de votre demande.',
     trustEyebrow: 'Confiance & transparence', trustTitle: 'Vérifiable — pas des promesses',
     trustDesc: 'Les pronostics publics restent consultables avec leurs résultats. Aucun gain n’est garanti; les paris sportifs comportent des risques.', trustLink: 'Historique VIP',
     faqTitle: 'Questions fréquentes',
     faq1Q: 'Les offres sont-elles identiques partout ?', faq1A: 'Non. Les informations et conditions peuvent varier selon l’opérateur et le pays. Consulte le guide dédié et les informations actuelles de l’opérateur.',
     faq2Q: 'Où trouver le code promo ?', faq2A: 'Le code exact de chaque partenaire figure sur son guide dédié. Cette page VIP générale ne révèle pas de code.',
-    faq3Q: 'Comment obtenir l’accès VIP ?', faq3A: 'L’accès est activé après examen de votre demande. Le contenu reste verrouillé jusque-là.',
+    faq3Q: 'Comment obtenir l’accès VIP ?', faq3A: 'Pour l’essai gratuit, suis le parcours bookmaker. Gold et Diamond+ sont activés après confirmation du paiement crypto.',
     faq4Q: 'Quel identifiant faut-il fournir ?', faq4A: 'Le formulaire demande l’identifiant de ton compte bookmaker. N’envoie aucune pièce d’identité, aucun mot de passe, PIN ou code OTP.',
     faq5Q: 'Des gains sont-ils garantis ?', faq5A: 'Non. Aucun résultat n’est garanti dans les paris sportifs. Ne mise jamais plus que ce que tu peux te permettre de perdre (18+).',
-    finalTitle: 'Demander l’accès VIP', finalDesc: 'Après un dépôt minimum de 3 $ sur votre compte bookmaker, envoyez votre demande. L’accès VIP est activé après examen.',
+    finalTitle: 'Demander l’accès VIP', finalDesc: 'Pour l’essai gratuit de 72 h, conserve le parcours bookmaker avec dépôt minimum de 3 $. Gold et Diamond+ disposent d’un paiement crypto séparé.',
     responsible: '18+ · Les paris sportifs comportent des risques. Aucun gain n’est garanti. Joue de manière responsable.',
-    footerNote: 'BTTSPredict est un site d’information et d’affiliation : il ne prend pas de paris et ne collecte pas de fonds.',
+    footerNote: 'Le dépôt bookmaker de 3 $ concerne uniquement l’essai gratuit de 72 h. Gold et Diamond+ se règlent séparément en USDT TRC20, TRX, Bitcoin, Solana ou Dogecoin. Choisis aussi de recevoir tes pronostics sur Telegram ou WhatsApp.',
   },
   en: {
     eyebrow: 'Private VIP access', freeLink: 'Free predictions', trust1: 'Scores checked against ESPN',
     trust2: 'VIP history',
-    memberTop: 'BTTSPredict', memberKind: 'Lifetime access after request review',
+    memberTop: 'BTTSPredict', memberKind: '72-hour free trial after approval',
     memberPerks: 'VIP picks · Full stats · Notifications · Signal alerts',
     memberVerified: 'Locked until approved',
     benefitsEyebrow: 'VIP area',
     benefitsTitle: 'VIP access includes picks, stats, notifications and signal alerts.',
-    b1Title: 'Lifetime VIP access', b1Desc: 'Lifetime access is activated after your request is reviewed.',
+    b1Title: 'Free 72-hour VIP trial', b1Desc: 'Access lasts 72 hours after your request is approved.',
     b2Title: 'VIP picks', b2Desc: 'Upcoming picks are reserved for VIP members.',
     b3Title: 'Full stats', b3Desc: 'Full statistics are reserved for approved VIP access; no performance figures are promised here.',
     b4Title: 'Notifications', b4Desc: 'Notifications are reserved for members whose VIP access has been approved.',
     b5Title: 'Signal alerts', b5Desc: 'Signal alerts are reserved for members whose VIP access has been approved.',
-    b6Title: 'Request review', b6Desc: 'Every request is reviewed before VIP access is activated.',
+    b6Title: 'Access activation', b6Desc: 'Your VIP area becomes available once your request is confirmed.',
     trustEyebrow: 'Trust & transparency', trustTitle: 'Verifiable, not promised',
     trustDesc: 'Public predictions and their results remain available to review. No win is guaranteed; sports betting carries risk.', trustLink: 'VIP history',
     faqTitle: 'Frequently asked questions',
     faq1Q: 'Are offers the same everywhere?', faq1A: 'No. Information and terms may vary by operator and country. Check the dedicated guide and the operator’s current information.',
     faq2Q: 'Where do I find the promo code?', faq2A: 'Each partner’s exact code is on its dedicated guide. This general VIP page does not reveal codes.',
-    faq3Q: 'How do I get VIP access?', faq3A: 'Access is activated after your request has been reviewed. VIP content stays locked until then.',
+    faq3Q: 'How do I get VIP access?', faq3A: 'Follow the bookmaker steps for the free trial. Gold and Diamond+ are activated after the crypto payment is confirmed.',
     faq4Q: 'What identifier should I provide?', faq4A: 'The request form asks for your bookmaker account ID. Do not send identity documents, passwords, PINs or OTPs.',
     faq5Q: 'Are wins guaranteed?', faq5A: 'No. No sports betting result is guaranteed. Never bet more than you can afford to lose (18+).',
-    finalTitle: 'Request VIP access', finalDesc: 'After a minimum $3 deposit to your bookmaker account, submit your request. Access is activated after review.',
+    finalTitle: 'Request VIP access', finalDesc: 'For the 72-hour free trial, keep the bookmaker route with its $3 minimum deposit. Gold and Diamond+ have a separate crypto checkout.',
     responsible: '18+ · Sports betting carries risk. No wins are guaranteed. Please play responsibly.',
-    footerNote: 'BTTSPredict is an information and affiliate site: it does not accept bets or collect funds.',
+    footerNote: 'The $3 bookmaker deposit applies only to the 72-hour free trial. Gold and Diamond+ are paid separately in USDT TRC20, TRX, Bitcoin, Solana or Dogecoin. Choose Telegram or WhatsApp to receive your picks.',
   },
   ar: {
     eyebrow: 'وصول VIP خاص', freeLink: 'التوقعات المجانية', trust1: 'نتائج متحققة من ESPN',
     trust2: 'سجل VIP',
-    memberTop: 'BTTSPredict', memberKind: 'وصول مدى الحياة بعد الموافقة اليدوية',
+    memberTop: 'BTTSPredict', memberKind: 'تجربة VIP مجانية لمدة 72 ساعة بعد الموافقة',
     memberPerks: 'توقعات VIP · إحصاءات كاملة · إشعارات · تنبيهات الإشارات',
     memberVerified: 'مقفل حتى الموافقة',
     benefitsEyebrow: 'مساحة VIP',
-    benefitsTitle: 'وصول VIP مدى الحياة بعد الموافقة: توقعات وإحصاءات كاملة وإشعارات وتنبيهات الإشارات',
-    b1Title: 'وصول VIP مدى الحياة', b1Desc: 'يتم تفعيل الوصول مدى الحياة بعد مراجعة طلبك.',
+    benefitsTitle: 'تجربة VIP مجانية لمدة 72 ساعة بعد الموافقة، مع توقعات وإحصاءات وإشعارات وتنبيهات',
+    b1Title: 'تجربة VIP مجانية لمدة 72 ساعة', b1Desc: 'يستمر الوصول لمدة 72 ساعة بعد الموافقة على طلبك.',
     b2Title: 'توقعات VIP', b2Desc: 'تبقى التوقعات القادمة مخفية عن المساحة العامة ومقفلة حتى الموافقة.',
     b3Title: 'إحصاءات كاملة', b3Desc: 'الإحصاءات الكاملة مخصصة لوصول VIP الموافق عليه؛ لا نعد هنا بأرقام أداء.',
     b4Title: 'الإشعارات', b4Desc: 'الإشعارات مخصصة للأعضاء الذين تمت الموافقة على وصولهم إلى VIP.',
     b5Title: 'تنبيهات الإشارات', b5Desc: 'تنبيهات الإشارات مخصصة للأعضاء الذين تمت الموافقة على وصولهم إلى VIP.',
-    b6Title: 'مراجعة الطلب', b6Desc: 'تتم مراجعة كل طلب قبل تفعيل الوصول إلى VIP.',
+    b6Title: 'تفعيل الوصول', b6Desc: 'تصبح مساحة VIP متاحة بعد تأكيد طلبك.',
     trustEyebrow: 'الثقة والشفافية', trustTitle: 'قابل للتحقق — بلا وعود',
     trustDesc: 'يمكن مراجعة التوقعات العامة ونتائجها. لا توجد أرباح مضمونة؛ وتنطوي المراهنات الرياضية على مخاطر.', trustLink: 'سجل VIP',
     faqTitle: 'الأسئلة الشائعة',
     faq1Q: 'هل العروض متطابقة في كل مكان؟', faq1A: 'لا. قد تختلف المعلومات والشروط حسب المشغل والبلد. راجع الدليل المخصص والمعلومات الحالية لدى المشغل.',
     faq2Q: 'أين أجد الرمز الترويجي؟', faq2A: 'يوجد الرمز الدقيق لكل شريك في دليله المخصص. لا تكشف صفحة VIP العامة هذه الرموز.',
-    faq3Q: 'كيف أحصل على وصول VIP؟', faq3A: 'يتم تفعيل الوصول بعد مراجعة طلبك. يظل محتوى VIP مقفلاً حتى ذلك الحين.',
+    faq3Q: 'كيف أحصل على وصول VIP؟', faq3A: 'اتبع خطوات شركة المراهنات للتجربة المجانية. يتم تفعيل Gold وDiamond+ بعد تأكيد الدفع بالعملات الرقمية.',
     faq4Q: 'ما المعرّف المطلوب؟', faq4A: 'يطلب النموذج معرّف حساب شركة المراهنات. لا ترسل وثائق هوية أو كلمات مرور أو PIN أو رموز OTP.',
     faq5Q: 'هل الأرباح مضمونة؟', faq5A: 'لا. لا توجد نتيجة مضمونة في المراهنات الرياضية. لا تراهن بأكثر مما يمكنك تحمل خسارته (18+).',
-    finalTitle: 'اطلب الوصول إلى VIP', finalDesc: 'بعد إيداع 3 دولارات كحد أدنى في حسابك لدى شركة المراهنات، أرسل طلبك. يتم تفعيل الوصول بعد المراجعة.',
+    finalTitle: 'اطلب الوصول إلى VIP', finalDesc: 'للتجربة المجانية لمدة 72 ساعة، استخدم مسار شركة المراهنات مع حد أدنى للإيداع قدره 3 دولارات. تتمتع باقتا Gold وDiamond+ بمسار دفع منفصل بالعملات الرقمية.',
     responsible: '18+ · تنطوي المراهنات الرياضية على مخاطر. لا توجد أرباح مضمونة. العب بمسؤولية.',
-    footerNote: 'BTTSPredict موقع معلومات وتسويق بالعمولة: لا يقبل الرهانات ولا يجمع الأموال.',
+    footerNote: 'إيداع 3 دولارات لدى شركة المراهنات يخص التجربة المجانية لمدة 72 ساعة فقط. يتم دفع Gold وDiamond+ بشكل منفصل عبر USDT TRC20 أو TRX أو Bitcoin أو Solana أو Dogecoin. اختر تيليجرام أو واتساب لاستلام التوقعات.',
   },
 }
 
@@ -180,8 +179,8 @@ type VipFlowCopy = {
 
 const VIP_FLOW: Record<Locale, VipFlowCopy> = {
   fr: {
-    eyebrow: 'Parcours d’accès', title: 'Accès VIP à vie',
-    sub: 'Dépôt minimum de 3 $ sur votre compte bookmaker. L’accès VIP est activé après examen de votre demande.',
+    eyebrow: 'Parcours d’accès', title: 'Essai gratuit 72 h et abonnements VIP',
+    sub: 'Pour l’essai gratuit de 72 h : inscription bookmaker et dépôt minimum de 3 $. Gold et Diamond+ se règlent séparément en crypto.',
     guidePanelTitle: 'Guides promo — codes et conditions',
     guidePanelText: 'Les codes exacts et les liens existants se trouvent sur les guides dédiés. Vérifie les conditions actuelles auprès de l’opérateur avant toute action.',
     accessPanelTitle: 'Comment obtenir l’accès VIP',
@@ -194,35 +193,35 @@ const VIP_FLOW: Record<Locale, VipFlowCopy> = {
     wizardSteps: [
       { title: '1. Choisir un bookmaker', body: 'Sélectionne l’un des quatre bookmakers ci-dessous.' },
       { title: '2. Utiliser le code du guide', body: 'Ouvre le guide du partenaire choisi et inscris-toi avec son code exact. Vérifie les conditions actuelles auprès de l’opérateur.' },
-      { title: '3. Confirmer l’inscription et le dépôt', body: 'Confirme ton inscription et un dépôt d’au moins 3 $ sur ton compte bookmaker. BTTSPredict ne collecte aucun fonds et ne vérifie pas automatiquement le compte.' },
+      { title: '3. Confirmer l’inscription et le dépôt', body: 'Confirme ton inscription et un dépôt d’au moins 3 $ auprès du bookmaker pour l’essai gratuit de 72 h uniquement. Ce dépôt n’est pas versé à BTTSPredict. Gold et Diamond+ utilisent le paiement crypto séparé.' },
       { title: '4. Envoyer la preuve et les identifiants', body: 'Ajoute la preuve du dépôt, l’identifiant de ton compte bookmaker et ton identifiant Telegram. N’envoie jamais de pièce d’identité, mot de passe, PIN ou code OTP.' },
     ],
   },
   en: {
-    eyebrow: 'Access process', title: 'Lifetime VIP access',
-    sub: 'Minimum deposit of $3 to your bookmaker account. VIP access is activated after your request is reviewed.',
+    eyebrow: 'Access process', title: '72-hour free trial and VIP subscriptions',
+    sub: 'For the 72-hour free trial: bookmaker registration and a $3 minimum deposit. Gold and Diamond+ are paid separately in crypto.',
     guidePanelTitle: 'Promo guides — codes and terms',
     guidePanelText: 'Exact codes and existing links are on the dedicated guides. Check the operator’s current terms before taking action.',
     accessPanelTitle: 'How to get VIP access',
     accessPanelText: 'Follow the four steps and use Telegram to track your request. No identity document or password is required.',
-    deliveryText: 'Once your request is reviewed, you get access to VIP picks, stats, notifications and alerts. No result is guaranteed.',
+    deliveryText: 'Once your request is confirmed, you get access to VIP picks, stats, notifications and alerts. No result is guaranteed.',
     heroCta: 'Unlock VIP', finalCta: 'Request VIP access',
     statusTitle: 'Access locked',
-    statusText: 'VIP access is activated after your request has been reviewed.',
+    statusText: 'VIP access is activated once your request is confirmed.',
     wizardStart: 'Open the 4-step process',
     wizardSteps: [
       { title: '1. Choose a bookmaker', body: 'Select one of the four bookmakers below.' },
       { title: '2. Use the guide’s code', body: 'Open the selected partner’s guide and register with its exact code. Check the operator’s current terms.' },
-      { title: '3. Confirm registration and deposit', body: 'Confirm your registration and a deposit of at least $3 on your bookmaker account. BTTSPredict does not collect funds or automatically verify the account.' },
+      { title: '3. Confirm registration and deposit', body: 'Confirm your registration and a deposit of at least $3 with the bookmaker. This deposit is not paid to BTTSPredict. VIP subscription checkout is not available yet.' },
       { title: '4. Send your proof and identifiers', body: 'Add proof of deposit, your bookmaker account ID and your Telegram username. Never send an identity document, password, PIN or OTP.' },
     ],
   },
   ar: {
-    eyebrow: 'إجراءات الوصول', title: 'وصول VIP مدى الحياة — بموافقة يدوية',
+    eyebrow: 'إجراءات الوصول', title: 'تجربة مجانية لمدة 72 ساعة واشتراكات VIP',
     sub: 'الحد الأدنى للإيداع 3 دولارات في حسابك لدى شركة المراهنات. يتم تفعيل الوصول إلى VIP بعد مراجعة طلبك.',
     guidePanelTitle: 'أدلة العروض — الرموز والشروط',
     guidePanelText: 'توجد الرموز الدقيقة والروابط الحالية في الأدلة المخصصة. تحقق من الشروط الحالية لدى المشغل قبل أي إجراء.',
-    accessPanelTitle: 'وصول مدى الحياة بعد الموافقة',
+    accessPanelTitle: 'تجربة مجانية لمدة 72 ساعة بعد الموافقة',
     accessPanelText: 'اتبع الخطوات الأربع واستخدم تيليجرام لمتابعة طلبك. لا نطلب وثيقة هوية أو كلمة مرور.',
     deliveryText: 'بعد مراجعة طلبك، ستحصل على توقعات VIP والإحصاءات والإشعارات والتنبيهات. لا توجد نتيجة مضمونة.',
     heroCta: 'افتح VIP', finalCta: 'اطلب الوصول إلى VIP',
@@ -248,6 +247,7 @@ export default function VipPage() {
   const { lang: detectedLang } = useLanguage()
   const lang: Locale = detectedLang
   const [vipFlowOpen, setVipFlowOpen] = useState(false)
+  const [cryptoPlan, setCryptoPlan] = useState<'gold' | 'diamond' | null>(null)
 
   const text = VIP_PAGE_COPY[lang]
   const flow = VIP_FLOW[lang]
@@ -267,6 +267,7 @@ export default function VipPage() {
       <ErrorBoundary><Navbar /></ErrorBoundary>
 
       <main id="main-content">
+        <VipPlans lang={lang} onStartTrial={openVipFlow} onStartPaid={setCryptoPlan} />
         <div className="vipx-page-topline vipx-shell">
           <div className="vipx-page-topline__crumbs"><span>{text.memberTop}</span><span aria-hidden="true">/</span><strong>VIP</strong></div>
           <span className="vipx-page-topline__label"><i aria-hidden="true" />{text.eyebrow}</span>
@@ -465,6 +466,7 @@ export default function VipPage() {
 
       <ErrorBoundary><Footer /></ErrorBoundary>
       <VipJourneyModal isOpen={vipFlowOpen} onClose={() => setVipFlowOpen(false)} />
+      {cryptoPlan && <VipCryptoCheckout lang={lang} plan={cryptoPlan} onClose={() => setCryptoPlan(null)} />}
     </div>
   )
 }

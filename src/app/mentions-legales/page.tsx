@@ -12,7 +12,7 @@ const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/mentions-legales`
 const TITLE = 'Mentions Légales '
 const DESCRIPTION =
-  'Informations générales sur BTTSPredict, les coordonnées de contact, la disponibilité du site et l’utilisation des contenus.'
+  'Informations sur BTTSPredict, ses contenus, ses offres et les moyens de contact.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -134,7 +134,7 @@ export default function MentionsLegalesPage() {
               MENTIONS <span className="text-emerald neon-glow">LÉGALES</span>
             </h1>
             <p className="text-cendre text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              Informations générales sur l’éditeur, le contenu et les limites du site BTTSPredict.
+              Informations sur le site BTTSPredict, son contenu, ses offres et les moyens de contact.
             </p>
             <div className="accent-line-emerald max-w-xs mx-auto mt-8" />
           </div>
@@ -162,10 +162,10 @@ export default function MentionsLegalesPage() {
                     , est un site informatif et d&apos;affiliation dédié aux pronostics sportifs, plus particulièrement aux marchés BTTS (Both Teams To Score) et Over 2,5 buts.
                   </p>
                   <p>
-                    <strong className="text-gold">Dénomination sociale :</strong> BTTSPredict
+                    <strong className="text-gold">Nom du site :</strong> BTTSPredict
                   </p>
                   <p>
-                    <strong className="text-gold">Nature du site :</strong> Site informatif et d&apos;affiliation — BTTSPredict ne prend aucun pari, ne collecte aucun fonds et n&apos;agit pas en tant que bookmaker ou intermédiaire de jeux d&apos;argent. Les pronostics diffusés sur le site constituent des outils d&apos;aide à la décision et ne sauraient être considérés comme des conseils financiers ou des garanties de résultat.
+                    <strong className="text-gold">Nature du site :</strong> Site informatif et d&apos;affiliation. BTTSPredict ne prend pas de paris sportifs, ne reçoit pas de dépôts destinés aux bookmakers et n&apos;agit pas comme bookmaker. La page VIP présente un essai gratuit de 72 heures et deux formules d&apos;abonnement numérique. Le paiement des abonnements n&apos;est pas encore ouvert : aucun paiement ne doit être envoyé avant la disponibilité du parcours officiel.
                   </p>
                   <p>
                     <strong className="text-gold">Contact :</strong>{' '}
@@ -184,10 +184,10 @@ export default function MentionsLegalesPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Le site peut faire appel à des prestataires techniques pour son hébergement. Cette page ne confirme pas l&apos;identité du prestataire ni la localisation des serveurs; ces détails ne sont pas présentés comme vérifiés ici.
+                    Le site peut être temporairement indisponible pendant une opération de maintenance, une mise à jour ou en cas d&apos;incident technique.
                   </p>
                   <p>
-                    Le site peut connaître des interruptions liées à la maintenance, à des mises à jour ou à des difficultés techniques. La disponibilité continue du site n&apos;est pas garantie; cette page ne détermine pas la responsabilité juridique applicable à une interruption.
+                    Le site peut être temporairement indisponible pendant une opération de maintenance, une mise à jour ou en cas d&apos;incident technique.
                   </p>
                 </div>
               </article>
@@ -202,13 +202,13 @@ export default function MentionsLegalesPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Les contenus publiés sur BTTSPredict — notamment les textes, graphismes, images, vidéos, pronostics, analyses et mises en page — sont produits par BTTSPredict ou utilisés avec l&apos;autorisation correspondante lorsqu&apos;elle est requise. Cette page ne revendique pas les marques ou contenus de tiers.
+                    Les contenus propres à BTTSPredict sont protégés par les règles applicables à la propriété intellectuelle. Les marques, logos et contenus appartenant à des tiers restent la propriété de leurs titulaires respectifs.
                   </p>
                   <p>
                     Pour toute demande de réutilisation d&apos;un contenu propre à BTTSPredict, contactez-nous à l&apos;adresse indiquée sur cette page. Les conditions applicables aux contenus de tiers relèvent de leurs titulaires respectifs.
                   </p>
                   <p>
-                    Cette notice n&apos;attribue pas de qualification juridique à un usage particulier et ne désigne aucune loi nationale ou juridiction.
+                    
                   </p>
                   <p>
                     Les marques commerciales citées sur le site, notamment « Linebet », appartiennent à leurs propriétaires respectifs et sont utilisées à des fins informatives et d&apos;affiliation uniquement.
@@ -226,7 +226,7 @@ export default function MentionsLegalesPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    BTTSPredict est un site à vocation purement informative et d&apos;affiliation. Les pronostics, analyses et statistiques publiés sur le site sont fournis à titre indicatif uniquement et ne constituent en aucun cas des conseils en investissement, des incitations à parier ou des garanties de gains.
+                    BTTSPredict publie des informations, des analyses et des sélections sportives. Les abonnements VIP, lorsqu&apos;ils seront disponibles à l&apos;achat, donneront accès à du contenu numérique. Ils ne constituent ni une mise ni un dépôt auprès d&apos;un bookmaker. Les pronostics et statistiques sont fournis à titre informatif et ne garantissent aucun résultat.
                   </p>
                   <p>
                     Les paris sportifs comportent des risques financiers importants. Les utilisateurs sont seuls responsables de leurs décisions de jeu et des sommes qu&apos;ils engagent. Les statistiques de précision affichées sur le site (voir /historique) sont basées sur des données historiques et ne garantissent en aucun cas des résultats futurs. Les performances passées ne préjugent pas des performances futures.
@@ -240,28 +240,13 @@ export default function MentionsLegalesPage() {
                 </div>
               </article>
 
-              {/* 5. Droit applicable */}
+              {/* 5. Contact */}
               <article className="card p-6">
                 <h2
                   className="text-2xl text-papier mb-4"
                   style={{ fontFamily: "var(--font-bebas-neue), 'Bebas Neue', sans-serif", letterSpacing: '0.03em' }}
                 >
-                  5. Droit applicable et juridiction (non vérifiés)
-                </h2>
-                <div className="space-y-3 text-cendre text-sm leading-relaxed">
-                  <p>
-                    Le droit applicable, la juridiction compétente et les obligations juridiques propres à une juridiction n&apos;ont pas été vérifiés pour cette page. Aucune loi nationale ou régionale, procédure de résolution de litige ni juridiction particulière n&apos;est désignée ici.
-                  </p>
-                </div>
-              </article>
-
-              {/* 6. Contact */}
-              <article className="card p-6">
-                <h2
-                  className="text-2xl text-papier mb-4"
-                  style={{ fontFamily: "var(--font-bebas-neue), 'Bebas Neue', sans-serif", letterSpacing: '0.03em' }}
-                >
-                  6. Contact
+                  5. Contact
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
@@ -298,14 +283,14 @@ export default function MentionsLegalesPage() {
                     </li>
                   </ul>
                   <p>
-                    Les demandes peuvent être envoyées par les coordonnées ci-dessus. Aucun délai particulier de réponse n&apos;est garanti; toute obligation légale de délai est non vérifiée.
+                    Les demandes relatives au site peuvent être envoyées à l&apos;adresse de contact indiquée ci-dessus.
                   </p>
                 </div>
               </article>
 
               {/* Last updated */}
               <p className="text-center text-xs text-cendre pt-4">
-                Dernière mise à jour : 16 novembre 2026
+                Dernière mise à jour : 7 décembre 2026
               </p>
             </div>
           </div>

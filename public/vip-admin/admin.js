@@ -6,6 +6,8 @@
   const passwordInput = document.querySelector('#admin-password')
   const requestsPanel = document.querySelector('#requests-panel')
   const recordsContainer = document.querySelector('#admin-records')
+  const cryptoOrdersContainer = document.querySelector('#admin-crypto-orders')
+  const cryptoRefreshButton = document.querySelector('#admin-crypto-refresh')
   const candidatesPanel = document.querySelector('#candidates-panel')
   const candidateRecordsContainer = document.querySelector('#admin-candidate-records')
   const candidateOutcome = document.querySelector('#admin-candidate-outcome')
@@ -44,6 +46,7 @@
     candidatesPanel.hidden = !value
     if (!value) {
       recordsContainer.replaceChildren()
+      cryptoOrdersContainer?.replaceChildren()
       candidateRecordsContainer.replaceChildren()
       candidateOutcome.hidden = true
       candidateOutcome.textContent = ''
@@ -164,6 +167,94 @@
       card.append(actions)
       recordsContainer.append(card)
     })
+  }
+
+
+  function renderCryptoOrders(orders) {
+    if (!cryptoOrdersContainer) return
+    cryptoOrdersContainer.replaceChildren()
+    if (!Array.isArray(orders) || !orders.length) {
+      const empty = document.createElement('p')
+      empty.className = 'admin-empty'
+      empty.textContent = 'Aucun paiement crypto en attente.'
+      cryptoOrdersContainer.append(empty)
+      return
+    }
+    orders.forEach(order => {
+      const card = document.createElement('article')
+      card.className = 'admin-record'
+      const heading = document.createElement('h3')
+      heading.textContent = `Paiement ${order.id}`
+      card.append(heading)
+      const details = document.createElement('dl')
+      addField(details, 'Offre', order.plan === 'gold' ? 'VIP Gold — 10 USD' : 'VIP Diamond+ — 30 USD')
+      addField(details, 'Actif / réseau', ({ USDT_TRC20: 'USDT — TRC20 (TRON)', TRX: 'TRX — TRON', BTC: 'BTC — Bitcoin mainnet', SOL: 'SOL — Solana mainnet', DOGE: 'DOGE — Dogecoin mainnet' })[order.asset] || order.asset)
+      addField(details, 'Montant attendu', `${order.expected_amount} ${order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}`)
+      addField(details, 'Adresse destinataire', order.wallet_address)
+      addField(details, 'Canal choisi', order.contact_channel === 'whatsapp' ? 'WhatsApp' : 'Telegram')
+      addField(details, 'Coordonnée', order.contact_channel === 'whatsapp' ? order.whatsapp_phone : (order.telegram_username ? `@${order.telegram_username}` : null))
+      addField(details, 'Commande créée le', new Date(order.created_at * 1000).toLocaleString())
+      addField(details, 'Paiement déclaré le', order.submitted_at ? new Date(order.submitted_at * 1000).toLocaleString() : 'En attente')
+      addField(details, 'Statut', order.status)
+      card.append(details)
+      const address = encodeURIComponent(order.wallet_address || '')
+      const explorerUrl = order.asset === 'BTC' ? `https://mempool.space/address/${address}`
+        : order.asset === 'SOL' ? `https://solscan.io/account/${address}`
+          : order.asset === 'DOGE' ? `https://dogechain.info/address/${address}`
+            : `https://tronscan.org/#/address/${address}`
+      const link = document.createElement('a')
+      link.href = explorerUrl
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = 'Ouvrir le portefeuille sur l’explorateur ↗'
+      card.append(link)
+      if (order.status === 'submitted') {
+        const actions = document.createElement('div')
+        actions.className = 'admin-actions'
+        actions.append(
+          makeButton('Approuver l’abonnement', 'admin-approve', () => decideCryptoOrder(order.id, 'approve')),
+          makeButton('Refuser', 'admin-reject', () => decideCryptoOrder(order.id, 'reject')),
+        )
+        card.append(actions)
+      }
+      cryptoOrdersContainer.append(card)
+    })
+  }
+
+  async function loadCryptoOrders() {
+    if (!cryptoOrdersContainer) return
+    try {
+      const { response, result } = await request('/admin/crypto-orders')
+      if (response.status === 401) {
+        clearToken(); setLoggedIn(false)
+        showMessage('La session administrateur a expiré. Reconnecte-toi.', true)
+        return
+      }
+      if (!response.ok || result.ok !== true || !Array.isArray(result.orders)) throw new Error('crypto_orders_failed')
+      renderCryptoOrders(result.orders)
+    } catch {
+      showMessage('Impossible de charger les paiements crypto.', true)
+    }
+  }
+
+  async function decideCryptoOrder(id, decision) {
+    if (!token || !id) return
+    const promptText = decision === 'approve'
+      ? 'Confirmer uniquement après avoir vérifié le réseau, le destinataire, le montant, le succès et les confirmations de la transaction ?'
+      : 'Refuser ce paiement ?'
+    if (!window.confirm(promptText)) return
+    try {
+      const { response, result } = await request(`/admin/crypto-orders/${encodeURIComponent(id)}/decision`, {
+        method: 'POST', data: { decision },
+      })
+      if (!response.ok || result.ok !== true) throw new Error(result.error || 'crypto_decision_failed')
+      showMessage(decision === 'approve'
+        ? 'Abonnement activé. Le lien du canal choisi sera disponible dans le suivi de la commande.'
+        : 'Paiement refusé. Aucun accès VIP n’est accordé.')
+      await loadCryptoOrders()
+    } catch {
+      showMessage('La décision du paiement n’a pas été confirmée. Recharge la liste.', true)
+    }
   }
 
   function percent(value) {
@@ -353,7 +444,7 @@
       return
     }
     setLoggedIn(true)
-    await Promise.all([loadRequests(), loadCandidates()])
+    await Promise.all([loadRequests(), loadCandidates(), loadCryptoOrders()])
   }
 
   loginForm.addEventListener('submit', async event => {
@@ -374,7 +465,7 @@
       }
       saveToken(result.token)
       setLoggedIn(true)
-      await Promise.all([loadRequests(), loadCandidates()])
+      await Promise.all([loadRequests(), loadCandidates(), loadCryptoOrders()])
     } catch {
       passwordInput.value = ''
       showMessage('Connexion impossible : Worker administrateur indisponible.', true)
@@ -467,6 +558,7 @@
   })
 
   candidateRefreshButton.addEventListener('click', loadCandidates)
+  cryptoRefreshButton?.addEventListener('click', loadCryptoOrders)
 
   establishSession()
 })()

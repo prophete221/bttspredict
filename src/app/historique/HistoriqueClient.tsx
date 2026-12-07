@@ -89,7 +89,7 @@ export interface WinHistory {
 
 export default function HistoriqueClient({ initialData, archiveSummary }: { initialData: WinHistory | null; archiveSummary: ArchiveSummary | null }) {
   const { lang } = useLanguage()
-  const copy = lang === 'fr' ? { loading: 'Chargement de l’historique vérifié…', error: 'Erreur de récupération des données', retry: 'Réessayer', newTracking: 'Nouveau suivi public', title: 'Historique vérifié', intro: 'Consultez les résultats officiels des pronostics BTTS publiés.', launch: 'Nouvelle période de suivi publique' } : lang === 'en' ? { loading: 'Loading verified history…', error: 'Unable to retrieve the data', retry: 'Try again', newTracking: 'New public tracking period', title: 'Verified history', intro: 'Browse the official results for published BTTS predictions.', launch: 'New public tracking period' } : { loading: 'جار تحميل السجل الموثق…', error: 'تعذر استرجاع البيانات', retry: 'إعادة المحاولة', newTracking: 'فترة تتبع عامة جديدة', title: 'السجل الموثق', intro: 'اطّلع على النتائج الرسمية لتوقعات BTTS المنشورة.', launch: 'فترة تتبع عامة جديدة' }
+  const copy = lang === 'fr' ? { loading: 'Chargement de l’historique vérifié…', error: 'Erreur de récupération des données', retry: 'Réessayer', newTracking: 'Nouveau suivi public', title: 'Historique vérifié', intro: 'Consultez les résultats vérifiés des sélections BTTS et Over 2.5 publiées.', launch: 'Nouvelle période de suivi publique' } : lang === 'en' ? { loading: 'Loading verified history…', error: 'Unable to retrieve the data', retry: 'Try again', newTracking: 'New public tracking period', title: 'Verified history', intro: 'Browse verified results for published BTTS and Over 2.5 selections.', launch: 'New public tracking period' } : { loading: 'جار تحميل السجل الموثق…', error: 'تعذر استرجاع البيانات', retry: 'إعادة المحاولة', newTracking: 'فترة تتبع عامة جديدة', title: 'السجل الموثق', intro: 'اطّلع على النتائج الموثقة لاختيارات BTTS وOver 2.5 المنشورة.', launch: 'فترة تتبع عامة جديدة' }
   const [data, setData] = useState<WinHistory | null>(initialData)
   const [loading, setLoading] = useState(!initialData)
   const [error, setError] = useState<string | null>(null)
@@ -173,10 +173,10 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
       ? 'Past results do not guarantee future results.'
       : 'النتائج السابقة لا تضمن النتائج المستقبلية.'
   const responsibleNotice = lang === 'fr'
-    ? "18+ · Les paris sportifs comportent un risque de perte. Aucun gain n'est garanti. BTTSPredict ne prend pas de paris et ne collecte pas de fonds. Jouez de manière responsable."
+    ? "18+ · Les paris sportifs comportent un risque de perte. Aucun gain n'est garanti. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP n’est pas encore ouvert. Jouez de manière responsable."
     : lang === 'en'
-      ? '18+ · Sports betting involves a risk of loss. No winnings are guaranteed. BTTSPredict does not accept bets or collect funds. Please play responsibly.'
-      : '18+ · تنطوي المراهنات الرياضية على مخاطر الخسارة. لا توجد أرباح مضمونة. لا تقبل BTTSPredict الرهانات ولا تجمع الأموال. يرجى اللعب بمسؤولية.'
+      ? '18+ · Sports betting involves a risk of loss. No winnings are guaranteed. BTTSPredict does not accept bets or bookmaker deposits. VIP checkout is not available yet. Please play responsibly.'
+      : '18+ · تنطوي المراهنات الرياضية على مخاطر الخسارة. لا توجد أرباح مضمونة. لا تقبل BTTSPredict الرهانات ولا تستقبل إيداعات شركات المراهنات. دفع VIP غير متاح حالياً. يرجى اللعب بمسؤولية.'
   const methodologyHref = lang === 'fr' ? '/methodologie' : `/${lang}/methodologie`
   const predictionsHref = lang === 'fr' ? '/btts/predictions/today' : `/${lang}/btts/predictions/today`
 

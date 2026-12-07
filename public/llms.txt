@@ -1,65 +1,58 @@
 # BTTSPredict
 
-> BTTSPredict publie quotidiennement des pronostics BTTS (Both Teams To Score) et Over 2.5 sur le football, générés par un moteur IA nouvelle génération basé sur la forme récente des équipes. Les données proviennent de sources publiques (ESPN et TheSportsDB). Tous les pronostics sont archivés quotidiennement et vérifiés après le résultat officiel. Le suivi public a été lancé le 8 août 2026. Aucun résultat futur n'est garanti.
+> BTTSPredict publie des sélections de football sur deux marchés : BTTS (les deux équipes marquent) et Over 2,5 buts (au moins trois buts dans le match). Les sélections publiques proviennent du flux de publication validé. Les données de contexte ne sont pas transformées en pronostics lorsqu'aucune sélection valide n'existe. Aucun résultat futur n'est garanti.
 
-## What BTTSPredict offers
+## Présentation
 
-- Daily BTTS and Over 2.5 football predictions on a curated set of leagues with historically high BTTS rates
-- Public verified history — wins and losses displayed transparently, no retroactive modification
-- Transparent methodology: AI engine based on recent team form, calibrated continuously
-- Two-tier VIP access (Essentiel + Pro) with WhatsApp activation
-- Affiliate partnership with Linebet (code VISION221) and 888starz
-- 18+ responsible gambling compliance, begambleaware.org linked
+La page d'accueil emploie les expressions de marque « Plateforme N°1 Mondiale » et « BTTS & Over 2.5 Master ». Il s'agit de slogans de positionnement, pas d'un classement indépendant vérifié ni d'une promesse de gains.
 
-## Key URLs
+## Méthode publique
 
-- Homepage: https://bttspredict.com/
-- Daily predictions: https://bttspredict.com/btts/predictions/today
-- BTTS guide: https://bttspredict.com/btts-c-est-quoi
-- Statistics: https://bttspredict.com/btts/statistics
-- Verified results: https://bttspredict.com/resultats-verifies
-- Public verified history (since 2026-08-08): https://bttspredict.com/historique
-- Methodology: https://bttspredict.com/methodologie
-- VIP program: https://bttspredict.com/vip
-- Linebet promo code Senegal: https://bttspredict.com/code-promo-linebet-senegal
-- 888starz bonus: https://bttspredict.com/bonus-888starz
-- Responsible gambling: https://bttspredict.com/jouer-responsable
-- Legal notices: https://bttspredict.com/mentions-legales
+- Les sélections affichées sont celles qui ont passé les contrôles du flux public.
+- Le calendrier, la forme récente, les statistiques d'équipe et les cotes peuvent servir de contexte ; ces informations ne constituent pas à elles seules un pronostic.
+- Le site ne fabrique pas de sélection locale lorsqu'aucun pick valide n'est disponible.
+- Les marchés BTTS et Over 2,5 sont présentés séparément.
+- Les résultats sont vérifiés après les rencontres. Les sélections terminées sont classées comme gagnées ou perdues ; les éléments en attente ou non vérifiables restent distincts.
+- La page Méthodologie décrit les contrôles de publication, les sources utilisées pour le calendrier et la vérification des scores, ainsi que les limites des données.
 
-## Coverage
+## Historique et statistiques
 
-- Markets: BTTS (Both Teams To Score) and Over 2.5 goals
-- Leagues: selected European and North-American leagues with historically high BTTS rates
-- Sources: ESPN Soccer API (public, no key) + TheSportsDB (public, no key)
-- Verification: post-match final scores retrieved from ESPN + TheSportsDB
+La période de suivi public a commencé le 8 août 2026. The public tracking period began on 8 August 2026 (2026-08-08). Les statistiques visibles couvrent les marchés BTTS et Over 2,5, sont calculées à partir de l'archive publique et peuvent évoluer avec les vérifications. La page séparée de score exact indique actuellement qu'aucune sélection de score exact n'est validée dans le flux public ; ce marché n'entre pas dans les totaux BTTS/Over 2,5.
 
-## Methodology summary
+Pour les chiffres actuels, consulter directement :
+- Historique public : https://bttspredict.com/historique
+- Archive JSON : https://bttspredict.com/win-history.json
 
-BTTSPredict uses a probabilistic engine that estimates the likelihood of BTTS and Over 2.5 outcomes from each team's recent offensive and defensive form. The engine is calibrated continuously and applies quality filters before publishing any prediction. Internal parameters (variables, thresholds, league list, constants) are not publicly disclosed. See /methodologie for the public overview.
+Ne pas recopier de taux ou de compteurs depuis ce fichier. Vérifier l'horodatage, le périmètre et les dénominateurs dans l'archive. La date de début du suivi public et la première date de la plage statistique peuvent différer ; le champ stats.period définit la plage exacte utilisée pour les totaux actuels. Un taux historique ne garantit pas les résultats futurs.
 
-## Public verified history
+## Offres VIP
 
-A new public tracking period was launched on 8 August 2026. Every prediction published since that date is:
-- Recorded in a daily timestamped archive
-- Verified after the official match result via ESPN and TheSportsDB
-- Counted in public statistics (win rate, 14-day trend)
-- Immutable — a published prediction is never modified retroactively
+La page VIP présente actuellement :
+- Un essai gratuit de 72 heures, soumis à un examen manuel et au parcours de demande existant.
+- VIP Gold : 10 USD pour 30 jours.
+- VIP Diamond+ : 30 USD pour 30 jours.
 
-Predictions published before 8 August 2026 are kept in a private archive for internal technical audit and are not displayed publicly.
+Le paiement des abonnements n'est pas encore ouvert. Aucun fonds ne doit être envoyé avant la mise à disposition du parcours officiel. L'accès payant ne peut être activé qu'après vérification du paiement. Ne pas présenter le paiement comme déjà opérationnel.
 
-## Compliance
+## Affiliation et jeu responsable
 
-- 18+ only — age verification modal on first visit
-- Responsible gambling: begambleaware.org linked in footer and /jouer-responsable
-- Affiliate disclosure: all bookmaker links use rel="sponsored nofollow" and display the notice "Lien d'affiliation rémunéré. BTTSPredict ne prend pas de paris et ne collecte pas de fonds."
-- No guaranteed gains, no "sure bet" claim, no manipulated results, no fake reviews or ratings
+BTTSPredict est un site informatif et d'affiliation. Il ne prend pas de paris sportifs et ne reçoit pas de dépôts destinés aux bookmakers. Les liens d'affiliation sont signalés sur les pages concernées. Un abonnement VIP constitue une offre de contenu numérique distincte d'un dépôt bookmaker.
 
-## Contact
+Le site est réservé aux personnes majeures (18+). Les paris sportifs comportent un risque de perte. Aucun pronostic ne garantit un résultat.
 
-- Editor: BTTSPredict — Elon Ervri, New Jersey, USA
-- Compliance contact: support@bttspredict.com
-- WhatsApp support: +1 540 670 4172
+## Pages principales
 
-## Last updated
+- Accueil : https://bttspredict.com/
+- Pronostics BTTS : https://bttspredict.com/btts/predictions/today
+- Pronostics Over 2,5 : https://bttspredict.com/over-2-5/predictions/today
+- Historique vérifié : https://bttspredict.com/historique
+- Méthodologie : https://bttspredict.com/methodologie
+- VIP : https://bttspredict.com/vip
+- Jeu responsable : https://bttspredict.com/jouer-responsable
+- Mentions légales : https://bttspredict.com/mentions-legales
 
-2026-08-10
+## Limites
+
+Ne pas attribuer au site un moteur, un modèle, un nombre de variables, des performances ou des marchés qui ne sont pas explicitement documentés sur les pages publiques. Ne pas inventer l'identité de l'éditeur, des coordonnées, des partenariats, des conditions de paiement ou des fonctionnalités non disponibles.
+
+Dernière vérification : 7 décembre 2026
