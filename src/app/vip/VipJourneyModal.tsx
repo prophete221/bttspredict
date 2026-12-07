@@ -441,15 +441,20 @@ export default function VipUnlockModal({
     if (!form.reportValidity()) return
     const account = accountId.trim()
     const handle = telegramUsername.trim().replace(/^@/, '')
-    const phone = whatsappPhone.trim().replace(/[\\s().-]/g, '')
+    const phone = whatsappPhone.trim().replace(/[\s().-]/g, '')
     if (account.length < 1 || account.length > 80 || /[\x00-\x1f\x7f]/.test(account)) {
       setStatusError(true)
       setStatusMessage(copy.submitError)
       return
     }
-    if (!/^[A-Za-z0-9_]{5,32}$/.test(handle)) {
+    if (contactChannel === 'telegram' && !/^[A-Za-z0-9_]{5,32}$/.test(handle)) {
       setStatusError(true)
       setStatusMessage(copy.telegramHelp)
+      return
+    }
+    if (contactChannel === 'whatsapp' && !/^\+[1-9][0-9]{7,14}$/.test(phone)) {
+      setStatusError(true)
+      setStatusMessage(copy.whatsappHelp)
       return
     }
     if (!contactConsent || !proofFile || !proofMime(proofFile)) {
@@ -471,8 +476,9 @@ export default function VipUnlockModal({
       data.set('depositUsd', String(parseDepositUsd(depositUsd)))
       data.set('registrationConfirmed', 'on')
       data.set('depositConfirmed', 'on')
-      data.set('contactChannel', 'telegram')
-      data.set('telegramUsername', handle)
+      data.set('contactChannel', contactChannel)
+      data.set('telegramUsername', contactChannel === 'telegram' ? handle : '')
+      data.set('whatsappPhone', contactChannel === 'whatsapp' ? phone : '')
       data.set('consent', 'yes')
       data.set('contactConsent', 'yes')
       data.set('proof', proof, proof.name || 'vip-request-proof.jpg')
