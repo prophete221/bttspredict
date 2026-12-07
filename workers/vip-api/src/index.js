@@ -674,7 +674,13 @@ async function createCryptoOrder(request, env, headers) {
   const priceUsd = plan === 'gold' ? 10 : 30
   const usdRate = await cryptoUsdPrice(asset)
   const decimals = asset === 'USDT_TRC20' ? 2 : asset === 'TRX' ? 6 : 8
-  const amount = (Math.ceil((priceUsd / usdRate) * (10 ** decimals)) / (10 ** decimals)).toFixed(decimals)
+  const [rateWhole, rateFraction = ''] = String(usdRate).split('.')
+  const rateScale = 10n ** BigInt(rateFraction.length)
+  const rateUnits = BigInt(`${rateWhole}${rateFraction}`)
+  const unitScale = 10n ** BigInt(decimals)
+  const numerator = BigInt(priceUsd) * rateScale * unitScale
+  const amountUnits = (numerator + rateUnits - 1n) / rateUnits
+  const amount = `${amountUnits / unitScale}.${String(amountUnits % unitScale).padStart(decimals, '0')}`
   const now = nowSeconds()
   const expiresAt = now + CRYPTO_ORDER_TTL_SECONDS
   const id = crypto.randomUUID()
