@@ -1,0 +1,155 @@
+'use client'
+
+import { useState } from 'react'
+import type { Locale } from '@/lib/i18n'
+
+type Plan = 'gold' | 'diamond'
+type Asset = 'USDT_TRC20' | 'TRX' | 'BTC'
+type Order = { id: string; receiptToken: string; asset: Asset; network: string; amount: string; walletAddress: string; expiresAt: number; status: string; inviteLink?: string | null }
+
+const API = 'https://bttspredict-vip-production-api.luxxdii.workers.dev'
+const COPY: Record<Locale, Record<string, string>> = {
+  fr: {
+    title: 'Paiement VIP par crypto', intro: 'Choisis le réseau exact, crée ta facture, puis envoie le montant affiché.',
+    telegram: 'Identifiant Telegram', telegramHint: 'Exemple : @utilisateur', asset: 'Actif et réseau',
+    create: 'Créer la facture', creating: 'Création…', amount: 'Montant exact à envoyer',
+    wallet: 'Adresse de réception', copy: 'Copier', copied: 'Copié', expiry: 'Facture valable jusqu’au',
+    txid: 'Hash de transaction (TXID)', submit: 'Confirmer le paiement envoyé', submitting: 'Envoi…',
+    warning: 'N’envoie que l’actif et le réseau sélectionnés. Un transfert sur un autre réseau peut être définitivement perdu.',
+    usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
+    pending: 'Paiement en attente de vérification. Ton accès n’est pas encore actif.',
+    active: 'Paiement validé. Voici ton invitation VIP personnelle :', rejected: 'Paiement refusé. Contacte le support avec la référence de commande.',
+    submitted: 'TXID reçu. Vérification en cours par l’administration.', error: 'Impossible de traiter la demande. Réessaie.',
+    close: 'Fermer', ref: 'Référence', manual: 'L’accès est activé après vérification du transfert sur la blockchain.',
+  },
+  en: {
+    title: 'VIP crypto payment', intro: 'Choose the exact network, create your invoice, then send the displayed amount.',
+    telegram: 'Telegram username', telegramHint: 'Example: @username', asset: 'Asset and network',
+    create: 'Create invoice', creating: 'Creating…', amount: 'Exact amount to send',
+    wallet: 'Receiving address', copy: 'Copy', copied: 'Copied', expiry: 'Invoice valid until',
+    txid: 'Transaction hash (TXID)', submit: 'Confirm sent payment', submitting: 'Submitting…',
+    warning: 'Send only the selected asset on the selected network. Transfers on another network may be permanently lost.',
+    usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
+    pending: 'Payment is awaiting verification. Your access is not active yet.',
+    active: 'Payment approved. Your personal VIP invitation:', rejected: 'Payment rejected. Contact support with your order reference.',
+    submitted: 'TXID received. The administrator is reviewing the transfer.', error: 'Could not process the request. Try again.',
+    close: 'Close', ref: 'Reference', manual: 'Access is activated only after the transfer is verified on the blockchain.',
+  },
+  ar: {
+    title: 'الدفع عبر العملات الرقمية', intro: 'اختر الأصل والشبكة الصحيحة، ثم أنشئ الفاتورة وأرسل المبلغ المحدد.',
+    telegram: 'اسم مستخدم تيليجرام', telegramHint: 'مثال: @username', asset: 'الأصل والشبكة',
+    create: 'إنشاء الفاتورة', creating: 'جارٍ الإنشاء…', amount: 'المبلغ الدقيق للإرسال',
+    wallet: 'عنوان الاستلام', copy: 'نسخ', copied: 'تم النسخ', expiry: 'تنتهي صلاحية الفاتورة في',
+    txid: 'معرّف المعاملة (TXID)', submit: 'تأكيد إرسال الدفع', submitting: 'جارٍ الإرسال…',
+    warning: 'أرسل الأصل المحدد على الشبكة المحددة فقط. قد تضيع التحويلات على شبكة أخرى نهائياً.',
+    usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
+    pending: 'الدفع قيد التحقق. لم يتم تفعيل الوصول بعد.',
+    active: 'تمت الموافقة على الدفع. رابط دعوة VIP الخاص بك:',
+    rejected: 'تم رفض الدفع. تواصل مع الدعم باستخدام رقم الطلب.',
+    submitted: 'تم استلام TXID. الإدارة تتحقق من التحويل.', error: 'تعذرت معالجة الطلب. حاول مرة أخرى.',
+    close: 'إغلاق', ref: 'المرجع', manual: 'يتم تفعيل الوصول فقط بعد التحقق من التحويل على البلوكشين.',
+  },
+}
+
+export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Locale; plan: Plan; onClose: () => void }) {
+  const t = COPY[lang]
+  const [asset, setAsset] = useState<Asset>('USDT_TRC20')
+  const [telegram, setTelegram] = useState('')
+  const [txid, setTxid] = useState('')
+  const [order, setOrder] = useState<Order | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [copied, setCopied] = useState('')
+
+  async function createOrder() {
+    setBusy(true); setError('')
+    try {
+      const response = await fetch(`${API}/crypto/orders`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan, asset, telegramUsername: telegram.trim().replace(/^@/, '') }),
+        cache: 'no-store',
+      })
+      const result = await response.json()
+      if (!response.ok || !result.ok) throw new Error(result.error || 'order_failed')
+      setOrder(result.order)
+    } catch { setError(t.error) } finally { setBusy(false) }
+  }
+
+  async function submitTx() {
+    if (!order) return
+    setBusy(true); setError('')
+    try {
+      const response = await fetch(`${API}/crypto/orders/${encodeURIComponent(order.id)}/tx`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${order.receiptToken}` },
+        body: JSON.stringify({ txid: txid.trim() }), cache: 'no-store',
+      })
+      const result = await response.json()
+      if (!response.ok || !result.ok) throw new Error(result.error || 'tx_failed')
+      setOrder({ ...order, status: result.status })
+    } catch { setError(t.error) } finally { setBusy(false) }
+  }
+
+  async function copy(value: string, kind: string) {
+    await navigator.clipboard.writeText(value)
+    setCopied(kind)
+  }
+
+  const statusText = order?.status === 'active' ? t.active
+    : order?.status === 'rejected' ? t.rejected
+      : order?.status === 'submitted' ? t.submitted : t.pending
+
+  return (
+    <div className="vip-crypto-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
+      <section className="vip-crypto-dialog" role="dialog" aria-modal="true" aria-labelledby="vip-crypto-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <button className="vip-crypto-close" type="button" onClick={onClose} aria-label={t.close}>×</button>
+        <span className="vipx-eyebrow">BTTSPredict · {plan === 'gold' ? 'VIP Gold · $10' : 'VIP Diamond+ · $30'} · 30 days</span>
+        <h2 id="vip-crypto-title">{t.title}</h2>
+        <p>{t.intro}</p>
+        {!order ? (
+          <div className="vip-crypto-form">
+            <label>{t.telegram}<input value={telegram} onChange={event => setTelegram(event.target.value)} placeholder={t.telegramHint} autoComplete="username" /></label>
+            <label>{t.asset}<select value={asset} onChange={event => setAsset(event.target.value as Asset)}>
+              <option value="USDT_TRC20">{t.usdt}</option><option value="TRX">{t.trx}</option><option value="BTC">{t.btc}</option>
+            </select></label>
+            {asset === 'USDT_TRC20' && <p className="vip-crypto-warning">Envoyez uniquement de l'USDT sur le réseau TRON (TRC20) à cette adresse. Tout envoi depuis un autre réseau peut être définitivement perdu.</p>}
+            {asset === 'BTC' && <p className="vip-crypto-warning">Bitcoin mainnet uniquement. Les BTC wrapped ou bridgés sur un autre réseau ne sont pas acceptés.</p>}
+            <button type="button" disabled={busy || telegram.trim().replace(/^@/, '').length < 5} onClick={createOrder}>{busy ? t.creating : t.create}</button>
+          </div>
+        ) : (
+          <div className="vip-crypto-order">
+            <p><strong>{t.ref} :</strong> {order.id}</p>
+            <p><strong>{t.amount} :</strong> <code>{order.amount} {order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}</code></p>
+            <p><strong>{t.wallet} :</strong></p>
+            <div className="vip-crypto-address"><code>{order.walletAddress}</code><button type="button" onClick={() => copy(order.walletAddress, 'wallet')}>{copied === 'wallet' ? t.copied : t.copy}</button></div>
+            <p className="vip-crypto-warning">{t.warning}</p>
+            <p><strong>{t.expiry} :</strong> {new Date(order.expiresAt * 1000).toLocaleString(lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US')}</p>
+            {order.status === 'awaiting_payment' && <>
+              <label>{t.txid}<input value={txid} onChange={event => setTxid(event.target.value)} autoComplete="off" /></label>
+              <button type="button" disabled={busy || txid.trim().length < 20} onClick={submitTx}>{busy ? t.submitting : t.submit}</button>
+            </>}
+            <p className="vip-crypto-status" aria-live="polite">{statusText}</p>
+            {order.status === 'active' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer">{order.inviteLink}</a>}
+            <p className="vip-crypto-muted">{t.manual}</p>
+          </div>
+        )}
+        {error && <p className="vip-crypto-error" role="alert">{error}</p>}
+        <style jsx>{`
+          .vip-crypto-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}
+          .vip-crypto-dialog{position:relative;width:min(100%,560px);max-height:90vh;overflow:auto;background:#10151d;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;color:#f4f6fa;box-shadow:0 24px 80px #000}
+          .vip-crypto-close{position:absolute;right:14px;top:10px;background:transparent;border:0;color:#fff;font-size:28px;cursor:pointer}
+          .vip-crypto-dialog h2{font-size:1.55rem;font-weight:800;margin:12px 0 8px}.vip-crypto-dialog p{color:#b7c0ce;line-height:1.5}
+          .vip-crypto-form,.vip-crypto-order{display:grid;gap:14px;margin-top:18px}.vip-crypto-form label,.vip-crypto-order label{display:grid;gap:7px;font-weight:700}
+          .vip-crypto-form input,.vip-crypto-form select,.vip-crypto-order input{width:100%;padding:12px;border-radius:10px;background:#080d14;color:#fff;border:1px solid #394454}
+          .vip-crypto-form>button,.vip-crypto-order>button{padding:13px;border:0;border-radius:10px;background:#d7b75a;color:#111;font-weight:800;cursor:pointer}
+          button:disabled{opacity:.5;cursor:not-allowed}.vip-crypto-warning{padding:12px;border-radius:10px;background:#3a2b16;color:#ffe0a0!important;font-size:.86rem}
+          .vip-crypto-address{display:flex;gap:8px;align-items:center;background:#080d14;border:1px solid #394454;padding:10px;border-radius:10px;overflow-wrap:anywhere}
+          .vip-crypto-address code{flex:1;overflow-wrap:anywhere;font-size:.8rem}.vip-crypto-address button{padding:8px;border:1px solid #566174;border-radius:8px;background:#202a38;color:white}
+          .vip-crypto-status{padding:12px;background:#18283a;border-radius:10px;color:#d9e8ff!important}.vip-crypto-invite{overflow-wrap:anywhere;color:#e7c96c}
+          .vip-crypto-muted,.vip-crypto-error{font-size:.85rem}.vip-crypto-error{color:#ff9b9b!important}
+          @media(max-width:480px){.vip-crypto-dialog{padding:22px 16px}.vip-crypto-address{align-items:stretch;flex-direction:column}}
+        `}</style>
+      </section>
+    </div>
+  )
+}
