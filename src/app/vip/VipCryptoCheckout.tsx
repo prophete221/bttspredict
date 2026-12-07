@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/i18n'
 
 type Plan = 'gold' | 'diamond'
 type Asset = 'USDT_TRC20' | 'TRX' | 'BTC'
-type Order = { id: string; receiptToken: string; asset: Asset; network: string; amount: string; walletAddress: string; expiresAt: number; status: string; inviteLink?: string | null }
+type Order = { id: string; receiptToken: string; asset: Asset; network: string; amount: string; walletAddress: string; expiresAt: number; status: string; paidUntil?: number | null; inviteLink?: string | null }
 
 const API = 'https://bttspredict-vip-production-api.luxxdii.workers.dev'
 const COPY: Record<Locale, Record<string, string>> = {
@@ -22,7 +22,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     pending: 'Paiement en attente de vérification. Ton accès n’est pas encore actif.',
     active: 'Paiement validé. Voici ton invitation VIP personnelle :', rejected: 'Paiement refusé. Contacte le support avec la référence de commande.',
     submitted: 'TXID reçu. Vérification en cours par l’administration.', expired: 'Facture ou abonnement expiré. Crée une nouvelle facture si tu souhaites continuer.', error: 'Impossible de traiter la demande. Réessaie.',
-    refresh: 'Actualiser le statut', close: 'Fermer', ref: 'Référence', manual: 'L’accès est activé après vérification du transfert sur la blockchain.',
+    refresh: 'Actualiser le statut', restart: 'Créer une nouvelle facture', close: 'Fermer', ref: 'Référence', manual: 'L’accès est activé après vérification du transfert sur la blockchain.',
   },
   en: {
     title: 'VIP crypto payment', intro: 'Choose the exact network, create your invoice, then send the displayed amount.',
@@ -37,7 +37,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     pending: 'Payment is awaiting verification. Your access is not active yet.',
     active: 'Payment approved. Your personal VIP invitation:', rejected: 'Payment rejected. Contact support with your order reference.',
     submitted: 'TXID received. The administrator is reviewing the transfer.', expired: 'Invoice or subscription expired. Create a new invoice to continue.', error: 'Could not process the request. Try again.',
-    refresh: 'Refresh status', close: 'Close', ref: 'Reference', manual: 'Access is activated only after the transfer is verified on the blockchain.',
+    refresh: 'Refresh status', restart: 'Create a new invoice', close: 'Close', ref: 'Reference', manual: 'Access is activated only after the transfer is verified on the blockchain.',
   },
   ar: {
     title: 'الدفع عبر العملات الرقمية', intro: 'اختر الأصل والشبكة الصحيحة، ثم أنشئ الفاتورة وأرسل المبلغ المحدد.',
@@ -53,7 +53,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'تمت الموافقة على الدفع. رابط دعوة VIP الخاص بك:',
     rejected: 'تم رفض الدفع. تواصل مع الدعم باستخدام رقم الطلب.',
     submitted: 'تم استلام TXID. الإدارة تتحقق من التحويل.', expired: 'انتهت صلاحية الفاتورة أو الاشتراك. أنشئ فاتورة جديدة للمتابعة.', error: 'تعذرت معالجة الطلب. حاول مرة أخرى.',
-    refresh: 'تحديث الحالة', close: 'إغلاق', ref: 'المرجع', manual: 'يتم تفعيل الوصول فقط بعد التحقق من التحويل على البلوكشين.',
+    refresh: 'تحديث الحالة', restart: 'إنشاء فاتورة جديدة', close: 'إغلاق', ref: 'المرجع', manual: 'يتم تفعيل الوصول فقط بعد التحقق من التحويل على البلوكشين.',
   },
 }
 
@@ -165,7 +165,9 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             </>}
             <p className="vip-crypto-status" aria-live="polite">{statusText}</p>
             <button type="button" disabled={busy} onClick={refreshOrder}>{t.refresh}</button>
+            {order.status === 'active' && order.paidUntil && <p>{t.expiry} : {new Date(order.paidUntil * 1000).toLocaleString(lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US')}</p>}
             {order.status === 'active' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer">{order.inviteLink}</a>}
+            {(order.status === 'expired' || order.status === 'rejected') && <button type="button" onClick={() => { setOrder(null); setTxid('') }}>{t.restart}</button>}
             <p className="vip-crypto-muted">{t.manual}</p>
           </div>
         )}
