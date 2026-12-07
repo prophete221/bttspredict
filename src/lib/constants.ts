@@ -35,13 +35,13 @@ export const AFFILIATE = {
   rel: 'sponsored nofollow',
 }
 
-// Offre publique actuelle : essai sur demande, validation manuelle, paiement payant non ouvert.
+// Offre publique : essai soumis à validation manuelle et abonnements payants via checkout crypto officiel.
 export const VIP_POLICY = {
   partners: ['1xbet', 'linebet', 'melbet', '888starz'],
   access: '72-hour-trial-request',
   approval: 'manual-review',
   trialDurationHours: 72,
-  paidCheckout: 'not-available',
+  paidCheckout: 'crypto-checkout',
   publicData: 'request-status-only',
 } as const
 
