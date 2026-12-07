@@ -200,7 +200,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                 colors={{ fill: '#F4F6FB', hoverFill: '#FFFFFF', textColor: '#0A1017', hoverTextColor: '#05070B' }}
               >
                 {t.home2.heroCtaPrimary}
-                <span className="hp-btn-arrow" aria-hidden="true">→</span>
+                
               </MovingGradientButton>
               <a href={localizedPath('/historique', lang)} data-cta="hero-history" className="hp-btn-ghost">
                 {t.home2.heroCtaSecondary}
@@ -302,7 +302,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                     {liveHref && (
                       <a href={liveHref} className="hp-live__open" data-cta="hero-live-open">
                         {t.home2.mcOpen}
-                        <span aria-hidden="true">→</span>
+                        
                       </a>
                     )}
                   </footer>

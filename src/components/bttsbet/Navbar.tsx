@@ -69,7 +69,7 @@ function NavItems({ groups, lang, isActive, onNavigate, partnerRoutes }: {
               <a className="fi-nav-link fi-nav-partner" href={partnerRoutes[id]} key={id} onClick={onNavigate} title={name[id]}>
                 <span className="fi-nav-partner__logo"><img src={partner.logoFull} alt={`${name[id]} logo`} loading="lazy" /></span>
                 <span className="fi-nav-link__label">{name[id]}</span>
-                <span className="fi-nav-partner__external" aria-hidden="true">↗</span>
+                
               </a>
             )
           })}

@@ -137,7 +137,7 @@ export default function GiftPopup() {
                   <img src="/logos/1xbet-logo.png" alt="" width="24" height="24" className="h-6 w-6 object-contain" />
                 </span>
                 <span>{t.cta}</span>
-                <span aria-hidden="true">↗</span>
+                
               </span>
             </a>
 

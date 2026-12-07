@@ -34,10 +34,10 @@ export default function VipButtons({ locale }: { locale?: Locale } = {}) {
   return (
     <div className="flex flex-wrap items-center gap-3 vip-buttons" role="group" aria-label={labels.aria}>
       <Link href={localizedPath('/vip', vipLocale)} className="btn btn-gold" data-cta="vip-join">
-        {labels.join}<span aria-hidden="true">→</span>
+        {labels.join}
       </Link>
       <Link href={`${localizedPath('/vip', vipLocale)}#historique-vip`} className="btn btn-ghost" data-cta="vip-history">
-        {labels.history}<span aria-hidden="true">→</span>
+        {labels.history}
       </Link>
     </div>
   )

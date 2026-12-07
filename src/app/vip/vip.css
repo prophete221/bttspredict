@@ -2522,3 +2522,32 @@
 @media(max-width:760px) {
   .vipx .vipx-hero__grid { grid-template-columns:minmax(0,1fr) !important; }
 }
+
+
+/* Styles globaux requis par le portail crypto rendu dans document.body. */
+/* Les états désactivés restent strictement limités au checkout VIP. */
+
+.vip-crypto-backdrop{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;isolation:isolate}
+.vip-crypto-dialog{position:relative;align-self:center;justify-self:center;width:min(100%,560px);max-height:min(90dvh,820px);overflow:auto;background:#10151d;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;color:#f4f6fa;box-shadow:0 24px 80px #000}
+.vip-crypto-close{position:absolute;right:14px;top:10px;background:transparent;border:0;color:#fff;font-size:28px;cursor:pointer}
+.vip-crypto-dialog h2{font-size:1.55rem;font-weight:800;margin:12px 0 8px}.vip-crypto-dialog p{color:#b7c0ce;line-height:1.5}
+.vip-crypto-form,.vip-crypto-order{display:grid;gap:14px;margin-top:18px}.vip-crypto-form label{display:grid;gap:7px;font-weight:700}
+.vip-crypto-form input{width:100%;padding:12px;border-radius:10px;background:#080d14;color:#fff;border:1px solid #394454}
+.vip-crypto-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vip-crypto-channels button{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid #394454;border-radius:12px;background:#080d14;color:#fff;font-weight:800}
+.vip-crypto-channels button.selected{border-color:#d7b75a;background:#282316;box-shadow:0 0 0 1px #d7b75a}
+.vip-crypto-assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vip-crypto-asset{display:flex;align-items:center;gap:9px;text-align:left;padding:11px;border:1px solid #394454;border-radius:11px;background:#080d14;color:#f4f6fa;font-size:.85rem}
+.vip-crypto-asset.selected{border-color:#d7b75a;background:#282316;box-shadow:0 0 0 1px #d7b75a}
+.vip-crypto-form>button,.vip-crypto-order>button{padding:13px;border:0;border-radius:10px;background:#d7b75a;color:#111;font-weight:800;cursor:pointer}
+.vip-crypto-dialog button:disabled{opacity:.5;cursor:not-allowed}.vip-crypto-warning{padding:12px;border-radius:10px;background:#3a2b16;color:#ffe0a0!important;font-size:.86rem}
+.vip-crypto-address{display:flex;gap:8px;align-items:center;background:#080d14;border:1px solid #394454;padding:10px;border-radius:10px;overflow-wrap:anywhere}
+.vip-crypto-address code{flex:1;overflow-wrap:anywhere;font-size:.8rem}.vip-crypto-address button{padding:8px;border:1px solid #566174;border-radius:8px;background:#202a38;color:white}
+.vip-crypto-status{padding:12px;background:#18283a;border-radius:10px;color:#d9e8ff!important}.vip-crypto-invite{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:10px;background:#202a38;color:#fff;font-weight:800}
+.vip-crypto-error{font-size:.85rem;color:#ff9b9b!important}
+@media(max-width:480px){.vip-crypto-dialog{padding:22px 16px}.vip-crypto-address{align-items:stretch;flex-direction:column}}
+        
+.vip-contact-mark{width:30px;height:30px;display:inline-block;flex:0 0 30px}.vip-contact-mark--telegram{color:#26A5E4}.vip-contact-mark--whatsapp{color:#25D366}.vip-crypto-mark{width:27px;height:27px;display:inline-grid;place-items:center;flex:0 0 27px;border-radius:50%;font-weight:900;font-size:13px;line-height:1;background:#151d28;border:1px solid currentColor}.vip-crypto-mark--usdt_trc20{color:#26A17B}.vip-crypto-mark--trx{color:#EF0027;font-size:10px}.vip-crypto-mark--btc{color:#F7931A;font-size:18px}.vip-crypto-mark--sol{color:#a78bfa;font-size:19px}.vip-crypto-mark--doge{color:#C2A633;font-size:18px}
+
+.vip-contact-mark--email{color:#e8c97a}
+.vip-crypto-channels{grid-template-columns:repeat(3,minmax(0,1fr))}

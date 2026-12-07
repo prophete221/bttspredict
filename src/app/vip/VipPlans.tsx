@@ -161,7 +161,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <div className="vip-plans__price">{t.trialPrice}<small>{t.trialDuration}</small></div>
           <p className="vip-plans__description">{t.trialBody}</p>
           <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li></ul>
-          <button type="button" className="vip-plans__button vip-plans__button--outline" onClick={onStartTrial}>{t.startTrial}<span aria-hidden="true">↗</span></button>
+          <button type="button" className="vip-plans__button vip-plans__button--outline" onClick={onStartTrial}>{t.startTrial}</button>
         </article>
 
         <article className="vip-plans__card vip-plans__card--gold">
@@ -171,7 +171,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <p className="vip-plans__description">{t.goldBody}</p>
           <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li><li><CheckIcon />{t.validation}</li></ul>
           <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.assets}</span></div>
-          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('gold')}>{t.chooseGold}<span aria-hidden="true">↗</span></button>
+          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('gold')}>{t.chooseGold}</button>
         </article>
 
         <article className="vip-plans__card vip-plans__card--diamond">
@@ -182,7 +182,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <p className="vip-plans__description">{t.diamondBody}</p>
           <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li><li><CheckIcon />{t.validation}</li></ul>
           <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.assets}</span></div>
-          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('diamond')}>{t.chooseDiamond}<span aria-hidden="true">↗</span></button>
+          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('diamond')}>{t.chooseDiamond}</button>
         </article>
       </div>
 

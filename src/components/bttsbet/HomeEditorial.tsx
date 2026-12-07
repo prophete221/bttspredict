@@ -36,7 +36,7 @@ export function MethodSection({ initialLocale }: { initialLocale?: Locale } = {}
             <p className="hp-method__note">{t.home2.metNote}</p>
             <a href={localizedPath('/methodologie', lang)} className="hp-btn-ghost hp-btn-ghost--sm" data-cta="method-full">
               {t.home2.metCta}
-              <span aria-hidden="true">→</span>
+              
             </a>
           </div>
           <ol className="hp-method__steps">
@@ -203,7 +203,7 @@ export function PartnerCard({ initialLocale }: { initialLocale?: Locale } = {}) 
               >
                 <span className="grid h-7 w-7 place-items-center rounded bg-white p-0.5"><img src="/logos/1xbet-logo.png" alt="" width="24" height="24" className="h-6 w-6 object-contain" /></span>
                 {showCodes ? withDiscreetCode(t.home2.ptCta, primaryCode) : lang === 'ar' ? 'زيارة 1xBet' : lang === 'fr' ? 'Consulter 1xBet' : 'Visit 1xBet'}
-                <span className="hp-btn-arrow" aria-hidden="true">→</span>
+                
               </MovingGradientButton>
               <a
                 href={AFFILIATE.linebet}
@@ -220,7 +220,7 @@ export function PartnerCard({ initialLocale }: { initialLocale?: Locale } = {}) 
               >
                 <span className="grid h-7 w-7 place-items-center rounded bg-white p-0.5"><img src="/logos/linebet-logo.jpg" alt="" width="24" height="24" className="h-6 w-6 object-contain" /></span>
                 {showCodes ? (lang === 'fr' ? <>Linebet · code <code className="promo-code-discreet" dir="ltr">{linebetCode}</code></> : lang === 'en' ? <>Linebet · code <code className="promo-code-discreet" dir="ltr">{linebetCode}</code></> : <>Linebet · <code className="promo-code-discreet" dir="ltr">{linebetCode}</code></>) : lang === 'ar' ? 'زيارة Linebet' : lang === 'fr' ? 'Consulter Linebet' : 'Visit Linebet'}
-                <span aria-hidden="true">→</span>
+                
               </a>
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -261,7 +261,7 @@ export function PartnerCard({ initialLocale }: { initialLocale?: Locale } = {}) 
                     ? <>1xBet promo code guide (<code className="promo-code-discreet" dir="ltr">vipbtts</code>)</>
                     : <>دليل رمز 1xBet (<code className="promo-code-discreet" dir="ltr">vipbtts</code>)</>
                 : lang === 'fr' ? 'Guide promo 1xBet' : lang === 'ar' ? 'دليل 1xBet' : '1xBet guide'}
-              <span aria-hidden="true">→</span>
+              
             </a>
           </div>
         </div>

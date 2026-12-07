@@ -688,12 +688,14 @@ async function createCryptoOrder(request, env, headers) {
   const data = await readJson(request, 4096)
   const plan = data.plan
   const asset = data.asset
-  const contactChannel = data.contactChannel === 'whatsapp' ? 'whatsapp' : data.contactChannel === 'telegram' ? 'telegram' : ''
+  const contactChannel = ['telegram', 'whatsapp', 'email'].includes(data.contactChannel) ? data.contactChannel : ''
   const telegramUsername = typeof data.telegramUsername === 'string' ? data.telegramUsername.trim().replace(/^@/, '') : ''
   const whatsappPhone = typeof data.whatsappPhone === 'string' ? data.whatsappPhone.trim().replace(/[\s().-]/g, '') : ''
+  const emailAddress = typeof data.emailAddress === 'string' ? data.emailAddress.trim().toLowerCase() : ''
   const validContact = contactChannel === 'telegram'
     ? /^[A-Za-z0-9_]{5,32}$/.test(telegramUsername)
-    : contactChannel === 'whatsapp' && /^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
+    : contactChannel === 'whatsapp' ? /^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
+      : contactChannel === 'email' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailAddress)
   if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC', 'SOL', 'DOGE'].includes(asset) || !validContact) fail(422, 'invalid_order')
   const walletAddress = cryptoWallet(env, asset)
   if (!validWallet(asset, walletAddress)) fail(503, 'wallet_not_configured')
@@ -716,15 +718,15 @@ async function createCryptoOrder(request, env, headers) {
     await env.DB.prepare(`
       INSERT INTO vip_crypto_orders
       (id, receipt_hash, plan, price_usd, asset, network, expected_amount, wallet_address,
-       telegram_username, contact_channel, whatsapp_phone, status, created_at, expires_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)
+       telegram_username, contact_channel, whatsapp_phone, email_address, status, created_at, expires_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)
     `).bind(id, receiptHash, plan, priceUsd, asset, asset === 'BTC' ? 'BITCOIN' : asset === 'SOL' ? 'SOLANA' : asset === 'DOGE' ? 'DOGECOIN' : 'TRON',
-      amount, walletAddress, contactChannel === 'telegram' ? telegramUsername : '', contactChannel, contactChannel === 'whatsapp' ? whatsappPhone : '', now, expiresAt).run()
+      amount, walletAddress, contactChannel === 'telegram' ? telegramUsername : '', contactChannel, contactChannel === 'whatsapp' ? whatsappPhone : '', contactChannel === 'email' ? emailAddress : '', now, expiresAt).run()
   } catch { fail(503, 'order_storage_unavailable') }
   return jsonResponse({
     ok: true,
     order: { id, receiptToken, plan, priceUsd, asset, network: asset === 'BTC' ? 'Bitcoin mainnet' : asset === 'SOL' ? 'Solana mainnet' : asset === 'DOGE' ? 'Dogecoin mainnet' : 'TRON',
-      amount, walletAddress, expiresAt, status: 'awaiting_payment', contactChannel, telegramUsername: contactChannel === 'telegram' ? telegramUsername : null, whatsappPhone: contactChannel === 'whatsapp' ? whatsappPhone : null },
+      amount, walletAddress, expiresAt, status: 'awaiting_payment', contactChannel, telegramUsername: contactChannel === 'telegram' ? telegramUsername : null, whatsappPhone: contactChannel === 'whatsapp' ? whatsappPhone : null, emailAddress: contactChannel === 'email' ? emailAddress : null },
   }, 201, headers)
 }
 
@@ -736,7 +738,7 @@ async function confirmCryptoPayment(orderId, request, env, headers) {
   const receiptHash = await sha256Hex(match[1])
   const now = nowSeconds()
   const order = await env.DB.prepare(`
-    SELECT id, plan, asset, network, expected_amount, telegram_username, contact_channel, whatsapp_phone, status, expires_at
+    SELECT id, plan, asset, network, expected_amount, telegram_username, contact_channel, whatsapp_phone, email_address, status, expires_at
     FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
   `).bind(orderId, receiptHash).first()
   if (!order) fail(404, 'order_not_found')
@@ -758,7 +760,8 @@ async function sendCryptoOwnerAlert(env, order) {
   const submittedAt = new Date(Number(order.submitted_at) * 1000).toISOString().replace('T', ' ').replace('.000Z', ' UTC')
   const contact = order.contact_channel === 'whatsapp'
     ? 'WhatsApp : ' + order.whatsapp_phone
-    : 'Telegram : @' + order.telegram_username
+    : order.contact_channel === 'email' ? 'E-mail : ' + order.email_address
+      : 'Telegram : @' + order.telegram_username
   const message = [
     'Nouveau paiement VIP déclaré',
     'Commande : ' + order.id,
@@ -789,7 +792,7 @@ async function cryptoOrderStatus(orderId, request, env, headers) {
   const receiptHash = await sha256Hex(match[1])
   const now = nowSeconds()
   const row = await env.DB.prepare(`
-    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, contact_channel, telegram_username, whatsapp_phone, status,
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, contact_channel, telegram_username, whatsapp_phone, email_address, status,
            created_at, expires_at, submitted_at, paid_until, telegram_invite_link, telegram_invite_expires_at
     FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
   `).bind(orderId, receiptHash).first()
@@ -807,7 +810,7 @@ async function cryptoOrderStatus(orderId, request, env, headers) {
     id: row.id, plan: row.plan, priceUsd: row.price_usd, asset: row.asset, network: row.network,
     amount: row.expected_amount, walletAddress: row.wallet_address, status,
     expiresAt: row.expires_at, paidUntil: row.paid_until,
-    contactChannel: row.contact_channel, telegramUsername: row.telegram_username || null, whatsappPhone: row.whatsapp_phone || null,
+    contactChannel: row.contact_channel, telegramUsername: row.telegram_username || null, whatsappPhone: row.whatsapp_phone || null, emailAddress: row.email_address || null,
     inviteLink: status === 'active' && row.contact_channel === 'telegram' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,
     whatsappChannelUrl: status === 'active' && row.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : null,
   } }, 200, headers)
@@ -818,7 +821,7 @@ async function adminCryptoOrders(env, headers) {
   await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'awaiting_payment' AND expires_at <= ?").bind(now).run()
   await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'active' AND paid_until <= ?").bind(now).run()
   const result = await env.DB.prepare(`
-    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username, contact_channel, whatsapp_phone,
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username, contact_channel, whatsapp_phone, email_address,
            status, created_at, expires_at, submitted_at, reviewed_at, paid_until
     FROM vip_crypto_orders ORDER BY created_at DESC LIMIT 100
   `).all()

@@ -100,6 +100,35 @@ describe('VIP paid crypto checkout', () => {
     expect(await response.json()).toEqual({ ok: false, error: 'invalid_order' })
   })
 
+  it('accepts an email address as a delivery channel and stores it', async () => {
+    const inserted: unknown[][] = []
+    const DB = {
+      prepare(sql: string) {
+        return { bind(...values: unknown[]) {
+          return {
+            async first() {
+              if (sql.includes('INSERT INTO vip_crypto_rate_limits')) return { hits: 1 }
+              throw new Error(`Unexpected first query: ${sql}`)
+            },
+            async run() {
+              if (!sql.includes('INSERT INTO vip_crypto_orders')) throw new Error(`Unexpected run query: ${sql}`)
+              inserted.push(values)
+              return { meta: { changes: 1 } }
+            },
+          }
+        } }
+      },
+    }
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ bitcoin: { usd: 100000 } }), { status: 200 })))
+    const response = await worker.fetch(orderRequest({
+      plan: 'gold', asset: 'BTC', contactChannel: 'email', emailAddress: ' VIP.User@example.com ',
+    }), { DB, UI_ORIGIN, VIP_WALLET_BTC: 'bc1q' + 'a'.repeat(38) } as never)
+    const result = await response.json()
+    expect(response.status).toBe(201)
+    expect(result.order).toMatchObject({ contactChannel: 'email', emailAddress: 'vip.user@example.com' })
+    expect(inserted[0][11]).toBe('vip.user@example.com')
+  })
+
   it('confirms payment without asking the customer for a TXID and notifies the owner with the declaration time', async () => {
     const now = Math.floor(Date.now() / 1000)
     const order = {

@@ -191,8 +191,8 @@
       addField(details, 'Actif / réseau', ({ USDT_TRC20: 'USDT — TRC20 (TRON)', TRX: 'TRX — TRON', BTC: 'BTC — Bitcoin mainnet', SOL: 'SOL — Solana mainnet', DOGE: 'DOGE — Dogecoin mainnet' })[order.asset] || order.asset)
       addField(details, 'Montant attendu', `${order.expected_amount} ${order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}`)
       addField(details, 'Adresse destinataire', order.wallet_address)
-      addField(details, 'Canal choisi', order.contact_channel === 'whatsapp' ? 'WhatsApp' : 'Telegram')
-      addField(details, 'Coordonnée', order.contact_channel === 'whatsapp' ? order.whatsapp_phone : (order.telegram_username ? `@${order.telegram_username}` : null))
+      addField(details, 'Canal choisi', order.contact_channel === 'whatsapp' ? 'WhatsApp' : order.contact_channel === 'email' ? 'E-mail' : 'Telegram')
+      addField(details, 'Coordonnée', order.contact_channel === 'whatsapp' ? order.whatsapp_phone : order.contact_channel === 'email' ? order.email_address : (order.telegram_username ? `@${order.telegram_username}` : null))
       addField(details, 'Commande créée le', new Date(order.created_at * 1000).toLocaleString())
       addField(details, 'Paiement déclaré le', order.submitted_at ? new Date(order.submitted_at * 1000).toLocaleString() : 'En attente')
       addField(details, 'Statut', order.status)
@@ -249,7 +249,7 @@
       })
       if (!response.ok || result.ok !== true) throw new Error(result.error || 'crypto_decision_failed')
       showMessage(decision === 'approve'
-        ? 'Abonnement activé. Le lien du canal choisi sera disponible dans le suivi de la commande.'
+        ? 'Abonnement activé. La coordonnée de livraison est enregistrée dans la commande.'
         : 'Paiement refusé. Aucun accès VIP n’est accordé.')
       await loadCryptoOrders()
     } catch {

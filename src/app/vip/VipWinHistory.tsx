@@ -137,7 +137,7 @@ export default function VipWinHistory({ onUnlock }: { onUnlock: () => void }) {
 
       <div className="vipx-history-cta">
         <button type="button" className="vipx-btn vipx-btn--gold" onClick={onUnlock} data-cta="vip-history-unlock">
-          {t.unlock}<span aria-hidden="true">→</span>
+          {t.unlock}
         </button>
       </div>
     </section>
