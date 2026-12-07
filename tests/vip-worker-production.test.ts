@@ -267,6 +267,27 @@ describe('VIP production Worker domain and private Telegram flow', () => {
     expect(telegramFetch).toHaveBeenCalledTimes(1)
   })
 
+  it('returns the WhatsApp Channel link after approval without creating a Telegram invite', async () => {
+    const approved = approvedRow()
+    approved.contact_channel = 'whatsapp'
+    const mockDb = createStatusDb(approved, RECEIPT_TOKEN)
+    const telegramFetch = vi.fn()
+    vi.stubGlobal('fetch', telegramFetch)
+    const channelUrl = 'https://whatsapp.com/channel/0029VaExampleChannel'
+    const response = await worker.fetch(statusRequest(RECEIPT_TOKEN), {
+      ...envFor(mockDb.DB), WHATSAPP_CHANNEL_URL: channelUrl,
+    } as never)
+    const result = await response.json()
+    expect(response.status).toBe(200)
+    expect(result).toMatchObject({
+      inviteReady: true,
+      inviteLink: null,
+      whatsappChannelUrl: channelUrl,
+    })
+    expect(mockDb.updates).toHaveLength(0)
+    expect(telegramFetch).not.toHaveBeenCalled()
+  })
+
   it('does not renew or expose an invitation after the fixed 72-hour trial has expired', async () => {
     const expired = approvedRow()
     expired.trial_expires_at = Math.floor(Date.now() / 1000) - 1
