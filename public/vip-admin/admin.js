@@ -6,6 +6,7 @@
   const passwordInput = document.querySelector('#admin-password')
   const requestsPanel = document.querySelector('#requests-panel')
   const recordsContainer = document.querySelector('#admin-records')
+  const cryptoOrdersContainer = document.querySelector('#admin-crypto-orders')
   const candidatesPanel = document.querySelector('#candidates-panel')
   const candidateRecordsContainer = document.querySelector('#admin-candidate-records')
   const candidateOutcome = document.querySelector('#admin-candidate-outcome')
@@ -44,6 +45,7 @@
     candidatesPanel.hidden = !value
     if (!value) {
       recordsContainer.replaceChildren()
+      cryptoOrdersContainer?.replaceChildren()
       candidateRecordsContainer.replaceChildren()
       candidateOutcome.hidden = true
       candidateOutcome.textContent = ''
@@ -164,6 +166,90 @@
       card.append(actions)
       recordsContainer.append(card)
     })
+  }
+
+
+  function renderCryptoOrders(orders) {
+    if (!cryptoOrdersContainer) return
+    cryptoOrdersContainer.replaceChildren()
+    if (!Array.isArray(orders) || !orders.length) {
+      const empty = document.createElement('p')
+      empty.className = 'admin-empty'
+      empty.textContent = 'Aucun paiement crypto en attente.'
+      cryptoOrdersContainer.append(empty)
+      return
+    }
+    orders.forEach(order => {
+      const card = document.createElement('article')
+      card.className = 'admin-record'
+      const heading = document.createElement('h3')
+      heading.textContent = `Paiement ${order.id}`
+      card.append(heading)
+      const details = document.createElement('dl')
+      addField(details, 'Offre', order.plan === 'gold' ? 'VIP Gold — 10 USD' : 'VIP Diamond+ — 30 USD')
+      addField(details, 'Actif / réseau', order.asset === 'USDT_TRC20' ? 'USDT — TRC20 (TRON)' : order.asset === 'TRX' ? 'TRX — TRON' : 'BTC — Bitcoin mainnet')
+      addField(details, 'Montant attendu', `${order.expected_amount} ${order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}`)
+      addField(details, 'Adresse destinataire', order.wallet_address)
+      addField(details, 'Telegram', order.telegram_username ? `@${order.telegram_username}` : null)
+      addField(details, 'TXID', order.txid)
+      addField(details, 'Statut', order.status)
+      addField(details, 'Créé le', new Date(order.created_at * 1000).toISOString())
+      card.append(details)
+      if (order.txid) {
+        const link = document.createElement('a')
+        link.href = order.asset === 'BTC' ? `https://mempool.space/tx/${encodeURIComponent(order.txid)}` : `https://tronscan.org/#/transaction/${encodeURIComponent(order.txid)}`
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        link.textContent = 'Vérifier la transaction sur l’explorateur ↗'
+        card.append(link)
+      }
+      if (order.status === 'submitted') {
+        const actions = document.createElement('div')
+        actions.className = 'admin-actions'
+        actions.append(
+          makeButton('Valider après vérification blockchain', 'admin-approve', () => decideCryptoOrder(order.id, 'approve')),
+          makeButton('Refuser', 'admin-reject', () => decideCryptoOrder(order.id, 'reject')),
+        )
+        card.append(actions)
+      }
+      cryptoOrdersContainer.append(card)
+    })
+  }
+
+  async function loadCryptoOrders() {
+    if (!cryptoOrdersContainer) return
+    try {
+      const { response, result } = await request('/admin/crypto-orders')
+      if (response.status === 401) {
+        clearToken(); setLoggedIn(false)
+        showMessage('La session administrateur a expiré. Reconnecte-toi.', true)
+        return
+      }
+      if (!response.ok || result.ok !== true || !Array.isArray(result.orders)) throw new Error('crypto_orders_failed')
+      renderCryptoOrders(result.orders)
+    } catch {
+      showMessage('Impossible de charger les paiements crypto.', true)
+    }
+  }
+
+  async function decideCryptoOrder(id, decision) {
+    if (!token || !id) return
+    const promptText = decision === 'approve'
+      ? 'Confirmer uniquement après avoir vérifié le réseau, le destinataire, le montant, le succès et les confirmations de la transaction ?'
+      : 'Refuser ce paiement ?'
+    if (!window.confirm(promptText)) return
+    try {
+      const { response, result } = await request(`/admin/crypto-orders/${encodeURIComponent(id)}/decision`, {
+        method: 'POST', data: { decision },
+      })
+      if (!response.ok || result.ok !== true) throw new Error(result.error || 'crypto_decision_failed')
+      showMessage(decision === 'approve'
+        ? 'Paiement approuvé. L’invitation Telegram individuelle est disponible dans le suivi de la commande.'
+        : 'Paiement refusé. Aucun accès VIP n’est accordé.')
+      await loadCryptoOrders()
+    } catch {
+      showMessage('La décision du paiement n’a pas été confirmée. Recharge la liste.', true)
+    }
   }
 
   function percent(value) {
@@ -353,7 +439,7 @@
       return
     }
     setLoggedIn(true)
-    await Promise.all([loadRequests(), loadCandidates()])
+    await Promise.all([loadRequests(), loadCandidates(), loadCryptoOrders()])
   }
 
   loginForm.addEventListener('submit', async event => {
@@ -374,7 +460,7 @@
       }
       saveToken(result.token)
       setLoggedIn(true)
-      await Promise.all([loadRequests(), loadCandidates()])
+      await Promise.all([loadRequests(), loadCandidates(), loadCryptoOrders()])
     } catch {
       passwordInput.value = ''
       showMessage('Connexion impossible : Worker administrateur indisponible.', true)
