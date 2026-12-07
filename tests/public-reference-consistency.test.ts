@@ -30,7 +30,7 @@ describe('public trust and reference consistency', () => {
     expect(vipPlans).toContain('72 heures')
     expect(vipPlans).toContain('$10')
     expect(vipPlans).toContain('$30')
-    expect(vipPlans).toContain('USDT TRC20 · TRX · Bitcoin.')
+    expect(vipPlans).toContain('USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.')
     expect(vipPlans).toContain('Payer en crypto')
     expect(vipPlans).toContain('Le parcours bookmaker avec dépôt de 3 $ reste réservé à l’essai gratuit de 72 heures.')
   })
@@ -114,7 +114,7 @@ describe('public VIP and payment boundaries', () => {
   const howToGetVip = read('src/components/bttsbet/HowToGetVip.tsx')
 
   it('does not expose wallet addresses or private runtime configuration publicly', () => {
-    expect(plans).toContain('USDT TRC20 · TRX · Bitcoin.')
+    expect(plans).toContain('USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.')
     expect(plans).not.toMatch(/VIP_WALLET_|TTCJM274f1qdpp|bc1qgagyayau|HhCZ5RaHQuva|DBeAihhaP42t/i)
     expect(plans).not.toMatch(/send payment to|envoyer un paiement à/i)
   })
