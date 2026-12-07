@@ -7,6 +7,7 @@
   const requestsPanel = document.querySelector('#requests-panel')
   const recordsContainer = document.querySelector('#admin-records')
   const cryptoOrdersContainer = document.querySelector('#admin-crypto-orders')
+  const cryptoRefreshButton = document.querySelector('#admin-crypto-refresh')
   const candidatesPanel = document.querySelector('#candidates-panel')
   const candidateRecordsContainer = document.querySelector('#admin-candidate-records')
   const candidateOutcome = document.querySelector('#admin-candidate-outcome')
@@ -553,6 +554,7 @@
   })
 
   candidateRefreshButton.addEventListener('click', loadCandidates)
+  cryptoRefreshButton?.addEventListener('click', loadCryptoOrders)
 
   establishSession()
 })()
