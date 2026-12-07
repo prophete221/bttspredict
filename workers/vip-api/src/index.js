@@ -678,9 +678,13 @@ async function createCryptoOrder(request, env, headers) {
   const data = await readJson(request, 4096)
   const plan = data.plan
   const asset = data.asset
+  const contactChannel = data.contactChannel === 'whatsapp' ? 'whatsapp' : data.contactChannel === 'telegram' ? 'telegram' : ''
   const telegramUsername = typeof data.telegramUsername === 'string' ? data.telegramUsername.trim().replace(/^@/, '') : ''
-  if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC', 'SOL', 'DOGE'].includes(asset)
-    || !/^[A-Za-z0-9_]{5,32}$/.test(telegramUsername)) fail(422, 'invalid_order')
+  const whatsappPhone = typeof data.whatsappPhone === 'string' ? data.whatsappPhone.trim().replace(/[\\s().-]/g, '') : ''
+  const validContact = contactChannel === 'telegram'
+    ? /^[A-Za-z0-9_]{5,32}$/.test(telegramUsername)
+    : contactChannel === 'whatsapp' && /^\\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
+  if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC', 'SOL', 'DOGE'].includes(asset) || !validContact) fail(422, 'invalid_order')
   const walletAddress = cryptoWallet(env, asset)
   if (!validWallet(asset, walletAddress)) fail(503, 'wallet_not_configured')
   const priceUsd = plan === 'gold' ? 10 : 30
@@ -702,51 +706,38 @@ async function createCryptoOrder(request, env, headers) {
     await env.DB.prepare(`
       INSERT INTO vip_crypto_orders
       (id, receipt_hash, plan, price_usd, asset, network, expected_amount, wallet_address,
-       telegram_username, status, created_at, expires_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)
+       telegram_username, contact_channel, whatsapp_phone, status, created_at, expires_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)
     `).bind(id, receiptHash, plan, priceUsd, asset, asset === 'BTC' ? 'BITCOIN' : asset === 'SOL' ? 'SOLANA' : asset === 'DOGE' ? 'DOGECOIN' : 'TRON',
-      amount, walletAddress, telegramUsername, now, expiresAt).run()
+      amount, walletAddress, contactChannel === 'telegram' ? telegramUsername : '', contactChannel, contactChannel === 'whatsapp' ? whatsappPhone : '', now, expiresAt).run()
   } catch { fail(503, 'order_storage_unavailable') }
   return jsonResponse({
     ok: true,
     order: { id, receiptToken, plan, priceUsd, asset, network: asset === 'BTC' ? 'Bitcoin mainnet' : asset === 'SOL' ? 'Solana mainnet' : asset === 'DOGE' ? 'Dogecoin mainnet' : 'TRON',
-      amount, walletAddress, expiresAt, status: 'awaiting_payment' },
+      amount, walletAddress, expiresAt, status: 'awaiting_payment', contactChannel, telegramUsername: contactChannel === 'telegram' ? telegramUsername : null, whatsappPhone: contactChannel === 'whatsapp' ? whatsappPhone : null },
   }, 201, headers)
 }
 
-function validTxid(asset, txid) {
-  if (asset === 'SOL') return /^[1-9A-HJ-NP-Za-km-z]{87,88}$/.test(txid)
-  return /^[a-fA-F0-9]{64}$/.test(txid)
-}
-
-async function submitCryptoTx(orderId, request, env, headers) {
+async function confirmCryptoPayment(orderId, request, env, headers) {
   if (request.method !== 'POST') fail(405, 'method_not_allowed')
   const auth = request.headers.get('Authorization') || ''
   const match = auth.match(/^Bearer ([a-f0-9]{64})$/)
   if (!match) fail(404, 'order_not_found')
   const receiptHash = await sha256Hex(match[1])
-  const data = await readJson(request, 4096)
-  const txid = typeof data.txid === 'string' ? data.txid.trim() : ''
   const now = nowSeconds()
   const order = await env.DB.prepare(`
-    SELECT id, plan, asset, expected_amount, telegram_username, status, expires_at
+    SELECT id, plan, asset, network, expected_amount, telegram_username, contact_channel, whatsapp_phone, status, expires_at
     FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
   `).bind(orderId, receiptHash).first()
   if (!order) fail(404, 'order_not_found')
   if (order.status !== 'awaiting_payment' || Number(order.expires_at) <= now) fail(409, 'order_not_payable')
-  if (!validTxid(order.asset, txid)) fail(422, 'invalid_txid')
-  try {
-    const result = await env.DB.prepare(`
-      UPDATE vip_crypto_orders SET txid = ?, status = 'submitted', submitted_at = ?
-      WHERE id = ? AND receipt_hash = ? AND status = 'awaiting_payment' AND expires_at > ?
-    `).bind(txid.toLowerCase(), now, orderId, receiptHash, now).run()
-    if (Number(result.meta?.changes || 0) !== 1) fail(409, 'order_not_payable')
-  } catch (error) {
-    if (error instanceof ApiError) throw error
-    if (String(error?.message || '').includes('UNIQUE')) fail(409, 'txid_already_used')
-    fail(503, 'order_storage_unavailable')
-  }
-  const ownerAlertSent = await sendCryptoOwnerAlert(env, { id: orderId, plan: order.plan, asset: order.asset, amount: order.expected_amount, txid: txid.toLowerCase(), telegram: order.telegram_username })
+  const submittedAt = now
+  const result = await env.DB.prepare(`
+    UPDATE vip_crypto_orders SET status = 'submitted', submitted_at = ?
+    WHERE id = ? AND receipt_hash = ? AND status = 'awaiting_payment' AND expires_at > ?
+  `).bind(submittedAt, orderId, receiptHash, now).run()
+  if (Number(result.meta?.changes || 0) !== 1) fail(409, 'order_not_payable')
+  const ownerAlertSent = await sendCryptoOwnerAlert(env, { ...order, submitted_at: submittedAt })
   return jsonResponse({ ok: true, status: 'submitted', ownerAlertSent }, 200, headers)
 }
 
@@ -754,23 +745,25 @@ async function sendCryptoOwnerAlert(env, order) {
   const token = env.TELEGRAM_BOT_TOKEN
   const chatId = String(env.TELEGRAM_OWNER_CHAT_ID || '')
   if (typeof token !== 'string' || token.length < 20 || !/^[1-9][0-9]{5,14}$/.test(chatId)) return false
-  const text = [
-    'Nouveau paiement VIP à vérifier',
+  const submittedAt = new Date(Number(order.submitted_at) * 1000).toISOString().replace('T', ' ').replace('.000Z', ' UTC')
+  const contact = order.contact_channel === 'whatsapp' ? `WhatsApp : ${order.whatsapp_phone}` : `Telegram : @${order.telegram_username}`
+  const message = [
+    'Nouveau paiement VIP déclaré',
     `Commande : ${order.id}`,
     `Offre : ${order.plan === 'gold' ? 'Gold — 10 USD' : 'Diamond+ — 30 USD'}`,
-    `Actif/réseau : ${order.asset}`,
-    `Montant attendu : ${order.amount}`,
-    `TXID : ${order.txid}`,
-    `Telegram : @${order.telegram}`,
+    `Actif/réseau : ${order.asset} — ${order.network}`,
+    `Montant attendu : ${order.expected_amount}`,
+    contact,
+    `Déclaration : ${submittedAt}`,
+    `Adresse de réception : ${cryptoWallet(env, order.asset)}`,
     `Revue admin : ${String(env.UI_ORIGIN || '').replace(/\\/+$/, '')}/vip-admin/admin.html`,
-    'Vérifier le réseau, le destinataire, le montant et les confirmations avant validation.',
-  ].join('\n')
+  ].join('\\n')
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 8000)
   try {
     const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }), signal: controller.signal,
+      body: JSON.stringify({ chat_id: chatId, text: message, disable_web_page_preview: true }), signal: controller.signal,
     })
     const result = await response.json().catch(() => ({}))
     return response.ok && result?.ok === true && String(result?.result?.chat?.id) === chatId
@@ -824,9 +817,9 @@ async function adminCryptoDecision(orderId, request, env, headers) {
   if (!['approve', 'reject'].includes(data.decision)) fail(422, 'invalid_decision')
   const now = nowSeconds()
   const order = await env.DB.prepare(`
-    SELECT id, status, txid, telegram_username FROM vip_crypto_orders WHERE id = ?
+    SELECT id, status, telegram_username, contact_channel FROM vip_crypto_orders WHERE id = ?
   `).bind(orderId).first()
-  if (!order || order.status !== 'submitted' || !order.txid) fail(409, 'order_not_reviewable')
+  if (!order || order.status !== 'submitted') fail(409, 'order_not_reviewable')
   const reviewedAt = new Date(now * 1000).toISOString()
   if (data.decision === 'reject') {
     const result = await env.DB.prepare(`
@@ -843,7 +836,7 @@ async function adminCryptoDecision(orderId, request, env, headers) {
       UPDATE vip_crypto_orders SET status = 'active', reviewed_at = ?, paid_until = ?,
         telegram_invite_link = ?, telegram_invite_expires_at = ?
       WHERE id = ? AND status = 'submitted'
-    `).bind(reviewedAt, paidUntil, inviteLink, paidUntil, orderId).run()
+    `).bind(reviewedAt, paidUntil, inviteLink, inviteLink ? paidUntil : null, orderId).run()
     if (Number(result.meta?.changes || 0) !== 1) {
       await revokeTelegramInvite(env, inviteLink)
       fail(409, 'order_not_reviewable')
@@ -853,7 +846,7 @@ async function adminCryptoDecision(orderId, request, env, headers) {
     if (error instanceof ApiError) throw error
     fail(503, 'order_storage_unavailable')
   }
-  return jsonResponse({ ok: true, status: 'active', paidUntil }, 200, headers)
+  return jsonResponse({ ok: true, status: 'active', paidUntil, deliveryChannel: order.contact_channel, whatsappChannelUrl: order.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null }, 200, headers)
 }
 
 async function route(request, env, executionContext) {
@@ -886,8 +879,8 @@ async function route(request, env, executionContext) {
 
   if (path === '/requests' && request.method === 'POST') return createRequest(request, env, headers)
   if (path === '/crypto/orders' && request.method === 'POST') return createCryptoOrder(request, env, headers)
-  const cryptoTxMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/tx$/i)
-  if (cryptoTxMatch && request.method === 'POST') return submitCryptoTx(cryptoTxMatch[1], request, env, headers)
+  const cryptoConfirmMatch = path.match(/^\\/crypto\\/orders\\/([0-9a-f-]{36})\\/confirm$/i)
+  if (cryptoConfirmMatch && request.method === 'POST') return confirmCryptoPayment(cryptoConfirmMatch[1], request, env, headers)
   const cryptoStatusMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/status$/i)
   if (cryptoStatusMatch && request.method === 'GET') return cryptoOrderStatus(cryptoStatusMatch[1], request, env, headers)
   const statusMatch = path.match(/^\/requests\/([0-9a-f-]{36})\/status$/i)
