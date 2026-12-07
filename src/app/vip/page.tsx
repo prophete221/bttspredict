@@ -110,9 +110,9 @@ const VIP_PAGE_COPY: Record<Locale, VipPageText> = {
     faq3Q: 'Comment obtenir l’accès VIP ?', faq3A: 'L’accès est activé après examen de votre demande. Le contenu reste verrouillé jusque-là.',
     faq4Q: 'Quel identifiant faut-il fournir ?', faq4A: 'Le formulaire demande l’identifiant de ton compte bookmaker. N’envoie aucune pièce d’identité, aucun mot de passe, PIN ou code OTP.',
     faq5Q: 'Des gains sont-ils garantis ?', faq5A: 'Non. Aucun résultat n’est garanti dans les paris sportifs. Ne mise jamais plus que ce que tu peux te permettre de perdre (18+).',
-    finalTitle: 'Demander l’accès VIP', finalDesc: 'Après un dépôt minimum de 3 $ sur votre compte bookmaker, envoyez votre demande. L’accès VIP est activé après examen.',
+    finalTitle: 'Demander l’accès VIP', finalDesc: 'Pour l’essai gratuit de 72 h, conserve le parcours bookmaker avec dépôt minimum de 3 $. Gold et Diamond+ disposent d’un paiement crypto séparé.',
     responsible: '18+ · Les paris sportifs comportent des risques. Aucun gain n’est garanti. Joue de manière responsable.',
-    footerNote: 'BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement des abonnements VIP n’est pas encore ouvert.',
+    footerNote: 'Le dépôt bookmaker de 3 $ concerne uniquement l’essai gratuit de 72 h. Gold et Diamond+ se règlent séparément en USDT TRC20, TRX ou Bitcoin; l’accès payant suit la vérification du TXID.',
   },
   en: {
     eyebrow: 'Private VIP access', freeLink: 'Free predictions', trust1: 'Scores checked against ESPN',
@@ -136,9 +136,9 @@ const VIP_PAGE_COPY: Record<Locale, VipPageText> = {
     faq3Q: 'How do I get VIP access?', faq3A: 'Access is activated after your request has been reviewed. VIP content stays locked until then.',
     faq4Q: 'What identifier should I provide?', faq4A: 'The request form asks for your bookmaker account ID. Do not send identity documents, passwords, PINs or OTPs.',
     faq5Q: 'Are wins guaranteed?', faq5A: 'No. No sports betting result is guaranteed. Never bet more than you can afford to lose (18+).',
-    finalTitle: 'Request VIP access', finalDesc: 'After a minimum $3 deposit to your bookmaker account, submit your request. Access is activated after review.',
+    finalTitle: 'Request VIP access', finalDesc: 'For the 72-hour free trial, keep the bookmaker route with its $3 minimum deposit. Gold and Diamond+ have a separate crypto checkout.',
     responsible: '18+ · Sports betting carries risk. No wins are guaranteed. Please play responsibly.',
-    footerNote: 'BTTSPredict does not accept bets or bookmaker deposits. VIP subscription checkout is not available yet.',
+    footerNote: 'The $3 bookmaker deposit applies only to the 72-hour free trial. Gold and Diamond+ are paid separately in USDT TRC20, TRX or Bitcoin after TXID verification.',
   },
   ar: {
     eyebrow: 'وصول VIP خاص', freeLink: 'التوقعات المجانية', trust1: 'نتائج متحققة من ESPN',
@@ -162,9 +162,9 @@ const VIP_PAGE_COPY: Record<Locale, VipPageText> = {
     faq3Q: 'كيف أحصل على وصول VIP؟', faq3A: 'يتم تفعيل الوصول بعد مراجعة طلبك. يظل محتوى VIP مقفلاً حتى ذلك الحين.',
     faq4Q: 'ما المعرّف المطلوب؟', faq4A: 'يطلب النموذج معرّف حساب شركة المراهنات. لا ترسل وثائق هوية أو كلمات مرور أو PIN أو رموز OTP.',
     faq5Q: 'هل الأرباح مضمونة؟', faq5A: 'لا. لا توجد نتيجة مضمونة في المراهنات الرياضية. لا تراهن بأكثر مما يمكنك تحمل خسارته (18+).',
-    finalTitle: 'اطلب الوصول إلى VIP', finalDesc: 'بعد إيداع 3 دولارات كحد أدنى في حسابك لدى شركة المراهنات، أرسل طلبك. يتم تفعيل الوصول بعد المراجعة.',
+    finalTitle: 'اطلب الوصول إلى VIP', finalDesc: 'للتجربة المجانية لمدة 72 ساعة، استخدم مسار شركة المراهنات مع حد أدنى للإيداع قدره 3 دولارات. تتمتع باقتا Gold وDiamond+ بمسار دفع منفصل بالعملات الرقمية.',
     responsible: '18+ · تنطوي المراهنات الرياضية على مخاطر. لا توجد أرباح مضمونة. العب بمسؤولية.',
-    footerNote: 'لا تقبل BTTSPredict الرهانات ولا تستقبل إيداعات شركات المراهنات. دفع اشتراكات VIP غير متاح حالياً.',
+    footerNote: 'إيداع 3 دولارات لدى شركة المراهنات يخص التجربة المجانية لمدة 72 ساعة فقط. يتم دفع Gold وDiamond+ بشكل منفصل عبر USDT TRC20 أو TRX أو Bitcoin بعد التحقق من TXID.',
   },
 }
 
