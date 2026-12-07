@@ -16,6 +16,8 @@ const COPY: Record<Locale, Record<string, string>> = {
     wallet: 'Adresse de réception', copy: 'Copier', copied: 'Copié', expiry: 'Facture valable jusqu’au',
     txid: 'Hash de transaction (TXID)', submit: 'Confirmer le paiement envoyé', submitting: 'Envoi…',
     warning: 'N’envoie que l’actif et le réseau sélectionnés. Un transfert sur un autre réseau peut être définitivement perdu.',
+    usdtWarning: 'Envoyez uniquement de l’USDT sur le réseau TRON (TRC20) à cette adresse. Tout envoi depuis un autre réseau peut être définitivement perdu.',
+    btcWarning: 'Bitcoin mainnet uniquement. Les BTC wrapped ou bridgés sur un autre réseau ne sont pas acceptés.',
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
     pending: 'Paiement en attente de vérification. Ton accès n’est pas encore actif.',
     active: 'Paiement validé. Voici ton invitation VIP personnelle :', rejected: 'Paiement refusé. Contacte le support avec la référence de commande.',
@@ -29,6 +31,8 @@ const COPY: Record<Locale, Record<string, string>> = {
     wallet: 'Receiving address', copy: 'Copy', copied: 'Copied', expiry: 'Invoice valid until',
     txid: 'Transaction hash (TXID)', submit: 'Confirm sent payment', submitting: 'Submitting…',
     warning: 'Send only the selected asset on the selected network. Transfers on another network may be permanently lost.',
+    usdtWarning: 'Send USDT to this address on the TRON (TRC20) network only. Any transfer from another network may be permanently lost.',
+    btcWarning: 'Bitcoin mainnet only. Wrapped or bridged BTC on another network is not accepted.',
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
     pending: 'Payment is awaiting verification. Your access is not active yet.',
     active: 'Payment approved. Your personal VIP invitation:', rejected: 'Payment rejected. Contact support with your order reference.',
@@ -42,6 +46,8 @@ const COPY: Record<Locale, Record<string, string>> = {
     wallet: 'عنوان الاستلام', copy: 'نسخ', copied: 'تم النسخ', expiry: 'تنتهي صلاحية الفاتورة في',
     txid: 'معرّف المعاملة (TXID)', submit: 'تأكيد إرسال الدفع', submitting: 'جارٍ الإرسال…',
     warning: 'أرسل الأصل المحدد على الشبكة المحددة فقط. قد تضيع التحويلات على شبكة أخرى نهائياً.',
+    usdtWarning: 'أرسل USDT إلى هذا العنوان عبر شبكة TRON (TRC20) فقط. قد تضيع أي حوالة من شبكة أخرى نهائياً.',
+    btcWarning: 'شبكة Bitcoin mainnet فقط. لا يتم قبول BTC المغلف أو المنقول عبر شبكة أخرى.',
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
     pending: 'الدفع قيد التحقق. لم يتم تفعيل الوصول بعد.',
     active: 'تمت الموافقة على الدفع. رابط دعوة VIP الخاص بك:',
@@ -141,8 +147,8 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <label>{t.asset}<select value={asset} onChange={event => setAsset(event.target.value as Asset)}>
               <option value="USDT_TRC20">{t.usdt}</option><option value="TRX">{t.trx}</option><option value="BTC">{t.btc}</option>
             </select></label>
-            {asset === 'USDT_TRC20' && <p className="vip-crypto-warning">Envoyez uniquement de l'USDT sur le réseau TRON (TRC20) à cette adresse. Tout envoi depuis un autre réseau peut être définitivement perdu.</p>}
-            {asset === 'BTC' && <p className="vip-crypto-warning">Bitcoin mainnet uniquement. Les BTC wrapped ou bridgés sur un autre réseau ne sont pas acceptés.</p>}
+            {asset === 'USDT_TRC20' && <p className="vip-crypto-warning">{t.usdtWarning}</p>}
+            {asset === 'BTC' && <p className="vip-crypto-warning">{t.btcWarning}</p>}
             <button type="button" disabled={busy || telegram.trim().replace(/^@/, '').length < 5} onClick={createOrder}>{busy ? t.creating : t.create}</button>
           </div>
         ) : (
