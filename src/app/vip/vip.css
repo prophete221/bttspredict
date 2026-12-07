@@ -2548,3 +2548,6 @@
 @media(max-width:480px){.vip-crypto-dialog{padding:22px 16px}.vip-crypto-address{align-items:stretch;flex-direction:column}}
         
 .vip-contact-mark{width:30px;height:30px;display:inline-block;flex:0 0 30px}.vip-contact-mark--telegram{color:#26A5E4}.vip-contact-mark--whatsapp{color:#25D366}.vip-crypto-mark{width:27px;height:27px;display:inline-grid;place-items:center;flex:0 0 27px;border-radius:50%;font-weight:900;font-size:13px;line-height:1;background:#151d28;border:1px solid currentColor}.vip-crypto-mark--usdt_trc20{color:#26A17B}.vip-crypto-mark--trx{color:#EF0027;font-size:10px}.vip-crypto-mark--btc{color:#F7931A;font-size:18px}.vip-crypto-mark--sol{color:#a78bfa;font-size:19px}.vip-crypto-mark--doge{color:#C2A633;font-size:18px}
+
+.vip-contact-mark--email{color:#e8c97a}
+.vip-crypto-channels{grid-template-columns:repeat(3,minmax(0,1fr))}
