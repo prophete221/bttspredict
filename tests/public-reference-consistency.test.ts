@@ -30,7 +30,9 @@ describe('public trust and reference consistency', () => {
     expect(vipPlans).toContain('72 heures')
     expect(vipPlans).toContain('$10')
     expect(vipPlans).toContain('$30')
-    expect(vipPlans).toContain('Paiement en cours de mise en place')
+    expect(vipPlans).toContain('USDT TRC20 · TRX · Bitcoin.')
+    expect(vipPlans).toContain('Payer en crypto')
+    expect(vipPlans).toContain('Le parcours bookmaker avec dépôt de 3 $ reste réservé à l’essai gratuit de 72 heures.')
   })
 
   it('describes publication and verification without inventing a local prediction engine', () => {
@@ -111,9 +113,9 @@ describe('public VIP and payment boundaries', () => {
   const vipSports = read('src/components/bttsbet/VipSports.tsx')
   const howToGetVip = read('src/components/bttsbet/HowToGetVip.tsx')
 
-  it('does not expose technical payment instructions publicly', () => {
-    expect(plans).toContain('Moyen de paiement annoncé à l’ouverture du service.')
-    expect(plans).toContain('Payment method will be announced when the service opens.')
+  it('does not expose wallet addresses or private runtime configuration publicly', () => {
+    expect(plans).toContain('USDT TRC20 · TRX · Bitcoin.')
+    expect(plans).not.toMatch(/VIP_WALLET_|TTCJM274f1qdpp|bc1qgagyayau|HhCZ5RaHQuva|DBeAihhaP42t/i)
     expect(plans).not.toMatch(/send payment to|envoyer un paiement à/i)
   })
 
@@ -139,7 +141,7 @@ describe('homepage and responsible-play page consistency', () => {
     expect(hero).not.toContain('BTTS · O2.5 · CS')
     expect(hero).not.toContain('ai_exact_score')
     expect(hero).not.toContain('Recent form + λ')
-    expect(correctScorePage).not.toContain('AI Correct Score Predictions')
+    expect(correctScorePage).toContain('There is currently no validated correct-score pick')
   })
 
   it('does not show internal payment setup or unsupported contact channels in current VIP pages', () => {
