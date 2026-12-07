@@ -17,6 +17,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     txid: 'Hash de transaction (TXID)', submit: 'Confirmer le paiement envoyé', submitting: 'Envoi…',
     warning: 'N’envoie que l’actif et le réseau sélectionnés. Un transfert sur un autre réseau peut être définitivement perdu.',
     usdtWarning: 'Envoyez uniquement de l’USDT sur le réseau TRON (TRC20) à cette adresse. Tout envoi depuis un autre réseau peut être définitivement perdu.',
+    trxWarning: 'Envoyez uniquement du TRX sur le réseau TRON. N’envoyez pas de TRX depuis une autre blockchain.',
     btcWarning: 'Bitcoin mainnet uniquement. Les BTC wrapped ou bridgés sur un autre réseau ne sont pas acceptés.',
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet', sol: 'Solana — SOL mainnet', doge: 'Dogecoin — DOGE mainnet', sol: 'Solana — SOL mainnet', doge: 'Dogecoin — DOGE mainnet', sol: 'Solana — SOL mainnet', doge: 'Dogecoin — DOGE mainnet',
     pending: 'Paiement en attente de vérification. Ton accès n’est pas encore actif.',
@@ -32,6 +33,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     txid: 'Transaction hash (TXID)', submit: 'Confirm sent payment', submitting: 'Submitting…',
     warning: 'Send only the selected asset on the selected network. Transfers on another network may be permanently lost.',
     usdtWarning: 'Send USDT to this address on the TRON (TRC20) network only. Any transfer from another network may be permanently lost.',
+    trxWarning: 'Send TRX on the TRON network only. Do not send TRX from another blockchain.',
     btcWarning: 'Bitcoin mainnet only. Wrapped or bridged BTC on another network is not accepted.',
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
     pending: 'Payment is awaiting verification. Your access is not active yet.',
@@ -47,6 +49,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     txid: 'معرّف المعاملة (TXID)', submit: 'تأكيد إرسال الدفع', submitting: 'جارٍ الإرسال…',
     warning: 'أرسل الأصل المحدد على الشبكة المحددة فقط. قد تضيع التحويلات على شبكة أخرى نهائياً.',
     usdtWarning: 'أرسل USDT إلى هذا العنوان عبر شبكة TRON (TRC20) فقط. قد تضيع أي حوالة من شبكة أخرى نهائياً.',
+    trxWarning: 'أرسل TRX عبر شبكة TRON فقط. لا ترسل TRX من سلسلة كتل أخرى.',
     btcWarning: 'شبكة Bitcoin mainnet فقط. لا يتم قبول BTC المغلف أو المنقول عبر شبكة أخرى.',
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
     pending: 'الدفع قيد التحقق. لم يتم تفعيل الوصول بعد.',
@@ -144,7 +147,8 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <div className="vip-crypto-assets" role="group" aria-label={t.asset}>
               {([{ id: 'USDT_TRC20', label: t.usdt, icon: 'tether', color: '26A17B' }, { id: 'TRX', label: t.trx, icon: 'tron', color: 'EF0027' }, { id: 'BTC', label: t.btc, icon: 'bitcoin', color: 'F7931A' }, { id: 'SOL', label: t.sol, icon: 'solana', color: '9945FF' }, { id: 'DOGE', label: t.doge, icon: 'dogecoin', color: 'C2A633' }] as const).map(item => <button key={item.id} type="button" className={`vip-crypto-asset${asset === item.id ? ' selected' : ''}`} aria-pressed={asset === item.id} onClick={() => setAsset(item.id)}><img src={`https://cdn.simpleicons.org/${item.icon}/${item.color}`} alt="" width="25" height="25" /><span>{item.label}</span></button>)}
             </div>
-            {(asset === 'USDT_TRC20' || asset === 'TRX') && <p className="vip-crypto-warning">{t.usdtWarning}</p>}
+            {asset === 'USDT_TRC20' && <p className="vip-crypto-warning">{t.usdtWarning}</p>}
+            {asset === 'TRX' && <p className="vip-crypto-warning">{t.trxWarning}</p>}
             {asset === 'BTC' && <p className="vip-crypto-warning">{t.btcWarning}</p>
             <button type="button" disabled={busy || telegram.trim().replace(/^@/, '').length < 5} onClick={createOrder}>{busy ? t.creating : t.create}</button>
           </div>
