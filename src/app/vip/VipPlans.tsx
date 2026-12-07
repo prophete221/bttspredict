@@ -1,5 +1,7 @@
 'use client'
 
+// Présentation premium responsive issue de la référence visuelle; les actions restent reliées aux parcours réels.
+
 import type { Locale } from '@/lib/i18n'
 
 type Props = { lang: Locale; onStartTrial: () => void; onStartPaid: (plan: 'gold' | 'diamond') => void }
