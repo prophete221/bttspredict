@@ -193,7 +193,7 @@ const VIP_FLOW: Record<Locale, VipFlowCopy> = {
     wizardSteps: [
       { title: '1. Choisir un bookmaker', body: 'Sélectionne l’un des quatre bookmakers ci-dessous.' },
       { title: '2. Utiliser le code du guide', body: 'Ouvre le guide du partenaire choisi et inscris-toi avec son code exact. Vérifie les conditions actuelles auprès de l’opérateur.' },
-      { title: '3. Confirmer l’inscription et le dépôt', body: 'Confirme ton inscription et un dépôt d’au moins 3 $ auprès du bookmaker. Ce dépôt n’est pas versé à BTTSPredict. Le paiement des abonnements VIP n’est pas encore ouvert.' },
+      { title: '3. Confirmer l’inscription et le dépôt', body: 'Confirme ton inscription et un dépôt d’au moins 3 $ auprès du bookmaker pour l’essai gratuit de 72 h uniquement. Ce dépôt n’est pas versé à BTTSPredict. Gold et Diamond+ utilisent le paiement crypto séparé.' },
       { title: '4. Envoyer la preuve et les identifiants', body: 'Ajoute la preuve du dépôt, l’identifiant de ton compte bookmaker et ton identifiant Telegram. N’envoie jamais de pièce d’identité, mot de passe, PIN ou code OTP.' },
     ],
   },
