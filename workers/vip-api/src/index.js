@@ -794,6 +794,9 @@ async function cryptoOrderStatus(orderId, request, env, headers) {
 }
 
 async function adminCryptoOrders(env, headers) {
+  const now = nowSeconds()
+  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'awaiting_payment' AND expires_at <= ?").bind(now).run()
+  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'active' AND paid_until <= ?").bind(now).run()
   const result = await env.DB.prepare(`
     SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username,
            txid, status, created_at, expires_at, submitted_at, reviewed_at, paid_until
