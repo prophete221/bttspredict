@@ -729,7 +729,7 @@ export default function VipUnlockModal({
                           : copy.inviteExpiry}</small>
                       </div>
                     )}
-                    {requestStatus?.status === 'approved_pending_telegram' && requestStatus.whatsappChannelUrl && /^https:\\/\\/chat\\.whatsapp\\.com\\//.test(requestStatus.whatsappChannelUrl) && (
+                    {requestStatus?.status === 'approved_pending_telegram' && requestStatus.whatsappChannelUrl && /^https:\\/\\/(?:www\\.)?whatsapp\\.com\\/channel\\//.test(requestStatus.whatsappChannelUrl) && (
                       <a className="vip-access-flow__invite" href={requestStatus.whatsappChannelUrl} target="_blank" rel="noopener noreferrer">
                         <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="22" height="22" />{copy.whatsappInvite}
                       </a>
