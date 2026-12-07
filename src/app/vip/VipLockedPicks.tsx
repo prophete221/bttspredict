@@ -101,7 +101,7 @@ export default function VipLockedPicks({ onRequestReview }: { onRequestReview: (
       <div className="vipx-locked-preview-footer">
         <p>{text.manualApproval}</p>
         <button type="button" className="vipx-btn vipx-btn--gold" onClick={onRequestReview} data-cta="vip-locked-preview-request">
-          {text.requestReview}<span aria-hidden="true">→</span>
+          {text.requestReview}
         </button>
         <small>{text.requestNote}</small>
       </div>

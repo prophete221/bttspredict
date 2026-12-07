@@ -2539,7 +2539,7 @@
 .vip-crypto-asset{display:flex;align-items:center;gap:9px;text-align:left;padding:11px;border:1px solid #394454;border-radius:11px;background:#080d14;color:#f4f6fa;font-size:.85rem}
 .vip-crypto-asset.selected{border-color:#d7b75a;background:#282316;box-shadow:0 0 0 1px #d7b75a}
 .vip-crypto-form>button,.vip-crypto-order>button{padding:13px;border:0;border-radius:10px;background:#d7b75a;color:#111;font-weight:800;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}.vip-crypto-warning{padding:12px;border-radius:10px;background:#3a2b16;color:#ffe0a0!important;font-size:.86rem}
+.vip-crypto-dialog button:disabled{opacity:.5;cursor:not-allowed}.vip-crypto-warning{padding:12px;border-radius:10px;background:#3a2b16;color:#ffe0a0!important;font-size:.86rem}
 .vip-crypto-address{display:flex;gap:8px;align-items:center;background:#080d14;border:1px solid #394454;padding:10px;border-radius:10px;overflow-wrap:anywhere}
 .vip-crypto-address code{flex:1;overflow-wrap:anywhere;font-size:.8rem}.vip-crypto-address button{padding:8px;border:1px solid #566174;border-radius:8px;background:#202a38;color:white}
 .vip-crypto-status{padding:12px;background:#18283a;border-radius:10px;color:#d9e8ff!important}.vip-crypto-invite{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:10px;background:#202a38;color:#fff;font-weight:800}
