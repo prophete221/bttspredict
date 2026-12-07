@@ -21,7 +21,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
     pending: 'Paiement en attente de vérification. Ton accès n’est pas encore actif.',
     active: 'Paiement validé. Voici ton invitation VIP personnelle :', rejected: 'Paiement refusé. Contacte le support avec la référence de commande.',
-    submitted: 'TXID reçu. Vérification en cours par l’administration.', error: 'Impossible de traiter la demande. Réessaie.',
+    submitted: 'TXID reçu. Vérification en cours par l’administration.', expired: 'Facture ou abonnement expiré. Crée une nouvelle facture si tu souhaites continuer.', error: 'Impossible de traiter la demande. Réessaie.',
     refresh: 'Actualiser le statut', close: 'Fermer', ref: 'Référence', manual: 'L’accès est activé après vérification du transfert sur la blockchain.',
   },
   en: {
@@ -36,7 +36,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     usdt: 'USDT — TRC20 (TRON)', trx: 'TRX — TRON', btc: 'Bitcoin — BTC mainnet',
     pending: 'Payment is awaiting verification. Your access is not active yet.',
     active: 'Payment approved. Your personal VIP invitation:', rejected: 'Payment rejected. Contact support with your order reference.',
-    submitted: 'TXID received. The administrator is reviewing the transfer.', error: 'Could not process the request. Try again.',
+    submitted: 'TXID received. The administrator is reviewing the transfer.', expired: 'Invoice or subscription expired. Create a new invoice to continue.', error: 'Could not process the request. Try again.',
     refresh: 'Refresh status', close: 'Close', ref: 'Reference', manual: 'Access is activated only after the transfer is verified on the blockchain.',
   },
   ar: {
@@ -52,7 +52,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     pending: 'الدفع قيد التحقق. لم يتم تفعيل الوصول بعد.',
     active: 'تمت الموافقة على الدفع. رابط دعوة VIP الخاص بك:',
     rejected: 'تم رفض الدفع. تواصل مع الدعم باستخدام رقم الطلب.',
-    submitted: 'تم استلام TXID. الإدارة تتحقق من التحويل.', error: 'تعذرت معالجة الطلب. حاول مرة أخرى.',
+    submitted: 'تم استلام TXID. الإدارة تتحقق من التحويل.', expired: 'انتهت صلاحية الفاتورة أو الاشتراك. أنشئ فاتورة جديدة للمتابعة.', error: 'تعذرت معالجة الطلب. حاول مرة أخرى.',
     refresh: 'تحديث الحالة', close: 'إغلاق', ref: 'المرجع', manual: 'يتم تفعيل الوصول فقط بعد التحقق من التحويل على البلوكشين.',
   },
 }
@@ -132,7 +132,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
 
   const statusText = order?.status === 'active' ? t.active
     : order?.status === 'rejected' ? t.rejected
-      : order?.status === 'submitted' ? t.submitted : t.pending
+      : order?.status === 'submitted' ? t.submitted : order?.status === 'expired' ? t.expired : t.pending
 
   return (
     <div className="vip-crypto-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
@@ -164,7 +164,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
               <button type="button" disabled={busy || txid.trim().length < 20} onClick={submitTx}>{busy ? t.submitting : t.submit}</button>
             </>}
             <p className="vip-crypto-status" aria-live="polite">{statusText}</p>
-            {order.status !== 'awaiting_payment' && <button type="button" disabled={busy} onClick={refreshOrder}>{t.refresh}</button>}
+            <button type="button" disabled={busy} onClick={refreshOrder}>{t.refresh}</button>
             {order.status === 'active' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer">{order.inviteLink}</a>}
             <p className="vip-crypto-muted">{t.manual}</p>
           </div>
