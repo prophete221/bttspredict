@@ -39,7 +39,7 @@ describe('VIP paid crypto checkout', () => {
       },
     }
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ tether: { usd: 1 } }), { status: 200 })))
-    const response = await worker.fetch(orderRequest({ plan: 'gold', asset: 'USDT_TRC20', telegramUsername: 'vip_test_user' }), {
+    const response = await worker.fetch(orderRequest({ plan: 'gold', asset: 'USDT_TRC20', contactChannel: 'telegram', telegramUsername: 'vip_test_user' }), {
       DB, UI_ORIGIN, VIP_WALLET_USDT_TRC20: ADDRESS,
     } as never)
     const result = await response.json()
@@ -78,7 +78,7 @@ describe('VIP paid crypto checkout', () => {
       DB, UI_ORIGIN,
       ...(asset === 'SOL' ? { VIP_WALLET_SOL: wallet } : { VIP_WALLET_DOGE: wallet }),
     }
-    const response = await worker.fetch(orderRequest({ plan: 'gold', asset, telegramUsername: 'vip_test_user' }), env as never)
+    const response = await worker.fetch(orderRequest({ plan: 'gold', asset, contactChannel: 'telegram', telegramUsername: 'vip_test_user' }), env as never)
     const result = await response.json()
     expect(response.status).toBe(201)
     expect(result.order).toMatchObject({
@@ -93,16 +93,20 @@ describe('VIP paid crypto checkout', () => {
         return { bind() { return { async first() { return { hits: 1 } } } } }
       },
     }
-    const response = await worker.fetch(orderRequest({ plan: 'diamond', asset: 'SOL', telegramUsername: 'vip_test_user' }), {
+    const response = await worker.fetch(orderRequest({ plan: 'diamond', asset: 'SOL', contactChannel: 'telegram', telegramUsername: 'vip_test_user' }), {
       DB, UI_ORIGIN,
     } as never)
     expect(response.status).toBe(422)
     expect(await response.json()).toEqual({ ok: false, error: 'invalid_order' })
   })
 
-  it('accepts a well-formed TXID only for the matching unexpired receipt', async () => {
+  it('confirms payment without asking the customer for a TXID and notifies the owner with the declaration time', async () => {
     const now = Math.floor(Date.now() / 1000)
-    const order = { id: '123e4567-e89b-12d3-a456-426614174000', plan: 'gold', asset: 'BTC', expected_amount: '0.0001', telegram_username: 'vip_test_user', status: 'awaiting_payment', expires_at: now + 1200 }
+    const order = {
+      id: '123e4567-e89b-12d3-a456-426614174000', plan: 'gold', asset: 'BTC', network: 'BITCOIN',
+      expected_amount: '0.0001', telegram_username: 'vip_test_user', contact_channel: 'telegram',
+      whatsapp_phone: '', status: 'awaiting_payment', expires_at: now + 1200,
+    }
     let updateValues: unknown[] = []
     const DB = {
       prepare(sql: string) {
@@ -110,11 +114,11 @@ describe('VIP paid crypto checkout', () => {
           bind(...values: unknown[]) {
             return {
               async first() {
-                if (sql.includes('SELECT id, plan, asset, expected_amount')) return order
+                if (sql.includes('SELECT id, plan, asset, network, expected_amount')) return order
                 throw new Error(`Unexpected first query: ${sql}`)
               },
               async run() {
-                if (!sql.includes('UPDATE vip_crypto_orders SET txid')) throw new Error(`Unexpected update query: ${sql}`)
+                if (!sql.includes("UPDATE vip_crypto_orders SET status = 'submitted'")) throw new Error(`Unexpected update query: ${sql}`)
                 updateValues = values
                 return { meta: { changes: 1 } }
               },
@@ -123,16 +127,50 @@ describe('VIP paid crypto checkout', () => {
         }
       },
     }
-    const txid = 'f'.repeat(64)
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ok: true, result: { chat: { id: 123456789 } } }), { status: 200 })))
-    const request = new Request(`https://vip-worker.test/crypto/orders/${order.id}/tx`, {
+    let ownerMessage = ''
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init?: RequestInit) => {
+      ownerMessage = String(init?.body || '')
+      return new Response(JSON.stringify({ ok: true, result: { chat: { id: 123456789 } } }), { status: 200 })
+    }))
+    const request = new Request(`https://vip-worker.test/crypto/orders/${order.id}/confirm`, {
       method: 'POST',
-      headers: { Origin: UI_ORIGIN, Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ txid }),
+      headers: { Origin: UI_ORIGIN, Authorization: `Bearer ${TOKEN}` },
     })
     const response = await worker.fetch(request, { DB, UI_ORIGIN, TELEGRAM_BOT_TOKEN: 't'.repeat(30), TELEGRAM_OWNER_CHAT_ID: '123456789' } as never)
     expect(response.status).toBe(200)
     expect(await response.json()).toEqual({ ok: true, status: 'submitted', ownerAlertSent: true })
-    expect(updateValues[0]).toBe(txid)
+    expect(updateValues[0]).toBeGreaterThanOrEqual(now)
+    expect(ownerMessage).toContain('Nouveau paiement VIP déclaré')
+    expect(ownerMessage).toContain('vip_test_user')
+    expect(ownerMessage).toContain('0.0001')
+    expect(ownerMessage).not.toContain('TXID')
+  })
+
+  it('accepts a WhatsApp phone number with country code and stores the selected delivery channel', async () => {
+    const inserted: unknown[][] = []
+    const DB = {
+      prepare(sql: string) {
+        return { bind(...values: unknown[]) {
+          return {
+            async first() {
+              if (sql.includes('INSERT INTO vip_crypto_rate_limits')) return { hits: 1 }
+              throw new Error(`Unexpected first query: ${sql}`)
+            },
+            async run() {
+              if (!sql.includes('INSERT INTO vip_crypto_orders')) throw new Error(`Unexpected run query: ${sql}`)
+              inserted.push(values)
+              return { meta: { changes: 1 } }
+            },
+          }
+        } }
+      },
+    }
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ bitcoin: { usd: 100000 } }), { status: 200 })))
+    const response = await worker.fetch(orderRequest({
+      plan: 'gold', asset: 'BTC', contactChannel: 'whatsapp', whatsappPhone: '+221 77 123 45 67',
+    }), { DB, UI_ORIGIN, VIP_WALLET_BTC: 'bc1q' + 'a'.repeat(38) } as never)
+    expect(response.status).toBe(201)
+    expect(inserted[0][9]).toBe('whatsapp')
+    expect(inserted[0][10]).toBe('+221771234567')
   })
 })
