@@ -17,10 +17,10 @@ describe('VIP subscription offer copy', () => {
     expect(plans).toContain('/ 30 jours')
   })
 
-  it('keeps payment methods private until checkout opens', () => {
-    expect(plans).toContain('Moyen de paiement annoncé à l’ouverture du service.')
-    expect(plans).toContain('Payment method will be announced when the service opens.')
-    expect(plans).toContain('Do not send any payment')
-    expect(plans).toContain('Aucun paiement ne doit être envoyé')
+  it('keeps the trial bookmaker route separate from paid crypto checkout', () => {
+    expect(plans).toContain('Le parcours bookmaker existant reste requis.')
+    expect(plans).toContain('USDT TRC20 · TRX · Bitcoin.')
+    expect(plans).toContain('Pay with crypto')
+    expect(plans).toContain('Payer en crypto')
   })
 })
