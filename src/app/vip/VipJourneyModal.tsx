@@ -295,18 +295,23 @@ export default function VipUnlockModal({
         cache: 'no-store',
       })
       const result = await response.json().catch(() => ({})) as Record<string, unknown>
+      const validTelegramLink = isValidTelegramInvite(result.inviteLink) ? result.inviteLink : null
+      const validWhatsAppLink = typeof result.whatsappChannelUrl === 'string'
+        && /^https:\/\/(?:www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]+\/?$/.test(result.whatsappChannelUrl)
+        ? result.whatsappChannelUrl : null
       if (!response.ok || result.ok !== true || result.requestId !== savedReceipt.requestId || typeof result.status !== 'string'
         || typeof result.inviteReady !== 'boolean' || result.telegramInviteMode !== 'manual-approval-private-status'
         || result.telegramEnabled !== false || result.inviteSent !== false
-        || (result.inviteReady && (result.status !== 'approved_pending_telegram' || !isValidTelegramInvite(result.inviteLink)))
-        || (!result.inviteReady && result.inviteLink !== null)) throw new Error('status_unavailable')
+        || (result.inviteReady && (result.status !== 'approved_pending_telegram' || (!validTelegramLink && !validWhatsAppLink)))
+        || (!result.inviteReady && (result.inviteLink !== null || result.whatsappChannelUrl !== null))) throw new Error('status_unavailable')
       setRequestStatus({
         requestId: savedReceipt.requestId,
         status: result.status,
         createdAt: typeof result.createdAt === 'string' ? result.createdAt : null,
         reviewedAt: typeof result.reviewedAt === 'string' ? result.reviewedAt : null,
         inviteReady: result.inviteReady,
-        inviteLink: result.inviteReady && isValidTelegramInvite(result.inviteLink) ? result.inviteLink : null,
+        inviteLink: result.inviteReady ? validTelegramLink : null,
+        whatsappChannelUrl: result.inviteReady ? validWhatsAppLink : null,
         inviteExpiresAt: Number.isFinite(Number(result.inviteExpiresAt)) ? Number(result.inviteExpiresAt) : null,
       })
       if (announce) setStatusMessage(copy.refreshed)
