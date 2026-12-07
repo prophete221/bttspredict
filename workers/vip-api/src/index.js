@@ -378,7 +378,7 @@ async function createRequest(request, env, headers) {
     || !['telegram', 'whatsapp'].includes(contactChannel)
   if (invalid) fail(422, 'invalid_request')
   if (contactChannel === 'telegram' && (!/^[A-Za-z0-9_]{5,32}$/.test(telegramUsername) || whatsappPhone || form.get('whatsappConsent'))) fail(422, 'invalid_request')
-    : contactChannel === 'whatsapp' && /^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)
+  if (contactChannel === 'whatsapp' && !/^\+[1-9][0-9]{7,14}$/.test(whatsappPhone)) fail(422, 'invalid_request')
 
   const now = nowSeconds()
   await pruneExpired(env, now)
@@ -429,13 +429,13 @@ async function applicantStatus(requestId, request, env, headers) {
   const receiptHash = await sha256Hex(match[1])
   const now = nowSeconds()
   let row = await env.DB.prepare(`
-    SELECT id, status, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
+    SELECT id, status, contact_channel, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
     WHERE id = ? AND receipt_hash = ? AND expires_at > ?
   `).bind(requestId, receiptHash, now).first()
   if (!row) fail(404, 'request_not_found')
   let inviteLink = row.telegram_invite_link
   let inviteExpiresAt = Number(row.telegram_invite_expires_at || 0)
-  if (row.status === 'approved_pending_telegram' && Number(row.trial_expires_at) > now && (!inviteLink || inviteExpiresAt <= now)) {
+  if (row.status === 'approved_pending_telegram' && row.contact_channel === 'telegram' && Number(row.trial_expires_at) > now && (!inviteLink || inviteExpiresAt <= now)) {
     const nextExpiry = Math.min(Number(row.trial_expires_at), Number(row.expires_at))
     const candidateLink = await createTelegramInviteLink(env, nextExpiry)
     let update
@@ -455,7 +455,7 @@ async function applicantStatus(requestId, request, env, headers) {
     } else {
       await revokeTelegramInvite(env, candidateLink)
       row = await env.DB.prepare(`
-        SELECT id, status, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
+        SELECT id, status, contact_channel, created_at, reviewed_at, expires_at, trial_expires_at, telegram_invite_link, telegram_invite_expires_at FROM vip_requests
         WHERE id = ? AND receipt_hash = ? AND expires_at > ?
       `).bind(requestId, receiptHash, nowSeconds()).first()
       if (!row) fail(404, 'request_not_found')
@@ -463,10 +463,8 @@ async function applicantStatus(requestId, request, env, headers) {
       inviteExpiresAt = Number(row.telegram_invite_expires_at || 0)
     }
   }
-  const inviteReady = row.status === 'approved_pending_telegram'
-    && Number(row.trial_expires_at) > nowSeconds()
-    && typeof inviteLink === 'string'
-    && inviteExpiresAt > nowSeconds()
+  const whatsappChannelUrl = row.status === 'approved_pending_telegram' && row.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : ''
+  const inviteReady = row.status === 'approved_pending_telegram' && Number(row.trial_expires_at) > nowSeconds() && (row.contact_channel === 'whatsapp' ? /^https:\/\/chat\.whatsapp\.com\//.test(whatsappChannelUrl) : typeof inviteLink === 'string' && inviteExpiresAt > nowSeconds())
   return jsonResponse({
     ok: true,
     requestId: row.id,
@@ -476,8 +474,9 @@ async function applicantStatus(requestId, request, env, headers) {
     inviteReady,
     trialExpiresAt: Number(row.trial_expires_at || 0) || null,
     trialExpired: row.status === 'approved_pending_telegram' && Number(row.trial_expires_at || 0) <= nowSeconds(),
-    inviteLink: inviteReady ? inviteLink : null,
-    inviteExpiresAt: inviteReady ? inviteExpiresAt : null,
+    inviteLink: inviteReady && row.contact_channel === 'telegram' ? inviteLink : null,
+    whatsappChannelUrl: inviteReady && row.contact_channel === 'whatsapp' ? whatsappChannelUrl : null,
+    inviteExpiresAt: inviteReady && row.contact_channel === 'telegram' ? inviteExpiresAt : null,
     telegramInviteMode: 'manual-approval-private-status',
     telegramEnabled: false,
     inviteSent: false,
@@ -568,7 +567,7 @@ async function adminDecision(requestId, request, env, headers) {
   if (!['approve', 'reject'].includes(decision)) fail(422, 'invalid_decision')
   const now = nowSeconds()
   const requestRow = await env.DB.prepare(`
-    SELECT status, expires_at, trial_expires_at FROM vip_requests WHERE id = ? AND expires_at > ?
+    SELECT status, expires_at, trial_expires_at, contact_channel FROM vip_requests WHERE id = ? AND expires_at > ?
   `).bind(requestId, now).first()
   if (!requestRow) fail(404, 'request_not_found')
   if (requestRow.status !== 'pending_review') fail(409, 'request_not_pending')
@@ -584,7 +583,7 @@ async function adminDecision(requestId, request, env, headers) {
 
   const trialExpiresAt = now + TRIAL_DURATION_SECONDS
   const inviteExpiresAt = Math.min(Number(requestRow.expires_at), trialExpiresAt)
-  const inviteLink = await createTelegramInviteLink(env, inviteExpiresAt)
+  const inviteLink = requestRow.contact_channel === 'telegram' ? await createTelegramInviteLink(env, inviteExpiresAt) : null
   let result
   try {
     result = await env.DB.prepare(`
@@ -600,7 +599,7 @@ async function adminDecision(requestId, request, env, headers) {
     if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     fail(409, 'request_not_pending')
   }
-  return jsonResponse({ ok: true, requestId, status: 'approved_pending_telegram', reviewedAt, inviteReady: true, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
+  return jsonResponse({ ok: true, requestId, status: 'approved_pending_telegram', reviewedAt, inviteReady: requestRow.contact_channel === 'telegram', whatsappChannelUrl: requestRow.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
 }
 
 async function adminDelete(requestId, env, headers) {
