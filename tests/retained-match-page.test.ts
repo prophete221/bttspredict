@@ -113,7 +113,7 @@ const PROTECTED_SEO_ROUTES = [
         "title: 'Pronostics de score exact | BTTSPredict'",
         "description: 'Les scores exacts sont affichés uniquement lorsqu’une sélection validée est disponible.",
         "canonical: 'https://bttspredict.com/ai-correct-score-predictions'",
-        "openGraph: { title: 'Pronostics de score exact | BTTSPredict',
+        "openGraph: { title: 'Pronostics de score exact | BTTSPredict',",
       ]],
       ['src/app/ai-correct-score-predictions/page.tsx', [
         "title: 'Prédictions de score exact'",
