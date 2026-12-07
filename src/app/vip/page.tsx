@@ -6,6 +6,7 @@ import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import type { Locale } from '@/lib/i18n'
 import VipPlans from './VipPlans'
+import VipWinHistory from './VipWinHistory'
 import VipJourneyModal from './VipJourneyModal'
 import VipCryptoCheckout from './VipCryptoCheckout'
 import './vip.css'
@@ -28,6 +29,7 @@ export default function VipPage() {
       <Navbar />
       <main id="main-content" className="vipx-clean__main">
         <VipPlans lang={locale} onStartTrial={() => setTrialOpen(true)} onStartPaid={setCryptoPlan} />
+        <VipWinHistory onUnlock={() => setTrialOpen(true)} />
         <section className="vipx-clean__footnote vipx-shell">
           <p>{locale === 'fr'
             ? 'L’essai gratuit de 72 h conserve le parcours bookmaker existant et son dépôt minimum de 3 $. Gold et Diamond+ se règlent séparément en crypto. L’accès payant est activé uniquement après vérification réelle du paiement.'
