@@ -188,7 +188,7 @@
       card.append(heading)
       const details = document.createElement('dl')
       addField(details, 'Offre', order.plan === 'gold' ? 'VIP Gold — 10 USD' : 'VIP Diamond+ — 30 USD')
-      addField(details, 'Actif / réseau', order.asset === 'USDT_TRC20' ? 'USDT — TRC20 (TRON)' : order.asset === 'TRX' ? 'TRX — TRON' : 'BTC — Bitcoin mainnet')
+      addField(details, 'Actif / réseau', ({ USDT_TRC20: 'USDT — TRC20 (TRON)', TRX: 'TRX — TRON', BTC: 'BTC — Bitcoin mainnet', SOL: 'SOL — Solana mainnet', DOGE: 'DOGE — Dogecoin mainnet' })[order.asset] || order.asset)
       addField(details, 'Montant attendu', `${order.expected_amount} ${order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}`)
       addField(details, 'Adresse destinataire', order.wallet_address)
       addField(details, 'Telegram', order.telegram_username ? `@${order.telegram_username}` : null)
@@ -198,7 +198,7 @@
       card.append(details)
       if (order.txid) {
         const link = document.createElement('a')
-        link.href = order.asset === 'BTC' ? `https://mempool.space/tx/${encodeURIComponent(order.txid)}` : `https://tronscan.org/#/transaction/${encodeURIComponent(order.txid)}`
+        link.href = order.asset === 'BTC' ? `https://mempool.space/tx/${encodeURIComponent(order.txid)}` : order.asset === 'SOL' ? `https://solscan.io/tx/${encodeURIComponent(order.txid)}` : order.asset === 'DOGE' ? `https://dogechain.info/tx/${encodeURIComponent(order.txid)}` : `https://tronscan.org/#/transaction/${encodeURIComponent(order.txid)}`
         link.target = '_blank'
         link.rel = 'noopener noreferrer'
         link.textContent = 'Vérifier la transaction sur l’explorateur ↗'
