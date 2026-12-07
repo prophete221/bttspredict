@@ -23,4 +23,11 @@ describe('VIP subscription offer copy', () => {
     expect(plans).toContain('Pay with crypto')
     expect(plans).toContain('Payer en crypto')
   })
+  it('shows a focused three-plan landing page without legacy tutorials or video sections', () => {
+    expect(page).toContain('<VipPlans')
+    expect(page).not.toContain('vip-hero-walkthrough-video')
+    expect(page).not.toContain('VipWinHistory')
+    expect(page).not.toContain('vipx-benefits')
+    expect(page).not.toContain('vipx-faq')
+  })
 })
