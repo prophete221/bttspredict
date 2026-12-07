@@ -11,9 +11,11 @@ This file is stored in a public GitHub repository. It contains public-safe proje
 
 ## VIP public offer
 
-- The public VIP page describes a 72-hour trial request subject to manual review.
-- The Gold and Diamond+ subscription offers are displayed, but paid checkout is not yet available.
-- Telegram membership removal after the 72-hour trial is a manual owner operation. Invitation-link expiry does not remove members who have already joined.
+- The existing bookmaker registration, $3 minimum bookmaker deposit, proof upload and manual review remain exclusively for the free 72-hour trial; preserve this route unchanged.
+- Gold is $10 / 30 days and Diamond+ is $30 / 30 days. Their separate checkout implementation is under review in PR #156 and is not live in production yet.
+- Accepted paid assets/networks are USDT TRC20 (TRON), TRX (TRON) and BTC mainnet. Exact wallet addresses belong only in private Worker runtime configuration, never in this public repository.
+- Current paid-order flow requires TXID submission and manual administrator verification on the correct chain before Telegram access is activated. Do not claim automatic blockchain verification.
+- Telegram invitation links expire after 30 days, but do not remove members who have already joined. Removal after trial or subscription expiry is a manual owner operation.
 
 ## Public content rules
 
@@ -26,5 +28,5 @@ This file is stored in a public GitHub repository. It contains public-safe proje
 
 - Make changes through a reviewable pull request.
 - Run tests, lint, type checks and static build before requesting approval.
-- Do not merge, deploy, change production resources or activate paid checkout without explicit owner approval.
+- Do not merge, deploy, apply production D1 migrations, change Worker secrets or activate paid checkout without explicit owner approval.
 - Legal publisher identity and the effective public contact channel must be confirmed by the owner before production legal copy is considered final.
