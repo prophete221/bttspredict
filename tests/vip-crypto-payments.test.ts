@@ -93,7 +93,7 @@ describe('VIP paid crypto checkout', () => {
         return { bind() { return { async first() { return { hits: 1 } } } } }
       },
     }
-    const response = await worker.fetch(orderRequest({ plan: 'diamond', asset: 'SOL', contactChannel: 'telegram', telegramUsername: 'vip_test_user' }), {
+    const response = await worker.fetch(orderRequest({ plan: 'platinum', asset: 'SOL', contactChannel: 'telegram', telegramUsername: 'vip_test_user' }), {
       DB, UI_ORIGIN,
     } as never)
     expect(response.status).toBe(422)
