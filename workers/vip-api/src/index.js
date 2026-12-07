@@ -464,7 +464,7 @@ async function applicantStatus(requestId, request, env, headers) {
     }
   }
   const whatsappChannelUrl = row.status === 'approved_pending_telegram' && row.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : ''
-  const inviteReady = row.status === 'approved_pending_telegram' && Number(row.trial_expires_at) > nowSeconds() && (row.contact_channel === 'whatsapp' ? /^https:\/\/chat\.whatsapp\.com\//.test(whatsappChannelUrl) : typeof inviteLink === 'string' && inviteExpiresAt > nowSeconds())
+  const inviteReady = row.status === 'approved_pending_telegram' && Number(row.trial_expires_at) > nowSeconds() && (row.contact_channel === 'whatsapp' ? Boolean(whatsappChannelUrl) : typeof inviteLink === 'string' && inviteExpiresAt > nowSeconds())
   return jsonResponse({
     ok: true,
     requestId: row.id,
