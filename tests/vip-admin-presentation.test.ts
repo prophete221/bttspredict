@@ -36,6 +36,7 @@ async function renderAdmin(candidates: unknown[], latestSync: Record<string, unk
   const fetchMock = vi.fn(async (url: string, options: RequestInit = {}) => {
     if (options.method && options.method !== 'GET') throw new Error('mutation_not_allowed_in_presentation_test')
     if (url.endsWith('/admin/requests')) return Response.json({ ok: true, requests: [] })
+    if (url.endsWith('/admin/crypto-orders')) return Response.json({ ok: true, orders: [] })
     if (url.endsWith('/admin/candidates')) return Response.json({
       ok: true, candidates, publicationEnabled: false,
       latestSync: { syncId: 'github:latest:1', acceptedCount: 0, inputRows: 30,
@@ -75,7 +76,7 @@ describe('private candidate presentation: exact selection and current snapshot',
     expect(history?.querySelector('.admin-candidate')?.getAttribute('data-historical')).toBe('true')
     expect(field('Statut enregistré')).toBe('Inéligible')
     expect(document.querySelectorAll('.admin-candidate .admin-approve')).toHaveLength(0)
-    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock).toHaveBeenCalledTimes(3)
   })
 
   it('keeps model probability, BTTS-NO frequencies and complementary BTTS-YES rates distinct, with the actual risk', async () => {
