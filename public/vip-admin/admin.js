@@ -249,7 +249,7 @@
       })
       if (!response.ok || result.ok !== true) throw new Error(result.error || 'crypto_decision_failed')
       showMessage(decision === 'approve'
-        ? 'Abonnement activé. Le lien du canal choisi sera disponible dans le suivi de la commande.'
+        ? 'Abonnement activé. La coordonnée de livraison est enregistrée dans la commande.'
         : 'Paiement refusé. Aucun accès VIP n’est accordé.')
       await loadCryptoOrders()
     } catch {
