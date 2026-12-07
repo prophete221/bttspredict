@@ -191,24 +191,28 @@
       addField(details, 'Actif / réseau', ({ USDT_TRC20: 'USDT — TRC20 (TRON)', TRX: 'TRX — TRON', BTC: 'BTC — Bitcoin mainnet', SOL: 'SOL — Solana mainnet', DOGE: 'DOGE — Dogecoin mainnet' })[order.asset] || order.asset)
       addField(details, 'Montant attendu', `${order.expected_amount} ${order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}`)
       addField(details, 'Adresse destinataire', order.wallet_address)
-      addField(details, 'Telegram', order.telegram_username ? `@${order.telegram_username}` : null)
-      addField(details, 'TXID', order.txid)
+      addField(details, 'Canal choisi', order.contact_channel === 'whatsapp' ? 'WhatsApp' : 'Telegram')
+      addField(details, 'Coordonnée', order.contact_channel === 'whatsapp' ? order.whatsapp_phone : (order.telegram_username ? `@${order.telegram_username}` : null))
+      addField(details, 'Commande créée le', new Date(order.created_at * 1000).toLocaleString())
+      addField(details, 'Paiement déclaré le', order.submitted_at ? new Date(order.submitted_at * 1000).toLocaleString() : 'En attente')
       addField(details, 'Statut', order.status)
-      addField(details, 'Créé le', new Date(order.created_at * 1000).toISOString())
       card.append(details)
-      if (order.txid) {
-        const link = document.createElement('a')
-        link.href = order.asset === 'BTC' ? `https://mempool.space/tx/${encodeURIComponent(order.txid)}` : order.asset === 'SOL' ? `https://solscan.io/tx/${encodeURIComponent(order.txid)}` : order.asset === 'DOGE' ? `https://dogechain.info/tx/${encodeURIComponent(order.txid)}` : `https://tronscan.org/#/transaction/${encodeURIComponent(order.txid)}`
-        link.target = '_blank'
-        link.rel = 'noopener noreferrer'
-        link.textContent = 'Vérifier la transaction sur l’explorateur ↗'
-        card.append(link)
-      }
+      const address = encodeURIComponent(order.wallet_address || '')
+      const explorerUrl = order.asset === 'BTC' ? `https://mempool.space/address/${address}`
+        : order.asset === 'SOL' ? `https://solscan.io/account/${address}`
+          : order.asset === 'DOGE' ? `https://dogechain.info/address/${address}`
+            : `https://tronscan.org/#/address/${address}`
+      const link = document.createElement('a')
+      link.href = explorerUrl
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = 'Ouvrir le portefeuille sur l’explorateur ↗'
+      card.append(link)
       if (order.status === 'submitted') {
         const actions = document.createElement('div')
         actions.className = 'admin-actions'
         actions.append(
-          makeButton('Valider après vérification blockchain', 'admin-approve', () => decideCryptoOrder(order.id, 'approve')),
+          makeButton('Approuver l’abonnement', 'admin-approve', () => decideCryptoOrder(order.id, 'approve')),
           makeButton('Refuser', 'admin-reject', () => decideCryptoOrder(order.id, 'reject')),
         )
         card.append(actions)
