@@ -94,7 +94,6 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.paymentDescription}</span><button type="button" onClick={() => onStartPaid('diamond')}>{t.soon}</button></div>
         </article>
       </div>
-      <p className="vip-plans__note">{t.note}</p>
       <style jsx>{`
         .vip-plans{padding-top:18px;padding-bottom:20px}
         .vip-plans__heading{margin-bottom:20px}
