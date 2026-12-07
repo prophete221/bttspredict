@@ -29554,7 +29554,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-07T03:53:12.305Z"
     },
     {
       "id": "gambaosa-vs-yokohama-2026-12-06",
@@ -33123,7 +33125,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-07T03:53:12.305Z"
     },
     {
       "id": "everton-vs-fulham-2026-12-06",
@@ -46290,7 +46294,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-07T03:53:15.937Z"
     },
     {
       "id": "estoril-vs-vitriade-2026-12-06",
@@ -46885,7 +46891,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-07T03:53:15.937Z"
     },
     {
       "id": "juventus-vs-udinese-2026-12-06",
