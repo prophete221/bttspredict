@@ -372,6 +372,24 @@ describe('VIP production Worker domain and private Telegram flow', () => {
     expect(telegramFetch).toHaveBeenCalledTimes(1)
   })
 
+  it('does not activate a WhatsApp subscriber until the WhatsApp Channel URL is configured', async () => {
+    const mockDb = createApprovalDb()
+    mockDb.row.contact_channel = 'whatsapp'
+    const telegramFetch = vi.fn()
+    vi.stubGlobal('fetch', telegramFetch)
+    const request = new Request(`https://vip-worker.test/admin/requests/${REQUEST_ID}/decision`, {
+      method: 'POST',
+      headers: { Origin: UI_ORIGIN, Authorization: `Bearer ${ADMIN_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision: 'approve' }),
+    })
+    const response = await worker.fetch(request, envFor(mockDb.DB) as never)
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ ok: false, error: 'whatsapp_channel_not_configured' })
+    expect(mockDb.row.status).toBe('pending_review')
+    expect(mockDb.updates).toHaveLength(0)
+    expect(telegramFetch).not.toHaveBeenCalled()
+  })
+
   it('keeps approval pending and makes no Telegram call when the production channel is not configured', async () => {
     const mockDb = createApprovalDb()
     const telegramFetch = vi.fn()
