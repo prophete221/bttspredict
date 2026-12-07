@@ -12,9 +12,9 @@ This file is stored in a public GitHub repository. It contains public-safe proje
 ## VIP public offer
 
 - The existing bookmaker registration, $3 minimum bookmaker deposit, proof upload and manual review remain exclusively for the free 72-hour trial; preserve this route unchanged.
-- Gold is $10 / 30 days and Diamond+ is $30 / 30 days. Their separate checkout implementation is under review in PR #156 and is not live in production yet. Checkout offers five network-specific choices with copyable receiving addresses and a TXID submission step.
+- Gold is $10 / 30 days and Diamond+ is $30 / 30 days. Their separate checkout implementation is under review in PR #156 and is not live in production yet. Checkout offers five network-specific choices with copyable receiving addresses, a simple payment confirmation and a choice between Telegram and WhatsApp delivery.
 - Accepted paid assets/networks are USDT TRC20 (TRON), TRX (TRON), BTC mainnet, SOL mainnet and DOGE mainnet. Exact wallet addresses belong only in private Worker runtime configuration, never in this public repository.
-- Current paid-order flow requires TXID submission and manual administrator verification on the correct chain before Telegram access is activated. Do not claim automatic blockchain verification.
+- Paid-order flow records the customer's payment declaration time and sends the owner a private Telegram alert. No TXID is requested. The owner checks the receiving wallet on the relevant blockchain explorer before activating access. Telegram subscribers receive a private invite link; WhatsApp subscribers receive the configured WhatsApp channel link after activation.
 - Telegram invitation links expire after 30 days, but do not remove members who have already joined. Removal after trial or subscription expiry is a manual owner operation.
 
 ## Public content rules
