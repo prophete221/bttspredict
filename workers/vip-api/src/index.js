@@ -599,7 +599,7 @@ async function adminDecision(requestId, request, env, headers) {
     if (inviteLink) await revokeTelegramInvite(env, inviteLink)
     fail(409, 'request_not_pending')
   }
-  return jsonResponse({ ok: true, requestId, status: 'approved_pending_telegram', reviewedAt, inviteReady: requestRow.contact_channel === 'telegram', whatsappChannelUrl: requestRow.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
+  return jsonResponse({ ok: true, requestId, status: 'approved_pending_telegram', reviewedAt, inviteReady: requestRow.contact_channel === 'telegram', whatsappChannelUrl: requestRow.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : null, telegramInviteMode: 'manual-approval-private-status', telegramEnabled: false, inviteSent: false }, 200, headers)
 }
 
 async function adminDelete(requestId, env, headers) {
@@ -622,7 +622,7 @@ const CRYPTO_ORDER_TTL_SECONDS = 30 * 60
 const PAID_ACCESS_SECONDS = 30 * 24 * 60 * 60
 
 function configuredWhatsAppChannelUrl(env) {
-  const value = String(env.WHATSAPP_CHANNEL_URL || '').trim()
+  const value = configuredWhatsAppChannelUrl(env).trim()
   try {
     const url = new URL(value)
     if (url.protocol === 'https:' && ['whatsapp.com', 'www.whatsapp.com'].includes(url.hostname)
@@ -808,7 +808,7 @@ async function cryptoOrderStatus(orderId, request, env, headers) {
     expiresAt: row.expires_at, paidUntil: row.paid_until,
     contactChannel: row.contact_channel, telegramUsername: row.telegram_username || null, whatsappPhone: row.whatsapp_phone || null,
     inviteLink: status === 'active' && row.contact_channel === 'telegram' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,
-    whatsappChannelUrl: status === 'active' && row.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null,
+    whatsappChannelUrl: status === 'active' && row.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : null,
   } }, 200, headers)
 }
 
@@ -859,7 +859,7 @@ async function adminCryptoDecision(orderId, request, env, headers) {
     if (error instanceof ApiError) throw error
     fail(503, 'order_storage_unavailable')
   }
-  return jsonResponse({ ok: true, status: 'active', paidUntil, deliveryChannel: order.contact_channel, whatsappChannelUrl: order.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null }, 200, headers)
+  return jsonResponse({ ok: true, status: 'active', paidUntil, deliveryChannel: order.contact_channel, whatsappChannelUrl: order.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : null }, 200, headers)
 }
 
 async function route(request, env, executionContext) {
