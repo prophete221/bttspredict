@@ -463,7 +463,7 @@ async function applicantStatus(requestId, request, env, headers) {
       inviteExpiresAt = Number(row.telegram_invite_expires_at || 0)
     }
   }
-  const whatsappChannelUrl = row.status === 'approved_pending_telegram' && row.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : ''
+  const whatsappChannelUrl = row.status === 'approved_pending_telegram' && row.contact_channel === 'whatsapp' ? configuredWhatsAppChannelUrl(env) : ''
   const inviteReady = row.status === 'approved_pending_telegram' && Number(row.trial_expires_at) > nowSeconds() && (row.contact_channel === 'whatsapp' ? /^https:\/\/chat\.whatsapp\.com\//.test(whatsappChannelUrl) : typeof inviteLink === 'string' && inviteExpiresAt > nowSeconds())
   return jsonResponse({
     ok: true,
@@ -620,6 +620,16 @@ async function adminLogout(session, env, headers) {
 
 const CRYPTO_ORDER_TTL_SECONDS = 30 * 60
 const PAID_ACCESS_SECONDS = 30 * 24 * 60 * 60
+
+function configuredWhatsAppChannelUrl(env) {
+  const value = String(env.WHATSAPP_CHANNEL_URL || '').trim()
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' && ['whatsapp.com', 'www.whatsapp.com'].includes(url.hostname)
+      && /^\\/channel\\/[A-Za-z0-9_-]+\\/?$/.test(url.pathname)) return url.toString()
+  } catch { /* An invalid or group invite URL is not a WhatsApp Channel link. */ }
+  return ''
+}
 
 function cryptoWallet(env, asset) {
   if (asset === 'USDT_TRC20') return String(env.VIP_WALLET_USDT_TRC20 || '')
