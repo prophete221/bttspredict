@@ -18,8 +18,8 @@ describe('VIP subscription offer copy', () => {
   })
 
   it('keeps the trial bookmaker route separate from paid crypto checkout', () => {
-    expect(plans).toContain('Le parcours bookmaker existant reste requis.')
-    expect(plans).toContain('USDT TRC20 · TRX · Bitcoin.')
+    expect(plans).toContain('Le parcours bookmaker avec dépôt de 3 $ reste réservé à l’essai gratuit de 72 heures.')
+    expect(plans).toContain('USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.')
     expect(plans).toContain('Pay with crypto')
     expect(plans).toContain('Payer en crypto')
   })
