@@ -746,22 +746,24 @@ async function sendCryptoOwnerAlert(env, order) {
   const chatId = String(env.TELEGRAM_OWNER_CHAT_ID || '')
   if (typeof token !== 'string' || token.length < 20 || !/^[1-9][0-9]{5,14}$/.test(chatId)) return false
   const submittedAt = new Date(Number(order.submitted_at) * 1000).toISOString().replace('T', ' ').replace('.000Z', ' UTC')
-  const contact = order.contact_channel === 'whatsapp' ? `WhatsApp : ${order.whatsapp_phone}` : `Telegram : @${order.telegram_username}`
+  const contact = order.contact_channel === 'whatsapp'
+    ? 'WhatsApp : ' + order.whatsapp_phone
+    : 'Telegram : @' + order.telegram_username
   const message = [
     'Nouveau paiement VIP déclaré',
-    `Commande : ${order.id}`,
-    `Offre : ${order.plan === 'gold' ? 'Gold — 10 USD' : 'Diamond+ — 30 USD'}`,
-    `Actif/réseau : ${order.asset} — ${order.network}`,
-    `Montant attendu : ${order.expected_amount}`,
+    'Commande : ' + order.id,
+    'Offre : ' + (order.plan === 'gold' ? 'Gold — 10 USD' : 'Diamond+ — 30 USD'),
+    'Actif/réseau : ' + order.asset + ' — ' + order.network,
+    'Montant attendu : ' + order.expected_amount,
     contact,
-    `Déclaration : ${submittedAt}`,
-    `Adresse de réception : ${cryptoWallet(env, order.asset)}`,
-    \`Revue admin : \${String(env.UI_ORIGIN || '').replace(/\/+$/, '')}/vip-admin/admin.html\`,
-  ].join('\\n')
+    'Déclaration : ' + submittedAt,
+    'Adresse de réception : ' + cryptoWallet(env, order.asset),
+    'Revue admin : ' + String(env.UI_ORIGIN || '').replace(/\/+$/, '') + '/vip-admin/admin.html',
+  ].join('\n')
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 8000)
   try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: message, disable_web_page_preview: true }), signal: controller.signal,
     })
@@ -795,7 +797,7 @@ async function cryptoOrderStatus(orderId, request, env, headers) {
     id: row.id, plan: row.plan, priceUsd: row.price_usd, asset: row.asset, network: row.network,
     amount: row.expected_amount, walletAddress: row.wallet_address, status,
     expiresAt: row.expires_at, paidUntil: row.paid_until,
-    inviteLink: status === 'active' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,
+    contactChannel: row.contact_channel, telegramUsername: row.telegram_username || null, whatsappPhone: row.whatsapp_phone || null,\n    inviteLink: status === 'active' && row.contact_channel === 'telegram' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,\n    whatsappChannelUrl: status === 'active' && row.contact_channel === 'whatsapp' ? String(env.WHATSAPP_CHANNEL_URL || '') : null,
   } }, 200, headers)
 }
 
@@ -830,7 +832,7 @@ async function adminCryptoDecision(orderId, request, env, headers) {
     return jsonResponse({ ok: true, status: 'rejected' }, 200, headers)
   }
   const paidUntil = now + PAID_ACCESS_SECONDS
-  const inviteLink = await createTelegramInviteLink(env, paidUntil)
+  const inviteLink = order.contact_channel === 'telegram' ? await createTelegramInviteLink(env, paidUntil) : null
   try {
     const result = await env.DB.prepare(`
       UPDATE vip_crypto_orders SET status = 'active', reviewed_at = ?, paid_until = ?,
