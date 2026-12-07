@@ -22,7 +22,7 @@ const COPY = {
     paymentDescription: 'USDT TRC20 · TRX · Bitcoin. Paiement vérifié avant activation.',
     soon: 'Payer en crypto',
     start: 'Demander l’essai gratuit',
-    note: 'Aucun paiement ne doit être envoyé avant l’ouverture officielle du paiement sécurisé. L’accès payant ne sera activé qu’après vérification de la transaction.',
+    note: 'Les paiements Gold et Diamond+ se font par crypto. L’accès est activé après vérification du TXID. Le parcours bookmaker avec dépôt de 3 $ reste réservé à l’essai gratuit de 72 heures.',
   },
   en: {
     eyebrow: 'VIP SUBSCRIPTIONS',
@@ -41,7 +41,7 @@ const COPY = {
     paymentDescription: 'USDT TRC20 · TRX · Bitcoin. Payment is verified before activation.',
     soon: 'Pay with crypto',
     start: 'Request free trial',
-    note: 'Do not send any payment until secure checkout is officially available. Paid access will only activate after transaction verification.',
+    note: 'Gold and Diamond+ are paid in crypto. Access is activated after TXID verification. The bookmaker route with a $3 deposit remains exclusive to the 72-hour free trial.',
   },
   ar: {
     eyebrow: 'اشتراكات VIP',
@@ -60,7 +60,7 @@ const COPY = {
     paymentDescription: 'USDT TRC20 · TRX · Bitcoin. يتم التحقق من الدفع قبل التفعيل.',
     soon: 'الدفع بالعملات الرقمية',
     start: 'طلب التجربة المجانية',
-    note: 'لا ترسل أي دفعة قبل إتاحة الدفع الآمن رسميًا. لن يتم تفعيل الوصول المدفوع إلا بعد التحقق من المعاملة.',
+    note: 'يتم دفع Gold وDiamond+ بالعملات الرقمية. يتم تفعيل الوصول بعد التحقق من TXID. يظل مسار شركة المراهنات مع إيداع 3 دولارات مخصصاً للتجربة المجانية لمدة 72 ساعة.',
   },
 } satisfies Record<Locale, Record<string, string>>
 
