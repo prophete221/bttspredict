@@ -808,8 +808,8 @@ async function adminCryptoOrders(env, headers) {
   await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'awaiting_payment' AND expires_at <= ?").bind(now).run()
   await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'active' AND paid_until <= ?").bind(now).run()
   const result = await env.DB.prepare(`
-    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username,
-status, created_at, expires_at, submitted_at, reviewed_at, paid_until
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username, contact_channel, whatsapp_phone,
+           status, created_at, expires_at, submitted_at, reviewed_at, paid_until
     FROM vip_crypto_orders ORDER BY created_at DESC LIMIT 100
   `).all()
   return jsonResponse({ ok: true, orders: result.results || [] }, 200, headers)
