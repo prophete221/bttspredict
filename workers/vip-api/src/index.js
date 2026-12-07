@@ -201,6 +201,9 @@ async function pruneExpired(env, now) {
   await env.DB.prepare('DELETE FROM vip_requests WHERE expires_at <= ?').bind(now).run()
   await env.DB.prepare('DELETE FROM vip_admin_sessions WHERE expires_at <= ? OR revoked_at IS NOT NULL').bind(now).run()
   await env.DB.prepare('DELETE FROM vip_rate_limits WHERE window_start < ?').bind(now - 24 * 60 * 60).run()
+  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'awaiting_payment' AND expires_at <= ?").bind(now).run()
+  await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE status = 'active' AND paid_until <= ?").bind(now).run()
+  await env.DB.prepare('DELETE FROM vip_crypto_rate_limits WHERE window_start < ?').bind(now - 24 * 60 * 60).run()
 }
 
 async function getAdminSession(request, env) {
@@ -609,6 +612,230 @@ async function adminLogout(session, env, headers) {
   return jsonResponse({ ok: true, loggedOut: Number(result.meta?.changes || 0) === 1 }, 200, headers)
 }
 
+
+const CRYPTO_ORDER_TTL_SECONDS = 30 * 60
+const PAID_ACCESS_SECONDS = 30 * 24 * 60 * 60
+
+function cryptoWallet(env, asset) {
+  if (asset === 'USDT_TRC20') return String(env.VIP_WALLET_USDT_TRC20 || '')
+  if (asset === 'TRX') return String(env.VIP_WALLET_TRX || '')
+  if (asset === 'BTC') return String(env.VIP_WALLET_BTC || '')
+  return ''
+}
+
+function validWallet(asset, address) {
+  if (asset === 'USDT_TRC20' || asset === 'TRX') return /^T[A-Za-z0-9]{33}$/.test(address)
+  if (asset === 'BTC') return /^bc1[a-z0-9]{25,87}$/.test(address)
+  return false
+}
+
+async function cryptoRateLimit(env, request) {
+  const ipHash = await sha256Hex(`crypto-order:${clientIp(request)}`)
+  const now = nowSeconds()
+  const row = await env.DB.prepare(`
+    INSERT INTO vip_crypto_rate_limits (ip_hash, window_start, hits) VALUES (?, ?, 1)
+    ON CONFLICT(ip_hash) DO UPDATE SET
+      hits = CASE WHEN vip_crypto_rate_limits.window_start <= ? THEN 1 ELSE vip_crypto_rate_limits.hits + 1 END,
+      window_start = CASE WHEN vip_crypto_rate_limits.window_start <= ? THEN ? ELSE vip_crypto_rate_limits.window_start END
+    RETURNING hits
+  `).bind(ipHash, now, now - RATE_WINDOW_SECONDS, now - RATE_WINDOW_SECONDS, now).first()
+  if (Number(row?.hits || 0) > 5) fail(429, 'rate_limited')
+}
+
+async function cryptoUsdPrice(asset) {
+  if (asset === 'USDT_TRC20') return 1
+  const coin = asset === 'TRX' ? 'tron' : 'bitcoin'
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 7000)
+  try {
+    const response = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coin}&vs_currencies=usd`, {
+      headers: { Accept: 'application/json' }, signal: controller.signal,
+    })
+    if (!response.ok) fail(503, 'price_quote_unavailable')
+    const data = await response.json()
+    const price = Number(data?.[coin]?.usd)
+    if (!Number.isFinite(price) || price <= 0) fail(503, 'price_quote_unavailable')
+    return price
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    fail(503, 'price_quote_unavailable')
+  } finally { clearTimeout(timeout) }
+}
+
+async function createCryptoOrder(request, env, headers) {
+  if (request.method !== 'POST') fail(405, 'method_not_allowed')
+  await cryptoRateLimit(env, request)
+  const data = await readJson(request, 4096)
+  const plan = data.plan
+  const asset = data.asset
+  const telegramUsername = typeof data.telegramUsername === 'string' ? data.telegramUsername.trim().replace(/^@/, '') : ''
+  if (!['gold', 'diamond'].includes(plan) || !['USDT_TRC20', 'TRX', 'BTC'].includes(asset)
+    || !/^[A-Za-z0-9_]{5,32}$/.test(telegramUsername)) fail(422, 'invalid_order')
+  const walletAddress = cryptoWallet(env, asset)
+  if (!validWallet(asset, walletAddress)) fail(503, 'wallet_not_configured')
+  const priceUsd = plan === 'gold' ? 10 : 30
+  const usdRate = await cryptoUsdPrice(asset)
+  const decimals = asset === 'USDT_TRC20' ? 2 : asset === 'TRX' ? 6 : 8
+  const amount = (Math.ceil((priceUsd / usdRate) * (10 ** decimals)) / (10 ** decimals)).toFixed(decimals)
+  const now = nowSeconds()
+  const expiresAt = now + CRYPTO_ORDER_TTL_SECONDS
+  const id = crypto.randomUUID()
+  const receiptToken = randomHex(32)
+  const receiptHash = await sha256Hex(receiptToken)
+  try {
+    await env.DB.prepare(`
+      INSERT INTO vip_crypto_orders
+      (id, receipt_hash, plan, price_usd, asset, network, expected_amount, wallet_address,
+       telegram_username, status, created_at, expires_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)
+    `).bind(id, receiptHash, plan, priceUsd, asset, asset === 'BTC' ? 'BITCOIN' : 'TRON',
+      amount, walletAddress, telegramUsername, now, expiresAt).run()
+  } catch { fail(503, 'order_storage_unavailable') }
+  return jsonResponse({
+    ok: true,
+    order: { id, receiptToken, plan, priceUsd, asset, network: asset === 'BTC' ? 'Bitcoin mainnet' : 'TRON',
+      amount, walletAddress, expiresAt, status: 'awaiting_payment' },
+  }, 201, headers)
+}
+
+function validTxid(asset, txid) {
+  if (asset === 'BTC') return /^[a-fA-F0-9]{64}$/.test(txid)
+  return /^[a-fA-F0-9]{64}$/.test(txid)
+}
+
+async function submitCryptoTx(orderId, request, env, headers) {
+  if (request.method !== 'POST') fail(405, 'method_not_allowed')
+  const auth = request.headers.get('Authorization') || ''
+  const match = auth.match(/^Bearer ([a-f0-9]{64})$/)
+  if (!match) fail(404, 'order_not_found')
+  const receiptHash = await sha256Hex(match[1])
+  const data = await readJson(request, 4096)
+  const txid = typeof data.txid === 'string' ? data.txid.trim() : ''
+  const now = nowSeconds()
+  const order = await env.DB.prepare(`
+    SELECT id, plan, asset, expected_amount, telegram_username, status, expires_at
+    FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
+  `).bind(orderId, receiptHash).first()
+  if (!order) fail(404, 'order_not_found')
+  if (order.status !== 'awaiting_payment' || Number(order.expires_at) <= now) fail(409, 'order_not_payable')
+  if (!validTxid(order.asset, txid)) fail(422, 'invalid_txid')
+  try {
+    const result = await env.DB.prepare(`
+      UPDATE vip_crypto_orders SET txid = ?, status = 'submitted', submitted_at = ?
+      WHERE id = ? AND receipt_hash = ? AND status = 'awaiting_payment' AND expires_at > ?
+    `).bind(txid.toLowerCase(), now, orderId, receiptHash, now).run()
+    if (Number(result.meta?.changes || 0) !== 1) fail(409, 'order_not_payable')
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    if (String(error?.message || '').includes('UNIQUE')) fail(409, 'txid_already_used')
+    fail(503, 'order_storage_unavailable')
+  }
+  await sendCryptoOwnerAlert(env, { id: orderId, plan: order.plan, asset: order.asset, amount: order.expected_amount, txid: txid.toLowerCase(), telegram: order.telegram_username })
+  return jsonResponse({ ok: true, status: 'submitted' }, 200, headers)
+}
+
+async function sendCryptoOwnerAlert(env, order) {
+  const token = env.TELEGRAM_BOT_TOKEN
+  const chatId = String(env.TELEGRAM_OWNER_CHAT_ID || '')
+  if (typeof token !== 'string' || token.length < 20 || !/^[1-9][0-9]{5,14}$/.test(chatId)) return false
+  const text = [
+    'Nouveau paiement VIP à vérifier',
+    `Commande : ${order.id}`,
+    `Offre : ${order.plan === 'gold' ? 'Gold — 10 USD' : 'Diamond+ — 30 USD'}`,
+    `Actif/réseau : ${order.asset}`,
+    `Montant attendu : ${order.amount}`,
+    `TXID : ${order.txid}`,
+    `Telegram : @${order.telegram}`,
+    'Vérifier le réseau, le destinataire, le montant et les confirmations avant validation.',
+  ].join('\n')
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 8000)
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }), signal: controller.signal,
+    })
+    const result = await response.json().catch(() => ({}))
+    return response.ok && result?.ok === true && String(result?.result?.chat?.id) === chatId
+  } catch { return false } finally { clearTimeout(timeout) }
+}
+
+async function cryptoOrderStatus(orderId, request, env, headers) {
+  const auth = request.headers.get('Authorization') || ''
+  const match = auth.match(/^Bearer ([a-f0-9]{64})$/)
+  if (!match) fail(404, 'order_not_found')
+  const receiptHash = await sha256Hex(match[1])
+  const now = nowSeconds()
+  const row = await env.DB.prepare(`
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, status,
+           created_at, expires_at, submitted_at, paid_until, telegram_invite_link, telegram_invite_expires_at
+    FROM vip_crypto_orders WHERE id = ? AND receipt_hash = ?
+  `).bind(orderId, receiptHash).first()
+  if (!row) fail(404, 'order_not_found')
+  let status = row.status
+  if (status === 'awaiting_payment' && Number(row.expires_at) <= now) {
+    await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE id = ? AND status = 'awaiting_payment'").bind(orderId).run()
+    status = 'expired'
+  }
+  if (status === 'active' && Number(row.paid_until) <= now) {
+    await env.DB.prepare("UPDATE vip_crypto_orders SET status = 'expired' WHERE id = ? AND status = 'active'").bind(orderId).run()
+    status = 'expired'
+  }
+  return jsonResponse({ ok: true, order: {
+    id: row.id, plan: row.plan, priceUsd: row.price_usd, asset: row.asset, network: row.network,
+    amount: row.expected_amount, walletAddress: row.wallet_address, status,
+    expiresAt: row.expires_at, paidUntil: row.paid_until,
+    inviteLink: status === 'active' && Number(row.telegram_invite_expires_at) > now ? row.telegram_invite_link : null,
+  } }, 200, headers)
+}
+
+async function adminCryptoOrders(env, headers) {
+  const result = await env.DB.prepare(`
+    SELECT id, plan, price_usd, asset, network, expected_amount, wallet_address, telegram_username,
+           txid, status, created_at, expires_at, submitted_at, reviewed_at, paid_until
+    FROM vip_crypto_orders ORDER BY created_at DESC LIMIT 100
+  `).all()
+  return jsonResponse({ ok: true, orders: result.results || [] }, 200, headers)
+}
+
+async function adminCryptoDecision(orderId, request, env, headers) {
+  if (request.method !== 'POST') fail(405, 'method_not_allowed')
+  const data = await readJson(request, 4096)
+  if (!['approve', 'reject'].includes(data.decision)) fail(422, 'invalid_decision')
+  const now = nowSeconds()
+  const order = await env.DB.prepare(`
+    SELECT id, status, txid, telegram_username FROM vip_crypto_orders WHERE id = ?
+  `).bind(orderId).first()
+  if (!order || order.status !== 'submitted' || !order.txid) fail(409, 'order_not_reviewable')
+  const reviewedAt = new Date(now * 1000).toISOString()
+  if (data.decision === 'reject') {
+    const result = await env.DB.prepare(`
+      UPDATE vip_crypto_orders SET status = 'rejected', reviewed_at = ?
+      WHERE id = ? AND status = 'submitted'
+    `).bind(reviewedAt, orderId).run()
+    if (Number(result.meta?.changes || 0) !== 1) fail(409, 'order_not_reviewable')
+    return jsonResponse({ ok: true, status: 'rejected' }, 200, headers)
+  }
+  const paidUntil = now + PAID_ACCESS_SECONDS
+  const inviteLink = await createTelegramInviteLink(env, paidUntil)
+  try {
+    const result = await env.DB.prepare(`
+      UPDATE vip_crypto_orders SET status = 'active', reviewed_at = ?, paid_until = ?,
+        telegram_invite_link = ?, telegram_invite_expires_at = ?
+      WHERE id = ? AND status = 'submitted'
+    `).bind(reviewedAt, paidUntil, inviteLink, paidUntil, orderId).run()
+    if (Number(result.meta?.changes || 0) !== 1) {
+      await revokeTelegramInvite(env, inviteLink)
+      fail(409, 'order_not_reviewable')
+    }
+  } catch (error) {
+    await revokeTelegramInvite(env, inviteLink)
+    if (error instanceof ApiError) throw error
+    fail(503, 'order_storage_unavailable')
+  }
+  return jsonResponse({ ok: true, status: 'active', paidUntil }, 200, headers)
+}
+
 async function route(request, env, executionContext) {
   const headers = corsHeaders(request, env)
   const origin = request.headers.get('Origin')
@@ -638,10 +865,24 @@ async function route(request, env, executionContext) {
   if (origin !== env.UI_ORIGIN) return jsonResponse({ ok: false, error: 'origin_required' }, 403, headers)
 
   if (path === '/requests' && request.method === 'POST') return createRequest(request, env, headers)
+  if (path === '/crypto/orders' && request.method === 'POST') return createCryptoOrder(request, env, headers)
+  const cryptoTxMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/tx$/i)
+  if (cryptoTxMatch && request.method === 'POST') return submitCryptoTx(cryptoTxMatch[1], request, env, headers)
+  const cryptoStatusMatch = path.match(/^\/crypto\/orders\/([0-9a-f-]{36})\/status$/i)
+  if (cryptoStatusMatch && request.method === 'GET') return cryptoOrderStatus(cryptoStatusMatch[1], request, env, headers)
   const statusMatch = path.match(/^\/requests\/([0-9a-f-]{36})\/status$/i)
   if (statusMatch && request.method === 'GET') return applicantStatus(statusMatch[1], request, env, headers)
   if (path === '/admin/session' && request.method === 'POST') return adminLogin(request, env, headers)
 
+  if (path === '/admin/crypto-orders' && request.method === 'GET') {
+    await requireAdmin(request, env)
+    return adminCryptoOrders(env, headers)
+  }
+  const cryptoDecisionMatch = path.match(/^\/admin\/crypto-orders\/([0-9a-f-]{36})\/decision$/i)
+  if (cryptoDecisionMatch && request.method === 'POST') {
+    await requireAdmin(request, env)
+    return adminCryptoDecision(cryptoDecisionMatch[1], request, env, headers)
+  }
   if (path === '/admin/requests' && request.method === 'GET') {
     await requireAdmin(request, env)
     return adminList(env, headers)
