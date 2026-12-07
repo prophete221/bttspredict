@@ -20,6 +20,7 @@ function approvedRow() {
   const now = Math.floor(Date.now() / 1000)
   return {
     id: REQUEST_ID,
+    contact_channel: 'telegram',
     status: 'approved_pending_telegram',
     created_at: new Date(now * 1000).toISOString(),
     reviewed_at: new Date(now * 1000).toISOString(),
@@ -40,7 +41,7 @@ function createStatusDb(initialRow: ReturnType<typeof approvedRow>, receipt: str
         bind(...values: unknown[]) {
           return {
             async first() {
-              if (!sql.includes('SELECT id, status, created_at, reviewed_at, expires_at, trial_expires_at')) {
+              if (!sql.includes('SELECT id, status, contact_channel, created_at, reviewed_at, expires_at, trial_expires_at')) {
                 throw new Error(`Unexpected mock query: ${sql}`)
               }
               const [requestId, receiptHash, now] = values
