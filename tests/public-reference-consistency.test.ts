@@ -25,7 +25,7 @@ describe('public trust and reference consistency', () => {
       expect(content).toMatch(/72-hour|72 heures/)
       expect(content).toMatch(/USD 10|10 USD/)
       expect(content).toMatch(/USD 30|30 USD/)
-      expect(content).toMatch(/checkout is not yet available|paiement des abonnements n'est pas encore ouvert/)
+      expect(content).toMatch(/official BTTSPredict crypto checkout|checkout crypto officiel/)
     }
     expect(vipPlans).toContain('72 heures')
     expect(vipPlans).toContain('$10')
@@ -45,7 +45,7 @@ describe('public trust and reference consistency', () => {
     expect(legal).toContain('ne prend pas de paris sportifs')
     expect(legal).toContain('ne reçoit pas de dépôts destinés aux bookmakers')
     expect(legal).toContain('abonnement numérique')
-    expect(legal).toContain('paiement des abonnements n&apos;est pas encore ouvert')
+    expect(legal).toContain('paiement crypto officiel')
     expect(legal).not.toMatch(/non vérifiés|n&apos;ont pas été vérifiés|cette page ne confirme|ne détermine pas la responsabilité/i)
     expect(legal).not.toContain('ne collecte aucun fonds')
   })
