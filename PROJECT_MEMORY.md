@@ -459,3 +459,13 @@ les pertes d'historique se retirent via le mécanisme officiel `history-exclusio
 - Vérifier les réseaux réellement codés : code connu semble limité à USDT TRC20, TRX, BTC; ne pas annoncer SOL/DOGE pris en charge sans implémentation. Exiger vérification on-chain indépendante (réseau, adresse de destination, montant, confirmations, TXID non réutilisé) avant activation d'un abonnement; pas de simple validation manuelle d'un TXID non vérifié.
 - Adresses wallet : déjà fournies dans un échange antérieur selon le propriétaire; ne pas les redemander inutilement, mais ne pas les exposer ni les inscrire dans les fichiers du dépôt. Si les valeurs ne sont pas récupérables de façon fiable, demander leur saisie directement dans les secrets du nouvel hébergeur.
 - Aucun merge/deploy sans autorisation explicite. Protéger les 5 pages SEO/meta protégées. Répondre en français, bref et factuel.
+
+## BTTSPredict VIP — mise à jour 2026-12-07 15:25 UTC
+- Cloudflare `whoami` confirme l'accès API `luxxdii@gmail.com`; cela ne rétablit pas la session navigateur de l'utilisateur.
+- PR #156/branche `chatgpt/vip-subscriptions-crypto-2026-12-07` : checkout étendu à USDT TRC20, TRX, BTC mainnet, SOL mainnet et DOGE mainnet. Logos via Simple Icons, montant affiché, adresse copiable, soumission TXID. Backend calcule les cours SOL/DOGE, valide formats d'adresse/TXID et réseau; admin a les bons liens d'explorateur.
+- Migration `0010_vip_crypto_sol_doge.sql` créée mais PAS appliquée en production.
+- Notifications Telegram : demande trial bookmaker 72 h alerte le propriétaire avec détails; soumission TXID crypto envoie une alerte privée. Le propriétaire doit vérifier manuellement le TXID sur le bon explorateur (réseau, adresse, montant, succès, confirmations) avant validation. Pas de vérification automatique blockchain.
+- Les adresses publiques des cinq wallets ont été retrouvées depuis le contexte antérieur et formats conformes. La tentative d'écriture des secrets Worker a été bloquée par les contrôles de sécurité OpenAI; aucun secret wallet n'a été enregistré. Garder les adresses hors Git.
+- CI `47852921389` était encore pending lors de la vérification. PR #156 reste draft/open, non fusionnée et non déployée. Aucun fichier des pages SEO protégées n'a été modifié.
+- Aucun merge, deploy, migration production ou secret wallet sans autorisation explicite et confirmation vérifiable.
+
