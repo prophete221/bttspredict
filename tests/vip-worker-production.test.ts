@@ -84,10 +84,10 @@ function createApprovalDb() {
                 const [hash] = values
                 return hash === tokenHash(ADMIN_TOKEN) ? { token_hash: hash, expires_at: Math.floor(Date.now() / 1000) + 3600 } : null
               }
-              if (sql.includes('SELECT status, expires_at, trial_expires_at FROM vip_requests')) {
+              if (sql.includes('SELECT status, expires_at, trial_expires_at, contact_channel FROM vip_requests')) {
                 const [requestId, now] = values
                 return requestId === REQUEST_ID && row.expires_at > Number(now)
-                  ? { status: row.status, expires_at: row.expires_at, trial_expires_at: row.trial_expires_at }
+                  ? { status: row.status, expires_at: row.expires_at, trial_expires_at: row.trial_expires_at, contact_channel: row.contact_channel }
                   : null
               }
               throw new Error(`Unexpected mock query: ${sql}`)
