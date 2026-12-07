@@ -19,6 +19,7 @@ type RequestStatus = {
   reviewedAt: string | null
   inviteReady: boolean
   inviteLink: string | null
+  whatsappChannelUrl: string | null
   inviteExpiresAt: number | null
 }
 type DecodedProof = { image: CanvasImageSource; width: number; height: number; dispose: () => void }
@@ -38,6 +39,7 @@ const LABELS: Record<Locale, {
   copyCode: string; copied: string; guide: string; signup: string
   registerCheck: string; depositCheck: string; depositTitle: string; depositNote: string
   accountId: string; accountPlaceholder: string; accountHelp: string
+  deliveryTitle: string; telegramOption: string; whatsappOption: string; whatsappTitle: string; whatsappHelp: string; whatsappInvite: string
   telegramTitle: string; telegramHelp: string; proofTitle: string; proofHelp: string; proofLocal: string; removeProof: string
   consent: string; privacy: string; submit: string; submitting: string; close: string; back: string; next: string
   waitTitle: string; requestSummary: string; pendingStatus: string; approvedStatus: string; rejectedStatus: string
@@ -48,7 +50,7 @@ const LABELS: Record<Locale, {
 }> = {
   fr: {
     title: 'Demande d’accès VIP',
-    intro: 'Choisis ton bookmaker, utilise le code promo, confirme ton dépôt, puis envoie ta preuve et ton identifiant Telegram pour vérification.',
+    intro: 'Choisis ton bookmaker, utilise le code promo, confirme ton dépôt, puis indique où tu souhaites recevoir tes pronostics VIP.',
     step: 'Étape {current} sur 4', choose: 'Choisis un bookmaker', priority: 'Prioritaire',
     copyCode: 'Copie le code promo exact', copied: 'Copié', guide: 'Voir le guide promo', signup: 'Créer mon compte',
     registerCheck: 'Je confirme avoir terminé l’inscription avec le code promo choisi.',
@@ -57,14 +59,14 @@ const LABELS: Record<Locale, {
     depositNote: 'Effectue le dépôt chez le bookmaker, pas auprès de BTTSPredict. Vérifie les conditions actuelles de l’opérateur.',
     accountId: 'Identifiant du compte bookmaker', accountPlaceholder: 'Saisis l’identifiant de ton compte',
     accountHelp: 'Saisis uniquement l’identifiant du compte — jamais un mot de passe, PIN, code OTP ou pièce d’identité.',
-    telegramTitle: 'Nom d’utilisateur Telegram', telegramHelp: 'Indique ton nom Telegram, avec ou sans @, pour le suivi de ta demande et l’accès privé après approbation.',
+    deliveryTitle: 'Où souhaites-tu recevoir tes pronostics VIP ?', telegramOption: 'Telegram', whatsappOption: 'WhatsApp', whatsappTitle: 'Numéro WhatsApp', whatsappHelp: 'Ajoute ton numéro avec l’indicatif du pays, par exemple +221771234567.', whatsappInvite: 'Rejoindre le canal WhatsApp', telegramTitle: 'Nom d’utilisateur Telegram', telegramHelp: 'Indique ton nom Telegram, avec ou sans @, pour recevoir tes pronostics VIP.',
     proofTitle: 'Capture après confirmation du dépôt', proofHelp: 'Image PNG ou JPEG. Masque les informations inutiles. N’envoie jamais de mot de passe, PIN, code OTP, pièce d’identité ou données de carte.',
     proofLocal: 'Aperçu local uniquement; la capture sera envoyée avec ta demande.', removeProof: 'Retirer',
     consent: 'J’accepte que ces informations soient utilisées uniquement pour examiner ma demande VIP. Elles sont visibles par l’administration et supprimées au plus tard après 7 jours.',
     privacy: 'Ce dépôt concerne uniquement l’essai gratuit de 72 heures et est effectué auprès du bookmaker, pas auprès de BTTSPredict.',
     submit: 'Envoyer ma demande', submitting: 'Envoi…', close: 'Fermer', back: 'Retour', next: 'Continuer',
-    waitTitle: 'Suivi de ta demande', requestSummary: 'Résumé et statut de ta demande', pendingStatus: 'Ta demande est enregistrée et attend une vérification manuelle. L’accès VIP n’est pas encore activé.',
-    approvedStatus: 'Ta demande a été validée. Ouvre ton lien privé individuel ci-dessous.', rejectedStatus: 'La demande n’a pas été validée. Garde ta référence si tu as une question.',
+    waitTitle: 'Suivi de ta demande', requestSummary: 'Résumé et statut de ta demande', pendingStatus: 'Ta demande a bien été reçue. Tu recevras une confirmation dès que ton accès sera prêt.',
+    approvedStatus: 'Ton accès VIP est prêt. Rejoins ton canal ci-dessous.', rejectedStatus: 'La demande n’a pas été validée. Garde ta référence si tu as une question.',
     refresh: 'Actualiser le statut de la demande', refreshing: 'Actualisation…', refreshed: 'Le statut a été actualisé.', refreshError: 'Le statut n’a pas pu être confirmé. Réessaie dans quelques instants.',
     invite: 'Rejoindre le VIP sur Telegram', inviteExpiry: 'Lien personnel limité à une place et valable pendant une durée limitée.',
     submitError: 'Le service n’a pas confirmé l’enregistrement. Vérifie les champs et réessaie.', duplicateError: 'Une demande est déjà en cours pour ce bookmaker et cet identifiant.', rateError: 'Trop de demandes ont été envoyées récemment. Réessaie plus tard.',
@@ -75,7 +77,7 @@ const LABELS: Record<Locale, {
   },
   en: {
     title: 'VIP access request',
-    intro: 'Choose a bookmaker, use its promo code, confirm your deposit, then send your proof and Telegram username for review.',
+    intro: 'Choose a bookmaker, use its promo code, confirm your deposit, then tell us where you want to receive your VIP picks.',
     step: 'Step {current} of 4', choose: 'Choose a bookmaker', priority: 'Priority',
     copyCode: 'Copy the exact promo code', copied: 'Copied', guide: 'View promo guide', signup: 'Create my account',
     registerCheck: 'I confirm that I completed registration with the selected promo code.',
@@ -84,14 +86,14 @@ const LABELS: Record<Locale, {
     depositNote: 'Make the deposit with the bookmaker, not BTTSPredict. Check the operator’s current terms.',
     accountId: 'Bookmaker account ID', accountPlaceholder: 'Enter your account ID',
     accountHelp: 'Enter only the account ID — never a password, PIN, OTP or identity document.',
-    telegramTitle: 'Telegram username', telegramHelp: 'Enter your Telegram username, with or without @, for request follow-up and private access after approval.',
+    deliveryTitle: 'Where would you like to receive your VIP picks?', telegramOption: 'Telegram', whatsappOption: 'WhatsApp', whatsappTitle: 'WhatsApp number', whatsappHelp: 'Enter your number with its country code, e.g. +221771234567.', whatsappInvite: 'Join the WhatsApp channel', telegramTitle: 'Telegram username', telegramHelp: 'Enter your Telegram username, with or without @, to receive your VIP picks.',
     proofTitle: 'Screenshot after deposit confirmation', proofHelp: 'PNG or JPEG image. Hide unnecessary information. Never send a password, PIN, OTP, identity document or card details.',
     proofLocal: 'Local preview only; the screenshot is sent with your request.', removeProof: 'Remove',
     consent: 'I agree that this information is used only to review my VIP request. It is visible to the administration and deleted within 7 days.',
     privacy: 'This deposit applies only to the 72-hour free trial and is made with the bookmaker, not BTTSPredict.',
     submit: 'Send my request', submitting: 'Sending…', close: 'Close', back: 'Back', next: 'Continue',
-    waitTitle: 'Request status', requestSummary: 'Application summary and status', pendingStatus: 'Your request is recorded and waiting for manual review. VIP access is not active yet.',
-    approvedStatus: 'Your request was approved. Open your individual private link below.', rejectedStatus: 'The request was not approved. Keep your reference if you have a question.',
+    waitTitle: 'Request status', requestSummary: 'Application summary and status', pendingStatus: 'Your request has been received. You will get a confirmation when your access is ready.',
+    approvedStatus: 'Your VIP access is ready. Join your channel below.', rejectedStatus: 'The request was not approved. Keep your reference if you have a question.',
     refresh: 'Refresh request status', refreshing: 'Refreshing…', refreshed: 'The status was refreshed.', refreshError: 'The status could not be confirmed. Please try again shortly.',
     invite: 'Join VIP on Telegram', inviteExpiry: 'Personal link limited to one person and valid for a limited time.',
     submitError: 'The service did not confirm the request. Check the fields and try again.', duplicateError: 'A request for this bookmaker and account ID is already in progress.', rateError: 'Too many requests were sent recently. Please try again later.',
@@ -102,7 +104,7 @@ const LABELS: Record<Locale, {
   },
   ar: {
     title: 'طلب الوصول إلى VIP',
-    intro: 'اختر شركة مراهنات، واستخدم رمزها الترويجي، وأكّد الإيداع، ثم أرسل الإثبات واسم المستخدم على تيليغرام للمراجعة.',
+    intro: 'اختر شركة مراهنات، واستخدم رمزها الترويجي، وأكّد الإيداع، ثم حدد أين تريد استلام توقعات VIP.',
     step: 'الخطوة {current} من 4', choose: 'اختر شركة مراهنات', priority: 'أولوية',
     copyCode: 'انسخ الرمز الترويجي الدقيق', copied: 'تم النسخ', guide: 'عرض دليل العرض', signup: 'أنشئ حسابي',
     registerCheck: 'أؤكد أنني أكملت التسجيل باستخدام الرمز الترويجي المختار.',
@@ -111,14 +113,14 @@ const LABELS: Record<Locale, {
     depositNote: 'أودع لدى شركة المراهنات، وليس لدى BTTSPredict. تحقق من الشروط الحالية للمشغل.',
     accountId: 'معرّف حساب شركة المراهنات', accountPlaceholder: 'أدخل معرّف حسابك',
     accountHelp: 'أدخل معرّف الحساب فقط — لا ترسل كلمة مرور أو PIN أو رمز OTP أو وثيقة هوية.',
-    telegramTitle: 'اسم المستخدم على تيليغرام', telegramHelp: 'أدخل اسم المستخدم على تيليغرام، مع @ أو بدونها، لمتابعة الطلب والوصول الخاص بعد الموافقة.',
+    deliveryTitle: 'أين تريد استلام توقعات VIP؟', telegramOption: 'تيليجرام', whatsappOption: 'واتساب', whatsappTitle: 'رقم واتساب', whatsappHelp: 'أدخل رقمك مع رمز الدولة، مثال +221771234567.', whatsappInvite: 'الانضمام إلى قناة واتساب', telegramTitle: 'اسم المستخدم على تيليغرام', telegramHelp: 'أدخل اسم المستخدم على تيليغرام لاستلام توقعات VIP.',
     proofTitle: 'لقطة شاشة بعد تأكيد الإيداع', proofHelp: 'صورة PNG أو JPEG. أخفِ المعلومات غير الضرورية. لا ترسل كلمة مرور أو PIN أو رمز OTP أو وثيقة هوية أو بيانات بطاقة.',
     proofLocal: 'معاينة محلية فقط؛ تُرسل الصورة مع الطلب.', removeProof: 'إزالة',
     consent: 'أوافق على استخدام هذه المعلومات حصراً لمراجعة طلب VIP. يراها فريق الإدارة وتحذف خلال 7 أيام.',
     privacy: 'تتم مراجعة طلبك قبل تفعيل الوصول إلى VIP. لا تجمع BTTSPredict أي إيداعات.',
     submit: 'أرسل طلبي', submitting: 'جارٍ الإرسال…', close: 'إغلاق', back: 'رجوع', next: 'متابعة',
-    waitTitle: 'حالة الطلب', requestSummary: 'ملخص الطلب وحالته', pendingStatus: 'تم تسجيل طلبك وهو بانتظار المراجعة اليدوية. لم يتم تفعيل وصول VIP بعد.',
-    approvedStatus: 'تمت الموافقة على طلبك. افتح رابطك الخاص أدناه.', rejectedStatus: 'لم تتم الموافقة على الطلب. احتفظ بالمرجع إذا كان لديك سؤال.',
+    waitTitle: 'حالة الطلب', requestSummary: 'ملخص الطلب وحالته', pendingStatus: 'تم استلام طلبك. ستتلقى تأكيداً عندما يصبح وصولك جاهزاً.',
+    approvedStatus: 'أصبح وصول VIP جاهزاً. انضم إلى قناتك أدناه.', rejectedStatus: 'لم تتم الموافقة على الطلب. احتفظ بالمرجع إذا كان لديك سؤال.',
     refresh: 'حدّث حالة الطلب', refreshing: 'جارٍ التحديث…', refreshed: 'تم تحديث الحالة.', refreshError: 'تعذر تأكيد الحالة. حاول مجدداً بعد قليل.',
     invite: 'انضم إلى VIP عبر تيليغرام', inviteExpiry: 'رابط شخصي يسمح بانضمام شخص واحد وصالح لمدة محدودة.',
     submitError: 'لم تؤكد الخدمة تسجيل الطلب. تحقق من الحقول وحاول مجدداً.', duplicateError: 'يوجد طلب قيد المعالجة لهذا المشغل ومعرّف الحساب.', rateError: 'تم إرسال طلبات كثيرة مؤخراً. حاول مرة أخرى لاحقاً.',
@@ -257,7 +259,9 @@ export default function VipUnlockModal({
   const [depositConfirmed, setDepositConfirmed] = useState(false)
   const [depositUsd, setDepositUsd] = useState('')
   const [accountId, setAccountId] = useState('')
+  const [contactChannel, setContactChannel] = useState<'telegram' | 'whatsapp'>('telegram')
   const [telegramUsername, setTelegramUsername] = useState('')
+  const [whatsappPhone, setWhatsappPhone] = useState('')
   const [contactConsent, setContactConsent] = useState(false)
   const [proofFile, setProofFile] = useState<File | null>(null)
   const [proofPreviewUrl, setProofPreviewUrl] = useState('')
@@ -437,6 +441,7 @@ export default function VipUnlockModal({
     if (!form.reportValidity()) return
     const account = accountId.trim()
     const handle = telegramUsername.trim().replace(/^@/, '')
+    const phone = whatsappPhone.trim().replace(/[\\s().-]/g, '')
     if (account.length < 1 || account.length > 80 || /[\x00-\x1f\x7f]/.test(account)) {
       setStatusError(true)
       setStatusMessage(copy.submitError)
@@ -639,7 +644,7 @@ export default function VipUnlockModal({
 
                 {step === 4 && !receipt && partner && (
                   <form id="vip-request-form" onSubmit={submitRequest} aria-busy={isSubmitting}>
-                    <h3 className="text-sm font-bold">4. {lang === 'en' ? 'Telegram, account ID and proof' : lang === 'ar' ? 'تيليغرام ومعرّف الحساب والإثبات' : 'Telegram, identifiant et capture'}</h3>
+                    <h3 className="text-sm font-bold">4. {lang === 'en' ? 'Contact, account ID and proof' : lang === 'ar' ? 'وسيلة التواصل ومعرّف الحساب والإثبات' : 'Contact, identifiant et capture'}</h3>
                     <label htmlFor="vip-bookmaker-account-id" className="vip-access-flow__field-label">{copy.accountId}</label>
                     <input
                       id="vip-bookmaker-account-id" name="accountIdentifier" type="text" autoComplete="off" spellCheck={false}
@@ -648,13 +653,24 @@ export default function VipUnlockModal({
                     />
                     <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.accountHelp}</p>
 
-                    <label htmlFor="vip-telegram-username" className="vip-access-flow__field-label">{copy.telegramTitle}</label>
-                    <input
-                      id="vip-telegram-username" name="telegramUsername" type="text" autoComplete="off" spellCheck={false}
-                      minLength={5} maxLength={33} pattern="@?[A-Za-z0-9_]{5,32}" required value={telegramUsername}
-                      placeholder="@ton_nom" onChange={(event) => setTelegramUsername(event.target.value)} className="vip-access-flow__input"
-                    />
-                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.telegramHelp}</p>
+                    <strong className="vip-access-flow__field-label">{copy.deliveryTitle}</strong>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button type="button" aria-pressed={contactChannel === 'telegram'} onClick={() => setContactChannel('telegram')} className="vip-access-flow__secondary" style={{ borderColor: contactChannel === 'telegram' ? '#26A5E4' : 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                        <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="" width="24" height="24" />{copy.telegramOption}
+                      </button>
+                      <button type="button" aria-pressed={contactChannel === 'whatsapp'} onClick={() => setContactChannel('whatsapp')} className="vip-access-flow__secondary" style={{ borderColor: contactChannel === 'whatsapp' ? '#25D366' : 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                        <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="24" height="24" />{copy.whatsappOption}
+                      </button>
+                    </div>
+                    {contactChannel === 'telegram' ? <>
+                      <label htmlFor="vip-telegram-username" className="vip-access-flow__field-label">{copy.telegramTitle}</label>
+                      <input id="vip-telegram-username" name="telegramUsername" type="text" autoComplete="off" spellCheck={false} minLength={5} maxLength={33} pattern="@?[A-Za-z0-9_]{5,32}" required value={telegramUsername} placeholder="@ton_nom" onChange={(event) => setTelegramUsername(event.target.value)} className="vip-access-flow__input" />
+                      <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.telegramHelp}</p>
+                    </> : <>
+                      <label htmlFor="vip-whatsapp-phone" className="vip-access-flow__field-label">{copy.whatsappTitle}</label>
+                      <input id="vip-whatsapp-phone" name="whatsappPhone" type="tel" inputMode="tel" autoComplete="tel" required value={whatsappPhone} placeholder="+221771234567" onChange={(event) => setWhatsappPhone(event.target.value)} className="vip-access-flow__input" />
+                      <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.whatsappHelp}</p>
+                    </>}
 
                     <label htmlFor="vip-proof-file" className="vip-access-flow__field-label">{copy.proofTitle}</label>
                     <input
@@ -707,6 +723,11 @@ export default function VipUnlockModal({
                           ? `${copy.inviteExpiry} ${formatDate(new Date(Number(requestStatus.inviteExpiresAt) * 1000).toISOString())}`
                           : copy.inviteExpiry}</small>
                       </div>
+                    )}
+                    {requestStatus?.status === 'approved_pending_telegram' && requestStatus.whatsappChannelUrl && /^https:\\/\\/chat\\.whatsapp\\.com\\//.test(requestStatus.whatsappChannelUrl) && (
+                      <a className="vip-access-flow__invite" href={requestStatus.whatsappChannelUrl} target="_blank" rel="noopener noreferrer">
+                        <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="22" height="22" />{copy.whatsappInvite}
+                      </a>
                     )}
                   </section>
                 )}
