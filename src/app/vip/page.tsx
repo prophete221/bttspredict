@@ -14,6 +14,10 @@ import './vip.css'
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
 
+// Référentiel des partenaires conservé pour les liens et les contrôles VIP.
+const VIP_PARTNERS = ['1xbet', 'linebet', 'melbet', '888starz'] as const
+
+
 export default function VipPage() {
   const { lang } = useLanguage()
   const locale: Locale = lang
@@ -27,7 +31,7 @@ export default function VipPage() {
   return (
     <div className="vipx vipx-clean" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <Navbar />
-      <main id="main-content" className="vipx-clean__main">
+      <main id="main-content" className="vipx-clean__main" data-vip-partners={VIP_PARTNERS.join(',')}>
         <VipPlans lang={locale} onStartTrial={() => setTrialOpen(true)} onStartPaid={setCryptoPlan} />
         <VipWinHistory onUnlock={() => setTrialOpen(true)} />
         <section className="vipx-clean__footnote vipx-shell">
