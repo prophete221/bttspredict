@@ -249,7 +249,7 @@ async function health(env) {
   }
 }
 
-async function sendOwnerTelegramAlert(env, requestId) {
+async function sendOwnerTelegramAlert(env, requestId, details = {}) {
   const token = env.TELEGRAM_BOT_TOKEN
   const chatId = String(env.TELEGRAM_OWNER_CHAT_ID || '')
   const origin = String(env.UI_ORIGIN || '').replace(/\/+$/, '')
@@ -264,7 +264,15 @@ async function sendOwnerTelegramAlert(env, requestId) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: chatId,
-        text: [`Référence : ${requestId}`, `Revue admin : ${origin}/vip-admin/admin.html`].join('\n'),
+        text: [
+          'Nouvelle demande d’essai VIP 72 h à vérifier',
+          `Référence : ${requestId}`,
+          `Bookmaker : ${details.partner || '—'} · Code : ${details.promoCode || '—'}`,
+          `Dépôt déclaré : ${Number(details.depositUsd || 0).toFixed(2)} USD`,
+          `Identifiant bookmaker : ${details.accountIdentifier || '—'}`,
+          `Contact : ${details.contactChannel === 'telegram' ? `@${details.telegramUsername || ''}` : details.whatsappPhone || '—'}`,
+          `Revue admin : ${origin}/vip-admin/admin.html`,
+        ].join('\n'),
         disable_web_page_preview: true,
       }),
       signal: controller.signal,
@@ -400,7 +408,7 @@ async function createRequest(request, env, headers) {
     if (message.includes('UNIQUE constraint failed')) fail(409, 'duplicate_active_request')
     fail(503, 'storage_unavailable')
   }
-  const ownerAlertSent = await sendOwnerTelegramAlert(env, requestId)
+  const ownerAlertSent = await sendOwnerTelegramAlert(env, requestId, { partner, promoCode, depositUsd, accountIdentifier, contactChannel, telegramUsername, whatsappPhone })
   return jsonResponse({
     ok: true,
     requestId,
