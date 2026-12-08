@@ -498,3 +498,11 @@ les pertes d'historique se retirent via le mécanisme officiel `history-exclusio
 - Le preview Vercel reste limité par api-deployments-free-per-day; ce quota ne bloque pas le déploiement de production GitHub Actions vers LWS.
 
 - Correctif de séquence ajouté après le merge : l'activation 503 et son contrôle sont maintenant placés avant la purge FTP des anciens assets. Le déploiement code-only courant ignore la purge, donc son ancien ordre d'étapes ne supprime aucun asset avant la maintenance.
+
+
+## Déploiement sans interruption (2026-12-08)
+- Les déploiements ordinaires ne doivent jamais activer `.maintenance.flag` ni répondre 503 pendant le transfert FTP.
+- Le transfert différentiel publie les dépendances non-HTML avant les shells HTML; les anciens fichiers restent disponibles pendant la transition.
+- Le nettoyage des fichiers obsolètes/orphelins intervient uniquement après les vérifications live des routes et du sitemap.
+- Avant l'upload, le workflow sauvegarde les pages HTML modifiées et prépare un plan FTP de restauration; les nouvelles pages HTML sont retirées en cas de rollback. Robots.txt, sitemap.xml et l'ancien .htaccess sont également restaurés en cas d'échec du transfert ou des contrôles live.
+- La maintenance n'est pas un mécanisme de déploiement normal. Toute intervention exceptionnelle doit préserver autant que possible la version publique précédente.

@@ -593,29 +593,207 @@ jobs:
           }
           JS
 
-      - name: Enable temporary maintenance page before FTP prune and code upload
-        id: maintenance-enable
-        if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'vip') }}
-        timeout-minutes: 3
+      - name: Back up live HTML and prepare exact rollback commands
+        id: rollback-backup
+        timeout-minutes: 20
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          PREVIOUS_COMMIT: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p out/predeploy-backups
+          PREVIOUS_COMMIT="${PREVIOUS_COMMIT:-}"
+          if [ -z "$PREVIOUS_COMMIT" ] || ! git cat-file -e "$PREVIOUS_COMMIT:public/.htaccess" 2>/dev/null; then
+            PREVIOUS_COMMIT="$(git rev-parse HEAD^)"
+          fi
+          git show "$PREVIOUS_COMMIT:public/.htaccess" > out/predeploy-backups/.htaccess
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs'
+          import path from 'node:path'
+          const plan = JSON.parse(fs.readFileSync('out/deploy-upload-plan.json', 'utf8'))
+          const stats = JSON.parse(fs.readFileSync('out/deploy-diff-stats.json', 'utf8'))
+          const previous = JSON.parse(fs.readFileSync('out/deploy-manifest.prev.json', 'utf8')).files
+          const changedHtml = (stats.changedPaths || []).filter(p => /\.html$/i.test(p) && Object.hasOwn(previous, p))
+          const newHtml = [...(stats.newPaths || []), ...(stats.missingOnRemote || [])].filter(p => /\.html$/i.test(p))
+          const valid = p => typeof p === 'string' && !p.startsWith('/') && !p.includes('..') && !/[\r\n'";]/.test(p)
+          for (const p of [...changedHtml, ...newHtml]) if (!valid(p)) throw new Error('Chemin HTML invalide pour rollback: '+p)
+          const backup = ['set cmd:fail-exit yes','set net:timeout 60','set net:max-retries 3']
+          for (const p of changedHtml) {
+            fs.mkdirSync(path.dirname('out/predeploy-backups/'+p), {recursive:true})
+            backup.push(`get '${p}' -o 'out/predeploy-backups/${p}'`)
+          }
+          const restore = ['set cmd:fail-exit yes','set net:timeout 60','set net:max-retries 3']
+          for (const p of newHtml) restore.push(`rm -f './${p}'`)
+          for (const p of changedHtml) restore.push(`put 'out/predeploy-backups/${p}' -o './${p}'`)
+          restore.push("put 'out/predeploy-backups/robots.txt' -o './robots.txt'")
+          restore.push("put 'out/predeploy-backups/sitemap.xml' -o './sitemap.xml'")
+          restore.push("put 'out/predeploy-backups/.htaccess' -o './.htaccess'")
+          fs.writeFileSync('out/rollback-backup-commands.lftp', backup.join('\n')+'\n')
+          fs.writeFileSync('out/rollback-restore-commands.lftp', restore.join('\n')+'\n')
+          fs.writeFileSync('out/rollback-plan.json', JSON.stringify({changedHtml,newHtml},null,2)+'\n')
+          console.log(`Rollback prêt: ${changedHtml.length} page(s) HTML sauvegardée(s), ${newHtml.length} nouvelle(s) page(s) à retirer en cas d'échec.`)
+          JS
+          if [ -s out/rollback-backup-commands.lftp ]; then
+            if grep -q "^get " out/rollback-backup-commands.lftp; then
+              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "source out/rollback-backup-commands.lftp; bye"
+            fi
+          fi
+          test -s out/predeploy-backups/.htaccess
+          test -s out/predeploy-backups/robots.txt
+          test -s out/predeploy-backups/sitemap.xml
+
+      - name: Deploy to bttspredict.com via FTP (validated allowlist, no delete)
+        id: ftp-upload
+        timeout-minutes: 180
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          CODE_ONLY_MODE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
+        run: |
+          set -euo pipefail
+          if [ "$CODE_ONLY_MODE" = "true" ]; then
+            echo "Manifeste distant laissé intact en mode code-only; les données exclues ne sont pas déclarées synchronisées."
+          fi
+          echo "Envoi différentiel par commandes put exactes (une par fichier), depuis le manifeste distant complet; aucune suppression générale."
+          set +e
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "source out/deploy-upload-commands.lftp" "ftp://${FTP_SERVER}" 2>&1 | tee out/deploy-transfer.log
+          FTP_EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          node scripts/prepare-ftp-upload-allowlist.mjs report \
+            --plan=out/deploy-upload-plan.json \
+            --log=out/deploy-transfer.log \
+            --ftp-exit-code="$FTP_EXIT_CODE" \
+            --output=out/deploy-transfer-report.json
+          if [ "$FTP_EXIT_CODE" -ne 0 ]; then
+            echo "::error::Transfert FTP par allowlist en échec (code $FTP_EXIT_CODE)."
+            exit "$FTP_EXIT_CODE"
+          fi
+
+      - name: Roll back HTML and routing files after an incomplete FTP transfer
+        if: ${{ always() && steps.rollback-backup.outcome == 'success' && steps.ftp-upload.outcome == 'failure' }}
+        timeout-minutes: 15
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ ! -s out/maintenance.html ] || [ ! -s out/.htaccess ]; then
-            echo "::error::Page de maintenance ou .htaccess absent; arrêt avant l'upload."
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "source out/rollback-restore-commands.lftp; bye"
+          node scripts/verify-maintenance-live.mjs --expect=200
+          echo "::notice::Les pages HTML et fichiers de routage précédents ont été restaurés après l'échec FTP."
+
+      - name: Deploy .htaccess by direct STOR (no remote deletion)
+        id: ftp-htaccess
+        if: ${{ success() && steps.ftp-upload.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; put out/.htaccess -o ./.htaccess; bye"; then
+            echo "✓ .htaccess remplacé par STOR direct; aucun fichier distant supprimé"
+          else
+            echo "::error::Échec du STOR direct .htaccess; aucun fichier distant supprimé."
             exit 1
           fi
-          printf 'BTTSPredict deployment maintenance\n' > out/.maintenance.flag
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; set cmd:fail-exit yes; put out/maintenance.html -o maintenance.html; put out/.htaccess -o .htaccess; put out/.maintenance.flag -o .maintenance.flag; bye"
-          echo "enabled=true" >> "$GITHUB_OUTPUT"
-          echo "Page de maintenance HTTP 503 activée; le site sera rouvert uniquement après les vérifications live."
- 
-      - name: Verify maintenance page returns HTTP 503
-        if: ${{ success() && steps.maintenance-enable.outcome == 'success' }}
+
+      - name: Verify site is live before route and sitemap checks
+        if: ${{ success() && steps.ftp-htaccess.outcome == 'success' }}
         timeout-minutes: 2
-        run: node scripts/verify-maintenance-live.mjs --expect=503
+        run: node scripts/verify-maintenance-live.mjs --expect=200
+
+      - name: Verify the Arabic promo allowlist after upload
+        id: ar-route-check
+        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
+        timeout-minutes: 7
+        run: node scripts/verify-arabic-promo-allowlist-live.mjs --report=out/ar-promo-allowlist-live-check.json
+
+      - name: Verify canonical host and trailing-slash redirects
+        id: canonical-redirect-check
+        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
+        timeout-minutes: 3
+        run: node scripts/verify-live-canonical-redirects.mjs --report=out/canonical-redirect-check.json
+
+      - name: Verify published sitemap URLs and hreflang
+        id: live-sitemap-check
+        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
+        timeout-minutes: 3
+        run: node --experimental-strip-types scripts/verify-live-sitemap.mjs --report=out/live-sitemap-check.json
+
+      - name: Confirm exact AR candidate presence after route check
+        id: ar-presence
+        if: ${{ false }}
+        timeout-minutes: 15
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          DEPLOY_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          node scripts/prepare-ar-match-popup-cleanup.mjs presence-commands --plan=out/ar-match-popup-cleanup-plan.json --commands=out/ar-match-presence-check.lftp
+          : > out/ar-match-presence-check.log
+          set +e
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit no; source out/ar-match-presence-check.lftp; bye" "ftp://${FTP_SERVER}" 2>&1 | tee out/ar-match-presence-check.log
+          FTP_EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          echo "FTP SIZE query exit=$FTP_EXIT_CODE; all candidate replies must be parsed exactly before any deletion."
+          node scripts/prepare-ar-match-popup-cleanup.mjs confirm-presence --plan=out/ar-match-popup-cleanup-plan.json --log=out/ar-match-presence-check.log --commands=out/ar-match-popup-cleanup.lftp --route-report=out/ar-match-live-check-before-cleanup.json --ftp-exit-code="$FTP_EXIT_CODE"
+          node scripts/assert-ar-match-popup-deploy.mjs --plan=out/ar-match-popup-cleanup-plan.json --diff-stats=out/deploy-diff-stats.json
+
+      - name: Remove exact AR static Match files after the popup is live
+        id: ftp-ar-cleanup
+        if: ${{ false }}
+        timeout-minutes: 15
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs'
+          const p = JSON.parse(fs.readFileSync('out/ar-match-popup-cleanup-plan.json', 'utf8'))
+          const route = p.routeVerification
+          if (p.presenceVerified !== true || p.presenceFtpExitCode !== 0 || p.presenceFtpNoopVerified !== true ||
+              route?.verified !== true || route.base !== 'https://bttspredict.com' || route.routeCount !== 36 || route.passedCount !== 36 || route.failedCount !== 0 ||
+              !Array.isArray(route.results) || route.results.length !== 36 || !Array.isArray(p.candidates) || !Array.isArray(p.deletions) ||
+              p.candidateCount !== p.candidates.length || p.presenceSizeCheckCount !== p.candidateCount ||
+              p.deletions.length !== p.deletionCount || p.deletionCount !== p.presentCandidateCount ||
+              p.presenceNoOpVerified !== (p.candidateCount === 0 && p.deletionCount === 0) ||
+              p.deletions.some(d => !/^ar\/match\//.test(d.path) || !p.candidates.some(c => c.path === d.path))) process.exit(1)
+          console.log('Removing exactly', p.deletionCount, 'AR files confirmed present across', p.routeCount, 'known slugs')
+          JS
+          if [ ! -s out/ar-match-popup-cleanup.lftp ]; then
+            echo "Aucun chemin candidat confirmé présent; aucune suppression exécutée."
+          else
+            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit yes; source out/ar-match-popup-cleanup.lftp; bye" "ftp://${FTP_SERVER}"
+          fi
+
+      - name: Verify exact AR static cleanup and recheck all legacy URLs
+        if: ${{ false }}
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          node scripts/prepare-ar-match-popup-cleanup.mjs post-cleanup-commands --plan=out/ar-match-popup-cleanup-plan.json --commands=out/ar-match-post-cleanup-check.lftp
+          : > out/ar-match-post-cleanup-check.log
+          if [ -s out/ar-match-post-cleanup-check.lftp ]; then
+            set +e
+            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit no; source out/ar-match-post-cleanup-check.lftp; bye" "ftp://${FTP_SERVER}" 2>&1 | tee out/ar-match-post-cleanup-check.log
+            FTP_EXIT_CODE=${PIPESTATUS[0]}
+            set -e
+            echo "Post-cleanup FTP SIZE query exit=$FTP_EXIT_CODE; verifying every deleted candidate."
+          fi
+          node scripts/prepare-ar-match-popup-cleanup.mjs verify-absent --plan=out/ar-match-popup-cleanup-plan.json --log=out/ar-match-post-cleanup-check.log
+          node scripts/verify-ar-match-popup-live.mjs --report=out/ar-match-live-check-after-cleanup.json
 
       - name: Prune obsolete remote assets and expired match pages (LWS file-count quota)
         if: ${{ !((github.event_name == 'push' && (contains(github.event.head_commit.message || '', '[skip-prune-once]') || contains(github.event.head_commit.message || '', '[code-only]'))) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code')) }}
@@ -758,121 +936,8 @@ jobs:
             echo "Purge : aucun fichier obsolète à supprimer — web root déjà propre."
           fi
 
-      - name: Deploy to bttspredict.com via FTP (validated allowlist, no delete)
-        id: ftp-upload
-        timeout-minutes: 180
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          CODE_ONLY_MODE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
-        run: |
-          set -euo pipefail
-          if [ "$CODE_ONLY_MODE" = "true" ]; then
-            echo "Manifeste distant laissé intact en mode code-only; les données exclues ne sont pas déclarées synchronisées."
-          fi
-          echo "Envoi différentiel par commandes put exactes (une par fichier), depuis le manifeste distant complet; aucune suppression générale."
-          set +e
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "source out/deploy-upload-commands.lftp" "ftp://${FTP_SERVER}" 2>&1 | tee out/deploy-transfer.log
-          FTP_EXIT_CODE=${PIPESTATUS[0]}
-          set -e
-          node scripts/prepare-ftp-upload-allowlist.mjs report \
-            --plan=out/deploy-upload-plan.json \
-            --log=out/deploy-transfer.log \
-            --ftp-exit-code="$FTP_EXIT_CODE" \
-            --output=out/deploy-transfer-report.json
-          if [ "$FTP_EXIT_CODE" -ne 0 ]; then
-            echo "::error::Transfert FTP par allowlist en échec (code $FTP_EXIT_CODE)."
-            exit "$FTP_EXIT_CODE"
-          fi
-
-      - name: Restore protected root files if FTP transfer did not complete
-        if: ${{ always() && steps.ftp-preflight.outcome == 'success' && steps.ftp-upload.outcome != 'success' && steps.ftp-upload.outcome != 'skipped' }}
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit yes; put out/predeploy-backups/robots.txt -o robots.txt; put out/predeploy-backups/sitemap.xml -o sitemap.xml; bye" "ftp://${FTP_SERVER}"
-
-      - name: Deploy .htaccess by direct STOR (no remote deletion)
-        id: ftp-htaccess
-        if: ${{ success() && steps.ftp-upload.outcome == 'success' }}
-        timeout-minutes: 5
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          if lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; put out/.htaccess -o ./.htaccess; bye"; then
-            echo "✓ .htaccess remplacé par STOR direct; aucun fichier distant supprimé"
-          else
-            echo "::error::Échec du STOR direct .htaccess; aucun fichier distant supprimé."
-            exit 1
-          fi
-
-      - name: Disable maintenance mode to run live verification
-        id: maintenance-disable
-        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
-        timeout-minutes: 3
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; set cmd:fail-exit yes; rm -f .maintenance.flag; bye"
-          echo "Maintenance retirée temporairement pour vérifier les routes et le sitemap en conditions réelles."
-
-      - name: Verify site is live before route and sitemap checks
-        if: ${{ success() && steps.maintenance-disable.outcome == 'success' }}
-        timeout-minutes: 2
-        run: node scripts/verify-maintenance-live.mjs --expect=200
-
-      - name: Verify the Arabic promo allowlist after upload
-        id: ar-route-check
-        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
-        timeout-minutes: 7
-        run: node scripts/verify-arabic-promo-allowlist-live.mjs --report=out/ar-promo-allowlist-live-check.json
-
-      - name: Verify canonical host and trailing-slash redirects
-        id: canonical-redirect-check
-        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
-        timeout-minutes: 3
-        run: node scripts/verify-live-canonical-redirects.mjs --report=out/canonical-redirect-check.json
-
-      - name: Verify published sitemap URLs and hreflang
-        id: live-sitemap-check
-        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
-        timeout-minutes: 3
-        run: node --experimental-strip-types scripts/verify-live-sitemap.mjs --report=out/live-sitemap-check.json
-
-      - name: Confirm exact AR candidate presence after route check
-        id: ar-presence
-        if: ${{ false }}
-        timeout-minutes: 15
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          DEPLOY_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-        run: |
-          set -euo pipefail
-          node scripts/prepare-ar-match-popup-cleanup.mjs presence-commands --plan=out/ar-match-popup-cleanup-plan.json --commands=out/ar-match-presence-check.lftp
-          : > out/ar-match-presence-check.log
-          set +e
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit no; source out/ar-match-presence-check.lftp; bye" "ftp://${FTP_SERVER}" 2>&1 | tee out/ar-match-presence-check.log
-          FTP_EXIT_CODE=${PIPESTATUS[0]}
-          set -e
-          echo "FTP SIZE query exit=$FTP_EXIT_CODE; all candidate replies must be parsed exactly before any deletion."
-          node scripts/prepare-ar-match-popup-cleanup.mjs confirm-presence --plan=out/ar-match-popup-cleanup-plan.json --log=out/ar-match-presence-check.log --commands=out/ar-match-popup-cleanup.lftp --route-report=out/ar-match-live-check-before-cleanup.json --ftp-exit-code="$FTP_EXIT_CODE"
-          node scripts/assert-ar-match-popup-deploy.mjs --plan=out/ar-match-popup-cleanup-plan.json --diff-stats=out/deploy-diff-stats.json
-
-      - name: Remove exact AR static Match files after the popup is live
-        id: ftp-ar-cleanup
-        if: ${{ false }}
+      - name: Roll back HTML and routing files after failed live verification
+        if: ${{ failure() && steps.ftp-upload.outcome == 'success' && steps.rollback-backup.outcome == 'success' }}
         timeout-minutes: 15
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -880,57 +945,9 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           set -euo pipefail
-          node --input-type=module - <<'JS'
-          import fs from 'node:fs'
-          const p = JSON.parse(fs.readFileSync('out/ar-match-popup-cleanup-plan.json', 'utf8'))
-          const route = p.routeVerification
-          if (p.presenceVerified !== true || p.presenceFtpExitCode !== 0 || p.presenceFtpNoopVerified !== true ||
-              route?.verified !== true || route.base !== 'https://bttspredict.com' || route.routeCount !== 36 || route.passedCount !== 36 || route.failedCount !== 0 ||
-              !Array.isArray(route.results) || route.results.length !== 36 || !Array.isArray(p.candidates) || !Array.isArray(p.deletions) ||
-              p.candidateCount !== p.candidates.length || p.presenceSizeCheckCount !== p.candidateCount ||
-              p.deletions.length !== p.deletionCount || p.deletionCount !== p.presentCandidateCount ||
-              p.presenceNoOpVerified !== (p.candidateCount === 0 && p.deletionCount === 0) ||
-              p.deletions.some(d => !/^ar\/match\//.test(d.path) || !p.candidates.some(c => c.path === d.path))) process.exit(1)
-          console.log('Removing exactly', p.deletionCount, 'AR files confirmed present across', p.routeCount, 'known slugs')
-          JS
-          if [ ! -s out/ar-match-popup-cleanup.lftp ]; then
-            echo "Aucun chemin candidat confirmé présent; aucune suppression exécutée."
-          else
-            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit yes; source out/ar-match-popup-cleanup.lftp; bye" "ftp://${FTP_SERVER}"
-          fi
-
-      - name: Verify exact AR static cleanup and recheck all legacy URLs
-        if: ${{ false }}
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          node scripts/prepare-ar-match-popup-cleanup.mjs post-cleanup-commands --plan=out/ar-match-popup-cleanup-plan.json --commands=out/ar-match-post-cleanup-check.lftp
-          : > out/ar-match-post-cleanup-check.log
-          if [ -s out/ar-match-post-cleanup-check.lftp ]; then
-            set +e
-            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit no; source out/ar-match-post-cleanup-check.lftp; bye" "ftp://${FTP_SERVER}" 2>&1 | tee out/ar-match-post-cleanup-check.log
-            FTP_EXIT_CODE=${PIPESTATUS[0]}
-            set -e
-            echo "Post-cleanup FTP SIZE query exit=$FTP_EXIT_CODE; verifying every deleted candidate."
-          fi
-          node scripts/prepare-ar-match-popup-cleanup.mjs verify-absent --plan=out/ar-match-popup-cleanup-plan.json --log=out/ar-match-post-cleanup-check.log
-          node scripts/verify-ar-match-popup-live.mjs --report=out/ar-match-live-check-after-cleanup.json
-
-      - name: Re-enable maintenance if any live verification fails
-        if: ${{ failure() && steps.maintenance-disable.outcome != 'skipped' }}
-        timeout-minutes: 3
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          printf 'BTTSPredict deployment verification failed\n' > out/.maintenance.flag
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; set cmd:fail-exit yes; put out/.maintenance.flag -o .maintenance.flag; bye"
-          echo "::error::Une vérification live a échoué; la page 503 est réactivée pour protéger les visiteurs."
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "source out/rollback-restore-commands.lftp; bye"
+          node scripts/verify-maintenance-live.mjs --expect=200
+          echo "::notice::La vérification live a échoué; l'ancienne version HTML et le routage précédent ont été restaurés sans maintenance 503."
 
       - name: Upload deploy evidence (full manifest base + Match-only inventory + diff)
         if: always()

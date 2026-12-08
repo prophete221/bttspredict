@@ -114,7 +114,7 @@ describe('deployment safety gates', () => {
 
   it('uses the historical plain FTP host for preflight and restoration', () => {
     expect(deploy).toContain('lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "source scripts/ftp-safe-preflight.lftp" "ftp://${FTP_SERVER}"')
-    expect(deploy).toContain('lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit yes; put out/predeploy-backups/robots.txt -o robots.txt; put out/predeploy-backups/sitemap.xml -o sitemap.xml; bye" "ftp://${FTP_SERVER}"')
+    expect(deploy).toContain('lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "source out/rollback-restore-commands.lftp; bye"')
     expect(deploy).not.toContain('"ftp://${FTP_SERVER}" -f scripts/ftp-safe-preflight.lftp')
     expect(deploy).not.toContain('"ftp://${FTP_SERVER}" -e')
     expect(preflight).not.toContain('set ftp:ssl-force true')
@@ -258,11 +258,14 @@ describe('deployment safety gates', () => {
     expect(statePlanner).toContain('`--previous=${previousSitemapPath}`')
     expect(statePlanner).toContain('`--output=${path.join(outDir, \'sitemap.xml\')}`')
     expect(statePlanner).toContain('`--report=${path.join(outDir, \'sitemap-match-filter.json\')}`')
-    expect(deploy).toContain('Restore protected root files if FTP transfer did not complete')
-    expect(deploy).toContain('steps.ftp-upload.outcome != \'success\'')
-    expect(deploy).toContain('put out/predeploy-backups/robots.txt -o robots.txt')
-    expect(deploy).toContain('put out/predeploy-backups/sitemap.xml -o sitemap.xml')
-    expect(deploy).toContain('set ssl:verify no; set net:timeout 60; set net:max-retries 2; set cmd:fail-exit yes; put out/predeploy-backups/robots.txt')
+    expect(deploy).toContain('Back up live HTML and prepare exact rollback commands')
+    expect(deploy).toContain('Roll back HTML and routing files after an incomplete FTP transfer')
+    expect(deploy).toContain('steps.ftp-upload.outcome == \'failure\'')
+    expect(deploy).toContain('Roll back HTML and routing files after failed live verification')
+    expect(deploy).toContain("restore.push(\"put 'out/predeploy-backups/robots.txt' -o './robots.txt'\")")
+    expect(deploy).toContain("restore.push(\"put 'out/predeploy-backups/sitemap.xml' -o './sitemap.xml'\")")
+    expect(deploy).toContain("restore.push(\"put 'out/predeploy-backups/.htaccess' -o './.htaccess'\")")
+    expect(deploy).toContain('out/rollback-restore-commands.lftp')
     const configOnly = workflow.split('\n  deploy-routing-config-only:\n')[1]?.split('\n  deploy:\n')[0] ?? ''
     expect(configOnly).toContain("contains(github.event.head_commit.message || '', '[routing-config-only]')")
     expect(configOnly).toContain('verify-arabic-promo-allowlist-live.mjs')
