@@ -3,8 +3,8 @@ import siteEntity from '@/lib/site-structured-data'
 
 describe('identité structurée BTTSPredict', () => {
   it('publie une entité Organization reliée au WebSite sans revendication non vérifiée', () => {
-    const organization = siteEntity['@graph'].find(node => node['@type'] === 'Organization')
-    const website = siteEntity['@graph'].find(node => node['@type'] === 'WebSite')
+    const organization = siteEntity['@graph'][0]
+    const website = siteEntity['@graph'][1]
     expect(organization).toMatchObject({
       '@id': 'https://bttspredict.com/#organization',
       name: 'BTTSPredict',
