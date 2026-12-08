@@ -690,7 +690,7 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
     const maxProb = observedRates.length ? Math.max(...observedRates) : null
     if (maxProb === null || maxProb < 0.40) {
       rejected++
-      rejectionReasons.push(\`ABSTENTION: \${m.home} vs \${m.away} - aucun taux empirique exploitable ou signal inférieur à 40% (BTTS \${bttsProbRaw === null ? 'indisponible' : (bttsProbRaw*100).toFixed(1)+'%'}; Over 2.5 \${over25ProbRaw === null ? 'indisponible' : (over25ProbRaw*100).toFixed(1)+'%'})\`)
+      rejectionReasons.push(`ABSTENTION: ${m.home} vs ${m.away} - aucun taux empirique exploitable ou signal inférieur à 40% (BTTS ${bttsProbRaw === null ? 'indisponible' : (bttsProbRaw * 100).toFixed(1) + '%'}; Over 2.5 ${over25ProbRaw === null ? 'indisponible' : (over25ProbRaw * 100).toFixed(1) + '%'})`)
       continue
     }
 
