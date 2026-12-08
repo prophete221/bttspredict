@@ -67,3 +67,10 @@ P2 — autorité et mentions externes :
 - Toutes les pages clés ont un statut HTTP correct, canonical/hreflang corrects, liens internes valides et données structurées testées.
 - Les fichiers IA sont cohérents avec les pages réelles et datés.
 - Tests automatisés bloquent toute régression de rendu ou de flux de données.
+
+
+## Preuve complémentaire issue du dépôt (8 décembre 2026)
+- Le fichier `public/predictions.json` du commit main contrôlé porte `date: 2026-12-08`, contient 40 lignes dans `free` + `predictions`, et ses deux premiers enregistrements pour Barcelona vs Manchester City portent respectivement un pick BTTS « Oui » (0,75) et Over 2.5 « Oui » (0,78), avec `ai_source: gemini-stats-v1` et `ai_response_status: pick`.
+- Le crawler de la route BTTS anglaise rapportait pourtant 0 match et aucun détail de rencontre. Le problème n'est donc pas simplement « aucune sélection BTTS disponible » pour la date de ce contrôle : il existe une divergence entre le flux JSON et le contenu HTML extrait de la route.
+- Le composant `BttsTodayDashboard` utilise `buildBttsTodayDashboardData` depuis `src/lib/btts-today-dashboard-data.ts`; la page route charge ce composant via `next/dynamic`. La route Over 2.5 utilise `FreePredictions`, qui importe `public/predictions.json` directement comme graine de build et ajoute ensuite un rafraîchissement client. Cette différence d'implémentation est une piste très forte.
+- Il faut comparer la fonction `getGeminiPicks`, les filtres de date/heure Dakar et les données injectées au build dans les deux composants; tester le HTML réellement produit dans `out/en/btts/predictions/today/index.html`. Ne pas modifier les règles de validation des picks pour simplement gonfler le nombre de résultats.
