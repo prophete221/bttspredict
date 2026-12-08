@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-07T22:09:42.891Z",
+  "generatedAt": "2026-12-08T06:12:41.488Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,13 +15,13 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 887,
-    "won": 672,
-    "lost": 215,
-    "pending": 93,
+    "total": 889,
+    "won": 673,
+    "lost": 216,
+    "pending": 101,
     "unverifiable": 412,
-    "archivedTotal": 1392,
-    "rate": 75.8,
+    "archivedTotal": 1402,
+    "rate": 75.7,
     "gold": {
       "total": 710,
       "won": 541,
@@ -29,23 +29,23 @@
       "rate": 76.2
     },
     "standard": {
-      "total": 177,
-      "won": 131,
-      "lost": 46,
-      "rate": 74
+      "total": 179,
+      "won": 132,
+      "lost": 47,
+      "rate": 73.7
     },
     "byType": {
       "btts": {
-        "total": 650,
-        "won": 496,
+        "total": 651,
+        "won": 497,
         "lost": 154,
         "rate": 76.3
       },
       "over25": {
-        "total": 237,
+        "total": 238,
         "won": 176,
-        "lost": 61,
-        "rate": 74.3
+        "lost": 62,
+        "rate": 73.9
       }
     },
     "trend14": [
@@ -142,19 +142,44 @@
       },
       {
         "date": "2026-12-07",
-        "total": 12,
-        "won": 8,
-        "lost": 4,
-        "rate": 66.7
+        "total": 14,
+        "won": 9,
+        "lost": 5,
+        "rate": 64.3
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-07",
-      "days": 109
+      "to": "2026-12-08",
+      "days": 110
     }
   },
   "history": [
+    {
+      "date": "2026-12-07",
+      "match": "Alverca vs Moreirense",
+      "league": "Liga Portugal",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.62,
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-08T06:08:23.387Z",
+      "source": "ESPN public"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "Alverca vs Moreirense",
+      "league": "Liga Portugal",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.58,
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-08T06:08:23.387Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
     {
       "date": "2026-12-07",
       "match": "Burgos vs Cádiz",

@@ -50037,7 +50037,9 @@
       "prediction": "Oui",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-08T06:08:23.387Z"
     },
     {
       "id": "alverca-vs-moreiren-2026-12-07",
@@ -50233,7 +50235,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-08T06:08:23.387Z"
     },
     {
       "id": "blackbur-vs-norwichc-2026-12-08",
