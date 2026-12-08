@@ -66,3 +66,5 @@ export function buildDateParams(startOffset, dayCount, baseDate = new Date()) {
 export function shouldExtendPublicHorizon(primaryFixtureCount, privateMode = false) {
   return privateMode !== true && primaryFixtureCount === 0
 }
+
+// Keep the public fixture horizon explicit: every deployment must refresh this feed on full runs.
