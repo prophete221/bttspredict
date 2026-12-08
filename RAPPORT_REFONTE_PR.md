@@ -201,5 +201,53 @@ Dans `docs/project/reports/preuves-refonte-2026-12-08/` :
 - `vip-checkout-commande.png` — vue commande complète (mock local).
 - `historique-mobile.png` — onglet HISTORIQUE actif, taux réels (75,7 % global, 889 résultats).
 
+## 10. Lot 2 — raccordements réels demandés par l'audit du commit `5a429b7` (2026-12-08)
+
+L'audit indépendant du commit `5a429b7` a confirmé : composants (`CryptoLogos.tsx`, `VipEmblem.tsx`) créés mais **jamais importés** par les écrans réels, caractères Unicode de substitution toujours rendus (₮, « TRX », ₿, ◎, Ð), couronne générique toujours dans la navigation, export mort `StickyVipBandeau` pointant vers un fichier supprimé (le commit ne **buildait même pas** : `module-not-found` sur `index.ts:28`), et 11 tests CI en échec (run #2050, 6 `crypto-logos.test.ts` + 5 `vip-emblem.test.ts`). Ces défauts ont été corrigés dans le commit **`b4179dc`** — même branche, même PR #165, toujours en brouillon, jamais fusionnée ni déployée.
+
+### 10.1 Défauts confirmés → raccordements réels effectués
+| Défaut confirmé par l'audit | État réel vérifié après `b4179dc` |
+|---|---|
+| `VipPlans.tsx` utilisait `/crypto-logos/*.svg` sans importer `CryptoLogos` (images supprimées du même commit → liens morts) | Import réel de `CryptoLogos` ; rangée `CryptoPaymentMarks` (5 `<CryptoLogo>` officiels) rendue **2 fois** (boutons Gold et Diamond+), alignée horizontalement à côté du texte ; 0 `<img …crypto>` restant |
+| `VipCryptoCheckout.tsx` gardait ₮/TRX/₿/◎/Ð | `CryptoLogo` rendu sur la sélection des 5 actifs **et** le récapitulatif (logo + montant exact) ; 0 caractère Unicode de substitution ; palette lavande du checkout |
+| `BottomNavigation.tsx` gardait `IconCrown` | `import VipEmblem` + `<VipEmblem size={22} />` sur l'onglet VIP ; couronne absente du codebase |
+| `Navbar.tsx` : emblème non intégré | Emblème rendu dans le switch d'icônes (drawer + liens desktop) et dans le CTA `fi-topbar__vip` ; emblème premium 64 px au héros VIP (`VipPlans`) |
+| `vip.css` gardait `.vip-crypto-mark` et l'or du checkout | Règles `.vip-crypto-mark*` et hex or (`#d7b75a`, `#282316`, `#3a2b16`) purgées ; `.vip-crypto-logo` à taille uniforme 24 px ; eyebrow du checkout dégagé du bouton fermer |
+| `index.ts` exportait `StickyVipBandeau` (fichier supprimé) | Export mort retiré ; le build production redevient possible |
+
+### 10.2 Correctif CSS du basculement d'emblème (défaut trouvé par la vérification locale)
+La couleur de l'onglet VIP mobile était écrasée par des règles `!important` plus spécifiques des anciens calques (`refonte-2026.css` → gris `#8493A6`, `football-intelligence.css` → `#91a8ae`/`#8DE7E0`, `identity-2026.css` → bleu volt à l'activation). `art-2026.css` chargé en dernier ne gagnait pas : spécificité 0-2-0 contre 0-3-0/0-4-0. Corrigé en `.bottomnav-shell .bottomnav-tab--vip` (0-3-0) et `.bottomnav-shell .bottomnav-tab--vip.is-active` (0-4-0) → repos `#B7B8F3`, actif `#C8C9F7`, vérifié par style calculé Playwright (`rgb(183, 184, 243)`).
+
+### 10.3 Résultats réels des tests (à la reprise, pas seulement annoncés)
+| Commande | Résultat réel |
+|---|---|
+| `npx vitest run` | **124 fichiers / 878 tests verts, 0 échec** (dont `crypto-logos.test.ts` 11/11 et `vip-emblem.test.ts` 8/8 — les 11 échecs CI d'avant) |
+| `npx tsc --noEmit` | exit 0 |
+| `npm run lint` (eslint) | exit 0 |
+| `npm run build` (chaîne postbuild complète) | exit 0 — 205 pages HTML ; titles 205/205 ; JSON-LD 513 blocs, 0 invalide ; 2155 images, 0 sans alt ; FR/EN BTTS OK ; liens AR et liens matchs OK |
+
+### 10.4 Résultat réel du workflow GitHub Actions (vérifié, pas supposé)
+- Run **#2050** (push `5a429b7`) : **failed** (1 m 58 s) — correspond aux 11 échecs cités par l'audit.
+- Run **#2051** (push `b4179dc`, événement `pull_request #165 synchronize`) : **completed successfully** (3 m 36 s) — constaté sur la page Actions filtrée sur la branche `glm/refonte-complete`. Ce sont les deux seuls runs déclenchés par des pushes sur cette branche le jour du lot 2.
+- Note de transparence : l'API REST GitHub est restée en rate-limit depuis l'environnement de travail ; la vérification a été faite sur la page Actions publique (statut et durée affichés), pas sur l'API.
+
+### 10.5 Vérification visuelle réelle (Playwright, build local servi)
+Script `scripts/verify-lot2-visual.py` — **46/46 PASS, 0 FAIL** :
+- Emblème VIP : 4 onglets mobiles ; onglet VIP = emblème exclusif (0 couronne) ; **repos** → rendu outline visible / premium masqué ; **actif** → premium visible avec gradient lavande unique par instance (`useId`) ; desktop → premium visible dans `fi-topbar__vip` et au héros VIP (64 px mesurés).
+- Parcours crypto avec **API mockée** (aucun ordre réel, aucun appel sortant) : 5 actifs au checkout, chaque actif avec un logo vectoriel aux couleurs officielles vérifiées dans le DOM (`#26A17B` USDT, `#EF0027` TRX, `#F7931A` BTC, `#00FFA3`+`#DC1FFF` SOL, `#C2A633` DOGE) ; récapitulatif avec logo vectoriel + montant exact ; boutons Gold/Diamond+ = 5 logos chacun en **rangée horizontale** (hauteur mesurée ≈ 19-22 px, jamais empilée) à 390 px **et** 320 px, sans chevauchement ni débordement.
+- Débordements : 0 px sur 4 pages (accueil, /vip, pronostics du jour, page match) × 10 largeurs (320→1440).
+- FR/EN/AR : parcours VIP vérifié en FR **et** EN (10 logos sur les deux boutons, 5 actifs, récapitulatif, libellés localisés) ; pages AR en `dir=rtl`, 0 débordement à 390 px, 0 teinte or sur la navigation. (Le VIP n'existe pas en AR : politique produit inchangée.)
+- SEO inchangé avant/après : titles, canonicals, hreflang (fr/en/x-default) et blocs JSON-LD identiques sur /vip, /en/vip, page AR (comparés octet par octet entre le build `5a429b7` et ce build).
+
+### 10.6 Preuves avant/après du lot 2 (committées)
+`captures/lot2/avant/` (état `5a429b7` servi en local) vs `captures/lot2/apres/` (état `b4179dc`) — 7 vues identiques côte à côte : nav mobile accueil, nav mobile VIP actif, boutons 390 px, boutons 320 px, sélection checkout, récapitulatif checkout, desktop 1440. À l'avant on voit réellement : couronne générique dorée sur l'onglet VIP (texte or `#d8c18e`), caractères Unicode ₮/« TRX »/₿/◎/Ð dans des cercles substituts, anneaux de sélection et bouton « Continuer » dorés dans le checkout, coches or sur la liste de confiance du héros. À l'après : emblème exclusif V facetté (outline au repos, premium lavande actif), 5 logos officiels vectoriels par bouton en rangée horizontale, sélection et récapitulatif aux couleurs officielles des marques sur fond lavande.
+- Générés par `scripts/capture-lot2.py` (consentement cookies posé en `localStorage` avant navigation → **aucune fenêtre masquant le contenu** ; API paiement mockée).
+- Note honnête : le commit `5a429b7` ne buildant pas (export mort), le travail de capture « avant » a requis le retrait de cette seule ligne dans un worktree local jetable — **aucune autre modification** ; tous les autres défauts visuels de l'état « avant » sont intacts sur les captures.
+
+### 10.7 Points restés ouverts (honnêteté)
+- Vercel Preview Comments / déploiements preview déclenchés par la PR : hors périmètre de la refonte, non vérifiés ici.
+- La vérification d'un paiement réel (10 $ USDT sur gold) reste une action propriétaire post-déploiement (inchangée, cf. §7.7).
+- `next-intl`/`react-router-dom` inutilisés et ~30 composants orphelins : nettoyage recommandé en lot séparé (inchangé).
+
 ---
 *Revue demandée : ChatGPT. Le propriétaire décide ensuite du déploiement (worker → site), conformément à la règle bloquante du brief. Rien n'a été fusionné ni déployé.*
