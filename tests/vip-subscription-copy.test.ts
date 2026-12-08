@@ -24,6 +24,15 @@ describe('VIP subscription offer copy', () => {
     expect(plans).toContain('Pay with crypto')
     expect(plans).toContain('Payer en crypto')
   })
+  it('explains crypto checkout rate limits and infrastructure failures in all locales', () => {
+    expect(checkout).toContain('rateLimited:')
+    expect(checkout).toContain('price_quote_unavailable: t.quoteUnavailable')
+    expect(checkout).toContain('wallet_not_configured: t.walletUnavailable')
+    expect(checkout).toContain('order_storage_unavailable: t.orderUnavailable')
+    expect(checkout).toContain('Attends 15 minutes')
+    expect(checkout).toContain('انتظر 15 دقيقة')
+  })
+
   it('centers crypto checkout above the page and only shows the pending receipt after confirmation', () => {
     expect(checkout).toContain('createPortal')
     expect(checkout).toContain('document.body')
