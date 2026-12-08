@@ -623,12 +623,12 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
             "matchCountHome": 5,
             "matchCountAway": 5,
             "formHome": {
-                "count": 5, "cornersSample": 5, "cornersForAvg": 5.2,
+                "count": 5, "goalsFor": 2.0, "goalsAgainst": 1.0, "cornersSample": 5, "cornersForAvg": 5.2,
                 "cardsSample": 5, "cardsForAvg": 2.4,
                 "playerScorers": [{"id": "h9", "name": "Home Striker", "goals": 3, "matchesWithGoal": 2}],
             },
             "formAway": {
-                "count": 5, "cornersSample": 5, "cornersForAvg": 4.1,
+                "count": 5, "goalsFor": 1.4, "goalsAgainst": 1.2, "cornersSample": 5, "cornersForAvg": 4.1,
                 "cardsSample": 5, "cardsForAvg": 1.8,
                 "playerScorers": [{"id": "a9", "name": "Away Striker", "goals": 2, "matchesWithGoal": 2}],
             },
