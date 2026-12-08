@@ -65,10 +65,12 @@ const expected = rows.filter(row => {
   const kickoff = Date.UTC(year, month - 1, day, hours, minutes)
   return Number.isFinite(kickoff) && kickoff > now
 })
-const jsonLdMatch = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i)
 let itemList
-if (jsonLdMatch) {
-  try { itemList = JSON.parse(jsonLdMatch[1]) } catch { /* reported below */ }
+for (const match of html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+  try {
+    const parsed = JSON.parse(match[1])
+    if (parsed?.['@type'] === 'ItemList') { itemList = parsed; break }
+  } catch { /* another JSON-LD block may be independent */ }
 }
 if (expected.length > 0) {
   if (!itemList || itemList['@type'] !== 'ItemList' ||
