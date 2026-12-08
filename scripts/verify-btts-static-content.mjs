@@ -66,7 +66,7 @@ const expected = rows.filter(row => {
   return Number.isFinite(kickoff) && kickoff > now
 })
 let itemList
-for (const match of html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
   try {
     const parsed = JSON.parse(match[1])
     if (parsed?.['@type'] === 'ItemList') { itemList = parsed; break }
