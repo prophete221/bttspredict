@@ -448,7 +448,7 @@ def mark_no_gemini_pick(match: dict) -> None:
         "exact_score_prob", "ai_btts_view", "ai_over25_view", "ai_btts_prob",
         "ai_over25_prob", "ai_winner", "ai_winner_prob", "winner", "winner_prob",
         "team_over15", "ai_team_over15", "double_chance", "ai_double_chance",
-        "ai_main_prediction", "ai_risk", "ai_odds_insight", "ai_absences", "ai_absences_en", "ai_extended_markets", "ai_prompt_version",
+        "ai_main_prediction", "ai_risk", "ai_odds_insight", "ai_absences", "ai_absences_en", "ai_extended_markets", "ai_extended_markets_version", "ai_prompt_version",
     )
     for field in pick_fields:
         match.pop(field, None)
@@ -463,6 +463,7 @@ def apply_analysis(match: dict, item: dict) -> bool:
 
     mark_no_gemini_pick(match)
     extended_markets = sanitize_extended_markets(match, item.get("extended_markets"))
+    match["ai_extended_markets_version"] = PROMPT_VERSION
     if extended_markets:
         match["ai_extended_markets"] = extended_markets
 

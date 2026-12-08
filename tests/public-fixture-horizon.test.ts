@@ -6,7 +6,7 @@ import {
   ESPN_SLUGS,
   getTodayISO,
   shouldExtendPublicHorizon,
-} from '../scripts/quick-update-predictions.mjs'
+} from '../scripts/public-fixture-horizon.mjs'
 
 describe('public ESPN fixture horizon', () => {
   test('includes confirmed lower-division, international and women’s calendar competitions', () => {

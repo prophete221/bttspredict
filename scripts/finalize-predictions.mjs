@@ -12,19 +12,30 @@ import { sufficientRecordedEvidence } from './public-predictions.mjs'
 // et l'historique « Dernière minute » resterait à jamais vide sur le site.
 const RESULT_FIELDS = ['status', 'finalScore', 'verifiedAt', 'isWon', 'verifiedSource', 'verificationSource', 'last5Home', 'last5Away']
 const SUPPLEMENTAL_ANALYSIS_FIELDS = [
-  'ai_source', 'ai_model', 'ai_extended_markets', 'ai_prompt_version',
-  'ai_analysis', 'ai_analysis_en', 'ai_key_fact', 'ai_key_fact_en',
-  'ai_form_summary', 'ai_form_summary_en', 'ai_absences', 'ai_absences_en',
-  'ai_odds_insight', 'ai_odds_insight_en', 'ai_reasons', 'ai_reasons_en',
+  'ai_extended_markets', 'ai_extended_markets_version',
+  'ai_key_fact', 'ai_key_fact_en', 'ai_form_summary', 'ai_form_summary_en',
+  'ai_absences', 'ai_absences_en', 'ai_odds_insight', 'ai_odds_insight_en',
 ]
+const MARKET_SPECIFIC_ANALYSIS_FIELDS = ['ai_analysis', 'ai_analysis_en', 'ai_reasons', 'ai_reasons_en']
+const GEMINI_PROVENANCE_FIELDS = ['ai_source', 'ai_model', 'ai_prompt_version']
 const GEMINI_MODEL = 'gemini-3.5-flash-lite'
 
 function mergeSupplementalAnalysis(target, source) {
-  if (!target || !source || typeof source.ai_prompt_version !== 'string') return target
-  if (!source.ai_prompt_version.startsWith('gemini-market-expansion-')) return target
+  if (!target || !source || typeof source.ai_extended_markets_version !== 'string') return target
+  if (!source.ai_extended_markets_version.startsWith('gemini-market-expansion-')) return target
+  const sameCoreSelection = String(target.prediction ?? '').trim().toLowerCase() === String(source.prediction ?? '').trim().toLowerCase()
   for (const field of SUPPLEMENTAL_ANALYSIS_FIELDS) {
     if (Object.hasOwn(source, field)) target[field] = structuredClone(source[field])
-    else if (field !== 'ai_prompt_version') delete target[field]
+    else if (field === 'ai_extended_markets') delete target[field]
+  }
+  if (sameCoreSelection) {
+    for (const field of [...GEMINI_PROVENANCE_FIELDS, ...MARKET_SPECIFIC_ANALYSIS_FIELDS]) {
+      if (Object.hasOwn(source, field)) target[field] = structuredClone(source[field])
+      else delete target[field]
+    }
+  } else if (typeof target.ai_prompt_version !== 'string' || !target.ai_prompt_version.startsWith('gemini-market-expansion-')) {
+    for (const field of MARKET_SPECIFIC_ANALYSIS_FIELDS) delete target[field]
+    delete target.ai_prompt_version
   }
   return target
 }

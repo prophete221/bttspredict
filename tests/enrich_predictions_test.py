@@ -717,6 +717,8 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
         self.assertTrue(enrich.apply_analysis(match, item))
         self.assertFalse(match["ai_abstain"])
         self.assertEqual(match["ai_extended_markets"]["corners"]["total"]["line"], 9.5)
+        self.assertEqual(match["ai_extended_markets_version"], enrich.PROMPT_VERSION)
+        self.assertEqual(match["ai_prompt_version"], enrich.PROMPT_VERSION)
         self.assertNotIn("ai_exact_score", match)
 
     def test_prompt_bounds_gemini_decision_fields(self):

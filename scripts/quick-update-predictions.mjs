@@ -9,6 +9,10 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { validatePredictionPayload } from './validate-predictions.mjs'
 import { deriveFormBtts, hasSufficientTeamStats } from './prediction-model.mjs'
+import { DISPLAY_TZ, FUTURE_DAYS, FALLBACK_FUTURE_DAYS, ESPN_SLUGS, getTodayISO, buildDateParams, shouldExtendPublicHorizon } from './public-fixture-horizon.mjs'
+import { empiricalRate, extractTeamSummaryStats, extractGoalScorers } from './espn-market-evidence.mjs'
+export { DISPLAY_TZ, FUTURE_DAYS, FALLBACK_FUTURE_DAYS, ESPN_SLUGS, getTodayISO, buildDateParams, shouldExtendPublicHorizon } from './public-fixture-horizon.mjs'
+export { empiricalRate, extractTeamSummaryStats, extractGoalScorers } from './espn-market-evidence.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -24,8 +28,6 @@ function writeJsonAtomically(file, payload) {
   fs.renameSync(tempFile, file)
 }
 
-export const FUTURE_DAYS = 7        // primary window J0–J+6
-export const FALLBACK_FUTURE_DAYS = 16 // public-only extension through J+15 when the primary window is empty
 // Régression du 22/10 : la limite unique MAX_FREE=12 remplissait tous les slots
 // free avec les seuls matchs du jour (163 acceptés les jeudis Europa/Conference
 // après l'ajout des ligues du 20-21/10) — les matchs de demain et des jours
@@ -34,81 +36,10 @@ export const FALLBACK_FUTURE_DAYS = 16 // public-only extension through J+15 whe
 const MAX_FREE_TODAY = 24     // matchs du jour en accès libre (budget Gemini ≈ 6 chunks)
 const MAX_PER_DAY_UPCOMING = 8 // limite publique existante par date
 const MAX_UPCOMING_DAYS = 5    // 40 futurs au plus = 20 lots Gemini de deux
-const DISPLAY_TZ = 'Africa/Dakar'  // Senegal timezone = UTC+0 (GMT)
 const MIN_KICKOFF_LEAD_MINUTES = 30 // safety buffer for long enrichment/verification steps
 
 // Ligues ESPN suivies. Aucune moyenne de ligue n'est utilisée pour fabriquer
 // une prédiction lorsque les données d'équipe sont insuffisantes.
-export const ESPN_SLUGS = {
-  'uefa.champions': 'UEFA Champions League',
-  // Jeudi = soirée Europa League + Conference League — sans elles, les jeudis
-  // affichaient 0 match (régression du 22/10 : 36 matchs ESPN ignorés).
-  'uefa.europa': 'UEFA Europa League',
-  'uefa.europa.conf': 'UEFA Conference League',
-  'eng.1': 'Premier League',
-  'eng.2': 'Championship',
-  'eng.3': 'English League One',
-  'eng.4': 'English League Two',
-  'esp.1': 'LaLiga',
-  'esp.2': 'LaLiga 2',
-  'ita.1': 'Serie A',
-  'ita.2': 'Serie B',
-  'fra.1': 'Ligue 1',
-  'fra.2': 'Ligue 2',
-  'ger.1': 'Bundesliga',
-  'ger.2': '2. Bundesliga',
-  'ned.1': 'Eredivisie',
-  'bel.1': 'Jupiler Pro League',
-  // ⚠ swi.1 renvoie HTTP 400 sur l'API ESPN — le vrai slug suisse est sui.1.
-  'sui.1': 'Swiss Super League',
-  'por.1': 'Liga Portugal',
-  'aut.1': 'Austrian Bundesliga',
-  'sco.1': 'Scottish Premiership',
-  'usa.1': 'MLS',
-  // Divisions and regions beyond the usual top-five European leagues.
-  'arg.2': 'Argentine Nacional B',
-  'bra.2': 'Brazilian Serie B',
-  'ksa.1': 'Saudi Pro League',
-  'jpn.1': 'Japanese J.League',
-  'ind.2': 'Indian Football League',
-  // Couverture calendrier : amicaux, compétitions féminines et clubs moins suivis.
-  'fifa.friendly': 'International Friendly',
-  'uefa.wchampions': "UEFA Women's Champions League",
-  'eng.w.league_cup': 'English WSL Players Cup',
-  'fra.w.1': 'French Première Ligue',
-  'uefa.w.europa': "UEFA Women's Europa Cup",
-  'club.friendly': 'Club Friendly',
-  'eng.trophy': 'English EFL Trophy',
-  'bol.copa': 'Copa Bolivia',
-  'slv.1': 'Salvadoran Primera Division',
-  'afc.saff.championship': 'SAFF Championship',
-}
-
-// ─── Helpers ───
-export function getTodayISO(now = new Date()) {
-  return now.toLocaleDateString('sv-SE', { timeZone: DISPLAY_TZ })
-}
-
-function formatDateParam(d) {
-  // Use local date in DISPLAY_TZ
-  const tzDate = new Date(d.toLocaleString('en-US', { timeZone: DISPLAY_TZ }))
-  const y = tzDate.getFullYear()
-  const m = String(tzDate.getMonth() + 1).padStart(2, '0')
-  const day = String(tzDate.getDate()).padStart(2, '0')
-  return `${y}${m}${day}`
-}
-
-export function buildDateParams(startOffset, dayCount, baseDate = new Date()) {
-  return Array.from({ length: dayCount }, (_, index) => {
-    const date = new Date(baseDate)
-    date.setUTCDate(date.getUTCDate() + startOffset + index)
-    return formatDateParam(date)
-  })
-}
-
-export function shouldExtendPublicHorizon(primaryFixtureCount, privateMode = false) {
-  return privateMode !== true && primaryFixtureCount === 0
-}
 
 // ─── Cotes réelles (bookmaker) SANS clé API — source ESPN scoreboard ───
 // ESPN expose gratuitement les cotes DraftKings au format américain
@@ -211,79 +142,6 @@ async function fetchStandings(slug) {
 const teamStatsCache = new Map()
 const eventSummaryCache = new Map()
 
-function normalizedStatName(value) {
-  return String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')
-}
-
-function statNumber(value) {
-  if (typeof value === 'number' && Number.isFinite(value)) return value
-  const parsed = Number.parseFloat(String(value ?? '').replace(',', '.'))
-  return Number.isFinite(parsed) ? parsed : null
-}
-
-export function extractTeamSummaryStats(summary, teamId) {
-  const blocks = [summary?.boxscore?.teams, summary?.boxscore?.teamStats, summary?.teamStats, summary?.teams]
-    .filter(Array.isArray).flat()
-  const team = blocks.find(row => {
-    const id = row?.team?.id ?? row?.teamId ?? row?.id
-    return id !== undefined && String(id) === String(teamId)
-  })
-  if (!team) return null
-  const rawStats = team.statistics ?? team.stats ?? []
-  const stats = Array.isArray(rawStats) ? rawStats : Object.entries(rawStats || {}).map(([name, value]) => ({ name, value }))
-  const read = aliases => {
-    for (const item of stats) {
-      const key = normalizedStatName(item?.name ?? item?.displayName ?? item?.abbreviation ?? item?.label ?? item?.id)
-      if (!aliases.some(alias => key === alias || key.includes(alias))) continue
-      const rawValue = item?.value?.displayValue ?? item?.value?.value ?? item?.value ?? item?.displayValue ?? item?.display_value
-      const value = statNumber(rawValue)
-      if (value !== null) return value
-    }
-    return null
-  }
-  const corners = read(['woncorners', 'cornerkicks', 'corners'])
-  const yellowCards = read(['yellowcards'])
-  const redCards = read(['redcards'])
-  return { corners, yellowCards, redCards, cards: yellowCards !== null && redCards !== null ? yellowCards + redCards : null }
-}
-
-export function extractGoalScorers(summary, targetTeamId) {
-  const found = new Map()
-  const roots = [summary?.keyEvents, summary?.key_events, summary?.commentary, summary?.events].find(value => Array.isArray(value) && value.length > 0) || []
-  const visited = new Set()
-  const walk = (node, depth = 0) => {
-    if (!node || typeof node !== 'object' || depth > 8 || visited.has(node)) return
-    visited.add(node)
-    if (Array.isArray(node)) {
-      for (const child of node) walk(child, depth + 1)
-      return
-    }
-    const typeValue = node.type?.text ?? node.type?.name ?? node.type?.displayName ?? node.type ??
-      node.eventType?.text ?? node.eventType?.name ?? node.displayName ?? node.shortText ?? node.text ?? ''
-    const isGoal = /\bgoal\b|\bbut\b|scored/i.test(String(typeValue))
-    const eventTeamId = node.team?.id ?? node.competitor?.id ?? node.teamId ?? node.athlete?.team?.id ?? node.player?.team?.id
-    if (isGoal && eventTeamId !== undefined && String(eventTeamId) === String(targetTeamId)) {
-      const candidates = [node.athlete, node.player, ...(Array.isArray(node.participants) ? node.participants : [])]
-      for (const candidate of candidates) {
-        const person = candidate?.athlete ?? candidate?.player ?? candidate
-        const name = person?.displayName ?? person?.fullName ?? person?.name
-        const personTeamId = person?.team?.id ?? person?.teamId ?? eventTeamId
-        if (typeof name === 'string' && name.trim() && String(personTeamId) === String(targetTeamId)) {
-          const id = String(person.id ?? name.trim())
-          const previous = found.get(id) || { id, name: name.trim(), goals: 0 }
-          previous.goals += 1
-          found.set(id, previous)
-        }
-      }
-    }
-    for (const [key, value] of Object.entries(node)) {
-      if (key !== 'links' && key !== 'statistics') walk(value, depth + 1)
-    }
-  }
-  for (const root of roots) walk(root)
-  return [...found.values()]
-}
-
 async function fetchHistoricalMatchSummary(slug, eventId) {
   if (!eventId || !/^\\d+$/.test(String(eventId))) return null
   const cacheKey = String(slug) + ':' + String(eventId)
@@ -364,13 +222,6 @@ const DOMESTIC_SLUGS = [
   'sco.1', 'nor.1', 'den.1', 'swe.1', 'gre.1', 'sui.1',
 ]
 const teamSlugResolution = new Map() // teamId → slug domestique résolu
-
-// ─── Poisson functions (conservées — mathématiquement correctes) ───
-/** Moyenne des taux empiriques valides (0–1). Remplace l’ancien moteur Poisson. */
-export function empiricalRate(...rates) {
-  if (!rates.length || rates.some(r => typeof r !== 'number' || !Number.isFinite(r) || r < 0 || r > 1)) return null
-  return rates.reduce((a, b) => a + b, 0) / rates.length
-}
 
 // ─── Fetch real team stats from ESPN schedule API (un slug donné) ───
 async function fetchTeamStatsFromSlug(slug, teamId) {

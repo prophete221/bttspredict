@@ -112,15 +112,20 @@ export default function PromoGuideContent({ bookmaker, lang }: { bookmaker: Book
   const partner = PARTNERS[bookmaker]
   const copy = COPY[lang]
   const prefix = lang === 'fr' ? '' : `/${lang}`
+  const publicPrefix = lang === 'ar' ? '/en' : prefix
   const others = (Object.keys(PARTNERS) as Bookmaker[]).filter((item) => item !== bookmaker)
   const guideSections = GUIDE_SECTIONS[lang]
   const toc = guideSections.map((item) => ({ id: item.id, title: item.title }))
 
   return (
-    <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-guide={`${bookmaker}-${lang}`} aria-labelledby={`promo-guide-${bookmaker}-${lang}`} className="relative z-10 mx-auto w-full max-w-4xl px-4 py-6 sm:px-6">
-      <div className="rounded-xl border border-white/10 bg-[#141414] p-4 sm:p-6">
+    <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-guide={`${bookmaker}-${lang}`} aria-labelledby={`promo-guide-${bookmaker}-${lang}`} className="relative z-10 mx-auto w-full min-w-0 max-w-4xl overflow-x-clip px-4 py-6 sm:px-6">
+      <div className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#141414] p-4 sm:p-6">
         <h2 id={`promo-guide-${bookmaker}-${lang}`} className="text-lg font-bold text-white sm:text-xl">{partner.name} — {copy.title}</h2>
         <p className="mt-2 text-sm leading-6 text-[#C9CDD2]">{copy.intro}</p>
+        <nav aria-label={copy.links} className="mb-4 flex flex-wrap gap-3 text-xs">
+          <Link href={`${publicPrefix}/resultats-verifies`} className="text-[#9DB9E0] underline underline-offset-4">{lang === 'en' ? 'Verified results history' : lang === 'ar' ? 'سجل النتائج الموثقة' : 'Historique des résultats vérifiés'}</Link>
+          <Link href={`${publicPrefix}/methodologie`} className="text-[#9DB9E0] underline underline-offset-4">{lang === 'en' ? 'Methodology' : lang === 'ar' ? 'المنهجية' : 'Méthodologie'}</Link>
+        </nav>
         <nav aria-label={copy.links} className="mt-4 flex flex-wrap gap-2 text-[11px]">
           {toc.map((item) => <a key={item.id} href={'#' + item.id} className="rounded-md border border-white/10 px-2 py-1 text-[#C9CDD2] hover:border-[#63D471]/40">{item.title}</a>)}
         </nav>
@@ -135,7 +140,7 @@ export default function PromoGuideContent({ bookmaker, lang }: { bookmaker: Book
         <p className="mt-4 rounded-lg border-s-2 border-[#D7B75A] bg-[#191919] p-3 text-xs leading-5 text-[#C9CDD2]">{copy.warning}</p>
         <nav aria-label={copy.links} className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs">
           <span className="w-full font-semibold text-white">{copy.links}</span>
-          {others.map((item) => <Link key={item} href={`${prefix}${PARTNERS[item].href}`} className="text-[#63D471] underline underline-offset-4">{PARTNERS[item].name} · {PARTNERS[item].code}</Link>)}
+          {others.map((item) => <Link key={item} href={`${publicPrefix}${PARTNERS[item].href}`} className="text-[#63D471] underline underline-offset-4">{PARTNERS[item].name} · {PARTNERS[item].code}</Link>)}
         </nav>
         <div className="mt-6 space-y-3">
           {guideSections.map((item) => (

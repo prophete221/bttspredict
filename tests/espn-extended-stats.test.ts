@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { empiricalRate, extractGoalScorers, extractTeamSummaryStats } from '../scripts/quick-update-predictions.mjs'
+import { empiricalRate, extractGoalScorers, extractTeamSummaryStats } from '../scripts/espn-market-evidence.mjs'
 
 describe('ESPN historical match evidence parser', () => {
   it('does not invent empirical probabilities when one team rate is missing', () => {
