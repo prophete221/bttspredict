@@ -149,7 +149,7 @@ function NavigationContent() {
 
   const currentPartner = useMemo(() => {
     if (pathname.includes('code-promo-1xbet')) return BOOKMAKERS.find(item => item.id === '1xbet')
-    if (pathname.includes('code-promo-linebet-senegal') || pathname.includes('linebet-promo-code')) return BOOKMAKERS.find(item => item.id === 'linebet')
+    if (pathname.includes('code-promo-linebet') || pathname.includes('linebet-promo-code')) return BOOKMAKERS.find(item => item.id === 'linebet')
     if (pathname.includes('code-promo-melbet')) return BOOKMAKERS.find(item => item.id === 'melbet')
     if (pathname.includes('bonus-888starz')) return BOOKMAKERS.find(item => item.id === '888starz')
     return undefined
