@@ -128,12 +128,12 @@ function CheckIcon() {
 }
 
 function CryptoPaymentMarks() {
-  return <span className="vip-plans__crypto-marks" aria-label="USDT TRC20, TRX, Bitcoin, Solana et Dogecoin">
-    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--usdt" aria-label="Tether USDT">₮</span>
-    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--trx" aria-label="TRON TRX">T</span>
-    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--btc" aria-label="Bitcoin">₿</span>
-    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--sol" aria-label="Solana">≋</span>
-    <span className="vip-plans__crypto-mark vip-plans__crypto-mark--doge" aria-label="Dogecoin">Ð</span>
+  return <span className="vip-plans__crypto-marks" aria-label="Logos USDT, TRON, Bitcoin, Solana et Dogecoin">
+    <svg className="vip-plans__crypto-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="15" fill="#26A17B"/><path fill="#fff" d="M8 8h16v4h-6v3.1c4.2.2 7.3.9 7.3 1.8s-3.1 1.6-7.3 1.8V25h-4v-6.3c-4.2-.2-7.3-.9-7.3-1.8s3.1-1.6 7.3-1.8V12H8V8zm8 6.8c-4.8 0-8.7.7-8.7 1.6s3.9 1.6 8.7 1.6 8.7-.7 8.7-1.6-3.9-1.6-8.7-1.6z"/></svg>
+    <svg className="vip-plans__crypto-logo" viewBox="0 0 32 32" role="img" aria-label="TRON TRX"><circle cx="16" cy="16" r="15" fill="#E5092A"/><path d="M7 7.5 25.5 11 18 25 7 7.5zm0 0 7.5 8.2L25.5 11M14.5 15.7 18 25" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round"/></svg>
+    <svg className="vip-plans__crypto-logo" viewBox="0 0 32 32" role="img" aria-label="Bitcoin"><circle cx="16" cy="16" r="15" fill="#F7931A"/><path fill="#fff" d="M19.9 14.8c1.7-.8 2.4-2 2-3.7-.5-2-2.2-2.8-4.8-3V5h-2v3h-1.5V5h-2v3H8.8v2.3h1.5v11.4H8.8V24h2.8v3h2v-3h1.5v3h2v-3.1c3.4-.3 5.3-1.6 5.5-4.1.2-2.2-.8-3.5-2.7-4.1zM13 10.9h3.4c1.7 0 2.5.6 2.5 1.8s-.9 1.8-2.5 1.8H13v-3.6zm3.8 10H13v-4.1h3.8c1.9 0 2.8.7 2.8 2s-.9 2.1-2.8 2.1z"/></svg>
+    <svg className="vip-plans__crypto-logo" viewBox="0 0 32 32" role="img" aria-label="Solana"><circle cx="16" cy="16" r="15" fill="#17151F"/><path d="M7 10h18l-3 3H4l3-3zm3 5h18l-3 3H7l3-3zm-3 5h18l-3 3H4l3-3z" fill="url(#vip-solana-gradient)"/><defs><linearGradient id="vip-solana-gradient" x1="4" y1="10" x2="27" y2="23" gradientUnits="userSpaceOnUse"><stop stopColor="#80F5C5"/><stop offset="1" stopColor="#9945FF"/></linearGradient></defs></svg>
+    <svg className="vip-plans__crypto-logo" viewBox="0 0 32 32" role="img" aria-label="Dogecoin"><circle cx="16" cy="16" r="15" fill="#C2A633"/><path d="M11 7h5.2c5.2 0 8.1 3.2 8.1 9s-2.9 9-8.1 9H11v-7H8v-3h3V7zm4 4v10h1.2c2.7 0 4.1-1.6 4.1-5s-1.4-5-4.1-5H15z" fill="#fff"/></svg>
   </span>
 }
 
@@ -246,7 +246,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__payment span{font-size:.67rem;line-height:1.5;color:#928d81;overflow-wrap:anywhere}
         .vip-plans__button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px;padding:13px 15px;border:0;border-radius:11px;background:linear-gradient(115deg,#ead8a6,#bd994d);color:#17130b;font-size:.78rem;font-weight:850;cursor:pointer;transition:transform .18s,filter .18s}
         .vip-plans__button:hover{transform:translateY(-2px);filter:brightness(1.07)}
-        .vip-plans__button>span:first-child{min-width:0}.vip-plans__crypto-marks{display:flex;align-items:center;gap:4px;flex:0 0 auto}.vip-plans__crypto-mark{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#171717;color:#fff;font-size:14px;font-weight:900;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.16)}.vip-plans__crypto-mark--usdt{color:#26a17b}.vip-plans__crypto-mark--trx{color:#ef0027;font-size:11px}.vip-plans__crypto-mark--btc{color:#f7931a}.vip-plans__crypto-mark--sol{color:#b18aff;font-size:19px}.vip-plans__crypto-mark--doge{color:#c2a633}
+        .vip-plans__button>span:first-child{min-width:0}.vip-plans__crypto-marks{display:flex;align-items:center;gap:4px;flex:0 0 auto}.vip-plans__crypto-logo{display:block;width:23px;height:23px;flex:0 0 23px;border-radius:50%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
         .vip-plans__button--outline{border:1px solid rgba(226,190,105,.45);background:rgba(226,190,105,.07);color:#e7d5a3}
         .vip-plans__how{display:grid;grid-template-columns:.7fr 1.3fr;gap:28px;align-items:center;margin-top:42px;padding:24px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(255,255,255,.025)}
         .vip-plans__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
