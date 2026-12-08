@@ -485,3 +485,14 @@ les pertes d'historique se retirent via le mécanisme officiel `history-exclusio
 - Points de l'ancien audit déjà couverts dans le code actuel : le filtre sitemap retire les URLs AR hors allowlist; les redirections HTTPS/non-www sont déjà présentes et ont un vérificateur live; les titres H1 des compétitions utilisent leur nom propre; la page VIP possède déjà ses alternates FR/EN. Le seuil arbitraire de 65 caractères pour les titres n'est pas un critère Google et ne doit pas être utilisé comme échec automatique.
 - Blocage de validation actuel : Vercel a répondu api-deployments-free-per-day (quota preview journalier épuisé, réessai dans environ un jour). Aucun build/test vert n'a été confirmé. Ne pas fusionner ni déployer avant confirmation du test suite, lint, typecheck, build et contrôles post-build.
 - Branche séparée pour Meta AI : meta-ai-art-direction-and-ai-visibility, handoff documentaire sous docs/handoff/; elle reste indépendante de la PR #162.
+
+
+## Mise en production du correctif IA / SEO — 2026-12-08
+
+- PR #162 fusionnée sur main : commit de fusion becc5929e994eea7e8847b60113e0e66bb45572e.
+- Validation GitHub Actions sur la branche : 116 fichiers de test, 816 tests réussis; Python, ESLint, TypeScript et build statique réussis.
+- Vérifications post-build réussies : 194 pages HTML, 483 blocs JSON-LD, aucun bloc invalide; toutes les pages publiques ont le graphe Organization/WebSite; les deux routes BTTS FR/EN exposent 40 sélections Gemini strictes regroupées en 12 rencontres; les 5 pages AR sont conformes; tous les liens internes de pages match sont résolus.
+- Le flux public déjà présent avant déploiement était daté du 2026-12-08 et contenait 40 sélections strictes / 12 rencontres. Aucun pick n'a été inventé et les seuils de validation Gemini ne sont pas assouplis.
+- Le workflow de production déclenché par le merge a passé la collecte ESPN, l'enrichissement Gemini, le contrôle anti-flux-vide, la collecte/analyse VIP privée et la finalisation du jeu de données. La vérification des résultats prend du temps; pour ne pas retarder le déploiement du code approuvé, un commit documentaire marqué [code-only] [recover-stuck-queue] lance un déploiement code-only et annule le run complet en attente. Il conserve le flux public déjà validé et saute uniquement les rafraîchissements de données.
+- Séquence maintenance correcte : activer la page 503 avant l'upload; vérifier le 503; transférer les fichiers; retirer temporairement le flag avant les vérifications live; vérifier HTTP 200, allowlist AR, redirections canoniques et sitemap; réactiver automatiquement la maintenance si une vérification live échoue. Ne pas remettre le retrait du flag après les contrôles live, car ils recevraient alors 503.
+- Le preview Vercel reste limité par api-deployments-free-per-day; ce quota ne bloque pas le déploiement de production GitHub Actions vers LWS.
