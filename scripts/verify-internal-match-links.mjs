@@ -38,7 +38,7 @@ for (const file of htmlFiles(out)) {
     let url
     try { url = new URL(raw, 'https://bttspredict.com' + (sourcePage.endsWith('/') ? sourcePage : sourcePage + '/')) }
     catch { continue }
-    if (url.hostname !== 'bttspredict.com') continue
+    if (!['bttspredict.com', 'www.bttspredict.com'].includes(url.hostname)) continue
     if (!/^\/(?:en\/|ar\/)?match\/[^/]+\/?$/.test(url.pathname)) continue
     if (!matchPageExists(url.pathname)) {
       errors.push(sourcePage + ' -> ' + url.pathname)
