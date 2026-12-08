@@ -204,7 +204,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_SERVER: ftp.bttspredict.com
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
     steps:
@@ -507,7 +507,7 @@ jobs:
         id: ftp-preflight
         timeout-minutes: 45
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           CODE_ONLY_MODE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
@@ -599,7 +599,7 @@ jobs:
         id: rollback-backup
         timeout-minutes: 20
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           PREVIOUS_COMMIT: ${{ github.event.before }}
@@ -639,7 +639,7 @@ jobs:
           JS
           if [ -s out/rollback-backup-commands.lftp ]; then
             if grep -q "^get " out/rollback-backup-commands.lftp; then
-              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "source out/rollback-backup-commands.lftp; bye"
+              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; source out/rollback-backup-commands.lftp; bye"
             fi
           fi
           test -s out/predeploy-backups/.htaccess
@@ -650,7 +650,7 @@ jobs:
         id: ftp-upload
         timeout-minutes: 180
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           CODE_ONLY_MODE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
@@ -678,7 +678,7 @@ jobs:
         if: ${{ always() && steps.rollback-backup.outcome == 'success' && steps.ftp-upload.outcome == 'failure' }}
         timeout-minutes: 15
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
@@ -692,7 +692,7 @@ jobs:
         if: ${{ success() && steps.ftp-upload.outcome == 'success' }}
         timeout-minutes: 5
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
@@ -732,7 +732,7 @@ jobs:
         if: ${{ false }}
         timeout-minutes: 15
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           DEPLOY_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
@@ -753,7 +753,7 @@ jobs:
         if: ${{ false }}
         timeout-minutes: 15
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
@@ -780,7 +780,7 @@ jobs:
       - name: Verify exact AR static cleanup and recheck all legacy URLs
         if: ${{ false }}
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
@@ -802,7 +802,7 @@ jobs:
         id: ftp-prune
         timeout-minutes: 120
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
@@ -942,7 +942,7 @@ jobs:
         if: ${{ failure() && steps.ftp-upload.outcome == 'success' && steps.rollback-backup.outcome == 'success' }}
         timeout-minutes: 15
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: ftp.bttspredict.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
