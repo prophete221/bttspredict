@@ -66,7 +66,7 @@ export function EmailLogo({ size = 24, className }: LogoSize) {
     >
       <circle cx="12" cy="12" r="12" fill="#31465E" />
       <path
-        fill="#E8C97A"
+        fill="#9B9DEB"
         d="M3.6 7.5h16.8c.9 0 1.6.7 1.6 1.6v6.3c0 .9-.7 1.6-1.6 1.6H3.6c-.9 0-1.6-.7-1.6-1.6V9.1c0-.9.7-1.6 1.6-1.6Z"
       />
       <path

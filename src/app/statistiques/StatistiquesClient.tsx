@@ -223,7 +223,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
         <div className="space-y-5">
           <RateBar label={lang === 'fr' ? 'Gold (sélection premium)' : lang === 'en' ? 'Gold (premium selection)' : 'Gold (اختيار مميز)'}
             rate={tierGold.won + tierGold.lost > 0 ? Number(((tierGold.won / (tierGold.won + tierGold.lost)) * 100).toFixed(1)) : null}
-            won={tierGold.won} lost={tierGold.lost} lang={lang} color="#E8C268" />
+            won={tierGold.won} lost={tierGold.lost} lang={lang} color="#9B9DEB" />
           <RateBar label={lang === 'fr' ? 'Standard' : 'Standard'}
             rate={tierStd.won + tierStd.lost > 0 ? Number(((tierStd.won / (tierStd.won + tierStd.lost)) * 100).toFixed(1)) : null}
             won={tierStd.won} lost={tierStd.lost} lang={lang} />
@@ -250,7 +250,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
                 {leagues.map(l => (
                   <tr key={l.league} className="border-b border-[var(--border)]/50">
                     <td className="py-2.5 px-2 text-[var(--text-primary)] font-medium">{l.league}</td>
-                    <td className="py-2.5 px-2 text-center font-mono tracking-win-text" style={{ color: '#34D399' }}>{l.won}</td>
+                    <td className="py-2.5 px-2 text-center font-mono tracking-win-text" style={{ color: '#4CC38A' }}>{l.won}</td>
                     <td className="py-2.5 px-2 text-center font-mono" style={{ color: '#F87171' }}>{l.lost}</td>
                     <td className="py-2.5 px-2 text-center font-mono text-[var(--text-primary)]">
                       {l.rate !== null ? `${fmtPct(l.rate.toFixed(1), lang)} %` : '—'}

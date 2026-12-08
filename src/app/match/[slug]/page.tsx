@@ -278,10 +278,10 @@ function NewsCard({ label, text, accent }: { label: string; text: string; accent
 
 function StatusBadge({ kind, label }: { kind: 'won' | 'lost' | 'pending'; label: string }) {
   const palette: { backgroundColor: string; color: string } = kind === 'won'
-    ? { backgroundColor: 'rgba(52, 211, 153, 0.13)', color: '#34D399' }
+    ? { backgroundColor: 'rgba(52, 211, 153, 0.13)', color: '#4CC38A' }
     : kind === 'lost'
       ? { backgroundColor: 'rgba(248, 113, 113, 0.13)', color: '#F87171' }
-      : { backgroundColor: 'rgba(251, 191, 36, 0.12)', color: '#FBBF24' }
+      : { backgroundColor: 'rgba(251, 191, 36, 0.12)', color: '#D9A548' }
   return (
     <div className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold${kind === 'won' ? ' tracking-win-badge' : ''}`} style={palette}>
       <span className={`inline-block h-1.5 w-1.5 rounded-full${kind === 'won' ? ' tracking-win-dot' : ''}`} style={{ backgroundColor: palette.color }} aria-hidden="true" />
@@ -439,7 +439,7 @@ export default async function MatchPage({ params }: PageProps) {
               <div className="flex flex-col items-center gap-2">
                 <span className="text-xl font-black tracking-tight text-[#9DABBB] sm:text-3xl">VS</span>
                 {finalScore && (
-                  <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: 'rgba(52, 211, 153, 0.13)', color: '#34D399' }}>
+                  <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: 'rgba(52, 211, 153, 0.13)', color: '#4CC38A' }}>
                     {copy.finalScore} : {finalScore}
                   </span>
                 )}
@@ -477,9 +477,9 @@ export default async function MatchPage({ params }: PageProps) {
                 const isOver = market.includes('over') || market.includes('o2.5') || market.includes('o25')
                 const label = isBtts ? 'BTTS' : isOver ? 'Over 2.5' : (p.type || p.market || 'Prediction')
                 const marketKey = isBtts ? 'BTTS' : isOver ? 'O2.5' : 'other'
-                const marketColor = isBtts ? '#34D399' : isOver ? '#FBBF24' : '#2F7DFF'
-                const marketColorSoft = isBtts ? 'rgba(52, 211, 153, 0.12)' : isOver ? 'rgba(251, 191, 36, 0.12)' : 'rgba(47, 125, 255, 0.12)'
-                const marketBorder = isBtts ? 'rgba(52, 211, 153, 0.32)' : isOver ? 'rgba(251, 191, 36, 0.32)' : '#223041'
+                const marketColor = isBtts ? '#65B9E8' : isOver ? '#9B9DEB' : '#2F7DFF'
+                const marketColorSoft = isBtts ? 'rgba(101, 185, 232, 0.12)' : isOver ? 'rgba(155, 157, 235, 0.12)' : 'rgba(47, 125, 255, 0.12)'
+                const marketBorder = isBtts ? 'rgba(101, 185, 232, 0.32)' : isOver ? 'rgba(155, 157, 235, 0.32)' : '#223041'
                 const isWon = p.status === 'WON'
                 const isLost = p.status === 'LOST'
                 const isPending = !p.status || p.status === 'PENDING'
@@ -592,8 +592,8 @@ export default async function MatchPage({ params }: PageProps) {
                     <p className="mt-1 text-sm font-semibold leading-relaxed text-[#F2F6FA]">{keyFactText}</p>
                   </div>
                 )}
-                {absencesText && <NewsCard label={copy.absencesLabel} text={absencesText} accent="#FBBF24" />}
-                {oddsInsightText && <NewsCard label={copy.oddsInsightLabel} text={oddsInsightText} accent="#34D399" />}
+                {absencesText && <NewsCard label={copy.absencesLabel} text={absencesText} accent="#D9A548" />}
+                {oddsInsightText && <NewsCard label={copy.oddsInsightLabel} text={oddsInsightText} accent="#4CC38A" />}
                 {analysisText && <NewsCard label={copy.analysis} text={analysisText} />}
               </div>
               </section>
@@ -781,7 +781,7 @@ export default async function MatchPage({ params }: PageProps) {
             <div className="p-4 rounded-xl" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <div className="text-2xl font-bold" style={{ color: '#34D399' }}>{won}</div>
+                  <div className="text-2xl font-bold" style={{ color: '#4CC38A' }}>{won}</div>
                   <div className="text-xs text-[#9DABBB] uppercase">{copy.won}</div>
                 </div>
                 <div>
@@ -789,7 +789,7 @@ export default async function MatchPage({ params }: PageProps) {
                   <div className="text-xs text-[#9DABBB] uppercase">{copy.lost}</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold font-mono" style={{ color: '#FBBF24' }}>{pending}</div>
+                  <div className="text-2xl font-bold font-mono" style={{ color: '#D9A548' }}>{pending}</div>
                   <div className="text-xs text-[#9DABBB] uppercase">{copy.pending}</div>
                 </div>
               </div>

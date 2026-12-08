@@ -600,7 +600,7 @@ export default function VipUnlockModal({
                   <span>{Math.round((step / 4) * 100)}%</span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,.09)' }}>
-                  <div className="h-full rounded-full transition-all" style={{ width: `${(step / 4) * 100}%`, background: 'linear-gradient(90deg,#6FA8FF,#34D399)' }} />
+                  <div className="h-full rounded-full transition-all" style={{ width: `${(step / 4) * 100}%`, background: 'linear-gradient(90deg,#6FA8FF,#4CC38A)' }} />
                 </div>
               </div>
 

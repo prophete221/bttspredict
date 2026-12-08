@@ -45,7 +45,7 @@ export type AnimatedTitleProps = {
   style?: React.CSSProperties
   fontFamily?: string
   fontWeight?: number
-  /** Couleur d'accent — dégradé personnalisé si fourni (ex. or VIP #E8C268). */
+  /** Couleur d'accent — dégradé personnalisé si fourni (ex. or VIP #9B9DEB). */
   accentColor?: string
   /** Compatibilité API historique (moteur CSS : ignoré). */
   handles?: WordmarkHandles

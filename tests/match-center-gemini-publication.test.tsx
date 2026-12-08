@@ -116,8 +116,8 @@ describe('Match Center Gemini-only publication', () => {
       : [clubPick.match, internationalPick.match]
     expect(cards.map(card => card.getAttribute('data-match'))).toEqual(expectedOrder)
     for (const card of cards) {
-      expect(card.querySelector('.hp-pick__selection')?.textContent).toBe(locale === 'en' ? 'Yes' : 'Oui')
-      expect(card.querySelector('a.hp-mc-open')?.getAttribute('href')).toMatch(
+      expect(card.querySelector('.pcv2__selection')?.textContent).toBe(locale === 'en' ? 'Yes' : 'Oui')
+      expect(card.querySelector('a.pcv2__more')?.getAttribute('href')).toMatch(
         locale === 'en' ? /^\/en\/match\// : /^\/match\//,
       )
     }

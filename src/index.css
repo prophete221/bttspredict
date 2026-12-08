@@ -26,8 +26,8 @@
   --cta: #2F7DFF;              /* Emerald 500 */
   --cta-text: #071018;
   --trust: #2F7DFF;           /* Blue 500 */
-  --vip: #E8C268;             /* Amber 500 — avertissement/VIP */
-  --success: #34D399;          /* Emerald 500 */
+  --vip: #9B9DEB;             /* Amber 500 — avertissement/VIP */
+  --success: #4CC38A;          /* Emerald 500 */
   --error: #F87171;            /* Red 500 */
 
   /* Hover states */
@@ -61,8 +61,8 @@
   --color-cta-text: #071018;
   --color-trust: #2F7DFF;
   --color-stats: #2F7DFF;
-  --color-vip: #E8C268;
-  --color-success: #34D399;
+  --color-vip: #9B9DEB;
+  --color-success: #4CC38A;
   --color-error: #F87171;
 
   /* Hover states */

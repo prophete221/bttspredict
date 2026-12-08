@@ -15,7 +15,7 @@
   --bp-blue-strong: #347fe0;
   --bp-blue-soft: rgba(91, 156, 240, .12);
   --bp-green: #4cc69a;
-  --bp-gold: #d6b66f;
+  --bp-gold: #9B9DEB;
   --bp-red: #ed777d;
   --bp-radius: 14px;
   --bp-radius-lg: 20px;
@@ -512,7 +512,6 @@ a { text-underline-offset: 3px; }
 .bp-prediction-card .prediction-match-card__body .text-success-light { color: #8dbbfa !important; }
 .bp-prediction-card .prediction-match-card__body .bg-dark-900 { background: #0b1320 !important; }
 .bp-prediction-card .prediction-match-card__body .border-edge { border-color: rgba(167,190,216,.13) !important; }
-.bp-prediction-card .prediction-match-card__body .text-\[\\#B8FF1A\] { color: #8dbbfa !important; }
 @media (max-width: 800px) {
   .bp-home { padding: 24px 14px; }
   .bp-home__inner { grid-template-columns: minmax(0,1fr); gap: 22px; }
@@ -630,16 +629,16 @@ a { text-underline-offset: 3px; }
 
 /* VIP: understated editorial hierarchy, no legacy red glow or oversized motion. */
 .vipx .vipx-hero__title { margin:0; color:#f1f5fa !important; font-size:clamp(2.1rem,4.5vw,3.4rem); font-weight:830; letter-spacing:-.05em; line-height:1.05; }
-.vipx .vipx-eyebrow { color:#d6b66f !important; }
+.vipx .vipx-eyebrow { color:#9B9DEB !important; }
 .vipx .vipx-hero__copy { max-width:620px; }
 .vipx .vipx-hero__sub { max-width:560px; color:#a2b1c3 !important; font-size:14px; line-height:1.75; }
 .vipx .vipx-hero__cta { gap:9px; }
-.vipx .vipx-btn--gold { background:#d6b66f !important; color:#101827 !important; border-color:#d6b66f !important; }
+.vipx .vipx-btn--gold { background:#9B9DEB !important; color:#101827 !important; border-color:#9B9DEB !important; }
 .vipx .vipx-flow__step h3,.vipx .vipx-benefits__grid h3 { color:#edf3fb !important; }
 .vipx .vipx-flow__step p,.vipx .vipx-benefits__grid p { color:#a2b1c3 !important; }
 .vipx .vipx-flow__guide { border-color:var(--bp-line) !important; background:#0d1725 !important; }
 .vipx .vipx-flow__guide:hover { border-color:rgba(214,182,111,.4) !important; }
-.vipx .vipx-flow__priority { color:#d6b66f !important; }
+.vipx .vipx-flow__priority { color:#9B9DEB !important; }
 .vipx .vipx-faq__list details { border-color:var(--bp-line) !important; background:#101a29 !important; }
 .vipx .vipx-faq__list summary { color:#edf3fb !important; }
 .vipx .vipx-faq__list p { color:#a2b1c3 !important; }

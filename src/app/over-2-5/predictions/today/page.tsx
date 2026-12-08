@@ -59,7 +59,7 @@ export default function Over25PredictionsTodayPage() {
                 style={{ backgroundColor: 'rgba(47, 125, 255, 0.12)', color: '#2F7DFF', border: '1px solid rgba(47, 125, 255, 0.25)' }}>
                 Over 2.5 · 3 buts ou plus
               </span>
-              <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold" style={{ backgroundColor: 'rgba(52, 211, 153, 0.12)', color: '#34D399', border: '1px solid rgba(52, 211, 153, 0.28)' }}>
+              <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold" style={{ backgroundColor: 'rgba(52, 211, 153, 0.12)', color: '#4CC38A', border: '1px solid rgba(52, 211, 153, 0.28)' }}>
                 Aujourd&apos;hui · {dakarDateLabel}
               </span>
             </div>

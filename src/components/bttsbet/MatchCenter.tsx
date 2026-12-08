@@ -11,7 +11,7 @@ import { getGeminiPicks } from '@/lib/gemini-predictions'
 import { groupGeminiItemsByDakarDay, prioritizeMatchCenterItems, selectUpcomingGeminiItems } from '@/lib/match-center-window'
 import { resolveMatchPageLogos } from '@/lib/matchPageLogos'
 import { resolveTeamLogoSrc } from '@/lib/teamLogoOverrides'
-import { attachStadiumTilt } from './stadium-tilt'
+import PredictionCardV2 from './PredictionCardV2'
 // useLayoutEffect isomorphe (évite le warning SSR React)
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
@@ -172,7 +172,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
     if (loading) return
     const grid = gridRef.current
     if (!grid) return
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.hp-mc-card'))
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.pcv2:not(.is-revealed), .btx-rev:not(.is-revealed)'))
     if (cards.length === 0) return
 
     let reduced = false
@@ -211,17 +211,6 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
     return () => io.disconnect()
   }, [loading, filtered])
 
-  // ═══ Tilt 3D piloté par le pointeur (décoratif, desktop, reduced-motion off) ═══
-  // Délégation sur la grille : un seul listener pour toutes les cartes,
-  // compatible re-rendus React. Le CSS identity-2026 applique la rotation
-  // et le reflet via --rx/--ry/--gx/--gy.
-  useEffect(() => {
-    if (loading) return
-    const grid = gridRef.current
-    if (!grid) return
-    return attachStadiumTilt(grid)
-  }, [loading, filtered])
-
   return (
     <section id="matchs" className="hp-section" style={{ scrollMarginTop: '72px' }}>
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
@@ -257,7 +246,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
         {/* Contenu */}
         {loading ? (
           <div className="hp-mc-grid" aria-hidden="true" ref={loading ? gridRef : undefined}>
-            {[1, 2, 3, 4].map(i => <div key={i} className="hp-mc-card hp-skeleton" />)}
+            {[1, 2, 3, 4].map(i => <div key={i} className="pcv2-skel" aria-hidden="true" />)}
           </div>
         ) : filtered.length === 0 ? (
           <div className="hp-empty">
@@ -285,7 +274,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
               </h3>
             )}
             {todayItems.map((m, i) => (
-              <MatchCard key={`${m.match}-${m.date}-${m.time}`} m={m} index={i} lang={lang} results={results} nowTs={nowTs} />
+              <MatchCard key={`${m.match}-${m.date}-${m.time}`} m={m} lang={lang} results={results} nowTs={nowTs} />
             ))}
             {upcomingItems.length > 0 && (
               <h3 data-match-group="upcoming" className="hp-mc-group">
@@ -299,7 +288,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
               </h3>
             )}
             {upcomingItems.map((m, i) => (
-              <MatchCard key={`${m.match}-${m.date}-${m.time}`} m={m} index={todayItems.length + i} lang={lang} results={results} nowTs={nowTs} />
+              <MatchCard key={`${m.match}-${m.date}-${m.time}`} m={m} lang={lang} results={results} nowTs={nowTs} />
             ))}
           </div>
         )}
@@ -311,51 +300,13 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
   )
 }
 
-// ─── Stadium Signal — helpers de la maquette A validée (23/11/2026) ──────────
-
-// Libellé humain du marché (« Over 2,5 buts » / « Les deux équipes marquent »).
-function marketLabel(market: 'BTTS' | 'O2.5', lang: Locale): string {
-  if (market === 'BTTS') {
-    return lang === 'en' ? 'Both teams to score' : lang === 'ar' ? 'كلا الفريقين يسجلان' : 'Les deux équipes marquent'
-  }
-  return lang === 'en' ? 'Over 2.5 goals' : lang === 'ar' ? 'أكثر من 2.5 هدف' : 'Over 2,5 buts'
-}
-
-// ─── ProbRing — jauge circulaire du pronostic principal (maquette A) ─────
-function ProbRing({ value, ringId, sub, ariaLabel, valueClassName }: { value: number; ringId: string; sub: string; ariaLabel: string; valueClassName?: string }) {
-  const pct = Math.min(100, Math.max(0, Math.round((Number.isFinite(value) ? value : 0) * 100)))
-  const radius = 31
-  const circumference = 2 * Math.PI * radius
-  const dash = (pct / 100) * circumference
-  return (
-    <div className="btx-ring" role="img" aria-label={ariaLabel}>
-      <svg viewBox="0 0 74 74" width="74" height="74" aria-hidden="true" focusable="false">
-        <circle cx="37" cy="37" r={radius} fill="none" stroke="rgba(178,202,238,0.10)" strokeWidth="7" />
-        <circle
-          cx="37" cy="37" r={radius} fill="none"
-          stroke={`url(#${ringId})`} strokeWidth="7" strokeLinecap="round"
-          strokeDasharray={`${dash.toFixed(1)} ${circumference.toFixed(1)}`}
-          transform="rotate(-90 37 37)"
-        />
-        <defs>
-          <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2A5CD8" />
-            <stop offset="1" stopColor="#6BA1FF" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <span className="btx-ring__val" aria-hidden="true">
-        <b className={valueClassName}>{pct}%</b>
-        <i>{sub}</i>
-      </span>
-    </div>
-  )
-}
-
-/* ═══ Carte de match ═══ */
-function MatchCard({ m, index, lang, results, nowTs }: {
+// ─── Carte de match V2 — nouveau langage (cahier des charges refonte §5) ────
+// En-tête (compétition + statut + résultat vérifié) → affiche (équipes,
+// heure/score local) → point focal (marché + sélection + probabilité) →
+// marché complémentaire → méta source → accès détail. Pipeline de données
+// public inchangé (picks Gemini validés, historique joint, logos ESPN).
+function MatchCard({ m, lang, results, nowTs }: {
   m: FeedItem
-  index: number
   lang: Locale
   results: Map<string, HistoryRecord>
   nowTs: number
@@ -379,10 +330,10 @@ function MatchCard({ m, index, lang, results, nowTs }: {
     : null
 
   const picks: MarketPick[] = (Array.isArray(m.predictions) ? m.predictions : []).slice(0, 3)
-  // Pronostic principal (maquette A validée) : premier pick publié ; les picks
-  // supplémentaires passent en tuiles, la cote Over 2,5 complète la rangée.
+  // Pronostic principal : premier pick publié ; les picks supplémentaires
+  // passent en tuile complémentaire.
   const heroPick = picks[0] ?? null
-  const extraPicks = picks.slice(1)
+  const extraPick = picks[1] ?? null
 
   const matchHref = m.home && m.away && m.date
     ? localizedPath(`/match/${generateMatchSlug(m.home, m.away, m.date)}`, lang)
@@ -392,176 +343,59 @@ function MatchCard({ m, index, lang, results, nowTs }: {
   const homeLogo = resolveTeamLogoSrc(resolvedLogos?.homeLogo ?? m.homeLogo)
   const awayLogo = resolveTeamLogoSrc(resolvedLogos?.awayLogo ?? m.awayLogo)
 
-  const upcomingLabel = lang === 'en' ? 'UPCOMING' : lang === 'ar' ? 'قادمة' : 'À VENIR'
-  const finishedLabel = lang === 'en' ? 'FINISHED' : lang === 'ar' ? 'منتهية' : 'TERMINÉ'
   const statusLabel = isFinished
-    ? won ? t.home2.mcWon : lost ? t.home2.mcLost : finishedLabel
+    ? won ? t.home2.mcWon : lost ? t.home2.mcLost : (lang === 'en' ? 'Finished' : lang === 'ar' ? 'منتهية' : 'Terminé')
     : matchStatus === 'live'
       ? KICKOFF_I18N[lang].live
       : matchStatus === 'finished'
         ? t.home2.mcVerifying
-        : upcomingLabel
-  const statusClass = isFinished
-    ? won ? 'is-won' : lost ? 'is-lost' : 'is-finished'
-    : matchStatus === 'live'
-      ? 'is-live'
-      : matchStatus === 'finished'
-        ? 'is-review'
-        : 'is-upcoming'
+        : (lang === 'en' ? 'Upcoming' : lang === 'ar' ? 'قادمة' : 'À venir')
 
-  const statusText = statusLabel
-  const ringId = `mc-ring-${Math.min(index, 8)}-${matchSlug.replace(/[^a-zA-Z0-9]/g, '').slice(0, 24)}`
+  // Badge résultat vérifié (couleur sémantique + libellé — jamais la couleur seule).
+  const resultBadge = isFinished
+    ? { status: (won ? 'won' : lost ? 'lost' : 'verifying') as 'won' | 'lost' | 'verifying', label: statusLabel, score: hasResult ? record?.finalScore : undefined }
+    : null
 
-  // Ligne de provenance (maquette A) — véridique : bookmaker des cotes,
-  // tels qu'ils sortent du pipeline public. (Aucune mention de fournisseur
-  // d'analyse IA n'est affichée — décision produit.)
-  const provBits: string[] = []
-  if (m.odds?.provider) provBits.push(`${lang === 'en' ? 'Source' : lang === 'ar' ? 'المصدر' : 'Source'} ${m.odds.provider}`)
-  const coteValue = typeof m.odds?.over25 === 'number' && Number.isFinite(m.odds.over25) ? m.odds.over25 : null
-  const coteImplied = coteValue !== null && coteValue > 1 ? Math.min(100, Math.max(0, (1 / coteValue) * 100)) : null
+  const cardStatus: 'scheduled' | 'live' | 'finished' = isFinished
+    ? 'finished'
+    : matchStatus === 'live' ? 'live' : 'scheduled'
+
+  const toV2Pick = (p: MarketPick | null) => {
+    if (!p) return null
+    const typeUp = (p.type || '').toUpperCase()
+    const isBtts = p.market === 'BTTS' || typeUp.includes('BTTS') || typeUp.includes('BOTH')
+    const isOver = p.market === 'O2.5' || typeUp.includes('OVER') || typeUp.includes('2.5')
+    if (!isBtts && !isOver) return null
+    return {
+      market: (isBtts ? 'BTTS' : 'O2.5') as 'BTTS' | 'O2.5',
+      prediction: (p.prediction === 'Non' ? 'Non' : 'Oui') as 'Oui' | 'Non',
+      proba: typeof p.proba === 'number' && p.proba >= 0 && p.proba <= 1 ? p.proba : 0,
+    }
+  }
+
+  const sourceLabel = m.odds?.provider || null
 
   return (
-    <article
-      data-match-date={m.date}
-      data-match={m.match}
-      data-match-league={m.league}
-      className={`btp-match-card hp-mc-card hp-mc-card--approved hp-mc-card--signal${won ? ' is-won' : ''}${lost ? ' is-lost' : ''}${matchStatus === 'live' && !isFinished ? ' is-live' : ''}`}
-      style={{ ['--card-order' as string]: index }}
+    <PredictionCardV2
+      home={m.home}
+      away={m.away}
+      homeLogo={homeLogo}
+      awayLogo={awayLogo}
+      league={m.league}
+      date={m.date}
+      time={m.time}
+      status={cardStatus}
+      heroPick={toV2Pick(heroPick)}
+      otherPick={toV2Pick(extraPick)}
+      odds={m.odds ?? null}
+      sourceLabel={sourceLabel ?? undefined}
+      countdown={countdown && matchStatus !== 'live' && !isFinished ? `${KICKOFF_I18N[lang].startsSoon} ${countdown}` : null}
+      matchPath={matchHref || null}
       lang={lang}
-      dir={lang === 'ar' ? 'rtl' : 'ltr'}
-    >
-      <div className="btp-match-card__meta">
-        <span className="btp-match-card__league">{m.league}</span>
-        <span className={`hp-mc-status ${statusClass}`}>
-          {matchStatus === 'live' && !isFinished && <i aria-hidden="true" />}
-          {statusText}
-        </span>
-      </div>
-
-      {/* ─── AFFICHE — crêtes + coup d'envoi (maquette A) ─── */}
-      <div className="btp-match-card__fixture">
-        <div className="btp-match-card__team">
-          <span className="btp-match-card__crest">
-            <span aria-hidden="true">{m.home.slice(0, 1).toUpperCase()}</span>
-            {homeLogo && <img src={homeLogo} alt="" width={40} height={40} loading="lazy" decoding="async" onLoad={event => { event.currentTarget.classList.add('is-loaded'); event.currentTarget.previousElementSibling?.classList.add('is-hidden') }} onError={event => { event.currentTarget.style.display = 'none' }} />}
-          </span>
-          <strong className="hp-mc-team-name">{m.home}</strong>
-        </div>
-        <div className="hp-mc-time-row">
-          {isFinished && hasResult ? (
-            <strong className="btp-match-card__score">{record?.finalScore}</strong>
-          ) : (
-            <strong>{m.time || '--:--'}</strong>
-          )}
-          <span>{formatCardDate(m.date, lang)} · {t.home2.mcTz}</span>
-          <em className="btp-match-card__vsmark" aria-hidden="true">VS</em>
-        </div>
-        <div className="btp-match-card__team btp-match-card__team--away">
-          <span className="btp-match-card__crest">
-            <span aria-hidden="true">{m.away.slice(0, 1).toUpperCase()}</span>
-            {awayLogo && <img src={awayLogo} alt="" width={40} height={40} loading="lazy" decoding="async" onLoad={event => { event.currentTarget.classList.add('is-loaded'); event.currentTarget.previousElementSibling?.classList.add('is-hidden') }} onError={event => { event.currentTarget.style.display = 'none' }} />}
-          </span>
-          <strong className="hp-mc-team-name">{m.away}</strong>
-        </div>
-      </div>
-
-      {/* ─── COMPTE À REBOURS (bannière dorée de la maquette) ─── */}
-      {countdown && matchStatus !== 'live' && !isFinished && (
-        <small className="btp-match-card__countdown">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 7v5l3 2" />
-          </svg>
-          {KICKOFF_I18N[lang].startsSoon} {countdown}
-        </small>
-      )}
-
-      {/* ─── PRONOSTIC PRINCIPAL — jauge circulaire (maquette A) ─── */}
-      {heroPick && (() => {
-        const typeUp = (heroPick.type || '').toUpperCase()
-        const heroIsBtts = heroPick.market === 'BTTS' || typeUp.includes('BTTS') || typeUp.includes('BOTH')
-        const selectionLabel = heroPick.prediction === 'Oui'
-          ? (lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui')
-          : heroPick.prediction === 'Non'
-            ? (lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non')
-            : heroPick.prediction
-        const probability = typeof heroPick.proba === 'number' && heroPick.proba >= 0 && heroPick.proba <= 1
-          ? Math.round(heroPick.proba * 100)
-          : null
-        return (
-          <div className={`btx-pick ${heroIsBtts ? 'btp-market--btts' : 'btp-market--over25'}`} data-market={heroIsBtts ? 'BTTS' : 'O2.5'}>
-            <div className="btx-pick__copy">
-              <span className="btx-pick__lab">
-                {lang === 'fr' ? 'Pronostic principal' : lang === 'en' ? 'Main pick' : 'التنبؤ الرئيسي'}
-              </span>
-              <span className="btx-pick__market">{marketLabel(heroIsBtts ? 'BTTS' : 'O2.5', lang)}</span>
-              <strong className="hp-pick__selection btx-pick__sel" data-prediction={heroPick.prediction === 'Oui' ? 'yes' : heroPick.prediction === 'Non' ? 'no' : 'unknown'}>
-                {selectionLabel}
-              </strong>
-            </div>
-            {probability !== null && (
-              <ProbRing value={heroPick.proba as number} ringId={ringId} sub={lang === 'en' ? 'est.' : lang === 'ar' ? 'تقديري' : 'estimé'} valueClassName="hp-pick__confidence" ariaLabel={`${probability}%`} />
-            )}
-          </div>
-        )
-      })()}
-
-      {/* ─── TUILES : picks complémentaires + cote Over 2,5 (maquette A) ─── */}
-      {(extraPicks.length > 0 || coteValue !== null) && (
-        <div className="btx-tiles" aria-label={lang === 'en' ? 'Context stats' : lang === 'ar' ? 'بيانات السياق' : 'Données de contexte'}>
-          {extraPicks.map(p => {
-            const typeUp = (p.type || '').toUpperCase()
-            const isBtts = p.market === 'BTTS' || typeUp.includes('BTTS') || typeUp.includes('BOTH')
-            const marketShort = isBtts
-              ? 'BTTS'
-              : typeUp.includes('OVER') || typeUp.includes('2.5') || typeUp.includes('O2.5')
-                ? (lang === 'en' ? 'Over 2.5' : lang === 'ar' ? 'أكثر من 2.5' : 'Over 2,5')
-                : p.type
-            const selectionLabel = p.prediction === 'Oui'
-              ? (lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui')
-              : p.prediction === 'Non'
-                ? (lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non')
-                : p.prediction
-            const probability = typeof p.proba === 'number' && p.proba >= 0 && p.proba <= 1
-              ? Math.round(p.proba * 100)
-              : null
-            return (
-              <div key={p.market ?? p.type} className={`btx-prob ${isBtts ? 'btp-market--btts' : 'btp-market--over25'}`} data-market={isBtts ? 'BTTS' : 'O2.5'}>
-                <span className="btx-prob__head">
-                  <span className="btx-prob__label">{marketShort}</span>
-                  {probability !== null && <strong className="hp-pick__confidence btx-prob__value">{probability}%</strong>}
-                </span>
-                <strong className="hp-pick__selection" data-prediction={p.prediction === 'Oui' ? 'yes' : p.prediction === 'Non' ? 'no' : 'unknown'}>{selectionLabel}</strong>
-                {probability !== null && (
-                  <span className="btx-bar" aria-hidden="true">
-                    <i className="btx-bar__fill" style={{ ['--w' as string]: `${probability}%` }} />
-                  </span>
-                )}
-              </div>
-            )
-          })}
-          {coteValue !== null && (
-            <div className="btx-cote">
-              <span className="btx-cote__k">{lang === 'en' ? 'Over 2.5 odds' : lang === 'ar' ? 'سعر أكثر من 2.5' : 'Cote Over 2,5'}</span>
-              <span className="btx-cote__v"><b>{coteValue.toFixed(2)}</b></span>
-              <span className="btx-cote__mini" aria-hidden="true">
-                <i style={{ width: coteImplied != null ? `${coteImplied.toFixed(1)}%` : '0%' }} />
-              </span>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ─── SOURCE (maquette A) ─── */}
-      {provBits.length > 0 && <p className="btx-prov" dir="ltr">{provBits.join(' · ')}</p>}
-
-      {/* ─── CTA « Ouvrir l'analyse » (maquette A) ─── */}
-      {matchHref && (
-        <a className="hp-mc-open btx-cta" href={matchHref} data-cta={`mc-open-${index}`}>
-          <span>{t.home2.mcOpen}</span>
-          
-        </a>
-      )}
-    </article>
+      ariaLabel={`${m.home} ${lang === 'ar' ? 'ضد' : 'vs'} ${m.away} — ${m.league}`}
+      dimmed={isFinished}
+      resultBadge={resultBadge}
+      dataAttributes={{ 'data-match': m.match, 'data-match-date': m.date, 'data-match-league': m.league }}
+    />
   )
 }

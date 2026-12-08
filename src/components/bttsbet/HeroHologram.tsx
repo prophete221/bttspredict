@@ -59,8 +59,8 @@ export default function HeroHologram() {
           </radialGradient>
           <radialGradient id="hp-holo-halo" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#6FC6DF" stopOpacity="0.22" />
-            <stop offset="62%" stopColor="#3E7BFA" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#3E7BFA" stopOpacity="0" />
+            <stop offset="62%" stopColor="#65B9E8" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#65B9E8" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="hp-holo-line" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#9ADBE3" stopOpacity="0.05" />

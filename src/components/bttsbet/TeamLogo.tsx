@@ -87,7 +87,7 @@ export default function TeamLogo({ src, name }: { src?: string; name: string }) 
           style={{
             fontSize: '0.72rem',
             fontWeight: 900,
-            color: '#34D399',
+            color: '#4CC38A',
             letterSpacing: '0.02em',
           }}
         >

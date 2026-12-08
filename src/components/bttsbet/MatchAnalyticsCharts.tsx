@@ -19,7 +19,7 @@ interface MatchAnalyticsChartsProps {
 
 const COLORS = {
   btts: '#2F7DFF',
-  over: '#34D399',
+  over: '#4CC38A',
   slate: '#9DABBB',
   grid: '#2B3A50',
 }

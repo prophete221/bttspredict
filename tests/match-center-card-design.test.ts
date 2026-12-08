@@ -2,41 +2,38 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const component = readFileSync('src/components/bttsbet/MatchCenter.tsx', 'utf8')
+const cardV2 = readFileSync('src/components/bttsbet/PredictionCardV2.tsx', 'utf8')
 const styles = readFileSync('src/app/globals.css', 'utf8')
-const redesignStyles = readFileSync('src/app/refonte-2026.css', 'utf8')
+const artStyles = readFileSync('src/app/art-2026.css', 'utf8')
 
-describe('homepage Match Center card design', () => {
-  it('shows the Today and Upcoming groups with match status, kickoff, teams and picks', () => {
+describe('homepage Match Center card design (système V2 « Glacier Data »)', () => {
+  it('shows the Today and Upcoming groups with status, kickoff, teams and picks', () => {
     expect(component).toContain('data-match-group="today"')
     expect(component).toContain('data-match-group="upcoming"')
-    expect(component).toContain('className={`hp-mc-status ${statusClass}`}')
-    expect(component).toContain('className="hp-mc-time-row"')
-    expect(component).toContain('className="hp-mc-team-name"')
-    expect(component).toContain('className="hp-pick__selection"')
-    // Maquette A « Stadium Signal » validée : la confiance du pick est portée
-    // par la jauge circulaire (valueClassName) et les tuiles complémentaires.
-    expect(component).toContain('valueClassName="hp-pick__confidence"')
-    expect(component).toContain('className="hp-pick__confidence btx-prob__value"')
+    // Nouvelle carte V2 : statut + résultat vérifié portés par des chips libellées
+    expect(cardV2).toContain('pcv2__status-dot')
+    expect(cardV2).toContain('pcv2__kick-time')
+    expect(cardV2).toContain('pcv2__team-name')
+    expect(cardV2).toContain('pcv2__selection')
+    // La confiance est portée par une barre de probabilité avec valeur numérique
+    expect(cardV2).toContain('pcv2__probval')
+    expect(cardV2).toContain('role="img"')
   })
 
-  it('keeps date and countdown out of a narrow center column and pluralizes one match correctly', () => {
-    expect(component).toContain('className="btp-match-card__countdown"')
+  it('keeps date and countdown out of the focal zone and pluralizes one match correctly', () => {
+    expect(cardV2).toContain('pcv2__kick')
     expect(component).toContain("count === 1 ? 'match' : 'matches'")
-    expect(redesignStyles).toContain('grid-template-columns: minmax(0, 1fr) minmax(max-content, auto) minmax(0, 1fr)')
-    expect(redesignStyles).toContain('#main-content .btp-match-card__fixture > .hp-mc-time-row { grid-column: 1 / -1; grid-row: 2; width: 100%; }')
-    expect(redesignStyles).toContain('white-space: nowrap;')
+    expect(artStyles).toContain('grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)')
+    expect(artStyles).toContain('font-variant-numeric: tabular-nums')
+    expect(artStyles).toContain('white-space: nowrap;')
   })
 
-  it('keeps both crests centered and long team names fully readable at desktop and mobile widths', () => {
-    const finalFix = redesignStyles.slice(redesignStyles.lastIndexOf('/* MatchCenter — alignement équipe/logo'))
-    expect(finalFix).toContain('grid-template-columns: minmax(0, 1fr) minmax(70px, max-content) minmax(0, 1fr)')
-    expect(finalFix).toContain('grid-column: 1 / -1;')
-    expect(finalFix).toContain('flex-direction: column !important;')
-    expect(finalFix).toContain('width: 48px !important;')
-    expect(finalFix).toContain('white-space: normal !important;')
-    expect(finalFix).toContain('-webkit-line-clamp: unset !important;')
-    expect(finalFix).toContain('overflow-wrap: anywhere;')
-    expect(finalFix).toContain('@media (max-width: 639px)')
+  it('keeps both crests centered and long team names fully readable on every width', () => {
+    expect(artStyles).toContain('overflow-wrap: anywhere;')
+    expect(artStyles).toContain('.pcv2__fixture')
+    expect(artStyles).toContain('@media (min-width: 640px)')
+    // Les noms longs ne tronquent jamais de façon illisible (§8)
+    expect(cardV2).not.toContain('truncate')
   })
 
   it('keeps public verified predictions and limits logo substitutions to approved match slugs', () => {
@@ -63,6 +60,16 @@ describe('homepage Match Center card design', () => {
     expect(component).toContain("import { resolveTeamLogoSrc } from '@/lib/teamLogoOverrides'")
     expect(component).toContain('const homeLogo = resolveTeamLogoSrc(resolvedLogos?.homeLogo ?? m.homeLogo)')
     expect(component).toContain('const awayLogo = resolveTeamLogoSrc(resolvedLogos?.awayLogo ?? m.awayLogo)')
+  })
+
+  it('uses the shared V2 card language with verified result badges (never color-only)', () => {
+    expect(component).toContain('import PredictionCardV2')
+    expect(component).toContain('resultBadge')
+    expect(cardV2).toContain("pcv2__status--${resultBadge.status}")
+    expect(cardV2).toContain('resultBadge?.score')
+    // Aucun tilt 3D décoratif ne subsiste (§12)
+    expect(component).not.toContain('attachStadiumTilt')
+    expect(artStyles).toContain('transform: none !important')
   })
 
   it('scopes the redesign styles to the home Match Center', () => {
