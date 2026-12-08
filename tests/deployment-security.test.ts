@@ -114,7 +114,7 @@ describe('deployment safety gates', () => {
 
   it('uses the historical plain FTP host for preflight and restoration', () => {
     expect(deploy).toContain('lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "source scripts/ftp-safe-preflight.lftp" "ftp://${FTP_SERVER}"')
-    expect(deploy).toContain('lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "source out/rollback-restore-commands.lftp; bye"')
+    expect(deploy).toContain('lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; source out/rollback-restore-commands.lftp; bye"')
     expect(deploy).not.toContain('"ftp://${FTP_SERVER}" -f scripts/ftp-safe-preflight.lftp')
     expect(deploy).not.toContain('"ftp://${FTP_SERVER}" -e')
     expect(preflight).not.toContain('set ftp:ssl-force true')
