@@ -71,6 +71,7 @@ const expected = rows.filter(row => {
   if (!/^\d{2}:\d{2}$/.test(String(row.time || ''))) return false
   const [hours, minutes] = row.time.split(':').map(Number)
   const [year, month, day] = row.date.split('-').map(Number)
+  if (hours > 23 || minutes > 59) return false
   const kickoff = Date.UTC(year, month - 1, day, hours, minutes)
   return Number.isFinite(kickoff) && kickoff > now
 })
