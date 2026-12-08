@@ -95,7 +95,7 @@ export default function FreePredictionsWidget() {
                   ? 'Links lead to partner operators. Check their terms and availability before registering. 18+.'
                   : 'تؤدي الروابط إلى المشغلين الشركاء. تحقق من الشروط والتوافر قبل التسجيل. 18+.'}
             </p>
-            <a href={localizedPath('/code-promo-linebet-senegal', locale)} className="shrink-0 text-[11px] font-bold" style={{ color: 'var(--brand-indigo)' }}>
+            <a href={localizedPath('/code-promo-linebet', locale)} className="shrink-0 text-[11px] font-bold" style={{ color: 'var(--brand-indigo)' }}>
               {locale === 'fr' ? 'Voir les guides →' : locale === 'en' ? 'Partner guides →' : 'أدلة الشركاء ←'}
             </a>
           </div>
