@@ -6,6 +6,7 @@ const constants = readFileSync('src/lib/constants.ts', 'utf8')
 const footer = readFileSync('src/components/bttsbet/Footer.tsx', 'utf8')
 const hero = readFileSync('src/components/bttsbet/Hero.tsx', 'utf8')
 const matchCenter = readFileSync('src/components/bttsbet/MatchCenter.tsx', 'utf8')
+const cardV2 = readFileSync('src/components/bttsbet/PredictionCardV2.tsx', 'utf8')
 const redesignCss = readFileSync('src/app/refonte-2026.css', 'utf8')
 
 describe('homepage SEO structure and market styling', () => {
@@ -17,18 +18,19 @@ describe('homepage SEO structure and market styling', () => {
     expect(homepage).toContain('JSON.stringify(faqJsonLd)')
   })
 
-  it('keeps dashboard mobile order and BTTS/Over colors distinct after localized overrides', () => {
+  it('keeps dashboard mobile order and BTTS/Over colors distinct after the Glacier redesign', () => {
     const dashboardCss = readFileSync('src/app/football-intelligence.css', 'utf8')
     const matchPage = readFileSync('src/app/match/[slug]/page.tsx', 'utf8')
+    const artCss = readFileSync('src/app/art-2026.css', 'utf8')
     expect(dashboardCss).not.toMatch(/grid-template-areas:\s*"filters"\s*"insights"\s*"feed"/)
     expect(dashboardCss).toContain('#btts-today-dashboard .btx-prob[data-market="BTTS"] .btx-prob__value')
     expect(dashboardCss).toContain('#btts-today-dashboard .btx-prob[data-market="O2.5"] .btx-prob__value')
-    expect(dashboardCss).toContain('#main-content [data-market="BTTS"] [style*="#34D399"]')
-    expect(dashboardCss).toContain('#main-content [data-market="O2.5"] [style*="#FBBF24"]')
-    expect(dashboardCss).toContain('#main-content [data-market="BTTS"] [role="img"][aria-label*="%"] > div')
-    expect(dashboardCss).toContain('#main-content [data-market="O2.5"] [role="img"][aria-label*="%"] > div')
+    // Cahier des charges §3.2/§5 : BTTS = bleu glacier, Over 2.5 = lavande —
+    // distincts, lisibles, et plus aucun vert bookmaker comme identité de marché.
+    expect(artCss).toContain('--id-btts: var(--at-accent);')
+    expect(artCss).toContain('--id-over: var(--at-lav);')
     expect(matchPage).toContain('data-market={marketKey}')
-    expect(matchPage).toContain("const marketColor = isBtts ? '#34D399' : isOver ? '#FBBF24'")
+    expect(matchPage).toContain("const marketColor = isBtts ? '#65B9E8' : isOver ? '#9B9DEB'")
   })
 
   it('preserves structured SEO fields and does not attach an unverified Linebet bonus to the home link', () => {
@@ -42,7 +44,9 @@ describe('homepage SEO structure and market styling', () => {
   it('styles BTTS and Over picks by their Gemini market, not their array position', () => {
     // Hero marque (maquette validée) : classes par marché, jamais par position.
     expect(hero).toContain("p.type === 'BTTS' ? ' is-btts' : p.type.includes('Over')")
-    expect(matchCenter).toContain("isBtts ? 'btp-market--btts' : 'btp-market--over25'")
+    // Carte V2 : le marché pilote la variante via data-market (jamais la position).
+    expect(cardV2).toContain('data-market={heroPick?.market ?? undefined}')
+    expect(cardV2).toContain('data-market={otherPick.market}')
     expect(redesignCss).toContain('.bp-feature__pick.is-btts strong')
     expect(redesignCss).toContain('.bp-feature__pick.is-over strong')
     expect(redesignCss).toContain('.btp-market.btp-market--btts .btp-market__name')

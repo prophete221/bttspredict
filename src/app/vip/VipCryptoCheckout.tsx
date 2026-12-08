@@ -3,9 +3,11 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import type { Locale } from '@/lib/i18n'
+import { EmailLogo, TelegramLogo, WhatsAppLogo } from './ChannelLogos'
+import { CryptoLogo, cryptoAssetLabel, type CryptoAsset } from './CryptoLogos'
 
 type Plan = 'gold' | 'diamond'
-type Asset = 'USDT_TRC20' | 'TRX' | 'BTC' | 'SOL' | 'DOGE'
+type Asset = CryptoAsset
 type Channel = 'telegram' | 'whatsapp' | 'email'
 type Order = {
   id: string; receiptToken: string; plan: Plan; asset: Asset; network: string; amount: string
@@ -27,6 +29,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'Ton abonnement VIP est actif.', rejected: 'La demande n’a pas pu être acceptée. Contacte le support avec ta référence.',
     expired: 'Cette demande a expiré. Tu peux recommencer.', refresh: 'Actualiser', reference: 'Référence',
     telegramJoin: 'Rejoindre le canal Telegram', whatsappJoin: 'Rejoindre le canal WhatsApp',
+    invalidOrder: 'La demande est incomplète ou invalide. Vérifie ton identifiant Telegram (5 à 32 caractères) ou ton numéro WhatsApp avec l’indicatif pays (ex. +221771234567), puis réessaie.', originError: 'Cette page a été ouverte depuis un domaine non autorisé. Reviens sur https://bttspredict.com puis reprends ton achat.',
     error: 'Impossible de traiter la demande. Réessaie.', rateLimited: 'Trop de tentatives en peu de temps. Attends 15 minutes avant de réessayer.', quoteUnavailable: 'Le cours de cette cryptomonnaie est momentanément indisponible. Réessaie ou choisis USDT.', walletUnavailable: 'Cette cryptomonnaie n’est pas configurée pour le paiement. Choisis un autre actif.', orderUnavailable: 'Le service de paiement est momentanément indisponible. Réessaie dans quelques instants.', close: 'Fermer', startAgain: 'Recommencer',
     usdt: 'USDT · TRON (TRC20)', trx: 'TRX · TRON', btc: 'Bitcoin · BTC', sol: 'Solana · SOL', doge: 'Dogecoin · DOGE',
     network: 'Réseau', price: 'Forfait',
@@ -42,6 +45,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'Your VIP subscription is active.', rejected: 'The request could not be approved. Contact support with your reference.',
     expired: 'This request has expired. You can start again.', refresh: 'Refresh', reference: 'Reference',
     telegramJoin: 'Join the Telegram channel', whatsappJoin: 'Join the WhatsApp channel',
+    invalidOrder: 'The request is incomplete or invalid. Check your Telegram username (5 to 32 characters) or your WhatsApp number with country code (e.g. +221771234567), then try again.', originError: 'This page was opened from a domain that is not allowed. Go back to https://bttspredict.com and resume your purchase.',
     error: 'Could not process your request. Please try again.', rateLimited: 'Too many attempts in a short period. Wait 15 minutes before trying again.', quoteUnavailable: 'The price quote for this cryptocurrency is temporarily unavailable. Try again or choose USDT.', walletUnavailable: 'This cryptocurrency is not configured for payment. Choose another asset.', orderUnavailable: 'The payment service is temporarily unavailable. Please try again shortly.', close: 'Close', startAgain: 'Start again',
     usdt: 'USDT · TRON (TRC20)', trx: 'TRX · TRON', btc: 'Bitcoin · BTC', sol: 'Solana · SOL', doge: 'Dogecoin · DOGE',
     network: 'Network', price: 'Plan',
@@ -57,30 +61,48 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'اشتراك VIP الخاص بك نشط.', rejected: 'تعذرت الموافقة على الطلب. تواصل مع الدعم باستخدام رقم الطلب.',
     expired: 'انتهت صلاحية هذا الطلب. يمكنك البدء من جديد.', refresh: 'تحديث', reference: 'رقم الطلب',
     telegramJoin: 'الانضمام إلى قناة تيليجرام', whatsappJoin: 'الانضمام إلى قناة واتساب',
+    invalidOrder: 'الطلب غير مكتمل أو غير صالح. تحقق من اسم المستخدم على تيليغرام (5 إلى 32 حرفاً) أو رقم واتساب مع رمز الدولة (مثال +221771234567) ثم أعد المحاولة.', originError: 'فُتحت هذه الصفحة من نطاق غير مسموح. عد إلى https://bttspredict.com ثم استأنف عملية الشراء.',
     error: 'تعذرت معالجة طلبك. حاول مرة أخرى.', rateLimited: 'محاولات كثيرة خلال وقت قصير. انتظر 15 دقيقة ثم أعد المحاولة.', quoteUnavailable: 'سعر هذه العملة غير متاح مؤقتاً. حاول مجدداً أو اختر USDT.', walletUnavailable: 'هذه العملة غير مهيأة للدفع. اختر عملة أخرى.', orderUnavailable: 'خدمة الدفع غير متاحة مؤقتاً. حاول بعد قليل.', close: 'إغلاق', startAgain: 'ابدأ من جديد',
     usdt: 'USDT · TRON (TRC20)', trx: 'TRX · TRON', btc: 'Bitcoin · BTC', sol: 'Solana · SOL', doge: 'Dogecoin · DOGE',
     network: 'الشبكة', price: 'الباقة',
   },
 }
 
-const ASSETS: { id: Asset; label: keyof typeof COPY.fr; icon: string; color: string }[] = [
-  { id: 'USDT_TRC20', label: 'usdt', icon: 'tether', color: '26A17B' },
-  { id: 'TRX', label: 'trx', icon: 'tron', color: 'EF0027' },
-  { id: 'BTC', label: 'btc', icon: 'bitcoin', color: 'F7931A' },
-  { id: 'SOL', label: 'sol', icon: 'solana', color: '9945FF' },
-  { id: 'DOGE', label: 'doge', icon: 'dogecoin', color: 'C2A633' },
+const ASSETS: { id: Asset; label: keyof typeof COPY.fr }[] = [
+  { id: 'USDT_TRC20', label: 'usdt' },
+  { id: 'TRX', label: 'trx' },
+  { id: 'BTC', label: 'btc' },
+  { id: 'SOL', label: 'sol' },
+  { id: 'DOGE', label: 'doge' },
 ]
 
 
 function ContactMark({ channel }: { channel: Channel }) {
-  if (channel === 'email') return <svg className="vip-contact-mark vip-contact-mark--email" viewBox="0 0 24 24" role="img" aria-label="Email"><path fill="currentColor" d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8.1L3.8 7h16.4L12 13.1Zm-9 4.4V8.7l8.4 6.2a1 1 0 0 0 1.2 0L21 8.7v8.8H3Z"/></svg>
+  if (channel === 'email') return <EmailLogo className="vip-contact-mark" />
   return channel === 'telegram'
-    ? <svg className="vip-contact-mark vip-contact-mark--telegram" viewBox="0 0 24 24" role="img" aria-label="Telegram"><path fill="currentColor" d="M21.7 3.3 18.4 20c-.25 1.18-.9 1.47-1.82.92l-5.03-3.7-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.62-.2L5.64 13.6.68 12.05c-1.08-.34-1.1-1.08.23-1.6L20.3 2.9c.9-.33 1.68.22 1.4.4Z"/></svg>
-    : <svg className="vip-contact-mark vip-contact-mark--whatsapp" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="currentColor" d="M12.04 2a9.8 9.8 0 0 0-8.42 14.82L2.2 22l5.32-1.39A9.9 9.9 0 1 0 12.04 2Zm0 17.9a8.1 8.1 0 0 1-4.12-1.12l-.3-.18-3.16.83.84-3.08-.2-.32A8.1 8.1 0 1 1 12.04 19.9Zm4.45-6.07c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.3.98 2.46c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
+    ? <TelegramLogo className="vip-contact-mark" />
+    : <WhatsAppLogo className="vip-contact-mark" />
 }
 function CryptoMark({ asset }: { asset: Asset }) {
-  const symbols: Record<Asset, string> = { USDT_TRC20: '₮', TRX: 'TRX', BTC: '₿', SOL: '◎', DOGE: 'Ð' }
-  return <span className={`vip-crypto-mark vip-crypto-mark--${asset.toLowerCase()}`} aria-hidden="true">{symbols[asset]}</span>
+  // Logos officiels vectoriels (composant partagé avec les boutons d'achat) :
+  // aucun caractère Unicode ou initiale en substitut.
+  return <CryptoLogo asset={asset} size={24} className="vip-crypto-logo" title={cryptoAssetLabel(asset)} />
+}
+
+/** Réponse JSON défensive : une page d'erreur non-JSON (edge, proxy) ne doit
+    pas faire planter le parse mais revenir comme une erreur mappée. */
+async function readJsonResult(response: Response): Promise<{ ok?: boolean; error?: string; order?: Order; status?: string }> {
+  try {
+    const data = await response.json()
+    return data && typeof data === 'object' ? data as { ok?: boolean; error?: string; order?: Order; status?: string } : { ok: false, error: 'invalid_json' }
+  } catch {
+    return { ok: false, error: 'invalid_json' }
+  }
+}
+
+function logOrderFailure(scope: string, code: string) {
+  // Trace technique sans donnée personnelle : uniquement le code d'erreur serveur.
+  if (typeof console !== 'undefined' && code) console.warn(`vip-crypto-${scope}-failed`, code)
 }
 
 export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Locale; plan: Plan; onClose: () => void }) {
@@ -123,17 +145,25 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
         }),
         cache: 'no-store',
       })
-      const result = await response.json()
+      const result = await readJsonResult(response)
       if (!response.ok || !result.ok) throw new Error(result.error || 'order_failed')
-      setOrder(result.order)
+      setOrder(result.order as Order)
     } catch (cause) {
       const code = cause instanceof Error ? cause.message : ''
+      logOrderFailure('order', code)
       const messages: Record<string, string> = {
         rate_limited: t.rateLimited,
         price_quote_unavailable: t.quoteUnavailable,
         wallet_not_configured: t.walletUnavailable,
         order_storage_unavailable: t.orderUnavailable,
         service_unavailable: t.orderUnavailable,
+        invalid_order: t.invalidOrder,
+        invalid_json: t.orderUnavailable,
+        payload_too_large: t.orderUnavailable,
+        not_found: t.orderUnavailable,
+        method_not_allowed: t.orderUnavailable,
+        origin_not_allowed: t.originError,
+        origin_required: t.originError,
       }
       setError(messages[code] || t.error)
     } finally { setBusy(false) }
@@ -148,10 +178,14 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
         headers: { Authorization: `Bearer ${order.receiptToken}` },
         cache: 'no-store',
       })
-      const result = await response.json()
+      const result = await readJsonResult(response)
       if (!response.ok || !result.ok) throw new Error(result.error || 'confirm_failed')
-      setOrder({ ...order, status: result.status })
-    } catch { setError(t.error) } finally { setBusy(false) }
+      setOrder({ ...order, status: result.status || order.status })
+    } catch (cause) {
+      const code = cause instanceof Error ? cause.message : ''
+      logOrderFailure('confirm', code)
+      setError(code === 'order_not_payable' || code === 'order_not_found' ? t.expired : t.error)
+    } finally { setBusy(false) }
   }
 
   async function refreshOrder() {
@@ -161,10 +195,14 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
       const response = await fetch(`${API}/crypto/orders/${encodeURIComponent(order.id)}/status`, {
         headers: { Authorization: `Bearer ${order.receiptToken}` }, cache: 'no-store',
       })
-      const result = await response.json()
-      if (!response.ok || !result.ok) throw new Error('status_failed')
+      const result = await readJsonResult(response)
+      if (!response.ok || !result.ok || !result.order) throw new Error(result.error || 'status_failed')
       setOrder({ ...order, ...result.order, receiptToken: order.receiptToken })
-    } catch { setError(t.error) } finally { setBusy(false) }
+    } catch (cause) {
+      const code = cause instanceof Error ? cause.message : ''
+      logOrderFailure('status', code)
+      setError(code === 'order_not_found' ? t.expired : t.error)
+    } finally { setBusy(false) }
   }
 
   async function copyAddress() {
@@ -226,7 +264,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <p><strong>{t.reference} :</strong> <code>{order.id}</code></p>
             <p><strong>{t.price} :</strong> {order.plan === 'gold' ? 'VIP Gold — $10' : 'VIP Diamond+ — $30'}</p>
             <p><strong>{t.network} :</strong> {order.network}</p>
-            <p><strong>{t.amount} :</strong> <code>{order.amount} {order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}</code></p>
+            <p><strong>{t.amount} :</strong> <span className="vip-crypto-amount"><CryptoLogo asset={order.asset} size={16} className="vip-crypto-logo" /><code>{order.amount} {order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}</code></span></p>
             <p><strong>{t.wallet} :</strong></p>
             <div className="vip-crypto-address"><code>{order.walletAddress}</code><button type="button" onClick={copyAddress}>{copied ? t.copied : t.copy}</button></div>
             <p className="vip-crypto-warning">{t.warning}</p>

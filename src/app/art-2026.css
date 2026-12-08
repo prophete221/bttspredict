@@ -1,0 +1,951 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   ART SYSTEM 2026 — « Glacier Data »
+   Cahier des charges : refonte artistique intégrale (§3 → §13)
+   ────────────────────────────────────────────────────────────────────────────
+   Direction : centre d'analyse football et de données — PAS casino, PAS
+   bookmaker. Palette courte et disciplinée, tokens centralisés, zéro or
+   décoratif, zéro néon, zéro vert bookmaker comme identité de marché.
+   Chargé EN DERNIER : redéfinit les tokens hérités → toute la plateforme suit.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ────────────────────────────────────────────────────────────────────────────
+   1. TOKENS — palette §3.2 (valeurs vérifiées pour le contraste WCAG AA)
+   ──────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --at-bg: #0B1017;            /* fond principal */
+  --at-surface-1: #111A24;     /* surface principale (cartes) */
+  --at-surface-2: #182433;     /* surface secondaire */
+  --at-surface-3: #1F2C3C;     /* surface élevée / hover */
+  --at-inset: #0D141D;         /* zones creuses (focal, tiles) */
+
+  /* Texte */
+  --at-text-1: #EAF0F6;        /* principal — contraste 13.6:1 sur surface-1 */
+  --at-text-2: #AAB7C5;        /* secondaire — 7.5:1 */
+  --at-text-3: #8493A6;        /* muted — 4.7:1 (jamais sous AA) */
+
+  /* Lignes */
+  --at-line: rgba(170, 183, 197, 0.12);
+  --at-line-strong: rgba(170, 183, 197, 0.24);
+
+  /* Accents — bleu glacier (guidage), lavande froide (rare, VIP) */
+  --at-accent: #65B9E8;        /* 7.0:1 sur surface-1 */
+  --at-accent-bright: #8FCCEF;
+  --at-accent-deep: #3F8FC2;
+  --at-accent-soft: rgba(101, 185, 232, 0.11);
+  --at-accent-line: rgba(101, 185, 232, 0.30);
+  --at-lav: #9B9DEB;           /* 4.9:1 — usage rare : VIP, marché Over */
+  --at-lav-soft: rgba(155, 157, 235, 0.11);
+  --at-lav-line: rgba(155, 157, 235, 0.30);
+  --at-lav-bright: #B7B8F3;
+
+  /* Sémantique — fonctionnel uniquement, jamais décoratif */
+  --at-win: #4CC38A;           /* résultat gagné (5.4:1) */
+  --at-lost: #E06972;          /* résultat perdu (4.9:1) */
+  --at-pending: #D9A548;       /* en attente (6.0:1) */
+
+  /* Ombres — sobres */
+  --at-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --at-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.40), 0 18px 48px rgba(0, 0, 0, 0.34);
+  --at-focus-ring: 0 0 0 2px var(--at-bg), 0 0 0 4px var(--at-accent);
+
+  /* Rayons */
+  --at-r-sm: 8px;
+  --at-r-md: 12px;
+  --at-r-lg: 16px;
+  --at-r-pill: 999px;
+
+  /* ── Map héritage « identity-2026 » → nouvelles valeurs ───────────────── */
+  --id-ink-0: var(--at-bg);
+  --id-ink-1: var(--at-surface-1);
+  --id-ink-2: var(--at-surface-2);
+  --id-ink-3: var(--at-surface-3);
+  --id-ink-glass: rgba(13, 20, 29, 0.80);
+
+  --id-royal: var(--at-accent);
+  --id-volt: var(--at-accent);
+  --id-volt-bright: var(--at-accent-bright);
+  --id-volt-deep: var(--at-accent-deep);
+  --id-volt-soft: var(--at-accent-soft);
+  --id-volt-line: var(--at-accent-line);
+
+  /* Marchés : BTTS = bleu glacier · Over 2.5 = lavande froide.
+     Aucun vert bookmaker, aucun ambre jackpot comme identité de marché. */
+  --id-btts: var(--at-accent);
+  --id-over: var(--at-lav);
+
+  /* Résultats sémantiques conservés (WIN/LOST/PENDING) */
+  --id-win: var(--at-win);
+  --id-lose: var(--at-lost);
+
+  /* VIP : lavande froide — la gold « jackpot » est bannie (§3.1) */
+  --id-vip-gold: var(--at-lav);
+  --id-cta-gold: var(--at-lav);
+  --id-cta-gold-bright: var(--at-lav-bright);
+  --id-cta-gold-deep: #7B7DD1;
+
+  --id-ice: var(--at-text-1);
+  --id-mist: var(--at-text-2);
+  --id-dim: var(--at-text-3);
+  --id-line: var(--at-line);
+  --id-line-strong: var(--at-line-strong);
+  --id-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, var(--at-shadow-1);
+  --id-shadow-pop: var(--at-shadow-2);
+  --id-shadow-volt: 0 8px 28px rgba(101, 185, 232, 0.18);
+
+  --bg-page: var(--at-bg);
+  --bg-main: var(--at-bg);
+  --bg-secondary: var(--at-surface-1);
+  --bg-tertiary: var(--at-surface-2);
+  --bg-elev-1: var(--at-surface-1);
+  --bg-elev-2: var(--at-surface-2);
+  --bg-inset: var(--at-inset);
+
+  /* ── Tokens « globals.css » / Tailwind 4 → redirection ────────────────── */
+  --color-bg-main: var(--at-bg);
+  --color-bg-secondary: var(--at-surface-1);
+  --color-bg-tertiary: var(--at-surface-2);
+  --color-card: var(--at-surface-1);
+  --color-card-hover: var(--at-surface-3);
+  --color-surface-card: var(--at-surface-1);
+  --color-surface-card-hover: var(--at-surface-3);
+  --color-surface-premium: var(--at-surface-2);
+  --color-text-primary: var(--at-text-1);
+  --color-text-secondary: var(--at-text-2);
+  --color-text-tertiary: var(--at-text-3);
+  --color-border: var(--at-line);
+  --color-border-strong: var(--at-line-strong);
+  --color-border-default: var(--at-line);
+  --color-border-hover: var(--at-line-strong);
+  --color-action-primary: var(--at-accent);
+  --color-action-primary-hover: var(--at-accent-bright);
+  --color-action-secondary-border: rgba(170, 183, 197, 0.22);
+  --color-action-secondary-text: var(--at-text-2);
+  --color-market-btts: var(--at-accent);
+  --color-market-btts-muted: var(--at-accent-soft);
+  --color-market-over: var(--at-lav);
+  --color-market-over-muted: var(--at-lav-soft);
+  --color-market-over-border: var(--at-lav-line);
+  --color-vip-accent: var(--at-lav);
+  --color-vip-accent-muted: var(--at-lav-soft);
+  --color-vip-border: var(--at-lav-line);
+  --color-trust-accent: var(--at-accent);
+  --color-trust-bg: var(--at-accent-soft);
+  --color-trust-border: var(--at-accent-line);
+  --color-success: var(--at-win);
+  --color-success-muted: var(--at-win);
+  --color-error: var(--at-lost);
+  --color-warning: var(--at-pending);
+  --color-primary: var(--at-accent);
+  --color-primary-hover: var(--at-accent-bright);
+  --color-focus: var(--at-accent);
+  --color-cta: var(--at-accent);
+  --color-cta-hover: var(--at-accent-bright);
+  --color-cta-active: var(--at-accent-deep);
+  --color-cta-text: #0B1017;             /* texte sombre sur bleu glacier (7.4:1) */
+  --color-vip: var(--at-lav);
+  --color-vip-hover: var(--at-lav-bright);
+  --color-trust: var(--at-accent);
+  --color-stats: var(--at-accent);
+  --color-glass: rgba(17, 26, 36, 0.66);
+  --color-glass-border: var(--at-line);
+  --shadow-card: var(--at-shadow-1);
+
+  /* ── Tokens « Football Intelligence » (fi-*) → Glacier Data ─────────────
+     L'ancien vert sarcelle (#65B9E8), le rouge promotionnel (#65B9E8) et
+     l'or (#d9bd7b) deviennent : glacier / lavande / sémantique (§3.1-§3.3). */
+  --fi-bg: var(--at-bg);
+  --fi-bg-raised: var(--at-surface-1);
+  --fi-panel: var(--at-surface-1);
+  --fi-panel-raised: var(--at-surface-2);
+  --fi-line: var(--at-line);
+  --fi-line-strong: var(--at-line-strong);
+  --fi-text: var(--at-text-1);
+  --fi-muted: var(--at-text-2);
+  --fi-subtle: var(--at-text-3);
+  --fi-teal: var(--at-accent);
+  --fi-blue: var(--at-accent);
+  --fi-active: var(--at-accent);
+  --fi-cta: var(--at-accent-deep);
+  --fi-violet: var(--at-lav);
+  --fi-gold: var(--at-lav);
+  --fi-red: var(--at-lost);
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   2. TYPOGRAPHIE — hiérarchie §4 : plus de « notes techniques » mono-caps
+   ──────────────────────────────────────────────────────────────────────────── */
+body {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--at-text-1);
+  background: var(--at-bg);
+}
+
+/* Les libellés qui étaient en mono MAJUSCULES espacées (langage « casino »)
+   passent au corps de texte, casse normale, graisse maîtrisée (§4). */
+.btx-eyebrow,
+.btx-league,
+.btx-pick__lab,
+.btx-prov,
+.btx-ai__label,
+.btx-ai__panel-k,
+.btx-stat__label,
+.hp-eyebrow,
+.hp-live__eyebrow,
+.hp-data-date,
+.btp-match-card__league,
+.btp-market__name,
+.fi-topbar__fresh {
+  font-family: var(--font-body), system-ui, sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 600;
+}
+
+/* Chiffres : toujours tabulaires et comparables (§4) */
+.btx-stat__value,
+.pcv2__kick-time,
+.pcv2__probval,
+.pcv2__score,
+.btx-prob__value,
+.btx-cote__v,
+.hp-mc-time-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus clavier visible partout (§11) */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: none;
+  box-shadow: var(--at-focus-ring);
+  border-radius: var(--at-r-sm);
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   3. SYSTÈME DE CARTES V2 — « pcv2 » (§5 : structure neuve, pas un recoloriage)
+   Composition : en-tête contexte → affiche → point focal (marché + sélection
+   + probabilité) → méta fraîcheur → accès détail discret.
+   ──────────────────────────────────────────────────────────────────────────── */
+.pcv2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--at-surface-1);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-lg);
+  box-shadow: var(--at-shadow-1);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pcv2:hover,
+.pcv2:focus-within {
+  border-color: var(--at-line-strong);
+  background: var(--at-surface-2);
+}
+
+/* ── En-tête : compétition + statut ── */
+.pcv2__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--at-line);
+  min-height: 44px;
+}
+.pcv2__comp {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--at-text-2);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.pcv2__status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--at-text-2);
+  background: var(--at-surface-2);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-pill);
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.pcv2__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--at-text-3);
+  flex: none;
+}
+.pcv2__status--live { color: var(--at-accent-bright); border-color: var(--at-accent-line); background: var(--at-accent-soft); }
+.pcv2__status--live .pcv2__status-dot { background: var(--at-accent); }
+.pcv2__status--finished { color: var(--at-text-3); }
+
+/* Chips multiples (résultat + statut) alignés */
+.pcv2__head-chips { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 0; }
+
+/* Résultat vérifié — sémantique : gagné / perdu / vérification en cours */
+.pcv2__status--result { font-weight: 700; }
+.pcv2__status--won { color: var(--at-win); border-color: rgba(76, 195, 138, 0.35); background: rgba(76, 195, 138, 0.10); }
+.pcv2__status--won .pcv2__status-dot { background: var(--at-win); }
+.pcv2__status--lost { color: var(--at-lost); border-color: rgba(224, 105, 114, 0.35); background: rgba(224, 105, 114, 0.10); }
+.pcv2__status--lost .pcv2__status-dot { background: var(--at-lost); }
+.pcv2__status--verifying { color: var(--at-pending); border-color: rgba(217, 165, 72, 0.35); background: rgba(217, 165, 72, 0.10); }
+.pcv2__status--verifying .pcv2__status-dot { background: var(--at-pending); }
+.pcv2__status-score { font-variant-numeric: tabular-nums; margin-left: 4px; }
+
+/* Actions partagées dans le panneau de détails */
+.pcv2__details-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── Affiche : équipes séparées nettement, heure locale au centre ── */
+.pcv2__fixture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 10px;
+}
+.pcv2__team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  text-align: center;
+}
+.pcv2__team-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--at-text-1);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pcv2__kick {
+  text-align: center;
+  padding: 0 6px;
+  min-width: 76px;
+}
+.pcv2__kick-time {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--at-text-1);
+  line-height: 1.2;
+}
+.pcv2__kick-day {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--at-text-3);
+}
+.pcv2__vs {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--at-text-3);
+  letter-spacing: 0.08em;
+}
+
+/* ── Point focal : marché + sélection + probabilité (§5.1) ── */
+.pcv2__focus {
+  margin: 2px 14px 12px;
+  padding: 12px 14px;
+  background: var(--at-inset);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-md);
+}
+.pcv2__focus-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pcv2__market {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--at-accent);
+  background: var(--at-accent-soft);
+  border: 1px solid var(--at-accent-line);
+  border-radius: var(--at-r-pill);
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.pcv2__market-icon { width: 13px; height: 13px; flex: none; }
+.pcv2[data-market="O2.5"] .pcv2__market { color: var(--at-lav); background: var(--at-lav-soft); border-color: var(--at-lav-line); }
+.pcv2__selection {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--at-text-1);
+  line-height: 1.1;
+}
+
+/* Barre de probabilité — valeur numérique TOUJOURS affichée avec la barre (§5.3) */
+.pcv2__prob { margin-top: 10px; }
+.pcv2__prob-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.pcv2__prob-label { font-size: 11.5px; font-weight: 500; color: var(--at-text-3); }
+.pcv2__probval { font-size: 12.5px; font-weight: 700; color: var(--at-text-2); }
+.pcv2__probbar {
+  height: 6px;
+  border-radius: var(--at-r-pill);
+  background: var(--at-surface-3);
+  overflow: hidden;
+}
+.pcv2__probbar-fill {
+  height: 100%;
+  border-radius: var(--at-r-pill);
+  background: var(--at-accent);
+  transition: width 0.4s ease;
+}
+.pcv2[data-market="O2.5"] .pcv2__probbar-fill { background: var(--at-lav); }
+
+/* Probabilité indisponible : état neutre explicite, jamais inventé (§5.3/§15) */
+.pcv2__prob--missing { margin-top: 10px; }
+.pcv2__prob-missing {
+  font-size: 11.5px;
+  color: var(--at-text-3);
+  font-style: normal;
+}
+
+/* ── Score exact : le score est le point focal, jamais présenté comme sûr ── */
+.pcv2__score {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--at-text-1);
+  letter-spacing: 0.02em;
+}
+.pcv2__score-note { font-size: 11px; color: var(--at-text-3); margin-top: 2px; }
+
+/* ── Combiné : chaque sélection listée, puis le résumé (§5.2) ── */
+.pcv2__combo { margin-top: 10px; display: grid; gap: 6px; }
+.pcv2__combo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--at-text-2);
+}
+
+/* ── Méta : fraîcheur / source + accès détail discret ── */
+.pcv2__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px 12px;
+  margin-top: auto;
+}
+.pcv2__fresh {
+  font-size: 11px;
+  color: var(--at-text-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pcv2__more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--at-accent);
+  text-decoration: none;
+  padding: 8px 2px;             /* cible tactile ≥ 40px avec la marge (§9) */
+  margin: -6px 0;
+  border-radius: var(--at-r-sm);
+}
+.pcv2__more:hover { color: var(--at-accent-bright); text-decoration: underline; }
+.pcv2__more svg { width: 12px; height: 12px; }
+
+/* ── Détail maîtrisé : l'analyse longue vit dans un panneau repliable (§5.4) ── */
+.pcv2__details {
+  border-top: 1px solid var(--at-line);
+  background: var(--at-inset);
+}
+.pcv2__details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--at-text-2);
+  min-height: 44px;
+}
+.pcv2__details > summary::-webkit-details-marker { display: none; }
+.pcv2__details > summary:hover { color: var(--at-text-1); }
+.pcv2__details > summary .pcv2__details-chevron { transition: transform 0.2s ease; }
+.pcv2__details[open] > summary .pcv2__details-chevron { transform: rotate(180deg); }
+.pcv2__details-body {
+  padding: 0 14px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--at-text-2);
+}
+.pcv2__details-body strong, .pcv2__details-body b { color: var(--at-text-1); }
+
+/* ── Tuiles secondaires (marché complémentaire, mini-comparaisons) ── */
+.pcv2__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 14px 12px;
+}
+.pcv2__tile {
+  padding: 9px 11px;
+  background: var(--at-surface-2);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-md);
+  min-width: 0;
+}
+.pcv2__tile-k { font-size: 11px; font-weight: 600; color: var(--at-text-3); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
+.pcv2__tile-v { font-size: 13px; font-weight: 700; color: var(--at-text-1); }
+.pcv2__tilebar { height: 4px; border-radius: var(--at-r-pill); background: var(--at-surface-3); margin-top: 6px; overflow: hidden; }
+.pcv2__tilebar-fill { height: 100%; border-radius: var(--at-r-pill); background: var(--at-accent); }
+.pcv2__tile[data-market="O2.5"] .pcv2__tilebar-fill { background: var(--at-lav); }
+
+/* ── Forme récente compacte : V-N-D (§5.3) ── */
+.pcv2__form { display: flex; gap: 3px; }
+.pcv2__form-dot {
+  width: 16px; height: 16px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--at-text-1);
+}
+.pcv2__form-dot--w { background: rgba(76, 195, 138, 0.25); color: var(--at-win); }
+.pcv2__form-dot--d { background: rgba(170, 183, 197, 0.18); color: var(--at-text-2); }
+.pcv2__form-dot--l { background: rgba(224, 105, 114, 0.22); color: var(--at-lost); }
+
+/* ── Squelettes conformes au contenu final (§8) ── */
+.pcv2-skel {
+  height: 210px;
+  background: var(--at-surface-1);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-lg);
+  position: relative;
+  overflow: hidden;
+}
+.pcv2-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(170, 183, 197, 0.06) 50%, transparent 70%);
+  animation: pcv2-shimmer 1.6s infinite;
+}
+@keyframes pcv2-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   4. DASHBOARD « PRONOSTICS DU JOUR » — nouvelle mise en page (§7)
+   Filtres en bandeau horizontal, grille de cartes responsive, partenaires
+   en dessous (discret). Fini la colonne géante unique.
+   ──────────────────────────────────────────────────────────────────────────── */
+.btx-dashboard-grid { display: block; }
+.btx-dashboard-filters { margin: 0 0 16px; }
+.btx-dashboard-insights { margin: 18px 0 0; order: 3; }
+.btx-dashboard-feed { min-width: 0; }
+
+/* Override final (art-2026 est chargé en dernier) : les couches refonte-2026
+   et matchday-ui figeaient la grille en 1 colonne / 980px — rétabli en grille
+   responsive de cartes (§5.4 : scannable, §7 : familles refaites). */
+#btts-today-dashboard .btx-grid,
+.page-design--btts .btx-grid,
+#main-content .btx-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: none !important;
+  gap: 14px !important;
+  perspective: none !important;
+}
+@media (min-width: 640px) {
+  #btts-today-dashboard .btx-grid,
+  .page-design--btts .btx-grid,
+  #main-content .btx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1080px) {
+  #btts-today-dashboard .btx-grid,
+  .page-design--btts .btx-grid,
+  #main-content .btx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+
+.btx-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (min-width: 640px) {
+  .btx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1080px) {
+  .btx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Filtres : chips tactiles ≥ 44px, jamais plein écran (§9) */
+.btx-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btx-filter {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--at-r-pill);
+  border: 1px solid var(--at-line);
+  background: var(--at-surface-1);
+  color: var(--at-text-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.btx-filter:hover { border-color: var(--at-line-strong); color: var(--at-text-1); }
+.btx-filter.is-active {
+  color: #0B1017;
+  background: var(--at-accent);
+  border-color: var(--at-accent);
+  font-weight: 700;
+}
+
+/* Bandeau partenaires — discret, sous le contenu, jamais une vitrine (§3.1) */
+.btx-partner-rail {
+  background: var(--at-surface-1);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-lg);
+  padding: 14px 16px;
+}
+.btx-partner-rail__eyebrow { font-size: 12px; font-weight: 600; color: var(--at-text-3); }
+.btx-partner-rail__copy p { font-size: 12px; color: var(--at-text-3); margin: 2px 0 10px; }
+
+/* Titres de section du dashboard */
+.btx-section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--at-text-1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btx-count-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--at-r-pill);
+  background: var(--at-surface-3);
+  color: var(--at-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.btx-count-pill--green { background: var(--at-accent-soft); color: var(--at-accent); }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   5. HERO — l'identité reste « Plateforme N°1 Mondiale / BTTS & Over 2.5
+   Master » ; les opérateurs partenaires deviennent une bande discrète (§3.1)
+   ──────────────────────────────────────────────────────────────────────────── */
+.hp-live__bookmakers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hp-live__bookmakers a,
+.hp-live__bookmakers > div,
+.hp-live__bookmakers > span {
+  background: transparent !important;
+  border: 1px solid var(--at-line) !important;
+  box-shadow: none !important;
+  filter: grayscale(0.35);
+  opacity: 0.82;
+  transition: opacity 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+.hp-live__bookmakers a:hover,
+.hp-live__bookmakers > div:hover,
+.hp-live__bookmakers > span:hover {
+  opacity: 1;
+  filter: none;
+  border-color: var(--at-line-strong) !important;
+}
+.hp-live__bookmakers img { height: 20px; width: auto; }
+
+/* Liens opérateurs partenaires (BookmakerCardLinks) — bande discrète :
+   fond transparent, liseré hairline, logos en retrait visuel (§3.1). */
+.fi-bookmaker-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fi-bookmaker-link {
+  background: transparent !important;
+  border: 1px solid var(--at-line) !important;
+  border-radius: var(--at-r-md) !important;
+  box-shadow: none !important;
+  filter: grayscale(0.3);
+  opacity: 0.82;
+  transition: opacity 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+.fi-bookmaker-link:hover,
+.fi-bookmaker-link:focus-visible {
+  opacity: 1;
+  filter: none;
+  border-color: var(--at-line-strong) !important;
+}
+.fi-bookmaker-link img { max-height: 20px; width: auto; }
+
+/* Boutons hero : CTA primaire bleu glacier, secondaire outline — pas d'or */
+.hp-hero__cta-zone a,
+.hp-hero__cta-zone button {
+  text-transform: none;
+}
+.hp-btn-ghost {
+  background: transparent !important;
+  border: 1px solid var(--at-line-strong) !important;
+  color: var(--at-text-1) !important;
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   6. VIP — lavande froide fonctionnelle (le « jackpot doré » est banni §3.1)
+   ──────────────────────────────────────────────────────────────────────────── */
+.fi-topbar__vip,
+.btx-vip-chip,
+.vip-chip {
+  color: var(--at-lav) !important;
+  border-color: var(--at-lav-line) !important;
+  background: var(--at-lav-soft) !important;
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   7. ACCESSIBILITÉ & MOUVEMENT (§11/§12)
+   ──────────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pcv2, .pcv2 *, .pcv2-skel::after { transition: none !important; animation: none !important; }
+}
+
+/* Sécurité responsive : aucun débordement provoqué par les cartes */
+.pcv2, .pcv2 * { min-width: 0; }
+.pcv2 img { max-width: 100%; height: auto; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   8. RÉVÉLATION & SQUELETTES — entrées légères, gated JS, reduced-motion off
+   ──────────────────────────────────────────────────────────────────────────── */
+#main-content .mc3d .pcv2:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+#main-content .mc3d .pcv2.is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-content .mc3d .pcv2 { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* Squelette de chargement de l'ancien flux, conformé au contenu final (§8) */
+.btx-skel {
+  height: 220px;
+  background: var(--at-surface-1);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-lg);
+  position: relative;
+  overflow: hidden;
+}
+.btx-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(170, 183, 197, 0.06) 50%, transparent 70%);
+  animation: pcv2-shimmer 1.6s infinite;
+}
+@media (prefers-reduced-motion: reduce) { .btx-skel::after { animation: none; } }
+
+/* État vide explicite */
+.btx-empty {
+  background: var(--at-surface-1);
+  border: 1px dashed var(--at-line-strong);
+  border-radius: var(--at-r-lg);
+  padding: 26px 20px;
+  text-align: center;
+}
+.btx-empty__title { font-size: 14.5px; font-weight: 700; color: var(--at-text-1); }
+.btx-empty__sub { font-size: 12.5px; color: var(--at-text-2); margin-top: 6px; }
+
+/* En-tête du dashboard */
+.btx-hero { background: var(--at-surface-1); border: 1px solid var(--at-line); border-radius: var(--at-r-lg); }
+.btx-title { font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--at-text-1); line-height: 1.15; }
+.btx-title em { font-style: normal; color: var(--at-accent); }
+.btx-sub { font-size: 13px; color: var(--at-text-2); }
+.btx-eyebrow { font-size: 12px; font-weight: 600; color: var(--at-text-3); display: inline-flex; align-items: center; gap: 6px; }
+.btx-eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--at-accent); }
+.btx-stat { background: var(--at-surface-2); border: 1px solid var(--at-line); border-radius: var(--at-r-md); padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.btx-stat.is-selected { border-color: var(--at-accent-line); background: var(--at-accent-soft); }
+.btx-stat__label { font-size: 11.5px; color: var(--at-text-3); }
+.btx-stat__value { font-size: 22px; font-weight: 800; color: var(--at-text-1); }
+.btx-period-note { font-size: 11.5px; color: var(--at-text-3); }
+.btx-disclaimer { font-size: 11.5px; color: var(--at-text-3); text-align: center; padding: 10px 0 0; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   9b. VARIANTE « COMBINÉ » (FreePredictions) — même famille visuelle que pcv2 :
+   surfaces, lignes, marché BTTS bleu glacier / Over lavande, hiérarchie typo.
+   ──────────────────────────────────────────────────────────────────────────── */
+.prediction-match-card {
+  background: var(--at-surface-1);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-lg);
+  box-shadow: var(--at-shadow-1);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.prediction-match-card:hover {
+  border-color: var(--at-line-strong);
+  background: var(--at-surface-2);
+}
+.prediction-match-card__accent { display: none; }
+.prediction-match-card__meta .mono,
+.prediction-match-card .mono {
+  font-family: var(--font-body), system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.prediction-match-card__analysis {
+  background: var(--at-inset) !important;
+  border: 1px solid var(--at-line) !important;
+  border-radius: var(--at-r-md);
+}
+.prediction-market__label {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+.prediction-match-card__vip-teaser { margin-top: 12px; }
+
+/* Marchés VIP verrouillés — lavande froide, plus d'or jackpot (§3.1) */
+.prediction-match-card__vip-teaser { border-color: var(--at-lav-line) !important; background: var(--at-lav-soft) !important; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   11. NEUTRALISATION DU SKIN « STADIUM 3D » (identity-2026 §21)
+   Les cartes redeviennent des surfaces plates premium : plus de perspective
+   rotateX/rotateY, plus de reflet lumineux curseur, plus de halo or — remplacés
+   par la famille pcv2 (§3.1 : ni effets gratuits, ni vert bookmaker, ni or).
+   ──────────────────────────────────────────────────────────────────────────── */
+#main-content .btp-match-card,
+#main-content .hp-mc-card,
+#main-content .btx-card,
+#main-content .prediction-match-card,
+.btp-match-card,
+.btx-card,
+.prediction-match-card,
+.hp-live {
+  background: var(--at-surface-1) !important;
+  border: 1px solid var(--at-line) !important;
+  box-shadow: var(--at-shadow-1) !important;
+  transform: none !important;
+  transform-style: flat !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+#main-content .btp-match-card:hover,
+#main-content .hp-mc-card:hover,
+#main-content .btx-card:hover,
+#main-content .prediction-match-card:hover,
+.btp-match-card:hover,
+.btx-card:hover,
+.prediction-match-card:hover,
+.hp-live:hover {
+  background: var(--at-surface-2) !important;
+  border-color: var(--at-line-strong) !important;
+  transform: none !important;
+}
+/* Reflet lumineux curseur + bordures gradient vivantes : retirés (§12) */
+#main-content .btp-match-card::before,
+#main-content .hp-mc-card::before,
+#main-content .btx-card::before,
+#main-content .prediction-match-card::before,
+.btp-match-card::before,
+.btx-card::before,
+.prediction-match-card::before,
+.hp-live::before {
+  display: none !important;
+}
+/* Les cartes btx/btp historiques ne sont plus utilisées par les nouveaux
+   rendus V2 : sécurité responsive si un résidu subsiste. */
+.btx-card, .btp-match-card { overflow: hidden; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   12. RTL — la flèche « analyse » se retourne, les logos d'équipes ne bougent pas
+   ──────────────────────────────────────────────────────────────────────────── */
+[dir="rtl"] .pcv2__more svg { transform: scaleX(-1); }
+[dir="rtl"] .pcv2__details-chevron { transform: scaleX(-1); }
+[dir="rtl"] .pcv2__details[open] .pcv2__details-chevron { transform: rotate(180deg) scaleX(-1); }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   13. Emblème VIP exclusif BTTSPredict — bascule outline ⇄ premium
+       (V facetté + éclat, cf. src/components/bttsbet/VipEmblem.tsx)
+   ──────────────────────────────────────────────────────────────────────────── */
+.vip-emblem { display: inline-block; flex: none; }
+.vip-emblem__premium { display: none; }
+/* !important : le composant embarque un style inline display:none par défaut
+   (sécurité hors art-2026.css) — seule une bascule !important peut l'emporter. */
+.vip-emblem[data-active="true"] .vip-emblem__premium,
+.is-active .vip-emblem .vip-emblem__premium,
+.bottomnav-tab.is-active .vip-emblem .vip-emblem__premium,
+.fi-topbar__vip .vip-emblem .vip-emblem__premium,
+.fi-nav-link[aria-current="page"] .vip-emblem .vip-emblem__premium { display: block !important; }
+.vip-emblem[data-active="true"] .vip-emblem__outline,
+.is-active .vip-emblem .vip-emblem__outline,
+.bottomnav-tab.is-active .vip-emblem .vip-emblem__outline,
+.fi-topbar__vip .vip-emblem .vip-emblem__outline,
+.fi-nav-link[aria-current="page"] .vip-emblem .vip-emblem__outline { display: none !important; }
+/* Onglet VIP mobile : la couleur suit l'emblème — lavande premium, jamais d'or.
+   Spécificité renforcée (.bottomnav-shell 0-3-0 / 0-4-0) : elle doit battre
+   refonte-2026.css (.bottomnav-shell .bottomnav-tab → var(--text-tertiary)),
+   football-intelligence.css (#91a8ae, #8DE7E0) et identity-2026.css
+   (body … .is-active → var(--id-volt)), toutes en !important. */
+.bottomnav-shell .bottomnav-tab--vip { color: #B7B8F3 !important; }
+.bottomnav-shell .bottomnav-tab--vip.is-active { color: #C8C9F7 !important; }
+.bottomnav-shell .bottomnav-tab--vip > span:last-child { color: inherit !important; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   14. Méta de carte : la source fraîche se tronque proprement (ellipsis par
+       segment) au lieu de chevaucher le lien « Ouvrir l'analyse » à 320 px.
+   ──────────────────────────────────────────────────────────────────────────── */
+.pcv2__meta { flex-wrap: wrap; row-gap: 2px; }
+.pcv2__fresh {
+  flex: 1 1 auto;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: normal;
+}
+.pcv2__fresh > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

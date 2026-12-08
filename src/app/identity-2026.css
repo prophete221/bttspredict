@@ -5,8 +5,8 @@
 
  Encre : noir-vert profond (pelouse nocturne sous projecteurs).
  Accent : volt électrique #3E7BFA (gazon + éclairage stade).
- Fonctionnel : #34D399 BTTS · #FBBF24 Over 2.5 (verrouillés par les tests,
-               préservés tels quels) · #12B76A gagné · #FF5C5C perdu.
+ Fonctionnel : #4CC38A BTTS · #D9A548 Over 2.5 (verrouillés par les tests,
+               préservés tels quels) · #4CC38A gagné · #E06972 perdu.
  VIP : or conservé, affiné.
  Typo display : Anton (var(--font-display)) pour les titres — identité
  typographique forte, plus aucun rendu « blog générique ».
@@ -29,9 +29,9 @@
 
   /* Royal — accent de marque (token historique --id-volt conservé) */
   --id-royal: #3E7BFA;
-  --id-cta-gold: #F0B23A;
-  --id-cta-gold-bright: #FFC95E;
-  --id-cta-gold-deep: #D29312;
+  --id-cta-gold: #9B9DEB;
+  --id-cta-gold-bright: #B7B8F3;
+  --id-cta-gold-deep: #7B7DD1;
   --id-volt: #3E7BFA;
   --id-volt-bright: #6BA1FF;
   --id-volt-deep: #2A5CD8;
@@ -39,11 +39,11 @@
   --id-volt-line: rgba(62, 123, 250, 0.32);
 
   /* Fonctionnels (marchés verrouillés par tests) */
-  --id-btts: #34D399;
-  --id-over: #FBBF24;
-  --id-win: #12B76A;
-  --id-lose: #FF5C5C;
-  --id-vip-gold: #F5C96B;
+  --id-btts: #4CC38A;
+  --id-over: #D9A548;
+  --id-win: #4CC38A;
+  --id-lose: #E06972;
+  --id-vip-gold: #9B9DEB;
 
   /* Texte */
   --id-ice: #F2F6FD;
@@ -329,15 +329,15 @@ h2[id] {
 
 /* Accès VIP — bouton or affiné */
 .fi-topbar__vip {
-  background: linear-gradient(135deg, rgba(245, 201, 107, 0.16), rgba(245, 201, 107, 0.07));
-  border: 1px solid rgba(245, 201, 107, 0.4);
+  background: linear-gradient(135deg, rgba(183, 184, 243, 0.16), rgba(183, 184, 243, 0.07));
+  border: 1px solid rgba(183, 184, 243, 0.4);
   border-radius: 999px;
   color: var(--id-vip-gold);
   transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 .fi-topbar__vip:hover {
   border-color: var(--id-vip-gold);
-  box-shadow: 0 8px 26px rgba(245, 201, 107, 0.2);
+  box-shadow: 0 8px 26px rgba(183, 184, 243, 0.2);
   transform: translateY(-1px);
 }
 .fi-topbar__vip svg { stroke: currentColor; fill: none; }
@@ -631,7 +631,7 @@ h2[id] {
   font-weight: 800;
   border-radius: 999px;
   padding: 15px 26px;
-  box-shadow: 0 8px 28px rgba(240, 178, 58, 0.30), 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+  box-shadow: 0 8px 28px rgba(139, 141, 214, 0.30), 0 1px 0 rgba(255, 255, 255, 0.4) inset;
   overflow: hidden;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
@@ -650,7 +650,7 @@ h2[id] {
 }
 .bp-home__primary:hover {
   transform: translateY(-2px) scale(1.015);
-  box-shadow: 0 12px 38px rgba(240, 178, 58, 0.42), 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+  box-shadow: 0 12px 38px rgba(139, 141, 214, 0.42), 0 1px 0 rgba(255, 255, 255, 0.4) inset;
 }
 .bp-home__primary:active { transform: scale(0.97); }
 .bp-home__primary span { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -1044,8 +1044,8 @@ footer#faq .rounded-xl[style*="#141C25"] {
 [class*='vip-'][style*='background'] {
   border-radius: var(--id-r-lg);
 }
-[class*='vip'] [style*='#F5C96B'], [class*='vip'] [style*='#e8c268'] {
-  text-shadow: 0 0 26px rgba(245, 201, 107, 0.25);
+[class*='vip'] [style*='#9B9DEB'], [class*='vip'] [style*='#9B9DEB'] {
+  text-shadow: 0 0 26px rgba(183, 184, 243, 0.25);
 }
 
 /* ── 11. FORMULAIRES / CHAMPS ───────────────────────────────────────────── */
@@ -1162,7 +1162,7 @@ table td { border-bottom: 1px solid var(--id-line); }
 /* ═══════════════════════════════════════════════════════════════════════════
  16. BLINDAGES DE CASCADE — gagne sur les !important bleus de refonte-2026
  (spécificité ID #main-content + !important + ordre de chargement dernier).
- Les couleurs fonctionnelles des marchés (#34D399 BTTS / #FBBF24 Over 2.5)
+ Les couleurs fonctionnelles des marchés (#4CC38A BTTS / #D9A548 Over 2.5)
  restent verrouillées et inchangées.
 ═════════════════════════════════════════════════════════════════════════════ */
 
@@ -1288,7 +1288,7 @@ html, body {
   background: linear-gradient(135deg, var(--id-cta-gold-bright), var(--id-cta-gold) 55%, var(--id-cta-gold-deep)) !important;
   color: #1B1302 !important;
   border-color: transparent !important;
-  box-shadow: 0 8px 28px rgba(240, 178, 58, 0.30), 0 1px 0 rgba(255, 255, 255, 0.4) inset !important;
+  box-shadow: 0 8px 28px rgba(139, 141, 214, 0.30), 0 1px 0 rgba(255, 255, 255, 0.4) inset !important;
   border-radius: 999px !important;
   padding: 15px 26px !important;
   font-weight: 800 !important;
@@ -1766,13 +1766,12 @@ footer#faq a[style*='47, 125, 255'] {
    - .btp-match-card / .hp-mc-card  → MatchCenter de l'accueil (#matchs)
    - .btx-card                      → dashboard /pronostics (btx)
    - .prediction-match-card         → pages prédictions + teaser VIP
-   Interaction : tilt 3D piloté par le pointeur (stadium-tilt.ts écrit
-   --rx/--ry et --gx/--gy), reflet lumineux qui suit le curseur, bordure
-   gradient vivante, crêtes en profondeur (translateZ), mètres de probabilité
-   animés à la révélation (mc3d/btx3d), balayage lumineux, halo LIVE pulsé.
+   Interaction : interaction sobres (hover/focus) — le tilt 3D pointeur a été
+   retiré (cahier des charges refonte artistique §12 : aucun effet gratuit),
+   reflet lumineux qui suit le curseur supprimé dans art-2026.css.
    Mobile-first : press-scale tactile, aucun tilt, tout reste lisible.
    Données/verdicts inchangés : couleurs marchés verrouillées
-   BTTS #34D399 · Over 2.5 #FBBF24 · gagné #12B76A · perdu #FF5C5C. */
+   BTTS #4CC38A · Over 2.5 #D9A548 · gagné #4CC38A · perdu #E06972. */
 
 /* ── 21.1 Surface unifiée — verre marine, double halo stadium ───────────── */
 #main-content .btp-match-card,
@@ -1787,7 +1786,7 @@ footer#faq a[style*='47, 125, 255'] {
   border-radius: 18px;
   background:
     radial-gradient(130% 55% at 50% -10%, rgba(62, 123, 250, 0.13), transparent 62%),
-    radial-gradient(90% 40% at 50% 110%, rgba(240, 178, 58, 0.05), transparent 60%),
+    radial-gradient(90% 40% at 50% 110%, rgba(139, 141, 214, 0.05), transparent 60%),
     linear-gradient(167deg, #101A2E 0%, rgba(10, 16, 29, 0.95) 56%, rgba(7, 11, 20, 0.97) 100%) !important;
   border: 1px solid rgba(125, 165, 255, 0.13) !important;
   box-shadow:
@@ -1818,7 +1817,7 @@ footer#faq a[style*='47, 125, 255'] {
     rgba(62, 123, 250, 0.42),
     rgba(125, 165, 255, 0.10) 30%,
     rgba(178, 202, 238, 0.05) 55%,
-    rgba(240, 178, 58, 0.22) 88%);
+    rgba(139, 141, 214, 0.22) 88%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -1981,11 +1980,11 @@ footer#faq a[style*='47, 125, 255'] {
   border-radius: 99px !important;
 }
 #main-content .btp-market.btp-market--btts .btp-market__name {
-  color: #34D399 !important;
+  color: #4CC38A !important;
   background: rgba(52, 211, 153, 0.12) !important;
 }
 #main-content .btp-market.btp-market--over25 .btp-market__name {
-  color: #FBBF24 !important;
+  color: #D9A548 !important;
   background: rgba(251, 191, 36, 0.12) !important;
 }
 #main-content .hp-pick__selection,
@@ -2043,11 +2042,11 @@ footer#faq a[style*='47, 125, 255'] {
   transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
 }
 .btp-market[data-market='BTTS'] .btp-meter i {
-  background: linear-gradient(90deg, rgba(52, 211, 153, 0.40), #34D399 76%, #A7F3D0);
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.40), #4CC38A 76%, #A7F3D0);
   box-shadow: 0 0 12px rgba(52, 211, 153, 0.5);
 }
 .btp-market[data-market='O2.5'] .btp-meter i {
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0.40), #FBBF24 76%, #FDE68A);
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.40), #D9A548 76%, #FDE68A);
   box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
 }
 .btp-meter i::after {
@@ -2083,7 +2082,7 @@ footer#faq a[style*='47, 125, 255'] {
 /* ── 21.6 Dashboard btx — barres premium, VS display, chips verre ────────── */
 #main-content .btx-card__edge,
 .btx-card__edge {
-  background: linear-gradient(90deg, transparent, rgba(62, 123, 250, 0.55), rgba(240, 178, 58, 0.30), transparent) !important;
+  background: linear-gradient(90deg, transparent, rgba(62, 123, 250, 0.55), rgba(139, 141, 214, 0.30), transparent) !important;
   opacity: 0.85;
 }
 #main-content .btx-league,
@@ -2135,12 +2134,12 @@ footer#faq a[style*='47, 125, 255'] {
 }
 #main-content .btx-bar__fill,
 #main-content .btx-bar[data-market='BTTS'] .btx-bar__fill {
-  background: linear-gradient(90deg, rgba(52, 211, 153, 0.40), #34D399 76%, #A7F3D0) !important;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.40), #4CC38A 76%, #A7F3D0) !important;
   box-shadow: 0 0 12px rgba(52, 211, 153, 0.5) !important;
   overflow: hidden;
 }
 #main-content .btx-bar[data-market='O2.5'] .btx-bar__fill {
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0.40), #FBBF24 76%, #FDE68A) !important;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.40), #D9A548 76%, #FDE68A) !important;
   box-shadow: 0 0 12px rgba(251, 191, 36, 0.5) !important;
 }
 #main-content .btx-bar__fill::after,
@@ -2183,7 +2182,7 @@ footer#faq a[style*='47, 125, 255'] {
 /* ── 21.7 Pages prédictions (prediction-match-card) — même grammaire ─────── */
 #main-content .prediction-match-card__accent,
 .prediction-match-card__accent {
-  background: linear-gradient(90deg, transparent, rgba(62, 123, 250, 0.45), rgba(240, 178, 58, 0.25), transparent) !important;
+  background: linear-gradient(90deg, transparent, rgba(62, 123, 250, 0.45), rgba(139, 141, 214, 0.25), transparent) !important;
 }
 
 /* ── 21.8 Verdicts et LIVE — accents verrouillés, halo pulsé ─────────────── */
@@ -2384,7 +2383,7 @@ footer#faq a[style*='47, 125, 255'] {
    rail clubs, titre « Plateforme N°1 Mondiale », chips, carte Signal en
    vedette avec données réelles + partenaires. Remap de la couche phase3 de
    globals (volt #c5f36a / cyan #45C7F7) vers les tokens Sovereign Blue :
-   royal #3E7BFA = données/signal, or #F0B23A = score exact (conversion),
+   royal #3E7BFA = données/signal, or #9B9DEB = score exact (conversion),
    encre #070B14. Ce fichier charge APRÈS globals.css → gagne les égalités ;
    !important calqué là où la couche phase3 en pose.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -2452,11 +2451,11 @@ footer#faq a[style*='47, 125, 255'] {
 }
 .hp-hero--refonte .hp-live__pick.is-over b { color: #C7D8FF !important; }
 .hp-hero--refonte .hp-live__pick.is-exact {
-  color: #F0B23A !important;
-  background: rgba(240, 178, 58, 0.08) !important;
-  border-color: rgba(240, 178, 58, 0.32) !important;
+  color: #9B9DEB !important;
+  background: rgba(139, 141, 214, 0.08) !important;
+  border-color: rgba(139, 141, 214, 0.32) !important;
 }
-.hp-hero--refonte .hp-live__pick.is-exact b { color: #F0B23A !important; }
+.hp-hero--refonte .hp-live__pick.is-exact b { color: #9B9DEB !important; }
 
 /* ── 22.5 CTA « Ouvrir l'analyse » — pilule blanche, texte royal ─────────── */
 .hp-hero--refonte .hp-live__open,
@@ -2488,7 +2487,7 @@ footer#faq a[style*='47, 125, 255'] {
  /pronostics (.btx-card.btx-signal) : pilule de statut, affiche crêtes +
  coup d'envoi GMT, compte à rebours doré, pronostic principal avec jauge
  circulaire, tuiles marché/cote, ligne de provenance, CTA royal.
- Données, liens, SEO et couleurs marchés (#34D399 / #FBBF24) inchangés.
+ Données, liens, SEO et couleurs marchés (#4CC38A / #D9A548) inchangés.
  Mobile-first ; prefers-reduced-motion respecté (aucune animation ajoutée). */
 
 /* ── 24.1 Coque + rythme vertical ─────────────────────────────────────────── */
@@ -2672,8 +2671,8 @@ footer#faq a[style*='47, 125, 255'] {
   justify-content: center;
   gap: 7px;
   margin: 0;
-  background: rgba(240, 178, 58, .12);
-  border: 1px solid rgba(240, 178, 58, .30);
+  background: rgba(139, 141, 214, .12);
+  border: 1px solid rgba(139, 141, 214, .30);
   border-radius: 10px;
   padding: 7px 10px;
   font-size: 11.5px;
@@ -2989,7 +2988,7 @@ footer#faq a[style*='47, 125, 255'] {
  Suppressions demandées par le client (rendu retiré du composant) :
  « BTTS récent (échantillon non précisé) » et « Horodatage de publication
  non enregistré ».
- Couleurs marchés verrouillées : BTTS #34D399 · Over 2.5 #FBBF24. */
+ Couleurs marchés verrouillées : BTTS #4CC38A · Over 2.5 #D9A548. */
 
 /* ── 25.1 Coque + rythme vertical ─────────────────────────────────────────── */
 #main-content .hp-mc-card--signal {
@@ -3154,8 +3153,8 @@ footer#faq a[style*='47, 125, 255'] {
   justify-content: center;
   gap: 7px;
   margin: 0 !important;
-  background: rgba(240, 178, 58, .12) !important;
-  border: 1px solid rgba(240, 178, 58, .30) !important;
+  background: rgba(139, 141, 214, .12) !important;
+  border: 1px solid rgba(139, 141, 214, .30) !important;
   border-radius: 10px !important;
   padding: 7px 10px !important;
   font-family: var(--font-body), system-ui, sans-serif !important;

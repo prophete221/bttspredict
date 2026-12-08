@@ -37,7 +37,7 @@ const VARIANTS: Record<Variant, {
     logoClass: 'h-4 sm:h-5 w-auto',
   },
   star888: {
-    className: 'btn-star888 cta-glow text-[#E8C268] font-semibold',
+    className: 'btn-star888 cta-glow text-[#9B9DEB] font-semibold',
     logo: '/logos/888starz-logo.jpg',
     logoAlt: '888starz',
     logoClass: 'h-4 sm:h-5 w-auto',

@@ -7,15 +7,31 @@ const component = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Bo
 const styles = readFileSync(resolve(process.cwd(), 'src/app/matchday-ui.css'), 'utf8')
 
 describe('responsive bottom navigation', () => {
-  it('uses full, localized labels for the three tabs', () => {
+  it('uses full, localized labels for the four tabs', () => {
     expect(translationsFor('fr').nav.predictions).toBe('Pronostics')
     expect(translationsFor('en').nav.predictions).toBe('Predictions')
     expect(translationsFor('ar').nav.predictions).toBe('التوقعات')
+    expect(translationsFor('fr').nav.history).toBe('Historique')
+    expect(translationsFor('en').nav.history).toBe('History')
+    expect(translationsFor('ar').nav.history).toBe('السجل')
     expect(component).toContain('t.nav.home')
     expect(component).toContain('t.nav.predictions')
+    expect(component).toContain('t.nav.history')
     expect(component).toContain('t.nav.vip')
+    expect(component).toContain("href: '/historique'")
     expect(component).toContain('localizedPath(tab.href, lang)')
     expect(component).toContain('aria-current={isActive ?')
+  })
+
+  it('keeps exactly the four mandated destinations with distinct icons', () => {
+    const ids = [...component.matchAll(/id: '(home|predictions|history|vip)',/g)].map(m => m[1])
+    expect(ids).toEqual(['home', 'predictions', 'history', 'vip'])
+    for (const icon of ['IconHome', 'IconBall', 'IconHistory', 'IconVip']) {
+      expect(component).toContain(`icon: <${icon} />`)
+    }
+    // L'onglet VIP porte l'emblème exclusif BTTSPredict, pas une couronne générique.
+    expect(component).toContain('VipEmblem')
+    expect(component).not.toContain('IconCrown')
   })
 
   it('omits global navigation from Arabic promo pages and keeps shared tabs LTR', () => {

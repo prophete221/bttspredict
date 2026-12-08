@@ -216,7 +216,7 @@ export default function Star888PromoClient({
         <div className="grid lg:grid-cols-[1.05fr_.95fr]">
           <div className="order-2 border-b border-white/10 p-5 sm:p-8 lg:order-1 lg:border-b-0 lg:border-e lg:p-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <span className="inline-flex items-center rounded-full border border-[#D9164C]/40 bg-[#D9164C]/12 px-3 py-1.5 text-xs font-bold tracking-wide text-[#FF7A9C]">
+              <span className="inline-flex items-center rounded-full border border-[#65B9E8]/40 bg-[#65B9E8]/12 px-3 py-1.5 text-xs font-bold tracking-wide text-[#FF7A9C]">
                 {copy.badge}
               </span>
               <span className="grid h-14 min-w-28 place-items-center rounded-lg border border-white/12 bg-white px-3">
@@ -240,7 +240,7 @@ export default function Star888PromoClient({
           </div>
 
           <div className="order-1 p-5 sm:p-8 lg:order-2 lg:p-10">
-            <p className="mb-4 border-s-4 border-[#D9164C] ps-3 text-lg font-extrabold leading-snug text-white">888Starz · {copy.offer}</p>
+            <p className="mb-4 border-s-4 border-[#65B9E8] ps-3 text-lg font-extrabold leading-snug text-white">888Starz · {copy.offer}</p>
             <p className="text-sm font-bold text-[#CBDDE0]">{copy.codeLabel}</p>
             <div className="mt-2 rounded-xl border border-white/15 bg-[#0B2B36] p-4 sm:p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -248,7 +248,7 @@ export default function Star888PromoClient({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/40 bg-transparent px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9164C] focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/40 bg-transparent px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#65B9E8] focus-visible:ring-offset-2"
                   data-cta={`promo-copy-888starz-${lang}`}
                   aria-label={copy.copy}
                   aria-live="polite"
@@ -266,7 +266,7 @@ export default function Star888PromoClient({
               rel="sponsored nofollow noopener noreferrer"
               onClick={() => trackAffiliateAction('888starz', 'signup_cta_click', `promo-hero-${lang}`)}
               data-cta={`promo-signup-888starz-${lang}`}
-              className="mt-5 flex min-h-14 w-full items-center justify-center gap-3 rounded-lg bg-[#D9164C] px-5 py-3 text-center text-base font-extrabold text-white shadow-sm transition-colors hover:bg-[#B81240] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
+              className="mt-5 flex min-h-14 w-full items-center justify-center gap-3 rounded-lg bg-[#65B9E8] px-5 py-3 text-center text-base font-extrabold text-white shadow-sm transition-colors hover:bg-[#B81240] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
             >
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white p-1">
                 <Image src={LOGO} alt="" width={28} height={28} className="h-6 w-6 object-contain" />
@@ -281,7 +281,7 @@ export default function Star888PromoClient({
                 rel="sponsored nofollow noopener noreferrer"
                 onClick={() => trackAffiliateAction('888starz', 'download_click', `promo-apk-${lang}`)}
                 data-cta={`promo-apk-888starz-${lang}`}
-                className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-transparent px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9164C] focus-visible:ring-offset-2"
+                className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-transparent px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#65B9E8] focus-visible:ring-offset-2"
               >
                 <Image src={LOGO} alt="" aria-hidden="true" width={23} height={23} className="h-6 w-6 shrink-0 object-contain" />
                 <Image src="/logos/google-play.svg" alt="" aria-hidden="true" width={23} height={23} className="h-6 w-6 shrink-0 object-contain" />
@@ -304,7 +304,7 @@ export default function Star888PromoClient({
         <h2 id="star888-steps-title" className="text-xl font-bold text-white sm:text-2xl">{copy.guideTitle}</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {copy.steps.map((step, index) => (
-            <div key={step.title} className="rounded-xl border border-[#D9164C]/25 bg-[#0B2B36] p-4">
+            <div key={step.title} className="rounded-xl border border-[#65B9E8]/25 bg-[#0B2B36] p-4">
               <span className="text-xs font-bold tracking-widest text-[#FF7A9C]">0{index + 1}</span>
               <h3 className="mt-1 font-bold text-white">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#B9CDD2]">{step.body}</p>

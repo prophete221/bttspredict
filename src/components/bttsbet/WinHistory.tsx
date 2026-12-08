@@ -65,7 +65,7 @@ export default function WinHistory() {
         {/* Bandeau compact */}
         <div className="rounded-[16px] bg-[#1A242F] border border-[#6B7A8C]/50 p-3 flex items-center justify-between text-xs text-[#9DABBB]">
           <span className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#34D399] rounded-full animate-pulse"></span>
+            <span className="w-2 h-2 bg-[#4CC38A] rounded-full animate-pulse"></span>
             {stats.total} vérifiés
           </span>
           <span className="text-[#9DABBB]">
@@ -86,14 +86,14 @@ export default function WinHistory() {
               {stats.total} vérifiés (W+L) • Pertes incluses dans le taux • Vérifié via ESPN • Maj {majTime}
             </div>
             <div className="mt-3 h-1.5 bg-[#0B0F14] rounded-full">
-              <div className="h-full bg-[#34D399] rounded-full transition-all duration-700" style={{ width: `${stats.rate}%` }}></div>
+              <div className="h-full bg-[#4CC38A] rounded-full transition-all duration-700" style={{ width: `${stats.rate}%` }}></div>
             </div>
           </div>
 
           {/* Carte 2 — Gold Picks */}
           {hasGold && goldReady && (
             <div className="rounded-[16px] bg-[#1A242F] border border-[#2F7DFF]/42 p-5" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.22)' }}>
-              <div className="text-[10px] text-[#E8C268] uppercase tracking-widest font-bold">Gold Picks</div>
+              <div className="text-[10px] text-[#9B9DEB] uppercase tracking-widest font-bold">Gold Picks</div>
               <div className="mt-1 flex items-baseline gap-2">
                 <div className="text-3xl font-bold text-[#F2F6FA] font-mono">{gold.rate}%</div>
                 <div className="text-xs text-[#9DABBB]">{gold.won}W/{gold.lost}L</div>
@@ -102,13 +102,13 @@ export default function WinHistory() {
                 {gold.total} vérifiés
               </div>
               <div className="mt-3 h-1.5 bg-[#0B0F14] rounded-full">
-                <div className="h-full bg-[#34D399] rounded-full transition-all duration-700" style={{ width: `${gold.rate}%` }}></div>
+                <div className="h-full bg-[#4CC38A] rounded-full transition-all duration-700" style={{ width: `${gold.rate}%` }}></div>
               </div>
             </div>
           )}
           {hasGold && !goldReady && (
             <div className="rounded-[16px] bg-[#1A242F] border border-[#6B7A8C] p-5" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.22)' }}>
-              <div className="text-[10px] text-[#E8C268] uppercase tracking-widest font-bold">Gold Picks</div>
+              <div className="text-[10px] text-[#9B9DEB] uppercase tracking-widest font-bold">Gold Picks</div>
               <div className="mt-2 text-sm text-[#9DABBB]">
                 {gold.total} vérifiés • Phase d'optimisation — Objectif 60%+
               </div>
@@ -116,7 +116,7 @@ export default function WinHistory() {
           )}
           {goldBuilding && (
             <div className="rounded-[16px] bg-[#1A242F] border border-[#6B7A8C] p-5">
-              <div className="text-[10px] text-[#E8C268] uppercase tracking-widest font-bold">Gold Picks</div>
+              <div className="text-[10px] text-[#9B9DEB] uppercase tracking-widest font-bold">Gold Picks</div>
               <div className="mt-2 text-sm text-[#9DABBB]">
                 {gold.total} vérifiés • Phase d'optimisation — Objectif 60%+
               </div>
@@ -170,13 +170,13 @@ export default function WinHistory() {
                     <span className="text-[#F2F6FA] font-mono flex-shrink-0">{h.finalScore || h.score || '-'}</span>
                     <span
                       className={`px-1.5 py-0.5 rounded text-[9px] font-bold flex-shrink-0 ${
-                        isWon ? 'tracking-win-badge bg-[#34D399]/14 text-[#34D399]' : 'bg-[#F87171]/14 text-[#F87171]'
+                        isWon ? 'tracking-win-badge bg-[#4CC38A]/14 text-[#4CC38A]' : 'bg-[#F87171]/14 text-[#F87171]'
                       }`}
                     >
                       {isWon ? 'W' : 'L'}
                     </span>
                     {isGold && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#34D399]/14 text-[#34D399] flex-shrink-0">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#4CC38A]/14 text-[#4CC38A] flex-shrink-0">
                         GOLD
                       </span>
                     )}

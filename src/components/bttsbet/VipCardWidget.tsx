@@ -8,12 +8,12 @@ export default function VipCardWidget() {
           <span className="text-[10px] font-bold px-2 py-1 rounded-full" style={{ backgroundColor: '#D7B75A', color: '#151515' }}>BTTSPredict VIP</span>
           <h3 className="text-lg font-bold mt-3 mb-2" style={{ color: '#F2F6FA' }}>Accès VIP — essai 72 heures</h3>
           <p className="text-sm leading-relaxed mb-3" style={{ color: '#9DABBB' }}>
-            Essai gratuit soumis à validation manuelle. VIP Gold : 10 $ pour 30 jours. VIP Diamond+ : 30 $ pour 30 jours. Le paiement des abonnements n’est pas encore ouvert.
+            Essai gratuit soumis à validation manuelle. VIP Gold : 10 $ pour 30 jours. VIP Diamond+ : 30 $ pour 30 jours. Paiement en crypto ; l’accès payant est activé uniquement après vérification du paiement.
           </p>
           <a href="/vip" className="inline-flex items-center justify-center w-full py-3 rounded-lg text-sm font-bold" style={{ backgroundColor: '#D7B75A', color: '#151515' }}>
             Voir les formules VIP
           </a>
-          <p className="text-[11px] text-center mt-3" style={{ color: '#9DABBB' }}>Aucun paiement ne doit être envoyé avant l’ouverture officielle du service</p>
+          <p className="text-[11px] text-center mt-3" style={{ color: '#9DABBB' }}>L’essai de 72 heures reste soumis à validation manuelle ; l’accès payant n’est activé qu’après vérification du paiement</p>
         </div>
       </div>
     </section>

@@ -20,7 +20,7 @@ export default function MissingMarketVipLink({ locale, market }: { locale: Local
       data-testid="missing-market-vip-link"
       data-missing-market={market}
       dir="ltr"
-      className="inline-flex min-h-7 max-w-full items-center justify-center whitespace-nowrap rounded-md border border-[#E8C268]/30 bg-[#E8C268]/10 px-2 py-1 text-[10px] font-semibold leading-tight text-[#E8C268] no-underline transition-colors hover:bg-[#E8C268]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C268]"
+      className="inline-flex min-h-7 max-w-full items-center justify-center whitespace-nowrap rounded-md border border-[#9B9DEB]/30 bg-[#9B9DEB]/10 px-2 py-1 text-[10px] font-semibold leading-tight text-[#9B9DEB] no-underline transition-colors hover:bg-[#9B9DEB]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B9DEB]"
     >
       {LABEL[vipLocale]}
     </Link>

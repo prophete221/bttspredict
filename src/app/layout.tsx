@@ -13,6 +13,11 @@ import "./refonte-2026.css";
    refonte-2026 : nouvelle palette, typo display, cartes 3D, menu verre.
    Noms de classes, textes, liens et données inchangés. */
 import "./identity-2026.css";
+/* Hologramme du hero (brief refonte §6) — chargé en dernier, scope .hp-holo. */
+import "./hologram-2026.css";
+/* ART SYSTEM 2026 « Glacier Data » — cahier des charges de refonte artistique
+   intégrale : tokens §3.2, typo §4, cartes V2 §5. Chargé TOUT EN DERNIER. */
+import "./art-2026.css";
 import ApplicationNavigationShell from "@/components/bttsbet/ApplicationNavigationShell";
 import SITE_ENTITY_JSON_LD from "@/lib/site-structured-data";
 import LegacyCredentialCleanup from "@/components/bttsbet/LegacyCredentialCleanup";

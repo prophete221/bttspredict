@@ -20,12 +20,12 @@ export default function BrandMark({ size = 40, withBadge = true }: { size?: numb
     >
       <defs>
         <linearGradient id="bm-royal" x1="10" y1="8" x2="40" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#6BA1FF" />
-          <stop offset="0.55" stopColor="#3E7BFA" />
-          <stop offset="1" stopColor="#2A5CD8" />
+          <stop offset="0" stopColor="#8FCCEF" />
+          <stop offset="0.55" stopColor="#65B9E8" />
+          <stop offset="1" stopColor="#3F8FC2" />
         </linearGradient>
         <linearGradient id="bm-gold" x1="18" y1="18" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FFC95E" />
+          <stop offset="0" stopColor="#B7B8F3" />
           <stop offset="1" stopColor="#D29312" />
         </linearGradient>
         <linearGradient id="bm-badge" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">

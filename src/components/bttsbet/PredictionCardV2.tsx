@@ -1,0 +1,314 @@
+'use client'
+
+/**
+ * PredictionCardV2 — nouveau langage de carte de pronostics (cahier des
+ * charges refonte artistique intégrale, §5).
+ *
+ * Structure nouvelle (pas un recoloriage) :
+ *   en-tête (compétition + statut) → affiche (équipes + heure locale) →
+ *   point focal (marché + sélection + barre de probabilité numérotée) →
+ *   marché complémentaire → méta fraîcheur → accès détail discret.
+ *
+ * Honnêteté des données (§15) :
+ *   - aucune probabilité, cote ou statistique inventée : si la donnée manque,
+ *     le champ est masqué ou remplacé par un état neutre explicite ;
+ *   - la cote n'est affichée que si elle vient d'une source réelle ;
+ *   - l'analyse longue vit dans un panneau repliable, pas dans la carte.
+ *
+ * Accessibilité (§11) : cibles ≥ 44 px, focus visible, libellés explicites,
+ * information jamais portée par la couleur seule (libellé + valeur).
+ */
+
+import type { ReactNode } from 'react'
+import Link from 'next/link'
+import TeamLogo from './TeamLogo'
+import MissingMarketVipLink from './MissingMarketVipLink'
+
+export interface PredictionCardV2Pick {
+  market: 'BTTS' | 'O2.5'
+  prediction: 'Oui' | 'Non'
+  proba: number
+}
+
+export interface PredictionCardV2Props {
+  home: string
+  away: string
+  homeLogo?: string
+  awayLogo?: string
+  league: string
+  date: string
+  time?: string
+  status?: 'scheduled' | 'live' | 'finished'
+  heroPick?: PredictionCardV2Pick | null
+  otherPick?: PredictionCardV2Pick | null
+  otherMissingMarket?: 'BTTS' | 'Over 2.5' | null
+  odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null } | null
+  sourceLabel?: string
+  observedMatches?: number | null
+  countdown?: string | null
+  analysis?: ReactNode | null
+  keyFact?: ReactNode | null
+  formSummary?: ReactNode | null
+  detailsExtra?: ReactNode | null
+  matchPath?: string | null
+  lang: 'fr' | 'en' | 'ar'
+  ariaLabel?: string
+  dimmed?: boolean
+  resultBadge?: { status: 'won' | 'lost' | 'verifying'; label: string; score?: string } | null
+  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string }
+}
+
+function clampPct(p: number | undefined | null): number | null {
+  if (p == null || !Number.isFinite(p)) return null
+  return Math.min(100, Math.max(0, p * 100))
+}
+
+function fmtPctValue(p: number): string {
+  return `${Math.round(p)} %`
+}
+
+export default function PredictionCardV2({
+  home,
+  away,
+  homeLogo,
+  awayLogo,
+  league,
+  date,
+  time,
+  status = 'scheduled',
+  heroPick,
+  otherPick,
+  otherMissingMarket,
+  odds,
+  sourceLabel,
+  observedMatches,
+  countdown,
+  analysis,
+  keyFact,
+  formSummary,
+  detailsExtra,
+  matchPath,
+  lang,
+  ariaLabel,
+  dimmed,
+  resultBadge,
+  dataAttributes,
+}: PredictionCardV2Props) {
+  const L = lang === 'en'
+    ? {
+        main: 'Main pick', market: (m: 'BTTS' | 'O2.5') => (m === 'BTTS' ? 'BTTS — Both teams to score' : 'Over 2.5 goals'),
+        est: 'estimated probability', odds: 'Odds', fixture: 'Fixture', upcoming: 'Upcoming', live: 'Live', finished: 'Finished',
+        analysis: 'Analysis & data', hide: 'Hide', open: 'Open analysis', noProb: 'No probability published for this pick',
+        noOdds: 'No market odds available', source: 'Source', recent: 'recent matches',
+      }
+    : lang === 'ar'
+      ? {
+          main: 'التنبؤ الرئيسي', market: (m: 'BTTS' | 'O2.5') => (m === 'BTTS' ? 'كلا الفريقين يسجلان' : 'أكثر من 2.5 هدف'),
+          est: 'احتمال تقديري', odds: 'الأودز', fixture: 'المباراة', upcoming: 'قادمة', live: 'مباشر', finished: 'انتهت',
+          analysis: 'التحليل والبيانات', hide: 'إخفاء', open: 'فتح التحليل', noProb: 'لا يوجد احتمال منشور لهذا التوقع',
+          noOdds: 'لا توجد أودز متاحة', source: 'المصدر', recent: 'مباريات حديثة',
+        }
+      : {
+          main: 'Pronostic principal', market: (m: 'BTTS' | 'O2.5') => (m === 'BTTS' ? 'BTTS — Les deux équipes marquent' : 'Over 2.5 buts'),
+          est: 'probabilité estimée', odds: 'Cotes', fixture: 'Affiche', upcoming: 'À venir', live: 'En direct', finished: 'Terminé',
+          analysis: 'Analyse et données', hide: 'Masquer', open: 'Ouvrir l’analyse', noProb: 'Aucune probabilité publiée pour cette sélection',
+          noOdds: 'Aucune cote de marché disponible', source: 'Source', recent: 'matchs récents',
+        }
+
+  const statusChip = status === 'live'
+    ? { cls: 'pcv2__status pcv2__status--live', label: L.live }
+    : status === 'finished'
+      ? { cls: 'pcv2__status pcv2__status--finished', label: L.finished }
+      : { cls: 'pcv2__status', label: L.upcoming }
+
+  // Résultat vérifié : couleur sémantique + libellé explicite (jamais la
+  // couleur seule — §3.3/§11). Le score final reste un fait observé (§15).
+  const resultChip = resultBadge
+    ? { cls: `pcv2__status pcv2__status--result pcv2__status--${resultBadge.status}`, label: resultBadge.label }
+    : null
+
+  const heroPct = clampPct(heroPick?.proba)
+  const otherPct = clampPct(otherPick?.proba)
+  const hasOdds = !!(odds && (odds.home != null || odds.draw != null || odds.away != null || odds.over25 != null))
+  const hasDetails = !!(analysis || keyFact || formSummary || detailsExtra || hasOdds)
+
+  const marketDay = lang === 'en' ? 'Today' : lang === 'ar' ? 'اليوم' : 'Aujourd’hui'
+  const marketTomorrow = lang === 'en' ? 'Tomorrow' : lang === 'ar' ? 'غداً' : 'Demain'
+  let dayLabel: string | null = null
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const today = new Date()
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    const tomorrow = new Date(today.getTime() + 86400000)
+    const tomorrowStr = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`
+    if (date === todayStr) dayLabel = marketDay
+    else if (date === tomorrowStr) dayLabel = marketTomorrow
+  }
+
+  const aria = ariaLabel ?? `${home} ${lang === 'ar' ? 'ضد' : 'vs'} ${away} — ${league}`
+
+  return (
+    <article
+      className="pcv2"
+      data-market={heroPick?.market ?? undefined}
+      aria-label={aria}
+      style={dimmed ? { opacity: 0.85 } : undefined}
+      {...dataAttributes}
+    >
+      {/* ── En-tête : compétition + statut + résultat vérifié ── */}
+      <header className="pcv2__head">
+        <span className="pcv2__comp">{league}</span>
+        <span className="pcv2__head-chips">
+          {resultChip && (
+            <span className={resultChip.cls}>
+              <span className="pcv2__status-dot" aria-hidden="true" />
+              {resultChip.label}
+              {resultBadge?.score && <b className="pcv2__status-score">{resultBadge.score}</b>}
+            </span>
+          )}
+          <span className={statusChip.cls}>
+            <span className="pcv2__status-dot" aria-hidden="true" />
+            {statusChip.label}
+          </span>
+        </span>
+      </header>
+
+      {/* ── Affiche ── */}
+      <div className="pcv2__fixture">
+        <div className="pcv2__team">
+          <TeamLogo src={homeLogo} name={home} />
+          <span className="pcv2__team-name">{home}</span>
+        </div>
+        <div className="pcv2__kick">
+          {resultBadge?.score ? (
+            <span className="pcv2__score">{resultBadge.score}</span>
+          ) : (
+            <span className="pcv2__kick-time">{time || '--:--'}</span>
+          )}
+          {dayLabel && <span className="pcv2__kick-day">{dayLabel}</span>}
+          <span className="pcv2__vs" aria-hidden="true">VS</span>
+        </div>
+        <div className="pcv2__team">
+          <TeamLogo src={awayLogo} name={away} />
+          <span className="pcv2__team-name">{away}</span>
+        </div>
+      </div>
+
+      {countdown && (
+        <p className="pcv2__kick-day" style={{ textAlign: 'center', margin: '0 0 6px' }} role="status">{countdown}</p>
+      )}
+
+      {/* ── Point focal : marché + sélection + probabilité ── */}
+      <div className="pcv2__focus">
+        <div className="pcv2__focus-row">
+          <span className="pcv2__market">
+            <svg className="pcv2__market-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+              {heroPick?.market === 'O2.5'
+                ? <><circle cx="12" cy="12" r="9" /><path d="M8 14h8M8 10h8" /></>
+                : <><path d="M5 12c2.5-4 4.5-4 7 0s4.5 4 7 0" /><path d="M12 5v14" /></>}
+            </svg>
+            {heroPick ? L.market(heroPick.market) : L.main}
+          </span>
+          {heroPick && (
+            <strong className="pcv2__selection" data-prediction={heroPick.prediction === 'Oui' ? 'yes' : 'no'}>
+              {heroPick.prediction === 'Oui'
+                ? (lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui')
+                : (lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non')}
+            </strong>
+          )}
+        </div>
+
+        {heroPct != null ? (
+          <div className="pcv2__prob">
+            <div className="pcv2__prob-head">
+              <span className="pcv2__prob-label">{L.est}</span>
+              <span className="pcv2__probval" role="img" aria-label={`${fmtPctValue(heroPct)} — ${L.est}`}>{fmtPctValue(heroPct)}</span>
+            </div>
+            <div className="pcv2__probbar" aria-hidden="true">
+              <div className="pcv2__probbar-fill" style={{ width: `${heroPct}%` }} />
+            </div>
+          </div>
+        ) : heroPick ? (
+          <p className="pcv2__prob-missing">{L.noProb}</p>
+        ) : null}
+      </div>
+
+      {/* ── Marché complémentaire (tuile) — ou fallback VIP si absent ── */}
+      {otherPick ? (
+        <div className="pcv2__tiles">
+          <div className="pcv2__tile" data-market={otherPick.market}>
+            <div className="pcv2__tile-k">
+              <span>{L.market(otherPick.market)}</span>
+              <span data-prediction={otherPick.prediction === 'Oui' ? 'yes' : 'no'}>
+                {otherPick.prediction === 'Oui' ? (lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui') : (lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non')}
+              </span>
+            </div>
+            {otherPct != null ? (
+              <>
+                <div className="pcv2__tile-v" role="img" aria-label={`${fmtPctValue(otherPct)} — ${L.market(otherPick.market)}`}>{fmtPctValue(otherPct)}</div>
+                <div className="pcv2__tilebar" aria-hidden="true"><div className="pcv2__tilebar-fill" style={{ width: `${otherPct}%` }} /></div>
+              </>
+            ) : (
+              <div className="pcv2__tile-v" style={{ color: 'var(--at-text-3)', fontWeight: 500 }}>—</div>
+            )}
+          </div>
+        </div>
+      ) : otherMissingMarket ? (
+        <div className="pcv2__tiles">
+          <div className="pcv2__tile" data-market={otherMissingMarket === 'BTTS' ? 'BTTS' : 'O2.5'}>
+            <div className="pcv2__tile-k"><span>{L.market(otherMissingMarket === 'BTTS' ? 'BTTS' : 'O2.5')}</span></div>
+            <MissingMarketVipLink locale={lang} market={otherMissingMarket} />
+          </div>
+        </div>
+      ) : null}
+
+      {/* ── Détails maîtrisés : analyse, forme, cotes réelles ── */}
+      {hasDetails && (
+        <details className="pcv2__details">
+          <summary>
+            <span>{L.analysis}</span>
+            <svg className="pcv2__details-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <div className="pcv2__details-body">
+            {keyFact && <p><strong>{keyFact}</strong></p>}
+            {formSummary && <p>{formSummary}</p>}
+            {analysis && <p>{analysis}</p>}
+            {detailsExtra}
+            {hasOdds && odds && (
+              <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))', gap: 6 }}>
+                <span>{L.odds}:</span>
+                {odds.home != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>1 </i><b>{odds.home}</b></span>}
+                {odds.draw != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>N </i><b>{odds.draw}</b></span>}
+                {odds.away != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>2 </i><b>{odds.away}</b></span>}
+                {odds.over25 != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>O2.5 </i><b>{odds.over25}</b></span>}
+              </div>
+            )}
+            {!hasOdds && !analysis && !keyFact && !formSummary && !detailsExtra && <p>{L.noOdds}</p>}
+          </div>
+        </details>
+      )}
+
+      {/* ── Méta : fraîcheur + accès détail discret ── */}
+      <footer className="pcv2__meta">
+        <span className="pcv2__fresh" dir="ltr">
+          {(sourceLabel || observedMatches != null) && (
+            <>
+              {sourceLabel && <span>{`${L.source} ${sourceLabel}`}</span>}
+              {sourceLabel && observedMatches != null && <span aria-hidden="true">·</span>}
+              {observedMatches != null && <span>{`${observedMatches} ${L.recent}`}</span>}
+            </>
+          )}
+        </span>
+        {matchPath && (
+          <Link href={matchPath} className="pcv2__more" aria-label={`${L.open} — ${home} ${lang === 'ar' ? 'ضد' : 'vs'} ${away}`}>
+            <span>{L.open}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true" focusable="false">
+              <path d="M7 17L17 7" /><path d="M9 7h8v8" />
+            </svg>
+          </Link>
+        )}
+      </footer>
+    </article>
+  )
+}

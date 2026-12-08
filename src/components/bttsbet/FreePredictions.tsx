@@ -226,10 +226,7 @@ function ProbabilityBar({ value, prediction, color = 'green' }: { value: number;
           animate={{ width: `${percentage}%` }}
           transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="absolute inset-y-0 left-0 rounded-full"
-          style={{
-            background: `linear-gradient(90deg, ${fillColor}aa, ${fillColor})`,
-            boxShadow: `0 0 12px ${fillColor}66`,
-          }}
+          style={{ background: fillColor }}
         />
       </div>
     </div>
@@ -378,7 +375,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
             {/* BTTS column */}
             <div className="prediction-market space-y-2 text-center" data-market="BTTS">
               <div className="prediction-market__label text-xs uppercase tracking-widest font-semibold text-primary">BTTS</div>
-              <div className="prediction-market__selection text-2xl sm:text-3xl font-bold" data-prediction={bttsPred?.prediction === 'Oui' ? 'yes' : bttsPred ? 'no' : 'missing'} style={{ color: bttsPred?.prediction === 'Oui' ? '#34D399' : '#9DABBB' }}>
+              <div className="prediction-market__selection text-2xl sm:text-3xl font-bold" data-prediction={bttsPred?.prediction === 'Oui' ? 'yes' : bttsPred ? 'no' : 'missing'} style={{ color: bttsPred?.prediction === 'Oui' ? 'var(--at-accent)' : 'var(--at-text-2)' }}>
                 {bttsPred ? (bttsPred.prediction === 'Oui' ? t.predictions.bttsYes : t.predictions.bttsNo) : <MissingMarketVipLink locale={lang} market="BTTS" />}
               </div>
             </div>
@@ -386,7 +383,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
             {/* Over 2.5 column */}
             <div className="prediction-market space-y-2 text-center border-l border-[#223041] pl-3 sm:pl-4" data-market="O2.5">
               <div className="prediction-market__label text-xs uppercase tracking-widest font-semibold text-primary">Over 2.5</div>
-              <div className="prediction-market__selection text-2xl sm:text-3xl font-bold" data-prediction={over25Pred?.prediction === 'Oui' ? 'yes' : over25Pred ? 'no' : 'missing'} style={{ color: over25Pred?.prediction === 'Oui' ? '#FBBF24' : '#9DABBB' }}>
+              <div className="prediction-market__selection text-2xl sm:text-3xl font-bold" data-prediction={over25Pred?.prediction === 'Oui' ? 'yes' : over25Pred ? 'no' : 'missing'} style={{ color: over25Pred?.prediction === 'Oui' ? 'var(--at-lav)' : 'var(--at-text-2)' }}>
                 {over25Pred ? (over25Pred.prediction === 'Oui' ? t.predictions.bttsYes : t.predictions.bttsNo) : <MissingMarketVipLink locale={lang} market="Over 2.5" />}
               </div>
             </div>
@@ -455,9 +452,9 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
                             <div className="text-[13px] font-bold text-[#F2F6FA] font-mono">{match.odds.away ?? '—'}</div>
                           </div>
                           {match.odds.over25 && (
-                            <div className="flex-1 rounded p-1" style={{ backgroundColor: 'rgba(199,244,100,0.10)' }}>
+                            <div className="flex-1 rounded p-1" style={{ backgroundColor: 'var(--at-lav-soft)' }}>
                               <div className="text-[9px] uppercase text-cendre">O2.5</div>
-                              <div className="text-[13px] font-bold text-[#C7F464] font-mono">{match.odds.over25}</div>
+                              <div className="text-[13px] font-bold text-[var(--at-text-1)] font-mono">{match.odds.over25}</div>
                             </div>
                           )}
                         </div>
@@ -518,7 +515,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
           {matchHref && (
             <a
               href={matchHref}
-              className="flex items-center gap-1 px-3 text-[11px] font-semibold text-[#B8FF1A] hover:text-[#D4FF66] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-3 text-[11px] font-semibold text-[var(--at-accent)] hover:text-[var(--at-accent-bright)] transition-colors whitespace-nowrap"
               aria-label={lang === 'en' ? `Detailed analysis ${home} – ${away}` : lang === 'ar' ? `تحليل مفصل ${home} – ${away}` : `Analyse détaillée ${home} – ${away}`}
             >
               {t.predictions.matchPage || 'Match'} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 6 15 12 9 18" /></svg>

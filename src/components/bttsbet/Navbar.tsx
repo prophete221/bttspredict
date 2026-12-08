@@ -11,6 +11,7 @@ import { trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { GlobalNavigationContext } from './NavigationContext'
 import BrandMark from './BrandMark'
+import VipEmblem from './VipEmblem'
 
 type NavLink = { id: string; label: Record<Locale, string>; href: string; icon: string }
 type NavGroup = { id: string; label: Record<Locale, string>; links: NavLink[] }
@@ -29,7 +30,7 @@ function NavIcon({ kind }: { kind: string }) {
     case 'stats': return <svg {...common}><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>
     case 'history': return <svg {...common}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
     case 'method': return <svg {...common}><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/><path d="m12 9 1.7 3-3 1.7"/></svg>
-    case 'vip': return <svg {...common}><path d="m3 8 5 3 4-7 4 7 5-3-1.5 10h-15L3 8Z"/><path d="M6 21h12"/></svg>
+    case 'vip': return <VipEmblem size={22} />
     case 'info': return <svg {...common}><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
     default: return <svg {...common}><circle cx="12" cy="12" r="8"/></svg>
   }
@@ -249,7 +250,7 @@ function NavigationContent() {
           <LanguageSwitcher compact />
           {isVipAvailable(lang) && (
             <a className="fi-topbar__vip" href={paths.vip} aria-label={lang === 'fr' ? 'Ouvrir l’accès VIP' : 'Open VIP access'}>
-              <NavIcon kind="vip" /><span>{t.nav.vip}</span>
+              <VipEmblem size={20} active data-active="true" /><span>{t.nav.vip}</span>
             </a>
           )}
           <button

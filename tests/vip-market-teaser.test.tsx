@@ -42,8 +42,11 @@ describe('CTA VIP pour un marché sans décision Gemini', () => {
 
     expect(freePredictionsSource).toContain('<MissingMarketVipLink locale={lang} market="BTTS" />')
     expect(freePredictionsSource).toContain('<MissingMarketVipLink locale={lang} market="Over 2.5" />')
-    expect(dashboardSource).toMatch(/missingMarket=\{!bttsPick \? 'BTTS' : undefined\}/)
-    expect(dashboardSource).toMatch(/missingMarket=\{!over25Pick \? 'Over 2\.5' : undefined\}/)
+    // Carte V2 : le fallback VIP est transmis au marché complémentaire absent
+    // (même contrat d'honnêteté — jamais de donnée inventée à la place).
+    expect(dashboardSource).toMatch(/!over25Pick \? 'Over 2\.5' : undefined/)
+    expect(dashboardSource).toMatch(/!bttsPick \? 'BTTS' : undefined/)
+    expect(dashboardSource).toContain('otherMissingMarket={otherMissingMarket}')
   })
 })
 

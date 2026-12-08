@@ -136,7 +136,7 @@ a { text-decoration-thickness: .06em; text-underline-offset: .18em; }
 .bottomnav-tab { color: #929292 !important; }
 .bottomnav-tab.is-active { color: var(--bp-accent) !important; }
 .bottomnav-tab [style*="background: rgb(232, 194, 104)"],
-.bottomnav-tab [style*="background: #E8C268"] {
+.bottomnav-tab [style*="background: #9B9DEB"] {
   background: var(--bp-accent) !important;
   box-shadow: none !important;
 }
@@ -968,9 +968,9 @@ body:has(.fi-sidebar) { background: var(--bp-bg) !important; }
 [data-888starz-promo] :is(h1,h2,h3,p,span,code) { text-shadow: none !important; }
 [data-888starz-promo] h1 { color: var(--bp-text) !important; font-size: clamp(1.6rem,5vw,2.3rem) !important; font-weight: 750 !important; letter-spacing: -.03em !important; }
 [data-888starz-promo] :is(p.text-base,p.text-lg) { color: var(--bp-muted) !important; font-size: 13px !important; line-height: 1.55 !important; }
-[data-888starz-promo] :is(.text-\[\#D9164C\],.text-\[\#FF7A9C\]) { color: var(--bp-accent) !important; }
-[data-888starz-promo] :is(.bg-\[\#D9164C\],.hover\:bg-\[\#B81240\]:hover) { background: var(--bp-accent) !important; color: #071009 !important; }
-[data-888starz-promo] :is(.border-\[\#D9164C\]\/40,.border-\[\#D9164C\]\/25) { border-color: var(--bp-line) !important; }
+[data-888starz-promo] :is(.text-\[\#65B9E8\],.text-\[\#FF7A9C\]) { color: var(--bp-accent) !important; }
+[data-888starz-promo] :is(.bg-\[\#65B9E8\],.hover\:bg-\[\#B81240\]:hover) { background: var(--bp-accent) !important; color: #071009 !important; }
+[data-888starz-promo] :is(.border-\[\#65B9E8\]\/40,.border-\[\#65B9E8\]\/25) { border-color: var(--bp-line) !important; }
 [data-888starz-promo] button { border-color: var(--bp-line) !important; color: var(--bp-text) !important; }
 [data-888starz-promo] a { box-shadow: none !important; }
 [data-promo-steps] h2,
@@ -1003,7 +1003,7 @@ body:has(.fi-sidebar) { background: var(--bp-bg) !important; }
   background-color: #151515 !important;
 }
 [data-promo-verification] a { color: #63d471 !important; }
-[data-promo-verification] [class*="border-[#D9164C]"] { border-color: #63d471 !important; }
+[data-promo-verification] [class*="border-[#65B9E8]"] { border-color: #63d471 !important; }
 @media (max-width: 640px) {
   [data-promo-verification] { margin-block: 12px !important; }
   [data-promo-verification] > div { padding: 12px !important; }

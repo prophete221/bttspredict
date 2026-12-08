@@ -35,9 +35,7 @@ import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
 import BookmakerCardLinks from './BookmakerCardLinks'
 import ShareAnalysisButton from './ShareAnalysisButton'
 import VipMarketTeaser from './VipMarketTeaser'
-import MissingMarketVipLink from './MissingMarketVipLink'
-import TeamLogo from './TeamLogo'
-import { attachStadiumTilt } from './stadium-tilt'
+import PredictionCardV2 from './PredictionCardV2'
 
 // ─── FixturesCollapsible — page légère : n'affiche que les premières affiches ──
 // Présentation uniquement : les données, textes, liens et le compteur restent inchangés.
@@ -80,9 +78,9 @@ const C = {
   textSec:  '#9DABBB',
   textMute: '#6B7A8C',
   success:  '#5B9CF0',
-  warning:  '#FBBF24',
+  warning:  '#D9A548',
   data:     '#2F7DFF',
-  gold:     '#E8C268',
+  gold:     '#9B9DEB',
   danger:   '#F87171',
 }
 
@@ -138,11 +136,27 @@ function normalizeDataSource(s: string | undefined, locale: Locale): string {
   return s
 }
 
-// Largeur de barre de probabilité (0..100%) — clampée, jamais recalculée.
-function barWidth(p?: number): string {
-  if (p == null || !Number.isFinite(p)) return '0%'
-  const clamped = Math.min(100, Math.max(0, p * 100))
-  return `${clamped.toFixed(1)}%`
+// Compte à rebours avant le coup d'envoi (fuseau Dakar = GMT).
+function countdownValue(date: string, time: string, now: number): { days: number; hours: number; minutes: number } | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time || '')) return null
+  try {
+    const kickoff = parseDakarDateTime(date, time)
+    if (!kickoff) return null
+    const diffMs = kickoff.getTime() - now
+    if (diffMs <= 0) return null
+    const totalMin = Math.floor(diffMs / 60000)
+    return {
+      days: Math.floor(totalMin / 1440),
+      hours: Math.floor((totalMin % 1440) / 60),
+      minutes: totalMin % 60,
+    }
+  } catch { return null }
+}
+
+function formatCountdown({ days, hours, minutes }: { days: number; hours: number; minutes: number }, lang: Locale): string {
+  if (days > 0) return lang === 'en' ? `${days}d ${hours}h` : `${days} j ${hours} h`
+  if (hours > 0) return lang === 'en' ? `${hours}h ${minutes}min` : `${hours} h ${minutes} min`
+  return lang === 'en' ? `${minutes}min` : `${minutes} min`
 }
 
 // ─── useCountUp — compteur animé (reduced-motion aware) ─────────────────
@@ -182,149 +196,11 @@ function useCountUp(target: number, active: boolean, duration = 900): number {
   return Number.isFinite(target) ? value : 0
 }
 
-// ─── ProbBar — barre de probabilité animée (marché BTTS / Over 2.5) ─────
-function ProbBar({ label, value, color, market, locale, missingMarket }: { label: string; value?: number; color: string; market: 'BTTS' | 'O2.5'; locale: Locale; missingMarket?: 'BTTS' | 'Over 2.5' }) {
-  const noData = value == null || !Number.isFinite(value)
-  return (
-    <div className="btx-prob" data-market={market}>
-      <div className="btx-prob__head">
-        <span className="btx-prob__label">{label}</span>
-        <span className="btx-prob__value" style={{ ['--pc' as string]: color, opacity: noData && !missingMarket ? 0.45 : 1 }}>
-          {noData && missingMarket ? <MissingMarketVipLink locale={locale} market={missingMarket} /> : noData ? '—' : fmtPct(value, locale)}
-        </span>
-      </div>
-      <div className="btx-bar" style={{ opacity: noData ? 0.4 : 1 }}>
-        <span className="btx-bar__threshold" aria-hidden="true" />
-        <span className="btx-bar__fill" style={{ ['--w' as string]: noData ? '0%' : barWidth(value), ['--pc' as string]: color }} />
-      </div>
-    </div>
-  )
-}
-
-// ─── Stadium Signal — helpers de la maquette A validée (23/11/2026) ──────────
-
-// Compte à rebours avant le coup d'envoi (fuseau Dakar = GMT).
-function countdownValue(date: string, time: string, now: number): { days: number; hours: number; minutes: number } | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time || '')) return null
-  try {
-    const kickoff = parseDakarDateTime(date, time)
-    if (!kickoff) return null
-    const diffMs = kickoff.getTime() - now
-    if (diffMs <= 0) return null
-    const totalMin = Math.floor(diffMs / 60000)
-    return {
-      days: Math.floor(totalMin / 1440),
-      hours: Math.floor((totalMin % 1440) / 60),
-      minutes: totalMin % 60,
-    }
-  } catch { return null }
-}
-
-function formatCountdown({ days, hours, minutes }: { days: number; hours: number; minutes: number }, lang: Locale): string {
-  if (days > 0) return lang === 'en' ? `${days}d ${hours}h` : `${days} j ${hours} h`
-  if (hours > 0) return lang === 'en' ? `${hours}h ${minutes}min` : `${hours} h ${minutes} min`
-  return lang === 'en' ? `${minutes}min` : `${minutes} min`
-}
-
-// Jour du coup d'envoi (Aujourd'hui / Demain / « lun. 23 nov ») — fuseau Dakar (GMT).
-function kickoffDayLabel(date: string, lang: Locale, now: number): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return ''
-  const diff = getDakarDayDiff(date, new Date(now))
-  if (diff === 0) return lang === 'fr' ? "Aujourd'hui" : lang === 'en' ? 'Today' : 'اليوم'
-  if (diff === 1) return lang === 'fr' ? 'Demain' : lang === 'en' ? 'Tomorrow' : 'غداً'
-  try {
-    return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang === 'ar' ? 'ar' : 'fr-FR', {
-      timeZone: 'Africa/Dakar', weekday: 'short', day: '2-digit', month: 'short',
-    }).format(new Date(`${date}T12:00:00Z`))
-  } catch { return '' }
-}
-
-// Libellé humain du marché (maquette : « Over 2,5 buts » / « Les deux équipes marquent »).
-function marketLabel(market: 'BTTS' | 'O2.5', lang: Locale): string {
-  if (market === 'BTTS') {
-    return lang === 'en' ? 'Both teams to score' : lang === 'ar' ? 'كلا الفريقين يسجلان' : 'Les deux équipes marquent'
-  }
-  return lang === 'en' ? 'Over 2.5 goals' : lang === 'ar' ? 'أكثر من 2.5 هدف' : 'Over 2,5 buts'
-}
-
-// ─── StatusPill — À VENIR / LIVE / TERMINÉ (pilule de la maquette) ──────
-function StatusPill({ status, lang }: { status: CardStatus; lang: Locale }) {
-  if (status === 'live') {
-    return (
-      <span className="btx-signal-status btx-signal-status--live">
-        <i className="btx-signal-status__dot" aria-hidden="true" />
-        LIVE
-      </span>
-    )
-  }
-  if (status === 'finished') {
-    return (
-      <span className="btx-signal-status btx-signal-status--done">
-        {lang === 'fr' ? 'Terminé' : lang === 'en' ? 'Full time' : 'انتهت'}
-      </span>
-    )
-  }
-  return (
-    <span className="btx-signal-status">
-      <i className="btx-signal-status__dot" aria-hidden="true" />
-      {lang === 'fr' ? 'À venir' : lang === 'en' ? 'Upcoming' : 'قادمة'}
-    </span>
-  )
-}
-
-// ─── ProbRing — jauge circulaire du pronostic principal (maquette) ──────
-function ProbRing({ value, ringId, sub, ariaLabel }: { value: number; ringId: string; sub: string; ariaLabel: string }) {
-  const pct = Math.min(100, Math.max(0, Math.round((Number.isFinite(value) ? value : 0) * 100)))
-  const radius = 31
-  const circumference = 2 * Math.PI * radius
-  const dash = (pct / 100) * circumference
-  return (
-    <div className="btx-ring" role="img" aria-label={ariaLabel}>
-      <svg viewBox="0 0 74 74" width="74" height="74" aria-hidden="true" focusable="false">
-        <circle cx="37" cy="37" r={radius} fill="none" stroke="rgba(178,202,238,0.10)" strokeWidth="7" />
-        <circle
-          cx="37" cy="37" r={radius} fill="none"
-          stroke={`url(#${ringId})`} strokeWidth="7" strokeLinecap="round"
-          strokeDasharray={`${dash.toFixed(1)} ${circumference.toFixed(1)}`}
-          transform="rotate(-90 37 37)"
-        />
-        <defs>
-          <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2A5CD8" />
-            <stop offset="1" stopColor="#6BA1FF" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <span className="btx-ring__val" aria-hidden="true">
-        <b>{pct}%</b>
-        <i>{sub}</i>
-      </span>
-    </div>
-  )
-}
-
-// ─── CoteTile — tuile « Cote Over 2,5 » (barre = probabilité implicite 1/cote) ──
-function CoteTile({ odds, lang }: { odds: MatchData['odds']; lang: Locale }) {
-  const value = odds?.over25
-  const hasValue = typeof value === 'number' && Number.isFinite(value) && value > 1
-  const implied = hasValue ? Math.min(100, Math.max(0, (1 / (value as number)) * 100)) : null
-  const label = lang === 'en' ? 'Over 2.5 odds' : lang === 'ar' ? 'أودز أكثر من 2.5' : 'Cote Over 2,5'
-  return (
-    <div className="btx-cote">
-      <span className="btx-cote__k">{label}</span>
-      <span className="btx-cote__v"><b>{hasValue ? (value as number).toFixed(2) : '—'}</b></span>
-      <span className="btx-cote__mini" aria-hidden="true">
-        <i style={{ width: implied != null ? `${implied.toFixed(1)}%` : '0%' }} />
-      </span>
-    </div>
-  )
-}
-
-// ─── Match Card — « Stadium Signal » (maquette A validée par le client) ─────
-// Structure : pilule de statut + ligue, affiche crêtes + coup d'envoi,
-// compte à rebours doré, pronostic principal avec jauge circulaire, tuiles
-// marché complémentaire + cote, ligne de provenance, CTA « Ouvrir l'analyse ».
-// Données, liens, couleurs marchés (#34D399 / #FBBF24) et SEO inchangés.
+// ─── MatchCard V2 — nouveau langage de cartes (cahier des charges §5) ────────
+// Composition : en-tête compétition/statut → affiche → point focal (marché,
+// sélection, probabilité numérotée) → marché complémentaire → détails
+// maîtrisés (analyse, forme, cotes réelles) → méta fraîcheur → accès détail.
+// Données, liens, SEO et honnêteté éditoriale inchangés — zéro donnée inventée.
 function MatchCard({ match, index, status, lang, labels, now }: {
   match: MatchData
   index: number
@@ -333,8 +209,6 @@ function MatchCard({ match, index, status, lang, labels, now }: {
   labels: DashboardLabels
   now: number
 }) {
-  const [expanded, setExpanded] = useState(false)
-
   // N’afficher que les textes disponibles dans la langue de l’interface.
   const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
   const vKeyFact = localized(match.aiKeyFact, match.aiKeyFactEn)
@@ -342,8 +216,6 @@ function MatchCard({ match, index, status, lang, labels, now }: {
   const vFormSummary = localized(match.aiFormSummary, match.aiFormSummaryEn)
   const vAbsences = localized(match.aiAbsences, match.aiAbsencesEn)
   const vOddsInsight = localized(match.aiOddsInsight, match.aiOddsInsightEn)
-  const hasLocalizedAnalysis = Boolean(vKeyFact || vAnalysis || vFormSummary || vAbsences || vOddsInsight)
-  const hasSourceAnalysis = Boolean(match.aiKeyFact || match.aiAnalysis || match.aiFormSummary || match.aiAbsences || match.aiOddsInsight || match.aiKeyFactEn || match.aiAnalysisEn || match.aiFormSummaryEn || match.aiAbsencesEn || match.aiOddsInsightEn)
 
   // Statut fin pour les cartes « programmées » d'aujourd'hui : un match dont
   // l'heure est passée bascule en live/terminé via getDakarMatchStatus.
@@ -355,35 +227,26 @@ function MatchCard({ match, index, status, lang, labels, now }: {
     return 'scheduled'
   }, [status, match.date, match.time, now])
 
-  const accent =
-    fine === 'live' ? 'rgba(52, 211, 153, 0.85)'
-    : fine === 'finished' ? 'rgba(107, 122, 140, 0.55)'
-    : 'rgba(47, 125, 255, 0.8)'
-
   const dataSourceLabel = normalizeDataSource(match.dataSource, lang)
   const bttsPick = match.aiPicks.find(pick => pick.market === 'BTTS')
   const over25Pick = match.aiPicks.find(pick => pick.market === 'O2.5')
-  // Pronostic principal (maquette A) : le pick Gemini publié ; si les deux
-  // marchés sont publiés, le plus probable est mis en avant (présentation
-  // uniquement — le second marché reste affiché en tuile).
+  // Pronostic principal : le pick publié ; si les deux marchés sont publiés,
+  // le plus probable est mis en avant (présentation uniquement — le second
+  // marché reste affiché en tuile complémentaire).
   const heroPick = bttsPick && over25Pick
     ? (over25Pick.proba >= bttsPick.proba ? over25Pick : bttsPick)
     : bttsPick ?? over25Pick ?? null
   const otherPick = heroPick
     ? (heroPick.market === 'BTTS' ? over25Pick : bttsPick)
     : null
-  const otherMarket: 'BTTS' | 'O2.5' | null = heroPick
-    ? (heroPick.market === 'BTTS' ? 'O2.5' : 'BTTS')
-    : null
+  // Marché complémentaire absent → fallback VIP explicite (aucune donnée inventée).
+  const otherMissingMarket: 'BTTS' | 'Over 2.5' | undefined = heroPick
+    ? (heroPick.market === 'BTTS'
+        ? (!over25Pick ? 'Over 2.5' : undefined)
+        : (!bttsPick ? 'BTTS' : undefined))
+    : undefined
 
   const matchPath = localizedPath(`/match/${generateMatchSlug(match.home, match.away, match.date)}`, lang)
-
-  const yesLabel = lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui'
-  const noLabel = lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non'
-  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, now) : null
-  const kickDay = kickoffDayLabel(match.date, lang, now)
-  const ringId = `btx-ring-${Math.min(index, 8)}-${match.key.replace(/[^a-zA-Z0-9]/g, '').slice(0, 28)}`
-  const ringSub = lang === 'en' ? 'est.' : lang === 'ar' ? 'تقديري' : 'estimé'
 
   // Ligne de provenance — véridique : bookmaker des cotes, source des
   // données et échantillon observés tels qu'ils sortent du pipeline public.
@@ -391,220 +254,70 @@ function MatchCard({ match, index, status, lang, labels, now }: {
   const observedCount = typeof match.matchCountHome === 'number' && typeof match.matchCountAway === 'number'
     ? match.matchCountHome + match.matchCountAway
     : null
-  const provBits: string[] = []
-  if (match.odds?.provider) provBits.push(`${labels.source} ${match.odds.provider}`)
-  else if (match.dataSource) provBits.push(`${labels.source} ${dataSourceLabel}`)
-  if (observedCount != null) provBits.push(`${fmtInt(observedCount)} ${labels.matches}`)
+  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, now) : null
+  const countdownLabel = fine === 'live'
+    ? (lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية')
+    : countdown
+      ? (lang === 'fr'
+          ? `Commence dans ${formatCountdown(countdown, lang)}`
+          : lang === 'en'
+            ? `Starts in ${formatCountdown(countdown, lang)}`
+            : `يبدأ بعد ${formatCountdown(countdown, lang)}`)
+      : null
+
+  // Analyse longue → panneau repliable de la carte (hors zone scannable).
+  const analysisBits: ReactNode[] = []
+  if (vAnalysis) analysisBits.push(<span key="a">{vAnalysis}</span>)
+  if (vOddsInsight) analysisBits.push(<span key="o">{vOddsInsight}</span>)
+  if (vAbsences) analysisBits.push(<span key="ab">{vAbsences}</span>)
+
+  const detailsExtra = (
+    <>
+      <div className="pcv2__details-actions">
+        <ShareAnalysisButton
+          home={match.home}
+          away={match.away}
+          league={match.league}
+          date={match.date}
+          time={match.time}
+          bttsProbability={fmtPct(match.bttsProb, lang)}
+          over25Probability={fmtPct(match.over25Prob, lang)}
+          path={matchPath}
+          locale={lang}
+        />
+      </div>
+      <VipMarketTeaser locale={lang} />
+    </>
+  )
 
   return (
-    <article
-      className="btx-card btx-rev btx-signal"
-      style={{ ['--accent' as string]: accent, ['--d' as string]: `${Math.min(index, 8) * 50}ms` }}
-      aria-label={`${match.home} vs ${match.away} — ${match.league}`}
-    >
-      <div className="btx-card__edge" aria-hidden="true" />
-      <div className="btx-card__inner">
-        {/* ─── TOP : ligue + statut (maquette) ─── */}
-        <div className="btx-card__top">
-          <span className="btx-league">{match.league}</span>
-          <StatusPill status={fine} lang={lang} />
-        </div>
-
-        {/* ─── AFFICHE — crêtes + coup d'envoi (maquette) ─── */}
-        <div className="btx-fixture">
-          <div className="btx-fixture__team">
-            <TeamLogo src={match.homeLogo} name={match.home} />
-            <span className="btx-fixture__name">{match.home}</span>
-          </div>
-          <div className="btx-fixture__kick">
-            <strong>{match.time || '--:--'}</strong>
-            {kickDay && <span>{kickDay} · GMT</span>}
-            <em aria-hidden="true">VS</em>
-          </div>
-          <div className="btx-fixture__team">
-            <TeamLogo src={match.awayLogo} name={match.away} />
-            <span className="btx-fixture__name">{match.away}</span>
-          </div>
-        </div>
-
-        {/* ─── COMPTE À REBOURS (bannière dorée de la maquette) ─── */}
-        {fine === 'live' && (
-          <div className="btx-countdown btx-countdown--live" role="status">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 7v5l3 2" />
-            </svg>
-            <span>{lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية'}</span>
-          </div>
-        )}
-        {fine === 'scheduled' && countdown && (
-          <div className="btx-countdown" role="status">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 7v5l3 2" />
-            </svg>
-            <span>
-              {lang === 'fr'
-                ? `Commence dans ${formatCountdown(countdown, lang)}`
-                : lang === 'en'
-                  ? `Starts in ${formatCountdown(countdown, lang)}`
-                  : `يبدأ بعد ${formatCountdown(countdown, lang)}`}
-            </span>
-          </div>
-        )}
-
-        {/* ─── PRONOSTIC PRINCIPAL — jauge circulaire (maquette) ─── */}
-        {heroPick ? (
-          <div className="btx-pick" data-market={heroPick.market}>
-            <div className="btx-pick__copy">
-              <span className="btx-pick__lab">
-                {lang === 'fr' ? 'Pronostic principal' : lang === 'en' ? 'Main pick' : 'التنبؤ الرئيسي'}
-              </span>
-              <span className="btx-pick__market">{marketLabel(heroPick.market, lang)}</span>
-              <strong className="btx-pick__sel" data-prediction={heroPick.prediction === 'Oui' ? 'yes' : 'no'}>
-                {heroPick.prediction === 'Oui' ? yesLabel : noLabel}
-              </strong>
-            </div>
-            <ProbRing value={heroPick.proba} ringId={ringId} sub={ringSub} ariaLabel={`${Math.round(heroPick.proba * 100)}%`} />
-          </div>
-        ) : null}
-
-        {/* ─── TUILES : marché complémentaire + cote (maquette) ─── */}
-        <div className="btx-tiles">
-          {heroPick && otherMarket ? (
-            <ProbBar
-              label={`${otherMarket === 'BTTS' ? 'BTTS' : 'Over 2.5'}${otherPick ? ` · ${otherPick.prediction === 'Oui' ? yesLabel : noLabel}` : ''}`}
-              value={otherPick?.proba}
-              color={otherMarket === 'BTTS' ? '#34D399' : '#FBBF24'}
-              market={otherMarket}
-              locale={lang}
-              missingMarket={!otherPick ? (otherMarket === 'O2.5' ? 'Over 2.5' : 'BTTS') : undefined}
-            />
-          ) : null}
-          {!heroPick && (
-            <>
-              <ProbBar
-                label={`BTTS${bttsPick ? ` · ${bttsPick.prediction === 'Oui' ? yesLabel : noLabel}` : ''}`}
-                value={bttsPick?.proba}
-                color="#34D399"
-                market="BTTS"
-                locale={lang}
-                missingMarket={!bttsPick ? 'BTTS' : undefined}
-              />
-              <ProbBar
-                label={`Over 2.5${over25Pick ? ` · ${over25Pick.prediction === 'Oui' ? yesLabel : noLabel}` : ''}`}
-                value={over25Pick?.proba}
-                color="#FBBF24"
-                market="O2.5"
-                locale={lang}
-                missingMarket={!over25Pick ? 'Over 2.5' : undefined}
-              />
-            </>
-          )}
-          <CoteTile odds={match.odds} lang={lang} />
-        </div>
-
-        {/* ─── SOURCE — ligne de provenance (maquette) ─── */}
-        {provBits.length > 0 && <p className="btx-prov" dir="ltr">{provBits.join(' · ')}</p>}
-
-        {/* ─── ANALYSE DU MATCH (contenu inchangé, habillage Stadium Signal) ─── */}
-        {hasLocalizedAnalysis && (
-          <div className="btx-ai btx-ai--signal">
-            <div className="btx-ai__head">
-              <span className="btx-ai__dot" aria-hidden="true" />
-              <span className="btx-ai__label">{labels.aiAnalysis}</span>
-            </div>
-            {vKeyFact && <p className="btx-ai__fact">{vKeyFact}</p>}
-
-            {/* Forme récente des deux équipes */}
-            {vFormSummary && (
-              <div className="btx-ai__panel">
-                <div className="btx-ai__panel-k">{lang === 'fr' ? 'Forme récente (5 derniers matchs)' : lang === 'en' ? 'Recent form' : 'الفورمة الأخيرة'}</div>
-                <div className="btx-ai__panel-v">📈 {vFormSummary}</div>
-              </div>
-            )}
-
-            {/* Cotes réelles du marché (gratuit — ESPN/bookmaker) */}
-            {match.odds && (match.odds.home || match.odds.away) && (
-              <div className="btx-ai__odds">
-                <div className="btx-ai__panel-k">
-                  {lang === 'fr' ? 'Cotes marché' : lang === 'en' ? 'Market odds' : 'أودز السوق'}{match.odds.provider ? ` · ${match.odds.provider}` : ''}
-                </div>
-                <div className="btx-ai__odds-row">
-                  <span className="btx-ai__odd"><i>1</i><b>{match.odds.home ?? '—'}</b></span>
-                  <span className="btx-ai__odd"><i>{lang === 'en' ? 'D' : lang === 'ar' ? 'X' : 'N'}</i><b>{match.odds.draw ?? '—'}</b></span>
-                  <span className="btx-ai__odd"><i>2</i><b>{match.odds.away ?? '—'}</b></span>
-                  {match.odds.over25 && (
-                    <span className="btx-ai__odd btx-ai__odd--over"><i>O2.5</i><b>{match.odds.over25}</b></span>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {vAnalysis && (
-              <p className="btx-ai__text">
-                {expanded || vAnalysis.length <= 180 ? vAnalysis : `${vAnalysis.slice(0, 177)}…`}
-              </p>
-            )}
-
-            {/* Lecture des cotes par l'IA */}
-            {vOddsInsight && (
-              <p className="btx-ai__note">💰 {vOddsInsight}</p>
-            )}
-
-            {/* Disponibilités / absents */}
-            {vAbsences && (
-              <p className="btx-ai__note">🩹 {vAbsences}</p>
-            )}
-
-            {vAnalysis && vAnalysis.length > 180 && (
-              <button
-                onClick={() => setExpanded(e => !e)}
-                aria-expanded={expanded}
-                aria-label={expanded ? (lang === 'en' ? `Hide the full analysis of ${match.home} vs ${match.away}` : lang === 'ar' ? `إخفاء التحليل الكامل لـ ${match.home} ضد ${match.away}` : `Masquer l'analyse complète de ${match.home} vs ${match.away}`) : (lang === 'en' ? `View the full analysis of ${match.home} vs ${match.away}` : lang === 'ar' ? `عرض التحليل الكامل لـ ${match.home} ضد ${match.away}` : `Voir l'analyse complète de ${match.home} vs ${match.away}`)}
-                className="btx-link btx-ai__toggle"
-              >
-                {expanded ? '−' : '+'} {expanded ? (lang === 'fr' ? 'Masquer l’analyse' : lang === 'en' ? 'Hide analysis' : 'إخفاء التحليل') : (lang === 'fr' ? 'Voir l’analyse complète' : lang === 'en' ? 'Full analysis' : 'التحليل الكامل')}
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Lien page match pour les cartes sans analyse IA */}
-        {!hasLocalizedAnalysis && hasSourceAnalysis && lang !== 'fr' && (
-          <p className="btx-ai__text">{lang === 'en' ? 'Analysis text is not available in English for this match yet.' : 'تحليل المباراة غير متاح بهذه اللغة حالياً.'}</p>
-        )}
-
-        {/* ─── ACTIONS — CTA « Ouvrir l'analyse » (maquette) + partage ─── */}
-        <div className="btx-actions btx-actions--signal">
-          {matchPath && (
-            <Link
-              href={matchPath}
-              className="btx-cta"
-              aria-label={`${labels.openMatch} — ${match.home} vs ${match.away}`}
-            >
-              <span>{labels.openMatch}</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true" focusable="false">
-                <path d="M7 17L17 7" />
-                <path d="M9 7h8v8" />
-              </svg>
-            </Link>
-          )}
-          <ShareAnalysisButton
-            home={match.home}
-            away={match.away}
-            league={match.league}
-            date={match.date}
-            time={match.time}
-            bttsProbability={fmtPct(match.bttsProb, lang)}
-            over25Probability={fmtPct(match.over25Prob, lang)}
-            path={matchPath}
-            locale={lang}
-          />
-        </div>
-        <VipMarketTeaser locale={lang} />
-      </div>
-    </article>
+    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms` }}>
+      <PredictionCardV2
+        home={match.home}
+        away={match.away}
+        homeLogo={match.homeLogo}
+        awayLogo={match.awayLogo}
+        league={match.league}
+        date={match.date}
+        time={match.time}
+        status={fine}
+        heroPick={heroPick ? { market: heroPick.market, prediction: heroPick.prediction, proba: heroPick.proba } : null}
+        otherPick={otherPick ? { market: otherPick.market, prediction: otherPick.prediction, proba: otherPick.proba } : null}
+        otherMissingMarket={otherMissingMarket}
+        odds={match.odds ?? null}
+        sourceLabel={match.odds?.provider ?? (match.dataSource ? dataSourceLabel : undefined)}
+        observedMatches={observedCount}
+        countdown={countdownLabel}
+        keyFact={vKeyFact}
+        formSummary={vFormSummary}
+        analysis={analysisBits.length > 0 ? <>{analysisBits.reduce<ReactNode[]>((acc, node, i) => (i === 0 ? [node] : [...acc, ' ', node]), [])}</> : null}
+        detailsExtra={detailsExtra}
+        matchPath={matchPath}
+        lang={lang}
+        ariaLabel={`${match.home} vs ${match.away} — ${match.league}`}
+        dimmed={fine === 'finished'}
+      />
+    </div>
   )
 }
 
@@ -706,7 +419,7 @@ export default function BttsTodayDashboard({
       ? { source: 'Source', matches: 'recent matches', aiAnalysis: 'Match analysis', openMatch: 'Open match page' }
       : { source: 'المصدر', matches: 'مباريات حديثة', aiAnalysis: 'تحليل المباراة', openMatch: 'فتح صفحة المباراة' }
 
-  // ─── Révélation au scroll (IntersectionObserver, gate .btx3d) ─────────
+  // ─── Révélation au scroll (IntersectionObserver) ─────────────────────
   // Sans JS : cartes toujours visibles (progressive enhancement).
   // reduced-motion : tout est révélé immédiatement.
   useEffect(() => {
@@ -726,21 +439,13 @@ export default function BttsTodayDashboard({
       return
     }
 
-    section.classList.add('btx3d')
     const io = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
           const el = entry.target as HTMLElement
-          el.style.transitionDelay = el.style.getPropertyValue('--d') || '0ms'
           el.classList.add('is-revealed')
           io.unobserve(el)
-          const done = (e: TransitionEvent) => {
-            if (e.propertyName !== 'transform') return
-            el.style.transitionDelay = ''
-            el.removeEventListener('transitionend', done)
-          }
-          el.addEventListener('transitionend', done)
         }
       },
       { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
@@ -748,16 +453,6 @@ export default function BttsTodayDashboard({
     cards.forEach(c => io.observe(c))
     return () => io.disconnect()
   }, [loading, activeFilter, quickFilter, filteredMatches, liveTodayMatches, scheduledTodayMatches, finishedTodayMatches, upcomingMatches, now])
-
-  // ─── Tilt 3D piloté par le pointeur (décoratif, desktop, reduced-motion off) ─
-  // Délégation sur la section : les cartes btx-card réagissent au curseur
-  // via --rx/--ry/--gx/--gy consommées par identity-2026.css.
-  useEffect(() => {
-    if (loading) return
-    const section = sectionRef.current
-    if (!section) return
-    return attachStadiumTilt(section)
-  }, [loading, activeFilter, quickFilter, filteredMatches])
 
   // ─── Compteurs animés du header ────────────────────────────────────────
   const animCount = useCountUp(stats.total, !loading)

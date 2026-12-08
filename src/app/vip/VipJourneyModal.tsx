@@ -8,6 +8,7 @@ import { copyTextToClipboard } from '@/lib/clipboard'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import { isValidTelegramInvite, VipTelegramInviteCta } from './VipTelegramInviteCta'
+import { TelegramLogo, WhatsAppLogo } from './ChannelLogos'
 
 type PartnerId = typeof BOOKMAKERS[number]['id']
 type Step = 1 | 2 | 3 | 4
@@ -599,7 +600,7 @@ export default function VipUnlockModal({
                   <span>{Math.round((step / 4) * 100)}%</span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,.09)' }}>
-                  <div className="h-full rounded-full transition-all" style={{ width: `${(step / 4) * 100}%`, background: 'linear-gradient(90deg,#6FA8FF,#34D399)' }} />
+                  <div className="h-full rounded-full transition-all" style={{ width: `${(step / 4) * 100}%`, background: 'linear-gradient(90deg,#6FA8FF,#4CC38A)' }} />
                 </div>
               </div>
 
@@ -668,10 +669,10 @@ export default function VipUnlockModal({
                     <strong className="vip-access-flow__field-label">{copy.deliveryTitle}</strong>
                     <div className="grid grid-cols-2 gap-2">
                       <button type="button" aria-pressed={contactChannel === 'telegram'} onClick={() => setContactChannel('telegram')} className="vip-access-flow__secondary" style={{ borderColor: contactChannel === 'telegram' ? '#26A5E4' : 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                        <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="" width="24" height="24" />{copy.telegramOption}
+                        <TelegramLogo size={24} />{copy.telegramOption}
                       </button>
                       <button type="button" aria-pressed={contactChannel === 'whatsapp'} onClick={() => setContactChannel('whatsapp')} className="vip-access-flow__secondary" style={{ borderColor: contactChannel === 'whatsapp' ? '#25D366' : 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                        <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="24" height="24" />{copy.whatsappOption}
+                        <WhatsAppLogo size={24} />{copy.whatsappOption}
                       </button>
                     </div>
                     {contactChannel === 'telegram' ? <>
@@ -737,7 +738,7 @@ export default function VipUnlockModal({
                     )}
                     {requestStatus?.status === 'approved_pending_telegram' && requestStatus.whatsappChannelUrl && /^https:\/\/(?:www\.)?whatsapp\.com\/channel\//.test(requestStatus.whatsappChannelUrl) && (
                       <a className="vip-access-flow__invite" href={requestStatus.whatsappChannelUrl} target="_blank" rel="noopener noreferrer">
-                        <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="22" height="22" />{copy.whatsappInvite}
+                        <WhatsAppLogo size={22} />{copy.whatsappInvite}
                       </a>
                     )}
                   </section>
