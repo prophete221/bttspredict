@@ -98,17 +98,17 @@ export const FAQ_ITEMS = [
   { q: 'Les pronostics gratuits garantissent-ils un résultat ?', a: 'Non. Les sélections et les taux historiques sont informatifs. Les résultats vérifiés sont consultables dans l’archive publique ; aucune sélection ne garantit un résultat futur.' },
   { q: 'Quels marchés sont suivis dans les statistiques publiques ?', a: 'L’archive publique et ses statistiques suivent les marchés BTTS et Over 2.5. La page dédiée au score exact indique actuellement qu’aucune sélection de score exact n’est validée dans le flux public ; ce marché n’entre pas dans les totaux de l’archive.' },
   { q: 'Quelles compétitions sont couvertes ?', a: 'Onze compétitions sont configurées avec des pages dédiées. Les calendriers publiés ne sont pas exhaustifs et les sélections ne sont affichées que lorsqu’un pick valide existe dans le flux public.' },
-  { q: 'BTTSPredict prend-il des paris ou des dépôts bookmaker ?', a: 'Non. BTTSPredict ne prend pas de paris sportifs et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement des abonnements VIP n’est pas encore ouvert.' },
-  { q: 'Comment demander l’accès VIP ?', a: 'La page VIP présente un essai gratuit de 72 heures soumis à validation manuelle, ainsi que les formules Gold et Diamond+. Le paiement des abonnements payants n’est pas encore disponible ; aucun paiement ne doit être envoyé avant l’ouverture officielle du parcours.' },
+  { q: 'BTTSPredict prend-il des paris ou des dépôts bookmaker ?', a: 'Non. BTTSPredict ne prend pas de paris sportifs et ne reçoit pas de dépôts destinés aux bookmakers. Les abonnements VIP se paient en crypto ; l’accès payant est activé uniquement après vérification réelle du paiement.' },
+  { q: 'Comment demander l’accès VIP ?', a: 'La page VIP présente un essai gratuit de 72 heures soumis à validation manuelle, ainsi que les formules Gold et Diamond+ payables en crypto (USDT TRC20, TRX, Bitcoin, Solana ou Dogecoin). L’accès payant est activé uniquement après vérification réelle du paiement ; l’essai reste soumis à validation manuelle.' },
 ]
 
 export const HOME_FAQ_ITEMS = [FAQ_ITEMS[0], FAQ_ITEMS[1], FAQ_ITEMS[3], FAQ_ITEMS[2]]
 
-export const VIP_DESCRIPTION = 'Essai gratuit de 72 heures sur demande, soumis à validation manuelle. Le paiement des abonnements payants n’est pas encore ouvert.'
+export const VIP_DESCRIPTION = 'Essai gratuit de 72 heures sur demande, soumis à validation manuelle. Abonnements payants réglés en crypto, activés après vérification du paiement.'
 export const LONASE = { name: 'LONASE', description: 'Loterie Nationale du Sénégal' }
 
 export const LEGAL = {
-  disclaimer: "Les paris sportifs comportent des risques financiers. Ne misez jamais plus que ce que vous pouvez vous permettre de perdre. Les picks publics passent des contrôles de validation avant publication. Les données historiques affichées distinguent les picks enregistrés des résultats source sans sélection; les performances passées ne garantissent aucun résultat futur. BTTSPredict fournit des informations et des liens d’affiliation; ce site ne permet pas de placer un pari et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement des abonnements VIP n’est pas encore ouvert. Jouez de manière responsable (18+).",
+  disclaimer: "Les paris sportifs comportent des risques financiers. Ne misez jamais plus que ce que vous pouvez vous permettre de perdre. Les picks publics passent des contrôles de validation avant publication. Les données historiques affichées distinguent les picks enregistrés des résultats source sans sélection; les performances passées ne garantissent aucun résultat futur. BTTSPredict fournit des informations et des liens d’affiliation; ce site ne permet pas de placer un pari et ne reçoit pas de dépôts destinés aux bookmakers. Les abonnements VIP se paient en crypto ; l’accès est activé après vérification du paiement. Jouez de manière responsable (18+).",
   responsible: "Si vous ou un proche êtes affecté par les jeux d’argent, contactez un service d’aide qualifié disponible dans votre région. Les ressources et numéros d’assistance varient selon le pays.",
   copyright: `© ${new Date().getFullYear()} BTTSPredict. Tous droits réservés.`,
   links: [

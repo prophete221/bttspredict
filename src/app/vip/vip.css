@@ -2551,3 +2551,10 @@
 
 .vip-contact-mark--email{color:#e8c97a}
 .vip-crypto-channels{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Refonte mobile §12 — les trois canaux restent lisibles à 320-430 px :
+   logos réduits, libellés autorisés à passer sur deux lignes. */
+@media(max-width:480px){
+  .vip-crypto-channels{gap:7px}
+  .vip-crypto-channels button{padding:11px 7px;gap:7px;font-size:.8rem;flex-wrap:wrap;text-align:center}
+  .vip-contact-mark{width:24px;height:24px;flex:0 0 24px}
+}

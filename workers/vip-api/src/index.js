@@ -44,13 +44,24 @@ function baseHeaders() {
 function corsHeaders(request, env) {
   const origin = request.headers.get('Origin')
   const headers = baseHeaders()
-  if (origin === env.UI_ORIGIN) {
-    headers['Access-Control-Allow-Origin'] = env.UI_ORIGIN
+  if (origin && isAllowedOrigin(origin, env)) {
+    headers['Access-Control-Allow-Origin'] = origin
     headers['Access-Control-Allow-Methods'] = 'GET, POST, DELETE, OPTIONS'
     headers['Access-Control-Allow-Headers'] = 'Authorization, Content-Type'
     headers['Access-Control-Max-Age'] = '600'
   }
   return headers
+}
+
+/** Origines navigateur autorisées à appeler l'API : le domaine canonique
+    (UI_ORIGIN) et son alias www (UI_ORIGIN_WWW) pour couvrir les entrées
+    non canoniques qui n'auraient pas encore suivi la 301. */
+function isAllowedOrigin(origin, env) {
+  if (!origin) return false
+  const primary = String(env.UI_ORIGIN || '').trim()
+  if (primary && origin === primary) return true
+  const alias = String(env.UI_ORIGIN_WWW || '').trim()
+  return Boolean(alias) && origin === alias
 }
 
 function jsonResponse(data, status, headers) {
@@ -870,9 +881,9 @@ async function adminCryptoDecision(orderId, request, env, headers) {
 async function route(request, env, executionContext) {
   const headers = corsHeaders(request, env)
   const origin = request.headers.get('Origin')
-  if (origin && origin !== env.UI_ORIGIN) return jsonResponse({ ok: false, error: 'origin_not_allowed' }, 403, headers)
+  if (origin && !isAllowedOrigin(origin, env)) return jsonResponse({ ok: false, error: 'origin_not_allowed' }, 403, headers)
   if (request.method === 'OPTIONS') {
-    if (origin !== env.UI_ORIGIN) return jsonResponse({ ok: false, error: 'origin_not_allowed' }, 403, headers)
+    if (!isAllowedOrigin(origin, env)) return jsonResponse({ ok: false, error: 'origin_not_allowed' }, 403, headers)
     return new Response(null, { status: 204, headers })
   }
 
@@ -893,7 +904,7 @@ async function route(request, env, executionContext) {
     }
     return response
   }
-  if (origin !== env.UI_ORIGIN) return jsonResponse({ ok: false, error: 'origin_required' }, 403, headers)
+  if (!isAllowedOrigin(origin, env)) return jsonResponse({ ok: false, error: 'origin_required' }, 403, headers)
 
   if (path === '/requests' && request.method === 'POST') return createRequest(request, env, headers)
   if (path === '/crypto/orders' && request.method === 'POST') return createCryptoOrder(request, env, headers)

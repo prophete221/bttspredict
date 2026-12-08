@@ -13,6 +13,8 @@ import "./refonte-2026.css";
    refonte-2026 : nouvelle palette, typo display, cartes 3D, menu verre.
    Noms de classes, textes, liens et données inchangés. */
 import "./identity-2026.css";
+/* Hologramme du hero (brief refonte §6) — chargé en dernier, scope .hp-holo. */
+import "./hologram-2026.css";
 import ApplicationNavigationShell from "@/components/bttsbet/ApplicationNavigationShell";
 import SITE_ENTITY_JSON_LD from "@/lib/site-structured-data";
 import LegacyCredentialCleanup from "@/components/bttsbet/LegacyCredentialCleanup";

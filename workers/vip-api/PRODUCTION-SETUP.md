@@ -4,7 +4,7 @@ Le Worker `bttspredict-vip-production-api` utilise une D1 dédiée : `bttspredic
 
 ## Configuration
 
-- Origine autorisée : `https://bttspredict.com`.
+- Origine autorisée : `https://bttspredict.com`, plus l’alias `https://www.bttspredict.com` (variable `UI_ORIGIN_WWW`) pour les entrées non canoniques avant leur 301.
 - API prévue par la page VIP et l’administration : `https://bttspredict-vip-production-api.luxxdii.workers.dev`.
 - `workers.dev` activé pour ce seul Worker; URLs de prévisualisation désactivées. Aucune modification DNS du domaine `.com` n’est nécessaire.
 - Secrets runtime Cloudflare : `ADMIN_PASSWORD` (au moins 16 caractères), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL_ID` et `TELEGRAM_OWNER_CHAT_ID`. Ne jamais les placer dans GitHub Actions, le frontend ou les fichiers du dépôt. Variables runtime Worker (adresses publiques, jamais de clés privées) : `VIP_WALLET_USDT_TRC20`, `VIP_WALLET_TRX`, `VIP_WALLET_BTC`, `VIP_WALLET_SOL`, `VIP_WALLET_DOGE` et `WHATSAPP_CHANNEL_URL` (format `https://whatsapp.com/channel/...`).
@@ -24,7 +24,7 @@ Sans `TELEGRAM_CHANNEL_ID`, la connexion admin, la consultation des demandes, le
 
 ## Stockage et traitement privé
 
-Appliquer les migrations `0001` à `0010` dans l’ordre et conserver le journal `d1_migrations`. Les preuves restent dans D1, inaccessibles sans session admin. Le cron horaire `0 * * * *` exécute uniquement la purge des données expirées.
+Appliquer les migrations `0001` à `0012` dans l’ordre et conserver le journal `d1_migrations` (`0009` tables commandes crypto + rate limit, `0010` SOL/DOGE, `0011` canal de contact Telegram/WhatsApp, `0012` e-mail). Si le schéma D1 n’est pas aligné sur le Worker déployé (par ex. colonnes `contact_channel`, `whatsapp_phone`, `email_address` manquantes), **toute** création de commande échoue avec `order_storage_unavailable` — c’est la première chose à vérifier si les achats VIP échouent pour tous les canaux. Les preuves restent dans D1, inaccessibles sans session admin. Le cron horaire `0 * * * *` exécute uniquement la purge des données expirées.
 
 L’analyse VIP est séparée de l’enrichisseur public : `enrich_vip_candidates.py` lit le flux gratuit existant et écrit seulement dans `.private/`. Le générateur et le Worker exigent une probabilité estimée de 70–78 %, des taux empiriques d’au moins 70 % au global et pour chaque équipe, les échantillons minimaux, une source fraîche et une confiance élevée. Aucun candidat n’est fabriqué si ces critères ne sont pas remplis.
 

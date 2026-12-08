@@ -173,10 +173,10 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
       ? 'Past results do not guarantee future results.'
       : 'النتائج السابقة لا تضمن النتائج المستقبلية.'
   const responsibleNotice = lang === 'fr'
-    ? "18+ · Les paris sportifs comportent un risque de perte. Aucun gain n'est garanti. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP n’est pas encore ouvert. Jouez de manière responsable."
+    ? "18+ · Les paris sportifs comportent un risque de perte. Aucun gain n'est garanti. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP se fait en crypto ; l'accès est activé après vérification du paiement. Jouez de manière responsable."
     : lang === 'en'
-      ? '18+ · Sports betting involves a risk of loss. No winnings are guaranteed. BTTSPredict does not accept bets or bookmaker deposits. VIP checkout is not available yet. Please play responsibly.'
-      : '18+ · تنطوي المراهنات الرياضية على مخاطر الخسارة. لا توجد أرباح مضمونة. لا تقبل BTTSPredict الرهانات ولا تستقبل إيداعات شركات المراهنات. دفع VIP غير متاح حالياً. يرجى اللعب بمسؤولية.'
+      ? '18+ · Sports betting involves a risk of loss. No winnings are guaranteed. BTTSPredict does not accept bets or bookmaker deposits. VIP subscriptions are paid in cryptocurrency; access is activated after payment verification. Please play responsibly.'
+      : '18+ · تنطوي المراهنات الرياضية على مخاطر الخسارة. لا توجد أرباح مضمونة. لا تقبل BTTSPredict الرهانات ولا تستقبل إيداعات شركات المراهنات. تُدفع اشتراكات VIP بالعملات الرقمية، ويُفعَّل الوصول بعد التحقق من الدفع. يرجى اللعب بمسؤولية.'
   const methodologyHref = lang === 'fr' ? '/methodologie' : `/${lang}/methodologie`
   const predictionsHref = lang === 'fr' ? '/btts/predictions/today' : `/${lang}/btts/predictions/today`
 

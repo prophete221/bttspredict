@@ -8,6 +8,7 @@ import { generateMatchSlug } from '@/lib/match-slug'
 import AnimatedTitle from './HeroWordmark'
 import MovingGradientButton from './MovingGradientButton'
 import BookmakerCardLinks from './BookmakerCardLinks'
+import HeroHologram from './HeroHologram'
 import { getDakarDayDiff, hasDakarKickoffPassed } from '@/lib/dakar-date'
 
 /**
@@ -216,9 +217,9 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                 <span className="hp-hero__trust-k">{lang === 'en' ? 'Method' : lang === 'ar' ? 'المنهج' : 'Méthode'}</span>
                 <span
                   className="hp-hero__trust-v"
-                  title={lang === 'en' ? 'Selections are displayed from the validated public feed.' : lang === 'ar' ? 'تُعرض الاختيارات من موجز النشر العام المعتمد.' : 'Les sélections sont affichées depuis le flux public validé.'}
+                  title={lang === 'en' ? 'Picks are published, then their results are checked in the public verified history.' : lang === 'ar' ? 'تُنشر الاختيارات ثم تُقارن نتائجها في السجل العام الموثق.' : 'Les sélections sont publiées, puis leurs résultats sont vérifiés dans l’historique public.'}
                 >
-                  {lang === 'en' ? 'Validated feed' : lang === 'ar' ? 'موجز معتمد' : 'Flux validé'}
+                  {lang === 'en' ? 'Verified public history' : lang === 'ar' ? 'سجل عام موثق' : 'Historique public vérifié'}
                 </span>
               </li>
               <li>
@@ -234,14 +235,9 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
             <div className="hp-live-halo" aria-hidden="true" />
             <article className="hp-live">
               <div className="hp-live__lab-scene" aria-hidden="true">
-                <img
-                  src="/hero-matchday-analytics.webp"
-                  alt=""
-                  width={2176}
-                  height={1632}
-                  loading="eager"
-                  decoding="async"
-                />
+                {/* Hologramme football (brief refonte §6) : remplace les images
+                    statiques — SVG/CSS pur, reduced-motion + pause hors écran. */}
+                <HeroHologram />
               </div>
               <header className="hp-live__head">
                 <p className="hp-live__eyebrow">

@@ -60,4 +60,17 @@ describe('rendu des nouvelles pages depuis le flux courant', () => {
     await waitFor(() => expect(container.textContent).toContain('temporairement indisponible'))
     expect(container.querySelectorAll('.competition-match-card')).toHaveLength(0)
   })
+
+  it('distingue le H1 des pages compétition entre FR et EN (plus de H1 identiques FR/EN)', async () => {
+    const { container } = render(<CompetitionPageContent competition={getCompetitionPage('bundesliga')!} locale="fr" />)
+    await waitFor(() => expect(container.querySelector('h1')?.textContent).toContain('Pronostics'))
+    const h1Fr = container.querySelector('h1')?.textContent || ''
+    cleanup()
+    const english = render(<CompetitionPageContent competition={getCompetitionPage('bundesliga')!} locale="en" />)
+    await waitFor(() => expect(english.container.querySelector('h1')?.textContent).toContain('Predictions'))
+    const h1En = english.container.querySelector('h1')?.textContent || ''
+    expect(h1Fr).not.toBe(h1En)
+    expect(h1Fr).toContain('Bundesliga')
+    expect(h1En).toContain('Bundesliga')
+  })
 })

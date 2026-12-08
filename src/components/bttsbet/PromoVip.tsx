@@ -6,7 +6,7 @@ export default function PromoVip() {
       <div className="max-w-md mx-auto rounded-2xl border border-white/10 bg-[#141C25] p-6 text-center">
         <span className="text-xs font-bold uppercase tracking-widest text-[#D7B75A]">Accès VIP</span>
         <h2 className="text-xl font-black mt-3 mb-2">Essai gratuit de 72 heures</h2>
-        <p className="text-sm text-cendre leading-relaxed">Demande soumise à validation manuelle. Les abonnements payants ne sont pas encore ouverts au paiement.</p>
+        <p className="text-sm text-cendre leading-relaxed">Demande soumise à validation manuelle. Les abonnements payants se règlent en crypto et sont activés après vérification du paiement.</p>
         <a href="/vip" className="inline-flex w-full justify-center mt-5 rounded-xl py-3 font-bold bg-[#D7B75A] text-[#151515]">Voir les formules VIP</a>
       </div>
     </section>

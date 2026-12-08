@@ -196,7 +196,7 @@ export default function CGUPage() {
                       ⚠️ Point essentiel
                     </p>
                     <p className="text-cendre text-sm">
-                      BTTSPredict <strong className="text-papier">ne prend pas de paris sportifs</strong> et ne reçoit pas de dépôts destinés aux bookmakers. La page VIP présente des formules d&apos;accès à du contenu numérique ; le paiement de ces abonnements n&apos;est pas encore ouvert. BTTSPredict n&apos;agit pas comme bookmaker.
+                      BTTSPredict <strong className="text-papier">ne prend pas de paris sportifs</strong> et ne reçoit pas de dépôts destinés aux bookmakers. La page VIP présente des formules d&apos;accès à du contenu numérique ; ces abonnements se paient en crypto et ne sont activés qu&apos;après vérification du paiement. BTTSPredict n&apos;agit pas comme bookmaker.
                     </p>
                   </div>
 

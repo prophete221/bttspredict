@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Hologramme du hero — 2026 (brief refonte §6)
+   Animation SVG/CSS légère : aucun JavaScript d'animation, aucun buffer,
+   aucune bibliothèque ajoutée. Tout mouvement est lent, décoratif et
+   désactivable :
+   - @media (prefers-reduced-motion: no-preference) seule fenêtre d'animation ;
+   - .hp-holo--paused fige toutes les animations (onglet masqué / hors écran).
+   ========================================================================== */
+
+.hp-holo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hp-holo__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+/* Pente de lecture : la scène holographique s'estompe vers le bas pour que
+   le contenu de la carte (match en vedette) reste parfaitement lisible. */
+.hp-holo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 11, 17, 0.16) 0%, rgba(4, 11, 17, 0.06) 46%, rgba(4, 11, 17, 0.9) 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hp-holo__ball {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hp-holo-float 9s ease-in-out infinite alternate;
+  }
+
+  .hp-holo__ring--a {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hp-holo-spin 26s linear infinite;
+  }
+
+  .hp-holo__ring--b {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hp-holo-spin 19s linear infinite reverse;
+  }
+
+  .hp-holo__sweep {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hp-holo-spin 12s linear infinite;
+  }
+
+  .hp-holo__field {
+    stroke-dasharray: 0;
+    animation: hp-holo-field 7s ease-in-out infinite alternate;
+  }
+
+  .hp-holo__p--1 { animation: hp-holo-drift 11s ease-in-out infinite alternate; }
+  .hp-holo__p--2 { animation: hp-holo-drift 14s ease-in-out infinite alternate-reverse; }
+  .hp-holo__p--3 { animation: hp-holo-drift 16s ease-in-out infinite alternate; animation-delay: -4s; }
+  .hp-holo__p--4 { animation: hp-holo-drift 13s ease-in-out infinite alternate-reverse; animation-delay: -7s; }
+  .hp-holo__p--5 { animation: hp-holo-drift 18s ease-in-out infinite alternate; animation-delay: -2s; }
+  .hp-holo__p--6 { animation: hp-holo-drift 15s ease-in-out infinite alternate-reverse; animation-delay: -9s; }
+}
+
+/* Onglet masqué ou carte hors écran : mouvement figé (CPU/batterie Android). */
+.hp-holo--paused .hp-holo__ball,
+.hp-holo--paused .hp-holo__ring--a,
+.hp-holo--paused .hp-holo__ring--b,
+.hp-holo--paused .hp-holo__sweep,
+.hp-holo--paused .hp-holo__field,
+.hp-holo--paused .hp-holo__p--1,
+.hp-holo--paused .hp-holo__p--2,
+.hp-holo--paused .hp-holo__p--3,
+.hp-holo--paused .hp-holo__p--4,
+.hp-holo--paused .hp-holo__p--5,
+.hp-holo--paused .hp-holo__p--6 {
+  animation-play-state: paused;
+}
+
+@keyframes hp-holo-float {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(5px); }
+}
+
+@keyframes hp-holo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hp-holo-field {
+  from { opacity: 0.62; }
+  to { opacity: 1; }
+}
+
+@keyframes hp-holo-drift {
+  from { transform: translate(0, 0); opacity: 0.35; }
+  50% { opacity: 0.9; }
+  to { transform: translate(7px, -9px); opacity: 0.4; }
+}

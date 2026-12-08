@@ -9740,8 +9740,8 @@ nav.fixed.bottom-0 { background: rgba(11, 19, 28, 0.97) !important; border-top-c
   padding: clamp(1.2rem, 2vw, 1.55rem) !important;
   overflow: hidden;
   color: #f1efe8 !important;
-  background-image: linear-gradient(180deg, rgba(4, 11, 17, 0.08) 0%, rgba(4, 11, 17, 0.4) 36%, rgba(4, 11, 17, 0.96) 100%), linear-gradient(90deg, rgba(3, 11, 18, 0.34), transparent 72%), url('/hero-stadium-approved.webp') !important;
-  background-color: #101a25 !important;
+  background-image: linear-gradient(180deg, rgba(4, 11, 17, 0.08) 0%, rgba(4, 11, 17, 0.4) 36%, rgba(4, 11, 17, 0.96) 100%), linear-gradient(90deg, rgba(3, 11, 18, 0.34), transparent 72%) !important;
+  background-color: #0d1a26 !important;
   background-position: center !important;
   background-size: cover !important;
   border: 1px solid rgba(219, 230, 234, 0.18) !important;
@@ -11178,11 +11178,11 @@ body { background-color: #0a111a !important; color: #f1efe8; }
 /* Phase 6 — corrections visuelles fraîches validées après l'audit PC/mobile.
    Aucun contenu, lien, donnée, comportement ni métadonnée SEO n'est modifié. */
 .page-design--home .hp-live {
-  background-image: linear-gradient(180deg, rgba(4, 11, 17, 0.22) 0%, rgba(4, 11, 17, 0.54) 38%, rgba(4, 11, 17, 0.97) 100%), linear-gradient(90deg, rgba(3, 11, 18, 0.46), rgba(3, 11, 18, 0.12) 72%), url('/hero-stadium-approved.webp') !important;
+  background-image: linear-gradient(180deg, rgba(4, 11, 17, 0.22) 0%, rgba(4, 11, 17, 0.54) 38%, rgba(4, 11, 17, 0.97) 100%), linear-gradient(90deg, rgba(3, 11, 18, 0.46), rgba(3, 11, 18, 0.12) 72%) !important;
 }
-.page-design--home .hp-live__lab-scene img {
-  opacity: 0.42;
-  filter: saturate(0.65) contrast(1.06) brightness(0.9);
+/* REFONTE §6 — l'hologramme remplace l'ancienne image de scène (aucun <img>). */
+.page-design--home .hp-live__lab-scene .hp-holo {
+  opacity: 0.85;
 }
 
 @media (max-width: 800px) {

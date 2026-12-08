@@ -143,14 +143,14 @@ export const TRANSLATIONS = {
     legal: {
       eighteen: '18+', risk: 'Les paris sportifs comportent un risque de perte. Ne pariez jamais plus que vous ne pouvez perdre.',
       responsible: 'Jouer de manière responsable', learnMore: 'En savoir plus', noGuarantee: 'Aucun résultat futur n’est garanti.',
-      affiliation: 'Site informatif et d’affiliation. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP n’est pas encore ouvert.',
+      affiliation: 'Site informatif et d’affiliation. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP se fait en crypto ; l’accès est activé après vérification du paiement.',
     },
     common: { home: 'Accueil', quickLinks: 'Liens rapides', methodology: 'Méthodologie', statistics: 'Statistiques', verifiedHistory: 'Historique vérifié', publicData: 'Données publiques', transparency: 'Transparence', faq: 'Questions fréquentes', warning: 'Avertissement', responsible: 'Jeu responsable', affiliate: "Liens d’affiliation — BTTSPredict est un site informatif indépendant et ne prend pas de paris.", publisher: 'Éditeur : BTTSPredict' },
     faqItems: [
       { q: 'Qu’est-ce que le BTTS ?', a: 'BTTS signifie que les deux équipes marquent au moins un but. Il s’agit d’une estimation statistique, jamais d’une garantie.' },
       { q: 'Les pronostics sont-ils garantis ?', a: 'Non. Les paris sportifs comportent un risque de perte et aucun résultat futur n’est garanti.' },
       { q: 'Comment les données sont-elles suivies ?', a: 'Les pronostics sont horodatés puis comparés au résultat officiel après le match.' },
-      { q: 'BTTSPredict prend-il des paris ?', a: 'Non. BTTSPredict publie des informations et des liens d’affiliation, mais ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP n’est pas encore ouvert.' },
+      { q: 'BTTSPredict prend-il des paris ?', a: 'Non. BTTSPredict publie des informations et des liens d’affiliation, mais ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Les abonnements VIP se paient en crypto ; l’accès est activé après vérification du paiement.' },
     ],
   },
   en: {
@@ -264,14 +264,14 @@ export const TRANSLATIONS = {
     legal: {
       eighteen: '18+', risk: 'Sports betting carries a risk of loss. Never bet more than you can afford to lose.',
       responsible: 'Play responsibly', learnMore: 'Learn more', noGuarantee: 'No future result is guaranteed.',
-      affiliation: 'Informational and affiliate website. BTTSPredict does not accept bets or bookmaker deposits. VIP subscription checkout is not available yet.',
+      affiliation: 'Informational and affiliate website. BTTSPredict does not accept bets or bookmaker deposits. VIP subscriptions are paid in cryptocurrency; access is activated after payment verification.',
     },
     common: { home: 'Home', quickLinks: 'Quick links', methodology: 'Methodology', statistics: 'Statistics', verifiedHistory: 'Verified history', publicData: 'Public data', transparency: 'Transparency', faq: 'Frequently asked questions', warning: 'Warning', responsible: 'Play responsibly', affiliate: 'Affiliate links — BTTSPredict is an independent informational website and does not take bets.', publisher: 'Publisher: BTTSPredict' },
     faqItems: [
-      { q: 'What does BTTS mean?', a: 'BTTS means that both teams score at least one goal. BTTSPredict publishes a public BTTS pick only when it comes is included in the public picks after passing validation; no result is guaranteed.' },
+      { q: 'What does BTTS mean?', a: 'BTTS means that both teams score at least one goal. BTTSPredict publishes a public BTTS pick only when the selection is included in the public picks after passing validation; no result is guaranteed.' },
       { q: 'Are predictions guaranteed?', a: 'No. Sports betting carries a risk of loss and no future result is guaranteed.' },
       { q: 'How are results tracked?', a: 'Predictions are time-stamped and compared with the official result after the match.' },
-      { q: 'Does BTTSPredict take bets?', a: 'No. BTTSPredict publishes information and affiliate links; it does not accept bets or bookmaker deposits. VIP subscription checkout is not available yet.' },
+      { q: 'Does BTTSPredict take bets?', a: 'No. BTTSPredict publishes information and affiliate links; it does not accept bets or bookmaker deposits. VIP subscriptions are paid in cryptocurrency; access is activated after payment verification.' },
     ],
   },
   ar: {
@@ -385,14 +385,14 @@ export const TRANSLATIONS = {
     legal: {
       eighteen: '18+', risk: 'المراهنات الرياضية تنطوي على خطر الخسارة. لا تراهن أبداً بأكثر مما يمكنك تحمل خسارته.',
       responsible: 'العب بمسؤولية', learnMore: 'معرفة المزيد', noGuarantee: 'لا توجد ضمانات لأي نتيجة مستقبلية.',
-      affiliation: 'موقع معلومات وتسويق بالعمولة. لا تقبل BTTSPredict الرهانات ولا تستقبل إيداعات شركات المراهنات. دفع اشتراكات VIP غير متاح حالياً.',
+      affiliation: 'موقع معلومات وتسويق بالعمولة. لا تقبل BTTSPredict الرهانات ولا تستقبل إيداعات شركات المراهنات. تُدفع اشتراكات VIP بالعملات الرقمية، ويُفعَّل الوصول بعد التحقق من الدفع.',
     },
     common: { home: 'الرئيسية', quickLinks: 'روابط سريعة', methodology: 'المنهجية', statistics: 'الإحصائيات', verifiedHistory: 'سجل موثق', publicData: 'بيانات عامة', transparency: 'الشفافية', faq: 'الأسئلة الشائعة', warning: 'تحذير', responsible: 'العب بمسؤولية', affiliate: 'روابط تسويق بالعمولة — BTTSPredict موقع معلومات مستقل ولا يقبل الرهانات.', publisher: 'الناشر: BTTSPredict' },
     faqItems: [
       { q: 'ما معنى BTTS؟', a: 'يعني BTTS أن يسجل كلا الفريقين هدفاً واحداً على الأقل. لا يظهر اختيار BTTS العام في BTTSPredict إلا إذا ورد ضمن الاختيارات العامة بعد اجتياز التحقق؛ ولا توجد نتيجة مضمونة.' },
       { q: 'هل التوقعات مضمونة؟', a: 'لا. المراهنات الرياضية تنطوي على خطر الخسارة ولا توجد ضمانات لأي نتيجة مستقبلية.' },
       { q: 'كيف يتم تتبع النتائج؟', a: 'يتم تأريخ التوقعات ومقارنتها بالنتيجة الرسمية بعد انتهاء المباراة.' },
-      { q: 'هل تقبل BTTSPredict الرهانات؟', a: 'لا. تنشر BTTSPredict المعلومات وروابط الإحالة، ولا تقبل الرهانات ولا تستقبل إيداعات شركات المراهنات. دفع اشتراكات VIP غير متاح حالياً.' },
+      { q: 'هل تقبل BTTSPredict الرهانات؟', a: 'لا. تنشر BTTSPredict المعلومات وروابط الإحالة، ولا تقبل الرهانات ولا تستقبل إيداعات شركات المراهنات. تُدفع اشتراكات VIP بالعملات الرقمية، ويُفعَّل الوصول بعد التحقق من الدفع.' },
     ],
   },
 } as const
