@@ -89,19 +89,21 @@ Le tableau ci-dessous liste les **23 familles** du sitemap source. Pour les 19 f
 | `/` | FR `/`, EN `/en`, AR `/ar` | Accueil et Match Center : entrée vers les matchs analysés, les pronostics du moment et le générateur de combinés. |
 | `/btts/predictions/today` | FR/EN/AR | Pronostics BTTS du jour : cartes de match, informations de rencontre, probabilités disponibles et filtres de consultation. |
 | `/over-2-5/predictions/today` | FR/EN/AR | Pronostics du jour sur plus de 2,5 buts, avec les mêmes conventions de rencontre, données et cartes. |
-| `/btts-and-over-2-5-predictions-today` | FR/EN/AR | Vue combinée des marchés BTTS et Over 2,5 pour les rencontres du jour. |
-| `/ai-correct-score-predictions` | FR/EN/AR | Estimations statistiques de scores exacts, jamais présentées comme des certitudes. |
-| `/resultats-verifies` | FR/EN/AR | Résultats des pronostics vérifiés après les matchs. |
-| `/historique` | FR/EN/AR | Archives et performances passées; garder les résultats gagnants et perdants visibles. |
-| `/vip` | FR/EN/AR | Présentation du service VIP, aperçu de marchés verrouillés et parcours d’accès; ne pas révéler les vraies sélections ni leurs cotes. |
+| `/btts-and-over-2-5-predictions-today` | FR/EN | Vue combinée des marchés BTTS et Over 2,5 pour les rencontres du jour. |
+| `/ai-correct-score-predictions` | FR/EN | Estimations statistiques de scores exacts, jamais présentées comme des certitudes. |
+| `/resultats-verifies` | FR/EN | Résultats des pronostics vérifiés après les matchs. |
+| `/historique` | FR/EN | Archives et performances passées; garder les résultats gagnants et perdants visibles. |
+| `/vip` | FR/EN | Présentation du service VIP, aperçu de marchés verrouillés et parcours d’accès; ne pas révéler les vraies sélections ni leurs cotes. |
 | `/code-promo-1xbet` | FR/EN/AR | Page promotionnelle dédiée à 1xBet et à son code partenaire. |
-| `/code-promo-linebet-senegal` | FR/EN/AR | Page promotionnelle dédiée à Linebet. L’offre confirmée par le propriétaire est mondiale malgré le libellé historique « Sénégal » de l’URL. |
+| `/code-promo-linebet` | FR/EN/AR | Page internationale dédiée à Linebet et au code partenaire `VISION221`. L’ancien slug `/code-promo-linebet-senegal` redirige en 301 vers cette URL canonique. |
 | `/code-promo-melbet` | FR/EN/AR | Page promotionnelle dédiée à MelBet et à son code partenaire. |
 | `/bonus-888starz` | FR/EN/AR | Page promotionnelle générale 888Starz. |
 | `/bonus-888starz-btts221` | FR/EN/AR | Page dédiée au code partenaire 888Starz `btts221`. |
-| `/statistiques` | FR/EN/AR | Vue générale des statistiques du service; n’afficher que des mesures étayées et expliquer leur période. |
-| `/methodologie` | FR/EN/AR | Explication du modèle, des données, des estimations et de leurs limites. |
-| `/cgu` | FR/EN/AR | Conditions générales d’utilisation. |
+| `/statistiques` | FR/EN | Vue générale des statistiques du service; n’afficher que des mesures étayées et expliquer leur période. |
+| `/methodologie` | FR/EN | Explication du modèle, des données, des estimations et de leurs limites. |
+| `/cgu` | FR/EN | Conditions générales d’utilisation. |
+**Langues publiées :** français et anglais pour les pages générales; l’arabe est volontairement limité aux cinq pages promotionnelles autorisées (`/ar/code-promo-1xbet`, `/ar/code-promo-linebet`, `/ar/code-promo-melbet`, `/ar/bonus-888starz`, `/ar/bonus-888starz-btts221`). Il n’existe pas de page d’accueil, de pronostics ou de VIP en arabe. Le sitemap et les liens internes doivent respecter cette allowlist.
+
 | `/politique-confidentialite` | FR/EN/AR | Politique de confidentialité. |
 | `/mentions-legales` | FR/EN/AR | Mentions légales. |
 | `/jouer-responsable` | FR/EN/AR | Jeu responsable, mentions 18+ et ressources d’aide. |
