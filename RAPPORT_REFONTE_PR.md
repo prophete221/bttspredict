@@ -249,5 +249,32 @@ Script `scripts/verify-lot2-visual.py` — **46/46 PASS, 0 FAIL** :
 - La vérification d'un paiement réel (10 $ USDT sur gold) reste une action propriétaire post-déploiement (inchangée, cf. §7.7).
 - `next-intl`/`react-router-dom` inutilisés et ~30 composants orphelins : nettoyage recommandé en lot séparé (inchangé).
 
+## 11. Fusion et déploiement — autorisation du propriétaire exécutée (2026-12-08)
+
+Autorisation explicite reçue : « Si tu as fini toutes les corrections et que les tests sont verts, fusionne et déploie. »
+
+### 11.1 Gate de fusion (vérifié juste avant la fusion, sur l'arbre exact fusionné)
+- `npx vitest run` : **124 fichiers / 878 tests verts** · `tsc --noEmit` exit 0 · `eslint` exit 0 · `npm run build` exit 0 (205 pages, chaîne SEO verte).
+- `origin/main` était **ancêtre strict** de la branche (0 commit non intégré, 0 conflit possible).
+- CI du dernier commit de la branche : run **#2052** (push `4fecea3`) **completed successfully** (3 m 35 s) — vient s'ajouter au run **#2051** (push `b4179dc`) **success** (3 m 36 s).
+
+### 11.2 Fusion réelle
+- Merge commit **`a0e3fc5`** (`merge --no-ff glm/refonte-complete`), poussé sur `main` : `11b069a..a0e3fc5`. La PR #165 est ainsi intégralement atteignable depuis `main` (GitHub la marque « Merged » à l'actualisation de son cache de page).
+- Après la fusion, des commits parallèles du propriétaire/co-agent (`[code-only]` : correctifs FTP LWS `d1fadea`, `e0a034e`, `4fc6f07`, `9e5ac73`, + `74a6095 chore: auto-update data`) sont arrivés sur `main` ; l'arbre local a été resynchronisé (fast-forward). Aucun conflit avec le contenu de la refonte.
+
+### 11.3 Déploiement réel (workflow « Build & Deploy to bttspredict.com »)
+- Run **#2053** (fusion `a0e3fc5`) : **failed 27 m 47 s** — cause cohérente avec l'historique récent : échecs FTP LWS récurrents (#2043 23 m, #2046 26 m, #2048 55 m), que le propriétaire a corrigés en parallèle sur `main` pendant l'opération.
+- Run **#2058** (commit `9e5ac73`, correctif FTP) : a mené le déploiement à terme — **le site de production sert désormais le nouveau build** (id `DQ64IGFutLLm7FAnGg9rD` visible dans le HTML de toutes les pages testées, ancien id `fgPefZ7TvtqzIjA1GTcM0` disparu).
+
+### 11.4 Vérification production (vérité terrain, https://bttspredict.com)
+- Pages HTTP 200 toutes au build `DQ64IGFutLLm7FAnGg9rD` : `/`, `/en`, `/en/vip`, `/vip`, `/ar/code-promo-1xbet`, `/btts/predictions/today`.
+- `/vip` en ligne : 2 emblèmes `vip-emblem`, 0 référence ancienne (`/crypto-logos/` preloads et couronne disparues), les cinq couleurs officielles des marques présentes dans les SVG inline (`#26A17B`, `#EF0027`, `#F7931A`, `#00FFA3`+`#DC1FFF`, `#C2A633`).
+- SEO en ligne intact : title, canonical `https://bttspredict.com/vip`, hreflang fr/en/x-default (comparés aux valeurs d'avant fusion).
+- **Suite complète des 46 contrôles Playwright exécutée contre la production** (script pointé sur https://bttspredict.com, API paiement interceptée côté navigateur — aucun ordre réel) : **46/46 PASS, 0 FAIL** — emblème repos/actif, palette lavande mesurée `rgb(183,184,243)`, 5 logos par bouton en rangée horizontale 390 px et 320 px, parcours checkout complet avec logos officiels, RTL arabe, 0 débordement 320→1440 sur 4 pages.
+
+### 11.5 Restes post-déploiement (action propriétaire)
+- Le Worker VIP (`workers/vip-api`) n'a pas été redéployé (identifiants Cloudflare hors de portée) : si les migrations 0011/0012 et `UI_ORIGIN_WWW` ne sont pas encore appliqués en production, suivre `workers/vip-api/PRODUCTION-SETUP.md` (cf. §7.1-§7.2).
+- Vérifier un paiement réel de test (10 $ USDT sur gold) avant communication grand public.
+
 ---
-*Revue demandée : ChatGPT. Le propriétaire décide ensuite du déploiement (worker → site), conformément à la règle bloquante du brief. Rien n'a été fusionné ni déployé.*
+*Refonte fusionnée et déployée avec l'autorisation du propriétaire. Vérifications continues possibles via `scripts/verify-lot2-visual.py` (BASE modifiable).*
