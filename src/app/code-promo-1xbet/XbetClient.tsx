@@ -30,15 +30,15 @@ export default function XbetClient(_props: { reviewDate?: string } = {}) {
         lang="fr"
         title="Code promo 1xBet vipbtts : jusqu’à 300 % de bonus en décembre 2026"
         badge="CODE PROMO 1XBET"
-        intro="Le code 1xBet vipbtts est annoncé avec un bonus de dépôt jusqu’à 300 % pour l’ouverture du compte, du cashback et des bonus hebdomadaires. Code international, il s’applique dans les pays desservis par 1xBet : la fiche exacte (plafond, rollover, dépôt) s’affiche chez l’opérateur une fois le code reconnu."
+        intro="Le code 1xBet vipbtts est annoncé avec un bonus de dépôt jusqu’à 300 % pour l’ouverture du compte, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte. Vérifiez que 1xBet accepte le code et affiche les conditions de l’offre dans votre espace avant tout dépôt."
         offerHeadline="Bonus d’ouverture 1xBet : les trois avantages annoncés"
         offerSub="Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires."
-        benefits={['Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback sur les mises de la semaine', 'Bonus hebdomadaires reconduits', 'Code international : vipbtts']}
+        benefits={['Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback sur les mises de la semaine', 'Bonus hebdomadaires annoncés', 'Code présenté : vipbtts']}
         steps={[
           { n: '01', title: 'Copier le code exact', desc: 'Recopiez vipbtts en minuscules, sans espace ni ajout.' },
-          { n: '02', title: 'Choisir le mode d’inscription', desc: 'Un clic, téléphone, e-mail ou réseaux sociaux : les quatre parcours 1xBet aboutissent au même formulaire.' },
-          { n: '03', title: 'Saisir le code et cocher les offres bonus', desc: 'Collez vipbtts dans le champ « Code promotionnel » et cochez « Participer aux offres bonus » : sans cette case, le bonus ne s’active pas.' },
-          { n: '04', title: 'Effectuer le dépôt d’ouverture', desc: 'Choisissez le bonus sport ou casino, validez un dépôt Mobile Money ou carte, et contrôlez l’affichage du bonus sur votre solde.' },
+          { n: '02', title: 'Choisir le mode d’inscription', desc: 'Choisissez l’un des modes proposés par 1xBet dans votre pays.' },
+          { n: '03', title: 'Saisir le code et cocher les offres bonus', desc: 'Saisissez vipbtts si un champ promotionnel est proposé, puis vérifiez que l’offre est bien confirmée sur votre compte.' },
+          { n: '04', title: 'Effectuer le dépôt d’ouverture', desc: 'Ne déposez qu’après avoir lu les conditions exactes et vérifié l’offre affichée par l’opérateur.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}
         crossLinks={ALL_LINKS.filter((link) => link.id !== SELF).map(({ label, href }) => ({ label, href }))}

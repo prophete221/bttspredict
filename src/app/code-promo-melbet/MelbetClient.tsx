@@ -31,15 +31,15 @@ export default function MelbetClient(_props: { reviewDate?: string } = {}) {
         lang="fr"
         title="Code promo Melbet Bttswin : jusqu’à 300 % de bonus en décembre 2026"
         badge="GUIDE MELBET"
-        intro="Le code Melbet Bttswin (B majuscule) est annoncé avec un bonus de dépôt jusqu’à 300 %, du cashback et des bonus hebdomadaires. Code international, il s’applique dans les pays desservis par Melbet : recopiez-le exactement, puis contrôlez la fiche affichée par l’opérateur avant de déposer."
+        intro="Le code Melbet Bttswin (B majuscule) est annoncé avec un bonus de dépôt jusqu’à 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte. Vérifiez que Melbet accepte le code et affiche les conditions de l’offre dans votre espace avant tout dépôt."
         offerHeadline="Bonus d’ouverture Melbet : les trois avantages annoncés"
         offerSub="Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires."
-        benefits={['Code exact : Bttswin (B majuscule)', 'Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback et bonus hebdomadaires', 'Code international, pays desservis par Melbet']}
+        benefits={['Code exact : Bttswin (B majuscule)', 'Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback et bonus hebdomadaires annoncés', 'Code présenté : Bttswin']}
         steps={[
           { n: '01', title: 'Repérer le code exact', desc: 'Le code Melbet est Bttswin : un B majuscule initial, aucune espace.' },
-          { n: '02', title: 'Cocher « Participer aux offres bonus »', desc: 'La case bonus à l’inscription est la première cause de refus : cochez-la avant de valider le compte.' },
-          { n: '03', title: 'Saisir le code au bon endroit', desc: 'Le champ « Code promotionnel » apparaît à l’inscription ou au dépôt selon le parcours choisi.' },
-          { n: '04', title: 'Déposer et contrôler', desc: 'Validez un dépôt Mobile Money ou carte, puis vérifiez que le bonus jusqu’à 300 % apparaît sur votre solde bonus.' },
+          { n: '02', title: 'Cocher « Participer aux offres bonus »', desc: 'Suivez les indications affichées par Melbet ; les étapes peuvent varier selon le pays et le compte.' },
+          { n: '03', title: 'Saisir le code au bon endroit', desc: 'Saisissez le code uniquement si un champ promotionnel est proposé.' },
+          { n: '04', title: 'Déposer et contrôler', desc: 'Avant tout dépôt, vérifiez que l’offre et ses conditions sont clairement confirmées dans votre compte.' },
         ]}
         faq={getPromoFaq('melbet', 'fr')}
         crossLinks={ALL_LINKS.filter((l) => l.id !== SELF).map(({ label, href }) => ({ label, href }))}
