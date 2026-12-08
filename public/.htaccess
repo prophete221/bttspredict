@@ -3,14 +3,6 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-# ─── Maintenance temporaire pendant les déploiements de code ───
-# Le workflow crée .maintenance.flag uniquement après avoir envoyé cette page.
-# Réponse HTTP 503 conservée pour signaler aux moteurs une indisponibilité temporaire.
-ErrorDocument 503 /maintenance.html
-RewriteCond %{REQUEST_URI} !^/maintenance\.html$
-RewriteCond %{DOCUMENT_ROOT}/.maintenance.flag -f
-RewriteRule ^ - [R=503,L]
-
 # ─── Redirection www vers non-www ───
 RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
