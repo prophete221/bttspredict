@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - fix/btts-static-html-ai-crawl-deploy-safety
     paths-ignore:
       - 'public/**'
   schedule:
@@ -42,7 +43,7 @@ concurrency:
 
 jobs:
   pull-request-checks:
-    if: github.event_name == 'pull_request'
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/fix/btts-static-html-ai-crawl-deploy-safety') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -50,7 +51,7 @@ jobs:
       - name: Checkout pull request commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
