@@ -17,8 +17,9 @@ describe('safe deployment maintenance mode', () => {
   })
 
   it('activates maintenance before FTP upload, then checks live routes outside maintenance', () => {
-    const activate = workflow.indexOf('Enable temporary maintenance page before code upload')
+    const activate = workflow.indexOf('Enable temporary maintenance page before FTP prune and code upload')
     const verify503 = workflow.indexOf('Verify maintenance page returns HTTP 503')
+    const prune = workflow.indexOf('Prune obsolete remote assets and expired match pages (LWS file-count quota)')
     const upload = workflow.indexOf('Deploy to bttspredict.com via FTP (validated allowlist, no delete)')
     const disable = workflow.indexOf('Disable maintenance mode to run live verification')
     const verify200 = workflow.indexOf('Verify site is live before route and sitemap checks')
@@ -27,7 +28,8 @@ describe('safe deployment maintenance mode', () => {
     const recovery = workflow.indexOf('Re-enable maintenance if any live verification fails')
     expect(activate).toBeGreaterThan(-1)
     expect(verify503).toBeGreaterThan(activate)
-    expect(upload).toBeGreaterThan(verify503)
+    expect(prune).toBeGreaterThan(verify503)
+    expect(upload).toBeGreaterThan(prune)
     expect(disable).toBeGreaterThan(upload)
     expect(verify200).toBeGreaterThan(disable)
     expect(routeCheck).toBeGreaterThan(verify200)
