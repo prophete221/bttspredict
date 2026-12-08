@@ -96,6 +96,10 @@ interface MatchData {
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
   matchCountHome?: number
   matchCountAway?: number
+  formHome?: { goalsFor?: number; goalsAgainst?: number; count?: number; last5String?: string; bttsRate?: number; over25Rate?: number }
+  formAway?: { goalsFor?: number; goalsAgainst?: number; count?: number; last5String?: string; bttsRate?: number; over25Rate?: number }
+  aiReasons?: string[]
+  aiReasonsEn?: string[]
 }
 
 interface FixtureData {
@@ -140,6 +144,10 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
       predictions: preds,
       matchCountHome: typeof p.matchCountHome === 'number' ? p.matchCountHome : undefined,
       matchCountAway: typeof p.matchCountAway === 'number' ? p.matchCountAway : undefined,
+      formHome: p.formHome && typeof p.formHome === 'object' ? p.formHome as MatchData['formHome'] : undefined,
+      formAway: p.formAway && typeof p.formAway === 'object' ? p.formAway as MatchData['formAway'] : undefined,
+      aiReasons: Array.isArray(p.ai_reasons) ? p.ai_reasons.filter((value): value is string => typeof value === 'string') : undefined,
+      aiReasonsEn: Array.isArray(p.ai_reasons_en) ? p.ai_reasons_en.filter((value): value is string => typeof value === 'string') : undefined,
       aiKeyFact: isGeminiResponse ? projectGeminiKeyFact(p, 'fr') : undefined,
       aiAnalysis: isGeminiResponse ? p.ai_analysis as string | undefined : undefined,
       aiFormSummary: isGeminiResponse ? p.ai_form_summary as string | undefined : undefined,
@@ -264,8 +272,19 @@ function TeamLogo({ src, name, size = 48 }: { src?: string; name: string; size?:
 }
 
 // ─── PredictionCard ──────────────────────────────────────────────────────
-function PredictionCard({ match, index, initialLocale }: { match: MatchData; index: number; initialLocale?: Locale }) {
-  const [expanded, setExpanded] = useState(false)
+function getIndicativeScore(match: MatchData): string | null {
+  const home = match.formHome
+  const away = match.formAway
+  if (!home || !away || (home.count ?? 0) < 3 || (away.count ?? 0) < 3) return null
+  const values = [home.goalsFor, home.goalsAgainst, away.goalsFor, away.goalsAgainst]
+  if (values.some(value => typeof value !== 'number' || !Number.isFinite(value) || value < 0)) return null
+  const homeExpected = ((home.goalsFor! / home.count!) + (away.goalsAgainst! / away.count!)) / 2
+  const awayExpected = ((away.goalsFor! / away.count!) + (home.goalsAgainst! / home.count!)) / 2
+  return `${Math.max(0, Math.min(5, Math.round(homeExpected)))}–${Math.max(0, Math.min(5, Math.round(awayExpected)))}`
+}
+
+function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
+  const [expanded, setExpanded] = useState(initialExpanded)
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
@@ -286,7 +305,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
   const vFormSummary = pick(match.aiFormSummary, match.aiFormSummaryEn)
   const vAbsences = pick(match.aiAbsences, match.aiAbsencesEn)
   const vOddsInsight = pick(match.aiOddsInsight, match.aiOddsInsightEn)
-  const hasLocalizedDetails = Boolean(vKeyFact || vAnalysis || vFormSummary || vAbsences || vOddsInsight)
+  const hasLocalizedDetails = Boolean(vKeyFact || vAnalysis || vFormSummary || vAbsences || vOddsInsight || match.formHome || match.formAway || (lang === 'en' ? match.aiReasonsEn?.length : match.aiReasons?.length))
   const hasSourceDetails = Boolean(match.aiKeyFact || match.aiAnalysis || match.aiFormSummary || match.aiAbsences || match.aiOddsInsight || match.aiKeyFactEn || match.aiAnalysisEn || match.aiFormSummaryEn || match.aiAbsencesEn || match.aiOddsInsightEn)
 
   const status = getMatchStatus(match.date, match.time)
@@ -305,7 +324,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.2) }}
-      className="prediction-match-card bp-prediction-card prediction-match-card--compact overflow-hidden transition-all"
+      className={`prediction-match-card bp-prediction-card ${editorial ? 'prediction-match-card--editorial' : 'prediction-match-card--compact'} overflow-hidden transition-all`}
     >
       {/* Top accent line */}
       <div className="prediction-match-card__accent h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
@@ -395,6 +414,15 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
             </p>
           )}
         </div>
+        {editorial && getIndicativeScore(match) && (
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#C9A45C]/30 bg-[#C9A45C]/[0.07] px-4 py-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D7B875]">{lang === 'en' ? 'Indicative score projection' : lang === 'ar' ? 'توقع استرشادي للنتيجة' : 'Projection indicative du score'}</p>
+              <p className="mt-1 text-[11px] text-cendre">{lang === 'en' ? 'Based on recent goals for and against' : lang === 'ar' ? 'استناداً إلى الأهداف المسجلة والمستقبلة مؤخراً' : 'Basée sur les buts marqués et encaissés récemment'}</p>
+            </div>
+            <strong className="text-2xl font-black tabular-nums text-[#F2D49A]">{getIndicativeScore(match)}</strong>
+          </div>
+        )}
         <VipMarketTeaser locale={lang} />
         {/* Expandable analysis section */}
         <AnimatePresence>
@@ -474,6 +502,26 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
                     {vAbsences && (
                       <p className="text-[12px] text-[#8FA3B8] leading-relaxed">🩹 {vAbsences}</p>
                     )}
+                    {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.length ? (
+                      <div className="rounded-lg border border-white/5 bg-white/[0.025] p-3">
+                        <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-cendre">{lang === 'en' ? 'Why this pick?' : lang === 'ar' ? 'لماذا هذا الاختيار؟' : 'Pourquoi cette sélection ?'}</h4>
+                        <ul className="space-y-2">
+                          {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.map((reason, reasonIndex) => <li key={reasonIndex} className="flex gap-2 text-xs leading-relaxed text-[#C8D2DC]"><span className="text-[#D7B875]">•</span><span>{reason}</span></li>)}
+                        </ul>
+                      </div>
+                    ) : null}
+                    {(match.formHome || match.formAway) && (
+                      <div className="grid grid-cols-2 gap-2">
+                        {([['home', match.formHome], ['away', match.formAway]] as const).map(([side, form]) => form && (
+                          <div key={side} className="rounded-lg border border-white/5 bg-white/[0.025] p-3">
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-cendre">{side === 'home' ? home : away}</p>
+                            <p className="mt-1 text-sm font-bold text-papier">{form.goalsFor ?? '—'} <span className="text-cendre">GF</span> · {form.goalsAgainst ?? '—'} <span className="text-cendre">GA</span></p>
+                            {typeof form.bttsRate === 'number' && <p className="mt-1 text-[11px] text-cendre">BTTS {Math.round(form.bttsRate * 100)}%</p>}
+                            {typeof form.over25Rate === 'number' && <p className="text-[11px] text-cendre">Over 2.5 {Math.round(form.over25Rate * 100)}%</p>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
                 {!hasLocalizedDetails && hasSourceDetails && (
@@ -528,7 +576,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
 }
 
 // ─── Main Component ─────────────────────────────────────────────────────
-export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all' }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter } = {}) {
+export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all', presentation = 'default' }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter; presentation?: 'default' | 'editorial' } = {}) {
   const [ref, isVisible] = useScrollAnimation()
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -616,8 +664,8 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
           ))}
         </ul>
       </div>
-    <section ref={ref} id="free-predictions" className="section-pad overflow-x-hidden" style={{ paddingTop: 'clamp(1.5rem, 4vw, 3rem)', paddingBottom: 'clamp(2rem, 5vw, 4rem)' }}>
-      <div className="mx-auto max-w-[980px] px-4 sm:px-6">
+    <section ref={ref} id="free-predictions" data-presentation={presentation} className={`section-pad overflow-x-hidden ${presentation === 'editorial' ? 'bg-[#080D14]' : ''}`} style={{ paddingTop: 'clamp(1.5rem, 4vw, 3rem)', paddingBottom: 'clamp(2rem, 5vw, 4rem)' }}>
+      <div className={`mx-auto px-4 sm:px-6 ${presentation === 'editorial' ? 'max-w-[1120px]' : 'max-w-[980px]'}`}>
         <div className="prediction-section-heading mb-5 flex items-end justify-between gap-4">
           <div>
             <span className="prediction-section-heading__eyebrow">{t.hero.liveData}</span>
@@ -652,9 +700,9 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
             <p className="text-cendre text-xs">{lang === 'ar' ? 'جرّب فلترًا آخر أو عد لاحقاً.' : lang === 'en' ? 'Try another filter or come back later.' : 'Essaie un autre filtre ou reviens plus tard.'}</p>
           </div>
         ) : (
-          <div className="grid gap-3 md:gap-4 md:grid-cols-2">
+          <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
             {filteredMatches.map((m, i) => (
-              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} />
+              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} initialExpanded={presentation === 'editorial'} editorial={presentation === 'editorial'} />
             ))}
           </div>
         )}
