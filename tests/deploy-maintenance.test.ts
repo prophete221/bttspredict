@@ -32,6 +32,7 @@ describe('zero-downtime static deployment', () => {
     const failedTransferRollback = workflow.indexOf('Roll back HTML and routing files after an incomplete FTP transfer')
     const failedVerificationRollback = workflow.indexOf('Roll back HTML and routing files after failed live verification')
     expect(backup).toBeGreaterThan(-1)
+    expect(workflow).toContain('fetch-depth: 0')
     expect(backup).toBeLessThan(upload)
     expect(failedTransferRollback).toBeGreaterThan(upload)
     expect(failedVerificationRollback).toBeGreaterThan(prune)
