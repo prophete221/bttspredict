@@ -812,6 +812,24 @@ jobs:
             exit 1
           fi
 
+      - name: Disable maintenance mode to run live verification
+        id: maintenance-disable
+        if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
+        timeout-minutes: 3
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; set cmd:fail-exit yes; rm -f .maintenance.flag; bye"
+          echo "Maintenance retirée temporairement pour vérifier les routes et le sitemap en conditions réelles."
+
+      - name: Verify site is live before route and sitemap checks
+        if: ${{ success() && steps.maintenance-disable.outcome == 'success' }}
+        timeout-minutes: 2
+        run: node scripts/verify-maintenance-live.mjs --expect=200
+
       - name: Verify the Arabic promo allowlist after upload
         id: ar-route-check
         if: ${{ success() && steps.ftp-upload.outcome == 'success' && steps.ftp-htaccess.outcome == 'success' }}
@@ -900,6 +918,19 @@ jobs:
           node scripts/prepare-ar-match-popup-cleanup.mjs verify-absent --plan=out/ar-match-popup-cleanup-plan.json --log=out/ar-match-post-cleanup-check.log
           node scripts/verify-ar-match-popup-live.mjs --report=out/ar-match-live-check-after-cleanup.json
 
+      - name: Re-enable maintenance if any live verification fails
+        if: ${{ failure() && steps.maintenance-disable.outcome != 'skipped' }}
+        timeout-minutes: 3
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf 'BTTSPredict deployment verification failed\n' > out/.maintenance.flag
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; set cmd:fail-exit yes; put out/.maintenance.flag -o .maintenance.flag; bye"
+          echo "::error::Une vérification live a échoué; la page 503 est réactivée pour protéger les visiteurs."
+
       - name: Upload deploy evidence (full manifest base + Match-only inventory + diff)
         if: always()
         uses: actions/upload-artifact@v4
@@ -932,23 +963,6 @@ jobs:
             out/deploy-transfer-report.json
           if-no-files-found: ignore
           retention-days: 15
-
-      - name: Disable maintenance mode after successful live verification
-        if: ${{ success() }}
-        timeout-minutes: 3
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; set cmd:fail-exit yes; rm -f .maintenance.flag; bye"
-          echo "Mode maintenance désactivé après validation des routes, redirections et du sitemap live."
-
-      - name: Verify site is live after maintenance release
-        if: ${{ success() }}
-        timeout-minutes: 2
-        run: node scripts/verify-maintenance-live.mjs --expect=200
 
       - name: Notify Bing via IndexNow
         if: success()
