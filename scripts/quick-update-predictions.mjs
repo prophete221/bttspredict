@@ -397,6 +397,17 @@ async function fetchTeamStats(slug, teamId, teamName) {
   const primary = await trySlug(slug)
   if (hasSufficientTeamStats(primary)) return attachHistoricalMarketEvidence(slug, teamId, primary)
 
+  // Domestic leagues must never scan 16 unrelated leagues when their own
+  // schedule lacks evidence. That serial fallback multiplied a 259-fixture
+  // refresh into thousands of ESPN requests and hit the GitHub 10-minute step
+  // timeout. Cross-league resolution is reserved for competitions that
+  // genuinely mix clubs from different domestic leagues.
+  const CROSS_LEAGUE_COMPETITIONS = new Set([
+    'uefa.champions', 'uefa.europa', 'uefa.europa.conf',
+    'eng.trophy', 'club.friendly',
+  ])
+  if (!CROSS_LEAGUE_COMPETITIONS.has(slug)) return primary
+
   const resolved = teamSlugResolution.get(String(teamId))
   if (resolved && resolved !== slug) {
     const viaResolved = await trySlug(resolved)
