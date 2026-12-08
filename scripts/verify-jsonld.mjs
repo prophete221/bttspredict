@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Vérifie la syntaxe de chaque bloc JSON-LD réellement exporté.
- * L'absence de données structurées n'est pas une erreur : seuls les blocs
- * présents doivent contenir du JSON valide.
+ * Vérifie la syntaxe de chaque bloc JSON-LD réellement exporté et impose
+ * le graphe Organization + WebSite commun à chaque page statique.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
