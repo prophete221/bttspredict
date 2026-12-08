@@ -27,7 +27,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'Ton abonnement VIP est actif.', rejected: 'La demande n’a pas pu être acceptée. Contacte le support avec ta référence.',
     expired: 'Cette demande a expiré. Tu peux recommencer.', refresh: 'Actualiser', reference: 'Référence',
     telegramJoin: 'Rejoindre le canal Telegram', whatsappJoin: 'Rejoindre le canal WhatsApp',
-    error: 'Impossible de traiter la demande. Réessaie.', close: 'Fermer', startAgain: 'Recommencer',
+    error: 'Impossible de traiter la demande. Réessaie.', rateLimited: 'Trop de tentatives en peu de temps. Attends 15 minutes avant de réessayer.', quoteUnavailable: 'Le cours de cette cryptomonnaie est momentanément indisponible. Réessaie ou choisis USDT.', walletUnavailable: 'Cette cryptomonnaie n’est pas configurée pour le paiement. Choisis un autre actif.', orderUnavailable: 'Le service de paiement est momentanément indisponible. Réessaie dans quelques instants.', close: 'Fermer', startAgain: 'Recommencer',
     usdt: 'USDT · TRON (TRC20)', trx: 'TRX · TRON', btc: 'Bitcoin · BTC', sol: 'Solana · SOL', doge: 'Dogecoin · DOGE',
     network: 'Réseau', price: 'Forfait',
   },
@@ -42,7 +42,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'Your VIP subscription is active.', rejected: 'The request could not be approved. Contact support with your reference.',
     expired: 'This request has expired. You can start again.', refresh: 'Refresh', reference: 'Reference',
     telegramJoin: 'Join the Telegram channel', whatsappJoin: 'Join the WhatsApp channel',
-    error: 'Could not process your request. Please try again.', close: 'Close', startAgain: 'Start again',
+    error: 'Could not process your request. Please try again.', rateLimited: 'Too many attempts in a short period. Wait 15 minutes before trying again.', quoteUnavailable: 'The price quote for this cryptocurrency is temporarily unavailable. Try again or choose USDT.', walletUnavailable: 'This cryptocurrency is not configured for payment. Choose another asset.', orderUnavailable: 'The payment service is temporarily unavailable. Please try again shortly.', close: 'Close', startAgain: 'Start again',
     usdt: 'USDT · TRON (TRC20)', trx: 'TRX · TRON', btc: 'Bitcoin · BTC', sol: 'Solana · SOL', doge: 'Dogecoin · DOGE',
     network: 'Network', price: 'Plan',
   },
@@ -57,7 +57,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     active: 'اشتراك VIP الخاص بك نشط.', rejected: 'تعذرت الموافقة على الطلب. تواصل مع الدعم باستخدام رقم الطلب.',
     expired: 'انتهت صلاحية هذا الطلب. يمكنك البدء من جديد.', refresh: 'تحديث', reference: 'رقم الطلب',
     telegramJoin: 'الانضمام إلى قناة تيليجرام', whatsappJoin: 'الانضمام إلى قناة واتساب',
-    error: 'تعذرت معالجة طلبك. حاول مرة أخرى.', close: 'إغلاق', startAgain: 'ابدأ من جديد',
+    error: 'تعذرت معالجة طلبك. حاول مرة أخرى.', rateLimited: 'محاولات كثيرة خلال وقت قصير. انتظر 15 دقيقة ثم أعد المحاولة.', quoteUnavailable: 'سعر هذه العملة غير متاح مؤقتاً. حاول مجدداً أو اختر USDT.', walletUnavailable: 'هذه العملة غير مهيأة للدفع. اختر عملة أخرى.', orderUnavailable: 'خدمة الدفع غير متاحة مؤقتاً. حاول بعد قليل.', close: 'إغلاق', startAgain: 'ابدأ من جديد',
     usdt: 'USDT · TRON (TRC20)', trx: 'TRX · TRON', btc: 'Bitcoin · BTC', sol: 'Solana · SOL', doge: 'Dogecoin · DOGE',
     network: 'الشبكة', price: 'الباقة',
   },
@@ -126,7 +126,17 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
       const result = await response.json()
       if (!response.ok || !result.ok) throw new Error(result.error || 'order_failed')
       setOrder(result.order)
-    } catch { setError(t.error) } finally { setBusy(false) }
+    } catch (cause) {
+      const code = cause instanceof Error ? cause.message : ''
+      const messages: Record<string, string> = {
+        rate_limited: t.rateLimited,
+        price_quote_unavailable: t.quoteUnavailable,
+        wallet_not_configured: t.walletUnavailable,
+        order_storage_unavailable: t.orderUnavailable,
+        service_unavailable: t.orderUnavailable,
+      }
+      setError(messages[code] || t.error)
+    } finally { setBusy(false) }
   }
 
   async function confirmPayment() {
