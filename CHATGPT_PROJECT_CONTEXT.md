@@ -516,3 +516,32 @@ Ne jamais afficher ces KPI comme preuve publique tant qu'ils ne sont pas mesuré
 
 ### Règle de décision finale
 Chaque élément visible doit répondre à au moins une question : aide-t-il le visiteur à comprendre, comparer, décider, vérifier, naviguer ou agir ? Si non, le supprimer. Chaque affirmation doit être vérifiable ; chaque fonctionnalité doit réellement marcher ; chaque page doit avoir une raison d'exister. La confiance se gagne par la précision, la transparence et la constance, pas par des effets visuels ou des promesses.
+
+
+## Règle SEO ajoutée par le propriétaire — mots-clés à préserver
+Ne jamais supprimer aveuglément les expressions « fiable(s) », « surebet », « meilleur(s) pronostic(s) » ou les formulations affirmatives proches. Ce sont potentiellement des mots-clés et intentions de recherche utiles. Avant toute retouche, analyser la page et ses données GSC (requêtes, impressions, clics, CTR, position, pays/appareil), préserver le sens et la couverture SEO, puis améliorer seulement le contexte si une formulation ressemble à une garantie non démontrable. Ne jamais transformer un pronostic en promesse de gain. Ne pas employer « surebet » comme synonyme de BTTS/Over 2.5 si aucun arbitrage réel n'est proposé. Si la valeur SEO d'un passage est inconnue, le conserver jusqu'à analyse.
+
+## Checklist obligatoire, séquentielle — ne sauter aucune étape
+0. Lire les mémoires, le contexte projet et les PR ouvertes.
+1. Vérifier main, commits, PR, workflows et état réel de production.
+2. Confirmer qu'aucun déploiement incompatible n'est en cours.
+3. Capturer baseline GSC par page/requête : clics, impressions, CTR, position, pays, appareil, période.
+4. Archiver pour chaque page touchée : URL, title, description, H1/H2, canonical, hreflang, robots, JSON-LD, liens internes, contenu SEO, données visibles et statut HTTP.
+5. Identifier pages protégées et pages qui rankent ; protéger les deux catégories selon leur niveau de risque.
+6. Inventorier les mots-clés à préserver, notamment fiable, surebet, meilleur pronostic et variantes réellement présentes dans GSC.
+7. Vérifier les sources de vérité avant de modifier statistiques, pronostics, résultats, bonus, prix ou paiements.
+8. Auditer chaque page sur mobile et classer les textes : utile visiteur, utile SEO, légal/transactionnel, bruit interne/répétitif.
+9. Corriger les contradictions commerciales et UX sans cacher les conditions.
+10. Cartographier composants, cascade CSS, routes et traductions avant le design.
+11. Construire composants et identité cohérente ; Hero holographique léger, fallback et reduced-motion.
+12. Nettoyer uniquement le bruit démontré, préserver mots-clés et contenu SEO utile.
+13. Vérifier historique immuable, statistiques recalculables, favoris/alertes réels, VIP et paiement de bout en bout.
+14. Tester FR/EN/AR, RTL, mobile 360 px, tablette, desktop, accessibilité, performance et états d'erreur/vide.
+15. Exécuter tests, lint, typecheck, build, contrôle HTML/SSR, liens, JSON-LD, alt, canonicals, hreflang, sitemap et robots.
+16. Comparer avant/après chaque page et confirmer qu'aucun signal SEO stratégique n'a été perdu.
+17. Fusionner uniquement si tous les contrôles sont verts et aucun déploiement concurrent.
+18. Vérifier la production : routes, assets, données, SEO, sitemap, VIP, partenaires et paiements.
+19. Mesurer l'impact GSC/GA4 après un délai adapté, sans attribution causale non prouvée.
+20. Documenter chaque preuve et résultat avant de passer à la phase suivante.
+
+Aucune étape ne peut être déclarée terminée sans preuve. En cas d'incertitude SEO, conserver l'élément et collecter les données plutôt que supprimer.
