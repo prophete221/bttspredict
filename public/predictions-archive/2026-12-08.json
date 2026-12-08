@@ -4871,7 +4871,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "villarre-vs-sabahfk-2026-12-08",
@@ -5066,7 +5067,8 @@
       "over25Prob": 0.75,
       "prediction": "Oui",
       "proba": 0.75,
-      "confidence": 75
+      "confidence": 75,
+      "status": "PENDING"
     },
     {
       "id": "palermo-vs-cremones-2026-12-09",
@@ -6213,7 +6215,8 @@
       "bttsProb": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "southamp-vs-burnley-2026-12-09",
@@ -7373,6 +7376,2724 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "vikingfk-vs-feyenoor-2026-12-08",
+      "match": "Viking FK vs Feyenoord Rotterdam",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "vikingfk-vs-feyenoor-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 0.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Viking FK : forme D-V-D-N-D (1V 1N 3D, 9 buts marqués / 12 encaissés sur 5) · Feyenoord Rotterdam : forme D-D-D-V-D (1V 0N 4D, 4 buts marqués / 12 encaissés sur 5). Classement : Viking FK 27e (4 pts), Feyenoord Rotterdam 32e (3 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 4 / 2: 3. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 0.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 4,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 9,
+        "goalsAgainst": 12,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-D-V-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 12,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 3,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Sabah FK",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Bayern Munich",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "VfB Stuttgart",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Real Betis",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Como",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 4,
+        "played": 5,
+        "gf": 9,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 32,
+        "points": 3,
+        "played": 5,
+        "gf": 4,
+        "ga": 12
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Viking FK affiche un taux BTTS de 80% et 12 buts encaissés sur ses 5 derniers matchs.",
+      "ai_analysis": "Malgré les difficultés offensives de Feyenoord, les statistiques de Viking FK (80% de BTTS et 12 buts encaissés) ainsi qu'un taux empirique de 60% incitent à valider l'option 'Yes'. Les deux équipes montrent des failles défensives certaines.",
+      "ai_analysis_en": "Despite Feyenoord's offensive struggles, Viking FK's statistics (80% BTTS and 12 goals conceded) along with a 60% empirical rate encourage selecting 'Yes'. Both teams display clear defensive frailties.",
+      "ai_form_summary": "Viking FK: D-V-D-N-D (1W-1D-3L), Feyenoord Rotterdam: D-D-D-V-D (1W-0D-4L)",
+      "ai_form_summary_en": "Viking FK: L-W-L-D-L (1W-1D-3L), Feyenoord Rotterdam: L-L-L-W-L (1W-0D-4L)",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60%",
+        "Viking FK affiche un taux BTTS élevé de 80% sur ses 5 derniers matchs",
+        "Défenses en difficulté avec 12 buts encaissés par les deux équipes récemment"
+      ],
+      "ai_risks": [
+        "Feyenoord Rotterdam a une moyenne de buts marqués faible de 0.5 par match"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65
+    },
+    {
+      "id": "vikingfk-vs-feyenoor-2026-12-08",
+      "match": "Viking FK vs Feyenoord Rotterdam",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "17:45",
+      "matchSemantic": "vikingfk-vs-feyenoor-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 0.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Viking FK : forme D-V-D-N-D (1V 1N 3D, 9 buts marqués / 12 encaissés sur 5) · Feyenoord Rotterdam : forme D-D-D-V-D (1V 0N 4D, 4 buts marqués / 12 encaissés sur 5). Classement : Viking FK 27e (4 pts), Feyenoord Rotterdam 32e (3 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 4 / 2: 3. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 0.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 4,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 9,
+        "goalsAgainst": 12,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-D-V-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 12,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 3,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Sabah FK",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Bayern Munich",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "VfB Stuttgart",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Real Betis",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Como",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 4,
+        "played": 5,
+        "gf": 9,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 32,
+        "points": 3,
+        "played": 5,
+        "gf": 4,
+        "ga": 12
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Viking FK enregistre un taux Over 2.5 de 80% avec une moyenne de 3.5 buts par match.",
+      "ai_analysis": "L'indice Over 2.5 est soutenu par un taux empirique de 70% et les performances de Viking FK, dont les matchs affichent 80% d'Over 2.5 et une moyenne impressionnante de 3.5 buts. L'option 'Yes' est privilégiée.",
+      "ai_analysis_en": "The Over 2.5 index is supported by a 70% empirical rate and Viking FK's performances, whose matches show 80% Over 2.5 and an impressive 3.5 goals average. The 'Yes' option is favored.",
+      "ai_form_summary": "Viking FK: 9 buts pour, 12 contre, Feyenoord Rotterdam: 4 buts pour, 12 contre",
+      "ai_form_summary_en": "Viking FK: 9 goals for, 12 against, Feyenoord Rotterdam: 4 goals for, 12 against",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique solide à 70%",
+        "Viking FK présente un taux Over 2.5 de 80% sur ses 5 derniers matchs",
+        "Moyenne de buts de Viking FK s'élevant à 3.5 par match"
+      ],
+      "ai_risks": [
+        "Feyenoord ne marque que 0.5 but par match en moyenne récente"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.68
+        }
+      ],
+      "over25Prob": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68
+    },
+    {
+      "id": "aekathen-vs-galatasa-2026-12-08",
+      "match": "AEK Athens vs Galatasaray",
+      "home": "AEK Athens",
+      "away": "Galatasaray",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "aekathen-vs-galatasa-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "AEK Athens : forme D-D-D-D-V (1V 0N 4D, 5 buts marqués / 12 encaissés sur 5) · Galatasaray : forme V-V-V-D-D (3V 0N 2D, 9 buts marqués / 9 encaissés sur 5). Classement : AEK Athens 31e (3 pts), Galatasaray 14e (9 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.5 / N: 3.55 / 2: 2.75 · Over 2.5: 1.65. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.5,
+        "draw": 3.55,
+        "away": 2.75,
+        "over25": 1.65,
+        "under25": 2.25
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-V",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 12,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Real Madrid",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Shakhtar Donetsk",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "LASK Linz",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "VfB Stuttgart",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Sporting CP",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 31,
+        "points": 3,
+        "played": 5,
+        "gf": 5,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 9,
+        "played": 5,
+        "gf": 9,
+        "ga": 9
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "AEK Athens et Galatasaray affichent tous deux un taux BTTS de 60% lors de leurs cinq dernières sorties.",
+      "ai_analysis": "Les statistiques observées soutiennent un scénario où les deux équipes trouvent le chemin des filets. AEK Athens affiche un taux BTTS de 60% et encaisse un nombre élevé de buts (12 sur 5 matchs), ce qui offre des opportunités à Galatasaray. De son côté, Galatasaray présente également un taux BTTS de 60% et une moyenne de buts de 2.5 par match. Les conditions sont donc réunies pour valider cette option.",
+      "ai_analysis_en": "The observed statistics support a scenario where both teams find the back of the net. AEK Athens records a 60% BTTS rate and concedes a high number of goals (12 in 5 matches), providing opportunities for Galatasaray. Meanwhile, Galatasaray also shows a 60% BTTS rate and an average of 2.5 goals per match. Conditions are therefore favorable to validate this option.",
+      "ai_form_summary": "AEK Athens: 1V-0N-4D, 5 buts pour, 12 contre. Galatasaray: 3V-0N-2D, 9 buts pour, 9 contre.",
+      "ai_form_summary_en": "AEK Athens: 1W-0D-4L, 5 goals for, 12 against. Galatasaray: 3W-0D-2L, 9 goals for, 9 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60% pour AEK Athens et Galatasaray.",
+        "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
+        "AEK Athens concède beaucoup de buts (12 buts encaissés en 5 matchs) tandis que Galatasaray en marque régulièrement."
+      ],
+      "ai_risks": [
+        "AEK Athens traverse une mauvaise série avec 4 défaites sur ses 5 derniers matchs.",
+        "La défense de Galatasaray montre une certaine solidité malgré 9 buts encaissés en 5 matchs."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 62,
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.62
+        }
+      ],
+      "bttsProb": 0.62,
+      "prediction": "Oui",
+      "proba": 0.62,
+      "confidence": 62
+    },
+    {
+      "id": "aekathen-vs-galatasa-2026-12-08",
+      "match": "AEK Athens vs Galatasaray",
+      "home": "AEK Athens",
+      "away": "Galatasaray",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "aekathen-vs-galatasa-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "AEK Athens : forme D-D-D-D-V (1V 0N 4D, 5 buts marqués / 12 encaissés sur 5) · Galatasaray : forme V-V-V-D-D (3V 0N 2D, 9 buts marqués / 9 encaissés sur 5). Classement : AEK Athens 31e (3 pts), Galatasaray 14e (9 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.5 / N: 3.55 / 2: 2.75 · Over 2.5: 1.65. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.5,
+        "draw": 3.55,
+        "away": 2.75,
+        "over25": 1.65,
+        "under25": 2.25
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-V",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 12,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Real Madrid",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Shakhtar Donetsk",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "LASK Linz",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "VfB Stuttgart",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Sporting CP",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 31,
+        "points": 3,
+        "played": 5,
+        "gf": 5,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 9,
+        "played": 5,
+        "gf": 9,
+        "ga": 9
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Galatasaray tourne à une moyenne de 2.5 buts par match, favorisant les rencontres prolifiques.",
+      "ai_analysis": "Le marché de l'Over 2.5 repose sur des bases solides avec un taux empirique de 60% pour les deux formations. La moyenne de 2.5 buts par match de Galatasaray et la fragilité défensive manifeste d'AEK Athens (12 buts encaissés) incitent à privilégier un match ouvert. Bien qu'AEK offensivement soit limité, la porosité de saarrière-garde devrait permettre de dépasser la barre des 2.5 buts.",
+      "ai_analysis_en": "The Over 2.5 market relies on solid foundations with an empirical rate of 60% for both teams. Galatasaray's average of 2.5 goals per match and AEK Athens' clear defensive fragility (12 goals conceded) encourage an open match. Although AEK is limited offensively, their porous defense should allow the match to exceed the 2.5 goal threshold.",
+      "ai_form_summary": "AEK Athens: 60% Over 2.5, moyenne de 1.5 buts. Galatasaray: 60% Over 2.5, moyenne de 2.5 buts.",
+      "ai_form_summary_en": "AEK Athens: 60% Over 2.5, 1.5 average goals. Galatasaray: 60% Over 2.5, 2.5 average goals.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique de 60% pour les deux équipes.",
+        "Moyenne de buts élevés pour Galatasaray avec 2.5 buts par match.",
+        "Défense très perméable d'AEK Athens avec 12 buts encaissés en 5 rencontres."
+      ],
+      "ai_risks": [
+        "AEK Athens peine offensivement avec seulement 5 buts marqués sur ses 5 derniers matchs.",
+        "La cote de l'Over 2.5 à 1.65 reflète une probabilité implicite déjà bien intégrée par le marché."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60
+    },
+    {
+      "id": "astonvil-vs-parissai-2026-12-08",
+      "match": "Aston Villa vs Paris Saint-Germain",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "astonvil-vs-parissai-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 4.5,
+      "xgAway": 5,
+      "xgTotal": 9.5,
+      "formBTTS": 60,
+      "analysis": "Aston Villa : forme D-D-V-V-V (3V 0N 2D, 12 buts marqués / 7 encaissés sur 5) · Paris Saint-Germain : forme N-V-V-V-V (4V 1N 0D, 22 buts marqués / 7 encaissés sur 5). Classement : Aston Villa 11e (9 pts), Paris Saint-Germain 2e (13 pts). Stats empiriques (forme récente) : buts moy. 9.5, BTTS 60.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.6 / N: 3.9 / 2: 1.95. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 4.5,
+        "awayLambda": 5,
+        "xgTotal": 9.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.6,
+        "draw": 3.9,
+        "away": 1.95,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-V-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-V-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 22,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Galatasaray",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Viking FK",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Fenerbahce",
+          "venue": "H",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "Club Brugge",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "AS Roma",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Villarreal",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Slovan Bratislava",
+          "venue": "H",
+          "score": "6-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 9,
+        "played": 5,
+        "gf": 12,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 13,
+        "played": 5,
+        "gf": 22,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 4.5,
+      "awayLambda": 5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Le PSG possède un taux BTTS de 80% sur ses 5 derniers matchs avec 22 buts inscrits.",
+      "ai_analysis": "Malgré un taux BTTS d'Aston Villa de 40% sur ses 5 derniers matchs, la dynamique offensive exceptionnelle du Paris Saint-Germain (22 buts en 5 matchs, 80% de BTTS) pèse lourdement en faveur de ce marché. Les statistiques globales et la moyenne de buts de 5 par match pour le PSG indiquent qu'ils trouveront la faille, tandis qu'Aston Villa dispose des ressources à domicile pour répondre.",
+      "ai_analysis_en": "Despite Aston Villa's 40% BTTS rate over their last 5 matches, Paris Saint-Germain's exceptional offensive momentum (22 goals in 5 matches, 80% BTTS) weighs heavily in favor of this market. Overall statistics and PSG's average of 5 goals per match indicate they will score, while Aston Villa has the home resources to respond.",
+      "ai_form_summary": "Aston Villa: 3V-0N-2D, 12 buts pour, 7 contre. PSG: 4V-1N-0D, 22 buts pour, 7 contre.",
+      "ai_form_summary_en": "Aston Villa: 3W-0D-2L, 12 goals for, 7 against. PSG: 4W-1D-0L, 22 goals for, 7 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique de l'équipe extérieure (PSG) à 80% sur ses 5 derniers matchs.",
+        "Le PSG affiche une attaque prolifique avec 22 buts marqués en 5 rencontres.",
+        "Aston Villa présente un taux Over 2.5 élevé (80%) et marque régulièrement à domicile."
+      ],
+      "ai_risks": [
+        "Le taux BTTS récent d'Aston Villa est de 40%, ce qui est inférieur à celui du PSG.",
+        "La solidité défensive du PSG peut limiter les opportunités pour Aston Villa."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65
+    },
+    {
+      "id": "astonvil-vs-parissai-2026-12-08",
+      "match": "Aston Villa vs Paris Saint-Germain",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "astonvil-vs-parissai-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 4.5,
+      "xgAway": 5,
+      "xgTotal": 9.5,
+      "formBTTS": 60,
+      "analysis": "Aston Villa : forme D-D-V-V-V (3V 0N 2D, 12 buts marqués / 7 encaissés sur 5) · Paris Saint-Germain : forme N-V-V-V-V (4V 1N 0D, 22 buts marqués / 7 encaissés sur 5). Classement : Aston Villa 11e (9 pts), Paris Saint-Germain 2e (13 pts). Stats empiriques (forme récente) : buts moy. 9.5, BTTS 60.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.6 / N: 3.9 / 2: 1.95. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 4.5,
+        "awayLambda": 5,
+        "xgTotal": 9.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.6,
+        "draw": 3.9,
+        "away": 1.95,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-V-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-V-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 22,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Galatasaray",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Viking FK",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Fenerbahce",
+          "venue": "H",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "Club Brugge",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "AS Roma",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Villarreal",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Slovan Bratislava",
+          "venue": "H",
+          "score": "6-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 9,
+        "played": 5,
+        "gf": 12,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 13,
+        "played": 5,
+        "gf": 22,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 4.5,
+      "awayLambda": 5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le PSG affiche un taux Over 2.5 de 100% sur ses 5 derniers matchs avec une moyenne de 5 buts par rencontre.",
+      "ai_analysis": "C'est l'un des marchés les plus évidents de cette sélection. Le taux empirique combiné atteint 90%, avec un impressionnant 100% pour le Paris Saint-Germain. Les moyennes de buts s'élèvent à 4.5 pour Aston Villa et 5 pour le PSG, confirmant une propension naturelle à disputer des rencontres extrêmement riches en buts.",
+      "ai_analysis_en": "This is one of the most obvious markets in this selection. The combined empirical rate reaches 90%, with an impressive 100% for Paris Saint-Germain. Goal averages stand at 4.5 for Aston Villa and 5 for PSG, confirming a natural propensity for extremely high-scoring matches.",
+      "ai_form_summary": "Aston Villa: 80% Over 2.5, moyenne de 4.5 buts. PSG: 100% Over 2.5, moyenne de 5 buts.",
+      "ai_form_summary_en": "Aston Villa: 80% Over 2.5, 4.5 average goals. PSG: 100% Over 2.5, 5 average goals.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique exceptionnel de 90% au global (100% pour le PSG, 80% pour Aston Villa).",
+        "Moyennes de buts par match très élevées : 4.5 pour Aston Villa et 5 pour le PSG.",
+        "Les deux attaques font partie des plus performantes de la compétition."
+      ],
+      "ai_risks": [
+        "Une prudence tactique inattendue de la part de l'un des deux entraîneurs de haut niveau.",
+        "La probabilité est déjà très forte, laissant peu de marge pour un retournement de situation."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.78
+        }
+      ],
+      "over25Prob": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78
+    },
+    {
+      "id": "bayernmu-vs-slaviapr-2026-12-08",
+      "match": "Bayern Munich vs Slavia Prague",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "bayernmu-vs-slaviapr-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 1,
+      "xgTotal": 4.5,
+      "formBTTS": 60,
+      "analysis": "Bayern Munich : forme D-V-N-N-V (2V 2N 1D, 13 buts marqués / 7 encaissés sur 5) · Slavia Prague : forme D-D-N-D-D (0V 1N 4D, 5 buts marqués / 10 encaissés sur 5). Classement : Bayern Munich 15e (8 pts), Slavia Prague 35e (1 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.19 / N: 8 / 2: 12. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 1,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.19,
+        "draw": 8,
+        "away": 12,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-N-N-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-N-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 10,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Viking FK",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Bodo/Glimt",
+          "venue": "H",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Villarreal",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Fenerbahce",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Sabah FK",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Lens",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 8,
+        "played": 5,
+        "gf": 13,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 35,
+        "points": 1,
+        "played": 5,
+        "gf": 5,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Le Bayern Munich et Slavia Prague affichent tous deux un taux BTTS récent de 60%.",
+      "ai_analysis": "Bien que le Bayern Munich soit ultra-favori, les statistiques observées montrent une vulnérabilité défensive récurrente avec 7 buts concédés en 5 matchs, ce qui amène un taux BTTS de 60%. Slavia Prague, malgré ses difficultés, parvient à trouver le chemin des filets et possède également un taux BTTS de 60%. Le pari 'Yes' trouve donc un appui statistique cohérent.",
+      "ai_analysis_en": "Although Bayern Munich is an ultra-favorite, observed statistics show recurring defensive vulnerability with 7 goals conceded in 5 matches, leading to a 60% BTTS rate. Slavia Prague, despite their struggles, manage to find the back of the net and also hold a 60% BTTS rate. The 'Yes' bet therefore finds consistent statistical backing.",
+      "ai_form_summary": "Bayern Munich: 2V-2N-1D, 13 buts pour, 7 contre. Slavia Prague: 0V-1N-4D, 5 buts pour, 10 contre.",
+      "ai_form_summary_en": "Bayern Munich: 2W-2D-1L, 13 goals for, 7 against. Slavia Prague: 0W-1D-4L, 5 goals for, 10 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60% pour le Bayern Munich et Slavia Prague.",
+        "Le Bayern Munich encaisse régulièrement des buts malgré sa domination (7 buts encaissés en 5 matchs).",
+        "Slavia Prague marque en moyenne 1 but par match et cherchera à saisir ses opportunités."
+      ],
+      "ai_risks": [
+        "Slavia Prague traverse une très mauvaise passe avec 4 défaites en 5 matchs et une attaque limitée.",
+        "Le Bayern Munich est largement favori (cote de 1.19) et pourrait signer un clean sheet s'il maîtrise totalement le jeu."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.6
+        }
+      ],
+      "bttsProb": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60
+    },
+    {
+      "id": "bayernmu-vs-slaviapr-2026-12-08",
+      "match": "Bayern Munich vs Slavia Prague",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "bayernmu-vs-slaviapr-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 1,
+      "xgTotal": 4.5,
+      "formBTTS": 60,
+      "analysis": "Bayern Munich : forme D-V-N-N-V (2V 2N 1D, 13 buts marqués / 7 encaissés sur 5) · Slavia Prague : forme D-D-N-D-D (0V 1N 4D, 5 buts marqués / 10 encaissés sur 5). Classement : Bayern Munich 15e (8 pts), Slavia Prague 35e (1 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.19 / N: 8 / 2: 12. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 1,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.19,
+        "draw": 8,
+        "away": 12,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-N-N-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-N-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 10,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Viking FK",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Bodo/Glimt",
+          "venue": "H",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Villarreal",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Fenerbahce",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Sabah FK",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Lens",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 8,
+        "played": 5,
+        "gf": 13,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 35,
+        "points": 1,
+        "played": 5,
+        "gf": 5,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le Bayern Munich affiche une moyenne de 3.5 buts par match et un taux Over 2.5 de 80%.",
+      "ai_analysis": "L'Over 2.5 est nettement appuyé par la puissance offensive du Bayern Munich, qui tourne à une moyenne de 3.5 buts par match et un taux Over de 80% sur ses 5 dernières sorties. Même si Slavia Prague présente des stats plus modestes, la capacité du Bayern à marquer en grand nombre (13 buts récents) rend ce pari très probable.",
+      "ai_analysis_en": "The Over 2.5 is strongly supported by Bayern Munich's offensive power, averaging 3.5 goals per match and an 80% Over rate over their last 5 outings. Even though Slavia Prague presents more modest stats, Bayern's ability to score in large numbers (13 recent goals) makes this bet very likely.",
+      "ai_form_summary": "Bayern Munich: 80% Over 2.5, moyenne de 3.5 buts. Slavia Prague: 60% Over 2.5, moyenne de 1 but.",
+      "ai_form_summary_en": "Bayern Munich: 80% Over 2.5, 3.5 average goals. Slavia Prague: 60% Over 2.5, 1 average goal.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique élevé de 70% pour l'ensemble des matchs récents des deux équipes.",
+        "Moyenne de buts de 3.5 par match pour le Bayern Munich.",
+        "Le Bayern Munich marque beaucoup (13 buts en 5 matchs) et peut potentiellement dépasser la ligne à lui seul."
+      ],
+      "ai_risks": [
+        "Slavia Prague a une moyenne de seulement 1 but par match et pourrait ne pas contribuer au total.",
+        "Le Bayern pourrait gérer son avance sans chercher à alourdir le score en fin de match."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.7
+        }
+      ],
+      "over25Prob": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70
+    },
+    {
+      "id": "realsoci-vs-torreens-2026-12-10",
+      "match": "Real Sociedad vs Torreense",
+      "home": "Real Sociedad",
+      "away": "Torreense",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "realsoci-vs-torreens-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
+      "tier": "GOLD",
+      "reliabilityScore": 79.75,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 90,
+      "analysis": "Real Sociedad : forme D-N-V-N-D (1V 2N 2D, 10 buts marqués / 6 encaissés sur 5) · Torreense : forme D-V-D-D-V (2V 0N 3D, 8 buts marqués / 11 encaissés sur 5). Classement : Real Sociedad 27e (5 pts), Torreense 23e (6 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 90.0%, Over 2.5 80.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.22 / N: 6 / 2: 13. Fiabilité 79.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.8,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.22,
+        "draw": 6,
+        "away": 13,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-D-V",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Crystal Palace",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Union St.-Gilloise",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Celtic",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Ararat-Armenia",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ferencvaros",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 5,
+        "played": 5,
+        "gf": 10,
+        "ga": 6
+      },
+      "standingsAway": {
+        "rank": 23,
+        "points": 6,
+        "played": 5,
+        "gf": 8,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.8,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Torreense affiche 100% de matchs BTTS et Over 2.5 sur ses 5 dernières rencontres.",
+      "ai_analysis": "L'analyse des statistiques montre une forte propension des deux équipes à marquer et encaisser. Torreense enregistre un taux de 100% de BTTS sur ses 5 derniers matchs, tandis que Real Sociedad culmine à 80%. L'indicateur empirique global s'établit à 0.90, justifiant pleinement une sélection sur le marché des deux équipes marquent.",
+      "ai_analysis_en": "Statistical analysis shows a high propensity for both teams to score and concede. Torreense records a 100% BTTS rate over their last 5 matches, while Real Sociedad reaches 80%. The overall empirical indicator sits at 0.90, fully justifying a selection on the both teams to score market.",
+      "ai_form_summary": "Real Sociedad : 1V-2N-2D, 10 buts pour, 6 contre, 80% BTTS. Torreense : 2V-0N-3D, 8 buts pour, 11 contre, 100% BTTS.",
+      "ai_form_summary_en": "Real Sociedad: 1W-2D-2L, 10 goals for, 6 against, 80% BTTS. Torreense: 2W-0D-3L, 8 goals for, 11 against, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique BTTS très élevé à 90%.",
+        "Torreense affiche un taux BTTS de 100% sur ses 5 derniers matchs.",
+        "Real Sociedad présente un taux BTTS de 80% avec 10 buts marqués et 6 encaissés."
+      ],
+      "ai_risks": [
+        "Real Sociedad à domicile possède une moyenne de buts marqués plus faible (1 but/match).",
+        "Large écart aux classements et cotes (Real Sociedad favori net à 1.22)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 75,
+          "proba": 0.75,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.75
+        }
+      ],
+      "bttsProb": 0.75,
+      "prediction": "Oui",
+      "proba": 0.75,
+      "confidence": 75,
+      "status": "PENDING"
+    },
+    {
+      "id": "realsoci-vs-torreens-2026-12-10",
+      "match": "Real Sociedad vs Torreense",
+      "home": "Real Sociedad",
+      "away": "Torreense",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "realsoci-vs-torreens-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
+      "tier": "GOLD",
+      "reliabilityScore": 79.75,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 90,
+      "analysis": "Real Sociedad : forme D-N-V-N-D (1V 2N 2D, 10 buts marqués / 6 encaissés sur 5) · Torreense : forme D-V-D-D-V (2V 0N 3D, 8 buts marqués / 11 encaissés sur 5). Classement : Real Sociedad 27e (5 pts), Torreense 23e (6 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 90.0%, Over 2.5 80.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.22 / N: 6 / 2: 13. Fiabilité 79.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.8,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.22,
+        "draw": 6,
+        "away": 13,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-D-V",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Crystal Palace",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Union St.-Gilloise",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Celtic",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Ararat-Armenia",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ferencvaros",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 5,
+        "played": 5,
+        "gf": 10,
+        "ga": 6
+      },
+      "standingsAway": {
+        "rank": 23,
+        "points": 6,
+        "played": 5,
+        "gf": 8,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.8,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique global s'établit à 80%, emmené par les récents matchs ouverts de Torreense.",
+      "ai_analysis": "Le marché des buts penche nettement vers le haut avec un taux empirique de 80% pour l'Over 2,5. Torreense démontre une tendance marquée aux matchs prolifiques avec 100% de taux Over 2,5 sur ses 5 dernières rencontres et 11 buts encaissés. Bien que la Real Sociedad montre des moyennes plus modérées, la configuration statistique globale valide cette sélection.",
+      "ai_analysis_en": "The goals market leans heavily upward with an empirical Over 2.5 rate of 80%. Torreense demonstrates a clear tendency toward high-scoring matches with a 100% Over 2.5 rate in their last 5 games and 11 goals conceded. Although Real Sociedad shows more moderate averages, the overall statistical setup validates this selection.",
+      "ai_form_summary": "Real Sociedad (Over 2.5: 60%) vs Torreense (Over 2.5: 100%)",
+      "ai_form_summary_en": "Real Sociedad (Over 2.5: 60%) vs Torreense (Over 2.5: 100%)",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique établi à 80%",
+        "Torreense affiche un taux Over 2.5 de 100% sur ses 5 derniers matchs",
+        "Défense de Torreense en difficulté avec 11 buts encaissés"
+      ],
+      "ai_risks": [
+        "Moyenne de buts de la Real Sociedad limitée à 1 par match"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 72,
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.72
+        }
+      ],
+      "over25Prob": 0.72,
+      "prediction": "Oui",
+      "proba": 0.72,
+      "confidence": 72,
+      "status": "PENDING"
+    },
+    {
+      "id": "iberia-vs-redstarb-2026-12-10",
+      "match": "Iberia 1999 vs Red Star Belgrade",
+      "home": "Iberia 1999",
+      "away": "Red Star Belgrade",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "iberia-vs-redstarb-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
+      "tier": "GOLD",
+      "reliabilityScore": 77.56,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 4,
+      "matchCountAway": 4,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 75,
+      "analysis": "Iberia 1999 : forme V-D-N-D (1V 1N 2D, 3 buts marqués / 5 encaissés sur 5) · Red Star Belgrade : forme N-V-N-D (1V 2N 1D, 7 buts marqués / 7 encaissés sur 5). Classement : Iberia 1999 24e (4 pts), Red Star Belgrade 19e (5 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 75.0%, Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 5.25 / N: 4.2 / 2: 1.56 · Over 2.5: 1.59. Fiabilité 77.56%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.75,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 5.25,
+        "draw": 4.2,
+        "away": 1.56,
+        "over25": 1.59,
+        "under25": 2.2
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 3,
+        "goalsAgainst": 5,
+        "bttsRate": 0.5,
+        "over25Rate": 0.25,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 4
+      },
+      "formAway": {
+        "last5String": "N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 7,
+        "bttsRate": 1,
+        "over25Rate": 0.75,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 4
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Getafe",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "F.C. København",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Mjällby AIF",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Sint-Truidense",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "KAA Gent",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Inter D'Escaldes",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "F.C. København",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "FC Lugano",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 24,
+        "points": 4,
+        "played": 4,
+        "gf": 3,
+        "ga": 5
+      },
+      "standingsAway": {
+        "rank": 19,
+        "points": 5,
+        "played": 4,
+        "gf": 7,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.75,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Red Star Belgrade maintient un taux de BTTS de 100% lors de ses 4 derniers matchs.",
+      "ai_analysis": "Malgré un profil plus prudent pour Iberia 1999, l'équipe visiteuse (Red Star Belgrade) affiche un parcours constant avec un taux BTTS de 100% sur 4 matchs. L'indicateur empirique combiné atteint 75%, offrant une opportunité correcte sur le marché des deux équipes marquent malgré des moyennes de buts modérées.",
+      "ai_analysis_en": "Despite a more cautious profile for Iberia 1999, the visiting side Red Star Belgrade shows consistency with a 100% BTTS rate over 4 matches. The combined empirical indicator reaches 75%, offering a fair opportunity on the BTTS market despite moderate goal averages.",
+      "ai_form_summary": "Iberia 1999 : 1V-1N-2D, 3 buts pour, 5 contre, 50% BTTS. Red Star Belgrade : 1V-2N-1D, 7 buts pour, 7 contre, 100% BTTS.",
+      "ai_form_summary_en": "Iberia 1999: 1W-1D-2L, 3 goals for, 5 against, 50% BTTS. Red Star Belgrade: 1W-2D-1L, 7 goals for, 7 against, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique BTTS solide à 75%.",
+        "Red Star Belgrade affiche un taux BTTS de 100% sur ses 4 derniers matchs.",
+        "Red Star Belgrade a inscrit et encaissé 7 buts en 4 rencontres."
+      ],
+      "ai_risks": [
+        "Iberia 1999 présente un taux BTTS plus faible à 50% sur son échantillon.",
+        "Iberia 1999 n'affiche qu'un faible taux d'Over 2.5 (25%)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "rigafc-vs-atalanta-2026-12-10",
+      "match": "Riga FC vs Atalanta",
+      "home": "Riga FC",
+      "away": "Atalanta",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "rigafc-vs-atalanta-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      "tier": "GOLD",
+      "reliabilityScore": 77.56,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 4,
+      "matchCountAway": 4,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 75,
+      "analysis": "Riga FC : forme D-N-N-N (0V 3N 1D, 3 buts marqués / 5 encaissés sur 5) · Atalanta : forme V-N-D-V (2V 1N 1D, 7 buts marqués / 6 encaissés sur 5). Classement : Riga FC 27e (3 pts), Atalanta 14e (7 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 75.0%, Over 2.5 25.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.8 / N: 4.2 / 2: 1.61. Fiabilité 77.56%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.75,
+        "empiricalOver25Rate": 0.25,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.8,
+        "draw": 4.2,
+        "away": 1.61,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-N-N",
+        "wins": 0,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 3,
+        "goalsAgainst": 5,
+        "bttsRate": 0.75,
+        "over25Rate": 0,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 4
+      },
+      "formAway": {
+        "last5String": "V-N-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.75,
+        "over25Rate": 0.5,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 4
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Kauno Zalgiris",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Jablonec",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Pafos",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Kairat Almaty",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Borac Banja Luka",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Kairat Almaty",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ajax Amsterdam",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Pafos",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 3,
+        "played": 4,
+        "gf": 3,
+        "ga": 5
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 7,
+        "played": 4,
+        "gf": 7,
+        "ga": 6
+      },
+      "empiricalBttsRate": 0.75,
+      "empiricalOver25Rate": 0.25,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Les deux formations affichent individuellement un taux de BTTS de 75% sur leurs 4 derniers matchs respectifs.",
+      "ai_analysis": "Riga FC et Atalanta partagent toutes deux un taux de BTTS identique de 75% sur leurs récents échantillons. Bien que Riga FC ne présente pas de matchs Over 2.5, la régularité avec laquelle ces deux équipes marquent et concèdent des buts soutient une sélection BTTS favorable.",
+      "ai_analysis_en": "Riga FC and Atalanta both share an identical 75% BTTS rate across their recent samples. Although Riga FC shows no Over 2.5 matches, the frequency with which both teams score and concede supports a favorable BTTS selection.",
+      "ai_form_summary": "Riga FC : 0V-3N-1D, 3 buts pour, 5 contre, 75% BTTS. Atalanta : 2V-1N-1D, 7 buts pour, 6 contre, 75% BTTS.",
+      "ai_form_summary_en": "Riga FC: 0W-3D-1L, 3 goals for, 5 against, 75% BTTS. Atalanta: 2W-1D-1L, 7 goals for, 6 against, 75% BTTS.",
+      "ai_reasons": [
+        "Taux empirique BTTS établi à 75%.",
+        "Riga FC enregistre un taux BTTS de 75% sur ses 4 derniers matchs.",
+        "Atalanta affiche également un taux BTTS de 75% sur ses 4 dernières rencontres."
+      ],
+      "ai_risks": [
+        "Le taux d'Over 2.5 de Riga FC est de 0%, montrant une tendance aux scores serrés.",
+        "Atalanta est favori net à l'extérieur (cote 1.61)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "lyon-vs-unionstg-2026-12-10",
+      "match": "Lyon vs Union St.-Gilloise",
+      "home": "Lyon",
+      "away": "Union St.-Gilloise",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "lyon-vs-unionstg-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Lyon : forme N-N-D-V-V (2V 2N 1D, 6 buts marqués / 7 encaissés sur 5) · Union St.-Gilloise : forme N-V-V-N-V (3V 2N 0D, 12 buts marqués / 4 encaissés sur 5). Classement : Lyon 14e (8 pts), Union St.-Gilloise 6e (11 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 3.5 / 2: 3.2 · Over 2.5: 1.8. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.5,
+        "away": 3.2,
+        "over25": 1.8,
+        "under25": 2
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-D-V-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 6,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-N-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lillestrom",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Real Sociedad",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "TSG Hoffenheim",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Anderlecht",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lech Poznan",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Celta Vigo",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Hapoel Be'er",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Real Sociedad",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Viktoria Plzen",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 8,
+        "played": 5,
+        "gf": 6,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 6,
+        "points": 11,
+        "played": 5,
+        "gf": 12,
+        "ga": 4
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Union St.-Gilloise domine offensivement avec 12 buts inscrits en 5 matchs, garantissant une menace constante.",
+      "ai_analysis": "Les statistiques de ce duel européen indiquent un taux BTTS empirique de 60%. Union St.-Gilloise propose une attaque redoutable (12 buts) qui devrait trouver la faille, tandis que Lyon montre des statistiques équilibrées avec 6 buts pour et 7 contre. Bien que le taux ne soit pas maximal, les indicateurs convergent vers un score partagé.",
+      "ai_analysis_en": "The statistics for this European clash indicate a 60% empirical BTTS rate. Union St.-Gilloise boasts a formidable attack (12 goals) that should break through, while Lyon shows balanced stats with 6 goals for and 7 against. Although the rate is not maximal, indicators converge toward both teams scoring.",
+      "ai_form_summary": "Lyon (2W-2D-1L, 6 buts pour, 7 buts contre) vs Union St.-Gilloise (3W-2D-0L, 12 buts pour, 4 buts contre)",
+      "ai_form_summary_en": "Lyon (2W-2D-1L, 6 goals for, 7 goals against) vs Union St.-Gilloise (3W-2D-0L, 12 goals for, 4 goals against)",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60%",
+        "Union St.-Gilloise affiche 12 buts marqués en 5 matchs",
+        "Lyon présente des moyennes solides avec 6 buts marqués et 7 encaissés"
+      ],
+      "ai_risks": [
+        "Taux BTTS de 60% modéré qui n'offre pas une sécurité absolue"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 62,
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.62
+        }
+      ],
+      "bttsProb": 0.62,
+      "prediction": "Oui",
+      "proba": 0.62,
+      "confidence": 62,
+      "status": "PENDING"
+    },
+    {
+      "id": "lyon-vs-unionstg-2026-12-10",
+      "match": "Lyon vs Union St.-Gilloise",
+      "home": "Lyon",
+      "away": "Union St.-Gilloise",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "lyon-vs-unionstg-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Lyon : forme N-N-D-V-V (2V 2N 1D, 6 buts marqués / 7 encaissés sur 5) · Union St.-Gilloise : forme N-V-V-N-V (3V 2N 0D, 12 buts marqués / 4 encaissés sur 5). Classement : Lyon 14e (8 pts), Union St.-Gilloise 6e (11 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 3.5 / 2: 3.2 · Over 2.5: 1.8. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.5,
+        "away": 3.2,
+        "over25": 1.8,
+        "under25": 2
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-D-V-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 6,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-N-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lillestrom",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Real Sociedad",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "TSG Hoffenheim",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Anderlecht",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lech Poznan",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Celta Vigo",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Hapoel Be'er",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Real Sociedad",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Viktoria Plzen",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 8,
+        "played": 5,
+        "gf": 6,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 6,
+        "points": 11,
+        "played": 5,
+        "gf": 12,
+        "ga": 4
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Union St.-Gilloise affiche 12 buts marqués en 5 matchs avec un taux d'Over 2.5 de 80%.",
+      "ai_analysis": "L'attaque prolifique d'Union St.-Gilloise (12 buts en 5 matchs) combinée aux moyennes de buts des deux équipes (1.5 et 2.5) oriente l'analyse vers un match ouvert. Le taux empirique de l'Over 2.5 s'établit à 70%, validant cette option avec un niveau de confiance correct.",
+      "ai_analysis_en": "Union St.-Gilloise's prolific attack (12 goals in 5 matches) combined with both teams' goal averages (1.5 and 2.5) points toward an open match. The empirical Over 2.5 rate sits at 70%, validating this option with a fair level of confidence.",
+      "ai_form_summary": "Lyon : 2V-2N-1D, 6 buts pour, 7 contre, 60% Over 2.5. Union St.-Gilloise : 3V-2N-0D, 12 buts pour, 4 contre, 80% Over 2.5.",
+      "ai_form_summary_en": "Lyon: 2W-2D-1L, 6 goals for, 7 against, 60% Over 2.5. Union St.-Gilloise: 3W-2D-0L, 12 goals for, 4 against, 80% Over 2.5.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 élevé à 70%.",
+        "Union St.-Gilloise présente un taux Over 2.5 de 80% sur ses 5 derniers matchs.",
+        "Moyennes de buts solides avec 1.5 pour Lyon et 2.5 pour Union St.-Gilloise."
+      ],
+      "ai_risks": [
+        "Lyon affiche un taux d'Over 2.5 modéré de 60%.",
+        "Rencontre équilibrée entre le 14e et le 6e du classement, pouvant mener à des phases d'observation."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.68
+        }
+      ],
+      "over25Prob": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
       "status": "PENDING"
     }
   ],
@@ -17570,6 +20291,2732 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "vikingfk-vs-feyenoor-2026-12-08",
+      "match": "Viking FK vs Feyenoord Rotterdam",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "vikingfk-vs-feyenoor-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 0.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Viking FK : forme D-V-D-N-D (1V 1N 3D, 9 buts marqués / 12 encaissés sur 5) · Feyenoord Rotterdam : forme D-D-D-V-D (1V 0N 4D, 4 buts marqués / 12 encaissés sur 5). Classement : Viking FK 27e (4 pts), Feyenoord Rotterdam 32e (3 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 4 / 2: 3. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 0.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 4,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 9,
+        "goalsAgainst": 12,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-D-V-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 12,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 3,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Sabah FK",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Bayern Munich",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "VfB Stuttgart",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Real Betis",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Como",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 4,
+        "played": 5,
+        "gf": 9,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 32,
+        "points": 3,
+        "played": 5,
+        "gf": 4,
+        "ga": 12
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Viking FK affiche un taux BTTS de 80% et 12 buts encaissés sur ses 5 derniers matchs.",
+      "ai_analysis": "Malgré les difficultés offensives de Feyenoord, les statistiques de Viking FK (80% de BTTS et 12 buts encaissés) ainsi qu'un taux empirique de 60% incitent à valider l'option 'Yes'. Les deux équipes montrent des failles défensives certaines.",
+      "ai_analysis_en": "Despite Feyenoord's offensive struggles, Viking FK's statistics (80% BTTS and 12 goals conceded) along with a 60% empirical rate encourage selecting 'Yes'. Both teams display clear defensive frailties.",
+      "ai_form_summary": "Viking FK: D-V-D-N-D (1W-1D-3L), Feyenoord Rotterdam: D-D-D-V-D (1W-0D-4L)",
+      "ai_form_summary_en": "Viking FK: L-W-L-D-L (1W-1D-3L), Feyenoord Rotterdam: L-L-L-W-L (1W-0D-4L)",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60%",
+        "Viking FK affiche un taux BTTS élevé de 80% sur ses 5 derniers matchs",
+        "Défenses en difficulté avec 12 buts encaissés par les deux équipes récemment"
+      ],
+      "ai_risks": [
+        "Feyenoord Rotterdam a une moyenne de buts marqués faible de 0.5 par match"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "vikingfk-vs-feyenoor-2026-12-08",
+      "match": "Viking FK vs Feyenoord Rotterdam",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "17:45",
+      "matchSemantic": "vikingfk-vs-feyenoor-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 0.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Viking FK : forme D-V-D-N-D (1V 1N 3D, 9 buts marqués / 12 encaissés sur 5) · Feyenoord Rotterdam : forme D-D-D-V-D (1V 0N 4D, 4 buts marqués / 12 encaissés sur 5). Classement : Viking FK 27e (4 pts), Feyenoord Rotterdam 32e (3 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 4 / 2: 3. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 0.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 4,
+        "away": 3,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 9,
+        "goalsAgainst": 12,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-D-V-D",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 4,
+        "goalsAgainst": 12,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 3,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Sabah FK",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Bayern Munich",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "VfB Stuttgart",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Internazionale",
+          "venue": "H",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Real Betis",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Como",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 4,
+        "played": 5,
+        "gf": 9,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 32,
+        "points": 3,
+        "played": 5,
+        "gf": 4,
+        "ga": 12
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Viking FK enregistre un taux Over 2.5 de 80% avec une moyenne de 3.5 buts par match.",
+      "ai_analysis": "L'indice Over 2.5 est soutenu par un taux empirique de 70% et les performances de Viking FK, dont les matchs affichent 80% d'Over 2.5 et une moyenne impressionnante de 3.5 buts. L'option 'Yes' est privilégiée.",
+      "ai_analysis_en": "The Over 2.5 index is supported by a 70% empirical rate and Viking FK's performances, whose matches show 80% Over 2.5 and an impressive 3.5 goals average. The 'Yes' option is favored.",
+      "ai_form_summary": "Viking FK: 9 buts pour, 12 contre, Feyenoord Rotterdam: 4 buts pour, 12 contre",
+      "ai_form_summary_en": "Viking FK: 9 goals for, 12 against, Feyenoord Rotterdam: 4 goals for, 12 against",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique solide à 70%",
+        "Viking FK présente un taux Over 2.5 de 80% sur ses 5 derniers matchs",
+        "Moyenne de buts de Viking FK s'élevant à 3.5 par match"
+      ],
+      "ai_risks": [
+        "Feyenoord ne marque que 0.5 but par match en moyenne récente"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.68
+        }
+      ],
+      "over25Prob": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
+      "status": "PENDING"
+    },
+    {
+      "id": "aekathen-vs-galatasa-2026-12-08",
+      "match": "AEK Athens vs Galatasaray",
+      "home": "AEK Athens",
+      "away": "Galatasaray",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "aekathen-vs-galatasa-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "AEK Athens : forme D-D-D-D-V (1V 0N 4D, 5 buts marqués / 12 encaissés sur 5) · Galatasaray : forme V-V-V-D-D (3V 0N 2D, 9 buts marqués / 9 encaissés sur 5). Classement : AEK Athens 31e (3 pts), Galatasaray 14e (9 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.5 / N: 3.55 / 2: 2.75 · Over 2.5: 1.65. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.5,
+        "draw": 3.55,
+        "away": 2.75,
+        "over25": 1.65,
+        "under25": 2.25
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-V",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 12,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Real Madrid",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Shakhtar Donetsk",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "LASK Linz",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "VfB Stuttgart",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Sporting CP",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 31,
+        "points": 3,
+        "played": 5,
+        "gf": 5,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 9,
+        "played": 5,
+        "gf": 9,
+        "ga": 9
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "AEK Athens et Galatasaray affichent tous deux un taux BTTS de 60% lors de leurs cinq dernières sorties.",
+      "ai_analysis": "Les statistiques observées soutiennent un scénario où les deux équipes trouvent le chemin des filets. AEK Athens affiche un taux BTTS de 60% et encaisse un nombre élevé de buts (12 sur 5 matchs), ce qui offre des opportunités à Galatasaray. De son côté, Galatasaray présente également un taux BTTS de 60% et une moyenne de buts de 2.5 par match. Les conditions sont donc réunies pour valider cette option.",
+      "ai_analysis_en": "The observed statistics support a scenario where both teams find the back of the net. AEK Athens records a 60% BTTS rate and concedes a high number of goals (12 in 5 matches), providing opportunities for Galatasaray. Meanwhile, Galatasaray also shows a 60% BTTS rate and an average of 2.5 goals per match. Conditions are therefore favorable to validate this option.",
+      "ai_form_summary": "AEK Athens: 1V-0N-4D, 5 buts pour, 12 contre. Galatasaray: 3V-0N-2D, 9 buts pour, 9 contre.",
+      "ai_form_summary_en": "AEK Athens: 1W-0D-4L, 5 goals for, 12 against. Galatasaray: 3W-0D-2L, 9 goals for, 9 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60% pour AEK Athens et Galatasaray.",
+        "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
+        "AEK Athens concède beaucoup de buts (12 buts encaissés en 5 matchs) tandis que Galatasaray en marque régulièrement."
+      ],
+      "ai_risks": [
+        "AEK Athens traverse une mauvaise série avec 4 défaites sur ses 5 derniers matchs.",
+        "La défense de Galatasaray montre une certaine solidité malgré 9 buts encaissés en 5 matchs."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 62,
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.62
+        }
+      ],
+      "bttsProb": 0.62,
+      "prediction": "Oui",
+      "proba": 0.62,
+      "confidence": 62,
+      "status": "PENDING"
+    },
+    {
+      "id": "aekathen-vs-galatasa-2026-12-08",
+      "match": "AEK Athens vs Galatasaray",
+      "home": "AEK Athens",
+      "away": "Galatasaray",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "aekathen-vs-galatasa-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "AEK Athens : forme D-D-D-D-V (1V 0N 4D, 5 buts marqués / 12 encaissés sur 5) · Galatasaray : forme V-V-V-D-D (3V 0N 2D, 9 buts marqués / 9 encaissés sur 5). Classement : AEK Athens 31e (3 pts), Galatasaray 14e (9 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.5 / N: 3.55 / 2: 2.75 · Over 2.5: 1.65. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.5,
+        "draw": 3.55,
+        "away": 2.75,
+        "over25": 1.65,
+        "under25": 2.25
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-V",
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 12,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 9,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Como",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Real Madrid",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "1-5",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Shakhtar Donetsk",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "LASK Linz",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "VfB Stuttgart",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Sporting CP",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 31,
+        "points": 3,
+        "played": 5,
+        "gf": 5,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 9,
+        "played": 5,
+        "gf": 9,
+        "ga": 9
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Galatasaray tourne à une moyenne de 2.5 buts par match, favorisant les rencontres prolifiques.",
+      "ai_analysis": "Le marché de l'Over 2.5 repose sur des bases solides avec un taux empirique de 60% pour les deux formations. La moyenne de 2.5 buts par match de Galatasaray et la fragilité défensive manifeste d'AEK Athens (12 buts encaissés) incitent à privilégier un match ouvert. Bien qu'AEK offensivement soit limité, la porosité de saarrière-garde devrait permettre de dépasser la barre des 2.5 buts.",
+      "ai_analysis_en": "The Over 2.5 market relies on solid foundations with an empirical rate of 60% for both teams. Galatasaray's average of 2.5 goals per match and AEK Athens' clear defensive fragility (12 goals conceded) encourage an open match. Although AEK is limited offensively, their porous defense should allow the match to exceed the 2.5 goal threshold.",
+      "ai_form_summary": "AEK Athens: 60% Over 2.5, moyenne de 1.5 buts. Galatasaray: 60% Over 2.5, moyenne de 2.5 buts.",
+      "ai_form_summary_en": "AEK Athens: 60% Over 2.5, 1.5 average goals. Galatasaray: 60% Over 2.5, 2.5 average goals.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique de 60% pour les deux équipes.",
+        "Moyenne de buts élevés pour Galatasaray avec 2.5 buts par match.",
+        "Défense très perméable d'AEK Athens avec 12 buts encaissés en 5 rencontres."
+      ],
+      "ai_risks": [
+        "AEK Athens peine offensivement avec seulement 5 buts marqués sur ses 5 derniers matchs.",
+        "La cote de l'Over 2.5 à 1.65 reflète une probabilité implicite déjà bien intégrée par le marché."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "astonvil-vs-parissai-2026-12-08",
+      "match": "Aston Villa vs Paris Saint-Germain",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "astonvil-vs-parissai-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 4.5,
+      "xgAway": 5,
+      "xgTotal": 9.5,
+      "formBTTS": 60,
+      "analysis": "Aston Villa : forme D-D-V-V-V (3V 0N 2D, 12 buts marqués / 7 encaissés sur 5) · Paris Saint-Germain : forme N-V-V-V-V (4V 1N 0D, 22 buts marqués / 7 encaissés sur 5). Classement : Aston Villa 11e (9 pts), Paris Saint-Germain 2e (13 pts). Stats empiriques (forme récente) : buts moy. 9.5, BTTS 60.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.6 / N: 3.9 / 2: 1.95. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 4.5,
+        "awayLambda": 5,
+        "xgTotal": 9.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.6,
+        "draw": 3.9,
+        "away": 1.95,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-V-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-V-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 22,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Galatasaray",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Viking FK",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Fenerbahce",
+          "venue": "H",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "Club Brugge",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "AS Roma",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Villarreal",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Slovan Bratislava",
+          "venue": "H",
+          "score": "6-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 9,
+        "played": 5,
+        "gf": 12,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 13,
+        "played": 5,
+        "gf": 22,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 4.5,
+      "awayLambda": 5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Le PSG possède un taux BTTS de 80% sur ses 5 derniers matchs avec 22 buts inscrits.",
+      "ai_analysis": "Malgré un taux BTTS d'Aston Villa de 40% sur ses 5 derniers matchs, la dynamique offensive exceptionnelle du Paris Saint-Germain (22 buts en 5 matchs, 80% de BTTS) pèse lourdement en faveur de ce marché. Les statistiques globales et la moyenne de buts de 5 par match pour le PSG indiquent qu'ils trouveront la faille, tandis qu'Aston Villa dispose des ressources à domicile pour répondre.",
+      "ai_analysis_en": "Despite Aston Villa's 40% BTTS rate over their last 5 matches, Paris Saint-Germain's exceptional offensive momentum (22 goals in 5 matches, 80% BTTS) weighs heavily in favor of this market. Overall statistics and PSG's average of 5 goals per match indicate they will score, while Aston Villa has the home resources to respond.",
+      "ai_form_summary": "Aston Villa: 3V-0N-2D, 12 buts pour, 7 contre. PSG: 4V-1N-0D, 22 buts pour, 7 contre.",
+      "ai_form_summary_en": "Aston Villa: 3W-0D-2L, 12 goals for, 7 against. PSG: 4W-1D-0L, 22 goals for, 7 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique de l'équipe extérieure (PSG) à 80% sur ses 5 derniers matchs.",
+        "Le PSG affiche une attaque prolifique avec 22 buts marqués en 5 rencontres.",
+        "Aston Villa présente un taux Over 2.5 élevé (80%) et marque régulièrement à domicile."
+      ],
+      "ai_risks": [
+        "Le taux BTTS récent d'Aston Villa est de 40%, ce qui est inférieur à celui du PSG.",
+        "La solidité défensive du PSG peut limiter les opportunités pour Aston Villa."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "astonvil-vs-parissai-2026-12-08",
+      "match": "Aston Villa vs Paris Saint-Germain",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "astonvil-vs-parissai-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 4.5,
+      "xgAway": 5,
+      "xgTotal": 9.5,
+      "formBTTS": 60,
+      "analysis": "Aston Villa : forme D-D-V-V-V (3V 0N 2D, 12 buts marqués / 7 encaissés sur 5) · Paris Saint-Germain : forme N-V-V-V-V (4V 1N 0D, 22 buts marqués / 7 encaissés sur 5). Classement : Aston Villa 11e (9 pts), Paris Saint-Germain 2e (13 pts). Stats empiriques (forme récente) : buts moy. 9.5, BTTS 60.0%, Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.6 / N: 3.9 / 2: 1.95. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 4.5,
+        "awayLambda": 5,
+        "xgTotal": 9.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.6,
+        "draw": 3.9,
+        "away": 1.95,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-V-V-V",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 7,
+        "bttsRate": 0.4,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-V-V",
+        "wins": 4,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 22,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-24",
+          "opponent": "Galatasaray",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Barcelona",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Viking FK",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Fenerbahce",
+          "venue": "H",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-08",
+          "opponent": "Club Brugge",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "AS Roma",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Villarreal",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Barcelona",
+          "venue": "H",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-09",
+          "opponent": "Slovan Bratislava",
+          "venue": "H",
+          "score": "6-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 9,
+        "played": 5,
+        "gf": 12,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 13,
+        "played": 5,
+        "gf": 22,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 4.5,
+      "awayLambda": 5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le PSG affiche un taux Over 2.5 de 100% sur ses 5 derniers matchs avec une moyenne de 5 buts par rencontre.",
+      "ai_analysis": "C'est l'un des marchés les plus évidents de cette sélection. Le taux empirique combiné atteint 90%, avec un impressionnant 100% pour le Paris Saint-Germain. Les moyennes de buts s'élèvent à 4.5 pour Aston Villa et 5 pour le PSG, confirmant une propension naturelle à disputer des rencontres extrêmement riches en buts.",
+      "ai_analysis_en": "This is one of the most obvious markets in this selection. The combined empirical rate reaches 90%, with an impressive 100% for Paris Saint-Germain. Goal averages stand at 4.5 for Aston Villa and 5 for PSG, confirming a natural propensity for extremely high-scoring matches.",
+      "ai_form_summary": "Aston Villa: 80% Over 2.5, moyenne de 4.5 buts. PSG: 100% Over 2.5, moyenne de 5 buts.",
+      "ai_form_summary_en": "Aston Villa: 80% Over 2.5, 4.5 average goals. PSG: 100% Over 2.5, 5 average goals.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique exceptionnel de 90% au global (100% pour le PSG, 80% pour Aston Villa).",
+        "Moyennes de buts par match très élevées : 4.5 pour Aston Villa et 5 pour le PSG.",
+        "Les deux attaques font partie des plus performantes de la compétition."
+      ],
+      "ai_risks": [
+        "Une prudence tactique inattendue de la part de l'un des deux entraîneurs de haut niveau.",
+        "La probabilité est déjà très forte, laissant peu de marge pour un retournement de situation."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.78
+        }
+      ],
+      "over25Prob": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78,
+      "status": "PENDING"
+    },
+    {
+      "id": "bayernmu-vs-slaviapr-2026-12-08",
+      "match": "Bayern Munich vs Slavia Prague",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "bayernmu-vs-slaviapr-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 1,
+      "xgTotal": 4.5,
+      "formBTTS": 60,
+      "analysis": "Bayern Munich : forme D-V-N-N-V (2V 2N 1D, 13 buts marqués / 7 encaissés sur 5) · Slavia Prague : forme D-D-N-D-D (0V 1N 4D, 5 buts marqués / 10 encaissés sur 5). Classement : Bayern Munich 15e (8 pts), Slavia Prague 35e (1 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.19 / N: 8 / 2: 12. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 1,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.19,
+        "draw": 8,
+        "away": 12,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-N-N-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-N-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 10,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Viking FK",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Bodo/Glimt",
+          "venue": "H",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Villarreal",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Fenerbahce",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Sabah FK",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Lens",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 8,
+        "played": 5,
+        "gf": 13,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 35,
+        "points": 1,
+        "played": 5,
+        "gf": 5,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Le Bayern Munich et Slavia Prague affichent tous deux un taux BTTS récent de 60%.",
+      "ai_analysis": "Bien que le Bayern Munich soit ultra-favori, les statistiques observées montrent une vulnérabilité défensive récurrente avec 7 buts concédés en 5 matchs, ce qui amène un taux BTTS de 60%. Slavia Prague, malgré ses difficultés, parvient à trouver le chemin des filets et possède également un taux BTTS de 60%. Le pari 'Yes' trouve donc un appui statistique cohérent.",
+      "ai_analysis_en": "Although Bayern Munich is an ultra-favorite, observed statistics show recurring defensive vulnerability with 7 goals conceded in 5 matches, leading to a 60% BTTS rate. Slavia Prague, despite their struggles, manage to find the back of the net and also hold a 60% BTTS rate. The 'Yes' bet therefore finds consistent statistical backing.",
+      "ai_form_summary": "Bayern Munich: 2V-2N-1D, 13 buts pour, 7 contre. Slavia Prague: 0V-1N-4D, 5 buts pour, 10 contre.",
+      "ai_form_summary_en": "Bayern Munich: 2W-2D-1L, 13 goals for, 7 against. Slavia Prague: 0W-1D-4L, 5 goals for, 10 against.",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60% pour le Bayern Munich et Slavia Prague.",
+        "Le Bayern Munich encaisse régulièrement des buts malgré sa domination (7 buts encaissés en 5 matchs).",
+        "Slavia Prague marque en moyenne 1 but par match et cherchera à saisir ses opportunités."
+      ],
+      "ai_risks": [
+        "Slavia Prague traverse une très mauvaise passe avec 4 défaites en 5 matchs et une attaque limitée.",
+        "Le Bayern Munich est largement favori (cote de 1.19) et pourrait signer un clean sheet s'il maîtrise totalement le jeu."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.6
+        }
+      ],
+      "bttsProb": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "bayernmu-vs-slaviapr-2026-12-08",
+      "match": "Bayern Munich vs Slavia Prague",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "league": "UEFA Champions League",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "bayernmu-vs-slaviapr-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 3.5,
+      "xgAway": 1,
+      "xgTotal": 4.5,
+      "formBTTS": 60,
+      "analysis": "Bayern Munich : forme D-V-N-N-V (2V 2N 1D, 13 buts marqués / 7 encaissés sur 5) · Slavia Prague : forme D-D-N-D-D (0V 1N 4D, 5 buts marqués / 10 encaissés sur 5). Classement : Bayern Munich 15e (8 pts), Slavia Prague 35e (1 pts). Stats empiriques (forme récente) : buts moy. 4.5, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.19 / N: 8 / 2: 12. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 3.5,
+        "awayLambda": 1,
+        "xgTotal": 4.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.19,
+        "draw": 8,
+        "away": 12,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-V-N-N-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 13,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-D-N-D-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 10,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Lille",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-03",
+          "opponent": "Atlético Madrid",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-21",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Viking FK",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Bodo/Glimt",
+          "venue": "H",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-25",
+          "opponent": "Villarreal",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-04",
+          "opponent": "Arsenal",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-20",
+          "opponent": "Fenerbahce",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-13",
+          "opponent": "Sabah FK",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Lens",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 15,
+        "points": 8,
+        "played": 5,
+        "gf": 13,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 35,
+        "points": 1,
+        "played": 5,
+        "gf": 5,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 3.5,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le Bayern Munich affiche une moyenne de 3.5 buts par match et un taux Over 2.5 de 80%.",
+      "ai_analysis": "L'Over 2.5 est nettement appuyé par la puissance offensive du Bayern Munich, qui tourne à une moyenne de 3.5 buts par match et un taux Over de 80% sur ses 5 dernières sorties. Même si Slavia Prague présente des stats plus modestes, la capacité du Bayern à marquer en grand nombre (13 buts récents) rend ce pari très probable.",
+      "ai_analysis_en": "The Over 2.5 is strongly supported by Bayern Munich's offensive power, averaging 3.5 goals per match and an 80% Over rate over their last 5 outings. Even though Slavia Prague presents more modest stats, Bayern's ability to score in large numbers (13 recent goals) makes this bet very likely.",
+      "ai_form_summary": "Bayern Munich: 80% Over 2.5, moyenne de 3.5 buts. Slavia Prague: 60% Over 2.5, moyenne de 1 but.",
+      "ai_form_summary_en": "Bayern Munich: 80% Over 2.5, 3.5 average goals. Slavia Prague: 60% Over 2.5, 1 average goal.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique élevé de 70% pour l'ensemble des matchs récents des deux équipes.",
+        "Moyenne de buts de 3.5 par match pour le Bayern Munich.",
+        "Le Bayern Munich marque beaucoup (13 buts en 5 matchs) et peut potentiellement dépasser la ligne à lui seul."
+      ],
+      "ai_risks": [
+        "Slavia Prague a une moyenne de seulement 1 but par match et pourrait ne pas contribuer au total.",
+        "Le Bayern pourrait gérer son avance sans chercher à alourdir le score en fin de match."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.7
+        }
+      ],
+      "over25Prob": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    },
+    {
+      "id": "realsoci-vs-torreens-2026-12-10",
+      "match": "Real Sociedad vs Torreense",
+      "home": "Real Sociedad",
+      "away": "Torreense",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "realsoci-vs-torreens-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
+      "tier": "GOLD",
+      "reliabilityScore": 79.75,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 90,
+      "analysis": "Real Sociedad : forme D-N-V-N-D (1V 2N 2D, 10 buts marqués / 6 encaissés sur 5) · Torreense : forme D-V-D-D-V (2V 0N 3D, 8 buts marqués / 11 encaissés sur 5). Classement : Real Sociedad 27e (5 pts), Torreense 23e (6 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 90.0%, Over 2.5 80.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.22 / N: 6 / 2: 13. Fiabilité 79.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.8,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.22,
+        "draw": 6,
+        "away": 13,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-D-V",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Crystal Palace",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Union St.-Gilloise",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Celtic",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Ararat-Armenia",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ferencvaros",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 5,
+        "played": 5,
+        "gf": 10,
+        "ga": 6
+      },
+      "standingsAway": {
+        "rank": 23,
+        "points": 6,
+        "played": 5,
+        "gf": 8,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.8,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Torreense affiche 100% de matchs BTTS et Over 2.5 sur ses 5 dernières rencontres.",
+      "ai_analysis": "L'analyse des statistiques montre une forte propension des deux équipes à marquer et encaisser. Torreense enregistre un taux de 100% de BTTS sur ses 5 derniers matchs, tandis que Real Sociedad culmine à 80%. L'indicateur empirique global s'établit à 0.90, justifiant pleinement une sélection sur le marché des deux équipes marquent.",
+      "ai_analysis_en": "Statistical analysis shows a high propensity for both teams to score and concede. Torreense records a 100% BTTS rate over their last 5 matches, while Real Sociedad reaches 80%. The overall empirical indicator sits at 0.90, fully justifying a selection on the both teams to score market.",
+      "ai_form_summary": "Real Sociedad : 1V-2N-2D, 10 buts pour, 6 contre, 80% BTTS. Torreense : 2V-0N-3D, 8 buts pour, 11 contre, 100% BTTS.",
+      "ai_form_summary_en": "Real Sociedad: 1W-2D-2L, 10 goals for, 6 against, 80% BTTS. Torreense: 2W-0D-3L, 8 goals for, 11 against, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique BTTS très élevé à 90%.",
+        "Torreense affiche un taux BTTS de 100% sur ses 5 derniers matchs.",
+        "Real Sociedad présente un taux BTTS de 80% avec 10 buts marqués et 6 encaissés."
+      ],
+      "ai_risks": [
+        "Real Sociedad à domicile possède une moyenne de buts marqués plus faible (1 but/match).",
+        "Large écart aux classements et cotes (Real Sociedad favori net à 1.22)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 75,
+          "proba": 0.75,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.75
+        }
+      ],
+      "bttsProb": 0.75,
+      "prediction": "Oui",
+      "proba": 0.75,
+      "confidence": 75,
+      "status": "PENDING"
+    },
+    {
+      "id": "realsoci-vs-torreens-2026-12-10",
+      "match": "Real Sociedad vs Torreense",
+      "home": "Real Sociedad",
+      "away": "Torreense",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "realsoci-vs-torreens-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
+      "tier": "GOLD",
+      "reliabilityScore": 79.75,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 90,
+      "analysis": "Real Sociedad : forme D-N-V-N-D (1V 2N 2D, 10 buts marqués / 6 encaissés sur 5) · Torreense : forme D-V-D-D-V (2V 0N 3D, 8 buts marqués / 11 encaissés sur 5). Classement : Real Sociedad 27e (5 pts), Torreense 23e (6 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 90.0%, Over 2.5 80.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.22 / N: 6 / 2: 13. Fiabilité 79.75%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.8,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.22,
+        "draw": 6,
+        "away": 13,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 6,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "D-V-D-D-V",
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "bttsRate": 1,
+        "over25Rate": 1,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Crystal Palace",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Union St.-Gilloise",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "AFC Bournemouth",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Celtic",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Ararat-Armenia",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ferencvaros",
+          "venue": "A",
+          "score": "1-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Lillestrom",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 5,
+        "played": 5,
+        "gf": 10,
+        "ga": 6
+      },
+      "standingsAway": {
+        "rank": 23,
+        "points": 6,
+        "played": 5,
+        "gf": 8,
+        "ga": 11
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.8,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique global s'établit à 80%, emmené par les récents matchs ouverts de Torreense.",
+      "ai_analysis": "Le marché des buts penche nettement vers le haut avec un taux empirique de 80% pour l'Over 2,5. Torreense démontre une tendance marquée aux matchs prolifiques avec 100% de taux Over 2,5 sur ses 5 dernières rencontres et 11 buts encaissés. Bien que la Real Sociedad montre des moyennes plus modérées, la configuration statistique globale valide cette sélection.",
+      "ai_analysis_en": "The goals market leans heavily upward with an empirical Over 2.5 rate of 80%. Torreense demonstrates a clear tendency toward high-scoring matches with a 100% Over 2.5 rate in their last 5 games and 11 goals conceded. Although Real Sociedad shows more moderate averages, the overall statistical setup validates this selection.",
+      "ai_form_summary": "Real Sociedad (Over 2.5: 60%) vs Torreense (Over 2.5: 100%)",
+      "ai_form_summary_en": "Real Sociedad (Over 2.5: 60%) vs Torreense (Over 2.5: 100%)",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique établi à 80%",
+        "Torreense affiche un taux Over 2.5 de 100% sur ses 5 derniers matchs",
+        "Défense de Torreense en difficulté avec 11 buts encaissés"
+      ],
+      "ai_risks": [
+        "Moyenne de buts de la Real Sociedad limitée à 1 par match"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 72,
+          "proba": 0.72,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.72
+        }
+      ],
+      "over25Prob": 0.72,
+      "prediction": "Oui",
+      "proba": 0.72,
+      "confidence": 72,
+      "status": "PENDING"
+    },
+    {
+      "id": "iberia-vs-redstarb-2026-12-10",
+      "match": "Iberia 1999 vs Red Star Belgrade",
+      "home": "Iberia 1999",
+      "away": "Red Star Belgrade",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "iberia-vs-redstarb-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
+      "tier": "GOLD",
+      "reliabilityScore": 77.56,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 4,
+      "matchCountAway": 4,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 75,
+      "analysis": "Iberia 1999 : forme V-D-N-D (1V 1N 2D, 3 buts marqués / 5 encaissés sur 5) · Red Star Belgrade : forme N-V-N-D (1V 2N 1D, 7 buts marqués / 7 encaissés sur 5). Classement : Iberia 1999 24e (4 pts), Red Star Belgrade 19e (5 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 75.0%, Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 5.25 / N: 4.2 / 2: 1.56 · Over 2.5: 1.59. Fiabilité 77.56%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.75,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 5.25,
+        "draw": 4.2,
+        "away": 1.56,
+        "over25": 1.59,
+        "under25": 2.2
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-N-D",
+        "wins": 1,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 3,
+        "goalsAgainst": 5,
+        "bttsRate": 0.5,
+        "over25Rate": 0.25,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 4
+      },
+      "formAway": {
+        "last5String": "N-V-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 7,
+        "bttsRate": 1,
+        "over25Rate": 0.75,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 4
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Getafe",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "F.C. København",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Mjällby AIF",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Sint-Truidense",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "KAA Gent",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Inter D'Escaldes",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "F.C. København",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "FC Lugano",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 24,
+        "points": 4,
+        "played": 4,
+        "gf": 3,
+        "ga": 5
+      },
+      "standingsAway": {
+        "rank": 19,
+        "points": 5,
+        "played": 4,
+        "gf": 7,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.75,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Red Star Belgrade maintient un taux de BTTS de 100% lors de ses 4 derniers matchs.",
+      "ai_analysis": "Malgré un profil plus prudent pour Iberia 1999, l'équipe visiteuse (Red Star Belgrade) affiche un parcours constant avec un taux BTTS de 100% sur 4 matchs. L'indicateur empirique combiné atteint 75%, offrant une opportunité correcte sur le marché des deux équipes marquent malgré des moyennes de buts modérées.",
+      "ai_analysis_en": "Despite a more cautious profile for Iberia 1999, the visiting side Red Star Belgrade shows consistency with a 100% BTTS rate over 4 matches. The combined empirical indicator reaches 75%, offering a fair opportunity on the BTTS market despite moderate goal averages.",
+      "ai_form_summary": "Iberia 1999 : 1V-1N-2D, 3 buts pour, 5 contre, 50% BTTS. Red Star Belgrade : 1V-2N-1D, 7 buts pour, 7 contre, 100% BTTS.",
+      "ai_form_summary_en": "Iberia 1999: 1W-1D-2L, 3 goals for, 5 against, 50% BTTS. Red Star Belgrade: 1W-2D-1L, 7 goals for, 7 against, 100% BTTS.",
+      "ai_reasons": [
+        "Taux empirique BTTS solide à 75%.",
+        "Red Star Belgrade affiche un taux BTTS de 100% sur ses 4 derniers matchs.",
+        "Red Star Belgrade a inscrit et encaissé 7 buts en 4 rencontres."
+      ],
+      "ai_risks": [
+        "Iberia 1999 présente un taux BTTS plus faible à 50% sur son échantillon.",
+        "Iberia 1999 n'affiche qu'un faible taux d'Over 2.5 (25%)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "rigafc-vs-atalanta-2026-12-10",
+      "match": "Riga FC vs Atalanta",
+      "home": "Riga FC",
+      "away": "Atalanta",
+      "league": "UEFA Conference League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "rigafc-vs-atalanta-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      "tier": "GOLD",
+      "reliabilityScore": 77.56,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 4,
+      "matchCountAway": 4,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 1.5,
+      "xgTotal": 2.5,
+      "formBTTS": 75,
+      "analysis": "Riga FC : forme D-N-N-N (0V 3N 1D, 3 buts marqués / 5 encaissés sur 5) · Atalanta : forme V-N-D-V (2V 1N 1D, 7 buts marqués / 6 encaissés sur 5). Classement : Riga FC 27e (3 pts), Atalanta 14e (7 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 75.0%, Over 2.5 25.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.8 / N: 4.2 / 2: 1.61. Fiabilité 77.56%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.75,
+        "empiricalOver25Rate": 0.25,
+        "homeLambda": 1,
+        "awayLambda": 1.5,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.8,
+        "draw": 4.2,
+        "away": 1.61,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-N-N",
+        "wins": 0,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 3,
+        "goalsAgainst": 5,
+        "bttsRate": 0.75,
+        "over25Rate": 0,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 4
+      },
+      "formAway": {
+        "last5String": "V-N-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.75,
+        "over25Rate": 0.5,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 4
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Kauno Zalgiris",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Jablonec",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Pafos",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Kairat Almaty",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Borac Banja Luka",
+          "venue": "A",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Kairat Almaty",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ajax Amsterdam",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Pafos",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 27,
+        "points": 3,
+        "played": 4,
+        "gf": 3,
+        "ga": 5
+      },
+      "standingsAway": {
+        "rank": 14,
+        "points": 7,
+        "played": 4,
+        "gf": 7,
+        "ga": 6
+      },
+      "empiricalBttsRate": 0.75,
+      "empiricalOver25Rate": 0.25,
+      "homeLambda": 1,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Les deux formations affichent individuellement un taux de BTTS de 75% sur leurs 4 derniers matchs respectifs.",
+      "ai_analysis": "Riga FC et Atalanta partagent toutes deux un taux de BTTS identique de 75% sur leurs récents échantillons. Bien que Riga FC ne présente pas de matchs Over 2.5, la régularité avec laquelle ces deux équipes marquent et concèdent des buts soutient une sélection BTTS favorable.",
+      "ai_analysis_en": "Riga FC and Atalanta both share an identical 75% BTTS rate across their recent samples. Although Riga FC shows no Over 2.5 matches, the frequency with which both teams score and concede supports a favorable BTTS selection.",
+      "ai_form_summary": "Riga FC : 0V-3N-1D, 3 buts pour, 5 contre, 75% BTTS. Atalanta : 2V-1N-1D, 7 buts pour, 6 contre, 75% BTTS.",
+      "ai_form_summary_en": "Riga FC: 0W-3D-1L, 3 goals for, 5 against, 75% BTTS. Atalanta: 2W-1D-1L, 7 goals for, 6 against, 75% BTTS.",
+      "ai_reasons": [
+        "Taux empirique BTTS établi à 75%.",
+        "Riga FC enregistre un taux BTTS de 75% sur ses 4 derniers matchs.",
+        "Atalanta affiche également un taux BTTS de 75% sur ses 4 dernières rencontres."
+      ],
+      "ai_risks": [
+        "Le taux d'Over 2.5 de Riga FC est de 0%, montrant une tendance aux scores serrés.",
+        "Atalanta est favori net à l'extérieur (cote 1.61)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 65,
+          "proba": 0.65,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.65
+        }
+      ],
+      "bttsProb": 0.65,
+      "prediction": "Oui",
+      "proba": 0.65,
+      "confidence": 65,
+      "status": "PENDING"
+    },
+    {
+      "id": "lyon-vs-unionstg-2026-12-10",
+      "match": "Lyon vs Union St.-Gilloise",
+      "home": "Lyon",
+      "away": "Union St.-Gilloise",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "lyon-vs-unionstg-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Lyon : forme N-N-D-V-V (2V 2N 1D, 6 buts marqués / 7 encaissés sur 5) · Union St.-Gilloise : forme N-V-V-N-V (3V 2N 0D, 12 buts marqués / 4 encaissés sur 5). Classement : Lyon 14e (8 pts), Union St.-Gilloise 6e (11 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 3.5 / 2: 3.2 · Over 2.5: 1.8. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.5,
+        "away": 3.2,
+        "over25": 1.8,
+        "under25": 2
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-D-V-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 6,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-N-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lillestrom",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Real Sociedad",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "TSG Hoffenheim",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Anderlecht",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lech Poznan",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Celta Vigo",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Hapoel Be'er",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Real Sociedad",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Viktoria Plzen",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 8,
+        "played": 5,
+        "gf": 6,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 6,
+        "points": 11,
+        "played": 5,
+        "gf": 12,
+        "ga": 4
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Union St.-Gilloise domine offensivement avec 12 buts inscrits en 5 matchs, garantissant une menace constante.",
+      "ai_analysis": "Les statistiques de ce duel européen indiquent un taux BTTS empirique de 60%. Union St.-Gilloise propose une attaque redoutable (12 buts) qui devrait trouver la faille, tandis que Lyon montre des statistiques équilibrées avec 6 buts pour et 7 contre. Bien que le taux ne soit pas maximal, les indicateurs convergent vers un score partagé.",
+      "ai_analysis_en": "The statistics for this European clash indicate a 60% empirical BTTS rate. Union St.-Gilloise boasts a formidable attack (12 goals) that should break through, while Lyon shows balanced stats with 6 goals for and 7 against. Although the rate is not maximal, indicators converge toward both teams scoring.",
+      "ai_form_summary": "Lyon (2W-2D-1L, 6 buts pour, 7 buts contre) vs Union St.-Gilloise (3W-2D-0L, 12 buts pour, 4 buts contre)",
+      "ai_form_summary_en": "Lyon (2W-2D-1L, 6 goals for, 7 goals against) vs Union St.-Gilloise (3W-2D-0L, 12 goals for, 4 goals against)",
+      "ai_reasons": [
+        "Taux BTTS empirique de 60%",
+        "Union St.-Gilloise affiche 12 buts marqués en 5 matchs",
+        "Lyon présente des moyennes solides avec 6 buts marqués et 7 encaissés"
+      ],
+      "ai_risks": [
+        "Taux BTTS de 60% modéré qui n'offre pas une sécurité absolue"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 62,
+          "proba": 0.62,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.62
+        }
+      ],
+      "bttsProb": 0.62,
+      "prediction": "Oui",
+      "proba": 0.62,
+      "confidence": 62,
+      "status": "PENDING"
+    },
+    {
+      "id": "lyon-vs-unionstg-2026-12-10",
+      "match": "Lyon vs Union St.-Gilloise",
+      "home": "Lyon",
+      "away": "Union St.-Gilloise",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "lyon-vs-unionstg-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+      "tier": "GOLD",
+      "reliabilityScore": 76,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 2.5,
+      "xgTotal": 4,
+      "formBTTS": 60,
+      "analysis": "Lyon : forme N-N-D-V-V (2V 2N 1D, 6 buts marqués / 7 encaissés sur 5) · Union St.-Gilloise : forme N-V-V-N-V (3V 2N 0D, 12 buts marqués / 4 encaissés sur 5). Classement : Lyon 14e (8 pts), Union St.-Gilloise 6e (11 pts). Stats empiriques (forme récente) : buts moy. 4, BTTS 60.0%, Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.15 / N: 3.5 / 2: 3.2 · Over 2.5: 1.8. Fiabilité 76%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.5,
+        "awayLambda": 2.5,
+        "xgTotal": 4
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.15,
+        "draw": 3.5,
+        "away": 3.2,
+        "over25": 1.8,
+        "under25": 2
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-N-D-V-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 6,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-V-V-N-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lillestrom",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Real Sociedad",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "TSG Hoffenheim",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Anderlecht",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Lech Poznan",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Celta Vigo",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Hapoel Be'er",
+          "venue": "H",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Real Sociedad",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Viktoria Plzen",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 8,
+        "played": 5,
+        "gf": 6,
+        "ga": 7
+      },
+      "standingsAway": {
+        "rank": 6,
+        "points": 11,
+        "played": 5,
+        "gf": 12,
+        "ga": 4
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.5,
+      "awayLambda": 2.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Union St.-Gilloise affiche 12 buts marqués en 5 matchs avec un taux d'Over 2.5 de 80%.",
+      "ai_analysis": "L'attaque prolifique d'Union St.-Gilloise (12 buts en 5 matchs) combinée aux moyennes de buts des deux équipes (1.5 et 2.5) oriente l'analyse vers un match ouvert. Le taux empirique de l'Over 2.5 s'établit à 70%, validant cette option avec un niveau de confiance correct.",
+      "ai_analysis_en": "Union St.-Gilloise's prolific attack (12 goals in 5 matches) combined with both teams' goal averages (1.5 and 2.5) points toward an open match. The empirical Over 2.5 rate sits at 70%, validating this option with a fair level of confidence.",
+      "ai_form_summary": "Lyon : 2V-2N-1D, 6 buts pour, 7 contre, 60% Over 2.5. Union St.-Gilloise : 3V-2N-0D, 12 buts pour, 4 contre, 80% Over 2.5.",
+      "ai_form_summary_en": "Lyon: 2W-2D-1L, 6 goals for, 7 against, 60% Over 2.5. Union St.-Gilloise: 3W-2D-0L, 12 goals for, 4 against, 80% Over 2.5.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 élevé à 70%.",
+        "Union St.-Gilloise présente un taux Over 2.5 de 80% sur ses 5 derniers matchs.",
+        "Moyennes de buts solides avec 1.5 pour Lyon et 2.5 pour Union St.-Gilloise."
+      ],
+      "ai_risks": [
+        "Lyon affiche un taux d'Over 2.5 modéré de 60%.",
+        "Rencontre équilibrée entre le 14e et le 6e du classement, pouvant mener à des phases d'observation."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 68,
+          "proba": 0.68,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.68
+        }
+      ],
+      "over25Prob": 0.68,
+      "prediction": "Oui",
+      "proba": 0.68,
+      "confidence": 68,
       "status": "PENDING"
     }
   ],
