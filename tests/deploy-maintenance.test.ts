@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 const htaccess = readFileSync('public/.htaccess', 'utf8')
 const workflow = readFileSync('.github/workflows/deploy.yml', 'utf8')
 const uploadPlan = readFileSync('scripts/prepare-ftp-upload-allowlist.mjs', 'utf8')
+const uploadPlan = readFileSync('scripts/prepare-ftp-upload-allowlist.mjs', 'utf8')
 
 describe('zero-downtime static deployment', () => {
   it('never routes public traffic to a maintenance page during ordinary deployments', () => {
