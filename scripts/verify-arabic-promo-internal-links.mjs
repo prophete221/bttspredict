@@ -14,7 +14,7 @@ function checkUrl(raw, page) {
   if (typeof raw !== 'string' || !raw) return
   let url
   try { url = new URL(raw, 'https://bttspredict.com') } catch { return }
-  if (url.hostname !== 'bttspredict.com' || !url.pathname.startsWith('/ar')) return
+  if (url.hostname !== 'bttspredict.com' || (url.pathname !== '/ar' && !url.pathname.startsWith('/ar/'))) return
   const route = url.pathname.slice(3).replace(/\/+$/, '') || '/'
   if (!allowed.has(route)) errors.push(page + ': invalid Arabic internal URL ' + url.pathname)
 }
