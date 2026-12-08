@@ -389,3 +389,19 @@ Continue a read-only analytics/authentication funnel audit: verify whether `NEXT
 - Le contrôle on-chain reste manuel par l'administrateur. Aucun système automatique de vérification blockchain n'est implémenté; ne pas présenter le paiement comme automatiquement vérifié.
 - Dernier CI au moment de cette note : workflow `47852921389` encore pending. Attendre les résultats avant d'affirmer que les tests sont verts. Ne pas fusionner, déployer ou appliquer la migration sans autorisation explicite.
 
+
+## Audit IA / HTML statique / sécurité de déploiement — 2026-12-08
+
+- Branche de travail : fix/btts-static-html-ai-crawl-deploy-safety.
+- PR #162 : https://github.com/prophete221/bttspredict/pull/162
+- Dernier head vérifié : d631a2bb933aa68cb099035160f7194440d9cab6.
+- Statut : PR ouverte, non fusionnée, non déployée. Le propriétaire a explicitement approuvé toutes les corrections de l'audit et demandé de poursuivre sans relances inutiles.
+- Cause du BTTS vide pour les robots : la route EN ne transmettait pas de snapshot initial au dashboard client. La route FR avait déjà le snapshot, mais pas de JSON-LD ItemList. Les deux routes construisent désormais leur snapshot avec buildBttsTodayDashboardData(public/predictions.json, new Date(initialNow)), l'injectent dans le composant et publient un ItemList. EN a ssr: true explicite.
+- Garde post-build verify-btts-static-content.mjs : contrôle FR + EN; si le flux contient un pick Gemini strict, exige un ItemList ET au moins une rencontre visible dans le HTML initial. Les règles de validation ne sont pas assouplies et aucun pick n'est inventé.
+- Entité IA : src/lib/site-structured-data.ts expose Organization + WebSite sur chaque page HTML via le root layout; verify-jsonld.mjs exige ce graphe sur chaque page exportée (sauf la page système maintenance.html). llms.txt et ai.txt indiquent le périmètre BTTS / Over 2.5, les codes partenaires exacts et précisent que le site ne publie pas de surebets/arbitrages.
+- Liens internes : breadcrumb de /ar/bonus-888starz-btts221 redirigé vers /en au lieu du /ar inexistant. Les composants de navigation, inscription, prédictions, VIP et guides partenaires utilisent désormais /code-promo-linebet canonique; l'ancien slug reste en 301.
+- Contrôles post-build ajoutés : allowlist des 5 pages AR et leurs liens/JSON-LD; intégrité des liens internes vers les pages match; couverture des titres; JSON-LD global; présence des matchs BTTS dans le HTML.
+- Maintenance FTP : public/maintenance.html trilingue; .htaccess sert HTTP 503 quand .maintenance.flag existe. Le workflow active la page avant l'upload de code, vérifie le 503, garde le flag si une étape échoue, puis le retire seulement après les vérifications live routes/canonicals/sitemap et vérifie le retour HTTP 200. Les déploiements planifiés de données n'activent pas la maintenance, mais retirent un éventuel flag résiduel après succès.
+- Points de l'ancien audit déjà couverts dans le code actuel : le filtre sitemap retire les URLs AR hors allowlist; les redirections HTTPS/non-www sont déjà présentes et ont un vérificateur live; les titres H1 des compétitions utilisent leur nom propre; la page VIP possède déjà ses alternates FR/EN. Le seuil arbitraire de 65 caractères pour les titres n'est pas un critère Google et ne doit pas être utilisé comme échec automatique.
+- Blocage de validation actuel : Vercel a répondu api-deployments-free-per-day (quota preview journalier épuisé, réessai dans environ un jour). Aucun build/test vert n'a été confirmé. Ne pas fusionner ni déployer avant confirmation du test suite, lint, typecheck, build et contrôles post-build.
+- Branche séparée pour Meta AI : meta-ai-art-direction-and-ai-visibility, handoff documentaire sous docs/handoff/; elle reste indépendante de la PR #162.

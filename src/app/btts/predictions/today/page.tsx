@@ -38,11 +38,26 @@ export const metadata: Metadata = {
 export default function BTTSPredictionsTodayPage() {
   const initialNow = Date.now()
   const initialDashboard = buildBttsTodayDashboardData(buildTimePredictions, new Date(initialNow))
+  const predictionList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Pronostics BTTS du jour — sélections publiques validées',
+    numberOfItems: initialDashboard.matches.length,
+    itemListElement: initialDashboard.matches.map((match, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: match.home + ' vs ' + match.away,
+      description: match.league + ' · ' + match.date + ' ' + match.time +
+        ' · BTTS : ' + (match.aiPicks.find(pick => pick.market === 'BTTS')?.prediction || '—') +
+        ' · Over 2,5 : ' + (match.aiPicks.find(pick => pick.market === 'O2.5')?.prediction || '—'),
+    })),
+  }
   return (
     <div className="page-design page-design--btts min-h-screen bg-[#0B0F14] flex flex-col text-[#F2F6FA]">
       <Navbar />
       <main id="main-content" className="flex-1">
         <h1 className="sr-only">Pronostics BTTS du jour</h1>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(predictionList).replace(/</g, '\\u003c') }} />
         <BttsTodayDashboard initialDashboard={initialDashboard} initialNow={initialNow} />
         <PromoCodeSection lang="fr" />
       </main>

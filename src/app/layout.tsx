@@ -14,6 +14,7 @@ import "./refonte-2026.css";
    Noms de classes, textes, liens et données inchangés. */
 import "./identity-2026.css";
 import ApplicationNavigationShell from "@/components/bttsbet/ApplicationNavigationShell";
+import SITE_ENTITY_JSON_LD from "@/lib/site-structured-data";
 import LegacyCredentialCleanup from "@/components/bttsbet/LegacyCredentialCleanup";
 
 const BottomNavigation = dynamic(() => import("@/components/bttsbet/BottomNavigation"), { loading: () => null });
@@ -146,6 +147,7 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_ENTITY_JSON_LD) }} />
         <meta name="format-detection" content="telephone=no" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -166,7 +168,6 @@ export default function RootLayout({
         <meta name="rating" content="general" />
         <meta name="distribution" content="global" />
         <meta name="revisit-after" content="1 day" />
-        <meta name="language" content="French" />
         <meta name="expires" content="never" />
         <meta name="HandheldFriendly" content="True" />
         <meta name="MobileOptimized" content="390" />

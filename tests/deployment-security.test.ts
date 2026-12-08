@@ -86,7 +86,9 @@ describe('deployment safety gates', () => {
 
   it('limits real Gemini validation to the trusted PR branch and skips VIP on public-only deploys', () => {
     const pullRequest = workflow.split('\n  pull-request-checks:')[1]?.split('\n  vip-candidates-only:')[0] ?? ''
-    expect(pullRequest).toContain("if: github.event_name == 'pull_request'")
+    expect(pullRequest).toContain("github.event_name == 'pull_request'")
+    expect(pullRequest).toContain("github.event_name == 'push'")
+    expect(pullRequest).toContain("github.ref == 'refs/heads/fix/btts-static-html-ai-crawl-deploy-safety'")
     expect(pullRequest).toContain("github.head_ref == 'work/public-upcoming-picks-20261109'")
     expect(pullRequest).toContain('github.event.pull_request.head.repo.full_name == github.repository')
     expect(pullRequest).toContain('GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}')

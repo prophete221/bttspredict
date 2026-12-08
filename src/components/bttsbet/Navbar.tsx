@@ -108,7 +108,7 @@ function NavigationContent() {
     method: localizedPath('/methodologie', nonPromoLocale),
     vip: localizedPath('/vip', nonPromoLocale),
     promo1xbet: localizedPath('/code-promo-1xbet', promoLocale),
-    promolinebet: localizedPath('/code-promo-linebet-senegal', promoLocale),
+    promolinebet: localizedPath('/code-promo-linebet', promoLocale),
     promomelbet: localizedPath('/code-promo-melbet', promoLocale),
     promo888: localizedPath('/bonus-888starz', promoLocale),
     guide: localizedPath('/btts-c-est-quoi', nonPromoLocale),
@@ -149,7 +149,7 @@ function NavigationContent() {
 
   const currentPartner = useMemo(() => {
     if (pathname.includes('code-promo-1xbet')) return BOOKMAKERS.find(item => item.id === '1xbet')
-    if (pathname.includes('code-promo-linebet-senegal') || pathname.includes('linebet-promo-code')) return BOOKMAKERS.find(item => item.id === 'linebet')
+    if (pathname.includes('code-promo-linebet') || pathname.includes('linebet-promo-code')) return BOOKMAKERS.find(item => item.id === 'linebet')
     if (pathname.includes('code-promo-melbet')) return BOOKMAKERS.find(item => item.id === 'melbet')
     if (pathname.includes('bonus-888starz')) return BOOKMAKERS.find(item => item.id === '888starz')
     return undefined

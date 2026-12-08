@@ -73,7 +73,7 @@ function localizedStructuredData(lang: LocalizedLang) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'الرئيسية', item: lang === 'en' ? `${SITE_URL}/en` : `${SITE_URL}/ar` },
+        { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'الرئيسية', item: `${SITE_URL}/en` },
         { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
       ],
     },

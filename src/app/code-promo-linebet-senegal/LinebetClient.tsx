@@ -11,7 +11,7 @@ const SELF = 'linebet' as const
 
 const ALL_LINKS = [
   { id: '1xbet', label: 'Guide 1xBet', href: '/code-promo-1xbet' },
-  { id: 'linebet', label: 'Guide Linebet', href: '/code-promo-linebet-senegal' },
+  { id: 'linebet', label: 'Guide Linebet', href: '/code-promo-linebet' },
   { id: 'melbet', label: 'Guide Melbet', href: '/code-promo-melbet' },
   { id: '888starz', label: 'Guide 888Starz', href: '/bonus-888starz' },
 ]
