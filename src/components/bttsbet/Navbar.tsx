@@ -108,7 +108,7 @@ function NavigationContent() {
     method: localizedPath('/methodologie', nonPromoLocale),
     vip: localizedPath('/vip', nonPromoLocale),
     promo1xbet: localizedPath('/code-promo-1xbet', promoLocale),
-    promolinebet: localizedPath('/code-promo-linebet-senegal', promoLocale),
+    promolinebet: localizedPath('/code-promo-linebet', promoLocale),
     promomelbet: localizedPath('/code-promo-melbet', promoLocale),
     promo888: localizedPath('/bonus-888starz', promoLocale),
     guide: localizedPath('/btts-c-est-quoi', nonPromoLocale),
