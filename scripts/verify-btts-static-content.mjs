@@ -100,7 +100,7 @@ for (const route of routes) {
       console.error('[btts-static] No currently validated upcoming match appears in ' + route.label + ' static HTML.')
       process.exit(1)
     }
-    const visibleHtml = html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '')
+    const visibleHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     const hasVisibleMatch = expected.some(row =>
       visibleHtml.includes(escapeHtml(row.home)) && visibleHtml.includes(escapeHtml(row.away)))
     if (!hasVisibleMatch) {
