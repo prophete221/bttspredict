@@ -66,7 +66,10 @@ function isStrictPick(row) {
 }
 const now = Date.now()
 const expected = rows.filter(row => {
-  if (!isStrictPick(row) || typeof row.date !== 'string' || row.date < today) return false
+  if (!isStrictPick(row) || typeof row.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || row.date < today) return false
+  if (!String(row.home || '').trim() || !String(row.away || '').trim()) return false
+  const dateCheck = new Date(row.date + 'T00:00:00.000Z')
+  if (!Number.isFinite(dateCheck.getTime()) || dateCheck.toISOString().slice(0, 10) !== row.date) return false
   if (row.date > today) return true
   if (!/^\d{2}:\d{2}$/.test(String(row.time || ''))) return false
   const [hours, minutes] = row.time.split(':').map(Number)
