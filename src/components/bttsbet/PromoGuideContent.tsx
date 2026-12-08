@@ -1,3 +1,4 @@
+// Promotional copy intentionally avoids operator-specific steps that have not been verified.
 import Link from 'next/link'
 
 type Lang = 'fr' | 'en' | 'ar'
