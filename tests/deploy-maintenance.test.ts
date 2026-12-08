@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs'
 const htaccess = readFileSync('public/.htaccess', 'utf8')
 const workflow = readFileSync('.github/workflows/deploy.yml', 'utf8')
 const uploadPlan = readFileSync('scripts/prepare-ftp-upload-allowlist.mjs', 'utf8')
-const uploadPlan = readFileSync('scripts/prepare-ftp-upload-allowlist.mjs', 'utf8')
 
 describe('zero-downtime static deployment', () => {
   it('never routes public traffic to a maintenance page during ordinary deployments', () => {
@@ -29,6 +28,15 @@ describe('zero-downtime static deployment', () => {
     expect(routeCheck).toBeGreaterThan(verifyLive)
     expect(sitemapCheck).toBeGreaterThan(routeCheck)
     expect(prune).toBeGreaterThan(sitemapCheck)
+    const backup = workflow.indexOf('Back up live HTML and prepare exact rollback commands')
+    const failedTransferRollback = workflow.indexOf('Roll back HTML and routing files after an incomplete FTP transfer')
+    const failedVerificationRollback = workflow.indexOf('Roll back HTML and routing files after failed live verification')
+    expect(backup).toBeGreaterThan(-1)
+    expect(backup).toBeLessThan(upload)
+    expect(failedTransferRollback).toBeGreaterThan(upload)
+    expect(failedVerificationRollback).toBeGreaterThan(prune)
+    expect(workflow).toContain('steps.rollback-backup.outcome')
+    expect(workflow).toContain('out/rollback-restore-commands.lftp')
     expect(workflow).toContain('node scripts/verify-maintenance-live.mjs --expect=200')
     expect(uploadPlan).toContain('Publish every non-HTML dependency before replacing any HTML shell')
     expect(uploadPlan.indexOf('const aIsHtml')).toBeGreaterThan(-1)
