@@ -616,7 +616,7 @@ jobs:
           const stats = JSON.parse(fs.readFileSync('out/deploy-diff-stats.json', 'utf8'))
           const previous = JSON.parse(fs.readFileSync('out/deploy-manifest.prev.json', 'utf8')).files
           const changedHtml = (stats.changedPaths || []).filter(p => /\.html$/i.test(p) && Object.hasOwn(previous, p))
-          const newHtml = (stats.newPaths || []).filter(p => /\.html$/i.test(p))
+          const newHtml = [...(stats.newPaths || []), ...(stats.missingOnRemote || [])].filter(p => /\.html$/i.test(p))
           const valid = p => typeof p === 'string' && !p.startsWith('/') && !p.includes('..') && !/[\r\n'";]/.test(p)
           for (const p of [...changedHtml, ...newHtml]) if (!valid(p)) throw new Error('Chemin HTML invalide pour rollback: '+p)
           const backup = ['set cmd:fail-exit yes','set net:timeout 60','set net:max-retries 3']
