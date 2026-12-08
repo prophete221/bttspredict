@@ -1,3 +1,4 @@
+// Page-specific conversion layout; SEO metadata remains owned by the route module.
 'use client'
 
 import Link from 'next/link'
