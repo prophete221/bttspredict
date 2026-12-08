@@ -46,7 +46,7 @@ function listHtmlFiles(dir, accumulator = []) {
     const full = join(dir, entry)
     const stat = statSync(full)
     if (stat.isDirectory()) listHtmlFiles(full, accumulator)
-    else if (entry.endsWith('.html')) accumulator.push(full)
+    else if (entry.endsWith('.html') && entry !== 'maintenance.html') accumulator.push(full)
   }
   return accumulator
 }
