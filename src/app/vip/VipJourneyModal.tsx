@@ -29,7 +29,7 @@ const MAX_PROOF_BYTES = 1_400_000
 const STORAGE_KEY = 'bttspredict.vip.application.receipt.v1'
 const GUIDE_PATHS: Record<PartnerId, string> = {
   '1xbet': '/code-promo-1xbet',
-  linebet: '/code-promo-linebet-senegal',
+  linebet: '/code-promo-linebet',
   melbet: '/code-promo-melbet',
   '888starz': '/bonus-888starz-btts221',
 }
