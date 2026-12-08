@@ -72,7 +72,7 @@ function main() {
     const result = parseJsonLdScripts(readFileSync(file, 'utf8'))
     scripts += result.count
     if (result.count > 0) pagesWithJsonLd += 1
-    const relativePath = file.slice(OUT_DIR.length + 1).split('\\\\').join('/')
+    const relativePath = file.slice(OUT_DIR.length + 1).replaceAll('\\', '/')
     if (!result.hasSiteEntity && !SITE_ENTITY_EXEMPTIONS.has(relativePath)) missingSiteEntity.push(relativePath)
     for (const error of result.errors) {
       invalid.push({ file: file.slice(OUT_DIR.length + 1), ...error })
