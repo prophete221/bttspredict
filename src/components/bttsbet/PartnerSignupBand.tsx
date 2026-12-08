@@ -74,7 +74,7 @@ export default function PartnerSignupBand({ locale = 'en' }: { locale?: Locale }
             const path = partner.id === '1xbet'
               ? '/code-promo-1xbet'
               : partner.id === 'linebet'
-                ? '/code-promo-linebet-senegal'
+                ? '/code-promo-linebet'
                 : partner.id === 'melbet'
                   ? '/code-promo-melbet'
                   : '/bonus-888starz'
