@@ -245,6 +245,7 @@ jobs:
       contents: write
       id-token: write
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -324,7 +325,7 @@ jobs:
 
       - name: Update predictions (ESPN API)
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode != 'code') }}
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: node scripts/quick-update-predictions.mjs
 
       - name: Validate fresh predictions before enrichment
