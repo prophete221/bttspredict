@@ -799,12 +799,12 @@ input, select, textarea { border-color: var(--fi-line-strong) !important; backgr
 
 
 /* Gold is restricted to the navigation reference; VIP page content stays graphite/teal. */
-.bottomnav-shell .bottomnav-tab--vip { color: #F2D28C !important; }
+.bottomnav-shell .bottomnav-tab--vip { color: #B7B8F3 !important; }
 .bottomnav-shell .bottomnav-tab--vip::before { border-color: rgba(155, 157, 235, .4) !important; background: rgba(155, 157, 235, .08) !important; box-shadow: none !important; }
 .bottomnav-shell .bottomnav-tab--vip::after { display: none !important; }
 .bottomnav-shell .bottomnav-tab--vip > span:first-child { background: #9B9DEB !important; box-shadow: none !important; }
 .bottomnav-shell .bottomnav-tab--vip > div,
-.bottomnav-shell .bottomnav-tab--vip > span:last-child { color: #F2D28C !important; filter: none !important; text-shadow: none !important; }
+.bottomnav-shell .bottomnav-tab--vip > span:last-child { color: inherit !important; filter: none !important; text-shadow: none !important; }
 .bottomnav-shell .bottomnav-tab--vip:focus-visible { box-shadow: inset 0 0 0 2px #9B9DEB !important; }
 
 

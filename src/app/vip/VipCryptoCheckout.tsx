@@ -4,9 +4,10 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import type { Locale } from '@/lib/i18n'
 import { EmailLogo, TelegramLogo, WhatsAppLogo } from './ChannelLogos'
+import { CryptoLogo, cryptoAssetLabel, type CryptoAsset } from './CryptoLogos'
 
 type Plan = 'gold' | 'diamond'
-type Asset = 'USDT_TRC20' | 'TRX' | 'BTC' | 'SOL' | 'DOGE'
+type Asset = CryptoAsset
 type Channel = 'telegram' | 'whatsapp' | 'email'
 type Order = {
   id: string; receiptToken: string; plan: Plan; asset: Asset; network: string; amount: string
@@ -67,12 +68,12 @@ const COPY: Record<Locale, Record<string, string>> = {
   },
 }
 
-const ASSETS: { id: Asset; label: keyof typeof COPY.fr; icon: string; color: string }[] = [
-  { id: 'USDT_TRC20', label: 'usdt', icon: 'tether', color: '26A17B' },
-  { id: 'TRX', label: 'trx', icon: 'tron', color: 'EF0027' },
-  { id: 'BTC', label: 'btc', icon: 'bitcoin', color: 'F7931A' },
-  { id: 'SOL', label: 'sol', icon: 'solana', color: '9945FF' },
-  { id: 'DOGE', label: 'doge', icon: 'dogecoin', color: 'C2A633' },
+const ASSETS: { id: Asset; label: keyof typeof COPY.fr }[] = [
+  { id: 'USDT_TRC20', label: 'usdt' },
+  { id: 'TRX', label: 'trx' },
+  { id: 'BTC', label: 'btc' },
+  { id: 'SOL', label: 'sol' },
+  { id: 'DOGE', label: 'doge' },
 ]
 
 
@@ -83,8 +84,9 @@ function ContactMark({ channel }: { channel: Channel }) {
     : <WhatsAppLogo className="vip-contact-mark" />
 }
 function CryptoMark({ asset }: { asset: Asset }) {
-  const symbols: Record<Asset, string> = { USDT_TRC20: '₮', TRX: 'TRX', BTC: '₿', SOL: '◎', DOGE: 'Ð' }
-  return <span className={`vip-crypto-mark vip-crypto-mark--${asset.toLowerCase()}`} aria-hidden="true">{symbols[asset]}</span>
+  // Logos officiels vectoriels (composant partagé avec les boutons d'achat) :
+  // aucun caractère Unicode ou initiale en substitut.
+  return <CryptoLogo asset={asset} size={24} className="vip-crypto-logo" title={cryptoAssetLabel(asset)} />
 }
 
 /** Réponse JSON défensive : une page d'erreur non-JSON (edge, proxy) ne doit
@@ -262,7 +264,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <p><strong>{t.reference} :</strong> <code>{order.id}</code></p>
             <p><strong>{t.price} :</strong> {order.plan === 'gold' ? 'VIP Gold — $10' : 'VIP Diamond+ — $30'}</p>
             <p><strong>{t.network} :</strong> {order.network}</p>
-            <p><strong>{t.amount} :</strong> <code>{order.amount} {order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}</code></p>
+            <p><strong>{t.amount} :</strong> <span className="vip-crypto-amount"><CryptoLogo asset={order.asset} size={16} className="vip-crypto-logo" /><code>{order.amount} {order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}</code></span></p>
             <p><strong>{t.wallet} :</strong></p>
             <div className="vip-crypto-address"><code>{order.walletAddress}</code><button type="button" onClick={copyAddress}>{copied ? t.copied : t.copy}</button></div>
             <p className="vip-crypto-warning">{t.warning}</p>

@@ -26,9 +26,12 @@ describe('responsive bottom navigation', () => {
   it('keeps exactly the four mandated destinations with distinct icons', () => {
     const ids = [...component.matchAll(/id: '(home|predictions|history|vip)',/g)].map(m => m[1])
     expect(ids).toEqual(['home', 'predictions', 'history', 'vip'])
-    for (const icon of ['IconHome', 'IconBall', 'IconHistory', 'IconCrown']) {
+    for (const icon of ['IconHome', 'IconBall', 'IconHistory', 'IconVip']) {
       expect(component).toContain(`icon: <${icon} />`)
     }
+    // L'onglet VIP porte l'emblème exclusif BTTSPredict, pas une couronne générique.
+    expect(component).toContain('VipEmblem')
+    expect(component).not.toContain('IconCrown')
   })
 
   it('omits global navigation from Arabic promo pages and keeps shared tabs LTR', () => {

@@ -904,3 +904,48 @@ summary:focus-visible {
 [dir="rtl"] .pcv2__more svg { transform: scaleX(-1); }
 [dir="rtl"] .pcv2__details-chevron { transform: scaleX(-1); }
 [dir="rtl"] .pcv2__details[open] .pcv2__details-chevron { transform: rotate(180deg) scaleX(-1); }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   13. Emblème VIP exclusif BTTSPredict — bascule outline ⇄ premium
+       (V facetté + éclat, cf. src/components/bttsbet/VipEmblem.tsx)
+   ──────────────────────────────────────────────────────────────────────────── */
+.vip-emblem { display: inline-block; flex: none; }
+.vip-emblem__premium { display: none; }
+/* !important : le composant embarque un style inline display:none par défaut
+   (sécurité hors art-2026.css) — seule une bascule !important peut l'emporter. */
+.vip-emblem[data-active="true"] .vip-emblem__premium,
+.is-active .vip-emblem .vip-emblem__premium,
+.bottomnav-tab.is-active .vip-emblem .vip-emblem__premium,
+.fi-topbar__vip .vip-emblem .vip-emblem__premium,
+.fi-nav-link[aria-current="page"] .vip-emblem .vip-emblem__premium { display: block !important; }
+.vip-emblem[data-active="true"] .vip-emblem__outline,
+.is-active .vip-emblem .vip-emblem__outline,
+.bottomnav-tab.is-active .vip-emblem .vip-emblem__outline,
+.fi-topbar__vip .vip-emblem .vip-emblem__outline,
+.fi-nav-link[aria-current="page"] .vip-emblem .vip-emblem__outline { display: none !important; }
+/* Onglet VIP mobile : la couleur suit l'emblème — lavande premium, jamais d'or.
+   Spécificité renforcée (.bottomnav-shell 0-3-0 / 0-4-0) : elle doit battre
+   refonte-2026.css (.bottomnav-shell .bottomnav-tab → var(--text-tertiary)),
+   football-intelligence.css (#91a8ae, #8DE7E0) et identity-2026.css
+   (body … .is-active → var(--id-volt)), toutes en !important. */
+.bottomnav-shell .bottomnav-tab--vip { color: #B7B8F3 !important; }
+.bottomnav-shell .bottomnav-tab--vip.is-active { color: #C8C9F7 !important; }
+.bottomnav-shell .bottomnav-tab--vip > span:last-child { color: inherit !important; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   14. Méta de carte : la source fraîche se tronque proprement (ellipsis par
+       segment) au lieu de chevaucher le lien « Ouvrir l'analyse » à 320 px.
+   ──────────────────────────────────────────────────────────────────────────── */
+.pcv2__meta { flex-wrap: wrap; row-gap: 2px; }
+.pcv2__fresh {
+  flex: 1 1 auto;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: normal;
+}
+.pcv2__fresh > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

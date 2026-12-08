@@ -11351,7 +11351,7 @@ body { background-color: #0a111a !important; color: #f1efe8; }
 }
 .bottomnav-shell .bottomnav-tab:last-child { border-inline-end: 0; }
 .bottomnav-shell .bottomnav-tab--home,
-.bottomnav-shell .bottomnav-tab--vip { color: #F2D28C !important; }
+.bottomnav-shell .bottomnav-tab--vip { color: #B7B8F3 !important; }
 .bottomnav-shell .bottomnav-tab--predictions { color: #F4F6F8 !important; }
 .bottomnav-shell .bottomnav-tab > div { color: inherit !important; filter: none !important; }
 .bottomnav-shell .bottomnav-tab > div svg { width: 28px; height: 28px; }
@@ -11374,7 +11374,7 @@ body { background-color: #0a111a !important; color: #f1efe8; }
 }
 .bottomnav-shell .bottomnav-tab--vip::after { display: none !important; }
 .bottomnav-shell .bottomnav-tab:focus-visible {
-  outline: 2px solid #F2D28C !important;
+  outline: 2px solid #9B9DEB !important;
   outline-offset: -3px;
 }
 

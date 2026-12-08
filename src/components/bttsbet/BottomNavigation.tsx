@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { localizedPath, translationsFor } from '@/lib/i18n'
 import { useLanguage } from './LanguageSwitcher'
+import VipEmblem from './VipEmblem'
 
 type TabId = 'home' | 'predictions' | 'history' | 'vip'
 
@@ -57,13 +58,10 @@ function IconBall() {
   )
 }
 
-function IconCrown() {
-  return (
-    <NavIcon>
-      <path d="M3.5 8.5 6.5 17h11l3-8.5-4.4 2.2L12 5l-4.1 5.7z" />
-      <path d="M6.5 20.5h11" />
-    </NavIcon>
-  )
+function IconVip() {
+  // Emblème VIP exclusif BTTSPredict (V facetté + éclat), pas une couronne
+  // générique : deux rendus pilotés par .is-active (outline → premium).
+  return <VipEmblem size={22} />
 }
 
 function IconHistory() {
@@ -102,7 +100,7 @@ const TABS: Tab[] = [
     id: 'vip',
     label: 'VIP',
     href: '/vip',
-    icon: <IconCrown />,
+    icon: <IconVip />,
     matchPath: (p) => p.startsWith('/vip'),
   },
 ]
