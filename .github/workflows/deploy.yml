@@ -494,7 +494,7 @@ jobs:
           git add public/predictions.json public/win-history.json public/history-exclusions.json public/transfers.json public/vip-combos.json public/predictions-archive/ 2>/dev/null || git add public/predictions.json public/win-history.json public/transfers.json public/vip-combos.json public/predictions-archive/
           if [ -f public/team-context.json ]; then git add public/team-context.json; fi
           if [ -d public/team-media ]; then git add public/team-media/; fi
-          git diff --staged --quiet || git commit -m "chore: auto-update data"
+          git diff --staged --quiet || git commit -m "chore: auto-update data [skip ci]"
           git push || echo "No changes"
 
       - name: Generate local deployment manifest

@@ -74,6 +74,23 @@ interface Prediction {
   confidence?: number
 }
 
+interface ExtraMarketPick {
+  selection: string
+  line?: number | null
+  probability: number
+  confidence?: string
+  reason?: string
+  sample_size?: number
+}
+
+interface ExtendedMarketAnalysis {
+  team_goals?: { home?: Record<string, ExtraMarketPick>; away?: Record<string, ExtraMarketPick> }
+  corners?: { home?: ExtraMarketPick; away?: ExtraMarketPick; total?: ExtraMarketPick }
+  cards?: { home?: ExtraMarketPick; away?: ExtraMarketPick; total?: ExtraMarketPick }
+  possible_scorers?: Array<{ name: string; team: string; goals_recent: number; probability: number; confidence?: string; reason?: string; lineup_confirmed?: boolean }>
+  exact_score?: { score: string; probability: number; confidence?: string; reason?: string; sample_size?: number }
+}
+
 interface MatchData {
   match: string
   league: string
@@ -100,6 +117,7 @@ interface MatchData {
   formAway?: { goalsFor?: number; goalsAgainst?: number; count?: number; last5String?: string; bttsRate?: number; over25Rate?: number }
   aiReasons?: string[]
   aiReasonsEn?: string[]
+  aiExtendedMarkets?: ExtendedMarketAnalysis
 }
 
 interface FixtureData {
@@ -130,6 +148,9 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
     const existing = matchMap.get(key)
     if (existing) {
       existing.predictions = mergeGeminiMarketPicks(existing.predictions as GeminiPrediction[], preds)
+      if (!existing.aiExtendedMarkets && isGeminiResponse && p.ai_extended_markets && typeof p.ai_extended_markets === 'object') {
+        existing.aiExtendedMarkets = p.ai_extended_markets as ExtendedMarketAnalysis
+      }
       continue
     }
     const matchLabel = String(p.match || `${p.home || ''} vs ${p.away || ''}`).trim()
@@ -148,6 +169,9 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
       formAway: p.formAway && typeof p.formAway === 'object' ? p.formAway as MatchData['formAway'] : undefined,
       aiReasons: Array.isArray(p.ai_reasons) ? p.ai_reasons.filter((value): value is string => typeof value === 'string') : undefined,
       aiReasonsEn: Array.isArray(p.ai_reasons_en) ? p.ai_reasons_en.filter((value): value is string => typeof value === 'string') : undefined,
+      aiExtendedMarkets: isGeminiResponse && p.ai_extended_markets && typeof p.ai_extended_markets === 'object'
+        ? p.ai_extended_markets as ExtendedMarketAnalysis
+        : undefined,
       aiKeyFact: isGeminiResponse ? projectGeminiKeyFact(p, 'fr') : undefined,
       aiAnalysis: isGeminiResponse ? p.ai_analysis as string | undefined : undefined,
       aiFormSummary: isGeminiResponse ? p.ai_form_summary as string | undefined : undefined,
@@ -272,15 +296,107 @@ function TeamLogo({ src, name, size = 48 }: { src?: string; name: string; size?:
 }
 
 // ─── PredictionCard ──────────────────────────────────────────────────────
-function getIndicativeScore(match: MatchData): string | null {
-  const home = match.formHome
-  const away = match.formAway
-  if (!home || !away || (home.count ?? 0) < 3 || (away.count ?? 0) < 3) return null
-  const values = [home.goalsFor, home.goalsAgainst, away.goalsFor, away.goalsAgainst]
-  if (values.some(value => typeof value !== 'number' || !Number.isFinite(value) || value < 0)) return null
-  const homeExpected = ((home.goalsFor! / home.count!) + (away.goalsAgainst! / away.count!)) / 2
-  const awayExpected = ((away.goalsFor! / away.count!) + (home.goalsAgainst! / home.count!)) / 2
-  return `${Math.max(0, Math.min(5, Math.round(homeExpected)))}–${Math.max(0, Math.min(5, Math.round(awayExpected)))}`
+function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarketAnalysis; home: string; away: string; lang: Locale }) {
+  const labels = lang === 'en'
+    ? { title: 'Additional markets', goals: 'Team goals', corners: 'Corners', cards: 'Cards', total: 'Match total', scorer: 'Possible scorer', score: 'Indicative score', unavailable: 'Not published: reliable source data is unavailable for this market', over: 'Over', under: 'Under', goalsRecent: 'recent goals', lineup: 'Starting status not confirmed', estimate: 'Indicative estimate, not a guaranteed exact score', tracking: 'Additional markets are Gemini estimates and are not yet settled separately in the verified public history.', missing: 'Not published: insufficient recent source statistics', noScorer: 'No scorer published: recent individual goal data is insufficient', noScore: 'No score estimate published: recent goal samples are insufficient' }
+    : lang === 'ar'
+      ? { title: 'أسواق إضافية', goals: 'أهداف الفريق', corners: 'الركنيات', cards: 'البطاقات', total: 'إجمالي المباراة', scorer: 'الهداف المحتمل', score: 'النتيجة التقديرية', unavailable: 'لم يُنشر: لا تتوفر بيانات موثوقة كافية لهذا السوق', over: 'أكثر من', under: 'أقل من', goalsRecent: 'أهداف حديثة', lineup: 'لم يتم تأكيد التشكيلة الأساسية', estimate: 'تقدير استرشادي وليس نتيجة مضمونة', tracking: 'الأسواق الإضافية تقديرات من Gemini ولم تُدرج بعد في سجل النتائج العامة الموثقة بشكل مستقل.', missing: 'لم يُنشر: إحصاءات المباريات الأخيرة غير كافية', noScorer: 'لم يُنشر هداف محتمل: بيانات الأهداف الفردية غير كافية', noScore: 'لم تُنشر نتيجة تقديرية: عينة الأهداف الأخيرة غير كافية' }
+      : { title: 'Marchés complémentaires', goals: 'Buts par équipe', corners: 'Corners', cards: 'Cartons', total: 'Total du match', scorer: 'Buteur possible', score: 'Score indicatif', unavailable: 'Non publié : données fiables insuffisantes pour ce marché', over: 'Plus de', under: 'Moins de', goalsRecent: 'buts récents', lineup: 'Titularisation non confirmée', estimate: 'Projection indicative, pas un score exact garanti', tracking: 'Les marchés complémentaires sont des estimations Gemini et ne sont pas encore vérifiés séparément dans l’historique public.', missing: 'Non publié : statistiques récentes insuffisantes', noScorer: 'Aucun buteur publié : données individuelles récentes insuffisantes', noScore: 'Aucun score publié : échantillon de buts récents insuffisant' }
+
+  const rows: Array<{ key: string; label: string; pick: ExtraMarketPick }> = []
+  for (const entry of [['home', home], ['away', away]] as const) {
+    const side = entry[0]
+    const team = entry[1]
+    const picks = data?.team_goals?.[side]
+    if (!picks) continue
+    for (const [key, pick] of Object.entries(picks)) {
+      if (pick && typeof pick.probability === 'number') rows.push({
+        key: 'goals-' + side + '-' + key,
+        label: labels.goals + ' · ' + team + ' · ' + String(pick.line ?? key.replace('over_', '').replace('_', '.')),
+        pick,
+      })
+    }
+  }
+  for (const market of ['corners', 'cards'] as const) {
+    const picks = data?.[market]
+    const marketLabel = market === 'corners' ? labels.corners : labels.cards
+    for (const side of ['home', 'away', 'total'] as const) {
+      const pick = picks?.[side]
+      if (pick && typeof pick.probability === 'number') {
+        const teamLabel = side === 'home' ? home : side === 'away' ? away : labels.total
+        rows.push({ key: market + '-' + side, label: marketLabel + ' · ' + teamLabel, pick })
+      }
+    }
+  }
+
+  const scorers = (data?.possible_scorers || []).filter(player => player?.name && player?.team)
+  const exact = data?.exact_score
+  const hasAny = rows.length > 0 || scorers.length > 0 || Boolean(exact?.score)
+
+  return (
+    <section className="mt-3 rounded-xl border border-white/10 bg-[#0B1420] p-3 sm:p-4" aria-label={labels.title}>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h4 className="text-[11px] font-black uppercase tracking-[0.16em] text-[#D7B875]">{labels.title}</h4>
+        <span className="text-[10px] text-[#8192A6]">GEMINI · STATS</span>
+      </div>
+      {exact?.score && (
+        <div className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-[#D7B875]/25 bg-[#D7B875]/[0.06] p-3">
+          <div>
+            <p className="text-xs font-bold text-[#E9D3A5]">{labels.score}</p>
+            <p className="mt-1 text-[10px] leading-4 text-[#91A2B5]">{exact.reason || labels.estimate}</p>
+          </div>
+          <div className="text-right">
+            <strong className="text-2xl font-black tabular-nums text-[#F2D49A]">{exact.score}</strong>
+            <p className="text-[10px] text-[#AAB7C6]">{Math.round(exact.probability * 100)}%</p>
+          </div>
+        </div>
+      )}
+      {rows.length > 0 && (
+        <div className="grid gap-2 sm:grid-cols-2">
+          {rows.map(row => (
+            <div key={row.key} className="rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
+              <p className="text-[10px] font-semibold text-[#93A4B7]">{row.label}</p>
+              <div className="mt-1 flex items-center justify-between gap-2">
+                <strong className="text-sm text-[#F1F5F9]">
+                  {row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}
+                </strong>
+                <span className="text-xs font-bold tabular-nums text-[#D7B875]">{Math.round(row.pick.probability * 100)}%</span>
+              </div>
+              {row.pick.reason && <p className="mt-1 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
+              {typeof row.pick.sample_size === 'number' && <p className="mt-1 text-[9px] text-[#65768A]">n={row.pick.sample_size}</p>}
+            </div>
+          ))}
+        </div>
+      )}
+      {scorers.length > 0 && (
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {scorers.map(player => (
+            <div key={player.team + '-' + player.name} className="rounded-lg border border-[#2F7DFF]/20 bg-[#2F7DFF]/[0.05] p-3">
+              <p className="text-[10px] font-semibold text-[#93A4B7]">{labels.scorer} · {player.team}</p>
+              <div className="mt-1 flex items-center justify-between gap-2">
+                <strong className="text-sm text-white">{player.name}</strong>
+                <span className="text-xs font-bold text-[#9FC3FF]">{Math.round(player.probability * 100)}%</span>
+              </div>
+              <p className="mt-1 text-[10px] text-[#8192A6]">{player.goals_recent} {labels.goalsRecent}</p>
+              {player.reason && <p className="mt-1 text-[10px] leading-4 text-[#8192A6]">{player.reason}</p>}
+              {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[#D7B875]">{labels.lineup}</p>}
+            </div>
+          ))}
+        </div>
+      )}
+      {!hasAny && <p className="text-[11px] leading-5 text-[#8192A6]">{labels.unavailable}</p>}
+      {hasAny && (
+        <div className="mt-3 space-y-1 text-[9px] leading-4 text-[#65768A]">
+          {!data?.corners && <p>{labels.corners}: {labels.missing}</p>}
+          {!data?.cards && <p>{labels.cards}: {labels.missing}</p>}
+          {!scorers.length && <p>{labels.noScorer}</p>}
+          {!exact?.score && <p>{labels.noScore}</p>}
+        </div>
+      )}
+      {exact?.score && <p className="mt-2 text-[9px] leading-4 text-[#65768A]">{labels.estimate}</p>}
+      <p className="mt-3 border-t border-white/[0.06] pt-2 text-[9px] leading-4 text-[#65768A]">{labels.tracking}</p>
+    </section>
+  )
 }
 
 function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
@@ -414,15 +530,8 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
             </p>
           )}
         </div>
-        {editorial && getIndicativeScore(match) && (
-          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#C9A45C]/30 bg-[#C9A45C]/[0.07] px-4 py-3">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D7B875]">{lang === 'en' ? 'Indicative score projection' : lang === 'ar' ? 'توقع استرشادي للنتيجة' : 'Projection indicative du score'}</p>
-              <p className="mt-1 text-[11px] text-cendre">{lang === 'en' ? 'Based on recent goals for and against' : lang === 'ar' ? 'استناداً إلى الأهداف المسجلة والمستقبلة مؤخراً' : 'Basée sur les buts marqués et encaissés récemment'}</p>
-            </div>
-            <strong className="text-2xl font-black tabular-nums text-[#F2D49A]">{getIndicativeScore(match)}</strong>
-          </div>
-        )}
+        <ExtendedMarketPanel data={match.aiExtendedMarkets} home={home} away={away} lang={lang} />
+
         <VipMarketTeaser locale={lang} />
         {/* Expandable analysis section */}
         <AnimatePresence>
@@ -702,7 +811,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         ) : (
           <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
             {filteredMatches.map((m, i) => (
-              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} initialExpanded={presentation === 'editorial'} editorial={presentation === 'editorial'} />
+              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} initialExpanded editorial={presentation === 'editorial'} />
             ))}
           </div>
         )}

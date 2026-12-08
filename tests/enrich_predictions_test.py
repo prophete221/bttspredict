@@ -392,6 +392,7 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
             saved = json.loads(predictions_file.read_text(encoding="utf-8"))
             self.assertEqual(saved["free"][0]["ai_source"], "gemini-stats-v1")
             self.assertEqual(saved["free"][0]["ai_model"], "gemini-3.5-flash-lite")
+            self.assertEqual(saved["free"][0]["ai_prompt_version"], "gemini-market-expansion-v2")
             self.assertEqual(saved["free"][0]["ai_response_status"], "pick")
             self.assertFalse(saved["free"][0]["ai_abstain"])
             self.assertEqual(len(saved["free"][0]["predictions"]), 1)
@@ -494,8 +495,8 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
         for key in FORBIDDEN_OVERWRITE:
             self.assertEqual(match[key], before[key], key)
 
-    def test_probability_is_clamped_into_allowed_band(self):
-        """La probabilité fournie par Gemini est bornée à [PROBA_MIN, PROBA_MAX]."""
+    def test_probability_outside_allowed_band_is_rejected_without_clipping(self):
+        """Une valeur hors politique est refusée, jamais silencieusement ramenée dans la plage."""
         match = {
             "home": "Home FC", "away": "Away FC", "matchCountHome": 6, "matchCountAway": 5,
             "bttsProb": 0.6, "over25Prob": 0.7,
@@ -504,17 +505,19 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
             "id": 0,
             "market": "BTTS",
             "selection": "Yes",
-            "probability": 0.85,  # > PROBA_MAX → clampe
+            "probability": 0.85,
             "confidence": "high",
             "analysis_fr": "Analyse.",
             "analysis_en": "Analysis.",
         }
         self.assertTrue(enrich.apply_analysis(match, item))
-        self.assertFalse(match["ai_abstain"])
-        self.assertEqual(match["bttsProb"], enrich.PROBA_MAX)
-        self.assertEqual(match["proba"], enrich.PROBA_MAX)
-        self.assertTrue(enrich.PROBA_MIN <= match["proba"] <= enrich.PROBA_MAX)
-        self.assertEqual(match["confidence"], int(round(enrich.PROBA_MAX * 100)))
+        self.assertTrue(match["ai_abstain"])
+        self.assertEqual(match["ai_response_status"], "rejected")
+        self.assertNotIn("bttsProb", match)
+        self.assertNotIn("predictions", match)
+        self.assertIsNone(enrich.clamp_proba(0.85))
+        self.assertEqual(enrich.clamp_proba(enrich.PROBA_MAX), enrich.PROBA_MAX)
+        self.assertEqual(enrich.clamp_proba(enrich.PROBA_MIN), enrich.PROBA_MIN)
 
     def test_no_local_decision_or_fallback_functions_exist(self):
         self.assertFalse(hasattr(enrich, "local_decision"))
@@ -597,6 +600,125 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
                 {"BTTS", "Over 2.5"},
             )
 
+    def test_batch_carries_one_extended_analysis_to_both_core_market_decisions(self):
+        extended = {"team_goals": {"home": {"over_1_5": {"selection": "Over"}}}}
+        response = {
+            "id": 0,
+            "decisions": [
+                {"market": "BTTS", "selection": "Yes", "probability": 0.60},
+                {"market": "OVER_25", "selection": "No", "probability": 0.60},
+            ],
+            "extended_markets": extended,
+        }
+        with patch.object(enrich, "_call_gemini_chunk", return_value=[response]):
+            decisions = enrich.call_gemini_batch(object(), [{"home": "Home FC", "away": "Away FC"}])
+        self.assertEqual([item["market"] for item in decisions], ["BTTS", "OVER_25"])
+        self.assertEqual(decisions[0]["extended_markets"], extended)
+        self.assertEqual(decisions[1]["extended_markets"], extended)
+
+    def test_extended_markets_require_matching_source_evidence(self):
+        match = {
+            "home": "Home FC",
+            "away": "Away FC",
+            "matchCountHome": 5,
+            "matchCountAway": 5,
+            "formHome": {
+                "count": 5, "cornersSample": 5, "cornersForAvg": 5.2,
+                "cardsSample": 5, "cardsForAvg": 2.4,
+                "playerScorers": [{"id": "h9", "name": "Home Striker", "goals": 3, "matchesWithGoal": 2}],
+            },
+            "formAway": {
+                "count": 5, "cornersSample": 5, "cornersForAvg": 4.1,
+                "cardsSample": 5, "cardsForAvg": 1.8,
+                "playerScorers": [{"id": "a9", "name": "Away Striker", "goals": 2, "matchesWithGoal": 2}],
+            },
+        }
+        raw = {
+            "team_goals": {
+                "home": {"over_1_5": {"selection": "Over", "line": 1.5, "probability": 0.64, "confidence": "medium", "reason": "Moyenne offensive récente", "sample_size": 5}},
+                "away": {"over_0_5": {"selection": "Under", "line": 0.5, "probability": 0.55, "confidence": "low", "reason": "Fréquence récente de buts faible", "sample_size": 5}},
+            },
+            "corners": {
+                "home": {"selection": "Over", "line": 4.5, "probability": 0.61, "confidence": "medium", "reason": "Moyenne de corners observée", "sample_size": 5},
+                "away": {"selection": "Under", "line": 4.5, "probability": 0.57, "confidence": "low", "reason": "Moyenne de corners observée", "sample_size": 5},
+                "total": {"selection": "Over", "line": 8.5, "probability": 0.59, "confidence": "low", "reason": "Somme des moyennes observées", "sample_size": 5},
+            },
+            "cards": {
+                "home": {"selection": "Over", "line": 1.5, "probability": 0.60, "confidence": "medium", "reason": "Moyenne de cartons observée", "sample_size": 5},
+                "away": {"selection": "Under", "line": 1.5, "probability": 0.56, "confidence": "low", "reason": "Moyenne de cartons observée", "sample_size": 5},
+                "total": {"selection": "Over", "line": 3.5, "probability": 0.62, "confidence": "medium", "reason": "Somme des moyennes observées", "sample_size": 5},
+            },
+            "possible_scorers": [
+                {"name": "Home Striker", "team": "Home FC", "probability": 0.58, "confidence": "medium", "reason": "Trois buts récents observés"},
+                {"name": "Invented Player", "team": "Away FC", "probability": 0.70, "confidence": "high", "reason": "Nom non fourni"},
+            ],
+            "exact_score": {"score": "2-1", "probability": 0.42, "confidence": "low", "reason": "Projection indicative basée sur les buts récents"},
+        }
+
+        clean = enrich.sanitize_extended_markets(match, raw)
+        self.assertIn("team_goals", clean)
+        self.assertIn("corners", clean)
+        self.assertIn("cards", clean)
+        self.assertEqual(clean["possible_scorers"][0]["name"], "Home Striker")
+        self.assertFalse(clean["possible_scorers"][0]["lineup_confirmed"])
+        self.assertEqual(len(clean["possible_scorers"]), 1)
+        self.assertEqual(clean["exact_score"]["score"], "2-1")
+        self.assertEqual(clean["corners"]["home"]["sample_size"], 5)
+
+    def test_no_selection_probability_uses_the_complement_of_the_empirical_rate(self):
+        base = {
+            "home": "Home FC", "away": "Away FC",
+            "matchCountHome": 5, "matchCountAway": 5, "empiricalBttsRate": 0.40,
+        }
+        yes = dict(base)
+        self.assertTrue(enrich.apply_analysis(yes, {
+            "id": 0, "market": "BTTS", "selection": "No", "probability": 0.60,
+            "analysis_fr": "Le taux observé soutient le non.", "analysis_en": "Observed rate supports no.",
+        }))
+        self.assertFalse(yes["ai_abstain"])
+        self.assertEqual(yes["prediction"], "Non")
+        self.assertEqual(yes["proba"], 0.60)
+
+        mismatch = dict(base)
+        self.assertTrue(enrich.apply_analysis(mismatch, {
+            "id": 0, "market": "BTTS", "selection": "No", "probability": 0.77,
+            "analysis_fr": "Probabilité trop éloignée.", "analysis_en": "Probability too far from evidence.",
+        }))
+        self.assertTrue(mismatch["ai_abstain"])
+        self.assertEqual(mismatch["ai_response_status"], "rejected")
+
+    def test_extended_markets_are_withheld_when_the_matching_stats_are_missing(self):
+        match = {
+            "home": "Home FC", "away": "Away FC",
+            "formHome": {"count": 5, "cornersSample": 0, "cardsSample": 0, "playerScorers": []},
+            "formAway": {"count": 5, "cornersSample": 0, "cardsSample": 0, "playerScorers": []},
+        }
+        raw = {
+            "corners": {"total": {"selection": "Over", "line": 9.5, "probability": 0.70, "reason": "unsupported"}},
+            "cards": {"total": {"selection": "Over", "line": 3.5, "probability": 0.70, "reason": "unsupported"}},
+            "possible_scorers": [{"name": "Famous Player", "team": "Home FC", "probability": 0.70, "reason": "not in data"}],
+            "exact_score": {"score": "2-1", "probability": 0.60, "reason": "unsupported"},
+        }
+        self.assertIsNone(enrich.sanitize_extended_markets(match, raw))
+
+    def test_apply_analysis_keeps_validated_extended_markets_separate_from_core_pick(self):
+        match = {
+            "home": "Home FC", "away": "Away FC",
+            "matchCountHome": 5, "matchCountAway": 5, "empiricalBttsRate": 0.64,
+            "formHome": {"count": 5, "cornersSample": 4, "cornersForAvg": 5.0, "cardsSample": 4, "cardsForAvg": 2.0, "playerScorers": []},
+            "formAway": {"count": 5, "cornersSample": 4, "cornersForAvg": 4.0, "cardsSample": 4, "cardsForAvg": 2.0, "playerScorers": []},
+        }
+        item = {
+            "id": 0, "market": "BTTS", "selection": "Yes", "probability": 0.64,
+            "extended_markets": {
+                "corners": {"total": {"selection": "Over", "line": 9.5, "probability": 0.60, "reason": "Corners observés", "sample_size": 4}},
+            },
+        }
+        self.assertTrue(enrich.apply_analysis(match, item))
+        self.assertFalse(match["ai_abstain"])
+        self.assertEqual(match["ai_extended_markets"]["corners"]["total"]["line"], 9.5)
+        self.assertNotIn("ai_exact_score", match)
+
     def test_prompt_bounds_gemini_decision_fields(self):
         prompt = enrich.build_batch_prompt([{"home": "A", "away": "B", "bttsProb": 0.6, "over25Prob": 0.5}])
         # aucun champ de prédiction interdit demandé à Gemini
@@ -608,6 +730,12 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
         self.assertIn(str(enrich.PROBA_MAX), prompt)
         # garde-fous anti-hallucination et abstention présents
         self.assertIn("N'invente AUCUNE stat", prompt)
+        self.assertIn("team_goals", prompt)
+        self.assertIn("corners", prompt)
+        self.assertIn("cards", prompt)
+        self.assertIn("possible_scorers", prompt)
+        self.assertIn("exact_score", prompt)
+        self.assertIn("player_scorers", prompt)
         self.assertIn("ABSTAIN", prompt)
         self.assertNotIn('"BOTH"', prompt)
         self.assertIn("Réponds UNIQUEMENT un tableau JSON valide", prompt)
@@ -615,7 +743,8 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
         self.assertIsNone(enrich.clamp_proba(0.99))
         self.assertIsNone(enrich.clamp_proba(0.30))
         self.assertIsNone(enrich.clamp_proba(None))
-        self.assertEqual(enrich.clamp_proba(0.85), enrich.PROBA_MAX)
+        self.assertIsNone(enrich.clamp_proba(0.85))
+        self.assertEqual(enrich.clamp_proba(enrich.PROBA_MAX), enrich.PROBA_MAX)
         self.assertEqual(enrich.clamp_proba(0.62), 0.62)
 
 

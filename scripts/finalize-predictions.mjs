@@ -11,7 +11,23 @@ import { sufficientRecordedEvidence } from './public-predictions.mjs'
 // première version archivée du match — publiée AVANT l'existence de ces champs —
 // et l'historique « Dernière minute » resterait à jamais vide sur le site.
 const RESULT_FIELDS = ['status', 'finalScore', 'verifiedAt', 'isWon', 'verifiedSource', 'verificationSource', 'last5Home', 'last5Away']
+const SUPPLEMENTAL_ANALYSIS_FIELDS = [
+  'ai_source', 'ai_model', 'ai_extended_markets', 'ai_prompt_version',
+  'ai_analysis', 'ai_analysis_en', 'ai_key_fact', 'ai_key_fact_en',
+  'ai_form_summary', 'ai_form_summary_en', 'ai_absences', 'ai_absences_en',
+  'ai_odds_insight', 'ai_odds_insight_en', 'ai_reasons', 'ai_reasons_en',
+]
 const GEMINI_MODEL = 'gemini-3.5-flash-lite'
+
+function mergeSupplementalAnalysis(target, source) {
+  if (!target || !source || typeof source.ai_prompt_version !== 'string') return target
+  if (!source.ai_prompt_version.startsWith('gemini-market-expansion-')) return target
+  for (const field of SUPPLEMENTAL_ANALYSIS_FIELDS) {
+    if (Object.hasOwn(source, field)) target[field] = structuredClone(source[field])
+    else if (field !== 'ai_prompt_version') delete target[field]
+  }
+  return target
+}
 
 function canonicalMarket(value) {
   const key = String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -136,7 +152,7 @@ function freezeCurrentRows(rows, firstPublications, updates) {
     // old pick. Preserve a proven prior pick only when the new run has no response.
     if (isGeminiAbstention(row) || isGeminiRejectedDecision(row)) return structuredClone(row)
     if (!hasGeminiPick(row)) {
-      const preserved = structuredClone(first)
+      const preserved = mergeSupplementalAnalysis(structuredClone(first), row)
       const allowed = updates.get(key)
       if (allowed) {
         for (const field of RESULT_FIELDS) {
@@ -163,7 +179,7 @@ function freezeCurrentRows(rows, firstPublications, updates) {
       }
       return refreshed
     }
-    const frozen = structuredClone(first)
+    const frozen = mergeSupplementalAnalysis(structuredClone(first), row)
     const allowed = updates.get(key)
     if (allowed) {
       for (const field of RESULT_FIELDS) {
@@ -187,10 +203,12 @@ function mergePublishedSection(previous, incoming, updates = new Map()) {
     if (!key || !positions.has(key)) {
       result.push(structuredClone(item))
       if (key) positions.set(key, result.length - 1)
+    } else {
+      mergeSupplementalAnalysis(result[positions.get(key)], item)
     }
   }
 
-  // Keep published prediction fields; verification results alone may change.
+  // Core published picks stay immutable; versioned Gemini narratives and extra markets may refresh.
   for (const [key, fields] of updates) {
     const index = positions.get(key)
     if (index === undefined) continue

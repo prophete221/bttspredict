@@ -27,13 +27,20 @@ export function sufficientRecordedEvidence(row) {
     Number.isFinite(row.matchCountAway) && row.matchCountAway >= 4
 }
 
-function stripLocalOnlyMetricFields(value) {
-  if (Array.isArray(value)) return value.map(stripLocalOnlyMetricFields)
+function stripLocalOnlyMetricFields(value, preserveGeminiNarrative = false) {
+  if (Array.isArray(value)) return value.map(child => stripLocalOnlyMetricFields(child, preserveGeminiNarrative))
   if (!value || typeof value !== 'object') return value
+  const trustedGeminiNarrative = preserveGeminiNarrative || (
+    typeof value.ai_prompt_version === 'string'
+    && value.ai_prompt_version.startsWith('gemini-market-expansion-')
+    && value.ai_source === 'gemini-stats-v1'
+    && value.ai_model === 'gemini-3.5-flash-lite'
+  )
   const safe = {}
   for (const [key, child] of Object.entries(value)) {
-    if (LOCAL_ONLY_METRIC_FIELDS.has(key)) continue
-    safe[key] = stripLocalOnlyMetricFields(child)
+    const isGeminiNarrative = key === 'ai_analysis' || key === 'ai_analysis_en'
+    if (LOCAL_ONLY_METRIC_FIELDS.has(key) && !(trustedGeminiNarrative && isGeminiNarrative)) continue
+    safe[key] = stripLocalOnlyMetricFields(child, trustedGeminiNarrative)
   }
   return safe
 }

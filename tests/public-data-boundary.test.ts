@@ -105,6 +105,34 @@ describe('frontière publique des données VIP', () => {
     expect(getGeminiPicks(serialized)).toHaveLength(1)
   })
 
+  it('publie les analyses narratives et marchés supplémentaires uniquement pour le prompt Gemini versionné', () => {
+    const row = {
+      ...free,
+      ai_source: 'gemini-stats-v1',
+      ai_model: 'gemini-3.5-flash-lite',
+      ai_prompt_version: 'gemini-market-expansion-v2',
+      ai_analysis: 'Analyse française validée par Gemini.',
+      ai_analysis_en: 'Gemini validated English analysis.',
+      ai_extended_markets: {
+        corners: { home: { selection: 'Over', line: 4.5, probability: 0.61, sample_size: 3 } },
+      },
+      predictions: [{
+        type: 'BTTS', prediction: 'Oui', proba: 0.62, modelEngine: 'gemini-3.5-flash-lite',
+        ai_analysis: 'Nested Gemini analysis.',
+        ai_analysis_en: 'Nested Gemini English analysis.',
+      }],
+    }
+    const serialized = publicPredictionPayload({ free: [row] }, { retireLegacyAiNumbers: true }).free[0]
+    expect(serialized.ai_analysis).toBe('Analyse française validée par Gemini.')
+    expect(serialized.ai_analysis_en).toBe('Gemini validated English analysis.')
+    expect(serialized.ai_extended_markets).toEqual(row.ai_extended_markets)
+    expect(serialized.ai_prompt_version).toBe('gemini-market-expansion-v2')
+    expect(serialized.predictions[0].ai_analysis).toBe('Nested Gemini analysis.')
+    expect(serialized.predictions[0].ai_analysis_en).toBe('Nested Gemini English analysis.')
+    expect(serialized).not.toHaveProperty('ai_confidence')
+    expect(serialized).not.toHaveProperty('ai_risks')
+  })
+
   it('retire entièrement les fixtures et choix VIP de tous les niveaux exportés', () => {
     const fixture = { id: 'fixture', home: 'Club A', away: 'Club B', league: 'League 2', date: '2026-11-10', time: '19:00' }
     const privateFixture = { ...fixture, id: 'private-fixture', home: 'Private club', vip: true }

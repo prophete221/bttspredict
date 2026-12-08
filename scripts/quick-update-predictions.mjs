@@ -209,6 +209,145 @@ async function fetchStandings(slug) {
 
 // ─── Cache en mémoire pour les stats d'équipe (évite les requêtes dupliquées) ───
 const teamStatsCache = new Map()
+const eventSummaryCache = new Map()
+
+function normalizedStatName(value) {
+  return String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
+function statNumber(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) return value
+  const parsed = Number.parseFloat(String(value ?? '').replace(',', '.'))
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+export function extractTeamSummaryStats(summary, teamId) {
+  const blocks = [summary?.boxscore?.teams, summary?.boxscore?.teamStats, summary?.teamStats, summary?.teams]
+    .filter(Array.isArray).flat()
+  const team = blocks.find(row => {
+    const id = row?.team?.id ?? row?.teamId ?? row?.id
+    return id !== undefined && String(id) === String(teamId)
+  })
+  if (!team) return null
+  const rawStats = team.statistics ?? team.stats ?? []
+  const stats = Array.isArray(rawStats) ? rawStats : Object.entries(rawStats || {}).map(([name, value]) => ({ name, value }))
+  const read = aliases => {
+    for (const item of stats) {
+      const key = normalizedStatName(item?.name ?? item?.displayName ?? item?.abbreviation ?? item?.label ?? item?.id)
+      if (!aliases.some(alias => key === alias || key.includes(alias))) continue
+      const rawValue = item?.value?.displayValue ?? item?.value?.value ?? item?.value ?? item?.displayValue ?? item?.display_value
+      const value = statNumber(rawValue)
+      if (value !== null) return value
+    }
+    return null
+  }
+  const corners = read(['woncorners', 'cornerkicks', 'corners'])
+  const yellowCards = read(['yellowcards'])
+  const redCards = read(['redcards'])
+  return { corners, yellowCards, redCards, cards: yellowCards !== null && redCards !== null ? yellowCards + redCards : null }
+}
+
+export function extractGoalScorers(summary, targetTeamId) {
+  const found = new Map()
+  const roots = [summary?.keyEvents, summary?.key_events, summary?.commentary, summary?.events].find(value => Array.isArray(value) && value.length > 0) || []
+  const visited = new Set()
+  const walk = (node, depth = 0) => {
+    if (!node || typeof node !== 'object' || depth > 8 || visited.has(node)) return
+    visited.add(node)
+    if (Array.isArray(node)) {
+      for (const child of node) walk(child, depth + 1)
+      return
+    }
+    const typeValue = node.type?.text ?? node.type?.name ?? node.type?.displayName ?? node.type ??
+      node.eventType?.text ?? node.eventType?.name ?? node.displayName ?? node.shortText ?? node.text ?? ''
+    const isGoal = /\bgoal\b|\bbut\b|scored/i.test(String(typeValue))
+    const eventTeamId = node.team?.id ?? node.competitor?.id ?? node.teamId ?? node.athlete?.team?.id ?? node.player?.team?.id
+    if (isGoal && eventTeamId !== undefined && String(eventTeamId) === String(targetTeamId)) {
+      const candidates = [node.athlete, node.player, ...(Array.isArray(node.participants) ? node.participants : [])]
+      for (const candidate of candidates) {
+        const person = candidate?.athlete ?? candidate?.player ?? candidate
+        const name = person?.displayName ?? person?.fullName ?? person?.name
+        const personTeamId = person?.team?.id ?? person?.teamId ?? eventTeamId
+        if (typeof name === 'string' && name.trim() && String(personTeamId) === String(targetTeamId)) {
+          const id = String(person.id ?? name.trim())
+          const previous = found.get(id) || { id, name: name.trim(), goals: 0 }
+          previous.goals += 1
+          found.set(id, previous)
+        }
+      }
+    }
+    for (const [key, value] of Object.entries(node)) {
+      if (key !== 'links' && key !== 'statistics') walk(value, depth + 1)
+    }
+  }
+  for (const root of roots) walk(root)
+  return [...found.values()]
+}
+
+async function fetchHistoricalMatchSummary(slug, eventId) {
+  if (!eventId || !/^\\d+$/.test(String(eventId))) return null
+  const cacheKey = String(slug) + ':' + String(eventId)
+  if (eventSummaryCache.has(cacheKey)) return eventSummaryCache.get(cacheKey)
+  let summary = null
+  try {
+    const url = 'https://site.api.espn.com/apis/site/v2/sports/soccer/' + slug + '/summary?event=' + encodeURIComponent(eventId)
+    const response = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BTTSPredict/1.0)' },
+      signal: AbortSignal.timeout(7000),
+    })
+    if (response.ok) summary = await response.json()
+  } catch {
+    summary = null
+  }
+  eventSummaryCache.set(cacheKey, summary)
+  return summary
+}
+
+async function enrichRecentTeamEvidence(slug, teamId, recent) {
+  return Promise.all(recent.slice(0, 3).map(async match => {
+    const summary = await fetchHistoricalMatchSummary(slug, match.eventId)
+    if (!summary) return { ...match, corners: null, yellowCards: null, redCards: null, cards: null, goalScorers: [] }
+    return {
+      ...match,
+      ...(extractTeamSummaryStats(summary, teamId) || { corners: null, yellowCards: null, redCards: null, cards: null }),
+      goalScorers: extractGoalScorers(summary, teamId),
+    }
+  }))
+}
+
+async function attachHistoricalMarketEvidence(slug, teamId, stats) {
+  if (!stats?.available || !Array.isArray(stats.recent) || !stats.form || stats.marketEvidenceFetched) return stats
+  const details = await enrichRecentTeamEvidence(slug, teamId, stats.recent.slice(0, 3))
+  const byEvent = new Map(details.map(row => [String(row.eventId), row]))
+  const recent = stats.recent.map(row => byEvent.get(String(row.eventId)) || row)
+  const sample = recent.slice(0, 3)
+  const cornerRows = sample.filter(row => typeof row.corners === 'number' && Number.isFinite(row.corners))
+  const cardRows = sample.filter(row => typeof row.cards === 'number' && Number.isFinite(row.cards))
+  const yellowRows = sample.filter(row => typeof row.yellowCards === 'number' && Number.isFinite(row.yellowCards))
+  const redRows = sample.filter(row => typeof row.redCards === 'number' && Number.isFinite(row.redCards))
+  const scorerMap = new Map()
+  for (const row of sample) {
+    for (const scorer of row.goalScorers || []) {
+      const previous = scorerMap.get(scorer.id) || { id: scorer.id, name: scorer.name, goals: 0, matchesWithGoal: 0 }
+      previous.goals += scorer.goals
+      previous.matchesWithGoal += 1
+      scorerMap.set(scorer.id, previous)
+    }
+  }
+  stats.recent = recent
+  Object.assign(stats.form, {
+    cornersForAvg: cornerRows.length ? +(cornerRows.reduce((sum, row) => sum + row.corners, 0) / cornerRows.length).toFixed(2) : null,
+    cornersSample: cornerRows.length,
+    cardsForAvg: cardRows.length ? +(cardRows.reduce((sum, row) => sum + row.cards, 0) / cardRows.length).toFixed(2) : null,
+    cardsSample: cardRows.length,
+    yellowCardsForAvg: yellowRows.length ? +(yellowRows.reduce((sum, row) => sum + row.yellowCards, 0) / yellowRows.length).toFixed(2) : null,
+    redCardsForAvg: redRows.length ? +(redRows.reduce((sum, row) => sum + row.redCards, 0) / redRows.length).toFixed(2) : null,
+    playerScorers: [...scorerMap.values()].sort((a, b) => b.goals - a.goals).slice(0, 3),
+  })
+  stats.marketEvidenceFetched = true
+  return stats
+}
+
 
 // ─── Résolution domestique pour les coupes internationales ───
 // Un match de coupe (uefa.champions) oppose des équipes dont les vraies données
@@ -228,10 +367,9 @@ const teamSlugResolution = new Map() // teamId → slug domestique résolu
 
 // ─── Poisson functions (conservées — mathématiquement correctes) ───
 /** Moyenne des taux empiriques valides (0–1). Remplace l’ancien moteur Poisson. */
-function empiricalRate(...rates) {
-  const vals = rates.filter((r) => typeof r === 'number' && Number.isFinite(r) && r >= 0 && r <= 1)
-  if (!vals.length) return null
-  return vals.reduce((a, b) => a + b, 0) / vals.length
+export function empiricalRate(...rates) {
+  if (!rates.length || rates.some(r => typeof r !== 'number' || !Number.isFinite(r) || r < 0 || r > 1)) return null
+  return rates.reduce((a, b) => a + b, 0) / rates.length
 }
 
 // ─── Fetch real team stats from ESPN schedule API (un slug donné) ───
@@ -280,6 +418,7 @@ async function fetchTeamStatsFromSlug(slug, teamId) {
 
         finishedMatches.push({
           date: (ev.date || '').slice(0, 10),
+          eventId: String(ev.id || comp.id || ''),
           opponent: oppName,
           isHome,
           goalsFor: parseInt(myScore, 10),
@@ -344,6 +483,19 @@ async function fetchTeamStatsFromSlug(slug, teamId) {
         cleanSheets: cleanSheets5,
         failedToScore: failedToScore5,
         count: last5.length,
+        cornersForAvg: cornerRows.length ? +(cornerRows.reduce((sum, row) => sum + row.corners, 0) / cornerRows.length).toFixed(2) : null,
+        cornersSample: cornerRows.length,
+        cardsForAvg: cardRows.length ? +(cardRows.reduce((sum, row) => sum + row.cards, 0) / cardRows.length).toFixed(2) : null,
+        cardsSample: cardRows.length,
+        yellowCardsForAvg: yellowRows.length ? +(yellowRows.reduce((sum, row) => sum + row.yellowCards, 0) / yellowRows.length).toFixed(2) : null,
+        redCardsForAvg: redRows.length ? +(redRows.reduce((sum, row) => sum + row.redCards, 0) / redRows.length).toFixed(2) : null,
+        cornersForAvg: null,
+        cornersSample: 0,
+        cardsForAvg: null,
+        cardsSample: 0,
+        yellowCardsForAvg: null,
+        redCardsForAvg: null,
+        playerScorers: [],
       }
 
       const result = {
@@ -392,12 +544,12 @@ async function fetchTeamStats(slug, teamId, teamName) {
   }
 
   const primary = await trySlug(slug)
-  if (hasSufficientTeamStats(primary)) return primary
+  if (hasSufficientTeamStats(primary)) return attachHistoricalMarketEvidence(slug, teamId, primary)
 
   const resolved = teamSlugResolution.get(String(teamId))
   if (resolved && resolved !== slug) {
     const viaResolved = await trySlug(resolved)
-    if (hasSufficientTeamStats(viaResolved)) return viaResolved
+    if (hasSufficientTeamStats(viaResolved)) return attachHistoricalMarketEvidence(resolved, teamId, viaResolved)
   }
 
   for (const s of DOMESTIC_SLUGS) {
@@ -406,7 +558,7 @@ async function fetchTeamStats(slug, teamId, teamName) {
     if (hasSufficientTeamStats(viaDomestic)) {
       teamSlugResolution.set(String(teamId), s)
       console.log(`[v91] ${teamName || teamId}: stats via ${s} (ligue du match ${slug} insuffisante — résolution domestique)`)
-      return viaDomestic
+      return attachHistoricalMarketEvidence(s, teamId, viaDomestic)
     }
   }
 
@@ -671,62 +823,34 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
     const avgAwayFor = awayStats.awayAvgScored != null ? awayStats.awayAvgScored : awayStats.avgScored
     const avgAwayAg = awayStats.awayAvgConceded != null ? awayStats.awayAvgConceded : awayStats.avgConceded
 
-    if (bttsProbRaw == null) {
-      // Proxy faible : part des matchs où chaque côté marque en moyenne > 0.9 buts
-      const ph = (avgHomeFor != null && avgHomeFor >= 0.9) ? 0.62 : 0.45
-      const pa = (avgAwayFor != null && avgAwayFor >= 0.9) ? 0.62 : 0.45
-      bttsProbRaw = (ph + pa) / 2
-    }
-    if (over25ProbRaw == null) {
-      const tot = (Number(avgHomeFor) || 1) + (Number(avgAwayFor) || 1)
-      over25ProbRaw = tot >= 2.7 ? 0.58 : tot >= 2.2 ? 0.5 : 0.42
-    }
-
+    // Aucun proxy arbitraire : un marché sans taux observé reste inconnu.
+    // Les moyennes de buts restent des descriptifs, jamais des probabilités.
     const goalsHome = +(Number(avgHomeFor) || 0).toFixed(2)
     const goalsAway = +(Number(avgAwayFor) || 0).toFixed(2)
     const goalsTotal = +(goalsHome + goalsAway).toFixed(2)
 
-    // Compat champs historiques (UI) : plus présentés comme xG/λ Poisson
+    // Compatibilité des anciens champs xg* : ces valeurs sont des moyennes de buts
+    // observées, PAS des expected goals fournisseur ni des lambdas Poisson.
     const xgHome = goalsHome
     const xgAway = goalsAway
     const xgTotal = goalsTotal
 
-    // ═══ Ne publier que si au moins un marché a un signal raisonnable ═══
-    const maxProb = Math.max(bttsProbRaw, over25ProbRaw)
-    if (maxProb < 0.40) {
+    const observedRates = [bttsProbRaw, over25ProbRaw].filter(value => typeof value === 'number' && Number.isFinite(value))
+    const maxProb = observedRates.length ? Math.max(...observedRates) : null
+    if (maxProb === null || maxProb < 0.40) {
       rejected++
-      rejectionReasons.push(`REJETE: ${m.home} vs ${m.away} - signaux empiriques trop faibles BTTS ${(bttsProbRaw*100).toFixed(1)}% Over ${(over25ProbRaw*100).toFixed(1)}%`)
+      rejectionReasons.push(\`ABSTENTION: \${m.home} vs \${m.away} - aucun taux empirique exploitable ou signal inférieur à 40% (BTTS \${bttsProbRaw === null ? 'indisponible' : (bttsProbRaw*100).toFixed(1)+'%'}; Over 2.5 \${over25ProbRaw === null ? 'indisponible' : (over25ProbRaw*100).toFixed(1)+'%'})\`)
       continue
     }
 
-        // ═══ RELIABILITY SCORE — basé sur données réelles, pas de randomisation ═══
-    // xg score: higher xG total → higher score
-    let xgScore = 0
-    if (xgTotal >= 3.2) xgScore = 95
-    else if (xgTotal >= 2.8) xgScore = 85
-    else if (xgTotal >= 2.4) xgScore = 75
-    else if (xgTotal >= 2.0) xgScore = 60
-    else xgScore = 45
-
-    // data quality score: based on real data availability
-    let qualityScore = 0
+    // Ce score mesure uniquement la couverture/qualité des données.
+    // Il ne mesure ni la probabilité de gagner un pari ni la confiance Gemini.
+    let qualityScore = 40
     if (dataQuality === 'HIGH') qualityScore = 100
     else if (dataQuality === 'MEDIUM') qualityScore = 70
-    else qualityScore = 40
-
-    // BTTS probability score
-    const bttsScore = Math.min(100, bttsProbRaw * 100 * 1.25)
-
-    // No H2H score — h2h_available is false by default (no synthetic H2H)
-    const h2hScore = 50 // neutral — no H2H data available
-
-    // Reliability = weighted by data quality
-    const reliability = +(
-      (bttsScore * 0.35) +
-      (xgScore * 0.25) +
-      (qualityScore * 0.30) +
-      (h2hScore * 0.10)
-    ).toFixed(2)
+    const minTeamSample = Math.min(homeStats.matchCount || 0, awayStats.matchCount || 0)
+    const sampleScore = Math.min(100, (minTeamSample / 8) * 100)
+    const reliability = +((qualityScore * 0.60) + (sampleScore * 0.40)).toFixed(2)
 
     // ─── Forme réelle des deux équipes (5 derniers matchs ESPN) ───
     const formHome = homeStats.available && homeStats.form ? homeStats.form : null
@@ -744,7 +868,9 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
     const oddsBit = m.odds?.provider
       ? ` Cotes ${m.odds.provider} — 1: ${m.odds.home ?? '—'} / N: ${m.odds.draw ?? '—'} / 2: ${m.odds.away ?? '—'}${m.odds.over25 ? ` · Over 2.5: ${m.odds.over25}` : ''}.`
       : ''
-    const analysis = `${formBits.join(' · ')}.${rankBits.length ? ` Classement : ${rankBits.join(', ')}.` : ''} Stats empiriques (forme récente) : buts moy. ${xgTotal}, BTTS ${(bttsProbRaw*100).toFixed(1)}%, Over 2.5 ${(over25ProbRaw*100).toFixed(1)}%. Affinage AI ensuite.${oddsBit} Fiabilité ${reliability}%.`
+    const bttsRateLabel = bttsProbRaw === null ? 'BTTS indisponible' : \`BTTS \${(bttsProbRaw*100).toFixed(1)}%\`
+    const overRateLabel = over25ProbRaw === null ? 'Over 2.5 indisponible' : \`Over 2.5 \${(over25ProbRaw*100).toFixed(1)}%\`
+    const analysis = \`\${formBits.join(' · ')}.\${rankBits.length ? \` Classement : \${rankBits.join(', ')}.\` : ''} Moyennes de buts observées : \${xgTotal}. \${bttsRateLabel}; \${overRateLabel}. Affinage AI ensuite.\${oddsBit} Couverture des données \${reliability}%.\`
     const matchId = genMatchId(m.home, m.away, m.date)
 
     // Fixture/data candidate only: no selection is created before Gemini responds.
@@ -783,8 +909,8 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
       analysis: analysis,
       // Observed recent-form rates provided to Gemini; these are not picks.
       analysisData: {
-        empiricalBttsRate: +bttsProbRaw.toFixed(4),
-        empiricalOver25Rate: +over25ProbRaw.toFixed(4),
+        empiricalBttsRate: bttsProbRaw === null ? null : +bttsProbRaw.toFixed(4),
+        empiricalOver25Rate: over25ProbRaw === null ? null : +over25ProbRaw.toFixed(4),
         homeLambda: xgHome,
         awayLambda: xgAway,
         xgTotal: xgTotal,
@@ -814,8 +940,8 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
       } : {}),
       standingsHome: m.standingsHome || null,
       standingsAway: m.standingsAway || null,
-      empiricalBttsRate: +bttsProbRaw.toFixed(4),
-      empiricalOver25Rate: +over25ProbRaw.toFixed(4),
+      empiricalBttsRate: bttsProbRaw === null ? null : +bttsProbRaw.toFixed(4),
+      empiricalOver25Rate: over25ProbRaw === null ? null : +over25ProbRaw.toFixed(4),
       homeLambda: xgHome,
       awayLambda: xgAway,
       statsOnly: true,

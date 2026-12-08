@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-BTTSPredict — Analyse AI des pronostics (stats → Gemini → décision)
-===================================================================
+BTTSPredict — Analyse Gemini des marchés principaux et complémentaires
+==========================================================================
 
-Remplace l'ancien rôle « texte cosmétique autour du Poisson ».
+Flux versionné : gemini-market-expansion-v2.
 
-Flux :
-  1. Lit les matchs et statistiques observées par quick-update-predictions.mjs.
-  2. Retire immédiatement tout pick préexistant et écrit un état sûr « ABSTAIN ».
-  3. Envoie à Gemini uniquement les données empiriques (pas de λ Poisson).
-  4. Publie un pick seulement si Gemini fournit une décision utilisable.
-      Sinon, le match et ses données restent, sans sélection ni source inventée.
+1. Lit les calendriers, scores récents et statistiques observées par quick-update-predictions.mjs.
+2. Retire les anciens picks avant l'appel et part d'un état sûr « ABSTAIN ».
+3. Envoie à Gemini les faits observés, sans modèle Poisson local ni chiffres de remplacement.
+4. Demande BTTS et Over 2,5, plus les buts par équipe, corners, cartons, buteurs possibles et score indicatif lorsque les sources le permettent.
+5. Valide chaque marché contre son échantillon et ses données sources; toute donnée manquante entraîne une abstention.
+6. Les deux marchés principaux restent les seuls marchés actuellement réglés dans win-history.json.
 
 Variable : GEMINI_API_KEY
 Sans clé, erreur fournisseur, JSON invalide ou abstention : aucun pick local.
@@ -32,6 +32,7 @@ from pathlib import Path
 # Identifiant stable du catalogue Gemini. Aucun alias « latest » et aucun modèle
 # de secours : un 404 est un nom de modèle invalide, un 503 une surcharge, un 429 un quota.
 MODEL_NAME = "gemini-3.5-flash-lite"
+PROMPT_VERSION = "gemini-market-expansion-v2"
 MODELS_TO_TRY = [MODEL_NAME]
 PREDICTIONS_FILE = Path(__file__).parent.parent / "public" / "predictions.json"
 MAX_RETRIES = 3  # 4 essais au total (1 + 3 retries) pour 503 persistants
@@ -86,11 +87,19 @@ def fmt_form(form):
         "goals_against": form.get("goalsAgainst"),
         "btts_rate": form.get("bttsRate"),
         "over25_rate": form.get("over25Rate"),
+        "sample_size": form.get("count"),
+        "corners_avg": form.get("cornersForAvg"),
+        "corners_sample": form.get("cornersSample", 0),
+        "cards_avg": form.get("cardsForAvg"),
+        "cards_sample": form.get("cardsSample", 0),
+        "yellow_cards_avg": form.get("yellowCardsForAvg"),
+        "red_cards_avg": form.get("redCardsForAvg"),
+        "player_scorers": form.get("playerScorers") or [],
     }
 
 
 def build_match_payload(m: dict, idx: int) -> dict:
-    """Paquet stats strict — aucune proba Poisson."""
+    """Paquet de faits observés. Aucun taux ou marché ne doit être inventé."""
     form_home = fmt_form(m.get("formHome") or (m.get("analysis") or {}).get("homeForm"))
     form_away = fmt_form(m.get("formAway") or (m.get("analysis") or {}).get("awayForm"))
     odds = m.get("odds") or {}
@@ -106,8 +115,10 @@ def build_match_payload(m: dict, idx: int) -> dict:
         "data_quality": m.get("dataQuality"),
         "form_home": form_home,
         "form_away": form_away,
-        "goals_avg_home": m.get("xgHome") or m.get("homeLambda"),
-        "goals_avg_away": m.get("xgAway") or m.get("awayLambda"),
+        "recent_scores_home": m.get("last5Home") or [],
+        "recent_scores_away": m.get("last5Away") or [],
+        "goals_avg_home": m.get("xgHome") if m.get("xgHome") is not None else m.get("homeLambda"),
+        "goals_avg_away": m.get("xgAway") if m.get("xgAway") is not None else m.get("awayLambda"),
         "empirical_btts": m.get("empiricalBttsRate", m.get("bttsProb")),
         "empirical_over25": m.get("empiricalOver25Rate", m.get("over25Prob")),
         "formBTTS": m.get("formBTTS"),
@@ -119,95 +130,94 @@ def build_match_payload(m: dict, idx: int) -> dict:
             "draw": odds.get("draw"),
             "away": odds.get("away"),
             "over25": odds.get("over25"),
-        }
-        if odds
-        else None,
+        } if odds else None,
     }
 
 
 def build_batch_prompt(matches: list, id_offset: int = 0) -> str:
     payload = [build_match_payload(m, id_offset + i) for i, m in enumerate(matches)]
-    return f"""Tu es analyste football pour BTTSPredict.
-Tu reçois UNIQUEMENT des statistiques observées (forme, taux BTTS/Over empiriques, buts moyens, cotes éventuelles).
-Il n'y a PAS de modèle Poisson. Tu dois analyser ces stats et produire un pronostic honnête.
+    return f"""Tu es analyste football de BTTSPredict. Tu dois produire une analyse de marché fondée sur les faits fournis.
+Les données proviennent des calendriers et résumés ESPN. Les champs absents sont INCONNUS : ne les remplace jamais par une moyenne inventée.
+Il n'y a pas de modèle Poisson ni de xG fournisseur dans ce paquet. Les moyennes de buts sont des buts observés, pas des expected goals.
 
-# MATCHS
+# MATCHS ET DONNÉES
 {json.dumps(payload, ensure_ascii=False, indent=2)}
 
-# TÂCHE
-Pour CHAQUE match, évalue séparément et indépendamment les DEUX marchés :
-A) BTTS (les deux équipes marquent)
-B) OVER_25 (plus de 2,5 buts au total)
+# MARCHÉS PRINCIPAUX — DEUX DÉCISIONS INDÉPENDANTES
+Pour les deux marchés principaux, la probabilité doit être comprise entre {PROBA_MIN} et {PROBA_MAX}.
+Pour chaque match, évalue :
+A) BTTS : les deux équipes marquent
+B) OVER_25 : au moins 3 buts au total
+Chaque marché peut être pick ou ABSTAIN indépendamment.
+"probability" est toujours la probabilité du choix retenu : pour "No", compare à 1 - taux empirique ; pour "Yes", compare au taux empirique. La validation serveur rejette tout écart supérieur à 0.15 ou toute donnée empirique absente.
 
-Retourne un objet par match avec "id" et "decisions", un tableau contenant exactement deux objets : un pour BTTS et un pour OVER_25.
-Chaque décision contient :
-- market: "BTTS" ou "OVER_25"
-- selection: "Yes" | "No" | null (null si ABSTAIN)
-- probability: nombre entre {PROBA_MIN} et {PROBA_MAX}, ou null si ABSTAIN
-- confidence: "low" | "medium" | "high"
-- primary_reasons: 2 à 4 raisons appuyées UNIQUEMENT sur les stats fournies
-- risks: 1 à 2 risques
-- key_fact: fait clé ≤ 20 mots tiré des données
-- analysis_fr: 3 à 5 phrases pro en français
-- analysis_en: traduction anglaise fidèle
-- form_summary_fr / form_summary_en: forme des deux équipes
+# ANALYSE COMPLÉMENTAIRE — À PRODUIRE SEULEMENT SI LES DONNÉES LE PERMETTENT
+Dans chaque objet match, ajoute un objet "extended_markets" commun aux deux décisions :
+1. "team_goals": pour chaque équipe, évalue Over/Under 0.5, 1.5 et 2.5 buts. Utilise la forme offensive de cette équipe ET les buts encaissés par l'adversaire. Les lignes doivent être des nombres (0.5, 1.5, 2.5). Si l'échantillon d'une équipe est inférieur à {MIN_SAMPLE}, renvoie null pour ses marchés.
+2. "corners": un choix pour l'équipe domicile, l'équipe extérieure et le total du match. N'utilise ces marchés que si corners_avg et corners_sample sont présents pour les deux équipes et que chaque échantillon est >= 3. Les lignes possibles sont 2.5, 3.5, 4.5 par équipe et 8.5, 9.5, 10.5 au total. Ne transforme jamais les buts ou la possession en corners.
+3. "cards": un choix pour l'équipe domicile, l'équipe extérieure et le total. N'utilise ces marchés que si cards_avg et cards_sample sont présents pour les deux équipes et que chaque échantillon est >= 3. Les lignes possibles sont 0.5, 1.5, 2.5 par équipe et 2.5, 3.5, 4.5 au total. Les valeurs fournies sont cartons jaunes + rouges, pas des points de pénalité.
+4. "possible_scorers": au maximum un buteur par équipe, choisi EXCLUSIVEMENT parmi form_home.player_scorers et form_away.player_scorers. Le candidat doit avoir marqué au moins 2 buts observés dans les matchs récents listés. Si aucun joueur ne remplit cette condition, renvoie une liste vide. Ne propose jamais un joueur connu de mémoire, un titulaire supposé ou un joueur absent des données.
+5. "exact_score": un score indicatif (ex. "2-1") uniquement si les deux équipes ont au moins {MIN_SAMPLE} matchs récents. Ce n'est pas un marché garanti : indique une probabilité prudente et une raison liée aux moyennes de buts observées. Sinon null.
 
-# RÈGLES STRICTES
-1. N'invente AUCUNE stat, blessure, composition, H2H ou source absente du JSON.
-2. Évalue BTTS et OVER_25 indépendamment. Un bon signal sur un marché ne justifie jamais l'autre.
-3. Un marché peut être ABSTAIN tandis que l'autre est un pick valide. N'abstiens pas automatiquement sur les deux.
-4. Si sample_home ou sample_away < {MIN_SAMPLE}, abstiens-toi pour le marché concerné.
-5. Si les données empiriques d'un marché sont absentes ou contradictoires, ABSTAIN pour ce marché.
-6. Préfère ABSTAIN plutôt qu'un Oui/Non faible ou non étayé.
-7. Chaque probabilité doit être cohérente avec les données empiriques propres à son marché (±0.15 max sauf justification explicite).
-8. Ne réutilise jamais la probabilité BTTS pour OVER_25, ni inversement.
-9. Réponds UNIQUEMENT un tableau JSON valide. Un objet par match, avec deux décisions distinctes.
+Chaque prédiction complémentaire non nulle contient :
+- "selection": "Over" ou "Under" (pour un buteur, "Anytime scorer")
+- "line": nombre ou null
+- "probability": nombre entre 0.40 et 0.90
+- "confidence": "low", "medium" ou "high"
+- "reason": une phrase courte reposant sur les données fournies
+- "sample_size": taille de l'échantillon réellement disponible
 
-# FORMAT
+Pour les buteurs :
+- "name", "team", "goals_recent", "matches_with_goal", "probability", "confidence", "reason".
+Pour le score exact :
+- "score", "probability", "confidence", "reason".
+
+# FORMAT JSON STRICT
+Retourne un tableau JSON. Un objet par match avec "id", "decisions" (exactement deux décisions) et "extended_markets".
+Chaque décision contient market, selection, probability, confidence, primary_reasons (2 à 4), risks (1 à 2), key_fact, analysis_fr (3 à 5 phrases), analysis_en, form_summary_fr et form_summary_en.
+Si un marché principal est ABSTAIN, selection et probability sont null.
+Dans extended_markets, utilise null ou [] quand les données ne suffisent pas. N'invente jamais de lignes ou de chiffres.
+
+Exemple de structure :
 [
   {{
     "id": 0,
     "decisions": [
-      {{
-        "market": "BTTS",
-        "selection": "Yes",
-        "probability": 0.62,
-        "confidence": "medium",
-        "primary_reasons": ["...", "..."],
-        "risks": ["..."],
-        "key_fact": "...",
-        "analysis_fr": "...",
-        "analysis_en": "...",
-        "form_summary_fr": "...",
-        "form_summary_en": "..."
-      }},
-      {{
-        "market": "OVER_25",
-        "selection": "No",
-        "probability": 0.54,
-        "confidence": "medium",
-        "primary_reasons": ["...", "..."],
-        "risks": ["..."],
-        "key_fact": "...",
-        "analysis_fr": "...",
-        "analysis_en": "...",
-        "form_summary_fr": "...",
-        "form_summary_en": "..."
-      }}
-    ]
+      {{"market":"BTTS","selection":"Yes","probability":0.62,"confidence":"medium","primary_reasons":["..."],"risks":["..."],"key_fact":"...","analysis_fr":"...","analysis_en":"...","form_summary_fr":"...","form_summary_en":"..."}},
+      {{"market":"OVER_25","selection":"No","probability":0.54,"confidence":"medium","primary_reasons":["..."],"risks":["..."],"key_fact":"...","analysis_fr":"...","analysis_en":"...","form_summary_fr":"...","form_summary_en":"..."}}
+    ],
+    "extended_markets": {{
+      "team_goals": {{"home":{{"over_1_5":{{"selection":"Over","line":1.5,"probability":0.61,"confidence":"medium","reason":"...","sample_size":5}}}},"away":null}},
+      "corners": {{"home":null,"away":null,"total":null}},
+      "cards": {{"home":null,"away":null,"total":null}},
+      "possible_scorers": [],
+      "exact_score": null
+    }}
   }}
 ]
+
+# GARDE-FOUS
+- N'invente AUCUNE statistique : si un champ manque, ABSTAIN pour le marché concerné.
+- N'invente aucune blessure, composition, statistique, cote, H2H ou source absente.
+- Les taux empiriques sont des fréquences observées, pas des probabilités garanties.
+- N'assimile pas moyenne de buts à xG.
+- Les marchés complémentaires ne doivent jamais modifier ou justifier artificiellement BTTS/OVER_25.
+- N'invente pas de buteur, corners ou cartons si les données sont nulles, incomplètes ou issues d'un autre marché.
+- N'écris pas de pourcentage de confiance dans l'analyse si aucune probabilité calibrée n'est disponible.
+- Réponds UNIQUEMENT un tableau JSON valide, sans Markdown ni texte autour.
 """
 
 
+
 def clamp_proba(p) -> float | None:
+    """Reject out-of-policy probabilities; never silently clip model confidence."""
     try:
-        v = float(p)
+        value = float(p)
     except (TypeError, ValueError):
         return None
-    if v < 0.40 or v > 0.90:
+    if not PROBA_MIN <= value <= PROBA_MAX:
         return None
-    return max(PROBA_MIN, min(PROBA_MAX, round(v, 4)))
+    return round(value, 4)
 
 
 def selection_to_fr(sel) -> str | None:
@@ -237,6 +247,190 @@ def sample_ok(m: dict) -> bool:
     return sh >= MIN_SAMPLE and sa >= MIN_SAMPLE
 
 
+def _valid_extended_probability(value) -> float | None:
+    try:
+        probability = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not 0.40 <= probability <= 0.90:
+        return None
+    return round(probability, 4)
+
+
+def _clean_extended_pick(raw, allowed_selections, allowed_lines, sample_size):
+    if not isinstance(raw, dict):
+        return None
+    selection = str(raw.get("selection") or "").strip().title()
+    if selection not in allowed_selections:
+        return None
+    probability = _valid_extended_probability(raw.get("probability"))
+    if probability is None:
+        return None
+    line = raw.get("line")
+    if line is not None:
+        try:
+            line = float(line)
+        except (TypeError, ValueError):
+            return None
+        if allowed_lines is not None and line not in allowed_lines:
+            return None
+    elif allowed_lines is not None:
+        return None
+    reason = raw.get("reason")
+    if not isinstance(reason, str) or not reason.strip():
+        return None
+    confidence = str(raw.get("confidence") or "medium").lower()
+    if confidence not in ("low", "medium", "high"):
+        confidence = "medium"
+    return {
+        "selection": selection, "line": line, "probability": probability,
+        "confidence": confidence, "reason": reason.strip()[:220], "sample_size": int(sample_size),
+    }
+
+
+def sanitize_extended_markets(match: dict, raw) -> dict | None:
+    """Accept extra-market picks only when matching ESPN evidence exists."""
+    if not isinstance(raw, dict):
+        return None
+    home_form = match.get("formHome") if isinstance(match.get("formHome"), dict) else {}
+    away_form = match.get("formAway") if isinstance(match.get("formAway"), dict) else {}
+    result = {}
+
+    team_goals = raw.get("team_goals") if isinstance(raw.get("team_goals"), dict) else {}
+    clean_team_goals = {}
+    for side, form in (("home", home_form), ("away", away_form)):
+        try:
+            sample = int(form.get("count") or 0)
+        except (TypeError, ValueError):
+            sample = 0
+        opponent_form = away_form if side == "home" else home_form
+        if sample < MIN_SAMPLE or not isinstance(form.get("goalsFor"), (int, float)) or not isinstance(opponent_form.get("goalsAgainst"), (int, float)):
+            continue
+        side_raw = team_goals.get(side) if isinstance(team_goals.get(side), dict) else {}
+        clean_side = {}
+        for key, line in (("over_0_5", 0.5), ("over_1_5", 1.5), ("over_2_5", 2.5)):
+            pick = _clean_extended_pick(side_raw.get(key), {"Over", "Under"}, {line}, sample)
+            if pick:
+                clean_side[key] = pick
+        if clean_side:
+            clean_team_goals[side] = clean_side
+    if clean_team_goals:
+        result["team_goals"] = clean_team_goals
+
+    corners_raw = raw.get("corners") if isinstance(raw.get("corners"), dict) else {}
+    clean_corners = {}
+    for side, form in (("home", home_form), ("away", away_form)):
+        try:
+            sample = int(form.get("cornersSample") or 0)
+        except (TypeError, ValueError):
+            sample = 0
+        if sample < 3 or not isinstance(form.get("cornersForAvg"), (int, float)):
+            continue
+        pick = _clean_extended_pick(corners_raw.get(side), {"Over", "Under"}, {2.5, 3.5, 4.5}, sample)
+        if pick:
+            clean_corners[side] = pick
+    try:
+        total_corner_sample = min(int(home_form.get("cornersSample") or 0), int(away_form.get("cornersSample") or 0))
+    except (TypeError, ValueError):
+        total_corner_sample = 0
+    if total_corner_sample >= 3 and isinstance(home_form.get("cornersForAvg"), (int, float)) and isinstance(away_form.get("cornersForAvg"), (int, float)):
+        pick = _clean_extended_pick(corners_raw.get("total"), {"Over", "Under"}, {8.5, 9.5, 10.5}, total_corner_sample)
+        if pick:
+            clean_corners["total"] = pick
+    if clean_corners:
+        result["corners"] = clean_corners
+
+    cards_raw = raw.get("cards") if isinstance(raw.get("cards"), dict) else {}
+    clean_cards = {}
+    for side, form in (("home", home_form), ("away", away_form)):
+        try:
+            sample = int(form.get("cardsSample") or 0)
+        except (TypeError, ValueError):
+            sample = 0
+        if sample < 3 or not isinstance(form.get("cardsForAvg"), (int, float)):
+            continue
+        pick = _clean_extended_pick(cards_raw.get(side), {"Over", "Under"}, {0.5, 1.5, 2.5}, sample)
+        if pick:
+            clean_cards[side] = pick
+    try:
+        total_card_sample = min(int(home_form.get("cardsSample") or 0), int(away_form.get("cardsSample") or 0))
+    except (TypeError, ValueError):
+        total_card_sample = 0
+    if total_card_sample >= 3 and isinstance(home_form.get("cardsForAvg"), (int, float)) and isinstance(away_form.get("cardsForAvg"), (int, float)):
+        pick = _clean_extended_pick(cards_raw.get("total"), {"Over", "Under"}, {2.5, 3.5, 4.5}, total_card_sample)
+        if pick:
+            clean_cards["total"] = pick
+    if clean_cards:
+        result["cards"] = clean_cards
+
+    candidates = []
+    for form, team_name in ((home_form, match.get("home")), (away_form, match.get("away"))):
+        for player in form.get("playerScorers") or []:
+            if not isinstance(player, dict) or not isinstance(player.get("name"), str):
+                continue
+            try:
+                goals = int(player.get("goals") or 0)
+                appearances = int(player.get("matchesWithGoal") or 0)
+            except (TypeError, ValueError):
+                continue
+            if goals >= 2:
+                candidates.append((player["name"].strip(), str(team_name or ""), goals, appearances))
+    scorer_picks = raw.get("possible_scorers") if isinstance(raw.get("possible_scorers"), list) else []
+    clean_scorers = []
+    used_players = set()
+    for item in scorer_picks:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name") or "").strip()
+        team = str(item.get("team") or "").strip()
+        candidate = next((row for row in candidates if row[0].casefold() == name.casefold() and row[1].casefold() == team.casefold()), None)
+        if not candidate or name.casefold() in used_players:
+            continue
+        probability = _valid_extended_probability(item.get("probability"))
+        reason = item.get("reason")
+        if probability is None or not isinstance(reason, str) or not reason.strip():
+            continue
+        confidence = str(item.get("confidence") or "medium").lower()
+        if confidence not in ("low", "medium", "high"):
+            confidence = "medium"
+        clean_scorers.append({
+            "name": candidate[0], "team": candidate[1], "goals_recent": candidate[2],
+            "matches_with_goal": candidate[3], "lineup_confirmed": False, "selection": "Anytime scorer",
+            "probability": probability, "confidence": confidence, "reason": reason.strip()[:220],
+        })
+        used_players.add(name.casefold())
+        if len(clean_scorers) == 2:
+            break
+    if clean_scorers:
+        result["possible_scorers"] = clean_scorers
+
+    exact_raw = raw.get("exact_score")
+    try:
+        home_sample = int(home_form.get("count") or 0)
+        away_sample = int(away_form.get("count") or 0)
+    except (TypeError, ValueError):
+        home_sample = away_sample = 0
+    if (
+        isinstance(exact_raw, dict) and home_sample >= MIN_SAMPLE and away_sample >= MIN_SAMPLE
+        and isinstance(home_form.get("goalsFor"), (int, float))
+        and isinstance(away_form.get("goalsFor"), (int, float))
+        and isinstance(home_form.get("goalsAgainst"), (int, float))
+        and isinstance(away_form.get("goalsAgainst"), (int, float))
+    ):
+        score = str(exact_raw.get("score") or "").strip()
+        probability = _valid_extended_probability(exact_raw.get("probability"))
+        reason = exact_raw.get("reason")
+        if re.fullmatch(r"\d{1,2}-\d{1,2}", score) and probability is not None and isinstance(reason, str) and reason.strip():
+            confidence = str(exact_raw.get("confidence") or "medium").lower()
+            if confidence not in ("low", "medium", "high"):
+                confidence = "medium"
+            result["exact_score"] = {
+                "score": score, "probability": probability, "confidence": confidence,
+                "reason": reason.strip()[:220], "sample_size": min(home_sample, away_sample),
+            }
+    return result or None
+
+
 def mark_no_gemini_pick(match: dict) -> None:
     """Clear every current pick and mark an honest abstention before API calls."""
     if match.get("empiricalBttsRate") is None and match.get("bttsProb") is not None:
@@ -254,7 +448,7 @@ def mark_no_gemini_pick(match: dict) -> None:
         "exact_score_prob", "ai_btts_view", "ai_over25_view", "ai_btts_prob",
         "ai_over25_prob", "ai_winner", "ai_winner_prob", "winner", "winner_prob",
         "team_over15", "ai_team_over15", "double_chance", "ai_double_chance",
-        "ai_main_prediction", "ai_risk", "ai_odds_insight", "ai_absences", "ai_absences_en",
+        "ai_main_prediction", "ai_risk", "ai_odds_insight", "ai_absences", "ai_absences_en", "ai_extended_markets", "ai_prompt_version",
     )
     for field in pick_fields:
         match.pop(field, None)
@@ -268,6 +462,9 @@ def apply_analysis(match: dict, item: dict) -> bool:
         return False
 
     mark_no_gemini_pick(match)
+    extended_markets = sanitize_extended_markets(match, item.get("extended_markets"))
+    if extended_markets:
+        match["ai_extended_markets"] = extended_markets
 
     market = str(item.get("market") or "").strip().upper().replace("OVER25", "OVER_25")
     selection = selection_to_fr(item.get("selection"))
@@ -278,7 +475,22 @@ def apply_analysis(match: dict, item: dict) -> bool:
     if not explicit_abstention and not (valid_market and valid_selection):
         return False
     response_status = "abstain" if explicit_abstention else "pick"
-    if not explicit_abstention and (proba is None or not sample_ok(match)):
+    empirical_key = "empiricalBttsRate" if market == "BTTS" else "empiricalOver25Rate"
+    legacy_empirical_key = "bttsProb" if market == "BTTS" else "over25Prob"
+    empirical_rate = match.get(empirical_key)
+    if empirical_rate is None:
+        empirical_rate = match.get(legacy_empirical_key)
+    try:
+        empirical_rate = float(empirical_rate)
+    except (TypeError, ValueError):
+        empirical_rate = None
+    expected_selection_rate = None
+    if empirical_rate is not None and 0 <= empirical_rate <= 1:
+        expected_selection_rate = empirical_rate if selection == "Oui" else 1 - empirical_rate
+    if not explicit_abstention and (
+        proba is None or not sample_ok(match) or expected_selection_rate is None
+        or abs(proba - expected_selection_rate) > 0.15
+    ):
         response_status = "rejected"
 
     confidence = str(item.get("confidence") or "medium").lower()
@@ -310,6 +522,7 @@ def apply_analysis(match: dict, item: dict) -> bool:
     match["modelEngine"] = "gemini-stats-v1"
     match["ai_source"] = "gemini-stats-v1"
     match["ai_model"] = MODEL_NAME
+    match["ai_prompt_version"] = PROMPT_VERSION
     match["ai_response_status"] = response_status
     if response_status != "pick":
         match["ai_abstain"] = True
@@ -512,6 +725,29 @@ def _call_gemini_chunk(
                 time.sleep(delay)
                 continue
 
+            response_id = getattr(response, "response_id", None) or getattr(response, "responseId", None)
+            usage = getattr(response, "usage_metadata", None) or getattr(response, "usageMetadata", None)
+            sdk_http = getattr(response, "sdk_http_response", None) or getattr(response, "sdkHttpResponse", None)
+            headers = getattr(sdk_http, "headers", None)
+            server_timing = None
+            if headers is not None:
+                try:
+                    server_timing = headers.get("server-timing") or headers.get("Server-Timing")
+                except (AttributeError, TypeError):
+                    server_timing = None
+            if response_id or usage or server_timing:
+                def usage_value(name):
+                    if isinstance(usage, dict):
+                        return usage.get(name)
+                    return getattr(usage, name, None) if usage is not None else None
+                print(
+                    f"[analyze] telemetry response_id={response_id or 'n/a'} "
+                    f"prompt_tokens={usage_value('prompt_token_count') or 'n/a'} "
+                    f"candidate_tokens={usage_value('candidates_token_count') or 'n/a'} "
+                    f"total_tokens={usage_value('total_token_count') or 'n/a'} "
+                    f"server_timing={server_timing or 'n/a'}"
+                )
+
             try:
                 result = json.loads(response.text or "")
             except json.JSONDecodeError:
@@ -570,7 +806,7 @@ def call_gemini_batch(
             if isinstance(decisions, list):
                 for decision in decisions:
                     if isinstance(decision, dict):
-                        out.append({**decision, "id": response_id})
+                        out.append({**decision, "id": response_id, "extended_markets": item.get("extended_markets")})
             else:
                 item["id"] = response_id
                 out.append(item)
@@ -600,7 +836,7 @@ def save_payload(data: dict, matches: list[dict]) -> None:
 
 
 def main():
-    print("[analyze] BTTSPredict Gemini stats analysis v1 (no Poisson)")
+    print(f"[analyze] BTTSPredict {PROMPT_VERSION} (no local Poisson or fallback picks)")
 
     if not PREDICTIONS_FILE.exists():
         print(f"[analyze] {PREDICTIONS_FILE} not found — skip")
