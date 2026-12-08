@@ -16,6 +16,7 @@ const JSON_LD_RE = /<script\b[^>]*\btype\s*=\s*(["'])application\/ld\+json\1[^>]
 export function parseJsonLdScripts(html) {
   const errors = []
   let count = 0
+  let hasSiteEntity = false
   for (const match of html.matchAll(JSON_LD_RE)) {
     count += 1
     const raw = match[2].trim()
@@ -24,6 +25,12 @@ export function parseJsonLdScripts(html) {
       if (!value || typeof value !== 'object') {
         throw new Error('la racine JSON-LD doit être un objet ou un tableau')
       }
+      const nodes = Array.isArray(value['@graph']) ? value['@graph'] : [value]
+      const types = new Set(nodes.flatMap(node => {
+        const type = node && typeof node === 'object' ? node['@type'] : null
+        return Array.isArray(type) ? type : typeof type === 'string' ? [type] : []
+      }))
+      if (types.has('Organization') && types.has('WebSite')) hasSiteEntity = true
     } catch (error) {
       errors.push({
         index: count,
@@ -32,7 +39,7 @@ export function parseJsonLdScripts(html) {
       })
     }
   }
-  return { count, errors }
+  return { count, errors, hasSiteEntity }
 }
 
 function listHtmlFiles(dir, accumulator = []) {
@@ -55,16 +62,22 @@ function main() {
   let scripts = 0
   let pagesWithJsonLd = 0
   const invalid = []
+  const missingSiteEntity = []
   for (const file of files) {
     const result = parseJsonLdScripts(readFileSync(file, 'utf8'))
     scripts += result.count
     if (result.count > 0) pagesWithJsonLd += 1
+    if (!result.hasSiteEntity) missingSiteEntity.push(file.slice(OUT_DIR.length + 1))
     for (const error of result.errors) {
       invalid.push({ file: file.slice(OUT_DIR.length + 1), ...error })
     }
   }
 
-  console.log(`[jsonld] ${files.length} pages HTML; ${pagesWithJsonLd} pages avec JSON-LD; ${scripts} blocs vérifiés; ${invalid.length} invalides.`)
+  console.log(`[jsonld] ${files.length} pages HTML; ${pagesWithJsonLd} pages avec JSON-LD; ${scripts} blocs vérifiés; ${invalid.length} invalides; ${missingSiteEntity.length} sans graphe Organization/WebSite.`)
+  if (missingSiteEntity.length > 0) {
+    for (const file of missingSiteEntity) console.error(`[jsonld] ${file} — graphe Organization + WebSite absent.`)
+    process.exit(1)
+  }
   if (invalid.length > 0) {
     for (const error of invalid) {
       console.error(`[jsonld] ${error.file} — bloc ${error.index}: ${error.message}`)
