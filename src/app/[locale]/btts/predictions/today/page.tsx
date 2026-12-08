@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale } from '@/lib/i18n'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
-import buildTimePredictions from '../../../../../public/predictions.json'
+import buildTimePredictions from '../../../../../../public/predictions.json'
 import { buildBttsTodayDashboardData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
