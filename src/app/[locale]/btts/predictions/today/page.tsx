@@ -9,7 +9,7 @@ import { buildBttsTodayDashboardData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
-const BttsTodayDashboard = dynamic(() => import('@/components/bttsbet/BttsTodayDashboard'), { loading: () => null })
+const BttsTodayDashboard = dynamic(() => import('@/components/bttsbet/BttsTodayDashboard'), { loading: () => null, ssr: true })
 
 export const dynamicParams = false
 export function generateStaticParams() {
