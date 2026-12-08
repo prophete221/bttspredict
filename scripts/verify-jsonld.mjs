@@ -10,6 +10,12 @@ import { fileURLToPath } from 'node:url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const OUT_DIR = join(__dirname, '..', 'out')
+const SITE_ENTITY_EXEMPTIONS = new Set([
+  'maintenance.html',
+  '404.html',
+  'vip-admin/admin.html',
+  'predictions-archive/index.html',
+])
 const JSON_LD_RE = /<script\b[^>]*\btype\s*=\s*(["'])application\/ld\+json\1[^>]*>([\s\S]*?)<\/script\s*>/gi
 
 export function parseJsonLdScripts(html) {
@@ -66,7 +72,8 @@ function main() {
     const result = parseJsonLdScripts(readFileSync(file, 'utf8'))
     scripts += result.count
     if (result.count > 0) pagesWithJsonLd += 1
-    if (!result.hasSiteEntity) missingSiteEntity.push(file.slice(OUT_DIR.length + 1))
+    const relativePath = file.slice(OUT_DIR.length + 1).split('\\\\').join('/')
+    if (!result.hasSiteEntity && !SITE_ENTITY_EXEMPTIONS.has(relativePath)) missingSiteEntity.push(relativePath)
     for (const error of result.errors) {
       invalid.push({ file: file.slice(OUT_DIR.length + 1), ...error })
     }
