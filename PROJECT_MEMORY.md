@@ -617,3 +617,70 @@ Ne jamais afficher ces KPI comme preuve publique tant qu'ils ne sont pas mesuré
 
 ### Règle de décision finale
 Chaque élément visible doit répondre à au moins une question : aide-t-il le visiteur à comprendre, comparer, décider, vérifier, naviguer ou agir ? Si non, le supprimer. Chaque affirmation doit être vérifiable ; chaque fonctionnalité doit réellement marcher ; chaque page doit avoir une raison d'exister. La confiance se gagne par la précision, la transparence et la constance, pas par des effets visuels ou des promesses.
+
+
+## Addendum propriétaire — protection SEO des mots-clés et exécution séquentielle (2026-12-08)
+
+### Règle explicite : ne jamais supprimer aveuglément les mots-clés SEO
+Le propriétaire rappelle que des termes comme « fiable », « fiables », « surebet », « meilleur pronostic », « meilleurs pronostics » et des formulations affirmatives peuvent contribuer au référencement et au positionnement Google.
+- Ces termes ne constituent pas une liste de mots interdits. Ne jamais les supprimer automatiquement, globalement ou par recherche/remplacement au seul motif qu'ils paraissent commerciaux ou « IA ».
+- Avant toute modification, identifier la page, son intention de recherche, les requêtes GSC associées, impressions, clics, CTR, position, tendance, pays/appareil et rôle du passage.
+- Préserver les expressions correspondant à une intention réelle et utiles au visiteur. Les intégrer naturellement, sans bourrage ni répétitions artificielles.
+- Distinguer mot-clé SEO et promesse factuelle. Préserver l'intention « meilleur pronostic » ou « fiable » tout en évitant de laisser croire à une certitude ou à un gain garanti. Reformuler le contexte si nécessaire, sans effacer la couverture de recherche.
+- « Surebet » désigne l'arbitrage. Ne pas l'utiliser comme synonyme de BTTS/Over 2.5 si le produit ne propose pas réellement d'arbitrage ; ne pas supprimer une page ou un terme utile sans mesurer son rôle SEO.
+- Pour chaque passage retouché : conserver la version initiale, consigner le motif et comparer sens, couverture des requêtes et métadonnées avant/après. Si l'impact SEO est incertain, conserver le passage jusqu'à analyse.
+- Les expressions « sûr », « garanti », « sans risque » ou « gains assurés » ne doivent jamais promettre l'issue d'un pari. Cette règle de vérité n'autorise pas à effacer les mots-clés voisins ayant une valeur SEO légitime.
+
+### Checklist obligatoire — ordre séquentiel, aucune étape sautée
+Une étape est terminée uniquement avec une preuve (fichier, test, capture, résultat GSC/GA4 ou contrôle live) et une note dans ce document.
+
+**Phase 0 — état réel et sécurité**
+1. Lire intégralement cette mémoire, le cahier de continuité, les consignes du projet et les PR ouvertes pertinentes.
+2. Vérifier la branche main, commits récents, branches/PR actives, workflows en cours/échoués et conflits de déploiement.
+3. Ne jamais modifier ni déployer pendant un run incompatible ; identifier le dernier état réellement publié.
+4. Vérifier les outils et accès réellement disponibles ; ne jamais prétendre avoir inspecté un système inaccessible.
+
+**Phase 1 — baseline SEO et données**
+5. Collecter la baseline GSC par page et requête : clics, impressions, CTR, position, pays, appareil, langue et période comparable.
+6. Pour chaque page touchée, archiver URL, title, meta description, H1/H2, canonical, hreflang, robots, données structurées, liens internes, contenu SEO, données visibles et statut HTTP.
+7. Identifier les pages protégées et les pages à forte visibilité ; ne pas confondre « page avec impressions » et « page protégée », mais traiter toute page qui ranke avec prudence.
+8. Inventorier les mots-clés à préserver, dont fiable, surebet, meilleur pronostic et variantes, selon leur présence et performance réelles dans GSC.
+9. Vérifier la source de vérité des statistiques, pronostics, résultats, offres, prix, paiements et conditions avant toute réécriture factuelle.
+
+**Phase 2 — audit crédibilité et expérience**
+10. Parcourir chaque page comme un visiteur mobile : cohérence des promesses, qualité des données, navigation, vitesse, erreurs, répétitions, CTA et compréhension immédiate.
+11. Classer chaque texte : information utile au visiteur ; contenu SEO utile ; obligation légale/transactionnelle ; bruit interne ou répétitif.
+12. Supprimer/réécrire uniquement le bruit confirmé. Pour les mots-clés SEO utiles, améliorer le contexte sans sacrifier l'intention ni la couverture de recherche.
+13. Vérifier les contradictions entre offres, FAQ, prix, essai, dépôts, paiements, disponibilité, footer et pages de destination.
+14. Évaluer les raisons concrètes de revenir : nouveaux pronostics, résultats historiques, mises à jour vérifiables, favoris et alertes consenties, sans fonctionnalité fictive.
+
+**Phase 3 — architecture et design**
+15. Cartographier composants partagés, feuilles CSS, ordre de cascade, routes, variantes linguistiques et états dynamiques avant modification.
+16. Définir tokens et composants réutilisables ; identité cohérente, contenus spécifiques à l'intention de chaque page.
+17. Implémenter le Hero holographique avec animation légère, fallback, reduced-motion et tests de performance ; ne pas présenter une image statique comme une animation.
+18. Corriger les contradictions CSS à la source ; éviter patches contradictoires et styles globaux qui cassent d'autres pages.
+19. Nettoyer les textes page par page en conservant mots-clés utiles et informations nécessaires au visiteur.
+
+**Phase 4 — confiance, fidélisation et revenus**
+20. Vérifier que chaque sélection publiée est historisée avec horodatage et ne peut être réécrite rétroactivement.
+21. Vérifier bilans gagnés/perdus/annulés, dénominateurs, périodes et filtres par marché.
+22. Simplifier le parcours VIP et résoudre les contradictions ; afficher prix, durée, dépôt éventuel, conditions, étapes et statut réel.
+23. Tester Telegram, WhatsApp, crypto, notifications et confirmation réelle ; aucun paiement annoncé confirmé sans vérification réelle.
+24. Prioriser les fonctionnalités de retour à partir des usages mesurés, sans spam ni collecte inutile.
+
+**Phase 5 — contrôle qualité**
+25. Exécuter tests automatisés, lint, TypeScript, build statique et contrôles de régression.
+26. Vérifier visuellement FR/EN/AR, RTL, mobile 360 px, tablette et desktop ; clavier, accessibilité et reduced-motion.
+27. Vérifier HTML initial/SSR, liens internes, images/alt, JSON-LD, canonicals, hreflang, sitemap, robots, redirections et indexabilité.
+28. Comparer chaque page modifiée à la baseline SEO : aucun mot-clé stratégique, titre, description, H1, canonical, URL ou contenu utile ne doit disparaître sans justification mesurable.
+29. Vérifier pages critiques et parcours réel en préproduction si disponible.
+
+**Phase 6 — fusion, déploiement et mesure**
+30. Fusionner uniquement si tous les contrôles bloquants sont verts et si la branche/PR auditée est bien celle fusionnée.
+31. Vérifier le statut du workflow de production ; ne pas démarrer de déploiement concurrent.
+32. Après déploiement, vérifier pages publiques, assets, HTTP, métadonnées, sitemap, flux, VIP et paiements.
+33. Comparer GSC/GA4 après une période adaptée ; tenir compte saisonnalité et délai d'indexation. Ne pas attribuer une variation à la refonte sans preuve.
+34. Documenter commits, runs, contrôles, résultats et écarts avant la phase suivante.
+
+### Porte de validation SEO
+Toute suppression ou réécriture d'un terme ou passage susceptible de ranker exige : (a) preuve GSC et contexte de page, (b) justification utilisateur/confiance, (c) reformulation préservant l'intention de recherche, (d) comparaison avant/après. À défaut, conserver le texte. Les mots-clés ne doivent jamais être retirés au nom d'un nettoyage esthétique.
