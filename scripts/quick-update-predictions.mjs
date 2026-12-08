@@ -719,9 +719,9 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
     const oddsBit = m.odds?.provider
       ? ` Cotes ${m.odds.provider} — 1: ${m.odds.home ?? '—'} / N: ${m.odds.draw ?? '—'} / 2: ${m.odds.away ?? '—'}${m.odds.over25 ? ` · Over 2.5: ${m.odds.over25}` : ''}.`
       : ''
-    const bttsRateLabel = bttsProbRaw === null ? 'BTTS indisponible' : \`BTTS \${(bttsProbRaw*100).toFixed(1)}%\`
-    const overRateLabel = over25ProbRaw === null ? 'Over 2.5 indisponible' : \`Over 2.5 \${(over25ProbRaw*100).toFixed(1)}%\`
-    const analysis = \`\${formBits.join(' · ')}.\${rankBits.length ? \` Classement : \${rankBits.join(', ')}.\` : ''} Moyennes de buts observées : \${xgTotal}. \${bttsRateLabel}; \${overRateLabel}. Affinage AI ensuite.\${oddsBit} Couverture des données \${reliability}%.\`
+    const bttsRateLabel = bttsProbRaw === null ? 'BTTS indisponible' : `BTTS ${(bttsProbRaw * 100).toFixed(1)}%`;
+    const overRateLabel = over25ProbRaw === null ? 'Over 2.5 indisponible' : `Over 2.5 ${(over25ProbRaw * 100).toFixed(1)}%`;
+    const analysis = `${formBits.join(' · ')}.${rankBits.length ? ` Classement : ${rankBits.join(', ')}.` : ''} Moyennes de buts observées : ${xgTotal}. ${bttsRateLabel}; ${overRateLabel}. Affinage AI ensuite.${oddsBit} Couverture des données ${reliability}%.`;
     const matchId = genMatchId(m.home, m.away, m.date)
 
     // Fixture/data candidate only: no selection is created before Gemini responds.
