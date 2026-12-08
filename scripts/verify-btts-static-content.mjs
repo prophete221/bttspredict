@@ -46,7 +46,7 @@ function selection(value) {
   return null
 }
 function normalizeText(value) {
-  return String(value).toLowerCase().normalize('NFKD').replace(/\\p{M}/gu, '').replace(/\\s+/g, ' ').trim()
+  return String(value).toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim()
 }
 function isStrictPick(row) {
   if (!row || row.ai_source !== 'gemini-stats-v1' || row.ai_abstain !== false ||
@@ -101,8 +101,8 @@ for (const route of routes) {
       process.exit(1)
     }
     const visibleText = normalizeText(html
-      .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
-      .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
       .replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#(?:39|x27);/gi, "'").replace(/&nbsp;/gi, ' '))
     const hasVisibleMatch = expected.some(row =>
