@@ -7571,7 +7571,8 @@
       "bttsProb": 0.65,
       "prediction": "Oui",
       "proba": 0.65,
-      "confidence": 65
+      "confidence": 65,
+      "status": "PENDING"
     },
     {
       "id": "vikingfk-vs-feyenoor-2026-12-08",
@@ -7766,7 +7767,8 @@
       "over25Prob": 0.68,
       "prediction": "Oui",
       "proba": 0.68,
-      "confidence": 68
+      "confidence": 68,
+      "status": "PENDING"
     },
     {
       "id": "aekathen-vs-galatasa-2026-12-08",
@@ -7962,7 +7964,8 @@
       "bttsProb": 0.62,
       "prediction": "Oui",
       "proba": 0.62,
-      "confidence": 62
+      "confidence": 62,
+      "status": "PENDING"
     },
     {
       "id": "aekathen-vs-galatasa-2026-12-08",
@@ -8158,7 +8161,8 @@
       "over25Prob": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "astonvil-vs-parissai-2026-12-08",
@@ -8354,7 +8358,8 @@
       "bttsProb": 0.65,
       "prediction": "Oui",
       "proba": 0.65,
-      "confidence": 65
+      "confidence": 65,
+      "status": "PENDING"
     },
     {
       "id": "astonvil-vs-parissai-2026-12-08",
@@ -8550,7 +8555,8 @@
       "over25Prob": 0.78,
       "prediction": "Oui",
       "proba": 0.78,
-      "confidence": 78
+      "confidence": 78,
+      "status": "PENDING"
     },
     {
       "id": "bayernmu-vs-slaviapr-2026-12-08",
@@ -8746,7 +8752,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "bayernmu-vs-slaviapr-2026-12-08",
@@ -8942,7 +8949,8 @@
       "over25Prob": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "realsoci-vs-torreens-2026-12-10",
@@ -10095,6 +10103,587 @@
       "proba": 0.68,
       "confidence": 68,
       "status": "PENDING"
+    },
+    {
+      "id": "blackbur-vs-norwichc-2026-12-08",
+      "match": "Blackburn Rovers vs Norwich City",
+      "home": "Blackburn Rovers",
+      "away": "Norwich City",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "19:45",
+      "matchSemantic": "blackbur-vs-norwichc-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 3.25,
+      "xgTotal": 4.75,
+      "formBTTS": 60,
+      "analysis": "Blackburn Rovers : forme V-V-N-V-D (3V 1N 1D, 7 buts marqués / 5 encaissés sur 5) · Norwich City : forme N-N-V-V-V (3V 2N 0D, 13 buts marqués / 3 encaissés sur 5). Classement : Blackburn Rovers 11e (28 pts), Norwich City 12e (26 pts). Stats empiriques (forme récente) : buts moy. 4.75, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 3.25,
+        "xgTotal": 4.75
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-N-V-D",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-N-V-V-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Watford",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Burnley",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "West Ham United",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Wrexham",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Preston North End",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Queens Park Rangers",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Cardiff City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Bristol City",
+          "venue": "A",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 28,
+        "played": 18,
+        "gf": 26,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 12,
+        "points": 26,
+        "played": 18,
+        "gf": 36,
+        "ga": 27
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 3.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Norwich City présente une forte moyenne offensive de 3.25 buts par match sur la période.",
+      "ai_analysis": "Les données indiquent un taux d'Over 2.5 de 60% pour Blackburn et Norwich. L'attaque prolifique de Norwich City (3.25 buts en moyenne) combinée aux statistiques globales suggère un match ouvert avec au moins trois buts au total.",
+      "ai_analysis_en": "Data indicates an Over 2.5 rate of 60% for both Blackburn and Norwich. Norwich City's prolific attack (average of 3.25 goals) combined with overall stats suggests an open match with at least three total goals.",
+      "ai_form_summary": "Blackburn (3V-1N-1D) et Norwich (3V-2N-0D) affichent une bonne forme récente.",
+      "ai_form_summary_en": "Blackburn (3W-1D-1L) and Norwich (3W-2D-0L) show good recent form.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique de 60% pour les deux équipes.",
+        "Moyenne de buts de Norwich City à l'extérieur s'élevant à 3.25 par match.",
+        "Norwich a marqué 36 buts en 18 matchs cette saison."
+      ],
+      "ai_risks": [
+        "Blackburn a une moyenne offensive plus modérée de 1.5 but par match."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "queenspa-vs-wolverha-2026-12-08",
+      "match": "Queens Park Rangers vs Wolverhampton Wanderers",
+      "home": "Queens Park Rangers",
+      "away": "Wolverhampton Wanderers",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "19:45",
+      "matchSemantic": "queenspa-vs-wolverha-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2.25,
+      "xgAway": 1,
+      "xgTotal": 3.25,
+      "formBTTS": 60,
+      "analysis": "Queens Park Rangers : forme D-N-N-V-V (2V 2N 1D, 5 buts marqués / 4 encaissés sur 5) · Wolverhampton Wanderers : forme V-N-V-V-N (3V 2N 0D, 10 buts marqués / 3 encaissés sur 5). Classement : Queens Park Rangers 8e (29 pts), Wolverhampton Wanderers 1e (38 pts). Stats empiriques (forme récente) : buts moy. 3.25, BTTS 60.0%, Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.1 / N: 3.55 / 2: 2.25 · Over 2.5: 1.83. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 2.25,
+        "awayLambda": 1,
+        "xgTotal": 3.25
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.1,
+        "draw": 3.55,
+        "away": 2.25,
+        "over25": 1.83,
+        "under25": 1.95
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-N-V-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-N-V-V-N",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Stoke City",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Sheffield United",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Norwich City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Millwall",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Lincoln City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Southampton",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Lincoln City",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Derby County",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Wrexham",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 29,
+        "played": 19,
+        "gf": 27,
+        "ga": 21
+      },
+      "standingsAway": {
+        "rank": 1,
+        "points": 38,
+        "played": 19,
+        "gf": 35,
+        "ga": 20
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 2.25,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique est de 0.4, plombé par le taux de 0.2 de QPR.",
+      "ai_analysis": "Le marché des plus de 2,5 buts est nettement contredit par les données empiriques, affichant un taux de seulement 0.4. QPR se distingue par un taux Over 2.5 récent très faible de 0.2, tandis que Wolverhampton concède très peu de buts. La sélection 'No' (Under 2.5) est donc privilégiée.",
+      "ai_analysis_en": "The over 2.5 goals market is clearly contradicted by empirical data, showing a rate of only 0.4. QPR stands out with a very low recent Over 2.5 rate of 0.2, while Wolverhampton concedes very few goals. The 'No' (Under 2.5) selection is therefore favored.",
+      "ai_form_summary": "QPR et Wolverhampton privilégient la rigueur, limitant les scores fleuves dans leurs confrontations.",
+      "ai_form_summary_en": "QPR and Wolverhampton prioritize discipline, limiting high-scoring outcomes in their matches.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique faible de 0.4.",
+        "Taux Over 2.5 récent très bas pour QPR à 0.2.",
+        "Faible nombre de buts encaissés par Wolverhampton (3 buts sur les 5 derniers matchs)."
+      ],
+      "ai_risks": [
+        "QPR a une moyenne de buts de 2.25 qui pourrait dynamiser la rencontre."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Non",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.58
+        }
+      ],
+      "over25Prob": 0.58,
+      "prediction": "Non",
+      "proba": 0.58,
+      "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "westhamu-vs-middlesb-2026-12-08",
+      "match": "West Ham United vs Middlesbrough",
+      "home": "West Ham United",
+      "away": "Middlesbrough",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "westhamu-vs-middlesb-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+      "tier": "GOLD",
+      "reliabilityScore": 75.63,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.25,
+      "xgAway": 1.25,
+      "xgTotal": 2.5,
+      "formBTTS": 50,
+      "analysis": "West Ham United : forme N-V-D-N-D (1V 2N 2D, 4 buts marqués / 5 encaissés sur 5) · Middlesbrough : forme N-D-V-V-N (2V 2N 1D, 5 buts marqués / 4 encaissés sur 5). Classement : West Ham United 9e (28 pts), Middlesbrough 4e (36 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 50.0%, Over 2.5 20.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.3 / N: 3.5 / 2: 3.05 · Over 2.5: 1.74. Fiabilité 75.63%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.2,
+        "homeLambda": 1.25,
+        "awayLambda": 1.25,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.3,
+        "draw": 3.5,
+        "away": 3.05,
+        "over25": 1.74,
+        "under25": 2.1
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-D-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 4,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-V-V-N",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "bttsRate": 0.4,
+        "over25Rate": 0.2,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-04",
+          "opponent": "Sheffield United",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Stoke City",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Portsmouth",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Preston North End",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Blackburn Rovers",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Derby County",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-27",
+          "opponent": "Southampton",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Swansea City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Bristol City",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Watford",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 9,
+        "points": 28,
+        "played": 19,
+        "gf": 40,
+        "ga": 26
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 36,
+        "played": 19,
+        "gf": 35,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.2,
+      "homeLambda": 1.25,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Le taux BTTS empirique est exactement de 50% avec des moyennes offensives de 1.25 buts par match.",
+      "ai_analysis": "Le taux BTTS empirique de 50% reflète une rencontre équilibrée entre West Ham et Middlesbrough. Les hôtes présentent un taux de 60% sur leurs 5 derniers matchs, ce qui penche légèrement en faveur d'un scénario où les deux équipes marquent. Cependant, les faibles taux d'Over 2.5 des deux côtés invitent à la prudence.",
+      "ai_analysis_en": "The empirical BTTS rate of 50% reflects a balanced encounter between West Ham and Middlesbrough. The hosts show a 60% rate over their last 5 matches, tilting slightly in favor of a scoring match for both sides. However, low Over 2.5 rates on both sides suggest caution.",
+      "ai_form_summary": "West Ham (1V-2D-2N) et Middlesbrough (2V-2D-1N).",
+      "ai_form_summary_en": "West Ham (1W-2D-2L) and Middlesbrough (2W-2D-1L).",
+      "ai_reasons": [
+        "Taux BTTS empirique de 50% sur le match.",
+        "West Ham affiche un taux BTTS de 60% sur ses 5 derniers matchs.",
+        "Moyennes de buts similaires avec 1.25 pour chaque équipe."
+      ],
+      "ai_risks": [
+        "Middlesbrough a un taux BTTS plus faible de 40%.",
+        "Les deux équipes affichent un taux Over 2.5 très bas de 20%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 52,
+          "proba": 0.52,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.52
+        }
+      ],
+      "bttsProb": 0.52,
+      "prediction": "Oui",
+      "proba": 0.52,
+      "confidence": 52
     }
   ],
   "fixtures": [
@@ -15457,7 +16046,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-08T16:59:55.672Z"
     },
     {
       "id": "vicenza-vs-mantova-2026-12-08",
@@ -15653,7 +16244,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-08T16:59:55.672Z"
     },
     {
       "id": "sampdori-vs-modena-2026-12-08",
@@ -23017,6 +23610,588 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
+      "status": "PENDING"
+    },
+    {
+      "id": "blackbur-vs-norwichc-2026-12-08",
+      "match": "Blackburn Rovers vs Norwich City",
+      "home": "Blackburn Rovers",
+      "away": "Norwich City",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "19:45",
+      "matchSemantic": "blackbur-vs-norwichc-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 3.25,
+      "xgTotal": 4.75,
+      "formBTTS": 60,
+      "analysis": "Blackburn Rovers : forme V-V-N-V-D (3V 1N 1D, 7 buts marqués / 5 encaissés sur 5) · Norwich City : forme N-N-V-V-V (3V 2N 0D, 13 buts marqués / 3 encaissés sur 5). Classement : Blackburn Rovers 11e (28 pts), Norwich City 12e (26 pts). Stats empiriques (forme récente) : buts moy. 4.75, BTTS 60.0%, Over 2.5 60.0%. Affinage AI ensuite. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 3.25,
+        "xgTotal": 4.75
+      },
+      "odds": null,
+      "oddsSource": null,
+      "formHome": {
+        "last5String": "V-V-N-V-D",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-N-V-V-V",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 0,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-25",
+          "opponent": "Watford",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Burnley",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "West Ham United",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Wrexham",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Preston North End",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Queens Park Rangers",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Cardiff City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Bristol City",
+          "venue": "A",
+          "score": "5-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 28,
+        "played": 18,
+        "gf": 26,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 12,
+        "points": 26,
+        "played": 18,
+        "gf": 36,
+        "ga": 27
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 3.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Norwich City présente une forte moyenne offensive de 3.25 buts par match sur la période.",
+      "ai_analysis": "Les données indiquent un taux d'Over 2.5 de 60% pour Blackburn et Norwich. L'attaque prolifique de Norwich City (3.25 buts en moyenne) combinée aux statistiques globales suggère un match ouvert avec au moins trois buts au total.",
+      "ai_analysis_en": "Data indicates an Over 2.5 rate of 60% for both Blackburn and Norwich. Norwich City's prolific attack (average of 3.25 goals) combined with overall stats suggests an open match with at least three total goals.",
+      "ai_form_summary": "Blackburn (3V-1N-1D) et Norwich (3V-2N-0D) affichent une bonne forme récente.",
+      "ai_form_summary_en": "Blackburn (3W-1D-1L) and Norwich (3W-2D-0L) show good recent form.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique de 60% pour les deux équipes.",
+        "Moyenne de buts de Norwich City à l'extérieur s'élevant à 3.25 par match.",
+        "Norwich a marqué 36 buts en 18 matchs cette saison."
+      ],
+      "ai_risks": [
+        "Blackburn a une moyenne offensive plus modérée de 1.5 but par match."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "queenspa-vs-wolverha-2026-12-08",
+      "match": "Queens Park Rangers vs Wolverhampton Wanderers",
+      "home": "Queens Park Rangers",
+      "away": "Wolverhampton Wanderers",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "type": "Over 2.5",
+      "time": "19:45",
+      "matchSemantic": "queenspa-vs-wolverha-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+      "tier": "GOLD",
+      "reliabilityScore": 85,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2.25,
+      "xgAway": 1,
+      "xgTotal": 3.25,
+      "formBTTS": 60,
+      "analysis": "Queens Park Rangers : forme D-N-N-V-V (2V 2N 1D, 5 buts marqués / 4 encaissés sur 5) · Wolverhampton Wanderers : forme V-N-V-V-N (3V 2N 0D, 10 buts marqués / 3 encaissés sur 5). Classement : Queens Park Rangers 8e (29 pts), Wolverhampton Wanderers 1e (38 pts). Stats empiriques (forme récente) : buts moy. 3.25, BTTS 60.0%, Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 3.1 / N: 3.55 / 2: 2.25 · Over 2.5: 1.83. Fiabilité 85%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 2.25,
+        "awayLambda": 1,
+        "xgTotal": 3.25
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 3.1,
+        "draw": 3.55,
+        "away": 2.25,
+        "over25": 1.83,
+        "under25": 1.95
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-N-V-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "V-N-V-V-N",
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 3,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Stoke City",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Sheffield United",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Norwich City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Millwall",
+          "venue": "A",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Lincoln City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Southampton",
+          "venue": "H",
+          "score": "4-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Lincoln City",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Derby County",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Wrexham",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 29,
+        "played": 19,
+        "gf": 27,
+        "ga": 21
+      },
+      "standingsAway": {
+        "rank": 1,
+        "points": 38,
+        "played": 19,
+        "gf": 35,
+        "ga": 20
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 2.25,
+      "awayLambda": 1,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_key_fact": "Le taux Over 2.5 empirique est de 0.4, plombé par le taux de 0.2 de QPR.",
+      "ai_analysis": "Le marché des plus de 2,5 buts est nettement contredit par les données empiriques, affichant un taux de seulement 0.4. QPR se distingue par un taux Over 2.5 récent très faible de 0.2, tandis que Wolverhampton concède très peu de buts. La sélection 'No' (Under 2.5) est donc privilégiée.",
+      "ai_analysis_en": "The over 2.5 goals market is clearly contradicted by empirical data, showing a rate of only 0.4. QPR stands out with a very low recent Over 2.5 rate of 0.2, while Wolverhampton concedes very few goals. The 'No' (Under 2.5) selection is therefore favored.",
+      "ai_form_summary": "QPR et Wolverhampton privilégient la rigueur, limitant les scores fleuves dans leurs confrontations.",
+      "ai_form_summary_en": "QPR and Wolverhampton prioritize discipline, limiting high-scoring outcomes in their matches.",
+      "ai_reasons": [
+        "Taux Over 2.5 empirique faible de 0.4.",
+        "Taux Over 2.5 récent très bas pour QPR à 0.2.",
+        "Faible nombre de buts encaissés par Wolverhampton (3 buts sur les 5 derniers matchs)."
+      ],
+      "ai_risks": [
+        "QPR a une moyenne de buts de 2.25 qui pourrait dynamiser la rencontre."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Non",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.58
+        }
+      ],
+      "over25Prob": 0.58,
+      "prediction": "Non",
+      "proba": 0.58,
+      "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "westhamu-vs-middlesb-2026-12-08",
+      "match": "West Ham United vs Middlesbrough",
+      "home": "West Ham United",
+      "away": "Middlesbrough",
+      "league": "Championship",
+      "date": "2026-12-08",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "westhamu-vs-middlesb-2026-12-08",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+      "tier": "GOLD",
+      "reliabilityScore": 75.63,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.25,
+      "xgAway": 1.25,
+      "xgTotal": 2.5,
+      "formBTTS": 50,
+      "analysis": "West Ham United : forme N-V-D-N-D (1V 2N 2D, 4 buts marqués / 5 encaissés sur 5) · Middlesbrough : forme N-D-V-V-N (2V 2N 1D, 5 buts marqués / 4 encaissés sur 5). Classement : West Ham United 9e (28 pts), Middlesbrough 4e (36 pts). Stats empiriques (forme récente) : buts moy. 2.5, BTTS 50.0%, Over 2.5 20.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.3 / N: 3.5 / 2: 3.05 · Over 2.5: 1.74. Fiabilité 75.63%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.2,
+        "homeLambda": 1.25,
+        "awayLambda": 1.25,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.3,
+        "draw": 3.5,
+        "away": 3.05,
+        "over25": 1.74,
+        "under25": 2.1
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-D-N-D",
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "goalsFor": 4,
+        "goalsAgainst": 5,
+        "bttsRate": 0.6,
+        "over25Rate": 0.2,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5
+      },
+      "formAway": {
+        "last5String": "N-D-V-V-N",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "bttsRate": 0.4,
+        "over25Rate": 0.2,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-04",
+          "opponent": "Sheffield United",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Stoke City",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Portsmouth",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Preston North End",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Blackburn Rovers",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-05",
+          "opponent": "Derby County",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-27",
+          "opponent": "Southampton",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-24",
+          "opponent": "Swansea City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Bristol City",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Watford",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 9,
+        "points": 28,
+        "played": 19,
+        "gf": 40,
+        "ga": 26
+      },
+      "standingsAway": {
+        "rank": 4,
+        "points": 36,
+        "played": 19,
+        "gf": 35,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.2,
+      "homeLambda": 1.25,
+      "awayLambda": 1.25,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_key_fact": "Le taux BTTS empirique est exactement de 50% avec des moyennes offensives de 1.25 buts par match.",
+      "ai_analysis": "Le taux BTTS empirique de 50% reflète une rencontre équilibrée entre West Ham et Middlesbrough. Les hôtes présentent un taux de 60% sur leurs 5 derniers matchs, ce qui penche légèrement en faveur d'un scénario où les deux équipes marquent. Cependant, les faibles taux d'Over 2.5 des deux côtés invitent à la prudence.",
+      "ai_analysis_en": "The empirical BTTS rate of 50% reflects a balanced encounter between West Ham and Middlesbrough. The hosts show a 60% rate over their last 5 matches, tilting slightly in favor of a scoring match for both sides. However, low Over 2.5 rates on both sides suggest caution.",
+      "ai_form_summary": "West Ham (1V-2D-2N) et Middlesbrough (2V-2D-1N).",
+      "ai_form_summary_en": "West Ham (1W-2D-2L) and Middlesbrough (2W-2D-1L).",
+      "ai_reasons": [
+        "Taux BTTS empirique de 50% sur le match.",
+        "West Ham affiche un taux BTTS de 60% sur ses 5 derniers matchs.",
+        "Moyennes de buts similaires avec 1.25 pour chaque équipe."
+      ],
+      "ai_risks": [
+        "Middlesbrough a un taux BTTS plus faible de 40%.",
+        "Les deux équipes affichent un taux Over 2.5 très bas de 20%."
+      ],
+      "ai_confidence": "low",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 52,
+          "proba": 0.52,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.52
+        }
+      ],
+      "bttsProb": 0.52,
+      "prediction": "Oui",
+      "proba": 0.52,
+      "confidence": 52,
       "status": "PENDING"
     }
   ],

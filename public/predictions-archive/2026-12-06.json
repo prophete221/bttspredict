@@ -37444,7 +37444,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-08T17:00:16.971Z"
     },
     {
       "id": "benevent-vs-padova-2026-12-08",
@@ -37640,7 +37642,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-08T17:00:16.971Z"
     },
     {
       "id": "queenspa-vs-wolverha-2026-12-08",
