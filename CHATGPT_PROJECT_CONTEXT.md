@@ -405,3 +405,114 @@ Continue a read-only analytics/authentication funnel audit: verify whether `NEXT
 - Points de l'ancien audit déjà couverts dans le code actuel : le filtre sitemap retire les URLs AR hors allowlist; les redirections HTTPS/non-www sont déjà présentes et ont un vérificateur live; les titres H1 des compétitions utilisent leur nom propre; la page VIP possède déjà ses alternates FR/EN. Le seuil arbitraire de 65 caractères pour les titres n'est pas un critère Google et ne doit pas être utilisé comme échec automatique.
 - Blocage de validation actuel : Vercel a répondu api-deployments-free-per-day (quota preview journalier épuisé, réessai dans environ un jour). Aucun build/test vert n'a été confirmé. Ne pas fusionner ni déployer avant confirmation du test suite, lint, typecheck, build et contrôles post-build.
 - Branche séparée pour Meta AI : meta-ai-art-direction-and-ai-visibility, handoff documentaire sous docs/handoff/; elle reste indépendante de la PR #162.
+
+
+## Cahier des charges maître — crédibilité, rétention et identité produit (2026-12-08)
+
+### Décision du propriétaire
+Le propriétaire valide la direction de refonte globale proposée le 8 décembre 2026. Objectif : faire évoluer BTTSPredict en véritable plateforme internationale de football, crédible, utile, cohérente, mobile-first et monétisable durablement. La priorité n'est pas de « faire plus IA » ni de multiplier les textes : c'est de fournir une valeur concrète, démontrable et récurrente aux visiteurs.
+
+Identité à préserver :
+- « Plateforme N°1 Mondiale » (positionnement de marque demandé par le propriétaire, pas une affirmation de classement vérifié).
+- « BTTS & Over 2.5 Master ».
+- Marque BTTSPredict uniquement ; VISION221 reste exclusivement le code promo Linebet.
+- FR / EN / AR avec RTL arabe correct.
+- Univers visuel premium football / data, sombre et maîtrisé, sans esthétique casino ni kitsch génératif.
+- Hero cohérent sur toutes les pages : animation holographique/3D football sobre, légère et fluide ; fallback statique mobile et respect de prefers-reduced-motion. L'animation ne doit jamais ralentir le contenu principal.
+
+### Règles anti-hallucination et anti-fausse crédibilité — BLOQUANTES
+1. Aucune statistique, probabilité, cote, résultat, forme récente, absence, source, date de mise à jour, nombre d'utilisateurs, témoignage, avis, badge de confiance, partenariat, certification, adresse crypto, condition de bonus ou performance ne peut être inventé.
+2. Les chiffres de performance doivent être recalculés depuis les résultats réels et une définition stable (période, marché, échantillon, gagnés/perdus/annulés, date de calcul). Toujours montrer le dénominateur et l'historique utile ; ne pas afficher un pourcentage seul.
+3. Ne jamais annoncer « sûr », « garanti », « sans risque », « bénéfice assuré », « taux de réussite garanti », ni promettre des gains. Les pronostics sont des estimations incertaines, pas des certitudes.
+4. Toute donnée dynamique doit avoir une source, un horodatage et un état clair (à venir, en direct, terminé, indisponible). Si source absente ou donnée périmée : afficher l'indisponibilité ou masquer l'élément, jamais compléter par supposition.
+5. Aucune fausse identité d'auteur, expertise, expérience, équipe, photo, témoignage ou preuve sociale. Les auteurs/éditeurs ne sont nommés que si l'identité et la responsabilité sont réelles.
+6. Les méthodes et limites doivent être expliquées sobrement à l'endroit utile. Ne pas cacher l'usage de l'automatisation lorsqu'il est pertinent pour comprendre le produit ; ne pas transformer le site en brochure « IA ».
+7. Toute traduction FR/EN/AR doit conserver le sens exact, les conditions et les limites. Pas de remplissage SEO traduit automatiquement sans contrôle.
+8. Les offres bookmaker, codes, restrictions, pays éligibles, dépôts et moyens de paiement doivent être vérifiés auprès de sources officielles avant publication. Ne pas généraliser un bonus à tous les pays sans preuve.
+9. Adresses wallet et secrets restent hors Git, hors HTML public avant nécessité et exclusivement servis par le mécanisme sécurisé/API autorisé.
+10. Quand un fait n'est pas vérifié, l'indiquer comme inconnu et ne pas le transformer en certitude.
+
+### Règles éditoriales : supprimer le « look généré par IA »
+Éliminer ou réécrire :
+- Les introductions génériques (« Dans le monde du football… », « Découvrez notre plateforme… »), slogans répétés, superlatifs creux, phrases qui paraphrasent le titre.
+- Les blocs de conseils internes, notes de développement, consignes de modèle, textes d'explication sur le fonctionnement du site qui n'aident pas le visiteur.
+- Les longues listes de mots-clés, FAQ artificiellement multipliées, paragraphes répétitifs, sections qui existent seulement pour allonger la page.
+- Les labels vagues (« analyse avancée », « technologie intelligente », « expérience ultime ») sans fonctionnalité ou preuve concrète.
+- Les cartes décoratives sans donnée utile, badges non justifiés, icônes sans fonction, CTA redondants, popups intrusives et faux compteurs d'urgence.
+- Les formulations uniformes qui rendent toutes les pages identiques ; chaque page doit avoir une fonction, une information et un angle propres.
+Conserver :
+- Les explications nécessaires à l'usage, la méthodologie utile, les limites des prédictions, les sources, les horodatages, les conditions de paiement/abonnement, les mentions légales, l'affiliation et le jeu responsable.
+- Le contenu SEO réellement utile, mais le rendre lisible, hiérarchisé et non répétitif. Ne jamais supprimer du texte stratégique simplement pour raccourcir.
+
+### Crédibilité produit — éléments à construire ou vérifier
+- Pronostics : choix clairement présentés, marchés lisibles, date/heure, compétition, équipes, données disponibles et niveau d'incertitude ; aucune cote si elle n'est pas réellement fournie.
+- Historique public consultable : pronostics passés, résultats gagnés/perdus/annulés, sélection exacte publiée, horodatage et règles de calcul des statistiques. Ne jamais réécrire rétroactivement un pronostic.
+- Statistiques : échantillon, période, nombre de sélections, bilan W/L/void, calcul vérifiable, filtres BTTS / Over 2.5 / équipes ; état vide explicite.
+- Sources et méthode : page méthodologie courte, précise, honnête ; préciser ce qui est calculé, ce qui provient d'une source externe et ce qui n'est pas disponible.
+- Produit : navigation simple, pages rapides, états loading/error/empty propres, aucune page morte ou promesse non tenue.
+- VIP : avantages concrets et vérifiables, prix/durée/conditions visibles avant paiement, essai 72 h décrit sans ambiguïté, checkout Telegram/WhatsApp fonctionnel, confirmation réelle, aucune adresse de paiement inventée.
+- Partenaires : liens et codes exacts ; disclosure affiliée visible mais discrète ; conditions bookmaker vérifiées et pays éligibles documentés.
+- Contact/support : canal réel, réponse attendue réaliste, pas de faux avis ou de faux volume client.
+- Fidélisation : favoris/équipes/compétitions si les données et le stockage sont fiables ; alertes opt-in utiles et non-spam ; historique consultable ; retour quotidien motivé par les nouveaux matchs, résultats et analyses réellement mis à jour. Ne pas ajouter une fonctionnalité fictive ou demander trop de données personnelles.
+
+### Benchmark web consulté le 2026-12-08
+Sources de référence à relire avant les décisions majeures :
+- Google Search Central, people-first content : https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search Central, gen AI content : https://developers.google.com/search/docs/fundamentals/using-gen-ai-content/
+- Google Search Central, spam policies / scaled content abuse : https://developers.google.com/search/docs/essentials/spam-policies
+- Google Search Central, page experience : https://developers.google.com/search/docs/appearance/page-experience
+- Google Search Central, Core Web Vitals : https://developers.google.com/search/docs/appearance/core-web-vitals
+- Baymard checkout usability research : https://baymard.com/research/checkout-usability
+- Baymard checkout UX 2026 : https://baymard.com/research-articles/current-state-of-checkout-ux
+- YouTube recommendation system (official) : https://support.google.com/youtube/answer/16533387
+- FotMob product listing / features : https://play.google.com/store/apps/details?id=com.mobilefootie.wc2010
+- Similarweb global top websites report, October 2026 : https://www.similarweb.com/blog/research/market-research/most-visited-websites/
+
+Enseignements à appliquer, sans copier les interfaces :
+- Google recommande un contenu original, utile, exact, conçu d'abord pour les personnes ; l'automatisation à grande échelle sans valeur ajoutée peut relever du scaled content abuse. L'exactitude doit aussi être vérifiée dans les titres, descriptions, données structurées et textes alternatifs.
+- La confiance compte davantage que le volume de texte : origine claire, preuves, limites, cohérence, exactitude et expérience réelle.
+- La page doit rendre l'information principale immédiatement visible, être mobile, sécurisée, rapide et stable ; Core Web Vitals cibles recommandées : LCP <= 2,5 s, INP < 200 ms, CLS < 0,1.
+- Baymard montre que la friction et les champs inutiles nuisent à la progression du checkout : demander uniquement les informations nécessaires, expliquer les champs, éviter les étapes superflues et afficher les conditions clairement.
+- YouTube explique que ses recommandations visent la satisfaction à long terme et se fondent sur les intérêts et réactions réels des utilisateurs. Pour BTTSPredict, retenir la logique de pertinence et d'utilité, pas le suivi intrusif.
+- FotMob fidélise avec des usages récurrents concrets : scores actualisés, statistiques détaillées, informations, alertes personnalisées et couverture cohérente. BTTSPredict doit bâtir son avantage autour de l'historique vérifiable, de la transparence et d'une expérience BTTS/Over 2.5 réellement spécialisée.
+- Similarweb classe les sites par visites estimées sur une période donnée ; un classement de trafic ne démontre pas à lui seul pourquoi les utilisateurs reviennent. Ne jamais transformer une corrélation ou un benchmark en preuve causale.
+
+### KPI de pilotage — mesurer avant d'affirmer
+Suivre via GA4/GSC et données internes, avec définitions stables :
+- Acquisition : clics organiques, impressions, CTR, position par requête/page/pays/langue, pages d'entrée.
+- Qualité d'usage : engagement, profondeur de navigation, pages utiles consultées, vitesse mobile, erreurs, recherche interne si disponible.
+- Rétention : visiteurs récurrents 7/30 jours, retour par cohorte, utilisation des favoris/alertes si implémentés, visites sur résultats/historique.
+- Conversion : clics CTA VIP, démarrage checkout, abandon par étape, paiement confirmé, inscription partenaire confirmée si remontée réelle.
+- Confiance : taux d'erreur des données, fraîcheur des flux, proportion de sélections historisées, signalements/corrections, demandes support.
+Ne jamais afficher ces KPI comme preuve publique tant qu'ils ne sont pas mesurés et suffisamment représentatifs. Prioriser l'amélioration à partir des données observées, pas des suppositions.
+
+### SEO et pages protégées — règles immuables
+- Les 5 pages explicitement protégées par le propriétaire restent : /, /en, /en/btts-and-over-2-5-predictions-today, /en/over-2-5/predictions/today, /en/ai-correct-score-predictions.
+- Pour ces pages, préserver URL, SEO title, H1, meta description, canonical, contenu stratégique, redirections et positionnement. Toute modification SEO requiert justification mesurable et validation spécifique.
+- Pour toutes les autres pages : préserver URL, canonical, hreflang, maillage utile, titres/descriptions qui performent et données structurées cohérentes. Les changements visuels ne doivent pas modifier les métadonnées.
+- Ne pas considérer une limite arbitraire de 60/65 caractères comme une règle SEO absolue.
+- Vérifier sitemap, robots, HTTP/HTTPS, domaine canonique, redirections, hreflang FR/EN/AR, liens internes, JSON-LD, alt, indexabilité et rendu HTML statique après build et en production.
+- Garder les pages et contenus utiles à Google ; supprimer seulement le contenu creux, redondant ou sans utilité réelle.
+- Aucun changement massif de contenu/URL pour « faire du frais » ou viser un volume de mots.
+
+### Direction design et architecture
+- Une identité globale : dark navy/stadium, surfaces lisibles, typographie maîtrisée, grille et espacements cohérents ; accents BTTS et Over 2.5 distincts, or VIP très limité.
+- Un hero réutilisable, même langage visuel, titre et description propres à chaque page. La cohérence n'impose pas des titres ou textes identiques.
+- Match cards denses mais lisibles ; chiffres et barres uniquement quand ils représentent une donnée réelle ; aucune jauge décorative sans sens.
+- Mobile-first, Android bas/milieu de gamme, réseau mobile et batterie : réduire JS, images et animations ; respecter reduced-motion ; ne pas faire payer l'effet visuel en vitesse.
+- Ne pas appliquer aveuglément le document Meta AI (PR #164) : il s'agit d'une référence de direction artistique, pas d'une spécification technique ni d'une preuve de pertinence. Vérifier ses suggestions contre le produit réel, le code, les données et les règles ci-dessus.
+- PR #164 observée le 2026-12-08 : ouverte, non fusionnée, ajout documentaire de 1 fichier (+351 lignes). Ne pas fusionner uniquement pour appliquer une proposition visuelle.
+
+### Processus obligatoire avant livraison
+1. Inspecter le code, l'architecture, les routes et l'état réel de la branche/workflows ; ne pas supposer que l'ancien état est encore actuel.
+2. Faire l'inventaire avant/après des métadonnées et contenus SEO protégés.
+3. Vérifier les données sources, contrats API, flux, dates, calculs et tests avant toute modification de contenu factuel.
+4. Concevoir les composants réutilisables et nettoyer les textes par fonction de page, pas par suppression aveugle.
+5. Tester FR/EN/AR, RTL, mobile 360 px, tablette, desktop, accessibilité clavier/lecteur, navigation, prédictions, historique, VIP, paiement, liens partenaires.
+6. Exécuter tests unitaires/intégration, lint, typecheck, build, vérifications SEO/HTML, liens, JSON-LD et régressions.
+7. Fusionner et déployer uniquement si tous les contrôles requis sont verts et aucun déploiement incompatible n'est en cours.
+8. Vérifier les pages publiques, codes HTTP, rendu réel, assets, métadonnées, sitemap et fonctions critiques après déploiement.
+9. Documenter commit, run, résultats et éventuels écarts. Ne jamais déclarer « terminé », « vert », « fusionné » ou « déployé » sans preuve du résultat correspondant.
+
+### Règle de décision finale
+Chaque élément visible doit répondre à au moins une question : aide-t-il le visiteur à comprendre, comparer, décider, vérifier, naviguer ou agir ? Si non, le supprimer. Chaque affirmation doit être vérifiable ; chaque fonctionnalité doit réellement marcher ; chaque page doit avoir une raison d'exister. La confiance se gagne par la précision, la transparence et la constance, pas par des effets visuels ou des promesses.
