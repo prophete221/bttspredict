@@ -45,6 +45,9 @@ function selection(value) {
   if (normalized === 'non' || normalized === 'no') return 'no'
   return null
 }
+function escapeHtml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;')
+}
 function isStrictPick(row) {
   if (!row || row.ai_source !== 'gemini-stats-v1' || row.ai_abstain !== false ||
       row.ai_model !== 'gemini-3.5-flash-lite' || row.ai_response_status !== 'pick' ||
@@ -95,6 +98,13 @@ for (const route of routes) {
     const hasExpected = expected.some(row => exportedNames.has(String(row.home) + ' vs ' + String(row.away)))
     if (!hasExpected) {
       console.error('[btts-static] No currently validated upcoming match appears in ' + route.label + ' static HTML.')
+      process.exit(1)
+    }
+    const visibleHtml = html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '')
+    const hasVisibleMatch = expected.some(row =>
+      visibleHtml.includes(escapeHtml(row.home)) && visibleHtml.includes(escapeHtml(row.away)))
+    if (!hasVisibleMatch) {
+      console.error('[btts-static] JSON-LD exists, but no validated match is rendered in the initial visible HTML for ' + route.label + '.')
       process.exit(1)
     }
   }
