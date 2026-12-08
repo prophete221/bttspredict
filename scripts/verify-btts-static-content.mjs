@@ -1,23 +1,29 @@
 #!/usr/bin/env node
 /**
- * Ensure validated BTTS picks are present in the static HTML, not only after hydration.
- * An empty result is accepted only when the public feed has no upcoming strict Gemini pick.
+ * Ensure validated BTTS picks are present in the French and English static HTML,
+ * not only after hydration. An honestly empty validated feed remains allowed.
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = process.cwd()
 const payload = JSON.parse(readFileSync(join(root, 'public/predictions.json'), 'utf8'))
-const candidates = [
-  join(root, 'out/en/btts/predictions/today.html'),
-  join(root, 'out/en/btts/predictions/today/index.html'),
+const routes = [
+  {
+    label: 'fr',
+    candidates: [
+      join(root, 'out/btts/predictions/today.html'),
+      join(root, 'out/btts/predictions/today/index.html'),
+    ],
+  },
+  {
+    label: 'en',
+    candidates: [
+      join(root, 'out/en/btts/predictions/today.html'),
+      join(root, 'out/en/btts/predictions/today/index.html'),
+    ],
+  },
 ]
-const htmlPath = candidates.find(existsSync)
-if (!htmlPath) {
-  console.error('[btts-static] Exported /en/btts/predictions/today HTML was not found.')
-  process.exit(1)
-}
-const html = readFileSync(htmlPath, 'utf8')
 const parts = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Dakar', year: 'numeric', month: '2-digit', day: '2-digit',
 }).formatToParts(new Date())
@@ -65,25 +71,34 @@ const expected = rows.filter(row => {
   const kickoff = Date.UTC(year, month - 1, day, hours, minutes)
   return Number.isFinite(kickoff) && kickoff > now
 })
-let itemList
-for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-  try {
-    const parsed = JSON.parse(match[1])
-    if (parsed?.['@type'] === 'ItemList') { itemList = parsed; break }
-  } catch { /* another JSON-LD block may be independent */ }
-}
-if (expected.length > 0) {
-  if (!itemList || itemList['@type'] !== 'ItemList' ||
-      !Array.isArray(itemList.itemListElement) || itemList.itemListElement.length === 0) {
-    console.error('[btts-static] Upcoming validated picks exist, but the static HTML has no usable ItemList JSON-LD.')
+for (const route of routes) {
+  const htmlPath = route.candidates.find(existsSync)
+  if (!htmlPath) {
+    console.error('[btts-static] Exported ' + route.label + ' BTTS today HTML was not found.')
     process.exit(1)
   }
-  const exportedNames = new Set(itemList.itemListElement.map(item => item.name))
-  const hasExpected = expected.some(row => exportedNames.has(String(row.home) + ' vs ' + String(row.away)))
-  if (!hasExpected) {
-    console.error('[btts-static] No currently validated upcoming match from the public feed appears in static HTML.')
-    process.exit(1)
+  const html = readFileSync(htmlPath, 'utf8')
+  let itemList
+  for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const parsed = JSON.parse(match[1])
+      if (parsed?.['@type'] === 'ItemList') { itemList = parsed; break }
+    } catch { /* another JSON-LD block may be independent */ }
   }
+  if (expected.length > 0) {
+    if (!itemList || itemList['@type'] !== 'ItemList' ||
+        !Array.isArray(itemList.itemListElement) || itemList.itemListElement.length === 0) {
+      console.error('[btts-static] Upcoming validated picks exist, but ' + route.label + ' HTML has no usable ItemList JSON-LD.')
+      process.exit(1)
+    }
+    const exportedNames = new Set(itemList.itemListElement.map(item => item.name))
+    const hasExpected = expected.some(row => exportedNames.has(String(row.home) + ' vs ' + String(row.away)))
+    if (!hasExpected) {
+      console.error('[btts-static] No currently validated upcoming match appears in ' + route.label + ' static HTML.')
+      process.exit(1)
+    }
+  }
+  console.log('[btts-static] ' + route.label + ' OK — ' + expected.length +
+    ' strict upcoming source rows; ' + (itemList?.numberOfItems ?? 0) +
+    ' ItemList matches; ' + htmlPath.slice(root.length + 1))
 }
-console.log('[btts-static] OK — ' + expected.length + ' strict upcoming source rows; ' +
-  (itemList?.numberOfItems ?? 0) + ' ItemList matches; ' + htmlPath.slice(root.length + 1))
