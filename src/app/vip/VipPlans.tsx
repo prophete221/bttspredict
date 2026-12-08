@@ -18,7 +18,7 @@ const COPY = {
     trialName: 'Essai gratuit',
     trialPrice: '0 $',
     trialDuration: '72 heures',
-    trialBody: 'Découvre l’expérience VIP avec le parcours bookmaker existant.',
+    trialBody: 'Découvre l’expérience VIP.',
     gold: 'VIP Gold',
     diamond: 'VIP Diamond+',
     month: '/ 30 jours',
