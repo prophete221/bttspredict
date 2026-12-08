@@ -752,6 +752,11 @@ jobs:
           echo "enabled=true" >> "$GITHUB_OUTPUT"
           echo "Page de maintenance HTTP 503 activée; le site sera rouvert uniquement après les vérifications live."
  
+      - name: Verify maintenance page returns HTTP 503
+        if: ${{ success() && steps.maintenance-enable.outcome == 'success' }}
+        timeout-minutes: 2
+        run: node scripts/verify-maintenance-live.mjs --expect=503
+
       - name: Deploy to bttspredict.com via FTP (validated allowlist, no delete)
         id: ftp-upload
         timeout-minutes: 180
@@ -939,6 +944,11 @@ jobs:
           set -euo pipefail
           lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "set ssl:verify no; set net:timeout 60; set net:max-retries 3; set cmd:fail-exit yes; rm -f .maintenance.flag; bye"
           echo "Mode maintenance désactivé après validation des routes, redirections et du sitemap live."
+
+      - name: Verify site is live after maintenance release
+        if: ${{ success() }}
+        timeout-minutes: 2
+        run: node scripts/verify-maintenance-live.mjs --expect=200
 
       - name: Notify Bing via IndexNow
         if: success()
