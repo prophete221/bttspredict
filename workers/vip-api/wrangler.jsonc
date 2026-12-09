@@ -11,7 +11,7 @@
   "vars": {
     "UI_ORIGIN": "https://bttspredict.com",
     "UI_ORIGIN_WWW": "https://www.bttspredict.com",
-    "VIP_PUBLICATION_POLICY": "verified-auto-v1"
+    "VIP_PUBLICATION_POLICY": "paused-trilingual-required"
   },
   "d1_databases": [
     {
