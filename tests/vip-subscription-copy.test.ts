@@ -44,6 +44,9 @@ describe('VIP subscription offer copy', () => {
     expect(page.indexOf('<VipPlans')).toBeGreaterThan(-1)
     expect(page.indexOf('<VipWinHistory')).toBeGreaterThan(page.indexOf('<VipPlans'))
     expect(history).toContain('id="historique-vip"')
+    expect(page).toContain("window.location.hash !== '#historique-vip'")
+    expect(page).toContain("document.getElementById('historique-vip')?.scrollIntoView")
+    expect(page).toContain("window.addEventListener('hashchange', scrollToVipHistory)")
   })
 
   it('shows a focused three-plan landing page without legacy tutorials or video sections', () => {
