@@ -28,6 +28,27 @@ export default function VipPage() {
     trackAffiliateAction('platform', 'vip_page_view', 'vip-page-visit')
   }, [])
 
+  // The browser may process a cross-page hash before the client-rendered VIP
+  // history exists. Re-apply the anchor after hydration so it cannot land at
+  // the document footer when the target was initially missing.
+  useEffect(() => {
+    const scrollToVipHistory = () => {
+      if (window.location.hash !== '#historique-vip') return
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document.getElementById('historique-vip')?.scrollIntoView({
+            behavior: 'auto',
+            block: 'start',
+          })
+        })
+      })
+    }
+
+    scrollToVipHistory()
+    window.addEventListener('hashchange', scrollToVipHistory)
+    return () => window.removeEventListener('hashchange', scrollToVipHistory)
+  }, [])
+
   return (
     <div className="vipx vipx-clean" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <Navbar />
