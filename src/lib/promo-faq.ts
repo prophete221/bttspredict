@@ -148,9 +148,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
   '888starz': {
     fr: [
       { q: 'Quel est le code promo 888Starz ?', a: 'Le code exact présenté pour 888Starz est btts221, en minuscules.' },
-      { q: 'Quel bonus 888Starz est associé au code btts221 ?', a: 'L’offre associée à btts221 comprend un bonus de dépôt de 300 % utilisable dans le monde entier, du cashback, des bonus hebdomadaires et des free spins. Consultez les modalités affichées par 888Starz pour votre compte.' },
-      { q: 'Quels avantages comprend l’offre 888Starz ?', a: 'L’offre associée à btts221 comprend un bonus de dépôt de 300 % utilisable dans le monde entier, du cashback, des bonus hebdomadaires et des free spins. Cochez « Participer aux offres bonus » à l’inscription, puis consultez les modalités affichées par 888Starz avant de déposer.' },
-      { q: 'Le code btts221 garantit-il un pari gratuit ?', a: 'Les free spins font partie des avantages annoncés ; ils sont distincts d’un pari gratuit ou d’un bonus sans dépôt. Consultez leurs conditions d’utilisation et les règles de retrait chez 888Starz.' },
+      { q: 'Quel bonus 888Starz est associé au code btts221 ?', a: 'L’offre associée à btts221 comprend un bonus de dépôt de 300 % utilisable dans le monde entier, du cashback, des bonus hebdomadaires. Consultez les modalités affichées par 888Starz pour votre compte.' },
+      { q: 'Quels avantages comprend l’offre 888Starz ?', a: 'L’offre associée à btts221 comprend un bonus de dépôt de 300 % utilisable dans le monde entier, du cashback, des bonus hebdomadaires. Cochez « Participer aux offres bonus » à l’inscription, puis consultez les modalités affichées par 888Starz avant de déposer.' },
+      { q: 'Le code btts221 garantit-il un pari gratuit ?', a: 'Aucun pari gratuit distinct ni bonus sans dépôt n’est confirmé ici. Les avantages présentés sont un bonus de dépôt, du cashback et des bonus hebdomadaires ; vérifiez les modalités chez 888Starz.' },
       { q: 'Comment vérifier que btts221 est appliqué ?', a: 'Copiez btts221, tapez-le dans le champ « Code promotionnel » et cochez « Participer aux offres bonus » à l’inscription : un clic sur un lien ou un téléchargement ne prouve pas l’activation. Le bonus annoncé jusqu’à 300 % doit apparaître sur votre solde bonus après le dépôt.' },
       { q: 'Que faire si 888Starz ne reconnaît pas btts221 ?', a: 'Vérifiez la saisie exacte et consultez les conditions affichées par 888Starz pour votre compte avant de déposer.' },
       { q: 'Le code btts221 est-il réservé aux nouveaux inscrits ?', a: 'Les informations disponibles ne précisent pas l’éligibilité. Demandez à 888Starz si btts221 s’applique à votre situation avant tout dépôt.' },
@@ -163,9 +163,9 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
-      { q: 'What is the 888Starz bonus code?', a: 'The btts221 code is associated with a 300% deposit bonus available worldwide, cashback, weekly bonuses and free spins. Review the terms displayed by 888Starz for your account.' },
-      { q: 'What does the 888Starz offer include?', a: 'The offer attached to btts221 includes a 300% deposit bonus available worldwide, cashback, weekly bonuses and free spins. Tick “Participate in bonus offers” at sign-up, then review the terms displayed by 888Starz before depositing.' },
-      { q: 'Does btts221 guarantee a free bet?', a: 'Free spins are among the advertised benefits; they are different from a separate free bet or no-deposit bonus. Review their usage and withdrawal terms with 888Starz.' },
+      { q: 'What is the 888Starz bonus code?', a: 'The btts221 code is associated with a 300% deposit bonus available worldwide, cashback, weekly bonuses. Review the terms displayed by 888Starz for your account.' },
+      { q: 'What does the 888Starz offer include?', a: 'The offer attached to btts221 includes a 300% deposit bonus available worldwide, cashback, weekly bonuses. Tick “Participate in bonus offers” at sign-up, then review the terms displayed by 888Starz before depositing.' },
+      { q: 'Does btts221 guarantee a free bet?', a: 'No separate free bet or no-deposit bonus is confirmed here. The benefits presented are a deposit bonus, cashback and weekly bonuses; check the terms with 888Starz.' },
       { q: 'How can I check whether btts221 was applied?', a: 'Copy btts221, open the official 888Starz interface and check whether a promo-code field or matching offer is displayed. Clicking a link or downloading an app does not prove activation.' },
       { q: 'What if 888Starz does not recognise btts221?', a: 'Check the exact spelling and review the offer terms displayed by 888Starz for your account before depositing.' },
       { q: 'Is btts221 reserved for new customers?', a: 'The available information does not state eligibility. Ask 888Starz whether btts221 applies to your situation before depositing.' },
@@ -178,8 +178,8 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
     ],
     ar: [
       { q: 'ما هو الرمز الترويجي لـ 888Starz؟', a: 'الرمز الدقيق المعروض لـ 888Starz هو btts221 بالأحرف الصغيرة.' },
-      { q: 'ما المزايا التي يتضمنها عرض 888Starz؟', a: 'يرتبط الرمز btts221 بمكافأة إيداع بنسبة 300% متاحة حول العالم، واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. ضع علامة في خانة « المشاركة في عروض المكافآت » عند التسجيل، ثم راجع الشروط المعروضة لدى 888Starz قبل الإيداع.' },
-      { q: 'هل يضمن الرمز btts221 رهانًا مجانيًا؟', a: 'اللفات المجانية من بين المزايا المعلنة، وهي تختلف عن الرهان المجاني المنفصل أو المكافأة دون إيداع. راجع شروط استخدامها والسحب لدى 888Starz.' },
+      { q: 'ما المزايا التي يتضمنها عرض 888Starz؟', a: 'يرتبط الرمز btts221 بمكافأة إيداع بنسبة 300% متاحة حول العالم، واسترداد نقدي ومكافآت أسبوعية. ضع علامة في خانة « المشاركة في عروض المكافآت » عند التسجيل، ثم راجع الشروط المعروضة لدى 888Starz قبل الإيداع.' },
+      { q: 'هل يضمن الرمز btts221 رهانًا مجانيًا؟', a: 'لا يوجد هنا تأكيد لرهان مجاني مستقل أو مكافأة دون إيداع. المزايا المعروضة هي مكافأة إيداع واسترداد نقدي ومكافآت أسبوعية؛ تحقق من الشروط لدى 888Starz.' },
       { q: 'كيف أتحقق من تطبيق الرمز btts221؟', a: 'انسخ btts221 وافتح واجهة 888Starz الرسمية، ثم تحقق من ظهور حقل للرمز أو عرض مطابق. فتح الرابط أو تنزيل التطبيق لا يثبت تفعيل الرمز.' },
       { q: 'ماذا أفعل إذا لم يتعرف 888Starz على btts221؟', a: 'تحقق من كتابة الرمز بدقة وراجع شروط العرض المعروضة من 888Starz لحسابك قبل الإيداع.' },
       { q: 'هل الرمز btts221 مخصص للعملاء الجدد فقط؟', a: 'المعلومات المتاحة لا تحدد الأهلية. اسأل 888Starz عما إذا كان btts221 ينطبق على وضعك قبل الإيداع.' },
