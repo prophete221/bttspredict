@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
-    ? 'Linebet promo code VISION221, international: deposit bonus of up to 300%, cashback and weekly bonuses. Activation in 4 steps, 17 African countries and Mobile Money. 18+.'
-    : 'برومو كود Linebet الدولي VISION221: مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. تفعيل في 4 خطوات و17 بلدًا إفريقيًا والمحفظة النقالة. +18.'
+    ? 'Linebet promo code VISION221, international: advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step activation guide and checks before depositing. 18+.'
+    : 'برومو كود Linebet الدولي VISION221: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل التفعيل في 4 خطوات والتحقق من الشروط قبل الإيداع. +18.'
   return {
     title,
     description,
