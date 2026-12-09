@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
-    ? 'Melbet promo code Bttswin (capital B): deposit bonus of up to 300%, cashback and weekly bonuses. Activation in 4 steps, African countries and Mobile Money. 18+.'
-    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. تفعيل في 4 خطوات وبلدان إفريقيا والمحفظة النقالة وحل الرمز المرفوض. +18.'
+    ? 'Melbet promo code Bttswin (capital B): advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step activation guide and checks before depositing. 18+.'
+    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل التفعيل في 4 خطوات وما يجب التحقق منه قبل الإيداع. +18.'
   return {
     title,
     description,
