@@ -225,7 +225,7 @@ export default function PolitiqueConfidentialitePage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Le site contient des liens vers des services externes et un module Analytics conditionnel. Les services effectivement actifs peuvent dépendre de la configuration du déploiement.
+                    Le site propose des liens vers des services externes. Google Analytics 4 peut également mesurer l’audience lorsque le service est configuré et que vous avez donné votre consentement.
                   </p>
 
                   <h3 className="text-lg text-gold font-semibold mt-4 mb-2">4.1 Service d&apos;analyse</h3>
@@ -243,7 +243,7 @@ export default function PolitiqueConfidentialitePage() {
 
                   <h3 className="text-lg text-gold font-semibold mt-4 mb-2">4.3 Autres services</h3>
                   <p>
-                    Les destinations ouvertes par les liens externes sont exploitées par leurs fournisseurs respectifs. Le présent texte ne prétend pas dresser la liste complète des services tiers actifs ni décrire leurs pratiques.
+                    Les services ouverts depuis les liens externes sont gérés par leurs fournisseurs respectifs. Après votre redirection, leurs propres conditions et politiques de confidentialité s’appliquent.
                   </p>
                 </div>
               </article>
@@ -370,7 +370,7 @@ export default function PolitiqueConfidentialitePage() {
 
               {/* Last updated */}
               <p className="text-center text-xs text-cendre pt-4">
-                Dernière mise à jour : Juin 2026
+                Dernière mise à jour : 9 décembre 2026
               </p>
             </div>
           </div>
