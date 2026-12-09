@@ -149,7 +149,7 @@ export const TRANSLATIONS = {
     faqItems: [
       { q: 'Qu’est-ce que le BTTS ?', a: 'BTTS signifie que les deux équipes marquent au moins un but. Il s’agit d’une estimation statistique, jamais d’une garantie.' },
       { q: 'Les pronostics sont-ils garantis ?', a: 'Non. Les paris sportifs comportent un risque de perte et aucun résultat futur n’est garanti.' },
-      { q: 'Comment les données sont-elles suivies ?', a: 'Les pronostics sont horodatés puis comparés au résultat officiel après le match.' },
+      { q: 'Comment les données sont-elles suivies ?', a: 'Les pronostics sont horodatés puis comparés au score final à partir des sources sportives disponibles.' },
       { q: 'BTTSPredict prend-il des paris ?', a: 'Non. BTTSPredict publie des informations et des liens d’affiliation, mais ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Les abonnements VIP se paient en crypto ; l’accès est activé après vérification du paiement.' },
     ],
   },
@@ -270,7 +270,7 @@ export const TRANSLATIONS = {
     faqItems: [
       { q: 'What does BTTS mean?', a: 'BTTS means that both teams score at least one goal. BTTSPredict publishes a public BTTS pick only when the selection is included in the public picks after passing validation; no result is guaranteed.' },
       { q: 'Are predictions guaranteed?', a: 'No. Sports betting carries a risk of loss and no future result is guaranteed.' },
-      { q: 'How are results tracked?', a: 'Predictions are time-stamped and compared with the official result after the match.' },
+      { q: 'How are results tracked?', a: 'Predictions are time-stamped and checked against the final score using available sports data sources.' },
       { q: 'Does BTTSPredict take bets?', a: 'No. BTTSPredict publishes information and affiliate links; it does not accept bets or bookmaker deposits. VIP subscriptions are paid in cryptocurrency; access is activated after payment verification.' },
     ],
   },
@@ -391,7 +391,7 @@ export const TRANSLATIONS = {
     faqItems: [
       { q: 'ما معنى BTTS؟', a: 'يعني BTTS أن يسجل كلا الفريقين هدفاً واحداً على الأقل. لا يظهر اختيار BTTS العام في BTTSPredict إلا إذا ورد ضمن الاختيارات العامة بعد اجتياز التحقق؛ ولا توجد نتيجة مضمونة.' },
       { q: 'هل التوقعات مضمونة؟', a: 'لا. المراهنات الرياضية تنطوي على خطر الخسارة ولا توجد ضمانات لأي نتيجة مستقبلية.' },
-      { q: 'كيف يتم تتبع النتائج؟', a: 'يتم تأريخ التوقعات ومقارنتها بالنتيجة الرسمية بعد انتهاء المباراة.' },
+      { q: 'كيف يتم تتبع النتائج؟', a: 'يتم تسجيل وقت نشر التوقعات ثم التحقق منها بمقارنة النتيجة النهائية مع مصادر البيانات الرياضية المتاحة.' },
       { q: 'هل تقبل BTTSPredict الرهانات؟', a: 'لا. تنشر BTTSPredict المعلومات وروابط الإحالة، ولا تقبل الرهانات ولا تستقبل إيداعات شركات المراهنات. تُدفع اشتراكات VIP بالعملات الرقمية، ويُفعَّل الوصول بعد التحقق من الدفع.' },
     ],
   },
