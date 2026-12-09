@@ -104,7 +104,7 @@ export const FAQ_ITEMS = [
 
 export const HOME_FAQ_ITEMS = [FAQ_ITEMS[0], FAQ_ITEMS[1], FAQ_ITEMS[3], FAQ_ITEMS[2]]
 
-export const VIP_DESCRIPTION = 'Essai gratuit de 72 heures sur demande, soumis à validation manuelle. Abonnements payants réglés en crypto, activés après vérification du paiement.'
+export const VIP_DESCRIPTION = 'Accès découverte de 72 heures sur demande, soumis à validation manuelle et à un dépôt de 3 $ auprès du bookmaker. Abonnements payants réglés en crypto, activés après vérification du paiement.'
 export const LONASE = { name: 'LONASE', description: 'Loterie Nationale du Sénégal' }
 
 export const LEGAL = {
