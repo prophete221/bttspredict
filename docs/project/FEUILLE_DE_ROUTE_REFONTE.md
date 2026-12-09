@@ -1,0 +1,213 @@
+# Feuille de route de refonte — BTTSPredict
+
+**Document de référence opérationnel.** À consulter avant chaque phase, chaque lot et chaque reprise de travail.
+**Dernière mise à jour :** 2026-12-09 (UTC)
+**Dépôt :** `prophete221/bttspredict`
+**Production :** `https://bttspredict.com`
+
+## 1. Objectif
+
+Faire de BTTSPredict une plateforme internationale premium d'analyse et de pronostics football, mobile-first, fiable et commercialement efficace. La refonte doit améliorer l'expérience, la compréhension des marchés, la confiance, les inscriptions partenaires et les ventes VIP sans dégrader les données, les calculs, les fonctionnalités ni le référencement existant.
+
+## 2. Identité et décisions approuvées
+
+- Marque unique : **BTTSPredict**.
+- Conserver les formulations protégées : **« Plateforme N°1 Mondiale »** et **« BTTS & Over 2.5 Master »**.
+- VISION221 est exclusivement le code promotionnel LINEBET, jamais le nom de la plateforme.
+- Direction visuelle de référence déjà documentée dans `docs/design/BTTSPREDICT_DESIGN_SYSTEM.md` et dans le rapport « Glacier Data » du 8 décembre : base midnight/navy, surfaces sobres, accent bleu glacier, lavande froide pour le marché Over 2.5 et l'univers VIP, forte lisibilité, effets discrets. Ne pas réintroduire les anciens verts bookmaker, néons, or jackpot ou effets 3D bruyants.
+- Navigation mobile : exactement trois entrées **ACCUEIL / PRONOSTICS / VIP**, avec équivalents localisés FR/EN/AR.
+- Langues : français, anglais et arabe. L'arabe doit être réellement RTL (direction, alignements, espacements logiques, navigation).
+- Expérience mobile prioritaire, notamment Android et largeurs étroites.
+- Priorité commerciale partenaires : LINEBET et 1xBet, puis MelBet et 888Starz. Ne retirer aucun partenaire secondaire.
+
+### Codes partenaires exacts
+
+| Partenaire | Code exact | Priorité |
+|---|---|---|
+| LINEBET | `VISION221` | Principale |
+| 1xBet | `vipbtts` | Principale |
+| MelBet | `Bttswin` | Secondaire |
+| 888Starz | `btts221` | Secondaire |
+
+Préserver les URLs affiliées, paramètres, identifiants et mécanismes d'attribution existants. Ne jamais inventer de conditions, montants, dépôts minimums, free spins, rollover, moyens de paiement ou éligibilité.
+
+## 3. État initial vérifié au 9 décembre 2026
+
+### Git et production
+
+- Branche par défaut : `main`.
+- HEAD `main` observé : `ba69fcef9f5525007f2f09c5ffaf4e13222ca96c`.
+- Dernier commit : correctif de l'ancre `#historique-vip` (PR #173).
+- PR #173 fusionnée le 9 décembre. Workflow FTP LWS du commit `ba69fcef...` : exécution push #48400416506 réussie; exécution planifiée #48409845507 également réussie.
+- PR #167 « Move Match Center below predictions » est encore ouverte; ne pas l'absorber dans la refonte sans revue et décision séparées.
+- Branche d'audit concurrentiel `audit/seo-concurrents-2026-12-10`, commit `8fdbe923...`, reste séparée de `main`. Son rapport a été relu : base documentaire utile, mais plusieurs conclusions doivent être corrigées avant d'en tirer des actions (API de recherche ≠ positions Google, faux positif `rel=sponsored`, seuil de mots arbitraire, etc.).
+- PR #165 « Glacier Data » est marquée fusionnée par l'API GitHub au 8 décembre; son HEAD est un ancêtre de `main`. Le rapport de cette livraison contient toutefois une phrase finale contradictoire indiquant qu'elle n'aurait pas été fusionnée. La feuille de route retient l'état GitHub vérifié et demande de corriger la traçabilité documentaire.
+- Le rapport « Glacier Data » déclare 859 tests Vitest réussis, TypeScript, ESLint et build réussis, 0 débordement sur 10 largeurs × 4 routes, et contrôles SEO postbuild stables. Ce sont des résultats consignés dans le rapport de livraison, pas des tests réexécutés pendant le présent audit.
+- Le workflow FTP récent est réussi, mais il ne prouve pas à lui seul que chaque détail visuel a été vérifié sur un vrai téléphone Android.
+
+### Livraisons déjà présentes à préserver
+
+- Refonte « Glacier Data » : `src/app/art-2026.css`, `PredictionCardV2.tsx`, familles Accueil/BTTS/Over 2.5/match/VIP/statistiques/historique et RTL selon le rapport du 8 décembre.
+- Correctif de l'ancre VIP `#historique-vip` : offres/plans en premier, historique tout en bas; ne jamais déplacer l'historique au-dessus des offres. Le défilement a un correctif post-hydratation, mais son comportement visuel sur téléphone réel reste à confirmer par test utilisateur.
+- Les captures avant/après de la livraison « Glacier Data » sont dans `docs/project/reports/preuves-refonte-artistique-2026-12-08/`.
+
+### Anomalies et réserves déjà connues
+
+- Page `/code-promo-linebet-senegal` : la route publique redirige actuellement vers `/code-promo-linebet`, malgré des fichiers dédiés dans le dépôt. Le contenu dédié contient des affirmations sur inscription et moyens de paiement à vérifier auprès de sources officielles avant toute remise en ligne.
+- Audit concurrentiel : résultats SERP via API ne doivent pas être décrits comme positions Google mesurées; Bing a été écarté car dégradé; attribut `rel=sponsored` déjà présent dans les snapshots contrôlés LineBet/1xBet; ne pas imposer 3 500 mots/page.
+- Des problèmes SEO plus anciens (routes AR, hreflang, sitemap, redirections HTTP/WWW, liens internes, données structurées) ont été rapportés; leur état actuel doit être vérifié avant correction.
+- Les cinq pages suivantes sont protégées : `/en/btts-and-over-2-5-predictions-today`, `/en`, `/en/over-2-5/predictions/today`, `/`, `/en/ai-correct-score-predictions`. Aucun changement d'URL, canonical, redirection, title, H1 principal ou contenu performant sans analyse et approbation spécifiques.
+
+## 4. Phases et critères d'acceptation
+
+Les statuts ne sont modifiés qu'après vérification. « Implémenté » ne signifie pas automatiquement « vérifié en production ».
+
+| Phase | Périmètre | Statut au 09-12 |
+|---|---|---|
+| 0 | Audit, sauvegarde, inventaire, état Git/production, protection SEO | **En cours** |
+| 1 | Direction artistique et design system | **Implémenté dans main selon PR #165; vérification de production à compléter** |
+| 2 | Navigation, composants partagés, responsive, accessibilité | **Partiellement implémenté; audit du code actuel requis** |
+| 3 | Accueil, BTTS, Over 2.5, match, statistiques, historique | **Refonte majeure présente; recette fonctionnelle complète à faire** |
+| 4 | Pages promotionnelles et parcours d'inscription | **À auditer; priorité commerciale élevée** |
+| 5 | FR / EN / AR, parité et RTL | **Socle existant et contrôles rapportés; audit route par route à faire** |
+| 6 | VIP, abonnements, paiement et conversion | **Refonte visuelle et ancre VIP livrées; audit transactionnel/sécurité à faire** |
+| 7 | SEO technique, contenu et visibilité | **Audit concurrentiel disponible mais à corriger; audit GSC/live requis** |
+| 8 | Tests de non-régression, mobile réel, performance et recette | **À compléter** |
+| 9 | Fusion et déploiement | **À chaque lot : autorisation explicite obligatoire; aucun déploiement global autorisé par ce document** |
+
+### Phase 0 — Audit et sécurisation
+
+Avant tout développement :
+1. Relever le HEAD de `main`, branches actives, PR ouvertes, workflows et état de déploiement.
+2. Vérifier la sauvegarde et la possibilité de revenir au commit stable.
+3. Cartographier routes, pages, composants, données, APIs, authentification, VIP, paiements, affiliations, tests et scripts de build/déploiement.
+4. Vérifier l'état live des pages prioritaires, codes promo, redirections, canonicals, robots, sitemap, hreflang et liens internes.
+5. Examiner les données Search Console par requête, page, pays et langue avant toute décision SEO.
+6. Classer les constats : fait vérifié, hypothèse, risque, recommandation, décision attendue.
+7. Mettre à jour le journal et cette feuille de route avant de commencer une modification applicative.
+
+**Acceptation :** état de référence daté, inventaire et liste de risques documentés, aucune zone sensible modifiée.
+
+### Phase 1 — Design system
+
+- Utiliser « Glacier Data » comme référence actuelle; ne pas repartir d'une nouvelle direction sans décision du propriétaire.
+- Contrôler les tokens, contrastes AA, typographies, grilles, cartes, états vides/chargement/erreur, focus clavier et reduced-motion.
+- Contrôler cohérence des couleurs par marché : BTTS bleu glacier; Over 2.5 lavande; états de résultat avec libellé et couleur.
+- Éliminer les styles morts uniquement dans un lot séparé, après preuve d'absence d'usage et tests.
+- Ne pas ajouter de gradients, halos, effets 3D ou décorations au détriment de la lisibilité.
+
+**Acceptation :** tokens centralisés, composants cohérents, aucun contraste insuffisant, aucune régression fonctionnelle.
+
+### Phase 2 — Navigation et composants partagés
+
+- Vérifier les trois onglets mobiles ACCUEIL / PRONOSTICS / VIP et leurs routes localisées.
+- Vérifier navigation desktop, footer, menus, dialogues, boutons, formulaires, états d'erreur.
+- Cibles tactiles au moins 44 px; aucun débordement horizontal; focus visible et ordre clavier correct.
+- Tester FR/EN/AR et RTL sur les composants partagés.
+
+**Acceptation :** navigation stable sur les largeurs 320, 360, 375, 390, 412, 430, 768, 1024, 1280 et 1440 px; aucune route cassée.
+
+### Phase 3 — Pages principales
+
+- Accueil : hiérarchie claire, matchs importants, accès direct aux pronostics, confiance et navigation.
+- BTTS / Over 2.5 : cartes lisibles, filtres tactiles, marchés et probabilités expliqués, fraîcheur/source visibles.
+- Match : analyse, forme, statistiques, marchés et scores; aucune donnée inventée.
+- Statistiques / historique / résultats : états vérifiés, filtres et cohérence des résultats.
+- Préserver le pipeline de données, calculs, filtres, mapping de marchés, scores estimés et historique.
+
+**Acceptation :** tests de contrat des données, routes et métadonnées inchangées sauf approbation; captures réelles avant/après.
+
+### Phase 4 — Pages promotionnelles
+
+Priorité transactionnelle : « code promo / bonus / inscription », distincte des pages pronostics.
+
+Pour chaque partenaire :
+1. Code exact et destination affiliée existante.
+2. Offre réellement confirmée et date de vérification clairement distincte de la date de mise à jour éditoriale.
+3. Procédure d'inscription et d'activation vérifiée.
+4. Conditions disponibles, sans supposition.
+5. CTA clair, copie du code et dépannage si refus.
+6. Tracking mesurable sans prétendre connaître les inscriptions si le partenaire ne confirme pas.
+
+Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la route LineBet Sénégal seulement après vérification officielle de chaque affirmation et validation du contenu final.
+
+**Acceptation :** aucun lien affilié perdu, aucun code altéré, aucun bonus ou moyen de paiement inventé, CTA fonctionnels et événements de clic contrôlés.
+
+### Phase 5 — Internationalisation
+
+- Vérifier parité de contenu et de métadonnées FR/EN/AR.
+- Vérifier `lang`, `dir`, hreflang, canonical et sitemap sur les routes éligibles.
+- RTL complet : alignement, marges logiques, icônes directionnelles, formulaires, navigation et cartes.
+- Ne pas créer des pages pays en série sans preuve GSC, contenu réellement local et disponibilité légale/commerciale vérifiée.
+
+**Acceptation :** matrice de routes par langue, aucune traduction manquante critique, aucun hreflang/canonical contradictoire.
+
+### Phase 6 — VIP et monétisation
+
+- Respecter impérativement l'ordre : plans/offres d'abord, historique VIP tout en bas.
+- Conserver l'ancre d'accueil `#historique-vip` et le défilement vers la section.
+- Auditer les plans, accès, trial Discovery 7 jours, checkout, confirmation, activation, historique, compte et parcours d'assistance.
+- Binance/crypto et Telegram uniquement selon les mécanismes réellement présents et validés; ne pas annoncer de paiement automatique si la vérification est manuelle.
+- Protéger Firebase/Auth, entitlements, vérification serveur, D1, migrations, API, secrets et automatisations.
+- Ne jamais afficher un statut VIP avant confirmation fiable du paiement.
+
+**Acceptation :** tests des états paiement (réussi, échoué, en attente, doublon), contrôle d'accès serveur, historique cohérent et aucun secret exposé.
+
+### Phase 7 — SEO et acquisition
+
+- Examiner Search Console : requêtes, clics, impressions, CTR, position, pays, pages, périodes comparables.
+- Préserver les mots-clés utiles (« fiable », « surebet », « meilleur pronostic ») lorsqu'ils correspondent à l'intention et sont justifiables.
+- Distinguer SERP API de positions Google réellement mesurées.
+- Corriger les erreurs 404/403, sitemap, hreflang, canonical, redirections et liens cassés après vérification live.
+- Vérifier `rel=sponsored` sur toutes les destinations affiliées; ne pas proposer de correction déjà en place.
+- Ajouter données structurées utiles (ex. BreadcrumbList) sans promesse de hausse de ranking.
+- Écrire pour satisfaire l'intention, pas pour atteindre un nombre de mots arbitraire.
+
+**Acceptation :** rapport avant/après basé sur données réelles, liste de pages touchées, validation des canonicals/URLs et contrôle des pages protégées.
+
+### Phase 8 — Recette complète
+
+- TypeScript, ESLint, Vitest, tests Python, build export/production.
+- Tests de liens, routes, métadonnées, données, affiliations, formulaires, authentification et paiements.
+- Playwright sur les 10 largeurs cibles, 4 familles principales au minimum, console sans erreur et sans overflow.
+- Captures avant/après et preview vérifiable.
+- Test utilisateur sur téléphone Android réel lorsque l'interaction tactile ou le comportement navigateur est important.
+- Toute suite non exécutée doit être explicitement marquée « non exécutée ».
+
+**Acceptation :** résultats exacts et reproductibles, aucune régression P0/P1, rapport de recette complet.
+
+### Phase 9 — Livraison
+
+- Branche dédiée issue du `main` vérifié au début du lot.
+- Petits commits et PR draft, diff relu fichier par fichier.
+- Vérifier les workflows et les artefacts; ne pas assimiler un succès PR à un déploiement production.
+- Fusion et déploiement FTP LWS uniquement après autorisation explicite.
+- Après déploiement : vérifier le commit servi, routes critiques, pages promo, VIP, SEO et logs disponibles.
+- Prévoir rollback vers le commit de production précédent.
+
+**Aucune autorisation générale de fusion ou de déploiement n'est accordée par la validation de cette feuille de route.**
+
+## 5. Règles de travail obligatoires à chaque étape
+
+1. Lire cette feuille de route et le dernier journal avant d'agir.
+2. Relever HEAD, branche, PR ouvertes et état du workflow.
+3. Définir le périmètre, fichiers touchés, risques et critères d'acceptation.
+4. Ne travailler que sur une branche dédiée; jamais de commit direct sur `main`.
+5. Ne jamais mélanger BTTSPredict avec `prophete221/prophetebeta` ou `bttsbet.online`.
+6. Ne modifier aucune donnée de pronostic, logique métier, authentification, paiement, affiliation ou ressource de production sans autorisation spécifique.
+7. Ne supprimer aucune route, donnée, page, contenu ou test sans justification documentée et validation.
+8. Après le lot : exécuter les tests pertinents, lire le diff, vérifier les fichiers, consigner les SHA exacts et mettre à jour le journal.
+9. Distinguer explicitement : vérifié dans le dépôt, vérifié en preview, vérifié en production, déclaré par un collaborateur, non vérifié.
+10. Si une information manque ou si le périmètre touche une zone protégée, arrêter et demander une décision plutôt que deviner.
+11. Ne jamais prétendre qu'un test, une vérification mobile, une fusion ou un déploiement a eu lieu sans preuve.
+
+## 6. Journal des mises à jour de cette feuille de route
+
+### 2026-12-09 — Création de la feuille de route opérationnelle
+
+- **Base Git vérifiée :** `main` à `ba69fcef9f5525007f2f09c5ffaf4e13222ca96c`.
+- **Branche documentaire prévue :** `docs/roadmap-refonte-suivi-2026-12-09`.
+- **Constats :** PR #173 fusionnée; workflow FTP push #48400416506 réussi; PR #165 signalée fusionnée par l'API GitHub et son HEAD est ancêtre de main; PR #167 toujours ouverte; audit concurrentiel sur une branche distincte.
+- **Limites :** aucun audit exhaustif de toutes les routes live, aucun test sur appareil Android réel, aucun test applicatif relancé pendant la création du document.
+- **Changements applicatifs :** aucun.
+- **Fusion/déploiement de la présente feuille de route :** non autorisés.
