@@ -13763,7 +13763,9 @@
       "prediction": "Oui",
       "proba": 0.74,
       "confidence": 74,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "queenspa-vs-wolverha-2026-12-08",
@@ -13953,7 +13955,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "blackbur-vs-norwichc-2026-12-08",
@@ -14143,7 +14147,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "barcelon-vs-manchest-2026-12-08",
@@ -14340,7 +14346,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-09T01:59:02.543Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

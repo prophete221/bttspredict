@@ -27598,7 +27598,9 @@
       "prediction": "Oui",
       "proba": 0.74,
       "confidence": 74,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "queenspa-vs-wolverha-2026-12-08",
@@ -27788,7 +27790,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "blackbur-vs-norwichc-2026-12-08",
@@ -27962,7 +27966,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "barcelon-vs-manchest-2026-12-08",
@@ -28159,7 +28165,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-09T01:59:02.543Z"
     },
     {
       "id": "benevent-vs-padova-2026-12-08",
@@ -28526,7 +28534,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "asroma-vs-sporting-2026-12-08",
@@ -28723,7 +28733,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "manchest-vs-rbleipzi-2026-12-08",
@@ -28920,7 +28932,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "peru-vs-panama-2026-12-09",
@@ -33733,7 +33747,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "millwall-vs-sheffiel-2026-12-08",
@@ -33923,7 +33939,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "asroma-vs-sporting-2026-12-08",
@@ -34120,7 +34138,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "southamp-vs-burnley-2026-12-09",
@@ -35017,7 +35037,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "barcelon-vs-manchest-2026-12-08",
@@ -35213,7 +35235,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-09T01:59:02.543Z"
     },
     {
       "id": "ascoli-vs-juvestab-2026-12-08",
@@ -35403,7 +35427,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "palermo-vs-cremones-2026-12-09",
@@ -36540,7 +36566,9 @@
       "ai_source": "gemini-stats-v1",
       "ai_model": "gemini-3.5-flash-lite",
       "ai_response_status": "abstain",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "borussia-vs-internaz-2026-12-09",

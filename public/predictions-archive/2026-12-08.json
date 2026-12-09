@@ -13701,7 +13701,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-09T01:59:02.543Z"
     },
     {
       "id": "barcelon-vs-manchest-2026-12-08",
@@ -13898,7 +13900,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-09T01:59:02.543Z"
     },
     {
       "id": "ascoli-vs-juvestab-2026-12-08",
@@ -14088,7 +14092,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "ascoli-vs-juvestab-2026-12-08",
@@ -14284,7 +14290,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "millwall-vs-sheffiel-2026-12-08",
@@ -14474,7 +14482,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "millwall-vs-sheffiel-2026-12-08",
@@ -14670,7 +14680,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "asroma-vs-sporting-2026-12-08",
@@ -14867,7 +14879,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "asroma-vs-sporting-2026-12-08",
@@ -15064,7 +15078,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "manchest-vs-rbleipzi-2026-12-08",
@@ -15260,7 +15276,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "manchest-vs-rbleipzi-2026-12-08",
@@ -15457,7 +15475,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "napoli-vs-clubbrug-2026-12-08",
@@ -15653,7 +15673,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-09T01:59:02.544Z"
     },
     {
       "id": "napoli-vs-clubbrug-2026-12-08",
@@ -15849,7 +15871,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "vicenza-vs-mantova-2026-12-08",
@@ -16442,7 +16466,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "sampdori-vs-modena-2026-12-08",
@@ -16638,7 +16664,9 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "westhamu-vs-middlesb-2026-12-08",
@@ -16833,7 +16861,9 @@
       "prediction": "Non",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "birmingh-vs-watford-2026-12-08",
@@ -17028,7 +17058,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "wrexham-vs-charlton-2026-12-08",
@@ -17223,7 +17255,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "westbrom-vs-cardiffc-2026-12-08",
@@ -17418,7 +17452,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "swanseac-vs-boltonwa-2026-12-08",
@@ -17608,7 +17644,9 @@
       "prediction": "Oui",
       "proba": 0.74,
       "confidence": 74,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "swanseac-vs-boltonwa-2026-12-08",
@@ -17804,7 +17842,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "blackbur-vs-norwichc-2026-12-08",
@@ -17994,7 +18034,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "queenspa-vs-wolverha-2026-12-08",
@@ -18184,7 +18226,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "villarre-vs-sabahfk-2026-12-08",
@@ -18380,7 +18424,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "villarre-vs-sabahfk-2026-12-08",
@@ -18576,7 +18622,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-09T01:59:02.545Z"
     },
     {
       "id": "palermo-vs-cremones-2026-12-09",
@@ -21080,7 +21128,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "vikingfk-vs-feyenoor-2026-12-08",
@@ -21276,7 +21326,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "aekathen-vs-galatasa-2026-12-08",
@@ -21473,7 +21525,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "aekathen-vs-galatasa-2026-12-08",
@@ -21670,7 +21724,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "astonvil-vs-parissai-2026-12-08",
@@ -21867,7 +21923,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "astonvil-vs-parissai-2026-12-08",
@@ -22064,7 +22122,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "bayernmu-vs-slaviapr-2026-12-08",
@@ -22261,7 +22321,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-5",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "bayernmu-vs-slaviapr-2026-12-08",
@@ -22458,7 +22520,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-5",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "realsoci-vs-torreens-2026-12-10",
@@ -23799,7 +23863,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-09T01:59:02.547Z"
     },
     {
       "id": "queenspa-vs-wolverha-2026-12-08",
@@ -23995,7 +24061,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-09T01:59:02.548Z"
     },
     {
       "id": "westhamu-vs-middlesb-2026-12-08",
@@ -24192,7 +24260,9 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-09T01:59:02.548Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"
