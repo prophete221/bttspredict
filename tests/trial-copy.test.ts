@@ -2,18 +2,17 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 /**
- * Brief §10.1 — parcours d'essai de 72 h :
- * le texte doit être exactement « Découvre l'expérience VIP » et la phrase
- * « avec le parcours bookmaker existant » ne doit pas être réintroduite.
- * Brief §10.4 — la condition externe (dépôt 3 $ chez le bookmaker, hors
- * BTTSPredict) reste explicitement documentée.
+ * Brief §10.1 — accès découverte de 72 h :
+ * la carte doit présenter clairement la durée et le dépôt externe de 3 $.
+ * Brief §10.4 — le dépôt est effectué chez le bookmaker, jamais auprès de
+ * BTTSPredict, et doit être annoncé avant l'activation.
  */
 
 const plans = readFileSync('src/app/vip/VipPlans.tsx', 'utf8')
 const modal = readFileSync('src/app/vip/VipJourneyModal.tsx', 'utf8')
 
 describe('texte du parcours d’essai VIP', () => {
-  it('affiche « Découvre l’expérience VIP » en FR, et son équivalent strict en EN/AR', () => {
+  it('affiche l’accès découverte et sa condition de dépôt en FR/EN/AR', () => {
     expect(plans).toContain("trialBody: 'Accès VIP pendant 72 heures. Le parcours bookmaker nécessite un dépôt de 3 $ auprès du bookmaker.'")
     expect(plans).toContain("trialBody: 'VIP access for 72 hours. The bookmaker route requires a $3 deposit with the bookmaker.'")
     expect(plans).toContain("trialBody: 'وصول VIP لمدة 72 ساعة. يتطلب مسار شركة المراهنات إيداع 3 دولارات لدى الشركة.'")
