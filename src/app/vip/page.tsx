@@ -32,8 +32,9 @@ export default function VipPage() {
     <div className="vipx vipx-clean" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <Navbar />
       <main id="main-content" className="vipx-clean__main" data-vip-partners={VIP_PARTNERS.join(',')}>
-        <VipPlans lang={locale} onStartTrial={() => setTrialOpen(true)} onStartPaid={setCryptoPlan} />
+        {/* L’ancre ciblée par le CTA d’accueil doit apparaître immédiatement, avant les offres VIP. */}
         <VipWinHistory onUnlock={() => setTrialOpen(true)} />
+        <VipPlans lang={locale} onStartTrial={() => setTrialOpen(true)} onStartPaid={setCryptoPlan} />
       </main>
       <Footer />
       <VipJourneyModal isOpen={trialOpen} onClose={() => setTrialOpen(false)} />
