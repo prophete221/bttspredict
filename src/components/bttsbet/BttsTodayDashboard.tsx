@@ -304,6 +304,7 @@ function MatchCard({ match, index, status, lang, labels, now }: {
         heroPick={heroPick ? { market: heroPick.market, prediction: heroPick.prediction, proba: heroPick.proba } : null}
         otherPick={otherPick ? { market: otherPick.market, prediction: otherPick.prediction, proba: otherPick.proba } : null}
         otherMissingMarket={otherMissingMarket}
+        extendedMarkets={match.aiExtendedMarkets}
         odds={match.odds ?? null}
         sourceLabel={match.odds?.provider ?? (match.dataSource ? dataSourceLabel : undefined)}
         observedMatches={observedCount}

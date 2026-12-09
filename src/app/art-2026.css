@@ -534,6 +534,61 @@ summary:focus-visible {
 .pcv2__tilebar-fill { height: 100%; border-radius: var(--at-r-pill); background: var(--at-accent); }
 .pcv2__tile[data-market="O2.5"] .pcv2__tilebar-fill { background: var(--at-lav); }
 
+/* ── Marchés complémentaires compacts : visibles sans concurrencer le pick principal ── */
+.pcv2__market-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 14px 10px;
+}
+.pcv2__market-chip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 7px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-sm);
+  background: var(--at-surface-2);
+}
+.pcv2__market-chip-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--at-text-3);
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pcv2__market-chip > strong {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--at-text-1);
+  font-size: 11.5px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pcv2__market-chip-prob {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--at-text-2);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pcv2__vip-slot { margin: 0 14px 10px; }
+.pcv2__vip-slot .prediction-match-card__vip-teaser { margin-top: 0; }
+@media (max-width: 360px) {
+  .pcv2__market-strip { gap: 5px; }
+  .pcv2__market-chip { padding: 6px 7px; }
+  .pcv2__market-chip-label { font-size: 9px; }
+}
+
 /* ── Forme récente compacte : V-N-D (§5.3) ── */
 .pcv2__form { display: flex; gap: 3px; }
 .pcv2__form-dot {

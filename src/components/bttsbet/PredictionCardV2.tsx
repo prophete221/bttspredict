@@ -23,6 +23,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import TeamLogo from './TeamLogo'
 import MissingMarketVipLink from './MissingMarketVipLink'
+import VipMarketTeaser from './VipMarketTeaser'
 
 export interface PredictionCardV2Pick {
   market: 'BTTS' | 'O2.5'
@@ -30,6 +31,20 @@ export interface PredictionCardV2Pick {
   proba: number
 }
 
+export interface PredictionCardV2ExtendedPick {
+  selection: string
+  line?: number | null
+  probability: number
+  reason?: string
+  sample_size?: number
+}
+export interface PredictionCardV2ExtendedMarkets {
+  team_goals?: { home?: Record<string, PredictionCardV2ExtendedPick>; away?: Record<string, PredictionCardV2ExtendedPick> }
+  corners?: { home?: PredictionCardV2ExtendedPick; away?: PredictionCardV2ExtendedPick; total?: PredictionCardV2ExtendedPick }
+  cards?: { home?: PredictionCardV2ExtendedPick; away?: PredictionCardV2ExtendedPick; total?: PredictionCardV2ExtendedPick }
+  possible_scorers?: Array<{ name: string; team: string; goals_recent?: number; probability: number; lineup_confirmed?: boolean }>
+  exact_score?: { score: string; probability: number; reason?: string; sample_size?: number }
+}
 export interface PredictionCardV2Props {
   home: string
   away: string
@@ -42,6 +57,8 @@ export interface PredictionCardV2Props {
   heroPick?: PredictionCardV2Pick | null
   otherPick?: PredictionCardV2Pick | null
   otherMissingMarket?: 'BTTS' | 'Over 2.5' | null
+  extendedMarkets?: PredictionCardV2ExtendedMarkets | null
+  showVipTeaser?: boolean
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null } | null
   sourceLabel?: string
   observedMatches?: number | null
@@ -143,6 +160,37 @@ export default function PredictionCardV2({
     if (date === todayStr) dayLabel = marketDay
     else if (date === tomorrowStr) dayLabel = marketTomorrow
   }
+
+  const compactMarketRows: Array<{ key: string; icon: string; label: string; selection: string; probability?: number }> = []
+  const validProbability = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1
+  for (const [side, team] of [['home', home], ['away', away]] as const) {
+    const picks = extendedMarkets?.team_goals?.[side]
+    if (!picks) continue
+    for (const [key, pick] of Object.entries(picks)) {
+      if (pick && validProbability(pick.probability)) {
+        const line = pick.line ?? key.replace(/^over_/, '').replace('_', '.')
+        compactMarketRows.push({ key: `goals-${side}-${key}`, icon: '⚽', label: team, selection: `${pick.selection} ${line}`, probability: pick.probability })
+      }
+    }
+  }
+  for (const market of ['corners', 'cards'] as const) {
+    const icon = market === 'corners' ? '🚩' : '🟨'
+    const label = market === 'corners' ? 'Corners' : 'Cartons'
+    for (const side of ['home', 'away', 'total'] as const) {
+      const pick = extendedMarkets?.[market]?.[side]
+      if (pick && validProbability(pick.probability)) {
+        const team = side === 'home' ? home : side === 'away' ? away : (lang === 'en' ? 'Match total' : lang === 'ar' ? 'إجمالي المباراة' : 'Total match')
+        compactMarketRows.push({ key: `${market}-${side}`, icon, label: `${label} · ${team}`, selection: `${pick.selection} ${pick.line ?? ''}`.trim(), probability: pick.probability })
+      }
+    }
+  }
+  const exact = extendedMarkets?.exact_score
+  if (exact?.score && validProbability(exact.probability)) {
+    compactMarketRows.push({ key: 'exact-score', icon: '🎯', label: lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact', selection: exact.score, probability: exact.probability })
+  }
+  const scorer = (extendedMarkets?.possible_scorers || []).find(player => player?.name && player?.team && validProbability(player.probability))
+  if (scorer) compactMarketRows.push({ key: 'scorer', icon: '🥅', label: lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible', selection: scorer.name, probability: scorer.probability })
 
   const aria = ariaLabel ?? `${home} ${lang === 'ar' ? 'ضد' : 'vs'} ${away} — ${league}`
 
@@ -260,6 +308,19 @@ export default function PredictionCardV2({
           </div>
         </div>
       ) : null}
+
+      {compactMarketRows.length > 0 && (
+        <div className="pcv2__market-strip" aria-label={lang === 'en' ? 'Additional match markets' : lang === 'ar' ? 'أسواق إضافية للمباراة' : 'Marchés complémentaires du match'}>
+          {compactMarketRows.slice(0, 4).map(row => (
+            <div className="pcv2__market-chip" key={row.key}>
+              <span className="pcv2__market-chip-label"><span aria-hidden="true">{row.icon}</span>{row.label}</span>
+              <strong>{row.selection}</strong>
+              {row.probability != null && <span className="pcv2__market-chip-prob">{Math.round(row.probability * 100)}%</span>}
+            </div>
+          ))}
+        </div>
+      )}
+      {showVipTeaser && <div className="pcv2__vip-slot"><VipMarketTeaser locale={lang} /></div>}
 
       {/* ── Détails maîtrisés : analyse, forme, cotes réelles ── */}
       {hasDetails && (
