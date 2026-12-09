@@ -39,7 +39,7 @@ export default function LinebetClient(_props: { reviewDate?: string } = {}) {
           { n: '01', title: 'Copier VISION221', desc: 'Recopiez le code en respectant les majuscules, sans espace.' },
           { n: '02', title: 'Choisir le mode d’inscription', desc: 'Un clic, téléphone, e-mail ou réseaux sociaux : tous mènent au même formulaire Linebet.' },
           { n: '03', title: 'Cocher les offres bonus et coller le code', desc: 'Tapez VISION221 dans le champ « Code promotionnel » et cochez « Participer aux offres bonus » avant de valider.' },
-          { n: '04', title: 'Déposer via Mobile Money', desc: 'Orange Money, Wave, MTN ou carte : le bonus correspondant apparaît sur votre solde bonus après le versement.' },
+          { n: '04', title: 'Vérifier les moyens de paiement', desc: 'Les options dépendent du pays et du compte. Vérifiez les moyens de paiement et les conditions affichés directement par Linebet avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
         crossLinks={ALL_LINKS.filter((l) => l.id !== SELF).map(({ label, href }) => ({ label, href }))}

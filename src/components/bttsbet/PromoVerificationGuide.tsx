@@ -31,9 +31,9 @@ const FOCUS: Record<Bookmaker, Record<Lang, { title: string; body: string }>> = 
     ar: { title: 'برومو كود Melbet Bttswin: مكافأة إيداع وليست رهانًا مجانيًا', body: 'انسخ Bttswin بحرف B كبير في البداية ومن دون مسافات إضافية. العرض الموصوف هنا يشمل مكافأة إيداع واستردادًا نقديًا ومكافآت أسبوعية، وليس تأكيدًا لرهان مجاني مستقل أو عرض دون إيداع. متجر رموز Melbet خدمة مختلفة؛ قواعده لا تثبت شروط الرمز Bttswin تحديدًا.' },
   },
   '888starz': {
-    fr: { title: 'Code promo 888Starz btts221 : comprendre l’offre', body: 'Le code btts221 est associé à un bonus de dépôt de 300 % utilisable dans le monde entier, au cashback, aux bonus hebdomadaires et aux free spins. Avant de déposer, consultez les modalités affichées par 888Starz pour connaître les plafonds, règles de mise, retraits et conditions des free spins.' },
-    en: { title: 'Understand the 888Starz offer before using it', body: 'The btts221 code is linked to a 300% deposit bonus available worldwide, cashback, weekly bonuses and free spins. Before depositing, review the terms displayed by 888Starz for caps, wagering rules, withdrawals and free-spin conditions.' },
-    ar: { title: 'برومو كود 888Starz btts221 : فهم العرض', body: 'يرتبط الرمز btts221 بمكافأة إيداع بنسبة 300% متاحة حول العالم، واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. قبل الإيداع، راجع الشروط المعروضة لدى 888Starz لمعرفة السقوف وقواعد المراهنة والسحب وشروط اللفات المجانية.' },
+    fr: { title: 'Code promo 888Starz btts221 : comprendre l’offre', body: 'Le code btts221 est associé à un bonus de dépôt annoncé à 300 % dans le monde entier, au cashback et aux bonus hebdomadaires. Avant de déposer, consultez les modalités affichées par 888Starz pour votre compte.' },
+    en: { title: 'Understand the 888Starz offer before using it', body: 'The btts221 code is linked to an advertised 300% worldwide deposit bonus, cashback and weekly bonuses. Before depositing, review the terms displayed by 888Starz for your account.' },
+    ar: { title: 'برومو كود 888Starz btts221 : فهم العرض', body: 'يرتبط الرمز btts221 بمكافأة إيداع معلنة بنسبة 300% حول العالم، واسترداد نقدي ومكافآت أسبوعية. قبل الإيداع، راجع الشروط المعروضة لدى 888Starz لحسابك.' },
   },
 }
 
