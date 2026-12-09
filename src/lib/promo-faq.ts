@@ -159,7 +159,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Comment créer un compte 888Starz avec le code btts221 ?', a: 'Ouvrez le formulaire d’inscription 888Starz depuis le lien officiel, choisissez pays et devise, tapez btts221 en minuscules dans « Code promotionnel », cochez « Participer aux offres bonus », validez puis confirmez le compte par SMS ou e-mail. Le bonus annoncé de 300 % s’active au dépôt d’ouverture.' },
       { q: 'Comment télécharger l’application 888Starz ?', a: 'Le bouton « Télécharger l’APK » de cette page renvoie vers le fichier Android publié par 888Starz. Autorisez l’installation depuis le navigateur, ouvrez l’application puis créez votre compte : le champ promo y est identique à celui du site.' },
       { q: 'Comment vérifier un coupon 888Starz ?', a: '888Starz propose une section « Vérifier coupon » sur son site officiel, et l’historique des paris dans votre compte. Entrez le numéro du coupon pour afficher son statut et ses sélections ; la vérification définitive se fait dans votre espace client.' },
-      { q: 'Existe-t-il une liste de codes promo 888Starz différents par pays ?', a: 'BTTSPredict présente un seul code international : btts221. Le bonus de 300 % est annoncé comme utilisable dans le monde entier ; consultez les modalités de l’offre affichées par 888Starz avant tout dépôt.' },
+      { q: 'Existe-t-il une liste de codes promo 888Starz différents par pays ?', a: 'BTTSPredict présente un seul code international : btts221 — le bonus de 300 % est annoncé comme utilisable dans le monde entier ; consultez les modalités de l’offre affichées par 888Starz avant tout dépôt.' },
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
@@ -174,7 +174,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'How do I create a 888Starz account with the btts221 code?', a: 'Open the 888Starz sign-up form from the official link, choose country and currency, enter btts221 in lowercase in “Promo code”, tick “Participate in bonus offers”, submit and confirm the account by SMS or email. The advertised 300% bonus activates at the opening deposit.' },
       { q: 'How do I download the 888Starz app?', a: 'The “Download the APK” button on this page points to the Android file published by 888Starz. Allow installation from the browser, open the app, then create your account: the promo field is the same as on the website.' },
       { q: 'How do I check a 888Starz coupon?', a: '888Starz provides a “Check coupon” section on its official site, plus the bet history in your account. Enter the coupon number to display its status and selections; the final check happens in your player account.' },
-      { q: 'Is there a list of different 888Starz promo codes by country?', a: 'BTTSPredict presents one international code: btts221. The 300% bonus is described as available worldwide; review the offer terms displayed by 888Starz before depositing.' },
+      { q: 'Is there a list of different 888Starz promo codes by country?', a: 'BTTSPredict presents one international code: btts221 — the 300% bonus is described as available worldwide; review the offer terms displayed by 888Starz before depositing.' },
     ],
     ar: [
       { q: 'ما هو الرمز الترويجي لـ 888Starz؟', a: 'الرمز الدقيق المعروض لـ 888Starz هو btts221 بالأحرف الصغيرة.' },
@@ -188,7 +188,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'كيف أنشئ حساب 888Starz مع الرمز btts221؟', a: 'افتح نموذج تسجيل 888Starz من الرابط الرسمي، واختر البلد والعملة، واكتب btts221 بالأحرف الصغيرة في « الرمز الترويجي »، وضع علامة « المشاركة في عروض المكافآت »، ثم أكّد الحساب بالرسالة القصيرة أو البريد. تُفعّل المكافأة المعلنة 300% عند إيداع الافتتاح.' },
       { q: 'كيف أنزّل تطبيق 888Starz؟', a: 'زر « تنزيل الـ APK » في هذه الصفحة يشير إلى ملف أندرويد المنشور من 888Starz. اسمح بالتثبيت من المتصفح، وافتح التطبيق، ثم أنشئ حسابك: خانة الرمز هي نفسها في الموقع.' },
       { q: 'كيف أتحقق من قسيمة 888Starz؟', a: 'يوفر 888Starz قسم « فحص القسيمة » على موقعه الرسمي، وسجل الرهانات داخل حسابك. أدخل رقم القسيمة لعرض حالتها واختياراتها؛ التحقق النهائي يتم في مساحة عميلك.' },
-      { q: 'هل توجد قائمة برومو كود 888Starz مختلفة لكل بلد؟', a: 'يعرض BTTSPredict رمزًا دوليًا واحدًا هو btts221. تُعلن مكافأة 300% على أنها متاحة حول العالم؛ راجع شروط العرض المعروضة لدى 888Starz قبل الإيداع.' },
+      { q: 'هل توجد قائمة برومو كود 888Starz مختلفة لكل بلد؟', a: 'يعرض BTTSPredict رمزًا دوليًا واحدًا هو btts221 — وتُعلن مكافأة 300% على أنها متاحة حول العالم؛ راجع شروط العرض المعروضة لدى 888Starz قبل الإيداع.' },
     ],
   },
 }
