@@ -276,3 +276,11 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - Le run de déploiement précédent `48400416506` a montré HTTP 403 sur les deux endpoints IndexNow/Bing (`UserForbiddedToAccessSite`) alors que le script quittait avec le code 0. La clé existe dans `public/` et le manifeste, mais n'était pas forcée dans l'allowlist de transfert si elle était inchangée; l'accessibilité réelle n'était pas vérifiée.
 - **PR #177** corrige ce faux positif : le fichier de clé est explicitement téléversé et protégé du nettoyage à chaque déploiement; le script vérifie son URL publique et son contenu avant soumission, puis retourne un code non nul si aucun endpoint n'accepte la requête. L'étape du workflow est déjà `continue-on-error`, donc un refus Bing sera visible sans annuler le déploiement du site.
 - CI PR #177 en cours; ne pas fusionner avant tests, lint, typecheck et build statique verts.
+
+
+### 2026-12-09 — Correctif IndexNow fusionné
+
+- **PR #177 fusionnée** : commit `5275277d008f9f3c776f49fde5e69100ec6f9f10`, avec marqueur `[code-only]`.
+- CI complète verte sur le dernier SHA : tests, test narratif, lint, typecheck et build statique; validation ESPN/Gemini ignorée; aucun job de déploiement lancé depuis la PR.
+- Le fichier IndexNow est désormais forcé dans les uploads racine, protégé du nettoyage; le script vérifie son URL/contenu avant soumission et signale un refus API en échec non bloquant.
+- Le run de production de la fusion #177 doit attendre les déploiements déjà sérialisés (#2119 puis #2123). Vérifier ensuite que la clé est accessible et que l'IndexNow est accepté; sinon conserver l'avertissement et traiter la vérification Bing séparément.
