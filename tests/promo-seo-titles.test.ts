@@ -112,6 +112,19 @@ describe('Promo page integrity', () => {
     expect(faq).toMatch(/a single code is presented by BTTSPredict/)
   })
 
+  it('does not claim unverified local payment methods or country eligibility', () => {
+    const files = [
+      'src/app/code-promo-1xbet/page.tsx',
+      'src/app/code-promo-melbet/page.tsx',
+      'src/app/[locale]/code-promo-1xbet/page.tsx',
+      'src/app/[locale]/code-promo-melbet/page.tsx',
+      'src/app/[locale]/code-promo-linebet-senegal/page.tsx',
+      'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
+    ]
+    const source = files.map(file => readFileSync(resolve(ROOT, file), 'utf8')).join('\\n')
+    expect(source).not.toMatch(/Mobile Money|Orange Money|Wave|MTN|M-Pesa|African countries|pays africains|بلدان إفريقيا|المحفظة النقالة|17 African countries|17 بلدًا إفريقيًا/i)
+  })
+
   it('adds dateModified freshness to the promo Article JSON-LD (FR root + localized pages)', () => {
     for (const page of [
       'src/app/code-promo-1xbet/page.tsx',
