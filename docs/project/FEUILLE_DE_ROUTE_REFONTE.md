@@ -185,7 +185,7 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - Après déploiement : vérifier le commit servi, routes critiques, pages promo, VIP, SEO et logs disponibles.
 - Prévoir rollback vers le commit de production précédent.
 
-**Aucune autorisation générale de fusion ou de déploiement n'est accordée par la validation de cette feuille de route.**
+**Mise à jour d'autorisation (2026-12-09) :** le propriétaire a explicitement demandé de terminer la refonte, tester et déployer. Fusion et déploiement de BTTSPredict sont donc autorisés pour les lots de refonte validés; cette autorisation ne concerne jamais `prophetebeta` / `bttsbet.online`.
 
 ## 5. Règles de travail obligatoires à chaque étape
 
@@ -221,3 +221,26 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - **Limites :** extraction de pages publiques par navigateur, pas test sur appareil Android réel, pas vérification de compte bookmaker ni de disponibilité géographique, pas test du fonctionnement réel du checkout ou du scroll d'ancre.
 - **Conséquence sur les phases :** Phase 2 reste partiellement implémentée; la conformité exacte du bottom nav doit être vérifiée sur viewport mobile. Phase 4 garde la route LineBet Sénégal comme anomalie prioritaire. Phase 6 confirme seulement l'ordre des sections et le texte de l'offre publique actuelle; le comportement interactif et la vérité commerciale restent à auditer.
 - **Sources publiques consultées :** accueil `https://bttspredict.com/`, VIP `https://bttspredict.com/vip`, route LineBet Sénégal `https://bttspredict.com/code-promo-linebet-senegal`.
+
+
+### 2026-12-09 — Audit GSC, navigation et déploiement VIP
+
+- **GSC, 28 derniers jours :** 2 445 clics, 20 963 impressions, CTR global 11,66 %, position moyenne 15,4. Mobile : 2 243 clics / 15 963 impressions / CTR 14,05 % / position 11,98. Desktop : 174 / 4 743 / CTR 3,67 % / position 26,76. Ces écarts sont descriptifs; ils ne prouvent pas à eux seuls un défaut responsive.
+- **Pages EN qui portent l'acquisition :**
+  - `/en/btts-and-over-2-5-predictions-today` : 1 030 clics, 4 583 impressions, CTR 22,47 %, position 5,24.
+  - `/en` : 591 clics, 6 071 impressions, CTR 9,73 %, position 18,01.
+  - `/en/over-2-5/predictions/today` : 453 clics, 3 742 impressions, CTR 12,11 %, position 9,78.
+  - Le mot-clé « sure btts and over 2.5 today » conserve une forte visibilité sur la page combinée; ne pas modifier son intention ni ses mots-clés sans nouvelle analyse.
+- **Pages promotionnelles à travailler en priorité selon GSC :**
+  - `/ar/code-promo-melbet` : 2 843 impressions, 4 clics, CTR 0,14 %, position 25,64.
+  - `/code-promo-linebet-senegal` : 374 impressions, 0 clic, position 25,98; redirection vers la page LineBet internationale conservée en attente de mesure post-déploiement.
+  - `/bonus-888starz` : 292 impressions, 0 clic, position 22,62.
+  - `/en/code-promo-1xbet` : 202 impressions, 0 clic, position 26,49.
+  - Les requêtes Melbet arabes portent l'essentiel de la demande promo; conserver « برومو كود », « الرمز الترويجي » et le code exact Bttswin sans promettre de pari gratuit.
+- **PR #167 — Match Center sous le flux de pronostics :** revue du diff terminée; un seul composant touché, aucun changement de données ou SEO. Tests, lint, typecheck, export statique et preview Vercel réussis (workflow #2083). PR toujours ouverte, fusion autorisée après validation finale.
+- **PR #174 — navigation mobile :** retour aux trois onglets ACCUEIL / PRONOSTICS / VIP; l'historique reste accessible via les liens existants et n'est pas supprimé. Tests, lint, typecheck et export statique réussis (workflow #2116); preview Vercel réussie. PR toujours ouverte.
+- **PR #175 — exactitude des pages promo :** retrait des mentions non vérifiées de Mobile Money, Orange Money, Wave, MTN, pays africains et free spins; codes, URL, canoniques, hreflang et intention transactionnelle préservés. CI du dernier SHA `0eddad182b6461d1e6812c87086fbf8b5bcda19f` en attente; ne pas fusionner avant succès complet.
+- **Worker VIP Cloudflare :** nouveau déploiement de `bttspredict-vip-production-api` effectué le 9 décembre, version de déploiement `73449bc9-3efa-4b62-9a90-de2312ae9b57`. Ajout de `UI_ORIGIN_WWW=https://www.bttspredict.com`; quatre liaisons secrètes et liaison D1 conservées; `VIP_PUBLICATION_POLICY=paused-trilingual-required` conservée (aucune activation automatique); cron `0 * * * *` inchangé.
+- **D1 :** le schéma de `vip_crypto_orders` correspondait déjà à la migration 0012, mais son registre ne contenait que 0011. L'entrée `0012_vip_crypto_email_delivery.sql` a été ajoutée au registre après vérification du schéma, afin d'éviter de rejouer une migration qui reconstruit la table et pourrait écraser les e-mails.
+- **État de production du site :** aucun merge des PR #167, #174 ou #175 à cette étape; aucun nouveau déploiement FTP LWS du site. Le Worker VIP est déployé. La vérification sur appareil Android réel, le checkout réel et le scroll tactile de l'ancre VIP restent non exécutés.
+- **Suite obligatoire :** attendre le CI complet de la dernière tête PR #175, fusionner les lots validés, vérifier chaque workflow FTP LWS, puis contrôler en production les routes, la navigation mobile, les pages promo, VIP, sitemap/canonicals et les liens affiliés.
