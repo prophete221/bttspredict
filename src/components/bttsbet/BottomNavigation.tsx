@@ -7,7 +7,7 @@ import { localizedPath, translationsFor } from '@/lib/i18n'
 import { useLanguage } from './LanguageSwitcher'
 import VipEmblem from './VipEmblem'
 
-type TabId = 'home' | 'predictions' | 'history' | 'vip'
+type TabId = 'home' | 'predictions' | 'vip'
 
 interface Tab {
   id: TabId
@@ -64,16 +64,6 @@ function IconVip() {
   return <VipEmblem size={22} />
 }
 
-function IconHistory() {
-  return (
-    <NavIcon>
-      {/* Horloge + flèche retour : historique vérifié */}
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3.5 2" />
-    </NavIcon>
-  )
-}
-
 const TABS: Tab[] = [
   {
     id: 'home',
@@ -88,13 +78,6 @@ const TABS: Tab[] = [
     href: '/btts/predictions/today',
     icon: <IconBall />,
     matchPath: (p) => p === '/btts/predictions/today' || p.startsWith('/btts/') || p.startsWith('/match/') || p.includes('/over-2-5') || p.includes('/btts-and-over'),
-  },
-  {
-    id: 'history',
-    label: 'Historique',
-    href: '/historique',
-    icon: <IconHistory />,
-    matchPath: (p) => p.startsWith('/historique') || p.startsWith('/resultats-verifies') || p.startsWith('/statistiques'),
   },
   {
     id: 'vip',
@@ -115,8 +98,7 @@ export default function BottomNavigation() {
     href: localizedPath(tab.href, lang),
     label: tab.id === 'home' ? (lang === 'fr' ? 'Accueil' : t.nav.home)
       : tab.id === 'predictions' ? (lang === 'fr' ? 'Pronostics' : t.nav.predictions)
-        : tab.id === 'history' ? (lang === 'fr' ? 'Historique' : t.nav.history)
-          : t.nav.vip,
+        : t.nav.vip,
   }))
   const [active, setActive] = useState<TabId>('home')
 
@@ -125,7 +107,7 @@ export default function BottomNavigation() {
     queueMicrotask(() => setActive(matched ? matched.id : 'home'))
   }, [normalizedPathname])
 
-  // L’arabe est conservé uniquement sur les pages promo; les quatre onglets
+  // L’arabe est conservé uniquement sur les pages promo; les trois onglets
   // globaux n’ont donc pas de destinations arabes publiées.
   if (lang === 'ar') return null
 
