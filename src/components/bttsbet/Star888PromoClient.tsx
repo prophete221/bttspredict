@@ -39,7 +39,7 @@ const COPY: Record<Lang, {
     dir: 'ltr',
     badge: 'OFFRE 888STARZ',
     title: 'Code promo 888Starz btts221 : jusqu’à 300 % de bonus en décembre 2026',
-    positioning: 'Vous cherchez le code promo 888Starz ? Le code btts221 est associé à un bonus de dépôt de 300 % utilisable dans le monde entier, au cashback, aux bonus hebdomadaires. Consultez les conditions affichées par 888Starz pour connaître les modalités d’utilisation avant tout dépôt.',
+    positioning: 'Vous cherchez le code promo 888Starz ? Le code btts221 est associé à un bonus de dépôt de 300 % utilisable dans le monde entier, au cashback et aux bonus hebdomadaires. Consultez les conditions affichées par 888Starz pour connaître les modalités d’utilisation avant tout dépôt.',
     offer: 'Bonus de dépôt 300 % · offre internationale',
     highlights: ['Cashback', 'Bonus hebdomadaires', 'Code international : btts221'],
     guideTitle: 'Comment utiliser ce guide',
@@ -62,7 +62,7 @@ const COPY: Record<Lang, {
     dir: 'ltr',
     badge: '888STARZ OFFER',
     title: '888Starz Promo Code btts221: Advertised 300% Bonus',
-    positioning: 'Looking for the 888Starz promo code or the offer linked to btts221? It includes a 300% deposit bonus available worldwide, cashback, weekly bonuses. Review the terms displayed by 888Starz for the usage rules before depositing.',
+    positioning: 'Looking for the 888Starz promo code or the offer linked to btts221? It includes a 300% deposit bonus available worldwide, cashback and weekly bonuses. Review the terms displayed by 888Starz for the usage rules before depositing.',
     offer: 'Advertised 300% Deposit Bonus',
     highlights: ['Cashback', 'Weekly bonuses', 'Exact code: btts221'],
     guideTitle: 'How to use this guide',
@@ -109,7 +109,7 @@ const COPY: Record<Lang, {
 const CODE_COPY: Record<Lang, Pick<typeof COPY.fr, 'title' | 'positioning' | 'offer'>> = {
   fr: {
     title: 'Code 888Starz btts221 : où le saisir et vérifier l’offre',
-    positioning: 'L’offre 888Starz associée à btts221 comprend un bonus de dépôt de 300 % utilisable dans le monde entier, du cashback, des bonus hebdomadaires. Consultez les modalités affichées par 888Starz avant tout dépôt.',
+    positioning: 'L’offre 888Starz associée à btts221 comprend un bonus de dépôt de 300 % utilisable dans le monde entier, du cashback et des bonus hebdomadaires. Consultez les modalités affichées par 888Starz avant tout dépôt.',
     offer: 'Bonus de dépôt annoncé à 300 %',
   },
   en: {
