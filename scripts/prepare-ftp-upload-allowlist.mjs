@@ -8,6 +8,7 @@ const ALWAYS_EXCLUDED_FILES = new Set([
   '.htaccess',
   'robots.txt',
   'sitemap.xml',
+  'ba48253f4d8544b3a93cc49a1498381a.txt',
   'deploy-manifest.json',
   'deploy-manifest.prev.json',
   'deploy-list.txt',
@@ -52,7 +53,7 @@ const CODE_ONLY_DATA_FILES = new Set([
 const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
 const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
 const REQUIRED_HISTORY_JSON_PATHS = ['history-exclusions.json', 'win-history.json']
-const EXPLICIT_ROOT_UPLOADS = ['robots.txt', 'sitemap.xml']
+const EXPLICIT_ROOT_UPLOADS = ['robots.txt', 'sitemap.xml', 'ba48253f4d8544b3a93cc49a1498381a.txt']
 const REQUIRED_ROOT_FILES = ['.htaccess', ...EXPLICIT_ROOT_UPLOADS]
 
 function validateRelativePath(value) {

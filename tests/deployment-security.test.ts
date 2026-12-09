@@ -180,7 +180,7 @@ describe('deployment safety gates', () => {
     expect(deploy).not.toContain('rm -r ')
     expect(ftpUploadPlan).toContain("const CODE_ONLY_DATA_FILES = new Set(")
     expect(ftpUploadPlan).toContain("'predictions-archive/'")
-    expect(ftpUploadPlan).toContain("const EXPLICIT_ROOT_UPLOADS = ['robots.txt', 'sitemap.xml']")
+    expect(ftpUploadPlan).toContain("const EXPLICIT_ROOT_UPLOADS = ['robots.txt', 'sitemap.xml', 'ba48253f4d8544b3a93cc49a1498381a.txt']")
     expect(ftpUploadPlan).toContain("const REQUIRED_ROOT_FILES = ['.htaccess', ...EXPLICIT_ROOT_UPLOADS]")
   })
 

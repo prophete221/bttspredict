@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { assertHistoryJsonOnlyPlan, buildTransferReport, buildUploadPlan } from '../scripts/prepare-ftp-upload-allowlist.mjs'
 
-const manifest = (files: Record<string, string>) => ({
-  fileCount: Object.keys(files).length,
-  files: Object.fromEntries(Object.entries(files).map(([name, hash], index) => [name, { hash, size: index + 1 }])),
-})
+const INDEXNOW_KEY_FILE = 'ba48253f4d8544b3a93cc49a1498381a.txt'
+
+const manifest = (files: Record<string, string>) => {
+  const allFiles = { [INDEXNOW_KEY_FILE]: 'indexnow-key', ...files }
+  return {
+    fileCount: Object.keys(allFiles).length,
+    files: Object.fromEntries(Object.entries(allFiles).map(([name, hash], index) => [name, { hash, size: index + 1 }])),
+  }
+}
 
 const diffStats = (paths: string[], {
   codeOnly = true,
@@ -65,7 +70,8 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.diffFileCount).toBe(paths.length)
     expect(plan.excludedDataPaths).toEqual(dataPaths.slice().sort())
     expect(plan.excludedProtectedPaths).toEqual(['.htaccess'])
-    expect(plan.explicitRootFiles.map(file => file.path)).toEqual(['robots.txt', 'sitemap.xml'])
+    expect(plan.explicitRootFiles.map(file => file.path)).toEqual(['robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
+    expect(plan.protectedRootFiles.map(file => file.path)).toContain(INDEXNOW_KEY_FILE)
     expect(plan.excludedInternalPaths).toEqual(['deploy-manifest.json', 'predeploy-backups/sitemap.xml', 'remote-inventory.tsv'])
     expect(script).toContain('set cmd:fail-exit yes')
     expect(script).toContain('lcd out')
@@ -74,6 +80,7 @@ describe('validated FTP upload allowlist', () => {
     expect(script).toContain("put 'index.html' -o './index.html'")
     expect(script).toContain("put 'robots.txt' -o './robots.txt'")
     expect(script).toContain("put 'sitemap.xml' -o './sitemap.xml'")
+    expect(script).toContain(`put '${INDEXNOW_KEY_FILE}' -o './${INDEXNOW_KEY_FILE}'`)
     expect(script).not.toContain('.htaccess')
     expect(script).not.toContain('predictions-archive')
     expect(script).not.toContain("put 'predictions.json'")
@@ -220,15 +227,15 @@ describe('validated FTP upload allowlist', () => {
     const success = buildTransferReport(plan, 'put: index.html\nSTOR robots.txt', 0)
     expect(success.status).toBe('success')
     expect(success.ftpExitCode).toBe(0)
-    expect(success.confirmedUploadedPaths).toEqual(['index.html', 'robots.txt', 'sitemap.xml'])
+    expect(success.confirmedUploadedPaths).toEqual(['index.html', 'robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
     expect(success.observedTransferLogLines).toEqual(['put: index.html', 'STOR robots.txt'])
-    expect(success.explicitRootFiles.map(file => file.result)).toEqual(['confirmed-by-command-exit', 'confirmed-by-command-exit'])
+    expect(success.explicitRootFiles.map(file => file.result)).toEqual(['confirmed-by-command-exit', 'confirmed-by-command-exit', 'confirmed-by-command-exit'])
     expect(success.remoteManifestUpdated).toBe(false)
 
     const failure = buildTransferReport(plan, 'put: index.html\n550 permission denied', 1)
     expect(failure.status).toBe('failed')
     expect(failure.confirmedUploadedPaths).toEqual([])
-    expect(failure.explicitRootFiles.map(file => file.result)).toEqual(['not-confirmed', 'not-confirmed'])
+    expect(failure.explicitRootFiles.map(file => file.result)).toEqual(['not-confirmed', 'not-confirmed', 'not-confirmed'])
   })
 
   it('uploads refreshed localized promo shells and preserves remaining protected promos', () => {
