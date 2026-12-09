@@ -262,3 +262,10 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - **Worker en production :** la liaison `UI_ORIGIN_WWW` est active; les secrets et la liaison D1 ont été conservés; la politique reste en pause. Aucun essai de paiement réel ni test de notification Telegram n'a été effectué.
 - **PR #176** compte maintenant 15 fichiers modifiés et 17 commits. Le run #2122 valide le dernier SHA `23b4ec68c1e6f4c2dd669d949bc2fe473ddb4533`; tests et lint du run précédent #2121 sont verts, build statique précédent vert; le run #2122 est en cours après les changements de configuration et le test VIP. Preview Vercel bloquée par la limite de builds du compte, sans échec de code établi.
 - **Livraison site #2119** : tests, tests Python, lint, typecheck et build statique tous verts. Le préflight FTP LWS (étape 40, sauvegarde/état sûr/plan) est encore en cours; aucun transfert FTP ni vérification live n'est confirmé à cette heure. Les étapes de données, publication VIP et commit data sont ignorées; la protection des archives a réussi.
+
+
+### 2026-12-09 — Dernière validation du lot promo/VIP
+
+- **PR #176 — CI finale verte** sur le SHA `23b4ec68c1e6f4c2dd669d949bc2fe473ddb4533` : tests Vitest, garde narrative, lint, TypeScript et export statique réussis. Les étapes de collecte ESPN/Gemini et génération VIP privée sont ignorées, conformément au mode code-only.
+- **Preview Vercel** : échec explicite `build-rate-limit` (limite de builds du compte). Ce n'est pas un échec de tests ni de build statique; le contrôle de livraison production reste GitHub Actions → FTP LWS.
+- **Run production #2119** : tests, lint, typecheck, build statique, manifeste et allowlist réussis. Sauvegarde des pages HTML et préparation rollback encore en cours; FTP upload et contrôles live pas encore commencés. Ne pas déclarer le déploiement terminé avant la réussite du run et des vérifications live.
