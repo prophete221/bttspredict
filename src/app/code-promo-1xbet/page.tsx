@@ -10,7 +10,7 @@ const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-1xbet'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
 const TITLE = 'Code promo 1xBet vipbtts : jusqu’à 300 % de bonus (décembre 2026)'
-const DESCRIPTION = 'Code 1xBet vipbtts : bonus de dépôt jusqu’à 300 %, cashback, bonus hebdo. Activation en 4 étapes, pays africains, Mobile Money et code refusé : la solution. 18+.'
+const DESCRIPTION = 'Code 1xBet vipbtts : bonus de dépôt annoncé jusqu’à 300 %, cashback et bonus hebdomadaires. Guide d’activation en 4 étapes et vérifications avant dépôt. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
