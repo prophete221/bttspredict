@@ -165,7 +165,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
       { q: 'What is the 888Starz bonus code?', a: 'The btts221 code is associated with a 300% deposit bonus available worldwide, cashback, weekly bonuses. Review the terms displayed by 888Starz for your account.' },
       { q: 'What does the 888Starz offer include?', a: 'The offer attached to btts221 includes a 300% deposit bonus available worldwide, cashback, weekly bonuses. Tick “Participate in bonus offers” at sign-up, then review the terms displayed by 888Starz before depositing.' },
-      { q: 'Does btts221 guarantee a free bet?', a: 'Free spins are among the advertised benefits; they are different from a separate free bet or no-deposit bonus. Review their usage and withdrawal terms with 888Starz.' },
+      { q: 'Does btts221 guarantee a free bet?', a: 'No separate free bet or no-deposit bonus is confirmed here. The benefits presented are a deposit bonus, cashback and weekly bonuses; check the terms with 888Starz.' },
       { q: 'How can I check whether btts221 was applied?', a: 'Copy btts221, open the official 888Starz interface and check whether a promo-code field or matching offer is displayed. Clicking a link or downloading an app does not prove activation.' },
       { q: 'What if 888Starz does not recognise btts221?', a: 'Check the exact spelling and review the offer terms displayed by 888Starz for your account before depositing.' },
       { q: 'Is btts221 reserved for new customers?', a: 'The available information does not state eligibility. Ask 888Starz whether btts221 applies to your situation before depositing.' },
