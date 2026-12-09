@@ -10,7 +10,7 @@ describe('VIP subscription offer copy', () => {
     expect(page).not.toMatch(/à vie|Lifetime|مدى الحياة/i)
   })
 
-  it('keeps the free trial at 72 hours and paid plans at their approved prices', () => {
+  it('keeps the 72-hour discovery access and paid plans at their approved prices', () => {
     expect(plans).toContain('72 heures')
     expect(plans).toContain('72 hours')
     expect(plans).toContain('$10')
@@ -19,7 +19,7 @@ describe('VIP subscription offer copy', () => {
   })
 
   it('keeps the trial bookmaker route separate from paid crypto checkout', () => {
-    expect(plans).toContain('Le parcours bookmaker avec dépôt de 3 $ reste réservé à l’essai gratuit de 72 heures.')
+    expect(plans).toContain('L’accès découverte de 72 heures suit le parcours bookmaker et nécessite un dépôt de 3 $ auprès du bookmaker, pas auprès de BTTSPredict.')
     expect(plans).toContain('USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.')
     expect(plans).toContain('Pay with crypto')
     expect(plans).toContain('Payer en crypto')

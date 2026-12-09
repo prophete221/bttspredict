@@ -32,12 +32,12 @@ describe('public trust and reference consistency', () => {
     expect(vipPlans).toContain('$30')
     expect(vipPlans).toContain('USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.')
     expect(vipPlans).toContain('Payer en crypto')
-    expect(vipPlans).toContain('Le parcours bookmaker avec dépôt de 3 $ reste réservé à l’essai gratuit de 72 heures.')
+    expect(vipPlans).toContain('L’accès découverte de 72 heures suit le parcours bookmaker et nécessite un dépôt de 3 $ auprès du bookmaker, pas auprès de BTTSPredict.')
   })
 
   it('describes publication and verification without inventing a local prediction engine', () => {
     expect(methodology).toContain('flux public')
-    expect(methodology).toContain('ne la recalcule pas avec un modèle local')
+    expect(methodology).toContain('Les probabilités affichées correspondent à la sélection validée.')
     expect(methodology).not.toMatch(/moteur IA nouvelle génération|calibration continue/i)
   })
 

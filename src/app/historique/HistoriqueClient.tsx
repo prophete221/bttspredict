@@ -100,21 +100,21 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
     thDate: 'Date', thMatch: 'Match', thMarket: 'Marché', thPred: 'Prévision', thScore: 'Score', thResult: 'Résultat',
     rateGlobal: 'Taux global', winShort: 'W', loseShort: 'L', verifiedWord: 'vérifiés', goldRateLabel: 'Taux Gold',
     wonBadge: 'Gagné', lostBadge: 'Perdu', pendingBadge: 'En attente', emptyTable: 'Aucun pronostic vérifié pour le moment.',
-    emptyTableHint: (d: string) => `Les pronostics publiés à partir du ${d} seront vérifiés après le résultat officiel des matchs.`,
+    emptyTableHint: (d: string) => `Les pronostics publiés à partir du ${d} seront vérifiés après les matchs, à partir des scores finaux disponibles.`,
     verifiedCountLabel: (n: number) => `${n} vérifiés`, todayLink: 'Voir les pronostics du jour →',
   } : lang === 'en' ? {
     trendTitle: '14-day verified-results trend', tableTitle: 'BTTS prediction history', methodLink: 'Model methodology →',
     thDate: 'Date', thMatch: 'Match', thMarket: 'Market', thPred: 'Prediction', thScore: 'Score', thResult: 'Result',
     rateGlobal: 'Overall rate', winShort: 'W', loseShort: 'L', verifiedWord: 'verified', goldRateLabel: 'Gold rate',
     wonBadge: 'Won', lostBadge: 'Lost', pendingBadge: 'Pending', emptyTable: 'No verified prediction yet.',
-    emptyTableHint: (d: string) => `Predictions published from ${d} will be verified after the official match result.`,
+    emptyTableHint: (d: string) => `Predictions published from ${d} will be checked after the matches using available final scores.`,
     verifiedCountLabel: (n: number) => `${n} verified`, todayLink: 'View today’s predictions →',
   } : {
     trendTitle: 'اتجاه 14 يوماً', tableTitle: 'سجل توقعات BTTS', methodLink: 'منهجية النموذج ←',
     thDate: 'التاريخ', thMatch: 'المباراة', thMarket: 'السوق', thPred: 'التوقع', thScore: 'النتيجة', thResult: 'الحالة',
     rateGlobal: 'المعدل الإجمالي', winShort: 'ف', loseShort: 'خ', verifiedWord: 'موثق', goldRateLabel: 'معدل Gold',
     wonBadge: 'فاز', lostBadge: 'خسر', pendingBadge: 'قيد الانتظار', emptyTable: 'لا توجد توقعات موثقة بعد.',
-    emptyTableHint: (d: string) => `ستتم موثقة التوقعات المنشورة من ${d} بعد النتيجة الرسمية للمباراة.`,
+    emptyTableHint: (d: string) => `سيتم التحقق من التوقعات المنشورة من ${d} بعد المباريات بالاستناد إلى النتائج النهائية المتاحة.`,
     verifiedCountLabel: (n: number) => `${n} موثق`, todayLink: 'عرض توقعات اليوم ←',
   }
 

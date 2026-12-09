@@ -10,7 +10,7 @@ const COPY = {
   fr: {
     badge: 'Méthodologie', title: 'Comment fonctionnent nos pronostics',
     intro: 'BTTSPredict publie uniquement les sélections BTTS et Over 2.5 validées avant publication. Les probabilités affichées viennent de ce flux : le site ne crée pas de picks avec Poisson ou des heuristiques locales.',
-    source: 'Source des sélections', sourceBody: 'Chaque pick affiché doit provenir du flux public validé et concerner un marché pris en charge. Les données de calendrier et de résultats servent à identifier les matchs et à contrôler ensuite leur issue ; elles ne sont pas converties en pronostics locaux.',
+    source: 'Source des sélections', sourceBody: 'Chaque sélection affichée provient du flux public validé et porte sur un marché pris en charge. Le calendrier et les résultats servent à identifier les matchs et à suivre leur issue ; seules les sélections validées sont présentées comme pronostics.',
     sources: 'Sources des données', espn: 'Calendriers, scores et logos d’équipes, selon les données disponibles.', sportsdb: 'Source complémentaire utilisée pour vérifier certains résultats.',
     markets: 'Comment lire les chiffres', btts: 'Probabilité BTTS associée à la sélection : les deux équipes marquent au moins un but.', over: 'Probabilité Over 2.5 associée à la sélection : le match compte au moins trois buts.',
     limits: 'Le flux public validé ne contient actuellement que BTTS et Over 2.5. Aucun score exact ni combiné calculé localement n’est ajouté.',
@@ -21,7 +21,7 @@ const COPY = {
   en: {
     badge: 'Methodology', title: 'How our predictions work',
     intro: 'BTTSPredict publishes only BTTS and Over 2.5 picks validated before publication. Displayed probabilities come from that feed; the site does not create picks with Poisson calculations or local heuristics.',
-    source: 'Source of the picks', sourceBody: 'Every displayed pick must come from the validated public feed and use a supported market. Match schedules and results help identify fixtures and verify outcomes; they are not converted into locally generated predictions.',
+    source: 'Source of the picks', sourceBody: 'Every displayed pick comes from the validated public feed and uses a supported market. Match schedules and results help identify fixtures and track outcomes; only validated selections are presented as predictions.',
     sources: 'Data sources', espn: 'Schedules, scores and team logos, subject to available data.', sportsdb: 'An additional source used to verify some results.',
     markets: 'How to read the figures', btts: 'BTTS probability associated with the pick: both teams score at least once.', over: 'Over 2.5 probability associated with the pick: the match has at least three goals.',
     limits: 'The validated public feed currently supports BTTS and Over 2.5. No exact-score pick or locally calculated combo is added.',
@@ -32,7 +32,7 @@ const COPY = {
   ar: {
     badge: 'المنهجية', title: 'كيف تعمل توقعاتنا',
     intro: 'تنشر BTTSPredict فقط اختيارات BTTS وOver 2.5 المعتمدة قبل النشر. تأتي الاحتمالات المعروضة من هذا المصدر؛ ولا ينشئ الموقع اختيارات بحسابات بواسون أو بقواعد محلية.',
-    source: 'مصدر الاختيارات', sourceBody: 'يجب أن يأتي كل اختيار معروض من البيانات العامة المعتمدة وأن يخص سوقاً مدعوماً. تساعد جداول المباريات والنتائج على تحديد اللقاءات والتحقق من نتائجها لاحقاً، ولا تُحوّل محلياً إلى توقعات.',
+    source: 'مصدر الاختيارات', sourceBody: 'يأتي كل اختيار معروض من البيانات العامة المعتمدة ويتعلق بسوق مدعوم. تساعد جداول المباريات والنتائج على تحديد اللقاءات ومتابعة نتائجها؛ ولا تُعرض كتوقعات إلا الاختيارات المعتمدة.',
     sources: 'مصادر البيانات', espn: 'جداول المباريات والنتائج وشعارات الفرق، وفق البيانات المتاحة.', sportsdb: 'مصدر إضافي للتحقق من بعض النتائج.',
     markets: 'كيفية قراءة الأرقام', btts: 'احتمال BTTS المرتبط بالاختيار: أن يسجل كل فريق هدفاً واحداً على الأقل.', over: 'احتمال Over 2.5 المرتبط بالاختيار: أن تسجل المباراة ثلاثة أهداف أو أكثر.',
     limits: 'تدعم البيانات العامة المعتمدة حالياً BTTS وOver 2.5 فقط. لا نضيف نتيجة دقيقة أو مجموعة محسوبة محلياً.',
