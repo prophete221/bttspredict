@@ -11,7 +11,7 @@ import { getGeminiPicks } from '@/lib/gemini-predictions'
 import { groupGeminiItemsByDakarDay, prioritizeMatchCenterItems, selectUpcomingGeminiItems } from '@/lib/match-center-window'
 import { resolveMatchPageLogos } from '@/lib/matchPageLogos'
 import { resolveTeamLogoSrc } from '@/lib/teamLogoOverrides'
-import PredictionCardV2 from './PredictionCardV2'
+import PredictionCardV2, { type PredictionCardV2ExtendedMarkets } from './PredictionCardV2'
 // useLayoutEffect isomorphe (évite le warning SSR React)
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
@@ -49,6 +49,7 @@ interface FeedItem {
   formBTTS?: number
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
   predictions?: MarketPick[]
+  aiExtendedMarkets?: PredictionCardV2ExtendedMarkets
   type?: string
   prediction?: string
   ai_source?: string
@@ -387,6 +388,8 @@ function MatchCard({ m, lang, results, nowTs }: {
       status={cardStatus}
       heroPick={toV2Pick(heroPick)}
       otherPick={toV2Pick(extraPick)}
+      extendedMarkets={m.aiExtendedMarkets}
+      showVipTeaser
       odds={m.odds ?? null}
       sourceLabel={sourceLabel ?? undefined}
       countdown={countdown && matchStatus !== 'live' && !isFinished ? `${KICKOFF_I18N[lang].startsSoon} ${countdown}` : null}

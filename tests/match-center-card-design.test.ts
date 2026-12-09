@@ -56,6 +56,18 @@ describe('homepage Match Center card design (système V2 « Glacier Data »)', (
     expect(component).not.toContain('Total xG')
   })
 
+  it('shows real supplemental markets discreetly and reserves a VIP entry point on homepage cards', () => {
+    expect(component).toContain('aiExtendedMarkets?: PredictionCardV2ExtendedMarkets')
+    expect(component).toContain('extendedMarkets={m.aiExtendedMarkets}')
+    expect(component).toContain('showVipTeaser')
+    expect(cardV2).toContain('pcv2__market-strip')
+    expect(cardV2).toContain('pcv2__market-chip')
+    expect(cardV2).toContain('<VipMarketTeaser locale={lang} />')
+    expect(cardV2).toContain('validProbability')
+    expect(artStyles).toContain('.pcv2__market-strip')
+    expect(artStyles).toContain('.pcv2__vip-slot')
+  })
+
   it('applies the validated ESPN logo override to both card crests', () => {
     expect(component).toContain("import { resolveTeamLogoSrc } from '@/lib/teamLogoOverrides'")
     expect(component).toContain('const homeLogo = resolveTeamLogoSrc(resolvedLogos?.homeLogo ?? m.homeLogo)')

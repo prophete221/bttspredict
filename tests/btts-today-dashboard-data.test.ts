@@ -75,6 +75,19 @@ describe('today dashboard server data', () => {
     expect(result.matches[0]).not.toHaveProperty('dataQuality')
   })
 
+  it('passes through only Gemini extended markets for the shared prediction card', () => {
+    const markets = {
+      corners: { total: { selection: 'Over', line: 8.5, probability: 0.72 } },
+      cards: { total: { selection: 'Over', line: 3.5, probability: 0.61 } },
+    }
+    const trusted = { ...geminiRow('BTTS'), aiExtendedMarkets: markets }
+    const untrusted = { ...geminiRow('Over 2.5', 'Local vs Model'), ai_source: 'local-model', aiExtendedMarkets: markets }
+    const result = buildBttsTodayDashboardData({ free: [trusted, untrusted] }, now)
+
+    expect(result.matches).toHaveLength(1)
+    expect(result.matches[0].aiExtendedMarkets).toEqual(markets)
+  })
+
   it('returns a replacement snapshot when the exact same JSON is fetched after hydration', () => {
     const serverSnapshot = buildBttsTodayDashboardData(payload, now)
     const refreshedSnapshot = buildBttsTodayDashboardData(payload, now)

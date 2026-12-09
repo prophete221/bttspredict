@@ -2,6 +2,22 @@ import { getDakarDateString, parseDakarDateTime } from './dakar-date'
 import { getGeminiPicks, getGeminiProbability, mergeGeminiMarketPicks, type GeminiPrediction } from './gemini-predictions'
 import { publicFixtureKey, selectFixtureOnlyItems, type PublicCalendarItem } from './public-calendar'
 
+interface RawExtendedMarketPick {
+  selection: string
+  line?: number | null
+  probability: number
+  confidence?: string
+  reason?: string
+  sample_size?: number
+}
+export interface BttsTodayExtendedMarkets {
+  team_goals?: { home?: Record<string, RawExtendedMarketPick>; away?: Record<string, RawExtendedMarketPick> }
+  corners?: { home?: RawExtendedMarketPick; away?: RawExtendedMarketPick; total?: RawExtendedMarketPick }
+  cards?: { home?: RawExtendedMarketPick; away?: RawExtendedMarketPick; total?: RawExtendedMarketPick }
+  possible_scorers?: Array<{ name: string; team: string; goals_recent: number; probability: number; confidence?: string; reason?: string; lineup_confirmed?: boolean }>
+  exact_score?: { score: string; probability: number; confidence?: string; reason?: string; sample_size?: number }
+}
+
 interface RawPrediction extends PublicCalendarItem {
   match?: string
   home?: string
@@ -27,6 +43,7 @@ interface RawPrediction extends PublicCalendarItem {
   ai_absences_en?: string
   ai_odds_insight_en?: string
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
+  aiExtendedMarkets?: BttsTodayExtendedMarkets
 }
 
 export interface BttsTodayMatchData {
@@ -57,6 +74,7 @@ export interface BttsTodayMatchData {
   aiAbsencesEn?: string
   aiOddsInsightEn?: string
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
+  aiExtendedMarkets?: BttsTodayExtendedMarkets
 }
 
 export interface BttsTodayScheduleFixture {
@@ -135,6 +153,7 @@ export function buildBttsTodayDashboardData(payload: unknown, now = new Date()):
         aiAbsencesEn: isGeminiResponse ? p.ai_absences_en : undefined,
         aiOddsInsightEn: isGeminiResponse ? p.ai_odds_insight_en : undefined,
         odds: p.odds || null,
+        aiExtendedMarkets: isGeminiResponse ? p.aiExtendedMarkets : undefined,
       })
     } else {
       // Merge only Gemini markets from sibling rows; empirical/local rate fields stay ignored.
@@ -158,6 +177,7 @@ export function buildBttsTodayDashboardData(payload: unknown, now = new Date()):
       if (isGeminiResponse && existing.aiAbsencesEn == null && p.ai_absences_en != null) existing.aiAbsencesEn = p.ai_absences_en
       if (isGeminiResponse && existing.aiOddsInsightEn == null && p.ai_odds_insight_en != null) existing.aiOddsInsightEn = p.ai_odds_insight_en
       if (existing.odds == null && p.odds != null) existing.odds = p.odds
+      if (isGeminiResponse && existing.aiExtendedMarkets == null && p.aiExtendedMarkets != null) existing.aiExtendedMarkets = p.aiExtendedMarkets
     }
   }
 
