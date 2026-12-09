@@ -65,6 +65,6 @@ describe('promo verification guide structure and factual safeguards', () => {
       'src/lib/promo-faq.ts',
     ]
     const source = files.map(file => readFileSync(file, 'utf8')).join('\n')
-    expect(source).not.toMatch(/100\s*free spins|100\s*لفة مجانية|no wagering requirements|sans condition de mise|بدون شروط مراهنة|guaranteed bonus|bonus garanti|مكافأة مضمونة/i)
+    expect(source).not.toMatch(/\bfree spins\b|لفات مجانية|100\s*لفة مجانية|no wagering requirements|sans condition de mise|بدون شروط مراهنة|guaranteed bonus|bonus garanti|مكافأة مضمونة/i)
   })
 })
