@@ -82,15 +82,6 @@ export default function LocalizedCombinedPredictionsClient() {
           </div>
         </header>
 
-        <section className="mx-auto max-w-[1120px] px-4 pt-7 sm:px-6 sm:pt-9" aria-label={copy.live}>
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-black tracking-[0.2em] text-[#6FA4FF]">BTTSPREDICT · MATCH CENTER</p>
-              <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">{copy.live}</h2>
-            </div>
-            <Link href={path('/methodologie')} className="text-xs font-semibold text-[#91B9FF] underline-offset-4 hover:underline">{copy.methodology} ↗</Link>
-          </div>
-        </section>
         <FreePredictions marketFilter="combined" presentation="editorial" />
         <nav aria-label={copy.quick} className="mx-auto mt-2 grid max-w-[1120px] grid-cols-1 gap-2 px-4 pb-7 sm:grid-cols-3 sm:px-6">
           {[[path('/btts/predictions/today'), copy.bttsLink], [path('/over-2-5/predictions/today'), copy.overLink], [path('/ai-correct-score-predictions'), copy.scoreLink]].map(([href, label]) => <Link key={href} href={href} className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-semibold text-[#BBD0EA] transition hover:border-[#6FA4FF]/40 hover:bg-white/[0.07]">{label} ↗</Link>)}
@@ -115,6 +106,16 @@ export default function LocalizedCombinedPredictionsClient() {
         <div className="mx-auto max-w-[1120px] px-4 pb-8 sm:px-6">
           <PromoCodeSection lang={lang} />
         </div>
+
+        <section className="mx-auto max-w-[1120px] px-4 pb-7 sm:px-6" aria-label={copy.live}>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+            <div>
+              <p className="text-[10px] font-black tracking-[0.2em] text-[#6FA4FF]">BTTSPREDICT · MATCH CENTER</p>
+              <h2 className="mt-1 text-lg font-extrabold sm:text-xl">{copy.live}</h2>
+            </div>
+            <Link href={path('/methodologie')} className="text-xs font-semibold text-[#91B9FF] underline-offset-4 hover:underline">{copy.methodology} ↗</Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
