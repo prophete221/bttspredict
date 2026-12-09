@@ -269,3 +269,10 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - **PR #176 — CI finale verte** sur le SHA `23b4ec68c1e6f4c2dd669d949bc2fe473ddb4533` : tests Vitest, garde narrative, lint, TypeScript et export statique réussis. Les étapes de collecte ESPN/Gemini et génération VIP privée sont ignorées, conformément au mode code-only.
 - **Preview Vercel** : échec explicite `build-rate-limit` (limite de builds du compte). Ce n'est pas un échec de tests ni de build statique; le contrôle de livraison production reste GitHub Actions → FTP LWS.
 - **Run production #2119** : tests, lint, typecheck, build statique, manifeste et allowlist réussis. Sauvegarde des pages HTML et préparation rollback encore en cours; FTP upload et contrôles live pas encore commencés. Ne pas déclarer le déploiement terminé avant la réussite du run et des vérifications live.
+
+
+### 2026-12-09 — Contrôle IndexNow
+
+- Le run de déploiement précédent `48400416506` a montré HTTP 403 sur les deux endpoints IndexNow/Bing (`UserForbiddedToAccessSite`) alors que le script quittait avec le code 0. La clé existe dans `public/` et le manifeste, mais n'était pas forcée dans l'allowlist de transfert si elle était inchangée; l'accessibilité réelle n'était pas vérifiée.
+- **PR #177** corrige ce faux positif : le fichier de clé est explicitement téléversé et protégé du nettoyage à chaque déploiement; le script vérifie son URL publique et son contenu avant soumission, puis retourne un code non nul si aucun endpoint n'accepte la requête. L'étape du workflow est déjà `continue-on-error`, donc un refus Bing sera visible sans annuler le déploiement du site.
+- CI PR #177 en cours; ne pas fusionner avant tests, lint, typecheck et build statique verts.
