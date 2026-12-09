@@ -1,0 +1,4 @@
+[PAGE NON RÉCUPÉRÉE — contenu réel inaccessible]
+Raison : HTTP 203 avec redirection automatique vers https://m-melbet.com/en/block (page de blocage officielle Melbet, corps 2 868 o <20 Ko, aucun contenu promo). Retry webfetch (navigateur headless agent-browser) : confirmation de la meme redirection vers /en/block (titre 'MelBet') -> contenu inaccessible.
+Texte visible de la page de challenge/blocage (extrait brut) :
+(aucun texte visible)

@@ -1,0 +1,7 @@
+PAGE CIBLE NON SERVIE (challenge Cloudflare). Liens réellement présents sur la page de challenge :
+
+LIENS INTERNES (même site) — total 0
+
+LIENS EXTERNES — total 2 (fournis par Cloudflare):
+Cloudflare -> https://www.cloudflare.com?utm_source=challenge&utm_campaign=m
+Privacy -> https://www.cloudflare.com/privacypolicy/

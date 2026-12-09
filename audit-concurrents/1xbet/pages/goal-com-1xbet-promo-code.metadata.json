@@ -1,0 +1,236 @@
+{
+  "url_demandee": "https://www.goal.com/en/betting/1xbet-promo-code/blt57eec3828e2b7aa7",
+  "url_finale": "https://www.goal.com/en/betting/1xbet-promo-code/blt57eec3828e2b7aa7",
+  "code_http": 403,
+  "nombre_redirections": 0,
+  "methode": "webfetch",
+  "date_collecte": "2026-12-09T19:56:59Z",
+  "title": "This content is not available in your location",
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": "max-snippet:-1, max-image-preview:large, max-video-preview:-1, noindex, nofollow",
+  "lang_html": "en",
+  "h1": [],
+  "h2": [],
+  "h3": [
+    "Are you 24 or older?",
+    "Age-restricted content"
+  ],
+  "nombre_mots_approx": null,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": "This content is not available in your location",
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": "summary_large_image",
+  "hreflang": [],
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": false,
+    "detail": null
+  },
+  "images": {
+    "total": 24,
+    "avec_alt": 24,
+    "exemples": [
+      {
+        "src": "https://www.goal.com/img/lcp-hack-background.jpg",
+        "alt": "alt",
+        "dims": null
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/6eqit8ye8aomdsrrq0hk3v7gh.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/c8h9bw1l82s06h77xxrelzhur.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/a3nyxabgsqlnqfkeg41m6tnpp.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/9q0arba2kbnywth8bkxlhgmdr.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/4dsgumo7d4zupm2ugsvm4zm4d.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/3kq9cckrnlogidldtdie2fkbl.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/agh9ifb2mw3ivjusgedj7c3fe.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/2b3mar72yy8d6uvat1ka6tn3r.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      },
+      {
+        "src": "https://cdn.sportfeeds.io/sdl/images/team/crest/medium/apoawtpvac4zqlancmvw4nk4o.png?quality=60&auto=webp&format=pjpg",
+        "alt": "crest",
+        "dims": "24x24"
+      }
+    ]
+  },
+  "liens_internes": {
+    "total": 68,
+    "exemples": [
+      {
+        "href": "https://www.goal.com/en",
+        "ancre": "(sans ancre)"
+      },
+      {
+        "href": "https://www.goal.com/en/live-scores",
+        "ancre": "Live"
+      },
+      {
+        "href": "https://www.goal.com/en/tickets-travel",
+        "ancre": "Tickets"
+      },
+      {
+        "href": "https://www.goal.com/en/live-scores",
+        "ancre": "SCORES"
+      },
+      {
+        "href": "https://www.goal.com/en/news",
+        "ancre": "News"
+      },
+      {
+        "href": "https://www.goal.com/en/category/transfers/1/k94w8e1yy9ch14mllpf4srnks",
+        "ancre": "Transfers"
+      },
+      {
+        "href": "https://www.goal.com/en/category/features/1/rpux9itsa1271baslypn8ifq9",
+        "ancre": "Originals"
+      },
+      {
+        "href": "https://www.goal.com/en/category/player-ratings/1/blt9e3963966f918671",
+        "ancre": "Player Ratings"
+      },
+      {
+        "href": "https://www.goal.com/en/forums",
+        "ancre": "FORUMS"
+      },
+      {
+        "href": "https://www.goal.com/en/competition/premier-league/2kwbbcootiqqgmrzs6o5inle5",
+        "ancre": "Premier League"
+      },
+      {
+        "href": "https://www.goal.com/en/competition/primera-divisi%C3%B3n/34pl8szyvrbwcmfkuocjm3r6t",
+        "ancre": "La Liga"
+      },
+      {
+        "href": "https://www.goal.com/en/competition/serie-a/1r097lpxe0xn03ihb7wi98kao",
+        "ancre": "Serie A"
+      },
+      {
+        "href": "https://www.goal.com/en/competition/ligue-1/dm5ka0os1e3dxcp3vh05kmp33",
+        "ancre": "Ligue 1"
+      },
+      {
+        "href": "https://www.goal.com/en/competition/bundesliga/6by3h89i2eykc341oz7lv1ddd",
+        "ancre": "Bundesliga"
+      },
+      {
+        "href": "https://www.goal.com/en/competition/uefa-champions-league/4oogyu6o156iphvdvphwpck10",
+        "ancre": "UEFA Champions League"
+      }
+    ]
+  },
+  "liens_externes": {
+    "total": 6,
+    "exemples": [
+      {
+        "href": "https://playfootball.games/",
+        "ancre": "Mini games"
+      },
+      {
+        "href": "https://www.facebook.com/GOAL/",
+        "ancre": "Facebook"
+      },
+      {
+        "href": "https://twitter.com/goal",
+        "ancre": "X"
+      },
+      {
+        "href": "https://www.instagram.com/goalglobal/",
+        "ancre": "Instagram"
+      },
+      {
+        "href": "https://www.tiktok.com/@goalglobal",
+        "ancre": "TikTok"
+      },
+      {
+        "href": "https://www.youtube.com/user/GOAL",
+        "ancre": "YouTube"
+      }
+    ]
+  },
+  "ctas": {
+    "total_approx": 0,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": null,
+    "occurrences": 0,
+    "position_premiere_pct": null,
+    "bouton_copie": false
+  },
+  "tableaux": {
+    "nombre": 0,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": false,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": false
+  },
+  "scripts_technologies": [
+    "Next.js"
+  ],
+  "signaux_affiliation": [],
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "HTTP 403 + blocage géographique : la page servie est un template Next.js « This content is not available in your location » (noindex, nofollow), sans contenu de l'article. Confirmé par curl (403, body gzip décompressé) puis par navigateur headless (même message, aucun contenu)."
+  },
+  "non_recuperables": [
+    "contenu_article",
+    "meta_description",
+    "canonical",
+    "h1",
+    "h2",
+    "h3",
+    "nombre_mots_article",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_description",
+    "og_image",
+    "json_ld",
+    "code_promo.affiche",
+    "faq",
+    "sommaire",
+    "ctas_article",
+    "tableaux_article",
+    "hreflang"
+  ]
+}

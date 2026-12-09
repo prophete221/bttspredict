@@ -1,0 +1,85 @@
+{
+  "requete": "bonus 888starz",
+  "langue": "FR",
+  "moteur": "API recherche web (WebSearch)",
+  "pays_recherche": "non contrôlé (egress IP Hong Kong)",
+  "date_heure": "2026-12-09T19:48:36.518Z",
+  "appareil": "n/a (API)",
+  "annonce_sponsorisee": "non détectable via API",
+  "nombre_resultats_observés": 10,
+  "resultats": [
+    {
+      "position": 1,
+      "domaine": "888starz.bet",
+      "url": "https://888starz.bet/en/bonus/rules/1st",
+      "titre": "Special Offers and Bonuses - 888Starz",
+      "description": "Special Offers and Bonuses · Pack de bienvenue jusqu'à 1624.86 USD + 150 FS · Cashback VIP Casino · Recevez un bonus de 40 % sur votre 8ème dépôt + 100 FS !"
+    },
+    {
+      "position": 2,
+      "domaine": "888starz.bet",
+      "url": "https://888starz.bet/en/bonus/rules",
+      "titre": "888STARZ Bonus up to €1500 Claim Your Exclusive Offer",
+      "description": "Special Offers and Bonuses · Welcome package up to 1500 EUR + 150 FS · Casino VIP Cashback · Get a 40% bonus for your 8th deposit + 100 FS! · A New Height."
+    },
+    {
+      "position": 3,
+      "domaine": "888starz.bet",
+      "url": "https://888starz.bet/en/bonus/rules/lucky_thursday",
+      "titre": "100% SPORTS BETTING BONUS EVERY THURSDAY ᐉ  - 888Starz",
+      "description": "Special Offers and Bonuses · Pacchetto di benvenuto fino a 1500 EUR + 150 FS · Cashback VIP del casinò · Ricevi un bonus del 40% per sull'8° deposito + 100 FS!"
+    },
+    {
+      "position": 4,
+      "domaine": "888starz.bet",
+      "url": "https://888starz.bet/en/bonus/games",
+      "titre": "Bonus Games - 888Starz",
+      "description": "Bonus Games Online ⭐️ 888starz ⭐️ Play bonus games Fast payout ✔️Secure transactions ✔️ Bonuses and promotions ⭐️ Online bookmaker 888starz ᐉ ..."
+    },
+    {
+      "position": 5,
+      "domaine": "888starz.bet",
+      "url": "https://888starz.bet/en/bonus/casino/promotions/vip_cashback",
+      "titre": "Casino VIP Cashback ᐉ 888starz Casino Bonus ᐉ Promotions ᐉ 888starz.bet",
+      "description": "The higher your level, the bigger your cashback! Players who reach the highest level get exclusive offers, VIP support, and their cashback is calculated based ..."
+    },
+    {
+      "position": 6,
+      "domaine": "chipy.com",
+      "url": "https://chipy.com/bonus-blog/casino/888starz-casino-bonus-codes",
+      "titre": "888STARZ Casino No Deposit Bonus Codes & Promotions",
+      "description": "Open a new account at 888STARZ Casino. Make your first deposit of at least EGP517 and get 180% match bonus + 30 free spins on Wild Cash."
+    },
+    {
+      "position": 7,
+      "domaine": "eaglepredict.com",
+      "url": "https://eaglepredict.com/betting-bonuses/888starz-welcome-bonus/how-to-use-888starz-bonus",
+      "titre": "How to Use 888Starz Bonus",
+      "description": "What is the 888Starz Welcome Bonus? · First Deposit: 100% bonus up to ₦155,000 · Second Deposit: 50% bonus up to ₦155,00 · Third Deposit: 25% bonus up to ₦ ..."
+    },
+    {
+      "position": 8,
+      "domaine": "www.youtube.com",
+      "url": "https://www.youtube.com/watch?v=HHon9mydM1s",
+      "titre": "How To Use Bonus On 888starz",
+      "description": "How To Use Bonus On 888starz."
+    },
+    {
+      "position": 9,
+      "domaine": "888starz.bet",
+      "url": "https://888starz.bet/en/user/login",
+      "titre": "888STARZ Login & Sign In | Official 888bet Login Access on 888starz.bet",
+      "description": "888STARZ Login Online – Enter Today. 888 casino login allows you to access bonuses up to 1,500 EUR, HD-quality live match broadcasts, exclusive 888Games, ..."
+    },
+    {
+      "position": 10,
+      "domaine": "www.pitchero.com",
+      "url": "https://www.pitchero.com/clubs/velocityunited/news/888starz-bonuses--how-to-effectively-grow-your-bankroll-with-promotions-2940942.html",
+      "titre": "888Starz Bonuses – How to Effectively Grow Your Bankroll with Promotions",
+      "description": "If you're wondering which bookmaker gives you money at the start, 888Starz is a prime example. Their welcome bonus can go up to 100% of your ..."
+    }
+  ],
+  "bttspredict_present": false,
+  "bttspredict_position": null,
+  "bttspredict_titre": null
+}

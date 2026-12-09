@@ -1,0 +1,284 @@
+LIENS INTERNES (même site) — 314 occurrences, 273 uniques
+(sans ancre) -> /
+Bonuses -> /bonus-blog
+No Deposit Bonus -> /bonus-blog/type/no-deposit-bonus-codes
+Free Spins -> /bonus-blog/free-spins
+Best Casino Bonuses -> /bonus-blog/best-casino-bonuses
+Exclusive Bonuses -> /bonus-blog/exclusive-casino-bonus-codes
+No wagering -> /bonus-blog/no-wagering-casino-bonuses
+Mobile Casino Bonuses -> /bonus-blog/mobile-casino-bonuses
+New players -> /bonus-blog/new-players-bonus-codes
+Existing players -> /bonus-blog/account-holders-bonus-codes
+No Rules Bonuses -> /bonus-blog/no-rules-bonus
+No Max Cashout Bonuses -> /bonus-blog/no-max-cashout-bonus
+Verified Bonuses -> /bonus-blog/verified-casino-bonuses
+Biggest Bonuses -> /bonus-blog/biggest-casino-bonus-codes
+Crypto BonusesNEW -> /bonus-blog/crypto-casino-bonuses
+No Deposit Crypto BonusesNEW -> /bonus-blog/crypto-no-deposit-bonuses
+First Deposit Bonus -> /bonus-blog/type/first-deposit-bonus-codes
+Free Chip -> /bonus-blog/type/free-chip-codes
+Free Play -> /bonus-blog/type/free-play-codes
+Match Bonus -> /bonus-blog/type/match-bonus-codes
+Cashback -> /bonus-blog/type/cashback-codes
+Casino Reload -> /bonus-blog/casino-reload-bonus
+Deposit Bonus -> /bonus-blog/casino-deposit-bonus
+Tournament -> /bonus-blog/type/tournament-codes
+NetEnt -> /bonus-blog/software/netent-casino-bonus-codes
+Games Global -> /bonus-blog/software/games-global-casino-bonus-codes
+RTG -> /bonus-blog/software/rtg-casino-bonus-codes
+Rival -> /bonus-blog/software/rival-casino-bonus-codes
+Playtech -> /bonus-blog/software/playtech-casino-bonus-codes
+Saucify -> /bonus-blog/software/saucify-casino-bonus-codes
+BetSoft -> /bonus-blog/software/betsoft-casino-bonus-codes
+Play n GO -> /bonus-blog/software/play-n-go-casino-bonus-codes
+IGT -> /bonus-blog/software/igt-casino-bonus-codes
+Booming Games -> /bonus-blog/software/booming-games-casino-bonus-codes
+Pragmatic Play -> /bonus-blog/software/pragmatic-play-casino-bonus-codes
+US -> /bonus-blog/country/usa-casino-bonus-codes
+UK -> /bonus-blog/country/uk-casino-bonus-codes
+Canada -> /bonus-blog/country/canadian-casino-bonus-codes
+Germany -> /bonus-blog/country/german-casino-bonus-codes
+South Africa -> /bonus-blog/country/south-african-casino-bonus-codes
+New Zealand -> /nz/bonus-blog
+Ireland -> /ie/bonus-blog
+India -> /in/bonus-blog
+Slots -> /bonus-blog/game/slots-bonus-codes
+Bingo -> /bonus-blog/game/bingo-bonus-codes
+Roulette -> /bonus-blog/game/roulette-bonus-codes
+Video Poker -> /bonus-blog/game/video-poker-bonus-codes
+Keno -> /bonus-blog/game/keno-bonus-codes
+Scratch Cards -> /bonus-blog/game/scratch-cards-bonus-codes
+Blackjack -> /bonus-blog/game/blackjack-bonus-codes
+Craps -> /bonus-blog/game/craps-bonus-codes
+Stake Casino -> /bonus-blog/casino/stake-casino-bonus-codes
+Rainbet Casino -> /bonus-blog/casino/rainbet-casino-bonus-codes
+House of Jack Casino -> /bonus-blog/casino/house-of-jack-casino-bonus-codes
+Jackpot Capital -> /bonus-blog/casino/jackpot-capital-bonus-codes
+Slotastic Casino -> /bonus-blog/casino/slotastic-casino-bonus-codes
+Yabby Casino -> /bonus-blog/casino/yabby-casino-bonus-codes
+Thrill Casino -> /bonus-blog/casino/thrill-casino-bonus-codes
+Grande Vegas Casino -> /bonus-blog/casino/grande-vegas-casino-bonus-codes
+7Bit Casino -> /bonus-blog/casino/7bit-casino-bonus-codes
+BlazeBet Casino -> /bonus-blog/casino/blazebet-casino-bonus-codes
+Mirax Casino -> /bonus-blog/casino/mirax-casino-bonus-codes
+Need for Spin Casino -> /bonus-blog/casino/need-for-spin-casino-bonus-codes
+Wolfy Casino -> /bonus-blog/casino/wolfy-casino-bonus-codes
+Benjamin Bet Casino -> /bonus-blog/casino/benjamin-bet-casino-bonus-codes
+Casino Brango -> /bonus-blog/casino/casino-brango-bonus-codes
+Lincoln Casino -> /bonus-blog/casino/lincoln-casino-bonus-codes
+Liberty Slots Casino -> /bonus-blog/casino/liberty-slots-casino-bonus-codes
+Limitless Casino -> /bonus-blog/casino/limitless-casino-bonus-codes
+Windetta -> /bonus-blog/casino/windetta-bonus-codes
+Ozwin Casino -> /bonus-blog/casino/ozwin-casino-bonus-codes
+Casinos -> /casinos
+Best Online Casinos -> /casinos/best
+New -> /casinos/new-online-casinos
+Trusted Casinos -> /casinos/trusted
+Europe Casinos -> /casinos/europe
+International Casinos -> /casinos/international
+Inclave Casinos -> /casinos/inclave
+Biggest Online Casinos -> /casinos/biggest-online-casinos
+Blacklisted -> /casinos/blacklisted-online-casinos
+No Account -> /casinos/no-account
+Minimum Deposit -> /casinos/minimum-deposit
+Low Wagering -> /casinos/low-wagering
+Fast Payout -> /casinos/fast-payout
+VIP Casinos -> /casinos/vip
+Live Dealer -> /casinos/live-dealer-casinos
+eCOGRA -> /casinos/ecogra-approved
+No KYC Casinos -> /casinos/no-kyc
+Independent Casinos -> /casinos/independent-casinos
+All Sweepstakes Casinos -> /casinos/sweepstakes
+New Sweepstakes Casinos -> /casinos/sweepstakes/new
+No Deposit Sweepstakes Casinos -> /casinos/sweepstakes/no-deposit-bonus
+Best Sweepstakes Casinos -> /casinos/sweepstakes/best
+All Crypto Casinos -> /casinos/crypto
+New Crypto Casinos -> /casinos/crypto/new
+Provably Fair Casinos -> /casinos/crypto/provably-fair
+Fast Payout Crypto Casinos -> /casinos/crypto/fast-payout
+Telegram Casinos -> /casinos/crypto/telegram
+Decentralized Casinos -> /casinos/crypto/decentralized-casinos
+Faucet Casinos -> /casinos/crypto/faucet
+All Land Based Casinos -> /casinos/local
+US Local Casinos -> /casinos/local/united-states
+UK Local Casinos -> /casinos/local/united-kingdom
+Bahamas Local Casinos -> /casinos/local/bahamas
+Canada Local Casinos -> /casinos/local/canada
+South Africa Local Casinos -> /casinos/local/south-africa
+Mobile -> /casinos/mobile-casinos
+Android -> /casinos/mobile-casinos/android
+iPhone -> /casinos/mobile-casinos/iphone
+Curacao -> /casinos/license/curacao
+Malta -> /casinos/license/malta
+AnjouanNEW -> /casinos/license/anjouan
+Blackjack -> /casinos/game/blackjack
+Roulette -> /casinos/game/roulette
+Bingo -> /casinos/game/bingo
+Craps -> /casinos/game/craps
+Video Poker -> /casinos/game/video-poker
+Baccarat -> /casinos/game/baccarat
+Keno -> /casinos/game/keno
+All Software Providers -> /casinos/software
+NetEnt -> /casinos/software/netent
+Play n GO -> /casinos/software/play-n-go
+IGT -> /casinos/software/igt
+Playtech -> /casinos/software/playtech
+Games Global -> /casinos/software/games-global
+BetSoft -> /casinos/software/betsoft
+Booming Games -> /casinos/software/booming-games
+NextGen Gaming -> /casinos/software/nextgen-gaming
+United States -> /casinos/country/usa
+United Kingdom -> /casinos/country/uk
+Canada -> /casinos/country/canada
+Ontario -> /casinos/country/canada/ontario
+New Zealand -> /casinos/country/new-zealand
+Australia -> /casinos/country/australia
+South Africa -> /casinos/country/south-africa
+Philippines -> /casinos/country/philippines
+India -> /casinos/country/india
+Ireland -> /casinos/country/ireland
+Germany -> /casinos/country/germany
+Denmark -> /casinos/country/denmark
+Sweden -> /casinos/country/sweden
+Netherlands -> /casinos/country/netherlands
+Finland -> /casinos/country/finland
+Norway -> /casinos/country/norway
+Spain -> /casinos/country/spain
+Italy -> /casinos/country/italy
+Popular Payment Methods -> /casinos/payment
+PayPal -> /casinos/payment/paypal
+Bitcoin -> /casinos/payment/bitcoin
+Skrill -> /casinos/payment/skrill
+Boku -> /casinos/payment/boku
+SOFORT Banking -> /casinos/payment/sofort-banking
+Neteller -> /casinos/payment/neteller
+paysafecard -> /casinos/payment/paysafecard
+Payz -> /casinos/payment/payz
+Stake Casino -> /casinos/sites-like/stake-casino
+BC.Game Casino -> /casinos/sites-like/bcgame-casino
+Lucky Block Casino -> /casinos/sites-like/lucky-block-casino
+Roobet Casino -> /casinos/sites-like/roobet-casino
+Games -> /games
+Best Online Casino Games -> /games/best
+Best Payout Slots -> /games/best-payout-slots
+Play for Coins -> /games/play-for-coins
+New Games -> /games/new
+Popular Games -> /games/popular
+Recommended Games -> /games/recommended
+Provably Fair Games -> /games/provably-fair
+Slots -> /games/free-slots
+Blackjack -> /games/free-blackjack
+Roulette -> /games/free-roulette
+Poker -> /games/free-poker
+Bingo -> /games/free-bingo
+Craps -> /games/free-craps
+Baccarat -> /games/free-baccarat
+Video Poker -> /games/free-video-poker
+Keno -> /games/free-keno
+Plinko -> /games/free-plinko
+Mines -> /games/free-mines
+Crash -> /games/free-crash
+Chicken Games -> /games/free-chicken-gambling
+Fish Games -> /games/free-fish-games
+Sic Bo -> /games/free-sic-bo
+Table Games -> /games/free-table-games
+Scratch Cards -> /games/free-scratch-cards
+Special Games -> /games/free-special-games
+NetEnt -> /games/netent
+Play n GO -> /games/play-n-go
+IGT -> /games/igt
+Playtech -> /games/playtech
+BetSoft -> /games/betsoft
+RTG -> /games/rtg
+Booming Games -> /games/booming-games
+Rival -> /games/rival
+Games Global -> /games/games-global
+NextGen Gaming -> /games/nextgen-gaming
+Academy -> /academy
+Tools -> /tools
+News -> /news
+Shop -> /shop
+Q&A -> /questions
+Playground -> /tournaments
+Raffles -> /sweepstakes
+Help Center -> /help
+Leaderboard -> /competition
+Chipy App -> /app-install
+Contact us -> /contact-us
+About -> /about-us
+Our Team -> /team
+Français -> /fr
+Русский -> /ru
+Español -> /es
+Italiano -> /it
+Deutsch -> /de
+Português -> /pt
+العربية -> /ar
+日本語 -> /ja
+Suomi -> /fi
+113 Free Spins at PiggyBet Casino -> /bonus-blog/652930/113-free-spins-at-piggybet-casino
+100 Free Spins at UpTown Aces Casino -> /bonus-blog/652925/100-free-spins-at-uptown-aces-casino
+50 Free Spins at Limitless Casino -> /bonus-blog/652924/50-free-spins-at-limitless-casino
+$3 Free Chip at Rainbet Casino -> /bonus-blog/652911/3-free-chip-at-rainbet-casino
+$20 Free Chip at Rainbet Casino -> /bonus-blog/652910/20-free-chip-at-rainbet-casino
+$4 Free Chip at Thrill Casino -> /bonus-blog/652908/4-free-chip-at-thrill-casino
+$252 Free Play at Lucky Owl Club -> /bonus-blog/652906/252-free-play-at-lucky-owl-club
+100 Free Spins at Slotastic Casino -> /bonus-blog/652902/100-free-spins-at-slotastic-casino
+$12.50 Free Chip at Stake Casino -> /bonus-blog/652878/12.50-free-chip-at-stake-casino
+$2 Free Chip at Stake Casino -> /bonus-blog/652876/2-free-chip-at-stake-casino
+following a casino, software or game -> /help/how-to-follow-unfollow-a-casino-software-or-game
+Full Review -> /casinos/melbet-casino-review
+Restricted -> /link/melbet-casino
+Learn more -> /help/advertiser-disclosure
+50 Free Spins at Melbet Casino -> /bonus-blog/647194/50-free-spins-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=647194
+how to submit bonus feedback -> /help/how-to-successfully-submit-your-bonus-feedback
+20 - 80 Free Spins at Melbet Casino -> /bonus-blog/646862/20-free-spins-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=646862
+50% + 30 FS First Deposit Bonus at Melbet Casino -> /bonus-blog/628510/50-first-deposit-bonus-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=628510
+230% + 220 FS First Deposit Bonus at Melbet Casino -> /bonus-blog/628509/230-first-deposit-bonus-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=628509
+230% + 220 FS First Deposit Bonus at Melbet Casino -> /bonus-blog/628508/230-first-deposit-bonus-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=628508
+230% + 220 FS First Deposit Bonus at Melbet Casino -> /bonus-blog/628507/230-first-deposit-bonus-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=628507
+5% - 11% Cashback at Melbet Casino -> /bonus-blog/647238/5-cashback-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=647238
+25 Free Spins -> /bonus-blog/635297/25-free-spins-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=635297
+25 Free Spins -> /bonus-blog/638713/25-free-spins-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=638713
+25 Free Spins -> /bonus-blog/636339/25-free-spins-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=636339
+25 Free Spins -> /bonus-blog/634467/25-free-spins-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=634467
+50 Free Spins -> /bonus-blog/628511/50-free-spins-at-melbet-casino
+Restricted -> /link/melbet-casino?visit_bonus=628511
+Melbet Casino Review Page -> https://chipy.com/reviews/melbet-casino-review
+Ask a Question -> /questions/ask
+Terms & Conditions -> /help/terms-and-conditions
+Privacy Policy -> /privacy
+Write For Us -> /write-for-us
+Sitemap -> /sitemap
+Slots Guides -> /academy/slots
+Craps Guides -> /academy/craps
+Keno Guides -> /academy/keno
+Blackjack Guides -> /academy/blackjack
+HOW RATINGS WORK -> /help/how-ratings-work
+WORK WITH US -> /help/advertise-with-us
+EDITORIAL GUIDELINES -> /help/editorial-guidelines
+COMMUNITY GUIDELINES -> /help/community-guidelines
+RESPONSIBLE GAMBLING -> /help/responsible-gambling
+SELF-EXCLUSION -> /help/guide-to-selfexclusion
+PROBLEM GAMBLING CONTACTS -> /help/contacts-for-problem-gambling
+
+LIENS EXTERNES — 16 occurrences, 8 uniques
+(sans ancre) -> https://t.me/chipy_com
+(sans ancre) -> https://www.youtube.com/channel/UCvBvC62OF_Cavp8a57Y4jqw
+(sans ancre) -> https://twitter.com/_NoDepositBonus
+(sans ancre) -> https://ro.pinterest.com/chiplist/
+(sans ancre) -> https://www.facebook.com/Chipy.com.news
+(sans ancre) -> https://www.instagram.com/chipy_official/
+(sans ancre) -> https://www.whatsapp.com/channel/0029Vb2ZikIHQbRwNVeHOu1c
+SELF-ASSESSMENT -> https://www.begambleaware.org/self-assessment

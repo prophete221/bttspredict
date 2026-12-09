@@ -1,0 +1,105 @@
+{
+  "url_demandee": "https://parierfacile.com/code-promo-888starz-ci",
+  "url_finale": null,
+  "code_http": 0,
+  "nombre_redirections": 0,
+  "methode": "curl",
+  "date_collecte": "2026-12-09T20:21:26Z",
+  "title": null,
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": null,
+  "lang_html": null,
+  "h1": [],
+  "h2": [],
+  "h3": [],
+  "nombre_mots_approx": null,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": null,
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": null,
+    "detail": "non évaluable — aucune réponse HTTP"
+  },
+  "images": {
+    "total": null,
+    "avec_alt": null,
+    "exemples": []
+  },
+  "liens_internes": {
+    "total": null,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": null,
+    "exemples": []
+  },
+  "ctas": {
+    "total_approx": null,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": null,
+    "occurrences": null,
+    "position_premiere_pct": null,
+    "bouton_copie": null
+  },
+  "tableaux": {
+    "nombre": null,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": null,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": null
+  },
+  "scripts_technologies": "non évaluable (aucune réponse HTTP) ; DNS public résout vers 145.79.24.140 / 145.79.29.121 (hébergement Hostinger, MX mx1.hostinger.com)",
+  "signaux_affiliation": "non évaluable (aucune réponse HTTP)",
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "Site injoignable depuis l'environnement de collecte : HTTP 000, curl exit 28 (timeout 40 s) sur 6 tentatives (UA Chrome/Safari/mobile, IPv4 145.79.24.140 et 145.79.29.121 via --resolve, IPv6 -6, port 80, en-têtes complets, referer Google) ; python urllib : [Errno 101] Network is unreachable ; traceroute : filtration après ~8 sauts ; 0 octet reçu, aucun fichier .html créé"
+  },
+  "non_recuperables": [
+    "url_finale",
+    "title",
+    "meta_description",
+    "canonical",
+    "meta_robots",
+    "lang_html",
+    "h1",
+    "h2",
+    "h3",
+    "nombre_mots_approx",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "og_image",
+    "twitter_card",
+    "hreflang",
+    "json_ld",
+    "breadcrumbs",
+    "images",
+    "liens_internes",
+    "liens_externes",
+    "ctas",
+    "code_promo",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "contenu textuel de la page cible"
+  ],
+  "note_fichier": "fichier .html non créé : 0 octet reçu du serveur (aucune fabrication)"
+}

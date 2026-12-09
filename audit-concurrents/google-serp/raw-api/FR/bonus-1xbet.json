@@ -1,0 +1,71 @@
+{
+  "requete": "bonus 1xbet",
+  "langue": "FR",
+  "moteur": "API recherche web (WebSearch)",
+  "pays_recherche": "non contrôlé (egress IP Hong Kong)",
+  "date_heure": "2026-12-09T19:48:30.528Z",
+  "appareil": "n/a (API)",
+  "annonce_sponsorisee": "non détectable via API",
+  "nombre_resultats_observés": 8,
+  "resultats": [
+    {
+      "position": 1,
+      "domaine": "global1xbet.com",
+      "url": "https://global1xbet.com/en/bonus/rules",
+      "titre": "Promotions and bonuses ⇒ 1xBet ᐉ 1xbet.com",
+      "description": "Promotions and bonuses ⚽ Fixed-odds sports betting ☝ Free bets online ✌ High Odds ✓ 24-Hour Customer Service Best betting site 1xbet.com ᐉ ..."
+    },
+    {
+      "position": 2,
+      "domaine": "global1xbet.com",
+      "url": "https://global1xbet.com/en/bonus/rules/1st",
+      "titre": "100% first deposit bonus of up to 100 USD",
+      "description": "Register on the 1xBet website and get a 100% bonus of up to 100 USD for your first deposit! How to get your bonus. Register on the 1xBet ..."
+    },
+    {
+      "position": 3,
+      "domaine": "www.transfermarkt.com",
+      "url": "https://www.transfermarkt.com/betting/bonus/1xbet",
+      "titre": "1XBet Bonus 2026 - how to get 1xBet bonus & wager rules",
+      "description": "Make a first deposit of at least ₹ 200 and receive a 300% bonus up to ₹ 50,000. The bonus must be wagered 5 times on accumulator bets, with each accumulator ..."
+    },
+    {
+      "position": 4,
+      "domaine": "global1xbet.com",
+      "url": "https://global1xbet.com/en/bonus/rules/app-bonus",
+      "titre": "Terms of the Bonus",
+      "description": "App&Bonus Place bets using the mobile app and get a fantastic bonus! Get weekly cashback credited to your bonus account worth up to 25% of the total stake of ..."
+    },
+    {
+      "position": 5,
+      "domaine": "global1xbet.com",
+      "url": "https://global1xbet.com/en/bonus/casino/promotions/spins_for_subscribe",
+      "titre": "100 FREE SPINS FOR A SUBSCRIPTION! ᐉ",
+      "description": "100 FREE SPINS FOR A SUBSCRIPTION! ᐉ Casino Promotion from 1xBet ⭐ Unlock exclusive casino rewards Enjoy secure play ✨Experience premium entertainment ..."
+    },
+    {
+      "position": 6,
+      "domaine": "global1xbet.com",
+      "url": "https://global1xbet.com/en/bonus/rules/banko",
+      "titre": "Recarga y Recupera 25% ᐉ 1xBet bonus",
+      "description": "How to get 1xBet bonus Bonuses. Place an accumulator bet that includes 10 events. compete for €5,000, gadgets, and Barça. NEW 100% first deposit bonus"
+    },
+    {
+      "position": 7,
+      "domaine": "1xbet.sl",
+      "url": "https://1xbet.sl/en/bonus/rules",
+      "titre": "1xBet Bonus Rules: Offers & Bonus Account ᐉ 1xbet.sl",
+      "description": "Learn about 1xBet bonus rules, wagering terms and bonus account use in Sierra Leone. Discover deposit and no deposit offers for new users ᐉ 1xbet.sl."
+    },
+    {
+      "position": 8,
+      "domaine": "tribuna.com",
+      "url": "https://tribuna.com/en/casino/casino-reviews/1xbet/bonuses",
+      "titre": "1XBET Casino Bonuses — Latest Promotions and Promo Codes for",
+      "description": "Get the best bonuses from 1XBET Casino ☆ No deposit offers ✓ Welcome package ✓ Promo codes ✓ Cashback. Learn how to activate your bonuses and start ..."
+    }
+  ],
+  "bttspredict_present": false,
+  "bttspredict_position": null,
+  "bttspredict_titre": null
+}

@@ -1,0 +1,106 @@
+{
+  "url_demandee": "https://eaglepredict.com/betting-bonuses/linebet-welcome-bonus/how-to-claim-linebet-bonus",
+  "url_finale": "https://eaglepredict.com/betting-bonuses/linebet-welcome-bonus/how-to-claim-linebet-bonus",
+  "code_http": 403,
+  "nombre_redirections": 0,
+  "methode": "curl puis webfetch (reessai unique, navigateur headless Chrome) - 2 tentatives, echec des 2",
+  "date_collecte": "2026-12-09T20:10:45Z",
+  "title": null,
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": null,
+  "lang_html": null,
+  "h1": null,
+  "h2": null,
+  "h3": null,
+  "nombre_mots_approx": null,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": null,
+  "json_ld_types": null,
+  "json_ld": null,
+  "breadcrumbs": {
+    "presente": null,
+    "detail": null
+  },
+  "images": {
+    "total": null,
+    "avec_alt": null,
+    "exemples": []
+  },
+  "liens_internes": {
+    "total": null,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": null,
+    "exemples": []
+  },
+  "ctas": {
+    "total_approx": null,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": null,
+    "occurrences": null,
+    "position_premiere_pct": null,
+    "bouton_copie": null
+  },
+  "tableaux": {
+    "nombre": null,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": null,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": null
+  },
+  "scripts_technologies": [
+    "Cloudflare (CDN/WAF) - seul element technique reellement constate, via la page de blocage"
+  ],
+  "signaux_affiliation": null,
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "HTTP 403 Cloudflare WAF des le premier curl (0 redirection) : page 'Attention Required! | Cloudflare' / 'Sorry, you have been blocked', corps de 5664 octets (<20 Ko), marqueurs anti-bot presents. Reessai unique methode webfetch (navigateur headless Chrome via agent-browser) : challenge Cloudflare 'Just a moment...' non resole apres 20 s d'attente, aucun contenu cible accessible."
+  },
+  "non_recuperables": [
+    "title",
+    "meta_description",
+    "canonical",
+    "meta_robots",
+    "lang_html",
+    "h1",
+    "h2",
+    "h3",
+    "nombre_mots_approx",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "og_image",
+    "twitter_card",
+    "hreflang",
+    "json_ld_types",
+    "json_ld",
+    "breadcrumbs",
+    "images",
+    "liens_internes",
+    "liens_externes",
+    "ctas",
+    "code_promo",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "signaux_affiliation"
+  ]
+}

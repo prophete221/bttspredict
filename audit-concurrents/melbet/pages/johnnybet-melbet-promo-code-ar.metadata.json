@@ -1,0 +1,105 @@
+{
+  "url_demandee": "https://new.johnnybet.com/melbet-promo-code-ar",
+  "url_finale": "https://new.johnnybet.com/melbet-promo-code-ar",
+  "code_http": 404,
+  "nombre_redirections": 0,
+  "methode": "curl (DNS public + variantes www / Host-header CloudFront; webfetch indisponible)",
+  "date_collecte": "2026-12-09T19:57:18Z",
+  "title": null,
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": null,
+  "lang_html": null,
+  "h1": [],
+  "h2": [],
+  "h3": [],
+  "nombre_mots_approx": null,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": [],
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": null,
+    "detail": null
+  },
+  "images": {
+    "total": null,
+    "avec_alt": null,
+    "exemples": []
+  },
+  "liens_internes": {
+    "total": null,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": null,
+    "exemples": []
+  },
+  "ctas": {
+    "total_approx": null,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": null,
+    "occurrences": null,
+    "position_premiere_pct": null,
+    "bouton_copie": null
+  },
+  "tableaux": {
+    "nombre": null,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": null,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": null
+  },
+  "scripts_technologies": [],
+  "signaux_affiliation": [],
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "DNS: NXDOMAIN pour new.johnnybet.com (sous-domaine supprime de la zone johnnybet.com). Reponse 404 depuis l'edge CloudFront avec Host new.johnnybet.com (racine / incluse). Variante www.johnnybet.com/melbet-promo-code-ar -> HTTP 404 egalement. Page obsolete ou deplacee; sitemap.xml -> 404. Aucun contenu recuperable."
+  },
+  "non_recuperables": [
+    "title",
+    "meta_description",
+    "canonical",
+    "meta_robots",
+    "lang_html",
+    "h1",
+    "h2",
+    "h3",
+    "nombre_mots_approx",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "og_image",
+    "twitter_card",
+    "hreflang",
+    "json_ld_types",
+    "json_ld",
+    "breadcrumbs",
+    "images",
+    "liens_internes",
+    "liens_externes",
+    "ctas",
+    "code_promo",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "scripts_technologies",
+    "signaux_affiliation"
+  ]
+}

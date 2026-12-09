@@ -1,0 +1,105 @@
+{
+  "url_demandee": "https://mbgb1111.org/fr/bonus/promo-code-3057271/",
+  "url_finale": null,
+  "code_http": null,
+  "nombre_redirections": null,
+  "methode": "curl (3 tentatives: direct x2 IP via --resolve, port 80; webfetch indisponible)",
+  "date_collecte": "2026-12-09T19:57:18Z",
+  "title": null,
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": null,
+  "lang_html": null,
+  "h1": [],
+  "h2": [],
+  "h3": [],
+  "nombre_mots_approx": null,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": [],
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": null,
+    "detail": null
+  },
+  "images": {
+    "total": null,
+    "avec_alt": null,
+    "exemples": []
+  },
+  "liens_internes": {
+    "total": null,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": null,
+    "exemples": []
+  },
+  "ctas": {
+    "total_approx": null,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": null,
+    "occurrences": null,
+    "position_premiere_pct": null,
+    "bouton_copie": null
+  },
+  "tableaux": {
+    "nombre": null,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": null,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": null
+  },
+  "scripts_technologies": [],
+  "signaux_affiliation": [],
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "HTTP 000 - connexion TCP impossible (curl exit 28, timeout 40-90s). DNS resolu via DNS public (145.79.29.32 / 145.79.24.148) mais aucun port repondant (443 et 80). Serveur injoignable depuis l'environnement de collecte (blocage reseau/geo ou serveur hors service). Outil WebFetch indisponible dans cet environnement."
+  },
+  "non_recuperables": [
+    "title",
+    "meta_description",
+    "canonical",
+    "meta_robots",
+    "lang_html",
+    "h1",
+    "h2",
+    "h3",
+    "nombre_mots_approx",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "og_image",
+    "twitter_card",
+    "hreflang",
+    "json_ld_types",
+    "json_ld",
+    "breadcrumbs",
+    "images",
+    "liens_internes",
+    "liens_externes",
+    "ctas",
+    "code_promo",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "scripts_technologies",
+    "signaux_affiliation"
+  ]
+}

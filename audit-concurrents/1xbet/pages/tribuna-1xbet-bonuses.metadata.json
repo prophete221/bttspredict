@@ -1,0 +1,120 @@
+{
+  "url_demandee": "https://tribuna.com/en/casino/casino-reviews/1xbet/bonuses",
+  "url_finale": "https://tribuna.com/en/casino/casino-reviews/1xbet/bonuses",
+  "code_http": 403,
+  "nombre_redirections": 0,
+  "methode": "webfetch (Chromium headless agent-browser) après échec curl",
+  "date_collecte": "2026-12-09T20:16:34Z",
+  "title": "Just a moment...",
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": "noindex,nofollow",
+  "lang_html": "en-us",
+  "h1": [
+    "tribuna.com"
+  ],
+  "h2": [
+    "Performing security verification"
+  ],
+  "h3": [],
+  "nombre_mots_approx": 50,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": null,
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": false,
+    "detail": null
+  },
+  "images": {
+    "total": 1,
+    "avec_alt": 1,
+    "exemples": [
+      {
+        "src": "/favicon.ico",
+        "alt": "Icon for tribuna.com",
+        "dims": null
+      }
+    ]
+  },
+  "liens_internes": {
+    "total": 0,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": 2,
+    "exemples": [
+      {
+        "href": "https://www.cloudflare.com?utm_source=challenge&utm_campaign=m",
+        "ancre": "Cloudflare"
+      },
+      {
+        "href": "https://www.cloudflare.com/privacypolicy/",
+        "ancre": "Privacy"
+      }
+    ]
+  },
+  "ctas": {
+    "total_approx": 0,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": false,
+    "occurrences": 0,
+    "position_premiere_pct": null,
+    "bouton_copie": false
+  },
+  "tableaux": {
+    "nombre": 0,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": false,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": false
+  },
+  "scripts_technologies": [
+    "Cloudflare managed challenge (challenges.cloudflare.com / Turnstile)",
+    "Content-Security-Policy restrictive (script-src nonce, frame-src challenges.cloudflare.com)"
+  ],
+  "signaux_affiliation": [],
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "Cloudflare managed challenge : curl HTTP 403, page 'Just a moment...' (robots noindex,nofollow). Réessai webfetch (Chromium headless) : la vérification JS passe ('Verification successful. Waiting for tribuna.com to respond') mais l'origine ne sert jamais la page (boucle sur 'Just a moment...'), Ray ID a676a9956d0c2106. Contenu cible jamais récupéré."
+  },
+  "non_recuperables": [
+    "meta_description",
+    "canonical",
+    "contenu éditorial (review bonuses 1xBet)",
+    "h2 réels de la page cible",
+    "h3",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "og_image",
+    "twitter_card",
+    "hreflang",
+    "json_ld",
+    "breadcrumbs",
+    "images réelles",
+    "liens internes/externes réels",
+    "ctas",
+    "code_promo",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "nombre_mots du contenu cible (valeur fournie = page de challenge)"
+  ]
+}

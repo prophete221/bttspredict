@@ -1,0 +1,122 @@
+{
+  "url_demandee": "https://1x-bet.mobi/fr/promo",
+  "url_finale": "https://1x-bet.mobi/fr/block",
+  "code_http": 203,
+  "nombre_redirections": 1,
+  "methode": "webfetch (Chromium headless agent-browser) après échec curl",
+  "date_collecte": "2026-12-09T20:16:34Z",
+  "title": "1xBet",
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": "noindex",
+  "lang_html": "fr (attribut xlang, posé au rendu JS ; absent du HTML curl brut)",
+  "h1": [
+    "Accès refusé !"
+  ],
+  "h2": [],
+  "h3": [],
+  "nombre_mots_approx": 43,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": "https://1x-bet.mobi/genfiles/event-logos/6cdfb6e06ca6ad8e850096709bed760e_100.png",
+  "twitter_card": null,
+  "hreflang": null,
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": false,
+    "detail": null
+  },
+  "images": {
+    "total": 2,
+    "avec_alt": 1,
+    "exemples": [
+      {
+        "src": "https://v3.traincdn.com/genfiles/cms/media_asset/285/3527173171_16.svg?v=2771",
+        "alt": "1xBet",
+        "dims": null
+      },
+      {
+        "src": "https://v3.traincdn.com/genfiles/cms/media_asset/285/3945734528_33.webp?v=2771",
+        "alt": "",
+        "dims": null
+      }
+    ]
+  },
+  "liens_internes": {
+    "total": 2,
+    "exemples": [
+      {
+        "href": "tel:+442045772777",
+        "ancre": null
+      },
+      {
+        "href": "mailto:info-fr@1xbet-team.com",
+        "ancre": null
+      }
+    ]
+  },
+  "liens_externes": {
+    "total": 0,
+    "exemples": []
+  },
+  "ctas": {
+    "total_approx": 0,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": false,
+    "occurrences": 0,
+    "position_premiere_pct": null,
+    "bouton_copie": false
+  },
+  "tableaux": {
+    "nombre": 0,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": false,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": false
+  },
+  "scripts_technologies": [
+    "App technique 1xBet type Nuxt/Vue (__TECHNICAL_PAGES_APP__, serverRendered:false, hydratation JS)",
+    "CDN v3.traincdn.com (assets statiques + modulepreload ES modules)",
+    "check-ob.js (détection anti-adblock)"
+  ],
+  "signaux_affiliation": [],
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "Geo-blocage 1xBet : curl HTTP 203, 1 redirection vers https://1x-bet.mobi/fr/block ; page technique 'Accès refusé !' («votre pays n'est pas inclus dans la liste de pays interdits... ou vérifiez le statut de votre VPN»), IP détectée 47.57.232.232 (HK), contacts +442045772777 / info-fr@1xbet-team.com. Réessai webfetch (Chromium headless) : même redirection vers /fr/block."
+  },
+  "non_recuperables": [
+    "meta_description",
+    "canonical",
+    "h2",
+    "h3",
+    "contenu éditorial de /fr/promo (jamais servi)",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "twitter_card",
+    "hreflang",
+    "json_ld",
+    "breadcrumbs",
+    "ctas réels de /fr/promo",
+    "code_promo réellement affiché sur /fr/promo (page jamais servie)",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "liens internes/externes réels de la page cible",
+    "nombre_mots du contenu cible (valeur fournie = page de blocage)"
+  ]
+}

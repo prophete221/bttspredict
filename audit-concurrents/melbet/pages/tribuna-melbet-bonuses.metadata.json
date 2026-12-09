@@ -1,0 +1,95 @@
+{
+  "url_demandee": "https://tribuna.com/en/casino/casino-reviews/melbet/bonuses",
+  "url_finale": "https://tribuna.com/en/casino/casino-reviews/melbet/bonuses",
+  "code_http": 403,
+  "nombre_redirections": 0,
+  "methode": "curl+webfetch",
+  "date_collecte": "2026-12-09T20:08:13Z",
+  "title": "Just a moment...",
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": "noindex,nofollow",
+  "lang_html": "en-US",
+  "h1": [],
+  "h2": [],
+  "h3": [],
+  "nombre_mots_approx": 6,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": [],
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": null,
+    "detail": null
+  },
+  "images": {
+    "total": null,
+    "avec_alt": null,
+    "exemples": []
+  },
+  "liens_internes": {
+    "total": null,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": null,
+    "exemples": []
+  },
+  "ctas": {
+    "total_approx": null,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": null,
+    "occurrences": null,
+    "position_premiere_pct": null,
+    "bouton_copie": null
+  },
+  "tableaux": {
+    "nombre": null,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": null,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": null
+  },
+  "scripts_technologies": null,
+  "signaux_affiliation": null,
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "HTTP 403 Cloudflare, page 'Just a moment...' (corps 5 298 o <20 Ko, marqueur anti-bot 'Just a moment'). Retry webfetch (navigateur headless agent-browser) : challenge Cloudflare non resolu (titre toujours 'Just a moment...' apres 55 s) -> aucun contenu recupere."
+  },
+  "non_recuperables": [
+    "title (page de challenge/blocage uniquement)",
+    "meta_description",
+    "canonical",
+    "h1/h2/h3",
+    "contenu textuel réel",
+    "dates (publication/modification/vérification)",
+    "auteur",
+    "og_*",
+    "twitter_card",
+    "hreflang",
+    "json_ld",
+    "breadcrumbs",
+    "images de contenu",
+    "liens internes/externes réels",
+    "ctas",
+    "code_promo",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "scripts_technologies",
+    "signaux_affiliation"
+  ]
+}

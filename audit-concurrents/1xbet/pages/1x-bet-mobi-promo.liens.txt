@@ -1,0 +1,9 @@
+PAGE CIBLE NON SERVIE (redirigée vers /fr/block). Liens réellement présents sur la page de blocage :
+
+LIENS INTERNES (même site) — total 2 (contacts, ancre graphique sans texte):
+ancre: (icône téléphone, sans texte) -> tel:+442045772777
+ancre: (icône e-mail, sans texte) -> mailto:info-fr@1xbet-team.com
+
+LIENS EXTERNES — total 0
+
+Aucun lien de navigation interne ni lien affilié (page technique de blocage).

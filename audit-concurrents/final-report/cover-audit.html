@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @page { size: 794px 1123px; margin: 0; }
+    :root {
+      --c-bg: #f1f0ef;
+      --c-accent: #87702a;
+      --c-text: #1c1c1a;
+      --c-muted: #78766f;
+      --c-mid: #504933;
+      --c-surface: #e8e7e4;
+    }
+    html, body { margin: 0; padding: 0; width: 794px; height: 1123px; background: var(--c-bg); color: var(--c-text); font-family: 'Inter', sans-serif; }
+    @media screen {
+      html { height: auto; display: flex; justify-content: center; min-height: 100vh; background: var(--c-bg); }
+      body { transform-origin: top center; scale: min(1, calc(100vw / 794), calc(100vh / 1123)); margin: 0 auto; box-shadow: 0 0 60px rgba(0,0,0,0.15); }
+    }
+    .cover { width: 794px; height: 1123px; position: relative; border: none; outline: none; box-shadow: none; }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(80, 73, 51, 0.02) 0.5px, transparent 0.5px),
+        linear-gradient(90deg, rgba(80, 73, 51, 0.02) 0.5px, transparent 0.5px);
+      background-size: 66px 66px;
+    }
+    .anchor-line { position: absolute; left: 95px; top: 112px; bottom: 112px; width: 8px; background: var(--c-accent); }
+    .kicker {
+      position: absolute; left: 183px; top: 168px; max-width: 560px;
+      font-size: 15pt; font-weight: 400; letter-spacing: 3pt; text-transform: uppercase;
+      color: var(--c-accent); opacity: 0.72;
+    }
+    .hero {
+      position: absolute; left: 183px; top: 300px; max-width: 574px;
+      font-family: 'Playfair Display', serif; font-size: 62pt; font-weight: 900;
+      line-height: 1.15; color: var(--c-text);
+    }
+    .hero-sub {
+      position: absolute; left: 183px; top: 448px; max-width: 574px;
+      font-family: 'Playfair Display', serif; font-size: 25pt; font-weight: 700;
+      line-height: 1.25; color: var(--c-mid);
+    }
+    .summary {
+      position: absolute; left: 183px; top: 570px; max-width: 476px;
+      font-size: 16pt; font-weight: 400; line-height: 1.6; color: var(--c-text); opacity: 0.85;
+    }
+    .meta {
+      position: absolute; left: 183px; top: 842px; max-width: 540px;
+      font-size: 15pt; font-weight: 400; line-height: 1.7; color: var(--c-muted);
+    }
+    .meta b { color: var(--c-text); font-weight: 600; }
+    .footer {
+      position: absolute; left: 183px; bottom: 88px; right: 60px;
+      font-size: 13pt; letter-spacing: 2.5pt; text-transform: uppercase;
+      color: var(--c-muted); opacity: 0.62;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="grid-bg"></div>
+    <div class="anchor-line"></div>
+    <div class="kicker">Audit SEO concurrentiel &middot; FR / EN / AR</div>
+    <div class="hero">BTTSPredict</div>
+    <div class="hero-sub">Codes promo 1xBet &middot; MelBet<br>LineBet &middot; 888Starz</div>
+    <div class="summary">
+      Analyse des pages qui se positionnent sur les requ&ecirc;tes transactionnelles de codes promo :
+      26 pages concurrentes collect&eacute;es, 244 r&eacute;sultats SERP r&eacute;els, comparaison
+      rendu live et 8 recommandations prioris&eacute;es.
+    </div>
+    <div class="meta">
+      <b>Collecte : 9&ndash;10 d&eacute;cembre 2026</b> &middot; curl + Chromium headless + API de recherche<br>
+      Codes affili&eacute;s pr&eacute;serv&eacute;s : vipbtts &middot; Bttswin &middot; VISION221 &middot; btts221<br>
+      Aucune modification du site, du code ou des URL
+    </div>
+    <div class="footer">Rapport d'audit &middot; D&eacute;cembre 2026</div>
+  </div>
+</body>
+</html>

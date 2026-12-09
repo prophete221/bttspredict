@@ -1,0 +1,8 @@
+PAGE COLLECTÉE : https://www.wincomparator.com/bookmakers/888starz/promo-code
+STATUT : PAGE BLOQUÉE (HTTP 403 Cloudflare WAF, Ray ID a676b68a1a0809f4 ; HTML servi = page d'erreur Cloudflare).
+
+LIENS INTERNES (même site)
+(aucun — 0 lien vers wincomparator.com dans le HTML servi)
+
+LIENS EXTERNES
+Cloudflare -> https://www.cloudflare.com/5xx-error-landing

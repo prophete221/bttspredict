@@ -1,0 +1,111 @@
+{
+  "url_demandee": "https://www.wincomparator.com/bookmakers/888starz/promo-code",
+  "url_finale": "https://www.wincomparator.com/bookmakers/888starz/promo-code",
+  "code_http": 403,
+  "nombre_redirections": 0,
+  "methode": "curl",
+  "date_collecte": "2026-12-09T20:21:26Z",
+  "title": "Attention Required! | Cloudflare",
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": "noindex, nofollow",
+  "lang_html": null,
+  "h1": [
+    "Sorry, you have been blocked"
+  ],
+  "h2": [
+    "You are unable to access wincomparator.com",
+    "Why have I been blocked?",
+    "What can I do to resolve this?"
+  ],
+  "h3": [],
+  "nombre_mots_approx": 127,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": null,
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": false,
+    "detail": "aucune (HTML servi = page d'erreur Cloudflare)"
+  },
+  "images": {
+    "total": 0,
+    "avec_alt": 0,
+    "exemples": []
+  },
+  "liens_internes": {
+    "total": 0,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": 1,
+    "exemples": [
+      {
+        "href": "https://www.cloudflare.com/5xx-error-landing",
+        "ancre": "Cloudflare"
+      }
+    ]
+  },
+  "ctas": {
+    "total_approx": 1,
+    "detail": [
+      {
+        "texte": "Click to reveal",
+        "type": "button",
+        "emplacement": "footer Cloudflare (révélation de l'IP visiteur)"
+      }
+    ]
+  },
+  "code_promo": {
+    "affiche": false,
+    "occurrences": 0,
+    "position_premiere_pct": null,
+    "bouton_copie": false
+  },
+  "tableaux": {
+    "nombre": 0,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": false,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": false
+  },
+  "scripts_technologies": "Cloudflare (cf.errors.css, challenge-platform/scripts/jsd/main.js, Ray ID a676b68a1a0809f4) ; aucun CMS/marqueur du site réel dans le HTML servi",
+  "signaux_affiliation": "aucun détecté (HTML servi = page d'erreur Cloudflare, pas la page cible)",
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "HTTP 403 Cloudflare WAF : \"Sorry, you have been blocked\" / \"You are unable to access wincomparator.com\" ; Ray ID a676b68a1a0809f4, IP visiteur 47.57.242.119 (datacenter) ; réessais effectués une fois via pile fetch distincte (python urllib ×2 : UA Chrome et Safari, contextes TLS différents) et variantes curl (UA desktop/mobile/bingbot, en-têtes Chrome complets + client hints + sec-fetch, variante /fr/) : 403 systématique ; 5 666 octets reçus = page d'erreur"
+  },
+  "non_recuperables": [
+    "meta_description",
+    "canonical",
+    "lang_html",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "og_image",
+    "twitter_card",
+    "hreflang",
+    "json_ld",
+    "liens_internes",
+    "code_promo (page cible)",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "contenu textuel de la page cible"
+  ],
+  "note_valeurs_servies": "title/h1/h2/meta_robots/nombre_mots/liens_externes ci-dessus = page d'erreur Cloudflare servie en réponse, PAS la page cible wincomparator.com"
+}

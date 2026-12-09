@@ -1,0 +1,8 @@
+PAGE COLLECTÉE : https://888starz.bet/en/bonus/rules/1st
+STATUT : PAGE BLOQUÉE (redirection 302 -> https://888starz.bet/en/block, HTTP final 203 ; shell JS vide).
+
+LIENS INTERNES (même site)
+(aucun — 0 balise <a> dans le HTML servi)
+
+LIENS EXTERNES
+(aucun — 0 balise <a> dans le HTML servi)

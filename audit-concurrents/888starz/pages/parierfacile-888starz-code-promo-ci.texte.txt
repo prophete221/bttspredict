@@ -1,0 +1,5 @@
+PAGE COLLECTÉE : https://parierfacile.com/code-promo-888starz-ci
+STATUT : PAGE NON RÉCUPÉRÉE — site injoignable depuis l'environnement de collecte.
+HTTP 000 (connexion impossible) : curl exit 28 (timeout) après 40 s, 6 tentatives (UA Chrome/Safari/mobile, IPv4 145.79.24.140 et 145.79.29.121 via --resolve, IPv6, port 80, en-têtes complets, referer Google) ; python urllib : Errno 101 Network is unreachable ; TCP 443 filtré après quelques sauts (traceroute).
+AUCUN OCTET REÇU : aucun fichier parierfacile-888starz-code-promo-ci.html créé (interdiction de fabriquer un contenu).
+PAGE CIBLE JAMAIS SERVIE : tout le contenu (promo code 888Starz Côte d'Ivoire, texte, liens) est non récupérable.

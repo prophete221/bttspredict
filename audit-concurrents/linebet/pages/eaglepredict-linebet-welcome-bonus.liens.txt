@@ -1,0 +1,12 @@
+# LIENS - eaglepredict-linebet-welcome-bonus
+# URL demandee : https://eaglepredict.com/betting-bonuses/linebet-welcome-bonus/how-to-claim-linebet-bonus
+# STATUT : PAGE BLOQUEE (HTTP 403 Cloudflare WAF).
+# Les liens ci-dessous proviennent uniquement du document recue (page anti-bot Cloudflare), PAS de la page cible.
+# Les liens internes/externes de la page cible sont NON RECUPERABLES.
+
+LIENS INTERNES (même site)
+(feuille de style Cloudflare, pas un lien de navigation) -> https://eaglepredict.com/cdn-cgi/styles/cf.errors.css
+(feuille de style Cloudflare, pas un lien de navigation) -> https://eaglepredict.com/cdn-cgi/styles/cf.errors.ie.css
+
+LIENS EXTERNES
+Cloudflare -> https://www.cloudflare.com/5xx-error-landing

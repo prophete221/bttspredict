@@ -1,0 +1,13 @@
+<!-- PAGE CIBLE NON SERVIE : contenu ci-dessous = page de blocage réellement retournée -->
+<!-- slug=tribuna-1xbet-bonuses | date_collecte=2026-12-09T20:16:34Z -->
+=== TEXTE VISIBLE INTÉGRAL (page réellement servie : challenge Cloudflare) ===
+tribuna.com
+Performing security verification
+This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.
+Verification successful. Waiting for tribuna.com to respond
+Enable JavaScript and cookies to continue
+Ray ID:
+a676ad3c0d83854a
+Performance and Security by
+Cloudflare
+Privacy

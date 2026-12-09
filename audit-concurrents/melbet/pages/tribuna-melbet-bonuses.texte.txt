@@ -1,0 +1,4 @@
+[PAGE NON RÉCUPÉRÉE — contenu réel inaccessible]
+Raison : HTTP 403 Cloudflare, page 'Just a moment...' (corps 5 298 o <20 Ko, marqueur anti-bot 'Just a moment'). Retry webfetch (navigateur headless agent-browser) : challenge Cloudflare non resolu (titre toujours 'Just a moment...' apres 55 s) -> aucun contenu recupere.
+Texte visible de la page de challenge/blocage (extrait brut) :
+Enable JavaScript and cookies to continue

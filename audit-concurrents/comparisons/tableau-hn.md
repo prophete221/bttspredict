@@ -1,0 +1,220 @@
+# Tableau comparatif H1 / H2 (extraits réels)
+
+H1 complets ; H2 listés dans l'ordre (tronqués à 70 caractères). Pages bloquées : pas de contenu.
+
+## Pages concurrentes
+
+### 1xbet
+- **1x-bet-mobi-promo** — page bloquée (203), H1/H2 non disponibles.
+- **basketusa-1xbet-code-promo** — 5052 mots
+  - H1 : « Code promo 1xBet en décembre 2026 – 1XELIT : 200 € de bonus »
+  - H2 : Quel est le code promo 1xBet valide aujourd’hui en Afrique ?
+  - H2 : Code promo 1xBet : comment fonctionne le bonus de bienvenue ?
+  - H2 : Comment activer le code promo 1xBet à l’inscription ?
+  - H2 : Dans quels pays d’Afrique le code promo 1xBet est-il disponible aujourd’hui ?
+  - H2 : Combien déposer pour maximiser le bonus 1xBet ?
+  - H2 : Coupon combiné EuroLigue avec le code promo 1xBet
+  - H2 : Les codes promotionnels 1xBet vs MelBet et Linebet : quel bookmaker choisir en A
+  - H2 : Mon code promo 1xBet ne fonctionne pas : que faire ?
+  - … +5 autres H2 (cf. basketusa-1xbet-code-promo.texte.txt)
+- **goal-com-1xbet-promo-code** — page bloquée (403), H1/H2 non disponibles.
+- **sportytrader-1xbet-code-promo** — 5401 mots
+  - H1 : « Code promo 1XBET en Décembre 2026 : jusqu’à 200% avec STYVIP en Afrique »
+  - H2 : Bonus et promos disponibles en Décembre 2026 avec notre code promo 1XBET STYVIP
+  - H2 : Quels sont les meilleures offres et bonus avec le code promo 1xbet STYVIP?
+  - H2 : Comment utiliser le code promo 1XBET ?
+  - H2 : Conditions d’utilisation du code promo 1XBET
+  - H2 : Pays dans lesquels le code promo STYVIP est valide
+  - H2 : Le code promo 1XBET par rapport aux autres bookmakers en Afrique
+  - H2 : Peut-on profiter du code promotionnel 1XBET si l’on a déjà un compte ?
+  - H2 : Existe-t-il un code promo 1XBET sans dépôt ?
+  - … +3 autres H2 (cf. sportytrader-1xbet-code-promo.texte.txt)
+- **topmercato-1xbet-code-promo** — 4773 mots
+  - H1 : « Code promo 1xBet en décembre 2026 : TM1BET – Bonus 200 € en Afrique »
+  - H2 : Code promo 1xBet TM1BET : meilleures offres aujourd’hui
+  - H2 : Le code promo 1xBet est disponible dans quel pays ?
+  - H2 : Comment utiliser le code promo 1xBet à l’inscription ?
+  - H2 : Qui peut utiliser le code promo 1xBet ?
+  - H2 : Dépôts et retraits 1xBet par pays : Wave, Orange Money et MTN
+  - H2 : Exemple d’un coupon 1xBet à jouer pour valider le bonus
+  - H2 : Code promo 1xBet ou code concurrent : lequel choisir ?
+  - H2 : Les 5 meilleures promotions 1xBet disponibles en Afrique en 2026
+  - … +4 autres H2 (cf. topmercato-1xbet-code-promo.texte.txt)
+- **tribuna-1xbet-bonuses** — page bloquée (403), H1/H2 non disponibles.
+### melbet
+- **afrik-foot-code-promo-melbet** — 3500 mots
+  - H1 : « Code promo Melbet AFMAX en 2026 : bonus 200 % jusqu’à 200 € »
+  - H2 : Les avantages du code promo Melbet AFMAX pour le sport et le casino
+  - H2 : Activer le code promo Melbet à l’inscription
+  - H2 : Dépôts et retraits Melbet : méthodes testées en Afrique
+  - H2 : Notre test du bonus Melbet Sport : combiné gagnant en Ligue des champions
+  - H2 : Les meilleures promotions Melbet disponibles après inscription
+  - H2 : Le code promo Melbet AFMAX est-il fiable en Afrique ?
+  - H2 : Notre avis final sur le code promo Melbet : le meilleur code promo en Afrique ?
+  - H2 : Foire aux questions
+- **basketusa-melbet-code-promo** — 4592 mots
+  - H1 : « Code promo Melbet GAINTOP : 200 % pour 200 € de bonus »
+  - H2 : Quel est le meilleur code promo Melbet ?
+  - H2 : Code bonus Melbet : quelle offre de bienvenue choisir ?
+  - H2 : Quelles sont les conditions pour utiliser le code promo Melbet ?
+  - H2 : Comment activer le code promo Melbet lors de l’inscription ?
+  - H2 : Dans quels pays le code promo Melbet est-il disponible en Afrique ?
+  - H2 : Méthodes de paiement pour activer le code bonus Melbet
+  - H2 : Peut-on utiliser le code promo Melbet si on est déjà inscrit ?
+  - H2 : Coupon Melbet à jouer pour obtenir le bonus sport
+  - … +6 autres H2 (cf. basketusa-melbet-code-promo.texte.txt)
+- **chipy-melbet-bonus-codes** — 4636 mots
+  - H1 : « Melbet Casino Bonus Codes &amp; Promotions »
+  - H2 : Newest Melbet Casino No Deposit &amp; Free Spins Codes
+  - H2 : Melbet Casino Deposit Required Bonus Offers
+  - H2 : Melbet Casino Cashback Promotions
+  - H2 : Recently Expired Melbet Casino No Deposit Bonuses and Other Promotions
+  - H2 : Melbet Casino Sign-up Bonuses &amp; Recurring Promotions
+  - H2 : Melbet Casino Bonuses FAQs
+  - H2 : Melbet Casino Details &amp; Player Reviews
+  - H2 : Melbet Casino Q&amp;As
+  - … +1 autres H2 (cf. chipy-melbet-bonus-codes.texte.txt)
+- **dailysports-melbet-promo-code** — page bloquée (403), H1/H2 non disponibles.
+- **johnnybet-melbet-promo-code-ar** — page bloquée (404), H1/H2 non disponibles.
+- **m-melbet-promo** — page bloquée (203), H1/H2 non disponibles.
+- **mbgb1111-fr-bonus-promo-code** — page bloquée (None), H1/H2 non disponibles.
+- **sportytrader-melbet-code-promo** — 6645 mots
+  - H1 : « Code promo Melbet en Décembre 2026 : jusqu’à 200% offerts avec STYVIP1 en Afrique »
+  - H2 : Bonus et promos disponibles en Décembre 2026 avec notre code promo Melbet STYVIP
+  - H2 : Quels sont les meilleures offres et bonus avec le code promo Melbet STYVIP1?
+  - H2 : Comment utiliser le code promo Melbet ?
+  - H2 : Conditions d’utilisation du code promo Melbet
+  - H2 : Pays dans lesquels le code promo STYVIP1 est valide
+  - H2 : Le code promo Melbet par rapport aux autres bookmakers en Afrique
+  - H2 : Peut-on profiter du code promotionnel Melbet si l’on a déjà un compte ?
+  - H2 : Existe-t-il un code promo Melbet sans dépôt ?
+  - … +3 autres H2 (cf. sportytrader-melbet-code-promo.texte.txt)
+- **tribuna-melbet-bonuses** — page bloquée (403), H1/H2 non disponibles.
+### linebet
+- **afrik-foot-code-promo-linebet** — 4879 mots
+  - H1 : « Code promo Linebet 2026 : AFRIKBET | 100 € de bonus en Afrique »
+  - H2 : Quel est le code promo Linebet à saisir en 2026 ?
+  - H2 : Quel bonus choisir avec le code promo Linebet : sport ou casino ?
+  - H2 : Comment s’inscrire avec le code promo Linebet en Afrique ?
+  - H2 : Quels sont les pays éligibles au code promo Linebet en Afrique ?
+  - H2 : Comment retirer ses gains après avoir utilisé le code promo Linebet AFRIKBET ?
+  - H2 : Comparaison entre le code promo Linebet et 1xBet, Melbet et Betwinner
+  - H2 : Pariez avec le bonus Linebet sur le football
+  - H2 : Bonus et promotions Linebet : cashback, cotes boostées et combiné du jour
+  - … +2 autres H2 (cf. afrik-foot-code-promo-linebet.texte.txt)
+- **basketusa-linebet-codepromo** — 4684 mots
+  - H1 : « Code promo Linebet LINEGAIN : jusqu’à 100 € de bonus »
+  - H2 : Quel est le meilleur code promo Linebet aujourd’hui ?
+  - H2 : Quels bonus de bienvenue sont proposés avec le code promo Linebet ?
+  - H2 : Comment activer le code promo Linebet en Afrique ? Les 4 étapes à suivre
+  - H2 : Dans quels pays d’Afrique le code promo Linebet est-il valide en 2026 ?
+  - H2 : Quels paris NBA jouer pour valider le bonus Linebet ?
+  - H2 : Comment effectuer un dépôt pour profiter du bonus Linebet ?
+  - H2 : Les promotions Linebet actuelles à utiliser après votre inscription
+  - H2 : Que vaut le code promo Linebet comparé aux codes promo des bookmakers en Afrique
+  - … +4 autres H2 (cf. basketusa-linebet-codepromo.texte.txt)
+- **eaglepredict-linebet-welcome-bonus** — page bloquée (403), H1/H2 non disponibles.
+- **johnnybetru-linebet-promo-code** — 2543 mots
+  - H1 : « Linebet Promo Code »
+  - H2 : Linebet Promo Code 2026 Today
+  - H2 : 1. Linebet Welcome Bonuses
+  - H2 : 2. Linebet Step-by-Step Registration
+  - H2 : 3. Linebet Offer
+  - H2 : 4. Linebet Kenya
+  - H2 : 5. Linebet India
+  - H2 : 6. Linebet Uzbekistan
+  - H2 : 7. Linebet Egypt
+  - … +3 autres H2 (cf. johnnybetru-linebet-promo-code.texte.txt)
+- **sportytrader-linebet-code-promo** — 3630 mots
+  - H1 : « Code Promo Linebet en Décembre 2026 : jusqu’à 100% offerts avec SPORTYVIP en Afrique »
+  - H2 : Bonus et promos disponibles en Décembre 2026 avec notre code promo Linebet SPORT
+  - H2 : Quels sont les meilleures offres et bonus avec le code promo Linebet SPORTYVIP?
+  - H2 : Comment utiliser le code promo Linebet ?
+  - H2 : Conditions d’utilisation du code promo Linebet
+  - H2 : Pays dans lesquels le code promo SPORTYVIP est valide
+  - H2 : Le code promo Linebet par rapport aux autres bookmakers en Afrique
+  - H2 : Peut-on profiter du code promotionnel Linebet si l’on a déjà un compte ?
+  - H2 : Existe-t-il un code promo Linebet sans dépôt ?
+  - … +3 autres H2 (cf. sportytrader-linebet-code-promo.texte.txt)
+- **wincomparator-linebet-promo-code** — page bloquée (403), H1/H2 non disponibles.
+### 888starz
+- **888starz-bet-bonus-rules-1st** — page bloquée (203), H1/H2 non disponibles.
+- **basketusa-888starz-code-promo** — 3935 mots
+  - H1 : « Code promo 888starz NETVIP : 300 % jusqu’à 400 € de bonus à miser »
+  - H2 : Quel est le code promo 888starz aujourd’hui ?
+  - H2 : Bonus de bienvenue 888starz sur les paris sportifs : explication
+  - H2 : Le code promo 888starz pour le bonus de bienvenue casino
+  - H2 : Dans quels pays d’Afrique le code promo 888starz est-il valable en 2026 ?
+  - H2 : Comment activer le code promo 888starz ?
+  - H2 : Le code promo 888starz contre d’autres bookmakers en Afrique
+  - H2 : Tournois de basketball pour remplir les conditions de mise du bonus 888starz
+  - H2 : Promotions 888starz réservées aux joueurs déjà inscrits
+  - … +4 autres H2 (cf. basketusa-888starz-code-promo.texte.txt)
+- **parierfacile-888starz-code-promo-ci** — page bloquée (0), H1/H2 non disponibles.
+- **sportytrader-888starz-code-promo** — 5521 mots
+  - H1 : « Code promo 888STARZ en Décembre 2026 : jusqu’à 200% offerts avec STYVIP8 en Afrique »
+  - H2 : Bonus et promos disponibles en Décembre 2026 avec notre code promo 888STARZ STYV
+  - H2 : Quels sont les meilleures offres et bonus avec le code promo 888Starz STYVIP8?
+  - H2 : Comment utiliser le code promo 888STARZ ?
+  - H2 : Conditions d’utilisation du code promo 888STARZ
+  - H2 : Pays dans lesquels le code promo STYVIP8 est valide
+  - H2 : Le code promo 888STARZ par rapport aux autres bookmakers en Afrique
+  - H2 : Peut-on profiter du code promotionnel 888STARZ si l’on a déjà un compte ?
+  - H2 : Existe-t-il un code promo 888STARZ sans dépôt ?
+  - … +3 autres H2 (cf. sportytrader-888starz-code-promo.texte.txt)
+- **wincomparator-888starz-promo-code** — page bloquée (403), H1/H2 non disponibles.
+
+## BTTSPredict (rendu live)
+
+- **fr-code-promo-1xbet** — 1747 mots · H1 : « Code promo 1xBet vipbtts : jusqu’à 300 % de bonus en décembre 2026 »
+  - H2 : Bonus d’ouverture 1xBet : les trois avantages annoncés
+  - H2 : Comment utiliser le code
+  - H2 : Questions fréquentes
+  - H2 : 1xBet — Code promo et conditions de l’offre
+  - H2 : Autres guides partenaires
+  - H2 : vipbtts concerne 1xBet, pas 1xBit
+  - H2 : Ce que l’offre annonce — et ce qu’il reste à vérifier
+- **en-code-promo-1xbet** — 1365 mots · H1 : « 1xBet Promo Code vipbtts: Up to 300% Bonus (December 2026) »
+  - H2 : 1xBet opening bonus
+  - H2 : How to use the code
+  - H2 : Frequently asked questions
+  - H2 : 1xBet — Promo code and offer terms
+  - H2 : Compare other partner guides
+  - H2 : 1xBet promo code vipbtts: site, APK and bonus type
+  - H2 : What the offer advertises — and what you still need to check
+- **ar-code-promo-1xbet** — 1152 mots · H1 : « برومو كود 1xBet vipbtts: مكافأة حتى 300% (ديسمبر 2026) »
+  - H2 : مكافأة افتتاح 1xBet
+  - H2 : طريقة استخدام الرمز
+  - H2 : الأسئلة الشائعة
+  - H2 : 1xBet — الرمز الترويجي وشروط العرض
+  - H2 : أدلة الشركاء الأخرى
+  - H2 : الرمز vipbtts يخص 1xBet وليس 1xBit
+  - H2 : ما يعلنه العرض — وما يجب أن تتحقق منه
+- **fr-code-promo-melbet** — 1753 mots · H1 : « Code promo Melbet Bttswin : jusqu’à 300 % de bonus en décembre 2026 »
+  - H2 : Bonus d’ouverture Melbet : les trois avantages annoncés
+  - H2 : Comment utiliser le code
+  - H2 : Questions fréquentes
+  - H2 : Melbet — Code promo et conditions de l’offre
+  - H2 : Autres guides partenaires
+  - H2 : Bttswin : distinguer le code et le type de bonus
+  - H2 : Ce que l’offre annonce — et ce qu’il reste à vérifier
+- **fr-code-promo-linebet** — 1785 mots · H1 : « Code promo Linebet VISION221 : inscription et bonus »
+  - H2 : Code promo Linebet VISION221 : bonus annoncés et conditions à vérifier
+  - H2 : Comment utiliser le code
+  - H2 : Questions fréquentes
+  - H2 : Linebet — Code promo et conditions de l’offre
+  - H2 : Autres guides partenaires
+  - H2 : Code promo Linebet VISION221 : disponibilité internationale
+  - H2 : Ce que l’offre annonce — et ce qu’il reste à vérifier
+- **fr-bonus-888starz** — 2042 mots · H1 : « Code promo 888Starz btts221 : jusqu’à 300 % de bonus en décembre 2026 »
+  - H2 : Code promo 888Starz btts221 : comprendre l’offre
+  - H2 : Ce que l’offre annonce — et ce qu’il reste à vérifier
+  - H2 : Comment utiliser le code btts221
+  - H2 : Questions fréquentes
+  - H2 : 888Starz — Code promo et conditions de l’offre
+- **fr-bonus-888starz-btts221** — 2057 mots · H1 : « Code 888Starz btts221 : où le saisir et vérifier l’offre »
+  - H2 : Code promo 888Starz btts221 : vérifier son utilisation
+  - H2 : Ce que l’offre annonce — et ce qu’il reste à vérifier
+  - H2 : Comment utiliser ce guide
+  - H2 : Questions fréquentes
+  - H2 : 888Starz — Code promo et conditions de l’offre

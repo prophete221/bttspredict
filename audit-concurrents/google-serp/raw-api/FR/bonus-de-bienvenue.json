@@ -1,0 +1,22 @@
+{
+  "requete": "bonus de bienvenue",
+  "langue": "FR",
+  "moteur": "API recherche web (WebSearch)",
+  "pays_recherche": "non contrôlé (egress IP Hong Kong)",
+  "date_heure": "2026-12-09T19:48:46.951Z",
+  "appareil": "n/a (API)",
+  "annonce_sponsorisee": "non détectable via API",
+  "nombre_resultats_observés": 1,
+  "resultats": [
+    {
+      "position": 1,
+      "domaine": "synonyms.reverso.net",
+      "url": "https://synonyms.reverso.net/synonyme/fr/bonus+de+bienvenue",
+      "titre": "Synonymes et analogies de bonus de bienvenue en français",
+      "description": "Reformulez des phrases entières. Synonymes de bonus de bienvenue en français. A-Z. bonus de bienvenue. n. Nom. prime de bienvenue. Exemples. Europa Casino offre ..."
+    }
+  ],
+  "bttspredict_present": false,
+  "bttspredict_position": null,
+  "bttspredict_titre": null
+}

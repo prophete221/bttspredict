@@ -1,0 +1,64 @@
+{
+  "requete": "site:bttspredict.com",
+  "langue": "XX-control",
+  "moteur": "API recherche web (WebSearch)",
+  "pays_recherche": "non contrôlé (egress IP Hong Kong)",
+  "date_heure": "2026-12-09T19:49:22.397Z",
+  "appareil": "n/a (API)",
+  "annonce_sponsorisee": "non détectable via API",
+  "nombre_resultats_observés": 7,
+  "resultats": [
+    {
+      "position": 1,
+      "domaine": "bttspredict.com",
+      "url": "https://bttspredict.com/en",
+      "titre": "BTTS Predictions Today & Over 2.5 | BTTSPredict",
+      "description": "BTTS and Over 2.5 picks for upcoming matches, tracked to the verified result."
+    },
+    {
+      "position": 2,
+      "domaine": "bttspredict.com",
+      "url": "https://bttspredict.com",
+      "titre": "BTTSPredict — Pronostics BTTS du jour et Over 2,5",
+      "description": "Pronostics BTTS du jour sur des matchs internationaux, avec sélections horodatées, historique public et méthode documentée. 18+."
+    },
+    {
+      "position": 3,
+      "domaine": "bttspredict.com",
+      "url": "https://bttspredict.com/en/btts-and-over-2-5-predictions-today",
+      "titre": "BTTS and Over 2.5 Predictions Today | BTTSPredict",
+      "description": "BTTS + Over 2.5 · Combined BTTS and Over 2.5 Predictions Today Only matches with a validated public pick for BTTS and another for Over 2.5 are shown. A match with just one of the two picks is excluded. No local prediction is calculated to fill a missing market. No future outcome is guaranteed. 18+."
+    },
+    {
+      "position": 4,
+      "domaine": "bttspredict.com",
+      "url": "https://bttspredict.com/en/resultats-verifies",
+      "titre": "Verified prediction results | BTTSPredict",
+      "description": "Publicly verified prediction results with dated data and transparent methodology."
+    },
+    {
+      "position": 5,
+      "domaine": "bttspredict.com",
+      "url": "https://bttspredict.com/en/btts/predictions/today",
+      "titre": "BTTS Predictions Today — Free Football Picks | BTTSPredict",
+      "description": "Free BTTS predictions for international football matches, with statistical data, public history and responsible betting information. 18+."
+    },
+    {
+      "position": 6,
+      "domaine": "bttspredict.com",
+      "url": "https://bttspredict.com/en/ai-correct-score-predictions",
+      "titre": "AI Correct Score Predictions — Exact Scores | BTTSPredict",
+      "description": "Correct-score picks appear only after passing the publication checks. No local calculation or Poisson model is used. 18+."
+    },
+    {
+      "position": 7,
+      "domaine": "bttspredict.com",
+      "url": "https://bttspredict.com/en/historique",
+      "titre": "Verified history — New public tracking | BTTSPredict",
+      "description": "BTTSPredict public history: recorded picks and results checked after matches. No future result is guaranteed. 18+."
+    }
+  ],
+  "bttspredict_present": true,
+  "bttspredict_position": 1,
+  "bttspredict_titre": "BTTS Predictions Today & Over 2.5 | BTTSPredict"
+}

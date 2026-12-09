@@ -1,0 +1,5 @@
+PAGE COLLECTÉE : https://888starz.bet/en/bonus/rules/1st
+STATUT : PAGE BLOQUÉE — le serveur a redirigé (302) vers https://888starz.bet/en/block (réponse finale HTTP 203).
+Le HTML servi ci-joint (888starz-bet-bonus-rules-1st.html) est le SHELL VIDE de la page de blocage géo (template "BlockPage/Plug", geoCode HK, règle {"template":1,"rule":2371}), rendu uniquement côté client (serverRendered:false).
+PAGE CIBLE JAMAIS SERVIE : aucun contenu éditorial de /en/bonus/rules/1st n'a été récupéré.
+TEXTE VISIBLE EXTRAIT DU HTML SERVÉ : 0 mot (aucun nœud texte hors scripts ; rendu JS requis, non exécuté par curl).

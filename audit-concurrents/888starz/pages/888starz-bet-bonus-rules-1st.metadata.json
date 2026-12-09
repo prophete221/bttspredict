@@ -1,0 +1,100 @@
+{
+  "url_demandee": "https://888starz.bet/en/bonus/rules/1st",
+  "url_finale": "https://888starz.bet/en/block",
+  "code_http": 203,
+  "nombre_redirections": 1,
+  "methode": "curl",
+  "date_collecte": "2026-12-09T20:23:48Z",
+  "title": null,
+  "meta_description": null,
+  "canonical": null,
+  "meta_robots": null,
+  "lang_html": null,
+  "h1": [],
+  "h2": [],
+  "h3": [],
+  "nombre_mots_approx": 0,
+  "date_publication": null,
+  "date_modification": null,
+  "auteur": null,
+  "date_verification_affichee": null,
+  "og_title": null,
+  "og_description": null,
+  "og_image": null,
+  "twitter_card": null,
+  "hreflang": null,
+  "json_ld_types": [],
+  "json_ld": [],
+  "breadcrumbs": {
+    "presente": false,
+    "detail": "aucune balise breadcrumb dans le HTML servi (shell de blocage, serverRendered:false)"
+  },
+  "images": {
+    "total": 0,
+    "avec_alt": 0,
+    "exemples": []
+  },
+  "liens_internes": {
+    "total": 0,
+    "exemples": []
+  },
+  "liens_externes": {
+    "total": 0,
+    "exemples": []
+  },
+  "ctas": {
+    "total_approx": 0,
+    "detail": []
+  },
+  "code_promo": {
+    "affiche": false,
+    "occurrences": 0,
+    "position_premiere_pct": null,
+    "bouton_copie": false
+  },
+  "tableaux": {
+    "nombre": 0,
+    "premier_tableau_resume": null
+  },
+  "faq": {
+    "presente": false,
+    "questions": []
+  },
+  "sommaire": {
+    "presente": false
+  },
+  "scripts_technologies": "Nuxt (app __TECHNICAL_PAGES_APP__, serverRendered:false, entry-3e7b39d34a.js), CDN v3.traincdn.com, anti-adblock check-ob.js ; serverData : template BlockPage/Plug, geoCode HK, userBlockingInfo rule 2371, IP 47.57.242.119",
+  "signaux_affiliation": "aucun détecté (HTML servi = page de blocage, pas la page cible)",
+  "page_bloquee": {
+    "bloquee": true,
+    "raison": "Géo-blocage serveur : requête initiale 302 -> https://888starz.bet/en/block, réponse finale HTTP 203 (1 redirection) ; IP de sortie 47.57.242.119 géolocalisée HK, userBlockingInfo geoCode=HK / règle {\"template\":1,\"rule\":2371}, template BlockPage/Plug ; réessais effectués une fois via pile fetch distincte (python urllib, TLS+UA différents) et variantes curl (UA desktop/mobile/Firefox, cookies persistants, en-têtes Chrome complets + client hints, X-Forwarded-For, locales en/fr, www.) : tous redirigés vers /en/block ; HTML reçu = shell JS vide de 2 869 octets (<20 Ko) sans aucun contenu SEO"
+  },
+  "non_recuperables": [
+    "title",
+    "meta_description",
+    "canonical",
+    "meta_robots",
+    "lang_html",
+    "h1",
+    "h2",
+    "h3",
+    "date_publication",
+    "date_modification",
+    "auteur",
+    "date_verification_affichee",
+    "og_title",
+    "og_description",
+    "og_image",
+    "twitter_card",
+    "hreflang",
+    "json_ld",
+    "liens_internes",
+    "liens_externes",
+    "ctas",
+    "tableaux",
+    "faq",
+    "sommaire",
+    "contenu textuel de la page cible",
+    "code_promo (page cible) : aucun code affiché sur le HTML servi, page cible jamais servie"
+  ]
+}
