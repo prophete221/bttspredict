@@ -497,7 +497,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
               className="overflow-hidden"
             >
               <div className="mt-4 pt-4 border-t border-edge space-y-3">
-                <ExtendedMarketPanel data={match.aiExtendedMarkets} lang={lang} />
+                <ExtendedMarketPanel data={match.aiExtendedMarkets} home={home} away={away} lang={lang} />
                 {/* Enrichissement — libellé humain */}
                 {hasLocalizedDetails && (
                   <div className="bg-[#2F7DFF]/5 rounded-lg p-3 border border-[#2F7DFF]/20">
