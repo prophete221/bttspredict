@@ -296,44 +296,61 @@ function TeamLogo({ src, name, size = 48 }: { src?: string; name: string; size?:
 }
 
 // ─── PredictionCard ──────────────────────────────────────────────────────
-function ExtendedMarketPanel({ data, lang }: { data?: ExtendedMarketAnalysis; lang: Locale }) {
+function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarketAnalysis; home: string; away: string; lang: Locale }) {
   const labels = lang === 'en'
-    ? { title: 'Additional markets', scorer: 'Possible scorer', score: 'Possible exact score', goalsRecent: 'recent goals', lineup: 'Starting status not confirmed' }
+    ? { title: 'Additional markets', goals: 'Team goals', corners: 'Corners', cards: 'Cards', total: 'Match total', scorer: 'Possible scorer', score: 'Possible exact score', over: 'Over', under: 'Under', goalsRecent: 'recent goals', lineup: 'Starting status not confirmed' }
     : lang === 'ar'
-      ? { title: 'أسواق إضافية', scorer: 'الهداف المحتمل', score: 'النتيجة الدقيقة المحتملة', goalsRecent: 'أهداف حديثة', lineup: 'لم يتم تأكيد التشكيلة الأساسية' }
-      : { title: 'Marchés complémentaires', scorer: 'Buteur possible', score: 'Score exact possible', goalsRecent: 'buts récents', lineup: 'Titularisation non confirmée' }
+      ? { title: 'أسواق إضافية', goals: 'أهداف الفريق', corners: 'الركنيات', cards: 'البطاقات', total: 'إجمالي المباراة', scorer: 'الهداف المحتمل', score: 'النتيجة الدقيقة المحتملة', over: 'أكثر من', under: 'أقل من', goalsRecent: 'أهداف حديثة', lineup: 'لم يتم تأكيد التشكيلة الأساسية' }
+      : { title: 'Marchés complémentaires', goals: 'Buts par équipe', corners: 'Corners', cards: 'Cartons', total: 'Total du match', scorer: 'Buteur possible', score: 'Score exact possible', over: 'Plus de', under: 'Moins de', goalsRecent: 'buts récents', lineup: 'Titularisation non confirmée' }
 
+  const rows: Array<{ key: string; icon: string; label: string; pick: ExtraMarketPick }> = []
+  for (const [side, team] of [['home', home], ['away', away]] as const) {
+    const picks = data?.team_goals?.[side]
+    if (!picks) continue
+    for (const [key, pick] of Object.entries(picks)) {
+      if (pick && typeof pick.probability === 'number') rows.push({ key: 'goals-' + side + '-' + key, icon: '⚽', label: labels.goals + ' · ' + team + ' · ' + String(pick.line ?? key.replace('over_', '').replace('_', '.')), pick })
+    }
+  }
+  for (const market of ['corners', 'cards'] as const) {
+    const picks = data?.[market]
+    const icon = market === 'corners' ? '🚩' : '🟨'
+    const marketLabel = market === 'corners' ? labels.corners : labels.cards
+    for (const side of ['home', 'away', 'total'] as const) {
+      const pick = picks?.[side]
+      if (pick && typeof pick.probability === 'number') {
+        const teamLabel = side === 'home' ? home : side === 'away' ? away : labels.total
+        rows.push({ key: market + '-' + side, icon, label: marketLabel + ' · ' + teamLabel, pick })
+      }
+    }
+  }
   const scorers = (data?.possible_scorers || []).filter(player => player?.name && player?.team)
   const exact = data?.exact_score
-  if (scorers.length === 0 && !exact?.score) return null
+  if (!rows.length && !scorers.length && !exact?.score) return null
 
   return (
     <section className="mt-3 rounded-xl border border-white/10 bg-[#0B1420] p-3 sm:p-4" aria-label={labels.title}>
       <h4 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-[#D7B875]">{labels.title}</h4>
       {exact?.score && (
-        <div className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-[#D7B875]/25 bg-[#D7B875]/[0.06] p-3">
-          <p className="text-xs font-bold text-[#E9D3A5]">{labels.score}</p>
-          <div className="text-right">
-            <strong className="text-2xl font-black tabular-nums text-[#F2D49A]">{exact.score}</strong>
-            <p className="text-[10px] text-[#AAB7C6]">{Math.round(exact.probability * 100)}%</p>
-          </div>
+        <div className="mb-2 flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#D7B875]/25 bg-[#D7B875]/[0.06] p-3">
+          <div className="min-w-0"><p className="text-xs font-bold text-[#E9D3A5]">🎯 {labels.score}</p>{exact.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#91A2B5]">{exact.reason}</p>}</div>
+          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[#F2D49A]">{exact.score}</strong><p className="text-[10px] text-[#AAB7C6]">{Math.round(exact.probability * 100)}%</p></div>
         </div>
       )}
-      {scorers.length > 0 && (
-        <div className="grid gap-2 sm:grid-cols-2">
-          {scorers.map(player => (
-            <div key={player.team + '-' + player.name} className="rounded-lg border border-[#2F7DFF]/20 bg-[#2F7DFF]/[0.05] p-3">
-              <p className="text-[10px] font-semibold text-[#93A4B7]">{labels.scorer} · {player.team}</p>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <strong className="text-sm text-white">{player.name}</strong>
-                <span className="text-xs font-bold text-[#9FC3FF]">{Math.round(player.probability * 100)}%</span>
-              </div>
-              <p className="mt-1 text-[10px] text-[#8192A6]">{player.goals_recent} {labels.goalsRecent}</p>
-              {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[#D7B875]">{labels.lineup}</p>}
-            </div>
-          ))}
+      {rows.length > 0 && <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{rows.map(row => (
+        <div key={row.key} className="min-w-0 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
+          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">{row.icon} {row.label}</p>
+          <div className="mt-1 flex items-center justify-between gap-2"><strong className="text-sm text-[#F1F5F9]">{row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}</strong><span className="shrink-0 text-xs font-bold tabular-nums text-[#D7B875]">{Math.round(row.pick.probability * 100)}%</span></div>
+          {row.pick.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
         </div>
-      )}
+      ))}</div>}
+      {scorers.length > 0 && <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">{scorers.map(player => (
+        <div key={player.team + '-' + player.name} className="min-w-0 rounded-lg border border-[#2F7DFF]/20 bg-[#2F7DFF]/[0.05] p-3">
+          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">🎯 {labels.scorer} · {player.team}</p>
+          <div className="mt-1 flex items-center justify-between gap-2"><strong className="truncate text-sm text-white">{player.name}</strong><span className="shrink-0 text-xs font-bold text-[#9FC3FF]">{Math.round(player.probability * 100)}%</span></div>
+          <p className="mt-1 text-[10px] text-[#8192A6]">{player.goals_recent} {labels.goalsRecent}</p>
+          {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[#D7B875]">{labels.lineup}</p>}
+        </div>
+      ))}</div>}
     </section>
   )
 }
