@@ -56,7 +56,47 @@ combinés ») ; étapes d'activation pas à pas ; FAQ ; **section dépannage** ;
 concurrents** ; verdict ; bloc jeu responsable ; auteur identifié ; **date de mise à
 jour fraîche**.
 
-## 4. État du projet — au 2026-12-05 ~09:50 UTC
+## 4. État du projet — au 2026-12-09 ~05:20 UTC
+
+### 4.0 DERNIÈRE INTERVENTION — 2026-12-09 : échec de déploiement résolu (runs verts + site en ligne)
+
+**Incident** : les 3 derniers runs complets (`48176857828`, `48180104847`, `48180132299`,
+commits `36f762c`/`2950a83`/`03c0a32`) échouaient au step « Update predictions (ESPN API) »
+(timeout 20 min, tué sans rien publier) ; le feed live était figé au 2026-12-08 05:55 UTC.
+
+**Deux causes racines identifiées par diagnostics ajoutés au script** (`espnDiagnostics`
+dans `scripts/quick-update-predictions.mjs`, visibles dans les logs RESULTS) :
+1. **`ReferenceError: cornerRows is not defined`** (introduit par `a71cc89`, feat gemini
+   evidence) : l'objet `form` de `fetchTeamStatsFromSlug` référençait `cornerRows`/
+   `cardRows`/`yellowRows`/`redRows` — variables qui n'existent que dans
+   `attachHistoricalMarketEvidence`. CHAQUE fetch de stats réussi levait l'erreur →
+   rétrogradé LEAGUE_FALLBACK après 3 tentatives → **100 % des matchs en abstention,
+   0 prédiction publiée sur tous les runs complets depuis a71cc89** (les runs « verts »
+   d'alors étaient tous `[code-only]` et ne rafraîchissaient pas les données).
+2. **Boucle de scoring strictement séquentielle** (~520 requêtes ESPN à la file) croisée
+   avec la limitation ESPN (429) déclenchée par le scan initial → step tué à 20 min.
+   Un bug regex annexe `/^\\d+$/` (au lieu de `/^\d+$/`) tuait aussi l'évidence de
+   marché (corners/cartons/buteurs jamais collectés).
+
+**Correctifs** (commit `9378b2c`, puis `4853101`) :
+- `form` : corners/cartons/buteurs initialisés à null, remplis uniquement par
+  `attachHistoricalMarketEvidence` (aucune donnée fabriquée).
+- `collectTeamStatsPool` : pool borné 6 workers + budget temps global (14 min public /
+  8 min private, `ESPN_FETCH_BUDGET_SECONDS`) : publication garantie AVANT le timeout ;
+  matchs non collectés = abstention honnête.
+- Limitateur de débit ESPN ~10 req/s (file chaînée `paceESPNRequest`) — plus de 429 en rafale.
+- Regex evidence corrigé ; diagnostics ESPN permanents (statuts par collection + 5 premières erreurs).
+- `deploy.yml` : timeout job deploy **60 → 120 min** — 60 min tuait le job PENDANT le
+  FTP (35 min) sur les runs complets ; run `48207069391` a été tué exactement ainsi,
+  le run suivant (`48214107880`) est passé entièrement vert.
+
+**Résultat vérifié** : run **48214107880 = success** (42 steps deploy OK + job VIP
+privé OK). Site live vérifié : feed 2026-12-09 (15 picks Gemini, 4 marchés étendus :
+team_goals/cards/possible_scorers/exact_score, 259 fixtures), 14 URLs clés en 200,
+redirections 301 http/www OK, sitemap hreflang OK, win-history 413 entrées à jour,
+IndexNow notifié. Durée réelle du run complet : **~1 h 35** (voir §7).
+
+
 
 ### 4.1 Déjà déployé et vérifié en production (phase 1)
 - Maillage interne : composant `PromoCodeSection` sur les pages phares → guides codes promo.
