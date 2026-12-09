@@ -12,7 +12,7 @@ const plans = readFileSync('src/app/vip/VipPlans.tsx', 'utf8')
 const modal = readFileSync('src/app/vip/VipJourneyModal.tsx', 'utf8')
 
 describe('texte du parcours d’essai VIP', () => {
-  it('affiche l’accès découverte et sa condition de dépôt en FR/EN/AR', () => {
+  it('affiche l’accès découverte de 72 heures avec le dépôt externe annoncé avant activation', () => {
     expect(plans).toContain("trialBody: 'Accès VIP pendant 72 heures. Le parcours bookmaker nécessite un dépôt de 3 $ auprès du bookmaker.'")
     expect(plans).toContain("trialBody: 'VIP access for 72 hours. The bookmaker route requires a $3 deposit with the bookmaker.'")
     expect(plans).toContain("trialBody: 'وصول VIP لمدة 72 ساعة. يتطلب مسار شركة المراهنات إيداع 3 دولارات لدى الشركة.'")
