@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 const page = readFileSync('src/app/vip/page.tsx', 'utf8')
 const plans = readFileSync('src/app/vip/VipPlans.tsx', 'utf8')
 const checkout = readFileSync('src/app/vip/VipCryptoCheckout.tsx', 'utf8')
+const history = readFileSync('src/app/vip/VipWinHistory.tsx', 'utf8')
 
 describe('VIP subscription offer copy', () => {
   it('does not promise lifetime access in any supported locale', () => {
@@ -39,9 +40,10 @@ describe('VIP subscription offer copy', () => {
     expect(checkout).toContain("order.status !== 'awaiting_payment'")
   })
 
-  it('renders VIP history before the plans so the homepage history anchor opens immediately', () => {
-    expect(page.indexOf('<VipWinHistory')).toBeGreaterThan(-1)
-    expect(page.indexOf('<VipWinHistory')).toBeLessThan(page.indexOf('<VipPlans'))
+  it('keeps VIP history below the plans while preserving the homepage anchor target', () => {
+    expect(page.indexOf('<VipPlans')).toBeGreaterThan(-1)
+    expect(page.indexOf('<VipWinHistory')).toBeGreaterThan(page.indexOf('<VipPlans'))
+    expect(history).toContain('id="historique-vip"')
   })
 
   it('shows a focused three-plan landing page without legacy tutorials or video sections', () => {
