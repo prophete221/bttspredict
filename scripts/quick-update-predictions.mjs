@@ -22,6 +22,42 @@ const PRIVATE_FIXTURES_FILE = path.join(__dirname, '..', '.private', 'vip-fixtur
 const PRIVATE_VIP_MODE = process.argv.includes('--private-vip')
 let PRIVATE_VIP_COLLECTION_COMPLETE = true
 
+// ─── Budget temps global + limitateur de débit ESPN ───
+// Les runs 48176857828 / 48180104847 / 48180132299 ont été tués au timeout du
+// step CI « Update predictions (ESPN API) » : la collecte séquentielle des
+// stats d'équipes (~259 matchs × 2 équipes à la file) croise la limitation de
+// débit ESPN (429) déclenchée par le scan initial, et chaque équipe coûtait
+// alors jusqu'à 3 tentatives × 8 s de timeout. Deux protections :
+//  1. budget temps global — au-delà, plus AUCUNE requête réseau ; les matchs
+//     non collectés restent abstentionnistes (jamais de donnée fabriquée) et
+//     le script publie ce qu'il a collecté AVANT d'être tué ;
+//  2. limitateur de débit (~10 req/s) — évite de déclencher le 429 en rafale.
+const SCRIPT_STARTED_AT = Date.now()
+const ESPN_FETCH_BUDGET_MS = (() => {
+  const raw = process.env.ESPN_FETCH_BUDGET_SECONDS
+  const parsed = Number.parseInt(raw ?? '', 10)
+  if (Number.isFinite(parsed) && parsed > 0) return parsed * 1000
+  return PRIVATE_VIP_MODE ? 8 * 60_000 : 14 * 60_000
+})()
+const fetchBudgetRemainingMs = () => ESPN_FETCH_BUDGET_MS - (Date.now() - SCRIPT_STARTED_AT)
+const fetchBudgetExpired = () => fetchBudgetRemainingMs() <= 0
+
+let lastESPNRequestAt = 0
+let espnRequestQueue = Promise.resolve()
+const ESPN_MIN_REQUEST_INTERVAL_MS = 100
+async function paceESPNRequest() {
+  // File d'attente chaînée : chaque appel attend son tour puis respecte
+  // l'intervalle minimal — les démarrages ne peuvent pas s'empiler en rafale.
+  const previous = espnRequestQueue
+  let release
+  espnRequestQueue = new Promise(resolve => { release = resolve })
+  await previous
+  const wait = lastESPNRequestAt + ESPN_MIN_REQUEST_INTERVAL_MS - Date.now()
+  if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait))
+  lastESPNRequestAt = Date.now()
+  release()
+}
+
 function writeJsonAtomically(file, payload) {
   const tempFile = `${file}.${process.pid}.tmp`
   fs.writeFileSync(tempFile, JSON.stringify(payload, null, 2))
@@ -95,11 +131,13 @@ async function fetchStandings(slug) {
 
   const empty = new Map()
   try {
+    await paceESPNRequest()
     const res = await fetch(
       `https://site.api.espn.com/apis/v2/sports/soccer/${slug}/standings`,
       { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BTTSPredict/1.0)' }, signal: AbortSignal.timeout(8000) }
     )
     if (!res.ok) {
+      diag('standings', 'erreur')
       standingsCache.set(slug, empty)
       return empty
     }
@@ -126,9 +164,11 @@ async function fetchStandings(slug) {
       for (const child of node.children || []) walk(child)
     }
     walk(data)
+    diag('standings', 'ok')
     standingsCache.set(slug, map)
     return map
   } catch {
+    diag('standings', 'erreur')
     standingsCache.set(slug, empty)
     return empty
   }
@@ -142,20 +182,39 @@ async function fetchStandings(slug) {
 const teamStatsCache = new Map()
 const eventSummaryCache = new Map()
 
+// ─── Diagnostics ESPN (visibilité CI — pourquoi une équipe est insuffisante) ───
+const espnDiagnostics = {
+  schedule: { ok: 0, http429: 0, http5xx: 0, httpAutre: 0, jsonErreur: 0, sansFinis: 0, premiersErreurs: [] },
+  summary: { ok: 0, erreur: 0 },
+  scoreboard: { ok: 0, erreur: 0 },
+  standings: { ok: 0, erreur: 0 },
+}
+function diag(collection, key) { espnDiagnostics[collection][key]++ }
+function diagErreur(collection, err) {
+  const list = espnDiagnostics[collection].premiersErreurs
+  if (Array.isArray(list) && list.length < 5) list.push(String(err?.message || err).slice(0, 140))
+}
+
 async function fetchHistoricalMatchSummary(slug, eventId) {
-  if (!eventId || !/^\\d+$/.test(String(eventId))) return null
+  // Regex corrigé : /^\\d+$/ (le littéral /^\\\\d+$/ exigeait un backslash
+  // littéral dans l'identifiant et rejetait donc TOUT eventId numérique —
+  // l'évidence de marché (corners/cartons/buteurs) n'était jamais collectée).
+  if (!eventId || !/^\d+$/.test(String(eventId))) return null
   const cacheKey = String(slug) + ':' + String(eventId)
   if (eventSummaryCache.has(cacheKey)) return eventSummaryCache.get(cacheKey)
   let summary = null
   try {
     const url = 'https://site.api.espn.com/apis/site/v2/sports/soccer/' + slug + '/summary?event=' + encodeURIComponent(eventId)
+    await paceESPNRequest()
     const response = await fetch(url, {
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BTTSPredict/1.0)' },
       signal: AbortSignal.timeout(7000),
     })
     if (response.ok) summary = await response.json()
+    if (summary) diag('summary', 'ok'); else diag('summary', 'erreur')
   } catch {
     summary = null
+    diag('summary', 'erreur')
   }
   eventSummaryCache.set(cacheKey, summary)
   return summary
@@ -233,15 +292,20 @@ async function fetchTeamStatsFromSlug(slug, teamId) {
 
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
+      await paceESPNRequest()
       const res = await fetch(
         `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams/${teamId}/schedule`,
         { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BTTSPredict/1.0)' }, signal: AbortSignal.timeout(8000) }
       )
       if (!res.ok) {
         if (res.status === 429 || res.status >= 500) {
+          if (res.status === 429) diag('schedule', 'http429'); else diag('schedule', 'http5xx')
+          // Budget épuisé : inutile de retenter, l'abstention prend le relais.
+          if (fetchBudgetExpired()) break
           await new Promise(r => setTimeout(r, baseDelay * (attempt + 1)))
           continue
         }
+        diag('schedule', 'httpAutre')
         break
       }
       const data = await res.json()
@@ -284,6 +348,11 @@ async function fetchTeamStatsFromSlug(slug, teamId) {
       const recent = finishedMatches.slice(0, 8)
 
       if (recent.length === 0) {
+        diag('schedule', 'sansFinis')
+        if (espnDiagnostics.schedule.premiersErreurs.length < 5 && events.length > 0) {
+          const sampleStatus = events.slice(0, 3).map(e => e.competitions?.[0]?.status?.type?.name)
+          espnDiagnostics.schedule.premiersErreurs.push(`sansFinis ${slug}/${teamId}: ${events.length} events, statuts=${JSON.stringify(sampleStatus)}`)
+        }
         const result = { dataQuality: 'LOW', matchCount: 0, available: false, dataSource: 'LEAGUE_FALLBACK' }
         teamStatsCache.set(cacheKey, result)
         return result
@@ -334,12 +403,14 @@ async function fetchTeamStatsFromSlug(slug, teamId) {
         cleanSheets: cleanSheets5,
         failedToScore: failedToScore5,
         count: last5.length,
-        cornersForAvg: cornerRows.length ? +(cornerRows.reduce((sum, row) => sum + row.corners, 0) / cornerRows.length).toFixed(2) : null,
-        cornersSample: cornerRows.length,
-        cardsForAvg: cardRows.length ? +(cardRows.reduce((sum, row) => sum + row.cards, 0) / cardRows.length).toFixed(2) : null,
-        cardsSample: cardRows.length,
-        yellowCardsForAvg: yellowRows.length ? +(yellowRows.reduce((sum, row) => sum + row.yellowCards, 0) / yellowRows.length).toFixed(2) : null,
-        redCardsForAvg: redRows.length ? +(redRows.reduce((sum, row) => sum + row.redCards, 0) / redRows.length).toFixed(2) : null,
+        // corners/cartons/buteurs : REMPLIS par attachHistoricalMarketEvidence()
+        // après récupération des résumés ESPN (Object.assign sur stats.form).
+        // Régression a71cc89 : ce bloc référençait cornerRows/cardRows/
+        // yellowRows/redRows — des variables qui n'existent que dans
+        // attachHistoricalMarketEvidence — donc CHAQUE fetch de stats réussi
+        // levait « ReferenceError: cornerRows is not defined », était rétrogradé
+        // en LEAGUE_FALLBACK après 3 tentatives, et 100 % des matchs finissaient
+        // en abstention (0 prédiction publiée sur tous les runs depuis a71cc89).
         cornersForAvg: null,
         cornersSample: 0,
         cardsForAvg: null,
@@ -364,10 +435,13 @@ async function fetchTeamStatsFromSlug(slug, teamId) {
         form,
       }
 
+      diag('schedule', 'ok')
       teamStatsCache.set(cacheKey, result)
       return result
 
     } catch (err) {
+      diag('schedule', 'jsonErreur')
+      diagErreur('schedule', err)
       if (attempt < maxRetries - 1) {
         await new Promise(r => setTimeout(r, baseDelay * (attempt + 1)))
         continue
@@ -437,15 +511,18 @@ function assignTier(reliability) {
 // ─── Fetch ESPN scoreboard ───
 async function fetchESPNMatches(slug, dateParam, { privateMode = false } = {}) {
   try {
+    await paceESPNRequest()
     const res = await fetch(
       `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${dateParam}`,
       { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BTTSPredict/1.0)' }, signal: AbortSignal.timeout(10000) }
     )
     if (!res.ok) {
+      diag('scoreboard', 'erreur')
       if (privateMode) PRIVATE_VIP_COLLECTION_COMPLETE = false
       return []
     }
     const data = await res.json()
+    diag('scoreboard', 'ok')
     // Classement de la ligue (gratuit ESPN, mis en cache) — enrichit l'analyse AI
     const standings = await fetchStandings(slug)
     const matches = []
@@ -512,6 +589,7 @@ async function fetchESPNMatches(slug, dateParam, { privateMode = false } = {}) {
     }
     return matches
   } catch (err) {
+    diag('scoreboard', 'erreur')
     if (privateMode) PRIVATE_VIP_COLLECTION_COMPLETE = false
     return []
   }
@@ -613,6 +691,50 @@ async function collectMatchesForDates(dateParams, privateMode) {
   return results.flat()
 }
 
+// ─── Collecte des stats d'équipes — concurrence bornée + budget temps ───
+// Historique : la boucle de scoring était strictement séquentielle
+// (259 matchs × 2 équipes ≈ 520 requêtes ESPN à la file, plus 3 résumés par
+// équipe suffisante). Croisée avec la limitation ESPN (429) déclenchée par le
+// scan de calendriers, chaque équipe coûtait alors jusqu'à ~30 s de retries →
+// step CI « Update predictions » tué à 20 min, aucune publication (runs
+// 48176857828 / 48180104847 / 48180132299). Le pool borné + le budget global
+// garantissent une publication AVANT le timeout : les matchs non collectés à
+// temps sont abstentionnistes (aucune donnée fabriquée), jamais inventés.
+const NO_TEAM_STATS = { dataQuality: 'LOW', matchCount: 0, available: false, dataSource: 'LEAGUE_FALLBACK' }
+
+async function collectTeamStatsPool(uniqueMatches) {
+  const CONCURRENCY = 6
+  const results = new Map()
+  const tasks = uniqueMatches.map(m => ({
+    key: `${m.match}-${m.date}`,
+    home: { slug: m.slug, teamId: m.homeTeamId, name: m.home },
+    away: { slug: m.slug, teamId: m.awayTeamId, name: m.away },
+  }))
+  let nextIndex = 0
+  let completed = 0
+  const worker = async () => {
+    while (true) {
+      const index = nextIndex++
+      if (index >= tasks.length) return
+      const task = tasks[index]
+      if (fetchBudgetExpired()) {
+        results.set(task.key, { homeStats: NO_TEAM_STATS, awayStats: NO_TEAM_STATS, budgetExhausted: true })
+        continue
+      }
+      const homeStats = task.home.teamId ? await fetchTeamStats(task.home.slug, task.home.teamId, task.home.name) : NO_TEAM_STATS
+      const awayStats = task.away.teamId ? await fetchTeamStats(task.away.slug, task.away.teamId, task.away.name) : NO_TEAM_STATS
+      results.set(task.key, { homeStats, awayStats })
+      completed++
+      if (completed % 25 === 0 || completed === tasks.length) {
+        console.log(`[v91] Stats d'équipes: ${completed}/${tasks.length} matchs (${Math.round((Date.now() - SCRIPT_STARTED_AT) / 1000)}s écoulés, budget ${Math.max(0, Math.round(fetchBudgetRemainingMs() / 1000))}s restant)`)
+      }
+    }
+  }
+  const workerCount = Math.min(CONCURRENCY, Math.max(1, tasks.length))
+  await Promise.all(Array.from({ length: workerCount }, () => worker()))
+  return results
+}
+
 async function quickUpdateCore(privateMode = false, reportCounts = null) {
   const forecastBaseDate = new Date()
   const today = getTodayISO(forecastBaseDate)
@@ -648,18 +770,30 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
   const scored = []
   let rejected = 0
   const rejectionReasons = []
+  let budgetExhaustedMatches = 0
 
+  // ─── PHASE A — collecte des stats d'équipes (concurrence bornée + budget) ───
+  console.log(`[v91] Collecte stats d'équipes: ${uniqueMatches.length} matchs, pool 6 workers, budget ${Math.round(ESPN_FETCH_BUDGET_MS / 60000)} min`)
+  const statsByMatchKey = await collectTeamStatsPool(uniqueMatches)
+  budgetExhaustedMatches = uniqueMatches.length - [...statsByMatchKey.values()].filter(p => !p.budgetExhausted).length
+  if (budgetExhaustedMatches > 0) {
+    console.log(`[v91] Budget temps épuisé avant la fin de la collecte : ${budgetExhaustedMatches} match(s) abstentionniste(s) (aucune donnée fabriquée)`)
+  }
+
+  // ─── PHASE B — scoring synchrone (aucune requête réseau) ───
   for (const m of uniqueMatches) {
-    const slug = m.slug
+    const pooled = statsByMatchKey.get(`${m.match}-${m.date}`) || { homeStats: NO_TEAM_STATS, awayStats: NO_TEAM_STATS, budgetExhausted: true }
 
-    // ─── Fetch REAL team stats from ESPN ───
-    const homeStats = m.homeTeamId ? await fetchTeamStats(slug, m.homeTeamId, m.home) : { available: false, dataQuality: 'LOW', matchCount: 0 }
-    const awayStats = m.awayTeamId ? await fetchTeamStats(slug, m.awayTeamId, m.away) : { available: false, dataQuality: 'LOW', matchCount: 0 }
+    // ─── Stats réelles d'équipes collectées en phase A (ESPN) ───
+    const homeStats = pooled.homeStats
+    const awayStats = pooled.awayStats
 
     // No league-average fallback: identical fabricated inputs are not evidence.
     if (!hasSufficientTeamStats(homeStats) || !hasSufficientTeamStats(awayStats)) {
       rejected++
-      rejectionReasons.push(`ABSTENTION: ${m.home} vs ${m.away} - données récentes insuffisantes (min. 4 matchs par équipe)`)
+      rejectionReasons.push(pooled.budgetExhausted
+        ? `ABSTENTION: ${m.home} vs ${m.away} - budget temps dépassé avant collecte ESPN (aucune donnée fabriquée)`
+        : `ABSTENTION: ${m.home} vs ${m.away} - données récentes insuffisantes (min. 4 matchs par équipe)`)
       continue
     }
 
@@ -856,6 +990,7 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
   console.log(`Total analysed: ${uniqueMatches.length}`)
   console.log(`Rejected (very low proba): ${rejected}`)
   console.log(`Published: ${scored.length}`)
+  console.log(`[v91] Diagnostics ESPN: ${JSON.stringify(espnDiagnostics)}`)
   console.log(`Free candidates: ${free.length} (du jour: ${freeToday.length}/${MAX_FREE_TODAY}, à venir: ${freeUpcoming.length}, max ${MAX_PER_DAY_UPCOMING}/jour sur ${MAX_UPCOMING_DAYS} dates)`)
   console.log('VIP selections are not included in this public JSON export.')
 
