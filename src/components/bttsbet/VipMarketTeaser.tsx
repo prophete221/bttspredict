@@ -40,8 +40,8 @@ export default function VipMarketTeaser({ locale }: { locale: Locale }) {
       dir="ltr"
       className="prediction-match-card__vip-teaser mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-[#9B9DEB]/15 bg-[#9B9DEB]/[0.035] px-2.5 py-1.5"
     >
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B7B8F3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />

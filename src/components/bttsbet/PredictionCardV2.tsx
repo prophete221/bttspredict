@@ -96,6 +96,8 @@ export default function PredictionCardV2({
   heroPick,
   otherPick,
   otherMissingMarket,
+  extendedMarkets,
+  showVipTeaser = false,
   odds,
   sourceLabel,
   observedMatches,
