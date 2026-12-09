@@ -211,3 +211,13 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - **Limites :** aucun audit exhaustif de toutes les routes live, aucun test sur appareil Android réel, aucun test applicatif relancé pendant la création du document.
 - **Changements applicatifs :** aucun.
 - **Fusion/déploiement de la présente feuille de route :** non autorisés.
+
+
+### 2026-12-09 — Complément d'audit public en production
+
+- **Accueil `/` :** page accessible. Les slogans protégés apparaissent dans le rendu public; navigation principale, accès pronostics, historique et VIP visibles. Le contenu extrait indique le bottom nav avec ACCUEIL / PRONOSTICS / Historique / VIP dans les liens finaux, tandis que la demande de référence impose trois onglets ACCUEIL / PRONOSTICS / VIP; vérifier le DOM/CSS mobile réel avant de conclure sur le nombre d'onglets visibles.
+- **VIP `/vip` :** les formules sont avant « Historique VIP ». La page affiche actuellement un essai gratuit de **72 heures**, et non 7 jours, ainsi que des abonnements de 30 jours. Toute communication « Discovery 7 jours » doit rester suspendue tant que l'offre commerciale active n'est pas confirmée. L'historique apparaît après les formules et le parcours.
+- **LineBet Sénégal :** le GET public de `/code-promo-linebet-senegal` redirige vers `/code-promo-linebet`. L'anomalie de route reste ouverte. La page générique affiche VISION221 et des bonus annoncés jusqu'à 300 %, cashback et bonus hebdomadaires, en précisant que l'éligibilité et les conditions doivent être vérifiées chez l'opérateur. Ne pas réintroduire des affirmations locales sur les moyens de paiement ou les modes d'inscription sans preuve officielle.
+- **Limites :** extraction de pages publiques par navigateur, pas test sur appareil Android réel, pas vérification de compte bookmaker ni de disponibilité géographique, pas test du fonctionnement réel du checkout ou du scroll d'ancre.
+- **Conséquence sur les phases :** Phase 2 reste partiellement implémentée; la conformité exacte du bottom nav doit être vérifiée sur viewport mobile. Phase 4 garde la route LineBet Sénégal comme anomalie prioritaire. Phase 6 confirme seulement l'ordre des sections et le texte de l'offre publique actuelle; le comportement interactif et la vérité commerciale restent à auditer.
+- **Sources publiques consultées :** accueil `https://bttspredict.com/`, VIP `https://bttspredict.com/vip`, route LineBet Sénégal `https://bttspredict.com/code-promo-linebet-senegal`.
