@@ -254,3 +254,11 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - **PR #175** : fermée sans fusion car sa base était devenue obsolète après les fusions UX. Remplacée par **PR #176**, branche `fix/promo-claims-final-2026-12-09`, basée sur le nouveau main `f088a2ae...`; 13 fichiers repris. CI run `48418410312` en cours. Preview Vercel échoue uniquement sur `build-rate-limit` du compte; cela ne remplace pas le build statique GitHub Actions.
 - **Main vérifié par relecture source** : `BottomNavigation.tsx` ne contient plus d'entrée `history`; `LocalizedCombinedPredictionsClient.tsx` place le bloc MATCH CENTER après `FreePredictions`.
 - **Aucun test Android physique** ni checkout bookmaker réel effectué. Après FTP, vérifier la production sur les routes critiques, l'ordre VIP et l'ancre `#historique-vip`; le statut du workflow ne remplace pas ces contrôles.
+
+
+### 2026-12-09 — Sécurité de configuration VIP et état des workflows
+
+- **Écart de configuration VIP corrigé dans PR #176 :** `workers/vip-api/wrangler.jsonc` indiquait `verified-auto-v1` alors que la politique réellement active dans Cloudflare était `paused-trilingual-required`. La configuration dépôt est alignée sur la pause réelle et un test empêche sa réactivation accidentelle. Le code d'activation `verified-auto-v1` reste une garde explicite, non activée.
+- **Worker en production :** la liaison `UI_ORIGIN_WWW` est active; les secrets et la liaison D1 ont été conservés; la politique reste en pause. Aucun essai de paiement réel ni test de notification Telegram n'a été effectué.
+- **PR #176** compte maintenant 15 fichiers modifiés et 17 commits. Le run #2122 valide le dernier SHA `23b4ec68c1e6f4c2dd669d949bc2fe473ddb4533`; tests et lint du run précédent #2121 sont verts, build statique précédent vert; le run #2122 est en cours après les changements de configuration et le test VIP. Preview Vercel bloquée par la limite de builds du compte, sans échec de code établi.
+- **Livraison site #2119** : tests, tests Python, lint, typecheck et build statique tous verts. Le préflight FTP LWS (étape 40, sauvegarde/état sûr/plan) est encore en cours; aucun transfert FTP ni vérification live n'est confirmé à cette heure. Les étapes de données, publication VIP et commit data sont ignorées; la protection des archives a réussi.
