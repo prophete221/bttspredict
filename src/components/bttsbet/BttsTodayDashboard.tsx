@@ -34,7 +34,6 @@ import { summarizeVisibleBttsPredictions } from '@/lib/btts-today-dashboard-stat
 import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
 import BookmakerCardLinks from './BookmakerCardLinks'
 import ShareAnalysisButton from './ShareAnalysisButton'
-import VipMarketTeaser from './VipMarketTeaser'
 import PredictionCardV2 from './PredictionCardV2'
 
 // ─── FixturesCollapsible — page légère : n'affiche que les premières affiches ──
@@ -286,7 +285,6 @@ function MatchCard({ match, index, status, lang, labels, now }: {
           locale={lang}
         />
       </div>
-      <VipMarketTeaser locale={lang} />
     </>
   )
 
@@ -305,6 +303,7 @@ function MatchCard({ match, index, status, lang, labels, now }: {
         otherPick={otherPick ? { market: otherPick.market, prediction: otherPick.prediction, proba: otherPick.proba } : null}
         otherMissingMarket={otherMissingMarket}
         extendedMarkets={match.aiExtendedMarkets}
+        showVipTeaser
         odds={match.odds ?? null}
         sourceLabel={match.odds?.provider ?? (match.dataSource ? dataSourceLabel : undefined)}
         observedMatches={observedCount}

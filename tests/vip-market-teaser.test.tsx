@@ -87,12 +87,9 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
   })
 
   it('préserve le teaser historique dans les variantes de cartes gratuites', () => {
-    const files = [
-      'src/components/bttsbet/BttsTodayDashboard.tsx',
-      'src/components/bttsbet/FreePredictions.tsx',
-      'src/components/bttsbet/FreePredictionsWidget.tsx',
-    ]
-    for (const file of files) {
+    const dashboardSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/BttsTodayDashboard.tsx'), 'utf8')
+    expect(dashboardSource).toContain('showVipTeaser')
+    for (const file of ['src/components/bttsbet/FreePredictions.tsx', 'src/components/bttsbet/FreePredictionsWidget.tsx']) {
       const source = readFileSync(resolve(__dirname, '..', file), 'utf8')
       expect(source, file).toContain("import VipMarketTeaser from './VipMarketTeaser'")
       expect(source, file).toContain('<VipMarketTeaser locale={')
