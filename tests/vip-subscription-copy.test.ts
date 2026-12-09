@@ -39,6 +39,11 @@ describe('VIP subscription offer copy', () => {
     expect(checkout).toContain("order.status !== 'awaiting_payment'")
   })
 
+  it('renders VIP history before the plans so the homepage history anchor opens immediately', () => {
+    expect(page.indexOf('<VipWinHistory')).toBeGreaterThan(-1)
+    expect(page.indexOf('<VipWinHistory')).toBeLessThan(page.indexOf('<VipPlans'))
+  })
+
   it('shows a focused three-plan landing page without legacy tutorials or video sections', () => {
     expect(page).toContain('<VipPlans')
     expect(page).not.toContain('vip-hero-walkthrough-video')
