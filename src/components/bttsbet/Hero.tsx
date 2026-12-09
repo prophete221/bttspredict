@@ -206,6 +206,16 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
               <a href={localizedPath('/historique', lang)} data-cta="hero-history" className="hp-btn-ghost">
                 {t.home2.heroCtaSecondary}
               </a>
+              <a
+                href={`${localizedPath('/vip', lang === 'ar' ? 'en' : lang)}#historique-vip`}
+                data-cta="hero-vip-history"
+                className="hp-btn-vip-history"
+                aria-label={lang === 'en' ? 'View VIP prediction history' : lang === 'ar' ? 'عرض سجل توقعات VIP' : 'Consulter l’historique des pronostics VIP'}
+              >
+                <span className="hp-btn-vip-history__spark" aria-hidden="true">✦</span>
+                {lang === 'en' ? 'VIP history' : lang === 'ar' ? 'سجل VIP' : 'Historique VIP'}
+                <span className="hp-btn-vip-history__tag" aria-hidden="true">VIP</span>
+              </a>
             </div>
 
             <ul className="hp-hero__trust" aria-label={lang === 'en' ? 'Platform signals' : lang === 'ar' ? 'إشارات المنصة' : 'Signaux plateforme'}>
