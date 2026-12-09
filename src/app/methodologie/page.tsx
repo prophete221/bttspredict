@@ -45,10 +45,10 @@ export default function MethodologiePage() {
               1. Source des pronostics
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-              Chaque sélection publique BTTS ou Over 2.5 passe les contrôles du flux public avant publication. Les valeurs affichées sont celles du pick validé ; la page ne les recalcule pas avec Poisson ni avec une heuristique locale.
+              Chaque sélection BTTS ou Over 2.5 publiée sur BTTSPredict a passé les contrôles prévus avant sa mise en ligne. Les probabilités affichées correspondent à la sélection validée.
             </p>
             <p className="text-sm text-[#9DABBB] leading-relaxed">
-              Le calendrier et les résultats servent à identifier les rencontres et à vérifier ensuite leur issue. Ils ne sont pas transformés localement en nouveaux pronostics ; en l&apos;absence d&apos;un pick valide, aucun pick n&apos;est fabriqué.
+              Le calendrier et les scores permettent d’identifier les rencontres et de suivre leur résultat. Un match apparaît dans les pronostics uniquement lorsqu’une sélection valide est disponible.
             </p>
           </section>
 
@@ -119,7 +119,7 @@ export default function MethodologiePage() {
               4. Ligues couvertes
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-              Le flux peut fournir des éléments de contexte comme la forme récente, les cotes, la compétition ou le nombre de matchs disponibles. Ces champs ne sont pas des sélections et ne remplacent jamais un marché validé. Les informations absentes ne sont pas inventées.
+              Le flux peut présenter des éléments de contexte comme la forme récente, les cotes, la compétition ou le nombre de matchs disponibles. Ces informations complètent l’analyse, mais seules les sélections validées sont publiées comme pronostics.
             </p>
             <p className="text-sm text-[#9DABBB] leading-relaxed">
               Onze compétitions sont configurées avec des pages dédiées. Le flux public ne représente pas le calendrier complet des championnats. Une rencontre n&apos;apparaît comme pronostic que si un pick valide existe ; les dates et marchés visibles dépendent donc des données effectivement publiées.
@@ -183,7 +183,7 @@ export default function MethodologiePage() {
             </p>
             <ul className="space-y-2 text-sm text-[#9DABBB]">
               <li>• Enregistrés dans une archive quotidienne horodatée et immuable.</li>
-              <li>• Vérifiés après le résultat officiel du match via les sources publiques de référence.</li>
+              <li>• Comparés au score final à partir des sources sportives disponibles.</li>
               <li>• Comptabilisés en temps réel dans les statistiques publiques (taux, tendance 14 jours).</li>
               <li>• Conservés sans modification rétroactive — un pronostic publié ne change jamais.</li>
             </ul>
@@ -196,7 +196,7 @@ export default function MethodologiePage() {
             </h2>
             <div className="p-4 rounded-xl" style={{ backgroundColor: 'rgba(47, 125, 255, 0.06)', border: '1px solid rgba(47, 125, 255, 0.2)' }}>
               <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-                La probabilité affichée est l&apos;estimation associée au marché concerné. Elle ne constitue ni une fréquence historique, ni une certitude ; BTTSPredict ne la recalcule pas avec un modèle local.
+                La probabilité affichée correspond à l’estimation associée au marché sélectionné. Elle ne doit pas être interprétée comme un taux de réussite historique ni comme une certitude.
               </p>
               <p className="text-sm text-[#9DABBB] leading-relaxed">
                 <strong className="text-[#2F7DFF]">Aucun résultat futur n'est garanti.</strong> Les paris sportifs comportent un risque de perte. Ne pariez jamais plus que ce que vous pouvez vous permettre de perdre. 18+.
