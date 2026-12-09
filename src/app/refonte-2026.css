@@ -2124,6 +2124,7 @@ body {
 }
 
 
+/* Déploiement [code-only] : CTA historique VIP du hero, sans refresh des pronostics. */
 /* CTA historique VIP du hero — accent premium visible, animation mesurée.
    Le lien mène directement à la section historique de la page VIP.
    L'animation respecte la préférence système de réduction du mouvement. */
