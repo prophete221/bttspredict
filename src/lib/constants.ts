@@ -99,7 +99,7 @@ export const FAQ_ITEMS = [
   { q: 'Quels marchés sont suivis dans les statistiques publiques ?', a: 'L’archive publique et ses statistiques suivent les marchés BTTS et Over 2.5. La page dédiée au score exact indique actuellement qu’aucune sélection de score exact n’est validée dans le flux public ; ce marché n’entre pas dans les totaux de l’archive.' },
   { q: 'Quelles compétitions sont couvertes ?', a: 'Onze compétitions sont configurées avec des pages dédiées. Les calendriers publiés ne sont pas exhaustifs et les sélections ne sont affichées que lorsqu’un pick valide existe dans le flux public.' },
   { q: 'BTTSPredict prend-il des paris ou des dépôts bookmaker ?', a: 'Non. BTTSPredict ne prend pas de paris sportifs et ne reçoit pas de dépôts destinés aux bookmakers. Les abonnements VIP se paient en crypto ; l’accès payant est activé uniquement après vérification réelle du paiement.' },
-  { q: 'Comment demander l’accès VIP ?', a: 'La page VIP présente un essai gratuit de 72 heures soumis à validation manuelle, ainsi que les formules Gold et Diamond+ payables en crypto (USDT TRC20, TRX, Bitcoin, Solana ou Dogecoin). L’accès payant est activé uniquement après vérification réelle du paiement ; l’essai reste soumis à validation manuelle.' },
+  { q: 'Comment demander l’accès VIP ?', a: 'La page VIP présente un accès découverte de 72 heures soumis à validation manuelle. Le parcours bookmaker nécessite un dépôt de 3 $ auprès du bookmaker. Les formules Gold et Diamond+ sont payables en crypto (USDT TRC20, TRX, Bitcoin, Solana ou Dogecoin) et activées après vérification du paiement.' },
 ]
 
 export const HOME_FAQ_ITEMS = [FAQ_ITEMS[0], FAQ_ITEMS[1], FAQ_ITEMS[3], FAQ_ITEMS[2]]
