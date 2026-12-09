@@ -2122,3 +2122,73 @@ body {
   #main-content .btp-match-card__crest { width: 40px !important; height: 40px !important; flex-basis: 40px !important; }
   #main-content .btp-match-card__team .hp-mc-team-name { font-size: 11px !important; }
 }
+
+
+/* CTA historique VIP du hero — accent premium visible, animation mesurée.
+   Le lien mène directement à la section historique de la page VIP.
+   L'animation respecte la préférence système de réduction du mouvement. */
+.hp-hero__cta-zone .hp-btn-vip-history {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 17px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 198, 116, .78) !important;
+  border-radius: 10px;
+  color: #FFE9AD !important;
+  background: linear-gradient(115deg, #34250D 0%, #5A4218 48%, #30220C 100%) !important;
+  box-shadow: 0 0 0 1px rgba(232, 198, 116, .12), 0 0 18px rgba(226, 196, 123, .22), inset 0 1px 0 rgba(255, 239, 190, .14) !important;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  animation: vip-history-neon 2.8s ease-in-out infinite;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.hp-hero__cta-zone .hp-btn-vip-history::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(255, 239, 190, .2) 48%, transparent 70%);
+  transform: translateX(-120%);
+  animation: vip-history-shimmer 4.2s ease-in-out infinite;
+}
+.hp-hero__cta-zone .hp-btn-vip-history:hover,
+.hp-hero__cta-zone .hp-btn-vip-history:focus-visible {
+  border-color: #FFE7A0 !important;
+  color: #FFF4D4 !important;
+  box-shadow: 0 0 0 2px rgba(232, 198, 116, .16), 0 0 26px rgba(226, 196, 123, .38) !important;
+  transform: translateY(-1px);
+}
+.hp-btn-vip-history__spark { color: #FFE6A0; font-size: 15px; line-height: 1; }
+.hp-btn-vip-history__tag {
+  padding: 2px 5px;
+  border: 1px solid rgba(255, 231, 160, .48);
+  border-radius: 4px;
+  color: #FFE7A0;
+  font-size: 9px;
+  letter-spacing: .08em;
+  line-height: 1.2;
+}
+@keyframes vip-history-neon {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(232, 198, 116, .12), 0 0 12px rgba(226, 196, 123, .16), inset 0 1px 0 rgba(255, 239, 190, .12); }
+  50% { box-shadow: 0 0 0 1px rgba(232, 198, 116, .24), 0 0 23px rgba(226, 196, 123, .34), inset 0 1px 0 rgba(255, 239, 190, .2); }
+}
+@keyframes vip-history-shimmer {
+  0%, 35% { transform: translateX(-120%); }
+  70%, 100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-hero__cta-zone .hp-btn-vip-history,
+  .hp-hero__cta-zone .hp-btn-vip-history::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 520px) {
+  .hp-hero__cta-zone .hp-btn-vip-history { padding-inline: 12px; font-size: 13px; }
+}
