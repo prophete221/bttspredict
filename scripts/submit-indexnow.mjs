@@ -55,9 +55,27 @@ const URLS = [
 
 async function submitToIndexNow() {
   console.log(`[IndexNow] Soumission de ${URLS.length} URLs à Bing...`)
-  console.log(`[IndexNow] Clé: ${INDEXNOW_KEY}`)
   console.log(`[IndexNow] Key location: ${KEY_LOCATION}`)
   console.log('')
+
+  // The FTP manifest can be correct while the live root key file is missing.
+  // Verify the public file before asking Bing to accept URLs for this host.
+  let keyResponse
+  try {
+    keyResponse = await fetch(KEY_LOCATION, { cache: 'no-store', redirect: 'follow' })
+    if (!keyResponse.ok) {
+      throw new Error(`Fichier de vérification inaccessible: HTTP ${keyResponse.status}`)
+    }
+    const publishedKey = (await keyResponse.text()).trim()
+    if (publishedKey !== INDEXNOW_KEY) {
+      throw new Error('Le contenu du fichier de vérification ne correspond pas à la clé IndexNow.')
+    }
+    console.log('[IndexNow] ✓ Fichier de vérification public accessible et conforme.')
+  } catch (err) {
+    console.error('[IndexNow] Échec de vérification de la clé:', err.message)
+    process.exitCode = 1
+    return
+  }
 
   const payload = {
     host: HOST,
@@ -65,34 +83,27 @@ async function submitToIndexNow() {
     keyLocation: KEY_LOCATION,
     urlList: URLS,
   }
+  let accepted = false
 
+  console.log('[IndexNow] Soumission via api.indexnow.org...')
   try {
     const response = await fetch('https://api.indexnow.org/IndexNow', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify(payload),
     })
-
     console.log(`[IndexNow] Status: ${response.status} ${response.statusText}`)
-    if (response.status === 200) {
-      console.log('[IndexNow] ✓ URLs soumises avec succès — Bing va analyser sous 24-48h')
-    } else if (response.status === 202) {
-      console.log('[IndexNow] ✓ Requête acceptée — Bing analysera les URLs prochainement')
-    } else if (response.status === 422) {
-      console.log('[IndexNow] ⚠ Erreur 422 — format invalide ou clé non vérifiée')
+    if (response.status === 200 || response.status === 202) {
+      accepted = true
+      console.log('[IndexNow] ✓ Requête acceptée.')
     } else {
-      console.log(`[IndexNow] Status inattendu: ${response.status}`)
-    }
-
-    if (response.body) {
-      const text = await response.text()
-      if (text) console.log(`[IndexNow] Réponse: ${text}`)
+      const body = await response.text().catch(() => '')
+      console.error(`[IndexNow] Soumission refusée: HTTP ${response.status} ${body}`)
     }
   } catch (err) {
     console.error('[IndexNow] Erreur réseau:', err.message)
   }
 
-  // Soumettre aussi directement à Bing
   console.log('')
   console.log('[IndexNow-Bing] Soumission directe à Bing...')
   try {
@@ -103,7 +114,11 @@ async function submitToIndexNow() {
     })
     console.log(`[IndexNow-Bing] Status: ${bingResponse.status} ${bingResponse.statusText}`)
     if (bingResponse.status === 200 || bingResponse.status === 202) {
-      console.log('[IndexNow-Bing] ✓ URLs soumises à Bing avec succès')
+      accepted = true
+      console.log('[IndexNow-Bing] ✓ Requête acceptée.')
+    } else {
+      const body = await bingResponse.text().catch(() => '')
+      console.error(`[IndexNow-Bing] Soumission refusée: HTTP ${bingResponse.status} ${body}`)
     }
   } catch (err) {
     console.error('[IndexNow-Bing] Erreur:', err.message)
@@ -114,6 +129,11 @@ async function submitToIndexNow() {
   console.log('URLs soumises:')
   URLS.forEach((url, i) => console.log(`  ${i + 1}. ${url}`))
   console.log('═══════════════════════════════════════════════════')
+
+  if (!accepted) {
+    console.error('[IndexNow] Aucune soumission acceptée; l’étape sera signalée en échec (sans bloquer le déploiement).')
+    process.exitCode = 1
+  }
 }
 
 submitToIndexNow().catch((err) => {
