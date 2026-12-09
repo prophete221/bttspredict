@@ -296,7 +296,7 @@ function TeamLogo({ src, name, size = 48 }: { src?: string; name: string; size?:
 }
 
 // ─── PredictionCard ──────────────────────────────────────────────────────
-function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarketAnalysis; home: string; away: string; lang: Locale }) {
+function ExtendedMarketPanel({ data, lang }: { data?: ExtendedMarketAnalysis; lang: Locale }) {
   const labels = lang === 'en'
     ? { title: 'Additional markets', scorer: 'Possible scorer', score: 'Possible exact score', goalsRecent: 'recent goals', lineup: 'Starting status not confirmed' }
     : lang === 'ar'
@@ -480,7 +480,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
               className="overflow-hidden"
             >
               <div className="mt-4 pt-4 border-t border-edge space-y-3">
-                <ExtendedMarketPanel data={match.aiExtendedMarkets} home={home} away={away} lang={lang} />
+                <ExtendedMarketPanel data={match.aiExtendedMarkets} lang={lang} />
                 {/* Enrichissement — libellé humain */}
                 {hasLocalizedDetails && (
                   <div className="bg-[#2F7DFF]/5 rounded-lg p-3 border border-[#2F7DFF]/20">
