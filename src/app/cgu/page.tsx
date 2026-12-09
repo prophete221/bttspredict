@@ -173,7 +173,7 @@ export default function CGUPage() {
                     , qui font partie intégrante des présentes conditions par renvoi.
                   </p>
                   <p>
-                    Cette page peut être mise à jour. Consultez le texte actuellement affiché pour connaître son contenu. L&apos;effet juridique d&apos;une modification ou de l&apos;utilisation continue du site n&apos;est pas vérifié ici.
+                    Ces conditions peuvent évoluer pour refléter les changements du service ou des règles applicables. La version en vigueur et sa date de mise à jour sont indiquées sur cette page.
                   </p>
                 </div>
               </article>
@@ -365,10 +365,10 @@ export default function CGUPage() {
                     Le texte de cette page peut être révisé. La version et la date de mise à jour affichées sur le site indiquent le contenu actuellement publié; elles ne déterminent pas, à elles seules, l&apos;effet juridique d&apos;une modification.
                   </p>
                   <p>
-                    L&apos;effet juridique de l&apos;utilisation continue du site après une modification dépend des circonstances applicables et n&apos;est pas déterminé par cette page.
+                    Nous vous invitons à consulter régulièrement cette page afin de prendre connaissance des éventuelles mises à jour.
                   </p>
                   <p>
-                    Les informations publiées ici ne désignent aucune procédure de notification ni aucun effet automatique découlant de l&apos;absence d&apos;avis.
+                    
                   </p>
                 </div>
               </article>
@@ -423,7 +423,7 @@ export default function CGUPage() {
 
               {/* Last updated */}
               <p className="text-center text-xs text-cendre pt-4">
-                Dernière mise à jour : 7 décembre 2026
+                Dernière mise à jour : 9 décembre 2026
               </p>
             </div>
           </div>
