@@ -73,8 +73,8 @@ export default function LocalizedCombinedPredictionsClient() {
           <div className="mx-auto max-w-[1120px] px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-12">
             <p className="mb-3 text-[10px] font-black tracking-[0.24em] text-[#8FB8FF]">{copy.eyebrow}</p>
             <h1 className="max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">{c.title}</h1>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#B6C3D2] sm:text-base">{copy.heroIntro}</p>
-            <p className="mt-3 max-w-3xl text-xs leading-6 text-[#91A2B5]">{copy.qualification}</p>
+            <p className="mt-3 max-w-3xl text-xs leading-5 text-[#B6C3D2] sm:text-sm sm:leading-6">{copy.heroIntro}</p>
+            <p className="mt-2 max-w-3xl text-[11px] leading-5 text-[#91A2B5] sm:text-xs">{copy.qualification}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href={path('/historique')} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10">{copy.publicHistory}</Link>
               <Link href={`${path('/vip')}#historique-vip`} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#D7B875]/50 bg-[#D7B875]/10 px-4 py-3 text-sm font-bold text-[#F2D49A] transition hover:bg-[#D7B875]/20">{copy.vipHistory}</Link>
@@ -82,15 +82,6 @@ export default function LocalizedCombinedPredictionsClient() {
           </div>
         </header>
 
-        <section className="mx-auto max-w-[1120px] px-4 pt-7 sm:px-6 sm:pt-9" aria-label={copy.live}>
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-black tracking-[0.2em] text-[#6FA4FF]">BTTSPREDICT · MATCH CENTER</p>
-              <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">{copy.live}</h2>
-            </div>
-            <Link href={path('/methodologie')} className="text-xs font-semibold text-[#91B9FF] underline-offset-4 hover:underline">{copy.methodology} ↗</Link>
-          </div>
-        </section>
         <FreePredictions marketFilter="combined" presentation="editorial" />
         <nav aria-label={copy.quick} className="mx-auto mt-2 grid max-w-[1120px] grid-cols-1 gap-2 px-4 pb-7 sm:grid-cols-3 sm:px-6">
           {[[path('/btts/predictions/today'), copy.bttsLink], [path('/over-2-5/predictions/today'), copy.overLink], [path('/ai-correct-score-predictions'), copy.scoreLink]].map(([href, label]) => <Link key={href} href={href} className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-semibold text-[#BBD0EA] transition hover:border-[#6FA4FF]/40 hover:bg-white/[0.07]">{label} ↗</Link>)}
@@ -115,6 +106,16 @@ export default function LocalizedCombinedPredictionsClient() {
         <div className="mx-auto max-w-[1120px] px-4 pb-8 sm:px-6">
           <PromoCodeSection lang={lang} />
         </div>
+
+        <section className="mx-auto max-w-[1120px] px-4 pb-7 sm:px-6" aria-label={copy.live}>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+            <div>
+              <p className="text-[10px] font-black tracking-[0.2em] text-[#6FA4FF]">BTTSPREDICT · MATCH CENTER</p>
+              <h2 className="mt-1 text-lg font-extrabold sm:text-xl">{copy.live}</h2>
+            </div>
+            <Link href={path('/methodologie')} className="text-xs font-semibold text-[#91B9FF] underline-offset-4 hover:underline">{copy.methodology} ↗</Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
