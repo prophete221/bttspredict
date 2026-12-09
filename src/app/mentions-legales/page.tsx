@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
 import { frEnAlternates } from '@/lib/seo'
-import {Navbar, Footer,
-  FreePredictionsWidget,
-  VipCardWidget,
-  LinebetApkButton} from '@/components/bttsbet'
+import { Navbar, Footer } from '@/components/bttsbet'
 
 /* ──────────────────────────────────────────────────────────────
    Metadata
@@ -165,7 +162,7 @@ export default function MentionsLegalesPage() {
                     <strong className="text-gold">Nom du site :</strong> BTTSPredict
                   </p>
                   <p>
-                    <strong className="text-gold">Nature du site :</strong> Site informatif et d&apos;affiliation. BTTSPredict ne prend pas de paris sportifs, ne reçoit pas de dépôts destinés aux bookmakers et n&apos;agit pas comme bookmaker. La page VIP présente un essai gratuit de 72 heures et deux formules d&apos;abonnement numérique. Les formules payantes utilisent le paiement crypto officiel. Envoyez uniquement le montant exact à l&apos;adresse générée par une commande active dans le checkout du site ; l&apos;accès est activé après vérification du paiement. Si aucune commande ni adresse n&apos;est générée, n&apos;envoyez aucun fonds.
+                    <strong className="text-gold">Nature du site :</strong> Site informatif et d&apos;affiliation. BTTSPredict ne prend pas de paris sportifs, ne reçoit pas de dépôts destinés aux bookmakers et n&apos;agit pas comme bookmaker. La page VIP présente un accès découverte de 72 heures via le parcours bookmaker, soumis à validation manuelle et à un dépôt de 3 $ auprès du bookmaker, ainsi que deux formules d&apos;abonnement numérique. Les formules payantes utilisent le paiement crypto officiel. Envoyez uniquement le montant exact à l&apos;adresse générée par une commande active dans le checkout du site ; l&apos;accès est activé après vérification du paiement. Si aucune commande ni adresse n&apos;est générée, n&apos;envoyez aucun fonds.
                   </p>
                   <p>
                     <strong className="text-gold">Contact :</strong>{' '}
@@ -183,9 +180,6 @@ export default function MentionsLegalesPage() {
                   2. Hébergement
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
-                  <p>
-                    Le site peut être temporairement indisponible pendant une opération de maintenance, une mise à jour ou en cas d&apos;incident technique.
-                  </p>
                   <p>
                     Le site peut être temporairement indisponible pendant une opération de maintenance, une mise à jour ou en cas d&apos;incident technique.
                   </p>
@@ -208,9 +202,6 @@ export default function MentionsLegalesPage() {
                     Pour toute demande de réutilisation d&apos;un contenu propre à BTTSPredict, contactez-nous à l&apos;adresse indiquée sur cette page. Les conditions applicables aux contenus de tiers relèvent de leurs titulaires respectifs.
                   </p>
                   <p>
-                    
-                  </p>
-                  <p>
                     Les marques commerciales citées sur le site, notamment « Linebet », appartiennent à leurs propriétaires respectifs et sont utilisées à des fins informatives et d&apos;affiliation uniquement.
                   </p>
                 </div>
@@ -229,7 +220,7 @@ export default function MentionsLegalesPage() {
                     BTTSPredict publie des informations, des analyses et des sélections sportives. Les abonnements VIP donnent accès à du contenu numérique et sont réglés via le paiement crypto officiel. Ils ne constituent ni une mise ni un dépôt auprès d&apos;un bookmaker ; l&apos;accès est activé uniquement après vérification du paiement. Les pronostics et statistiques sont fournis à titre informatif et ne garantissent aucun résultat.
                   </p>
                   <p>
-                    Les paris sportifs comportent des risques financiers importants. Les utilisateurs sont seuls responsables de leurs décisions de jeu et des sommes qu&apos;ils engagent. Les statistiques de précision affichées sur le site (voir /historique) sont basées sur des données historiques et ne garantissent en aucun cas des résultats futurs. Les performances passées ne préjugent pas des performances futures.
+                    Les paris sportifs comportent des risques financiers importants. Les utilisateurs sont seuls responsables de leurs décisions de jeu et des sommes qu&apos;ils engagent. Les statistiques de résultats affichées sur le site (voir /historique) sont basées sur des données historiques et ne garantissent en aucun cas des résultats futurs. Les performances passées ne préjugent pas des performances futures.
                   </p>
                   <p>
                     BTTSPredict ne saurait être tenu responsable des pertes financières, des dommages directs ou indirects, matériels ou immatériels, résultant de l&apos;utilisation des informations contenues sur le site, de l&apos;impossibilité d&apos;accéder au site, ou de l&apos;utilisation des services des bookmakers partenaires, notamment Linebet.
@@ -290,19 +281,13 @@ export default function MentionsLegalesPage() {
 
               {/* Last updated */}
               <p className="text-center text-xs text-cendre pt-4">
-                Dernière mise à jour : 7 décembre 2026
+                Dernière mise à jour : 9 décembre 2026
               </p>
             </div>
           </div>
         </section>
       
-        {/* Pronostics gratuits + VIP + APK sur toutes les pages */}
-        <FreePredictionsWidget />
-        <VipCardWidget />
-        <div className="text-center pb-6">
-          <LinebetApkButton />
-        </div>
-      </main>
+        </main>
 
       <Footer />
     </div>
