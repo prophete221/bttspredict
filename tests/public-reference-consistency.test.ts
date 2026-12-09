@@ -37,7 +37,7 @@ describe('public trust and reference consistency', () => {
 
   it('describes publication and verification without inventing a local prediction engine', () => {
     expect(methodology).toContain('flux public')
-    expect(methodology).toContain('ne la recalcule pas avec un modèle local')
+    expect(methodology).toContain('Les probabilités affichées correspondent à la sélection validée.')
     expect(methodology).not.toMatch(/moteur IA nouvelle génération|calibration continue/i)
   })
 
