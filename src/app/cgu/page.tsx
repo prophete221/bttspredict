@@ -362,13 +362,10 @@ export default function CGUPage() {
                 </h2>
                 <div className="space-y-3 text-cendre text-sm leading-relaxed">
                   <p>
-                    Le texte de cette page peut être révisé. La version et la date de mise à jour affichées sur le site indiquent le contenu actuellement publié; elles ne déterminent pas, à elles seules, l&apos;effet juridique d&apos;une modification.
+                    La date de mise à jour figure au bas de cette page. Consultez la version publiée pour connaître les conditions actuellement présentées.
                   </p>
                   <p>
                     Nous vous invitons à consulter régulièrement cette page afin de prendre connaissance des éventuelles mises à jour.
-                  </p>
-                  <p>
-                    
                   </p>
                 </div>
               </article>
