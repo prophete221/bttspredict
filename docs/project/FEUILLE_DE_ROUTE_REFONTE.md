@@ -244,3 +244,13 @@ Priorité LINEBET et 1xBet, puis MelBet et 888Starz. Corriger l'anomalie de la r
 - **D1 :** le schéma de `vip_crypto_orders` correspondait déjà à la migration 0012, mais son registre ne contenait que 0011. L'entrée `0012_vip_crypto_email_delivery.sql` a été ajoutée au registre après vérification du schéma, afin d'éviter de rejouer une migration qui reconstruit la table et pourrait écraser les e-mails.
 - **État de production du site :** aucun merge des PR #167, #174 ou #175 à cette étape; aucun nouveau déploiement FTP LWS du site. Le Worker VIP est déployé. La vérification sur appareil Android réel, le checkout réel et le scroll tactile de l'ancre VIP restent non exécutés.
 - **Suite obligatoire :** attendre le CI complet de la dernière tête PR #175, fusionner les lots validés, vérifier chaque workflow FTP LWS, puis contrôler en production les routes, la navigation mobile, les pages promo, VIP, sitemap/canonicals et les liens affiliés.
+
+
+### 2026-12-09 — Fusion des lots UX et lancement de la livraison production
+
+- **PR #167 fusionnée** : commit `883caf97384257115d2d03790deceb5b81bdb70a`. Le Match Center et son lien méthodologie sont déplacés sous le flux de pronostics; aucun fichier de données ni metadata SEO touché. CI précédent vert : tests, lint, typecheck, build statique; preview Vercel verte.
+- **PR #174 fusionnée** : commit `f088a2ae3542306e01316eb0d0b5e6fcb75908ad`. Navigation mobile à exactement trois onglets ACCUEIL / PRONOSTICS / VIP; page et ancre d'historique conservées. CI vert : tests, lint, typecheck, build statique; preview Vercel verte.
+- **Workflow de livraison site** : run `48418119662` / #2119 sur le commit de fusion #174 en cours. Régression/tests en cours; build statique, transfert FTP LWS, vérifications live des routes/sitemap/canonicals et purge contrôlée restent à confirmer. Les étapes de rafraîchissement des pronostics et de synchronisation des candidats VIP sont explicitement ignorées dans ce run.
+- **PR #175** : fermée sans fusion car sa base était devenue obsolète après les fusions UX. Remplacée par **PR #176**, branche `fix/promo-claims-final-2026-12-09`, basée sur le nouveau main `f088a2ae...`; 13 fichiers repris. CI run `48418410312` en cours. Preview Vercel échoue uniquement sur `build-rate-limit` du compte; cela ne remplace pas le build statique GitHub Actions.
+- **Main vérifié par relecture source** : `BottomNavigation.tsx` ne contient plus d'entrée `history`; `LocalizedCombinedPredictionsClient.tsx` place le bloc MATCH CENTER après `FreePredictions`.
+- **Aucun test Android physique** ni checkout bookmaker réel effectué. Après FTP, vérifier la production sur les routes critiques, l'ordre VIP et l'ancre `#historique-vip`; le statut du workflow ne remplace pas ces contrôles.
