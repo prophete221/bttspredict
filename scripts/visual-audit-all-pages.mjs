@@ -126,7 +126,7 @@ try {
           failures.push({ route, viewport: viewport.name, message });
         }
         if (consoleErrors.length) {
-          const message = `Console/page errors: ${consoleErrors.length}`;
+          const message = `Console/page errors: ${consoleErrors.length} — ${consoleErrors.join(" | ").slice(0, 900)}`;
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
         }
