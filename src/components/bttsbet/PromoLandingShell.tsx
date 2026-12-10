@@ -4,7 +4,6 @@ import { useState, useEffect, type CSSProperties } from 'react'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import PromoCodeFeedback from './PromoCodeFeedback'
-import PromoGuideContent from './PromoGuideContent'
 import styles from './PromoPageRedesign.module.css'
 
 export type PromoLandingProps = {
@@ -144,15 +143,12 @@ export default function PromoLandingShell(p: PromoLandingProps) {
           </article>)}</div>
         </section>
 
-        <PromoGuideContent bookmaker={p.bookmakerId} lang={p.lang} />
-
         {p.crossLinks.length > 0 && <nav className="bp-promo__other" aria-label={L.others}>
           <h2>{L.others}</h2><div>{p.crossLinks.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}</div>
         </nav>}
 
         <footer className="bp-promo__footer">
           <p>18+ · {L.responsible} · {p.lang === 'en' ? 'No future result is guaranteed.' : p.lang === 'ar' ? 'لا توجد ضمانات مستقبلية.' : 'Aucun résultat futur n’est garanti.'}</p>
-          <p>{L.affiliateDisclosure}</p>
         </footer>
       </div>
     </div>
