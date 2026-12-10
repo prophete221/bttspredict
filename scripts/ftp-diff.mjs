@@ -96,7 +96,7 @@ const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
 const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
 
 function isCodeOnlyDataPath(rel) {
-  const isRenderedDocument = /\.(?:html|txt)$/i.test(rel)
+  const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
   return isRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
 }
 
