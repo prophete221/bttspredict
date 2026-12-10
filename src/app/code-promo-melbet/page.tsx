@@ -5,6 +5,7 @@ import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-melbet'
@@ -69,6 +70,7 @@ export default function CodePromoMelbetPage() {
         <MelbetClient />
         <PromoVerificationGuide bookmaker="melbet" lang="fr" />
         <PromoValueContent bookmaker="melbet" lang="fr" />
+        <PromoRelatedLinks bookmaker="melbet" lang="fr" />
       </main>
       <Footer />
     </div>

@@ -5,6 +5,7 @@ import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
@@ -22,7 +23,8 @@ export const metadata: Metadata = {
     languages: {
       fr: PAGE_URL,
       en: `${SITE_URL}/en/${SLUG}`,
-      ar: `${SITE_URL}/ar/${SLUG}`,
+      // NB : pas d'alternate ar — l'arabe n'est publié que sur les cinq routes
+      // promo autorisées et /ar/code-promo-linebet-senegal n'existe pas.
       'x-default': PAGE_URL,
     },
   },
@@ -69,6 +71,7 @@ export default function CodePromoLinebetSenegalPage() {
         <LinebetClient />
         <PromoVerificationGuide bookmaker="linebet" lang="fr" />
         <PromoValueContent bookmaker="linebet" lang="fr" />
+        <PromoRelatedLinks bookmaker="linebet-senegal" lang="fr" />
       </main>
       <Footer />
     </div>

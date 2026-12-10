@@ -28,6 +28,7 @@ const LOCALIZED_PATHS = new Set([
   '/btts-c-est-quoi',
   '/btts-and-over-2-5-predictions-today',
   '/code-promo-linebet',
+  '/code-promo-linebet-senegal',
   '/code-promo-1xbet',
   '/code-promo-melbet',
   '/bonus-888starz',
@@ -60,6 +61,7 @@ const PAGES: PageDef[] = [
   { path: '/vip', priority: 0.9, changeFrequency: 'daily' },
   { path: '/code-promo-1xbet', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/code-promo-linebet', priority: 0.95, changeFrequency: 'weekly' },
+  { path: '/code-promo-linebet-senegal', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/code-promo-melbet', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/bonus-888starz', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/bonus-888starz-btts221', priority: 0.9, changeFrequency: 'weekly' },
@@ -122,5 +124,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
     }
   }
+  out.push(...hubEntries())
   return out
+}
+
+/** Entrées hub promotionnel : slugs distincts FR/EN, hreflang réciproques. */
+function hubEntries(): MetadataRoute.Sitemap {
+  const languages = { fr: `${SITE_URL}/codes-promo`, en: `${SITE_URL}/en/promo-codes`, 'x-default': `${SITE_URL}/codes-promo` }
+  return [
+    {
+      url: `${SITE_URL}/codes-promo`,
+      lastModified: new Date(TODAY),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: { languages },
+    },
+    {
+      url: `${SITE_URL}/en/promo-codes`,
+      lastModified: new Date(TODAY),
+      changeFrequency: 'weekly' as const,
+      priority: 0.92,
+      alternates: { languages },
+    },
+  ]
 }

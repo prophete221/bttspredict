@@ -64,11 +64,19 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.uploadPaths).toEqual([
       '_next/static/chunks/app/[locale]/predictions.json/route.js',
       'team-media/crest.jpg',
-      'index.html',
-      'partners/partner-page.html',
     ])
     expect(plan.diffFileCount).toBe(paths.length)
-    expect(plan.excludedDataPaths).toEqual(dataPaths.slice().sort())
+    expect(plan.excludedDataPaths).toEqual([
+      'history-exclusions.json',
+      'index.html',
+      'partners/partner-page.html',
+      'predictions-archive/2026-11-04.json',
+      'predictions.json',
+      'team-context.json',
+      'transfers.json',
+      'vip-combos.json',
+      'win-history.json',
+    ])
     expect(plan.excludedProtectedPaths).toEqual(['.htaccess'])
     expect(plan.explicitRootFiles.map(file => file.path)).toEqual(['robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
     expect(plan.protectedRootFiles.map(file => file.path)).toContain(INDEXNOW_KEY_FILE)
@@ -77,7 +85,8 @@ describe('validated FTP upload allowlist', () => {
     expect(script).toContain('lcd out')
     expect(script).toContain("mkdir -pf '_next/static/chunks/app/[locale]/predictions.json'")
     expect(script).toContain("put '_next/static/chunks/app/[locale]/predictions.json/route.js' -o './_next/static/chunks/app/[locale]/predictions.json/route.js'")
-    expect(script).toContain("put 'index.html' -o './index.html'")
+    expect(script).not.toContain("put 'index.html'")
+    expect(script).not.toContain("put 'partners/partner-page.html'")
     expect(script).toContain("put 'robots.txt' -o './robots.txt'")
     expect(script).toContain("put 'sitemap.xml' -o './sitemap.xml'")
     expect(script).toContain(`put '${INDEXNOW_KEY_FILE}' -o './${INDEXNOW_KEY_FILE}'`)
@@ -93,7 +102,7 @@ describe('validated FTP upload allowlist', () => {
     )
   })
 
-  it('uploads every non-HTML dependency before any HTML shell', () => {
+  it('uploads every non-HTML dependency before any HTML shell in full mode', () => {
     const paths = [
       'index.html',
       'en/index.html',
@@ -106,7 +115,7 @@ describe('validated FTP upload allowlist', () => {
       'robots.txt': 'robots',
       'sitemap.xml': 'sitemap',
       ...Object.fromEntries(paths.map((name, index) => [name, `hash-${index}`])),
-    }), { codeOnly: true, diffStats: diffStats(paths) })
+    }), { codeOnly: false, diffStats: diffStats(paths, { codeOnly: false }) })
 
     const firstHtml = plan.uploadPaths.findIndex(path => /\.html$/i.test(path))
     expect(firstHtml).toBeGreaterThan(0)
@@ -122,7 +131,7 @@ describe('validated FTP upload allowlist', () => {
       'predictions-archive/old.json', 'predictions.json', 'team-context.json',
       'transfers.json', 'vip-combos.json',
     ]
-    const paths = ['index.html', ...historyPaths, ...excludedPaths]
+    const paths = [...historyPaths, ...excludedPaths]
     const stats = diffStats(paths, { historyJsonMode: true, excluded: excludedPaths })
     const plan = buildUploadPlan(manifest({
       '.htaccess': 'htaccess',
@@ -138,7 +147,7 @@ describe('validated FTP upload allowlist', () => {
       'vip-combos.json': 'vip',
     }), { codeOnly: true, historyJsonMode: true, diffStats: stats })
 
-    expect(plan.uploadPaths).toEqual(['history-exclusions.json', 'win-history.json', 'index.html'])
+    expect(plan.uploadPaths).toEqual(['history-exclusions.json', 'win-history.json'])
     expect(plan.uploadPaths.filter(path => /^(?:predictions|win-history|history-exclusions|transfers|vip-combos|team-context)\.json$/.test(path) || path.startsWith('predictions-archive/')))
       .toEqual(historyPaths)
     expect(plan.excludedDataPaths).toEqual(excludedPaths)
@@ -184,7 +193,7 @@ describe('validated FTP upload allowlist', () => {
       'robots.txt': 'robots',
       'sitemap.xml': 'sitemap',
       'ar/___next.$d$locale.__PAGE__.txt': 'next page marker',
-    }), { codeOnly: true, diffStats: diffStats(['ar/___next.$d$locale.__PAGE__.txt']) })
+    }), { codeOnly: false, diffStats: diffStats(['ar/___next.$d$locale.__PAGE__.txt'], { codeOnly: false }) })
     const script = plan.commands.join('\n')
     expect(script).toContain("put 'ar/___next.$d$locale.__PAGE__.txt' -o './ar/___next.$d$locale.__PAGE__.txt'")
     expect(plan.uploadPaths).toContain('ar/___next.$d$locale.__PAGE__.txt')
@@ -224,18 +233,45 @@ describe('validated FTP upload allowlist', () => {
       'index.html': 'home',
       'unchanged.css': 'unchanged',
     }), { codeOnly: true, diffStats: diffStats(['index.html']) })
-    const success = buildTransferReport(plan, 'put: index.html\nSTOR robots.txt', 0)
+    expect(plan.uploadPaths).toEqual([])
+    const success = buildTransferReport(plan, 'STOR robots.txt', 0)
     expect(success.status).toBe('success')
     expect(success.ftpExitCode).toBe(0)
-    expect(success.confirmedUploadedPaths).toEqual(['index.html', 'robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
-    expect(success.observedTransferLogLines).toEqual(['put: index.html', 'STOR robots.txt'])
+    expect(success.confirmedUploadedPaths).toEqual(['robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
+    expect(success.observedTransferLogLines).toEqual(['STOR robots.txt'])
     expect(success.explicitRootFiles.map(file => file.result)).toEqual(['confirmed-by-command-exit', 'confirmed-by-command-exit', 'confirmed-by-command-exit'])
     expect(success.remoteManifestUpdated).toBe(false)
 
-    const failure = buildTransferReport(plan, 'put: index.html\n550 permission denied', 1)
+    const failure = buildTransferReport(plan, 'STOR robots.txt\n550 permission denied', 1)
     expect(failure.status).toBe('failed')
     expect(failure.confirmedUploadedPaths).toEqual([])
     expect(failure.explicitRootFiles.map(file => file.result)).toEqual(['not-confirmed', 'not-confirmed', 'not-confirmed'])
+  })
+
+  it('accepts rendered documents marked as code-only exclusions without crashing (régression 200.html)', () => {
+    const excluded = [
+      '200.html',
+      'ar/code-promo-melbet.html',
+      'ar/code-promo-melbet.txt',
+      'predictions.json',
+    ]
+    const plan = buildUploadPlan(manifest({
+      '.htaccess': 'htaccess',
+      'robots.txt': 'robots',
+      'sitemap.xml': 'sitemap',
+      '200.html': 'fallback',
+      'ar/code-promo-melbet.html': 'melbet-ar',
+      'ar/code-promo-melbet.txt': 'melbet-ar-rsc',
+      'predictions.json': 'predictions',
+      '_next/static/chunks/app/[locale]/code-promo-melbet/page-abc.js': 'chunk',
+    }), { codeOnly: true, diffStats: diffStats(['_next/static/chunks/app/[locale]/code-promo-melbet/page-abc.js'], { excluded }) })
+
+    expect(plan.uploadPaths).toEqual(['_next/static/chunks/app/[locale]/code-promo-melbet/page-abc.js'])
+    expect(plan.excludedDataPaths).toEqual(excluded.slice().sort())
+    expect(plan.commands.join('\n')).not.toContain('200.html')
+    expect(plan.commands.join('\n')).not.toContain('code-promo-melbet.html')
+    expect(plan.commands.join('\n')).toContain("put '_next/static/chunks/app/[locale]/code-promo-melbet/page-abc.js'")
+    expect(plan.remoteManifestUpdated).toBe(false)
   })
 
   it('uploads refreshed localized promo shells and preserves remaining protected promos', () => {

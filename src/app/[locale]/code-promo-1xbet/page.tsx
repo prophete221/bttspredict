@@ -7,6 +7,7 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-1xbet'
@@ -83,6 +84,7 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
       <LocalizedPromoClient bookmaker="1xbet" />
       <PromoVerificationGuide bookmaker="1xbet" lang={lang} />
       <PromoValueContent bookmaker="1xbet" lang={lang} />
+      <PromoRelatedLinks bookmaker="1xbet" lang={lang} />
     </>
   )
 }
