@@ -5,15 +5,12 @@ import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
 
-const CODE = 'Bttswin'
-const BRAND = 'Melbet'
-
-export default function MelbetClient(_props: { reviewDate?: string } = {}) {
+export default function MelbetClient() {
   return (
     <div className={`${styles.glassPage} ${styles.melbet}`}>
       <PromoLandingShell
-        brand={BRAND}
-        code={CODE}
+        brand="Melbet"
+        code="Bttswin"
         bookmakerId="melbet"
         accent="#F59E0B"
         logo="/logos/melbet-logo.jpg"
@@ -21,17 +18,16 @@ export default function MelbetClient(_props: { reviewDate?: string } = {}) {
         signupUrl={AFFILIATE.melbet}
         downloadUrl={AFFILIATE.melbetDownload}
         lang="fr"
-        title="Code promo Melbet Bttswin : jusqu’à 300 % de bonus en décembre 2026"
-        badge="GUIDE MELBET"
-        intro="Le code Melbet Bttswin (B majuscule) est annoncé avec un bonus de dépôt jusqu’à 300 %, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte. Vérifiez que Melbet accepte le code et affiche les conditions de l’offre dans votre espace avant tout dépôt."
-        offerHeadline="Bonus d’ouverture Melbet : les trois avantages annoncés"
-        offerSub="Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires."
-        benefits={['Code exact : Bttswin (B majuscule)', 'Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback et bonus hebdomadaires annoncés', 'Code présenté : Bttswin']}
+        title="Code promo Melbet Bttswin : comment le vérifier"
+        badge="CODE PARTENAIRE MELBET"
+        intro="BTTSPredict présente Bttswin comme code partenaire Melbet. Nous n’avons pas confirmé qu’il active une promotion précise. Respectez le B majuscule initial et vérifiez l’acceptation ainsi que les conditions dans votre compte."
+        offerHeadline="Statut du code partenaire"
+        offerSub="Code présenté par BTTSPredict. Bonus associé et éligibilité non confirmés indépendamment."
+        benefits={[]}
         steps={[
-          { n: '01', title: 'Repérer le code exact', desc: 'Le code Melbet est Bttswin : un B majuscule initial, aucune espace.' },
-          { n: '02', title: 'Vérifier les options proposées', desc: 'Suivez uniquement les indications réellement affichées par Melbet ; aucune case précise n’est présentée ici comme obligatoire.' },
-          { n: '03', title: 'Saisir le code au bon endroit', desc: 'Saisissez le code uniquement si un champ promotionnel est proposé.' },
-          { n: '04', title: 'Déposer et contrôler', desc: 'Avant tout dépôt, vérifiez que l’offre et ses conditions sont clairement confirmées dans votre compte.' },
+          { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
+          { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez le code uniquement si Melbet affiche un champ promotionnel, puis confirmez son acceptation.' },
+          { n: '03', title: 'Lire les conditions', desc: 'Consultez les règles de l’offre affichée pour votre pays et votre compte avant tout dépôt.' },
         ]}
         faq={getPromoFaq('melbet', 'fr')}
       />
