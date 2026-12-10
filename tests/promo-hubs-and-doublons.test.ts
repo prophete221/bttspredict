@@ -50,6 +50,19 @@ describe('hubs promotionnels FR/EN', () => {
     expect(source).not.toMatch(/guaranteed/i)
   })
 
+
+  it('ne rend qu’un seul bloc de liens contextuels et évite la promesse « vérifiés »', () => {
+    const shell = readFileSync('src/components/bttsbet/PromoLandingShell.tsx', 'utf8')
+    const related = readFileSync('src/components/bttsbet/PromoRelatedLinks.tsx', 'utf8')
+    expect(shell).not.toContain('crossLinks')
+    expect(shell).not.toContain('bp-promo__other')
+    expect(related).toContain('Tous les codes promo partenaires')
+    expect(related).toContain('All partner promo codes')
+    expect(related).toContain('Page générée le')
+    expect(related).not.toContain('Page vérifiée le')
+    expect(related).not.toContain('emerald')
+  })
+
   it('expose les deux pages hub comme routes Next existantes', () => {
     expect(readFileSync('src/app/codes-promo/page.tsx', 'utf8')).toContain('export default function')
     expect(readFileSync('src/app/en/promo-codes/page.tsx', 'utf8')).toContain('export default function')
