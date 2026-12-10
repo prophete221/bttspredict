@@ -66,7 +66,7 @@ export default function Bonus888StarzBtts221Page() {
       <a href="#star888-title" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-emerald focus:text-dark-900 focus:font-bold focus:rounded-lg">Aller directement au code 888Starz btts221</a>
       <main id="main-content">
       <nav aria-label="Navigation de cette page" className="mx-auto max-w-5xl px-5 pt-5">
-        <a href="/bonus-888starz" className="text-emerald underline underline-offset-4">Vous cherchez l’offre 888Starz ? Consultez la page dédiée à l’offre.</a>
+        <a href="/bonus-888starz" className="text-emerald underline underline-offset-4">Vous cherchez la page 888Starz ? Consultez la fiche du code partenaire et ses conditions de vérification.</a>
       </nav>
       <Btts221PromoClient lang="fr" />
       <PromoValueContent bookmaker="888starz" lang="fr" />
