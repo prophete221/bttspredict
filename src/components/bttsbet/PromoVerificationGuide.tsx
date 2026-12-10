@@ -1,163 +1,28 @@
-/** Shared server-rendered verification section for partner promo pages.
- * It does not validate live operator offers or infer account-specific eligibility or bonus terms.
- */
-import styles from './PromoPageRedesign.module.css'
+import type { PromoBookmakerId, PromoLang } from '@/lib/promo-faq'
 
-type Lang = 'fr' | 'en' | 'ar'
-type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
-
-const BOOKMAKERS = {
-  linebet: { name: 'Linebet', code: 'VISION221' },
-  '1xbet': { name: '1xBet', code: 'vipbtts' },
-  melbet: { name: 'Melbet', code: 'Bttswin' },
-  '888starz': { name: '888Starz', code: 'btts221' },
-} as const
-
-const FOCUS: Record<Bookmaker, Record<Lang, { title: string; body: string }>> = {
-  linebet: {
-    fr: { title: 'Code promo Linebet VISION221 : disponibilité internationale', body: 'Le code VISION221 est présenté comme un code à portée internationale, mais son acceptation n’est pas garantie dans chaque pays ni sur chaque compte. L’éligibilité et les modalités sont fixées par Linebet pour le pays du joueur. Vérifiez la disponibilité, les conditions et les règles locales directement auprès de l’opérateur avant tout dépôt. Aucun moyen de paiement local ni montant de retrait n’est confirmé ici.' },
-    en: { title: 'Linebet promo code VISION221: international availability', body: 'VISION221 is presented as an international code, but acceptance is not guaranteed in every country or on every account. Linebet sets eligibility and terms for each market. Check availability, offer terms and local rules directly with the operator before depositing. Local payment methods and withdrawal amounts are not verified here.' },
-    ar: { title: 'رمز Linebet الترويجي VISION221: التوافر الدولي', body: 'يُقدَّم VISION221 كرمز ذي نطاق دولي، لكن قبوله غير مضمون في كل بلد أو لكل حساب. تحدد Linebet الأهلية والشروط لكل سوق. تحقق من التوافر وشروط العرض والقواعد المحلية مباشرة لدى المشغّل قبل الإيداع. لا يؤكد هذا الدليل وسائل دفع محلية أو مبالغ سحب.' },
-  },
-  '1xbet': {
-    fr: { title: 'vipbtts concerne 1xBet, pas 1xBit', body: 'Le code de cette page est vipbtts pour 1xBet. Il ne faut pas le confondre avec une offre 1xBit. Copier le code, ouvrir le site et télécharger l’APK sont des actions différentes : le téléchargement seul ne prouve pas qu’un bonus est activé. Cette page ne présente pas de pari gratuit sans dépôt.' },
-    en: { title: '1xBet promo code vipbtts: site, APK and bonus type', body: 'The code on this page is vipbtts for 1xBet, not 1xBit. Copying the code, opening the website and downloading an APK are separate actions. An app download alone does not confirm bonus activation. The offer described here is a deposit bonus, not a verified no-deposit free bet.' },
-    ar: { title: 'الرمز vipbtts يخص 1xBet وليس 1xBit', body: 'الرمز المعروض في هذه الصفحة هو vipbtts لـ 1xBet وليس عرضًا لـ 1xBit. نسخ الرمز وفتح الموقع وتنزيل APK إجراءات مختلفة؛ التنزيل وحده لا يثبت تفعيل المكافأة. لا تعرض هذه الصفحة رهانًا مجانيًا مؤكدًا دون إيداع.' },
-  },
-  melbet: {
-    fr: { title: 'Bttswin : distinguer le code et le type de bonus', body: 'Recopiez Bttswin avec son B initial majuscule, sans espace ajouté. L’offre présentée concerne un bonus de dépôt, du cashback et des bonus hebdomadaires ; ce n’est pas la confirmation d’un pari gratuit distinct ou sans dépôt. Le magasin de codes Melbet est un autre dispositif : ses règles ne prouvent pas celles du code Bttswin en particulier.' },
-    en: { title: 'Bttswin: the code and the bonus are not the same thing', body: 'Copy Bttswin with its initial capital B and no added spaces. The offer described here concerns a deposit bonus, cashback and weekly bonuses, not a separately verified free bet or no-deposit offer. Melbet’s promo code store is a separate feature; its rules do not establish the terms of the Bttswin code specifically.' },
-    ar: { title: 'برومو كود Melbet Bttswin: مكافأة إيداع وليست رهانًا مجانيًا', body: 'انسخ Bttswin بحرف B كبير في البداية ومن دون مسافات إضافية. العرض الموصوف هنا يشمل مكافأة إيداع واستردادًا نقديًا ومكافآت أسبوعية، وليس تأكيدًا لرهان مجاني مستقل أو عرض دون إيداع. متجر رموز Melbet خدمة مختلفة؛ قواعده لا تثبت شروط الرمز Bttswin تحديدًا.' },
-  },
-  '888starz': {
-    fr: { title: 'Code promo 888Starz btts221 : comprendre l’offre', body: 'Le code btts221 est associé à un bonus de dépôt annoncé à 300 % dans le monde entier, au cashback et aux bonus hebdomadaires. Avant de déposer, consultez les modalités affichées par 888Starz pour votre compte.' },
-    en: { title: 'Understand the 888Starz offer before using it', body: 'The btts221 code is linked to an advertised 300% worldwide deposit bonus, cashback and weekly bonuses. Before depositing, review the terms displayed by 888Starz for your account.' },
-    ar: { title: 'برومو كود 888Starz btts221 : فهم العرض', body: 'يرتبط الرمز btts221 بمكافأة إيداع معلنة بنسبة 300% حول العالم، واسترداد نقدي ومكافآت أسبوعية. قبل الإيداع، راجع الشروط المعروضة لدى 888Starz لحسابك.' },
-  },
+const CODES: Record<PromoBookmakerId, string> = {
+  linebet: 'VISION221',
+  '1xbet': 'vipbtts',
+  melbet: 'Bttswin',
+  '888starz': 'btts221',
 }
-
-const CODE_FOCUS: Record<Lang, { title: string; body: string }> = {
-  fr: { title: 'Code promo 888Starz btts221 : vérifier son utilisation', body: 'Cette page est consacrée au code btts221, et non à une seconde offre 888Starz. Copiez le code exact puis vérifiez dans l’interface officielle si un champ de code est proposé et si l’offre correspondante apparaît. Si aucun champ n’est proposé, demandez à l’assistance officielle où et quand le code peut être utilisé ; ne supposez pas qu’un lien ou un téléchargement l’a appliqué.' },
-  en: { title: '888Starz promo code btts221: how to apply the code', body: 'This page explains the btts221 code; it is not a second 888Starz offer. Copy the exact code, then check the official interface for a promo-code field and a matching offer. If no field is available, ask official support where and when the code can be used. Do not assume that following a link or downloading an app applied it.' },
-  ar: { title: 'btts221: التحقق من طريقة تطبيق الرمز', body: 'تشرح هذه الصفحة الرمز btts221 ولا تعرض مكافأة ثانية من 888Starz. انسخ الرمز بدقة ثم تحقق من وجود حقل للرمز وعرض مطابق في الواجهة الرسمية. إذا لم يظهر الحقل، اسأل الدعم الرسمي عن موضع الرمز ووقت استخدامه؛ لا تفترض أن فتح رابط أو تنزيل التطبيق يطبقه تلقائيًا.' },
-}
-
 const COPY = {
-  fr: {
-    before: 'Les vérifications à faire avant tout dépôt',
-    checks: [
-      ['Éligibilité', 'Le code est international dans les pays où le bookmaker l’accepte. Vérifiez auprès de lui la disponibilité et les modalités pour votre pays et votre compte.'],
-      ['Activation', 'Demandez si le code et une activation de l’offre sont nécessaires. Copier le texte n’active rien dans votre compte.'],
-      ['Conditions financières', 'Vérifiez, si elles s’appliquent, le dépôt, le plafond, les exigences de mise et les règles de retrait. Aucun chiffre supplémentaire n’est confirmé ici.'],
-      ['Délais et cumul', 'Vérifiez les échéances et la compatibilité du bonus avec le cashback et les bonus hebdomadaires. Ne présumez pas qu’ils se cumulent automatiquement.'],
-    ],
-    trouble: 'Si le code n’est pas accepté',
-    steps: ['Comparez le texte saisi au code affiché, y compris les lettres et les espaces.', 'Conservez le message affiché et consultez l’assistance officielle pour votre pays et votre compte.', 'Si l’offre ou ses conditions ne sont pas claires, ne déposez pas uniquement dans l’espoir d’activer le code.'],
-    distinction: 'Code, lien et application : trois choses différentes',
-    distinctionBody: 'Le code est le texte à vérifier dans l’interface de l’opérateur. Un lien affilié sert aussi au suivi d’une référence ; l’ouvrir ne démontre pas que le code est appliqué. Un bouton APK lance un parcours de téléchargement distinct. Vérifiez la provenance de l’application avant toute installation.',
-    limits: 'L’offre affichée est celle présentée par BTTSPredict. Ses modalités détaillées pour votre compte et votre pays ne sont pas vérifiées ici. BTTSPredict ne peut ni activer un bonus ni consulter votre compte bookmaker. Ne communiquez jamais mot de passe, PIN ou code de connexion pour demander de l’aide.',
-    sources: 'Repères officiels, sans validation de ce code',
-    sourceNote: 'Ces sources expliquent des mécanismes généraux ; elles ne confirment pas les conditions de l’offre affichée.',
-    related: 'Voir la présentation de l’offre 888Starz',
-  },
-  en: {
-    before: 'What to check before making a deposit',
-    checks: [
-      ['Eligibility', 'The code is international in countries where the bookmaker accepts it. Ask the operator about availability and terms for your country and account.'],
-      ['Activation', 'Ask whether a code and an offer opt-in are required. Copying text does not activate anything in your account.'],
-      ['Financial terms', 'Where applicable, check the deposit, cap, wagering requirements and withdrawal rules. No additional figures are verified here.'],
-      ['Deadlines and combinations', 'Check expiry dates and whether the bonus can be combined with cashback and weekly bonuses. Do not assume automatic stacking.'],
-    ],
-    trouble: 'If the code is not accepted',
-    steps: ['Compare the entered text with the displayed code, including letters and spaces.', 'Keep the displayed message and ask official support about your country and account.', 'If the offer or its terms are unclear, do not deposit solely in the hope of activating the code.'],
-    distinction: 'Code, link and app: three different things',
-    distinctionBody: 'A code is text to check in the operator’s interface. An affiliate link also tracks a referral; opening it does not establish that a code was applied. An APK button starts a separate download process. Check the application’s source before installing it.',
-    limits: 'The displayed offer is the one presented by BTTSPredict. Its detailed terms for your account and country are not verified here. BTTSPredict cannot activate a bonus or inspect your bookmaker account. Never share a password, PIN or sign-in code when asking for help.',
-    sources: 'Official background, not validation of this code',
-    sourceNote: 'These sources describe general mechanisms; they do not confirm the terms of the displayed offer.',
-    related: 'See the 888Starz offer overview',
-  },
-  ar: {
-    before: 'ما الذي يجب التحقق منه قبل أي إيداع؟',
-    checks: [
-      ['الأهلية', 'الرمز دولي في البلدان التي يقبله فيها المشغّل. تحقق لدى المشغّل من التوافر والشروط الخاصة ببلدك وحسابك.'],
-      ['التفعيل', 'اسأل إن كان الرمز وتفعيل العرض مطلوبين. نسخ النص لا يفعّل شيئًا في حسابك.'],
-      ['الشروط المالية', 'تحقق، إن كانت مطبقة، من الإيداع والسقف وشروط المراهنة وقواعد السحب. لا توجد أرقام إضافية مؤكدة هنا.'],
-      ['المهل والجمع بين العروض', 'تحقق من المواعيد وإمكانية الجمع بين المكافأة والاسترداد النقدي والمكافآت الأسبوعية. لا تفترض الجمع التلقائي.'],
-    ],
-    trouble: 'إذا لم يُقبل الرمز',
-    steps: ['قارن النص المُدخل بالرمز المعروض، بما في ذلك الحروف والمسافات.', 'احتفظ بالرسالة الظاهرة واسأل الدعم الرسمي عن بلدك وحسابك.', 'إذا لم يكن العرض أو شروطه واضحين، فلا تودع المال لمجرد الأمل في تفعيل الرمز.'],
-    distinction: 'الرمز والرابط والتطبيق أشياء مختلفة',
-    distinctionBody: 'الرمز نص يُتحقق منه في واجهة المشغّل. يساعد رابط الإحالة أيضًا في تتبع الإحالة؛ فتحه لا يثبت تطبيق الرمز. زر APK يبدأ مسار تنزيل منفصلًا. تحقق من مصدر التطبيق قبل تثبيته.',
-    limits: 'العرض المعروض هو ما تقدمه BTTSPredict. لم تُتحقق هنا شروطه التفصيلية لحسابك وبلدك. لا يمكن لـ BTTSPredict تفعيل مكافأة أو الاطلاع على حسابك لدى المشغّل. لا تشارك كلمة المرور أو PIN أو رمز تسجيل الدخول لطلب المساعدة.',
-    sources: 'مراجع رسمية عامة، وليست إثباتًا لهذا الرمز',
-    sourceNote: 'تشرح هذه المصادر آليات عامة ولا تؤكد شروط العرض المعروض.',
-    related: 'عرض ملخص مكافأة 888Starz',
-  },
+  fr: { title: 'Vérifier le code partenaire', body: 'BTTSPredict présente ce code partenaire, mais ne confirme pas qu’il active une promotion précise. Vérifiez son acceptation et les conditions affichées par l’opérateur pour votre pays et votre compte.' },
+  en: { title: 'Check the partner code', body: 'BTTSPredict displays this partner code but does not confirm that it activates a specific promotion. Check acceptance and the terms shown by the operator for your country and account.' },
+  ar: { title: 'تحقق من رمز الشريك', body: 'تعرض BTTSPredict رمز الشريك هذا، لكنها لا تؤكد أنه يفعّل عرضاً محدداً. تحقق من قبوله والشروط التي يعرضها المشغّل لبلدك وحسابك.' },
 } as const
-
-const SOURCES: Partial<Record<Bookmaker, { href: string; label: string }[]>> = {
-  '1xbet': [{ href: 'https://1x.partners/', label: '1x Partners' }],
-  melbet: [{ href: 'https://melbet.com/en/promo', label: 'Melbet — Promo code store' }],
-  '888starz': [
-    { href: 'https://888starz.bet/en/bonus/rules', label: '888Starz — Bonus rules' },
-    { href: 'https://888starz.partners/', label: '888Starz Partners' },
-  ],
-}
 
 export default function PromoVerificationGuide({ bookmaker, lang, variant = 'offer' }: {
-  bookmaker: Bookmaker
-  lang: Lang
+  bookmaker: PromoBookmakerId
+  lang: PromoLang
   variant?: 'offer' | 'code'
 }) {
   const copy = COPY[lang]
-  const info = BOOKMAKERS[bookmaker]
-  const focus = bookmaker === '888starz' && variant === 'code' ? CODE_FOCUS[lang] : FOCUS[bookmaker][lang]
-  const headingId = `promo-verification-${bookmaker}-${lang}`
-  const sources = SOURCES[bookmaker] ?? []
   return (
-    <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={headingId}
-      data-promo-verification={`${bookmaker}-${lang}-${variant}`}
-      className={`${styles.verificationRedesign} relative z-10`}>
-      <div className="rounded-xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-5">
-        <p className="mb-2 text-xs font-semibold text-[var(--at-accent-bright)]">{info.name} · <bdi dir="ltr">{info.code}</bdi></p>
-        <h2 id={headingId} className="text-lg font-bold sm:text-xl">{focus.title}</h2>
-        <p className="mt-2 text-xs leading-5 text-[var(--at-text-2)]">{focus.body}</p>
-        <details className="mt-5 overflow-hidden rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)]">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--at-text-1)]">
-            {lang === 'fr' ? 'Conditions et vérifications' : lang === 'en' ? 'Terms and checks' : 'الشروط والتحقق'}
-          </summary>
-          <div className="border-t border-[var(--at-line)] p-4 sm:p-5">
-            <h3 className="text-sm font-semibold text-[var(--at-text-1)]">{copy.before}</h3>
-            <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-              {copy.checks.map(([title, body]: readonly [string, string]) => (
-                <div key={title} className="rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-                  <dt className="text-sm font-semibold text-[var(--at-text-1)]">{title}</dt>
-                  <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{body}</dd>
-                </div>
-              ))}
-            </dl>
-            <h3 className="mt-5 text-sm font-semibold text-[var(--at-text-1)]">{copy.distinction}</h3>
-            <p className="mt-2 text-xs leading-5 text-[var(--at-text-2)]">{copy.distinctionBody}</p>
-            <h3 className="mt-5 text-sm font-semibold text-[var(--at-text-1)]">{copy.trouble}</h3>
-            <ol className="mt-2 list-decimal space-y-1 ps-5 text-xs leading-5 text-[var(--at-text-2)]">
-              {copy.steps.map((step) => <li key={step}>{step}</li>)}
-            </ol>
-            <p className="mt-4 border-s-2 border-[var(--at-accent)] ps-3 text-xs leading-5 text-[var(--at-text-2)]">{copy.limits}</p>
-            {sources.length > 0 && (
-              <aside className="mt-5 border-t border-[var(--at-line)] pt-4" aria-label={copy.sources}>
-                <h3 className="text-xs font-semibold text-[var(--at-text-1)]">{copy.sources}</h3>
-                <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.sourceNote}</p>
-                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-                  {sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer" className="text-[var(--at-accent-bright)] underline underline-offset-4">{source.label}</a></li>)}
-                </ul>
-              </aside>
-            )}
-          </div>
-        </details>
-        {bookmaker === '888starz' && variant === 'code' && (
-          <a href={`${lang === 'fr' ? '' : `/${lang}`}/bonus-888starz`} className="mt-4 inline-block text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.related}</a>
-        )}
+    <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-verification={`${bookmaker}-${lang}-${variant}`} className="mx-auto my-4 w-full max-w-5xl px-4 sm:px-6">
+      <div className="rounded-xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4">
+        <h2 className="text-base font-bold text-[var(--at-text-1)]">{copy.title} · <bdi dir="ltr">{CODES[bookmaker]}</bdi></h2>
+        <p className="mt-2 text-sm leading-6 text-[var(--at-text-2)]">{copy.body}</p>
       </div>
     </section>
   )
