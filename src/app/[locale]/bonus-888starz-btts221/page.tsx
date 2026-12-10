@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') notFound()
-  const title = isEnglish ? '888Starz btts221 code: where to enter and check acceptance' : 'رمز 888Starz btts221: مكان إدخاله والتحقق من قبوله'
+  const title = isEnglish ? '888Starz code tutorial: how to enter btts221' : 'دليل 888Starz: كيفية إدخال الرمز btts221'
   const description = isEnglish
-    ? '888Starz partner code btts221: where to enter it, how to check acceptance and which account terms to review. 18+.'
-    : 'رمز 888Starz الشريك btts221: مكان إدخاله والتحقق من قبوله وشروط الحساب. +18.'
+    ? 'Step-by-step guide to entering 888Starz partner code btts221 and checking acceptance and account terms. 18+.'
+    : 'دليل خطوة بخطوة لإدخال رمز 888Starz btts221 والتحقق من قبوله وشروط الحساب. +18.'
   return {
     title,
     description,
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 function localizedStructuredData(lang: LocalizedLang) {
   const pageUrl = lang === 'en' ? EN_URL : AR_URL
-  const title = lang === 'en' ? 'How to Use 888Starz Promo Code btts221' : 'كيفية استخدام الرمز الترويجي 888Starz btts221'
+  const title = lang === 'en' ? '888Starz code tutorial: how to enter btts221' : 'دليل 888Starz: كيفية إدخال الرمز btts221'
   const description = lang === 'en'
     ? 'Learn where to enter 888Starz code btts221, how to check whether it is applied and which terms to review before registering or depositing. 18+.'
     : 'تعرف على مكان إدخال الرمز 888Starz btts221 وكيفية التحقق من تطبيق العرض. تحقق من الأهلية والشروط لدى 888Starz. للبالغين 18+.'
