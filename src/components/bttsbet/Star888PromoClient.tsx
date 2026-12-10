@@ -150,7 +150,7 @@ export default function Star888PromoClient({
       lang={lang}
       dir={copy.dir}
       data-888starz-promo
-      className={`${styles.starRedesign} min-h-[60vh] px-4 py-6 sm:py-10`}
+      className={`${styles.starRedesign} min-h-[60vh] min-w-0 w-full px-4 py-6 sm:py-10`}
       style={{
         colorScheme: 'dark',
         fontFamily: lang === 'ar' ? 'var(--font-arabic), var(--font-body), Arial, sans-serif' : 'var(--font-body), Roboto, Arial, sans-serif',
