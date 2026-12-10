@@ -84,12 +84,15 @@ export default function LinebetInternationalGuide({ lang }: { lang: Lang }) {
         <p className="mt-2 text-sm leading-6 text-[var(--at-text-2)]">{copy.country}</p>
         <h3 className="mt-5 text-sm font-bold text-[var(--at-text-1)]">{copy.faqTitle}</h3>
         <dl className="mt-2 grid gap-2 sm:grid-cols-3">
-          {copy.faq.map(([question, answer]) => (
-            <div key={question} className="rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-              <dt className="text-sm font-semibold text-[var(--at-text-1)]">{question}</dt>
-              <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{answer}</dd>
-            </div>
-          ))}
+          {copy.faq.map((item) => {
+            const [question, answer] = item
+            return (
+              <div key={question} className="rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
+                <dt className="text-sm font-semibold text-[var(--at-text-1)]">{question}</dt>
+                <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{answer}</dd>
+              </div>
+            )
+          })}
         </dl>
         <p className="mt-5 border-s-2 border-[var(--at-accent)] ps-3 text-xs leading-5 text-[var(--at-text-3)]">{copy.note}</p>
       </div>
