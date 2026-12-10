@@ -587,3 +587,47 @@ Toute nouvelle session doit actualiser cet état après la lecture initiale, pui
 - Tests : sur le SHA précédent, tests et lint verts ; TypeScript rouge pour la propriété obsolète. Après correction, tests complets et build non encore relancés.
 - Blocages ouverts : CI du nouveau SHA non retournée ; absence de preview visuel de la branche à cause de la limite Vercel.
 - Autorisation merge/deploy : non. Production intacte.
+
+
+---
+
+## 14. Session du 10 décembre 2026 — premier lot visuel intégré à l'accueil
+
+### Reprise et CI
+- Roadmap relue depuis la branche active avant toute modification.
+- PR #181 : ouverte, draft, non fusionnée ; base `main`.
+- Branche : `refonte/promo-direction-artistique-2026-12-10`.
+- SHA au début du lot : `345e3e265ed0400d12f2b1da34e59383bc1ceaed`.
+- Workflow #2212 / run `48540064170` observé en état `pending` sur ce SHA. Aucun résultat de jobs ni conclusion n'était disponible.
+- Après le commit CSS ci-dessous, aucune exécution CI n'a encore été retournée pour le nouveau SHA. Les tests ne sont donc pas déclarés verts.
+- Vercel reste limité par le quota de builds ; aucun preview de branche disponible à ce stade.
+
+### Lot visuel réalisé
+- Fichier : `src/app/art-2026.css`.
+- Commit : `05cecbf7de705d06976bc5180f9e3979fe9aab7b`.
+- Ajout section 16, styles strictement scopés à `.page-design--home` :
+  - fond graphite profond et ambiance glacier discrète ;
+  - grille hero desktop à deux colonnes, bascule tablette/mobile ;
+  - hiérarchie typographique du hero, CTAs, signaux de confiance ;
+  - panneau de match vedette et en-tête ;
+  - titre, compteur, note et grille de la section matchs ;
+  - cartes de pronostics, résumé de plateforme, responsabilité et liens internes ;
+  - prise en compte de `prefers-reduced-motion`.
+- Aucun composant TSX, texte, ordre DOM, lien, route, donnée, métadonnée, JSON-LD ou logique métier modifié.
+- Styles visuels limités à la page d'accueil par le sélecteur racine `.page-design--home`.
+
+### Captures et inspection
+- Captures avant conservées : mobile 390 px et desktop 1440 px, voir section 13.
+- Captures après intégration : non disponibles, car la preview Vercel de la branche est bloquée par la limite de builds et la CI du nouveau SHA n'a pas encore été retournée. Ne pas présenter les maquettes Figma comme rendu du code.
+- Les langues EN/AR et RTL, tablette et inspection visuelle post-intégration restent à vérifier.
+
+### Protection SEO
+- Le fichier modifié est une feuille CSS globale.
+- Aucun changement intentionnel aux cinq pages protégées ; leur texte, titres, descriptions, URL, canonical, données structurées, liens stratégiques et autres signaux SEO restent intacts.
+
+### État exact / prochaine reprise
+- Dernière tâche terminée : première couche de direction artistique de l'accueil intégrée en CSS.
+- Tâche suivante : vérifier la CI sur le commit `05cecbf7de705d06976bc5180f9e3979fe9aab7b`, corriger toute erreur, obtenir un preview visuel de branche sans déployer en production, puis produire les captures après mobile/tablette/desktop et FR/EN/AR.
+- Routes couvertes par ce lot : `/` uniquement.
+- Tests exécutés après ce lot : aucun résultat de tests disponible sur le nouveau SHA au moment de l'écriture.
+- Autorisation merge/deploy : non. Production intacte.
