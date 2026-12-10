@@ -47,21 +47,14 @@ describe('Promo page integrity', () => {
     expect(readFileSync(resolve(ROOT, file), 'utf8')).toContain(code)
   })
 
-  it('keeps partner-benefit mentions qualified and avoids unsupported worldwide guarantees', () => {
+  it('does not present unverified partner benefits as available offers', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
     const source = [localized, star].join('\\n')
-
-    // Advertised benefits may be mentioned, but not as guaranteed activation of a partner code.
-    expect(source).toMatch(/Bonus jusqu’à 300 %/)
-    expect(source).toMatch(/Bonus up to 300%/)
-    expect(source).toMatch(/cashback et bonus hebdomadaires annoncés/i)
-    expect(source).toMatch(/cashback and weekly bonuses are announced/i)
-    expect(source).toMatch(/Vérifiez votre éligibilité et les conditions/i)
-    expect(source).toMatch(/Check your eligibility and the terms/i)
-    expect(source).toMatch(/We have not confirmed that it activates a specific promotion/)
-    expect(source).toMatch(/Nous n’avons pas confirmé qu’il active une promotion précise/)
-    expect(source).not.toMatch(/worldwide bonus|portée mondiale annoncée|offre internationale garantie|رمز دولي: btts221/i)
+    expect(source).toMatch(/Activation and any associated offer have not been independently confirmed/)
+    expect(source).toMatch(/Code partenaire présenté par BTTSPredict/)
+    expect(source).not.toMatch(/Bonus jusqu’à 300 %|Bonus up to 300%|مكافأة تصل إلى 300٪/)
+    expect(source).not.toMatch(/cashback et bonus hebdomadaires annoncés|cashback and weekly bonuses are announced/i)
   })
 
   it('clearly separates partner codes from operator-confirmed promotions in all languages', () => {
