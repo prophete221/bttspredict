@@ -2,11 +2,9 @@ import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Btts221PromoClient from '@/components/bttsbet/Btts221PromoClient'
-import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import { getDakarDateString } from '@/lib/dakar-date'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
@@ -26,10 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') notFound()
-  const title = isEnglish ? 'Where to Enter the 888Starz btts221 Code — Tutorial (December 2026)' : 'أين تُدخل رمز 888Starz btts221؟ دليل التطبيق (ديسمبر 2026)'
+  const title = isEnglish ? '888Starz btts221 code: where to enter and check acceptance' : 'رمز 888Starz btts221: مكان إدخاله والتحقق من قبوله'
   const description = isEnglish
-    ? 'Can’t find the 888Starz promo field? btts221 tutorial: where to enter the code at sign-up, how to verify it applied and which terms to read before depositing. 18+.'
-    : 'خانة الرمز 888Starz لا تظهر؟ دليل btts221: مكان إدخال الرمز عند التسجيل والتحقق من تطبيقه والشروط التي تقرأها قبل الإيداع. +18.'
+    ? '888Starz partner code btts221: where to enter it, how to check acceptance and which account terms to review. 18+.'
+    : 'رمز 888Starz الشريك btts221: مكان إدخاله والتحقق من قبوله وشروط الحساب. +18.'
   return {
     title,
     description,
@@ -68,7 +66,6 @@ function localizedStructuredData(lang: LocalizedLang) {
       author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
       publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-      dateModified: getDakarDateString(),
     },
     {
       '@context': 'https://schema.org',
@@ -90,7 +87,6 @@ export default async function LocalizedBtts221Page({ params }: { params: Promise
     <>
       {localizedStructuredData(lang).map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}
       <Btts221PromoClient lang={lang} />
-      <PromoVerificationGuide bookmaker="888starz" lang={lang} variant="code" />
       <PromoValueContent bookmaker="888starz" lang={lang} />
       <PromoRelatedLinks bookmaker="888starz-tutorial" lang={lang} />
     </>
