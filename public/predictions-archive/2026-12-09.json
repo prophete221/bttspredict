@@ -20293,7 +20293,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "derbycou-vs-bristolc-2026-12-09",
@@ -20613,7 +20615,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "lincolnc-vs-stokecit-2026-12-09",
@@ -20946,7 +20950,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "lincolnc-vs-stokecit-2026-12-09",
@@ -21279,7 +21285,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "prestonn-vs-portsmou-2026-12-09",
@@ -21613,7 +21621,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "southamp-vs-burnley-2026-12-09",
@@ -21803,7 +21813,7 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -21920,7 +21930,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "southamp-vs-burnley-2026-12-09",
@@ -22110,7 +22122,7 @@
       "prediction": "Non",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -22227,7 +22239,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "rayovall-vs-athletic-2026-12-09",
@@ -22593,7 +22607,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-5",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "rayovall-vs-athletic-2026-12-09",
@@ -22959,7 +22975,9 @@
       "confidence": 60,
       "ai_form_summary": "Les deux équipes montrent des scores serrés lors de leurs sorties récentes en championnat.",
       "ai_form_summary_en": "Both teams show tight scorelines during their recent league outings.",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-5",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "castelln-vs-eibar-2026-12-09",
@@ -23325,7 +23343,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-10T04:52:15.057Z"
     },
     {
       "id": "fcandorr-vs-mallorca-2026-12-09",
@@ -23515,7 +23535,7 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING",
+      "status": "LOST",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -23632,7 +23652,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-10T04:52:15.057Z"
     },
     {
       "id": "fcandorr-vs-mallorca-2026-12-09",
@@ -23822,7 +23844,7 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING",
+      "status": "LOST",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -23939,7 +23961,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-10T04:52:15.057Z"
     },
     {
       "id": "granada-vs-tenerife-2026-12-09",
@@ -24122,7 +24146,7 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING",
+      "status": "LOST",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -24222,7 +24246,9 @@
           "sample_size": 5
         }
       },
-      "ai_extended_markets_version": "gemini-market-expansion-v2"
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "granada-vs-tenerife-2026-12-09",
@@ -24560,7 +24586,9 @@
       "confidence": 70,
       "ai_form_summary": "La solidité de Granada et la faible efficacité offensive de Tenerife orientent vers un match sous 2.5 buts.",
       "ai_form_summary_en": "Granada's solidity and Tenerife's low offensive efficiency point towards an under 2.5 goals match.",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "hellasve-vs-usavelli-2026-12-09",
@@ -24897,7 +24925,9 @@
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
       "ai_prompt_version": "gemini-market-expansion-v2",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "hellasve-vs-usavelli-2026-12-09",
@@ -25233,7 +25263,9 @@
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
       "ai_prompt_version": "gemini-market-expansion-v2",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "catanzar-vs-virtusen-2026-12-09",
@@ -25610,7 +25642,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "catanzar-vs-virtusen-2026-12-09",
@@ -25987,7 +26021,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "empoli-vs-sudtirol-2026-12-09",
@@ -26300,7 +26336,9 @@
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
       "ai_prompt_version": "gemini-market-expansion-v2",
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "empoli-vs-sudtirol-2026-12-09",
@@ -26496,7 +26534,7 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -26613,7 +26651,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "palermo-vs-cremones-2026-12-09",
@@ -26803,7 +26843,7 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -26944,7 +26984,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "palermo-vs-cremones-2026-12-09",
@@ -27133,7 +27175,7 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -27274,7 +27316,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "peru-vs-panama-2026-12-09",
@@ -27981,7 +28025,7 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING",
+      "status": "LOST",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -28114,7 +28158,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-10T04:52:18.373Z"
     },
     {
       "id": "realbeti-vs-como-2026-12-09",
@@ -28310,7 +28356,7 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING",
+      "status": "LOST",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -28443,7 +28489,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-10T04:52:18.373Z"
     },
     {
       "id": "slovanbr-vs-shakhtar-2026-12-09",
@@ -28717,7 +28765,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-10T04:52:18.374Z"
     },
     {
       "id": "arsenal-vs-realmadr-2026-12-09",
@@ -28914,7 +28964,7 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -29047,7 +29097,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "2-4",
+      "verifiedAt": "2026-12-10T04:52:18.374Z"
     },
     {
       "id": "arsenal-vs-realmadr-2026-12-09",
@@ -29244,7 +29296,7 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -29377,7 +29429,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "2-4",
+      "verifiedAt": "2026-12-10T04:52:18.375Z"
     },
     {
       "id": "psveindh-vs-atlticom-2026-12-09",
@@ -29704,7 +29758,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-10T04:52:18.375Z"
     },
     {
       "id": "psveindh-vs-atlticom-2026-12-09",
@@ -30031,7 +30087,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-10T04:52:18.375Z"
     },
     {
       "id": "vfbstutt-vs-lille-2026-12-09",
@@ -30346,7 +30404,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-10T04:52:18.375Z"
     },
     {
       "id": "vfbstutt-vs-lille-2026-12-09",
@@ -30661,7 +30721,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-10T04:52:18.375Z"
     },
     {
       "id": "leiceste-vs-sheffiel-2026-12-10",
@@ -37563,7 +37625,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-10T04:52:25.057Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

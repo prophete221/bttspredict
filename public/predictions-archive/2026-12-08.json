@@ -18814,7 +18814,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "palermo-vs-cremones-2026-12-09",
@@ -19004,7 +19006,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "peru-vs-panama-2026-12-09",
@@ -19379,7 +19383,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-4",
+      "verifiedAt": "2026-12-10T04:52:18.374Z"
     },
     {
       "id": "arsenal-vs-realmadr-2026-12-09",
@@ -19576,7 +19582,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-4",
+      "verifiedAt": "2026-12-10T04:52:18.375Z"
     },
     {
       "id": "hellasve-vs-usavelli-2026-12-09",
@@ -19772,7 +19780,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "southamp-vs-burnley-2026-12-09",
@@ -19962,7 +19972,9 @@
       "prediction": "Non",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-10T04:52:15.056Z"
     },
     {
       "id": "realbeti-vs-como-2026-12-09",
@@ -20159,7 +20171,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-10T04:52:18.373Z"
     },
     {
       "id": "realbeti-vs-como-2026-12-09",
@@ -20355,7 +20369,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-10T04:52:18.373Z"
     },
     {
       "id": "fcandorr-vs-mallorca-2026-12-09",
@@ -20545,7 +20561,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-10T04:52:15.057Z"
     },
     {
       "id": "fcandorr-vs-mallorca-2026-12-09",
@@ -20735,7 +20753,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-10T04:52:15.057Z"
     },
     {
       "id": "empoli-vs-sudtirol-2026-12-09",
@@ -20932,7 +20952,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-10T04:52:15.058Z"
     },
     {
       "id": "vikingfk-vs-feyenoor-2026-12-08",
