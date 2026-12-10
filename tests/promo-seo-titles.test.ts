@@ -56,6 +56,8 @@ describe('Promo page integrity', () => {
       'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
       'src/app/code-promo-melbet/MelbetClient.tsx',
       'src/app/linebet-promo-code/page.tsx',
+      'src/app/codes-promo/page.tsx',
+      'src/app/en/promo-codes/page.tsx',
       ...ROUTE_FILES,
     ]
     const source = files.map(file => readFileSync(resolve(ROOT, file), 'utf8')).join('\n')
