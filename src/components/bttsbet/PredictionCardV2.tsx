@@ -178,7 +178,9 @@ export default function PredictionCardV2({
   }
   for (const market of ['corners', 'cards'] as const) {
     const icon = market === 'corners' ? '🚩' : '🟨'
-    const label = market === 'corners' ? 'Corners' : 'Cartons'
+    const label = market === 'corners'
+      ? (lang === 'en' ? 'Corners' : lang === 'ar' ? 'الركنيات' : 'Corners')
+      : (lang === 'en' ? 'Cards' : lang === 'ar' ? 'البطاقات' : 'Cartons')
     for (const side of ['home', 'away', 'total'] as const) {
       const pick = extendedMarkets?.[market]?.[side]
       if (pick && validProbability(pick.probability)) {
