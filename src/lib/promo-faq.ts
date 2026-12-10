@@ -23,7 +23,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'What if Linebet rejects the code?', a: 'Check the spelling, then contact Linebet support about the rules for your country and account. Do not deposit in the hope of activating an unrecognised code.' },
     ],
     ar: [
-      { q: 'ما هو رمز Linebet الذي تعرضه الصفحة؟', a: 'تعرض BTTSPredict الرمز VISION221. ولم نختبر قبوله لدى Linebet بشكل مستقل.' },
+      { q: 'ما هو رمز Linebet الذي تعرضه الصفحة؟', a: 'تعرض BTTSPredict الرمز VISION221؛ ولم نختبر قبوله لدى Linebet بشكل مستقل.' },
       { q: 'كيف أستخدم VISION221؟', a: 'أدخل الرمز فقط إذا عرضت Linebet خانة مخصصة له. تحقق من قبول الرمز وظهور شروط العرض في حسابك.' },
       { q: 'هل يعمل VISION221 في بلدي؟', a: 'يعتمد التوفر على البلد والحساب. لا تؤكد هذه الصفحة أهلية الرمز في سوق محدد. اطلب التأكيد من Linebet قبل الإيداع.' },
       { q: 'ماذا أفعل إذا رفضت Linebet الرمز؟', a: 'تحقق من كتابة الرمز، ثم تواصل مع دعم Linebet لمعرفة القواعد الخاصة ببلدك وحسابك. لا تودع المال على أمل تفعيل رمز غير مقبول.' },
