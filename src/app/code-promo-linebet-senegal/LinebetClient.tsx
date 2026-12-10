@@ -5,14 +5,12 @@ import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
 
-const CODE = 'VISION221'
-const BRAND = 'Linebet'
-export default function LinebetClient(_props: { reviewDate?: string } = {}) {
+export default function LinebetClient() {
   return (
     <div className={`${styles.glassPage} ${styles.linebet}`}>
       <PromoLandingShell
-        brand={BRAND}
-        code={CODE}
+        brand="Linebet"
+        code="VISION221"
         bookmakerId="linebet"
         accent="#2F7DFF"
         logo="/logos/linebet-logo.jpg"
@@ -20,17 +18,16 @@ export default function LinebetClient(_props: { reviewDate?: string } = {}) {
         signupUrl={AFFILIATE.linebet}
         downloadUrl={AFFILIATE.linebetDownload}
         lang="fr"
-        title="Code promo Linebet Sénégal VISION221 : inscription et conditions"
-        badge="CODE PROMO LINEBET · VISION221"
-        intro="Vous recherchez le code promo Linebet au Sénégal ? BTTSPredict présente VISION221 avec un bonus de dépôt annoncé jusqu’à 300 %, du cashback et des bonus hebdomadaires. Cette page conserve son ciblage Sénégal, mais ne présume ni de l’ouverture des inscriptions ni de l’éligibilité du code : vérifiez directement auprès de Linebet que le service est accessible depuis votre pays et que l’offre apparaît sur votre compte avant tout dépôt."
-        offerHeadline="Bonus d’ouverture Linebet : les trois avantages annoncés"
-        offerSub="Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires."
-        benefits={['Code présenté : VISION221', 'Bonus de dépôt annoncé jusqu’à 300 %', 'Cashback annoncé', 'Bonus hebdomadaires annoncés']}
+        title="Code promo Linebet Sénégal VISION221 : où le saisir et vérifier son acceptation"
+        badge="CODE PARTENAIRE LINEBET · SÉNÉGAL"
+        intro="BTTSPredict présente VISION221 comme code partenaire Linebet. Cette page cible les recherches liées au Sénégal, mais ne confirme ni l’accès au service depuis le pays ni l’acceptation du code. Vérifiez directement auprès de Linebet la disponibilité, l’éligibilité de votre compte et les conditions avant tout dépôt."
+        offerHeadline="Statut du code pour le Sénégal"
+        offerSub="Code présenté par BTTSPredict. Disponibilité au Sénégal et promotion associée non confirmées indépendamment."
+        benefits={[]}
         steps={[
-          { n: '01', title: 'Copier VISION221', desc: 'Recopiez le code en respectant les majuscules, sans espace.' },
-          { n: '02', title: 'Vérifier l’accès depuis le Sénégal', desc: 'Consultez les règles et options d’inscription réellement proposées par Linebet pour votre pays. N’utilisez pas de méthode de contournement si le service n’est pas autorisé.' },
-          { n: '03', title: 'Saisir le code si un champ existe', desc: 'Entrez VISION221 uniquement si Linebet affiche un champ promotionnel. Vérifiez que le code est accepté et que les conditions de l’offre sont visibles sur votre compte.' },
-          { n: '04', title: 'Vérifier les moyens de paiement', desc: 'Les options dépendent du pays et du compte. Vérifiez les moyens de paiement et les conditions affichés directement par Linebet avant tout dépôt.' },
+          { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
+          { n: '02', title: 'Vérifier l’accès et le champ de code', desc: 'Consultez les options proposées par Linebet pour le Sénégal. Saisissez le code uniquement si un champ promotionnel est affiché.' },
+          { n: '03', title: 'Confirmer les conditions', desc: 'Vérifiez l’acceptation du code, les conditions et les moyens de paiement réellement proposés avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
       />
