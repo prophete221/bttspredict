@@ -9,6 +9,7 @@ on:
       - scripts/**
       - src/**
       - public/**
+      - tests/**
       - package.json
       - package-lock.json
   workflow_dispatch:
