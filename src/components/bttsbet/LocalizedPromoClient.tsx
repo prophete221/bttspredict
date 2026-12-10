@@ -56,13 +56,6 @@ const INFO: Record<BookmakerId, {
   },
 }
 
-const CROSS: { id: BookmakerId; label: Record<'fr' | 'en' | 'ar', string>; href: string }[] = [
-  { id: '1xbet', label: { fr: 'Guide 1xBet', en: '1xBet guide', ar: 'دليل 1xBet' }, href: '/code-promo-1xbet' },
-  { id: 'linebet', label: { fr: 'Guide Linebet', en: 'Linebet guide', ar: 'دليل Linebet' }, href: '/code-promo-linebet' },
-  { id: 'melbet', label: { fr: 'Guide Melbet', en: 'Melbet guide', ar: 'دليل Melbet' }, href: '/code-promo-melbet' },
-  { id: '888starz', label: { fr: 'Guide 888Starz', en: '888Starz guide', ar: 'دليل 888Starz' }, href: '/bonus-888starz' },
-]
-
 type PromoText = {
   badge: string
   title: string
@@ -232,12 +225,6 @@ export default function LocalizedPromoClient({
   }
 
   const copy = LOCALIZED_COPY[bookmaker][langKey]
-  const prefix = langKey === 'fr' ? '' : `/${langKey}`
-  const crossLinks = CROSS.filter((c) => c.id !== bookmaker).map((c) => ({
-    label: c.label[langKey],
-    href: `${prefix}${c.href}`,
-  }))
-
   return (
     <>
       <Navbar />
@@ -260,7 +247,6 @@ export default function LocalizedPromoClient({
         benefits={copy.benefits}
         steps={copy.steps}
         faq={faq}
-        crossLinks={crossLinks}
       />
       </main>
     </>
