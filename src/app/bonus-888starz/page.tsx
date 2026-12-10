@@ -3,6 +3,8 @@ import dynamic from 'next/dynamic'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -12,8 +14,8 @@ const Star888Client = dynamic(() => import('./Star888Client'), { loading: () => 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo 888Starz btts221 : où le saisir et le vérifier'
-const DESCRIPTION = 'Code partenaire 888Starz btts221 : vérifiez son acceptation et les conditions affichées pour votre pays et votre compte. 18+.'
+const TITLE = promoSeoTitle('888starz', 'fr')
+const DESCRIPTION = promoSeoDescription('888starz', 'fr')
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
@@ -44,6 +46,7 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    dateModified: PROMO_REVIEW_DATE,
   }
 }
 

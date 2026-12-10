@@ -4,6 +4,7 @@ import { AFFILIATE } from '@/lib/constants'
 import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
+import { promoSeoH1 } from '@/lib/promo-seo'
 
 const CODE = 'Bttswin'
 
@@ -20,7 +21,7 @@ export default function MelbetClient() {
         signupUrl={AFFILIATE.melbet}
         downloadUrl={AFFILIATE.melbetDownload}
         lang="fr"
-        title="Code promo Melbet Bttswin : comment le vérifier"
+        title={promoSeoH1('melbet', 'fr')}
         badge="CODE PARTENAIRE MELBET"
         intro="BTTSPredict présente Bttswin comme code partenaire Melbet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde."
         offerHeadline="Avantages partenaires confirmés"

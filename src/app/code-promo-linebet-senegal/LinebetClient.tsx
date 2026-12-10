@@ -4,6 +4,7 @@ import { AFFILIATE } from '@/lib/constants'
 import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
+import { promoSeoH1 } from '@/lib/promo-seo'
 
 export default function LinebetClient() {
   return (
@@ -18,7 +19,7 @@ export default function LinebetClient() {
         signupUrl={AFFILIATE.linebet}
         downloadUrl={AFFILIATE.linebetDownload}
         lang="fr"
-        title="Code promo Linebet Sénégal VISION221 : où le saisir et vérifier son acceptation"
+        title={promoSeoH1('linebet', 'fr', 'senegal')}
         badge="CODE PARTENAIRE LINEBET · SÉNÉGAL"
         intro="BTTSPredict présente VISION221 comme code partenaire Linebet pour les recherches liées au Sénégal. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde, Sénégal inclus."
         offerHeadline="Avantages partenaires confirmés"

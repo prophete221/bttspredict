@@ -4,12 +4,14 @@ import MelbetClient from './MelbetClient'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-melbet'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Melbet Bttswin : comment le vérifier'
-const DESCRIPTION = 'Code partenaire Melbet Bttswin : vérifiez son acceptation et les conditions affichées pour votre pays et votre compte. 18+.'
+const TITLE = promoSeoTitle('melbet', 'fr')
+const DESCRIPTION = promoSeoDescription('melbet', 'fr')
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
@@ -40,6 +42,7 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    dateModified: PROMO_REVIEW_DATE,
   }
 }
 

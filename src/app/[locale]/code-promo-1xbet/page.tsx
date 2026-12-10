@@ -6,14 +6,16 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-1xbet'
 const FR_URL = `${SITE_URL}/${SLUG}`
 const EN_URL = `${SITE_URL}/en/${SLUG}`
 const AR_URL = `${SITE_URL}/ar/${SLUG}`
-const TITLE_EN = '1xBet promo code vipbtts: where to enter and check it'
-const TITLE_AR = 'رمز 1xBet الترويجي vipbtts: مكان إدخاله والتحقق منه'
+const TITLE_EN = promoSeoTitle('1xbet', 'en')
+const TITLE_AR = promoSeoTitle('1xbet', 'ar')
 
 export const dynamicParams = false
 
@@ -26,9 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
-  const description = isEnglish
-    ? '1xBet partner code vipbtts: check acceptance and the terms shown for your country and account. 18+.'
-    : 'رمز 1xBet الشريك vipbtts: تحقق من قبوله والشروط المعروضة لبلدك وحسابك. +18.'
+  const description = isEnglish ? promoSeoDescription('1xbet', 'en') : promoSeoDescription('1xbet', 'ar')
   return {
     title,
     description,
@@ -64,6 +64,7 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    dateModified: PROMO_REVIEW_DATE,
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',

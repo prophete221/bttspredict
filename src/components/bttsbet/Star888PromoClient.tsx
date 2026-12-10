@@ -6,6 +6,7 @@ import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
+import { promoSeoH1, promoSeoTitle, promoUpdatedLabel } from '@/lib/promo-seo'
 import PromoCodeFeedback from './PromoCodeFeedback'
 import styles from './PromoPageRedesign.module.css'
 
@@ -35,7 +36,7 @@ const COPY: Record<Lang, {
   fr: {
     dir: 'ltr',
     badge: 'CODE PARTENAIRE 888STARZ',
-    title: 'Code promo 888Starz btts221 : où le saisir et le vérifier',
+    title: promoSeoH1('888starz', 'fr'),
     positioning: 'BTTSPredict présente btts221 comme code partenaire 888Starz. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde.',
     status: 'Avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde.',
     highlights: ['Bonus de 300 %', 'Cashback · bonus hebdomadaires', 'Free spins gratuits chaque semaine'],
@@ -58,7 +59,7 @@ const COPY: Record<Lang, {
   en: {
     dir: 'ltr',
     badge: '888STARZ PARTNER CODE',
-    title: '888Starz promo code btts221: where to enter and check it',
+    title: promoSeoH1('888starz', 'en'),
     positioning: 'BTTSPredict displays btts221 as a 888Starz partner code. The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.',
     status: 'Confirmed partner benefits: 300% bonus, cashback, weekly bonuses, free spins every week. Code usable in every country worldwide.',
     highlights: ['300% bonus', 'Cashback · weekly bonuses', 'Free spins every week'],
@@ -81,7 +82,7 @@ const COPY: Record<Lang, {
   ar: {
     dir: 'rtl',
     badge: 'رمز شريك 888STARZ',
-    title: 'رمز 888Starz الترويجي btts221: مكان إدخاله والتحقق منه',
+    title: promoSeoH1('888starz', 'ar'),
     positioning: 'تعرض BTTSPredict الرمز btts221 كرمز شريك لـ 888Starz. تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مع رمز يصلح للاستخدام في جميع دول العالم.',
     status: 'المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. رمز يصلح للاستخدام في جميع دول العالم.',
     highlights: ['مكافأة 300%', 'استرداد نقدي · مكافآت أسبوعية', 'لفات مجانية كل أسبوع'],
@@ -104,9 +105,9 @@ const COPY: Record<Lang, {
 }
 
 const CODE_TITLE: Record<Lang, string> = {
-  fr: 'Tutoriel 888Starz : comment saisir le code btts221',
-  en: '888Starz code tutorial: how to enter btts221',
-  ar: 'دليل 888Starz: كيفية إدخال الرمز btts221',
+  fr: promoSeoTitle('888starz', 'fr', 'tutorial'),
+  en: promoSeoTitle('888starz', 'en', 'tutorial'),
+  ar: promoSeoTitle('888starz', 'ar', 'tutorial'),
 }
 
 function titleWithCode(title: string) {
@@ -166,6 +167,7 @@ export default function Star888PromoClient({
               </span>
             </div>
             <h1 id="star888-title" className="mt-8 max-w-full break-words text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl [overflow-wrap:anywhere]">{titleWithCode(copy.title)}</h1>
+            <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8FCCEF]" data-promo-updated>{promoUpdatedLabel(lang)}</p>
             <p className="mt-3 text-base leading-7 text-[#B9CDD2] sm:text-lg">{copy.positioning}</p>
             <div className="mt-5 grid gap-2 sm:grid-cols-3" data-promo-highlights>
               {copy.highlights.map((highlight, index) => (

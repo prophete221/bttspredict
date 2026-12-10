@@ -6,14 +6,16 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
 const FR_URL = `${SITE_URL}/${SLUG}`
 const EN_URL = `${SITE_URL}/en/${SLUG}`
 const AR_URL = `${SITE_URL}/ar/${SLUG}`
-const TITLE_EN = 'Linebet promo code VISION221 for Senegal: check availability'
-const TITLE_AR = 'رمز Linebet الترويجي VISION221 للسنغال: تحقق من التوفر'
+const TITLE_EN = promoSeoTitle('linebet', 'en', 'senegal')
+const TITLE_AR = promoSeoTitle('linebet', 'ar', 'senegal')
 
 export const dynamicParams = false
 
@@ -26,9 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
-  const description = isEnglish
-    ? 'Linebet partner code VISION221 for Senegal: check service access, code acceptance and account terms. 18+.'
-    : 'رمز Linebet الشريك VISION221 للسنغال: تحقق من الوصول إلى الخدمة وقبول الرمز وشروط الحساب. +18.'
+  const description = isEnglish ? promoSeoDescription('linebet', 'en', 'senegal') : promoSeoDescription('linebet', 'ar', 'senegal')
   return {
     title,
     description,
@@ -69,6 +69,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    dateModified: PROMO_REVIEW_DATE,
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',

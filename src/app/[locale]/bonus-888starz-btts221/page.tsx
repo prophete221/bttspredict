@@ -6,6 +6,8 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz-btts221'
@@ -24,10 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') notFound()
-  const title = isEnglish ? '888Starz code tutorial: how to enter btts221' : 'دليل 888Starz: كيفية إدخال الرمز btts221'
-  const description = isEnglish
-    ? 'Step-by-step guide to entering 888Starz partner code btts221 and checking acceptance and account terms. 18+.'
-    : 'دليل خطوة بخطوة لإدخال رمز 888Starz btts221 والتحقق من قبوله وشروط الحساب. +18.'
+  const title = isEnglish ? promoSeoTitle('888starz', 'en', 'tutorial') : promoSeoTitle('888starz', 'ar', 'tutorial')
+  const description = isEnglish ? promoSeoDescription('888starz', 'en', 'tutorial') : promoSeoDescription('888starz', 'ar', 'tutorial')
   return {
     title,
     description,
@@ -51,10 +51,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 function localizedStructuredData(lang: LocalizedLang) {
   const pageUrl = lang === 'en' ? EN_URL : AR_URL
-  const title = lang === 'en' ? '888Starz code tutorial: how to enter btts221' : 'دليل 888Starz: كيفية إدخال الرمز btts221'
-  const description = lang === 'en'
-    ? 'Learn where to enter 888Starz code btts221, how to check whether it is applied and which terms to review before registering or depositing. 18+.'
-    : 'تعرف على مكان إدخال الرمز 888Starz btts221 وكيفية التحقق من تطبيق العرض. تحقق من الأهلية والشروط لدى 888Starz. للبالغين 18+.'
+  const title = lang === 'en' ? promoSeoTitle('888starz', 'en', 'tutorial') : promoSeoTitle('888starz', 'ar', 'tutorial')
+  const description = lang === 'en' ? promoSeoDescription('888starz', 'en', 'tutorial') : promoSeoDescription('888starz', 'ar', 'tutorial')
   const faq = buildPromoFaqJsonLd('888starz', lang)
   return [
     {
@@ -66,6 +64,7 @@ function localizedStructuredData(lang: LocalizedLang) {
       author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
       publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+      dateModified: PROMO_REVIEW_DATE,
     },
     {
       '@context': 'https://schema.org',

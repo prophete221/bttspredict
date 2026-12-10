@@ -4,6 +4,7 @@ import { AFFILIATE } from '@/lib/constants'
 import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
+import { promoSeoH1 } from '@/lib/promo-seo'
 
 const CODE = 'vipbtts'
 
@@ -20,7 +21,7 @@ export default function XbetClient() {
         signupUrl={AFFILIATE.oneXbet}
         downloadUrl={AFFILIATE.oneXbetDownload}
         lang="fr"
-        title="Code promo 1xBet vipbtts : où le saisir et le vérifier"
+        title={promoSeoH1('1xbet', 'fr')}
         badge="CODE PARTENAIRE 1XBET"
         intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde."
         offerHeadline="Avantages partenaires confirmés"

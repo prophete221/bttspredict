@@ -6,14 +6,16 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz'
 const FR_URL = `${SITE_URL}/${SLUG}`
 const EN_URL = `${SITE_URL}/en/${SLUG}`
 const AR_URL = `${SITE_URL}/ar/${SLUG}`
-const TITLE_EN = '888Starz promo code btts221: where to enter and check it'
-const TITLE_AR = 'رمز 888Starz الترويجي btts221: مكان إدخاله والتحقق منه'
+const TITLE_EN = promoSeoTitle('888starz', 'en')
+const TITLE_AR = promoSeoTitle('888starz', 'ar')
 
 export const dynamicParams = false
 
@@ -26,9 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
-  const description = isEnglish
-    ? '888Starz partner code btts221: check acceptance and the terms shown for your country and account. 18+.'
-    : 'رمز 888Starz الشريك btts221: تحقق من قبوله والشروط المعروضة لبلدك وحسابك. +18.'
+  const description = isEnglish ? promoSeoDescription('888starz', 'en') : promoSeoDescription('888starz', 'ar')
   return {
     title,
     description,
@@ -64,6 +64,7 @@ export default async function Localized888StarzPage({ params }: { params: Promis
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    dateModified: PROMO_REVIEW_DATE,
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',

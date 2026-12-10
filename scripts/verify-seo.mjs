@@ -36,6 +36,14 @@ function extractDescription(html) {
   return html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]?.trim() ?? null
 }
 
+function extractCanonical(html) {
+  return html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i)?.[1]?.trim() ?? null
+}
+
+// Next.js exports the same logical 404 page twice (404.html and _not-found.html):
+// same URL never indexed, not a real duplicate.
+const SAME_LOGICAL_PAGE_FILES = new Set(['404.html', '_not-found.html'])
+
 function main() {
   try {
     const files = listHtmlFiles(OUT_DIR)
@@ -46,7 +54,10 @@ function main() {
 
     const missingTitles = []
     let descriptions = 0
-    const titleCounts = new Map()
+    // relPath -> { title, canonical } ; only indexable, real pages participate
+    // in duplicate detection (canonical-consolidated aliases are reported,
+    // never warned about).
+    const pageMeta = new Map()
 
     for (const file of files) {
       const html = readFileSync(file, 'utf8')
@@ -55,9 +66,14 @@ function main() {
       const description = extractDescription(html)
 
       if (!title) missingTitles.push(relPath)
-      else titleCounts.set(title, (titleCounts.get(title) ?? 0) + 1)
+      else pageMeta.set(relPath, { title, canonical: extractCanonical(html) })
 
       if (description) descriptions += 1
+    }
+
+    const titleCounts = new Map()
+    for (const { title } of pageMeta.values()) {
+      titleCounts.set(title, (titleCounts.get(title) ?? 0) + 1)
     }
 
     console.log(`🔎 Audit metadata : ${files.length} pages HTML analysées.`)
@@ -71,9 +87,32 @@ function main() {
       process.exit(1)
     }
 
-    const duplicates = [...titleCounts.entries()].filter(([, count]) => count > 1)
-    if (duplicates.length > 0) {
-      console.warn(`⚠️ ${duplicates.length} title(s) identique(s) détecté(s) : à examiner manuellement.`)
+    // Duplicates are only real when pages sharing a title do NOT consolidate
+    // on one canonical URL. Aliases (same canonical) and the 404 twins are
+    // intentional; self-canonical pages with the same title compete on Google.
+    const realDuplicates = []
+    const aliases = []
+    for (const [title, count] of titleCounts.entries()) {
+      if (count <= 1) continue
+      const sharers = [...pageMeta.entries()].filter(([, meta]) => meta.title === title)
+      const relevant = sharers.filter(([path]) => !SAME_LOGICAL_PAGE_FILES.has(path))
+      if (relevant.length <= 1) {
+        aliases.push({ title, files: sharers.map(([path]) => path) })
+        continue
+      }
+      const canonicals = new Set(relevant.map(([, meta]) => meta.canonical ?? path))
+      if (canonicals.size <= 1) {
+        aliases.push({ title, files: relevant.map(([path]) => path) })
+      } else {
+        realDuplicates.push({ title, files: relevant.map(([path]) => path) })
+      }
+    }
+    for (const alias of aliases) {
+      console.log(`   Alias consolidés (même canonical, volontaire) : ${alias.files.join(', ')}`)
+    }
+    if (realDuplicates.length > 0) {
+      console.warn(`⚠️ ${realDuplicates.length} title(s) réellement dupliqué(s) entre URL canoniques distinctes :`)
+      for (const dup of realDuplicates) console.warn(`   - "${dup.title}" : ${dup.files.join(', ')}`)
     }
     console.log('✅ Audit metadata terminé.')
   } catch (error) {

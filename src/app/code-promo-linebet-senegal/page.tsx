@@ -4,12 +4,14 @@ import LinebetClient from './LinebetClient'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Linebet Sénégal VISION221 : vérifier son acceptation'
-const DESCRIPTION = 'Code partenaire Linebet VISION221 au Sénégal : vérifiez l’accès au service, l’acceptation du code et les conditions applicables à votre compte. 18+.'
+const TITLE = promoSeoTitle('linebet', 'fr', 'senegal')
+const DESCRIPTION = promoSeoDescription('linebet', 'fr', 'senegal')
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
@@ -41,6 +43,7 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    dateModified: PROMO_REVIEW_DATE,
   }
 }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { promoSeoH1 } from '../src/lib/promo-seo'
 
 const ROOT = resolve(__dirname, '..')
 const OUT = resolve(ROOT, 'out')
@@ -90,15 +91,21 @@ describe('Promo page integrity', () => {
     expect(status).toContain('<bdi dir="ltr">')
   })
 
-  it('does not publish a generated date as proof of editorial verification', () => {
+  it('publishes only the honest build date as freshness signal, never as offer verification', () => {
     for (const file of ROUTE_FILES) {
       const source = readFileSync(resolve(ROOT, file), 'utf8')
       expect(source).not.toContain('getDakarDateString')
-      expect(source).not.toContain('dateModified')
+      // JSON-LD dateModified must come from the single generated build-date module.
+      if (source.includes('dateModified')) {
+        expect(source).toContain("from '@/lib/promo-build-date.generated'")
+      }
     }
     const value = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoValueContent.tsx'), 'utf8')
     expect(value).not.toContain('Page generated on')
     expect(value).not.toContain('تاريخ إنشاء الصفحة')
+    expect(value).not.toMatch(/offer verified|offre vérifiée|تم التحقق من العرض/)
+    const generated = readFileSync(resolve(ROOT, 'src/lib/promo-build-date.generated.ts'), 'utf8')
+    expect(generated).toMatch(/not a claim that an operator offer was verified/)
   })
 
   it('does not append the duplicated generic verification section to promo routes', () => {
@@ -109,7 +116,11 @@ describe('Promo page integrity', () => {
 
   it('keeps the Senegal Linebet page market-specific with the confirmed worldwide benefits', () => {
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/LinebetClient.tsx'), 'utf8')
-    expect(client).toContain('Code promo Linebet Sénégal')
+    // Le H1 visible provient du module SEO transactionnel, variante Sénégal.
+    expect(client).toContain("promoSeoH1('linebet', 'fr', 'senegal')")
+    const h1 = promoSeoH1('linebet', 'fr', 'senegal')
+    expect(h1).toContain('Code promo Linebet Sénégal')
+    expect(h1).toContain('VISION221')
     expect(client).toContain('SÉNÉGAL')
     expect(client).toMatch(/les recherches liées au Sénégal/)
     expect(client).toMatch(/bonus de 300 %/)
@@ -146,9 +157,13 @@ describe('distinction des intentions SEO 888Starz', () => {
     const main = readFileSync(resolve(ROOT, 'src/app/bonus-888starz/page.tsx'), 'utf8')
     const tutorial = readFileSync(resolve(ROOT, 'src/app/bonus-888starz-btts221/page.tsx'), 'utf8')
     const localized = readFileSync(resolve(ROOT, 'src/app/[locale]/bonus-888starz-btts221/page.tsx'), 'utf8')
+    // La page principale garde l'intention transactionnelle ; la variante btts221
+    // est un tutoriel (variante « tutorial » du module promo-seo).
+    expect(main).toContain("promoSeoTitle('888starz'")
+    expect(main).not.toContain("'tutorial'")
     expect(main).toContain('Code promo 888Starz btts221')
-    expect(tutorial).toContain('Tutoriel 888Starz : comment saisir le code btts221')
-    expect(localized).toContain('888Starz code tutorial: how to enter btts221')
+    expect(tutorial).toContain("promoSeoTitle('888starz', 'fr', 'tutorial')")
+    expect(localized).toContain("promoSeoTitle('888starz', 'en', 'tutorial')")
     expect(tutorial).toContain('const PAGE_URL = `\u0024{SITE_URL}/\u0024{SLUG}`')
     expect(localized).toContain('const SLUG = \'bonus-888starz-btts221\'')
   })

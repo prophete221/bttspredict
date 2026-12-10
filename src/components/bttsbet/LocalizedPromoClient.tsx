@@ -5,6 +5,7 @@ import { useLanguage } from './LanguageSwitcher'
 import Navbar from './Navbar'
 import PromoLandingShell from './PromoLandingShell'
 import { getPromoFaq, type PromoBookmakerId } from '@/lib/promo-faq'
+import { promoSeoH1 } from '@/lib/promo-seo'
 import Star888PromoClient from './Star888PromoClient'
 
 type BookmakerId = PromoBookmakerId
@@ -42,7 +43,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
   '1xbet': {
     fr: {
       badge: 'CODE PARTENAIRE 1XBET',
-      title: 'Code promo 1xBet vipbtts : où le saisir et le vérifier',
+      title: promoSeoH1('1xbet', 'fr'),
       intro: 'BTTSPredict présente vipbtts comme code partenaire 1xBet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde.',
       status: 'Avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde.',
       steps: [
@@ -53,7 +54,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     },
     en: {
       badge: '1XBET PARTNER CODE',
-      title: '1xBet promo code vipbtts: where to enter and check it',
+      title: promoSeoH1('1xbet', 'en'),
       intro: 'BTTSPredict displays vipbtts as a 1xBet partner code. The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.',
       status: 'Confirmed partner benefits: 300% bonus, cashback, weekly bonuses, free spins every week. Code usable in every country worldwide.',
       steps: [
@@ -64,7 +65,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     },
     ar: {
       badge: 'رمز شريك 1XBET',
-      title: 'رمز 1xBet الترويجي vipbtts: مكان إدخاله والتحقق منه',
+      title: promoSeoH1('1xbet', 'ar'),
       intro: 'تعرض BTTSPredict الرمز vipbtts كرمز شريك لـ 1xBet. تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مع رمز يصلح للاستخدام في جميع دول العالم.',
       status: 'المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. رمز يصلح للاستخدام في جميع دول العالم.',
       steps: [
@@ -77,7 +78,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
   linebet: {
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
-      title: 'Code promo Linebet VISION221 : où le saisir et le vérifier',
+      title: promoSeoH1('linebet', 'fr'),
       intro: 'BTTSPredict présente VISION221 comme code partenaire Linebet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde.',
       status: 'Avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde.',
       steps: [
@@ -88,7 +89,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     },
     en: {
       badge: 'LINEBET PARTNER CODE',
-      title: 'Linebet promo code VISION221: where to enter and check it',
+      title: promoSeoH1('linebet', 'en'),
       intro: 'BTTSPredict displays VISION221 as a Linebet partner code. The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.',
       status: 'Confirmed partner benefits: 300% bonus, cashback, weekly bonuses, free spins every week. Code usable in every country worldwide.',
       steps: [
@@ -99,7 +100,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     },
     ar: {
       badge: 'رمز شريك LINEBET',
-      title: 'رمز Linebet الترويجي VISION221: مكان إدخاله والتحقق منه',
+      title: promoSeoH1('linebet', 'ar'),
       intro: 'تعرض BTTSPredict الرمز VISION221 كرمز شريك لـ Linebet. تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مع رمز يصلح للاستخدام في جميع دول العالم.',
       status: 'المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. رمز يصلح للاستخدام في جميع دول العالم.',
       steps: [
@@ -112,7 +113,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
   melbet: {
     fr: {
       badge: 'CODE PARTENAIRE MELBET',
-      title: 'Code promo Melbet Bttswin : comment le vérifier',
+      title: promoSeoH1('melbet', 'fr'),
       intro: 'BTTSPredict présente Bttswin comme code partenaire Melbet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde.',
       status: 'Avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde.',
       steps: [
@@ -123,7 +124,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     },
     en: {
       badge: 'MELBET PARTNER CODE',
-      title: 'Melbet promo code Bttswin: how to check it',
+      title: promoSeoH1('melbet', 'en'),
       intro: 'BTTSPredict displays Bttswin as a Melbet partner code. The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.',
       status: 'Confirmed partner benefits: 300% bonus, cashback, weekly bonuses, free spins every week. Code usable in every country worldwide.',
       steps: [
@@ -134,7 +135,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     },
     ar: {
       badge: 'رمز شريك MELBET',
-      title: 'رمز Melbet الترويجي Bttswin: كيفية التحقق منه',
+      title: promoSeoH1('melbet', 'ar'),
       intro: 'تعرض BTTSPredict الرمز Bttswin كرمز شريك لـ Melbet. تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مع رمز يصلح للاستخدام في جميع دول العالم.',
       status: 'المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. رمز يصلح للاستخدام في جميع دول العالم.',
       steps: [

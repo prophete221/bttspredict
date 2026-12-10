@@ -3,6 +3,7 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
+import { promoUpdatedLabel } from '@/lib/promo-seo'
 import PromoCodeFeedback from './PromoCodeFeedback'
 import styles from './PromoPageRedesign.module.css'
 
@@ -96,7 +97,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
               <span className="bp-promo__badge"><i />{p.badge}</span>
               <div className="bp-promo__logo"><img src={p.logo} alt={`${p.brand} logo`} width={p.logoW ?? 200} height={p.logoH ?? 56} /></div>
             </div>
-            <p className="bp-promo__overline">BTTSPredict <span>·</span> {p.brand}</p>
+            <p className="bp-promo__overline">BTTSPredict <span>·</span> {p.brand} <span aria-hidden="true">·</span> <span className="bp-promo__updated">{promoUpdatedLabel(p.lang)}</span></p>
             <h1 id="promo-page-title">{renderTitleWithCode(p.title, p.code)}</h1>
             <p className="bp-promo__intro">{p.intro}</p>
           </header>

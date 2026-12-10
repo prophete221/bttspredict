@@ -4,11 +4,13 @@ import LinebetClient from './LinebetClient'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
+import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/code-promo-linebet`
-const TITLE = 'Code promo Linebet VISION221 : où le saisir et le vérifier'
-const DESCRIPTION = 'Code partenaire Linebet VISION221 : vérifiez son acceptation et les conditions affichées pour votre pays et votre compte. 18+.'
+const TITLE = promoSeoTitle('linebet', 'fr')
+const DESCRIPTION = promoSeoDescription('linebet', 'fr')
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -37,6 +39,7 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    dateModified: PROMO_REVIEW_DATE,
   }
 }
 
