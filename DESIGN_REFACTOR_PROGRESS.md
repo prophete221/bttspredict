@@ -1273,3 +1273,51 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 4. Effectuer un contrôle de diff SEO avant/après sur les cinq pages protégées, puis build, tests et nouvelle campagne visuelle.
 5. Poursuivre ensuite l'audit des autres familles de pages selon la priorité de trafic et de conversion.
 6. PR #181 reste en brouillon. Aucun merge, aucune modification de `main`, aucun déploiement de production sans autorisation explicite.
+
+---
+
+## 29. Session du 10 décembre 2026 — avantages confirmés appliqués, audit visuel rendu vert et validation SEO
+
+### Reprise et vérifications
+- Roadmap relue intégralement depuis `refonte/promo-direction-artistique-2026-12-10` ; point de reprise respecté (dernier commit applicatif `c0092b6`, dernier commit documentaire `46e2b6d`).
+- PR #181 vérifiée par API : ouverte, brouillon, head `46e2b6d`, 64 fichiers, aucune fusion. `main` non modifiée.
+- Run visuel `48628091827` (run #66, SHA `c0092b6`) : statut « failure » **uniquement** à cause des `net::ERR_ABORTED` internes ; artefact `bttspredict-complete-visual-audit` (249 Mo, 622 fichiers) téléchargé et examiné.
+- Analyse du manifest du run #66 : 186 routes, 558 captures, **0 débordement horizontal, 0 erreur console, 0 réponse HTTP ≥ 400, 0 erreur de langue/RTL** ; les 445 « failures » du run ne contenaient que 1294 requêtes `net::ERR_ABORTED` (1260 fetch + 34 script), toutes des annulations de navigation/préfetch.
+
+### Correction du défaut mobile 888Starz — vérifiée visuellement
+- Captures pleine résolution du run #66 ouvertes (`bonus-888starz-mobile-full.png`, `bonus-888starz-btts221-mobile-full.png`, variantes EN/AR) : le H1 « Code promo 888Starz btts221 » est bien le premier élément éditorial du hero mobile, suivi du bloc code/CTA (correctif `order-1`/`order-2` confirmé).
+- La distinction SEO code partenaire vs tutoriel est visible (title tutoriel distinct, encart de renvoi au-dessus du hero sur la variante btts221).
+
+### Avantages partenaires confirmés par le propriétaire — appliqués uniformément
+- Nouvelle règle appliquée dans tout le site : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine, codes utilisables dans tous les pays du monde — présentés comme affirmations commerciales confirmées, en FR, EN et AR.
+- Fichiers réécrits : `promo-faq.ts` (FAQ 4 bookmakers × 3 langues), `PromoValueContent.tsx` (panneau « Avantages partenaires confirmés » + bloc portée mondiale), `LocalizedPromoClient.tsx` (1xBet, Linebet, Melbet), `Star888PromoClient.tsx` (888Starz), clients FR dédiés (`XbetClient`, `LinebetClient` international et Sénégal, `MelbetClient`), hubs `codes-promo` (FR) et `promo-codes` (EN) avec FAQ visibles et JSON-LD alignés, `LinebetInternationalGuide.tsx`, `PromoVerificationGuide.tsx`, sous-titre 888Starz de `PromoCodeSection.tsx`.
+- Les 4 codes exacts et la casse restent verrouillés : `VISION221`, `vipbtts`, `Bttswin`, `btts221`. Aucun montant ni condition supplémentaire inventé.
+- Tests mis à jour pour exiger les avantages confirmés et re-interdire les formulations de doute (« non confirmé », « disponibilité selon le pays ») : `promo-value-content`, `star888-promo-faq`, `promo-seo-titles`, `promo-verification-guide`, `promo-hubs-and-doublons`, `promo-hub-professional-design`.
+- `i18n.ts` (contenant déjà « Offres partenaires confirmées : 300 % worldwide ») n'a pas été modifié ; aucune régression sur les gels.
+
+### Audit visuel rendu vert avec preuve (script corrigé)
+- `scripts/visual-audit-all-pages.mjs` : les `net::ERR_ABORTED` sur ressources same-origin (fetch/script/stylesheet/other) sont re-vérifiés par GET HTTP direct après capture ; s'ils répondent 2xx, ils sont démontrés comme aborts de navigation (préfetch annulé à la fermeture du contexte) et comptés séparément (`benignAborts`, visibles dans le manifest).
+- Toute autre erreur reste un échec réel : autre code Chromium, URL hors origine, URL re-vérifiée non 2xx, HTTP ≥ 400, erreurs console, overflow, lang/dir.
+- Audit local complet après corrections : **186 routes, 558 captures, 0 échec, 1264 aborts bénins vérifiés** (chaque URL a répondu 2xx).
+
+### Refonte visuelle — progression
+- Sélection « Non » affirmée sur toutes les cartes de pronostics (`art-2026.css`, `refonte-2026.css`) : pastille neutre bordée au lieu d'un texte grisé qui ressemblait à un état désactivé ; « Oui » conserve sa pastille accent/lavande. Information jamais portée par la couleur seule.
+- Inspection pleine résolution (artefact run #66 + build local) des familles : accueil FR/EN, pages du jour BTTS/Over 2.5/combine, fiches match (mobile + desktop), compétitions (index + détail), résultats vérifiés, historique, statistiques, VIP (mobile + desktop), pages légales, hubs et pages promo — rendu cohérent avec la direction artistique noir/graphite, bleu glacier et lavande, navigation mobile inférieure sans recouvrement.
+- Les cinq pages SEO protégées : aucune modification de fichier au-delà du CSS partagé ; `git diff 46e2b6d..HEAD` confirme 0 ligne modifiée dans les 8 fichiers `page.tsx` concernés.
+
+### Validation SEO et promotionnelle (script dédié, build local)
+- 19 routes promo + 5 pages protégées contrôlées : title/description/canonical présents et uniques, hreflang AR présents, JSON-LD présents, codes exacts par page, liens affiliés (domaines de tracking `lb-aff.com`, `reffpa.com`, `refpa3665.com`, `888ghta.com`) tous en `rel="sponsored nofollow noopener"`, liens « règles officielles » en `rel="noopener noreferrer"` (informationnels, non affiliés).
+- Aucune formulation contradictoire dans le HTML exporté ; avantages (300 %, cashback, free spins, portée mondiale) présents sur les 19 routes promo dans les trois langues.
+- Titles/canonicals des cinq pages protégées identiques à `tests/fixtures/seo-protected-baseline.json` (contrôle exécuté sur `out/`).
+- `npm test` : 938/938 ; Python : 49/49 ; `npm run lint` : 0 erreur ; `npx tsc --noEmit` : succès ; `npm run build` : exit 0 (187 fichiers HTML, 0 JSON-LD invalide, 0 image sans alt).
+
+### Commits de la session
+- `6efef3f` feat(promos): avantages confirmés par le propriétaire (300 %, cashback, bonus hebdo, free spins) dans tous les pays
+- `95d8c8c` feat(audit+design): classement preuves des aborts ERR_ABORTED et sélection « Non » affirmée
+- `15bed4d` chore: retire allowScripts local ajouté par l'environnement d'exécution
+
+### Restant
+1. Pousser la branche et attendre les workflows CI (visuel + build PR) jusqu'au résultat final ; vérifier que deploy reste ignoré.
+2. Récupérer l'artefact CI et contrôler les captures des pages promo et des pages protégées.
+3. Constituer l'archive avant/après (run #66 avant, run post-corrrections après) avec inventaire des routes et contrôle d'intégrité.
+- PR #181 reste en brouillon. Aucun merge, aucune modification de `main`, aucun déploiement de production sans autorisation explicite.
