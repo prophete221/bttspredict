@@ -139,7 +139,7 @@ export default function PromoCodesHubPage() {
       <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Page checked on {today}</p>
+        <p className={styles.eyebrow}>Page updated on {today} — check the operator’s current terms</p>
         <h1 className={styles.title}>Bookmaker promo codes 2026: the 4 codes tracked by BTTSPredict</h1>
         <p className={styles.intro}>
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
