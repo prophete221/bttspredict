@@ -5,6 +5,8 @@ import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
 
+const CODE = 'vipbtts'
+
 export default function XbetClient() {
   return (
     <div className={`${styles.glassPage} ${styles.oneXbet}`}>
