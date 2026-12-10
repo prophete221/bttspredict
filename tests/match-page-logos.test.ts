@@ -11,6 +11,11 @@ const brokenNantesLogos = {
   awayLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/131297.png',
 }
 
+const brokenParisMarseilleLogos = {
+  homeLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/21640.png',
+  awayLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/131298.png',
+}
+
 describe('logos des pages Match ciblées', () => {
   it('remplace les deux anciennes URLs ESPN de Brondby–Rosenborg par les URL déjà validées', () => {
     expect(resolveMatchPageLogos('brondby-vs-rosenborg-2026-11-11', brokenBrondbyLogos)).toEqual({
@@ -23,6 +28,14 @@ describe('logos des pages Match ciblées', () => {
     expect(resolveMatchPageLogos('nantes-vs-lens-2026-11-13', brokenNantesLogos)).toEqual({
       homeLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/165.png',
       awayLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/175.png',
+    })
+  })
+
+
+  it('corrige le logo Marseille cassé sur la fiche Paris FC–Marseille en FR et EN', () => {
+    expect(resolveMatchPageLogos('paris-fc-vs-marseille-2026-12-11', brokenParisMarseilleLogos)).toEqual({
+      homeLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/21640.png',
+      awayLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/176.png',
     })
   })
 
