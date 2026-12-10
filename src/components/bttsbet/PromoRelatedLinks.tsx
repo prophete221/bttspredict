@@ -69,12 +69,10 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
   if (bookmaker === 'linebet') {
     return lang === 'fr'
       ? [
-          { href: '/code-promo-linebet-senegal', label: 'Offre Linebet Sénégal : code VISION221 et bonus annoncé 300 % (décembre 2026)' },
           { href: '/en/code-promo-linebet', label: 'Linebet promo code VISION221 — English guide' },
           { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
-          { href: '/en/code-promo-linebet-senegal', label: 'Linebet promo code Senegal VISION221 — December 2026 offer' },
           { href: '/code-promo-linebet', label: 'Guide Linebet en français (offre internationale)' },
           { href: HUB_EN, label: 'All partner promo codes' },
         ]
