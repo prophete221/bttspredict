@@ -166,3 +166,72 @@ Ces constats sont des observations ponctuelles de SERP. Les résultats peuvent v
 Le premier diagnostic pointe d'abord vers un problème de classement : les pages apparaissent en moyenne vers la deuxième ou troisième page, ce qui suffit à expliquer une grande partie des impressions sans clic. Le snippet et l'offre présentée peuvent ensuite aggraver le problème, surtout face à des concurrents qui affichent immédiatement un code, un bonus, un pays, une date de vérification et des détails concrets.
 
 La prochaine étape doit être de récupérer et vérifier l'export GSC brut le plus récent, puis d'associer chaque requête aux pages exactes, pays, appareils et positions. Ensuite, faire une comparaison SERP requête par requête et une inspection visuelle réelle des captures mobile. Aucun texte, code, lien affilié, URL, métadonnée ou page BTTSPredict n'a été modifié pendant cette session.
+
+
+---
+
+## 10. Addendum du 10 décembre 2026 — extraction directe Search Console
+
+### Source et méthode
+- Source : connexion Google Search Console de la propriété `sc-domain:bttspredict.com`, via le connecteur Windsor.ai déjà connecté.
+- Fenêtre : `last_28d` au moment de l'extraction du 10 décembre 2026.
+- Dimensions croisées demandées : requête, page, pays et appareil ; métriques : clics, impressions, CTR et position moyenne.
+- L'extraction détaillée a retourné 350 lignes au total pour les URL promotionnelles filtrées. Les ventilations requêtes/pays/appareils peuvent être incomplètes par rapport aux agrégats page : les lignes détaillées exposées par le connecteur ne totalisent pas toujours l'ensemble des impressions de l'agrégat URL. Les agrégats URL ci-dessous sont donc la référence pour les totaux ; les tableaux de requêtes sont des lignes effectivement retournées, pas une population exhaustive garantie.
+
+### Agrégats par URL
+| URL | Clics | Impressions | CTR calculé/retourné | Position moyenne |
+|---|---:|---:|---:|---:|
+| `/ar/code-promo-melbet` | 4 | 2 855 | 0,14 % | 25,68 |
+| `/code-promo-linebet-senegal` | 0 | 386 | 0 % | 26,01 |
+| `/bonus-888starz` | 0 | 297 | 0 % | 22,62 |
+| `/en/code-promo-1xbet` | 0 | 203 | 0 % | 26,41 |
+
+Les URL secondaires (variantes EN/FR de Linebet, MelBet, 1xBet et 888Starz) ont chacune entre 1 et 4 impressions, sauf `/en/bonus-888starz` (2 impressions). Elles ne changent pas le diagnostic principal.
+
+### Matrice requêtes / pays / appareils — lignes détaillées retournées
+Les totaux ci-dessous sont les sommes des lignes détaillées filtrées par URL ; ils peuvent être inférieurs à l'agrégat URL ci-dessus.
+
+**Linebet — `/code-promo-linebet-senegal`**
+- Lignes détaillées : 38 ; 363 impressions, 0 clic.
+- Requête dominante : `code promo linebet` — 280 impressions, position moyenne pondérée 25,2 ; puis `linebet code promo` — 47 impressions, position 28,9.
+- Sénégal : 287 impressions ; Maroc 21 ; Burkina Faso 10 ; Tunisie 10.
+- Appareils : mobile 347 impressions ; ordinateur 16.
+- Signal : la requête exacte est très majoritairement mobile et sénégalaise, mais reste autour de la position 25 et ne génère aucun clic.
+
+**1xBet — `/en/code-promo-1xbet`**
+- Lignes détaillées : 139 ; 195 impressions, 0 clic.
+- Requêtes dominantes : `1xbet promo code` — 46 impressions, position 15,8 ; `promo code for 1xbet` — 16 impressions, position 19,9 ; `promo code 1xbet` — 9 impressions, position 35,6.
+- Les principaux pays observés dans ces lignes sont Cambodge 44, Sri Lanka 19, Myanmar 16, Zambie 11, Bangladesh 10. Le Sénégal n'apparaît pas parmi les principaux pays.
+- Appareils : mobile 147 ; ordinateur 33 ; tablette 15 impressions.
+- Signal : l'URL EN reçoit une longue traîne internationale et des variantes de requêtes « free bet/free promo code » dont plusieurs positions sont très faibles. Il faut éviter de supposer que la cible réelle est le Sénégal uniquement.
+
+**MelBet AR — `/ar/code-promo-melbet`**
+- Lignes détaillées : 170 ; 2 838 impressions et 2 clics visibles dans ces lignes, contre 2 855 impressions et 4 clics dans l'agrégat URL.
+- Requêtes dominantes : `برومو كود melbet` — 581 impressions, position pondérée 27,8 ; `برومو كود melbet رهان مجاني` — 356 impressions, position 26,1 ; `برومو كود ميلبيت` — 354 impressions, position 28,1 ; `رمز ترويجي melbet` — 254 impressions, position 20,6 ; `الرمز الترويجي melbet` — 252 impressions, position 20,0.
+- Principaux pays : Maroc 834 impressions ; Égypte 801 ; Algérie 354 ; Jordanie 146 ; Bahreïn 137 ; Yémen 123 ; Syrie 114 ; Tunisie 100.
+- Appareils : mobile 1 741 ; ordinateur 1 003 ; tablette 94 impressions.
+- Signal : la page arabe touche un marché MENA/arabophone plus large, pas seulement le Sénégal. La requête générique principale reste autour de la position 28 ; certaines variantes sont autour de 20–23.
+
+**888Starz — `/bonus-888starz`**
+- Lignes détaillées : 108 ; 275 impressions, 0 clic.
+- Requête dominante : `code promo 888starz` — 173 impressions, position 20,7 ; `888starz vérifier coupon` — 16 impressions, position 35,9 ; `888starz code promo` — 14 impressions, position 23,4 ; `برومو كود 888starz` — 14 impressions, position 21,2.
+- Principaux pays : Côte d'Ivoire 60 impressions ; France 41 ; Sénégal 40 ; Maroc 25 ; Royaume-Uni 18 ; Bénin 11 ; Cameroun 11 ; Burundi 10.
+- Appareils : mobile 182 ; ordinateur 88 ; tablette 5 impressions.
+- Signal : la page a une demande francophone ouest-africaine significative, mais la requête principale est positionnée autour de 21 et ne génère aucun clic.
+
+### Conclusions opérationnelles
+1. **Priorité Linebet :** renforcer la pertinence et la compétitivité sur la requête exacte « code promo linebet » au Sénégal. Le problème observé est d'abord la position (25,2), pas une absence de demande.
+2. **Priorité 888Starz :** étudier le ciblage Côte d'Ivoire / Sénégal / France et l'intention de vérification de coupon ; la page a 173 impressions sur la requête exacte à la position 20,7.
+3. **Priorité 1xBet :** clarifier la cible internationale réelle et séparer les requêtes principales « promo code » des longues traînes « free bet » ; le trafic observé est très dispersé géographiquement.
+4. **Priorité MelBet :** considérer la page comme une porte d'entrée arabe régionale (Maroc, Égypte, Algérie, etc.) et non comme une page Sénégal. La requête générique dominante est à la position 27,8.
+5. Le faible CTR est cohérent avec des positions moyennes 20–26. Une retouche isolée des titles/descriptions ne suffit pas à traiter le problème de classement.
+6. Les clics anonymisés / lignes non retournées expliquent l'écart entre les agrégats URL et les sommes détaillées ; ne pas réconcilier artificiellement ces chiffres.
+
+### Limites
+- La ventilation détaillée renvoyée par le connecteur n'est pas exhaustive par rapport aux agrégats URL : les impressions des lignes détaillées sont inférieures de 23 (Linebet), 8 (1xBet), 17 (MelBet) et 22 (888Starz) aux agrégats correspondants ; les clics MelBet visibles dans les lignes sont 2 contre 4 dans l'agrégat URL.
+- Le filtre de dates est le preset glissant `last_28d`, et non une période personnalisée strictement identique à l'export ZIP fourni auparavant. Ne pas mélanger leurs chiffres dans une même série temporelle.
+- Les moyennes de position calculées à partir des lignes sont pondérées par impressions et arrondies ; les valeurs d'agrégat page sont celles fournies directement par le connecteur.
+- Aucun contenu, code partenaire, lien affilié, URL, métadonnée, donnée ni composant du site n'a été modifié.
+
+### Prochaine action
+- Construire le plan d'optimisation éditoriale et SEO des quatre pages à partir de ces intentions et marchés, avec preuve/source pour chaque information d'offre et sans inventer de bonus ou de conditions. Soumettre les recommandations avant toute édition de contenu.
