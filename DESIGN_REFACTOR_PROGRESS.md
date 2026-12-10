@@ -726,3 +726,35 @@ Toute nouvelle session doit actualiser cet état après la lecture initiale, pui
 - Couverture visuelle exhaustive : en attente ; aucune page supplémentaire ne doit être déclarée inspectée avant examen des images.
 - Tests applicatifs : non exécutés dans cette extension ; le build statique est une étape du workflow visuel.
 - Autorisation merge/deploy : non.
+
+
+---
+
+## 17. Extension obligatoire de l'audit — revue éditoriale, confiance et hiérarchie des textes
+
+### Demande du propriétaire
+- L'audit exhaustif doit également examiner les textes visibles sur toutes les pages, et pas seulement leur apparence graphique.
+- Les captures pleine page doivent être lues visuellement pour repérer les formulations, les blocs éditoriaux, les répétitions et les problèmes de hiérarchie. Le manifeste/HTML de chaque route sert de contrôle complémentaire pour inventorier et comparer précisément les textes ; une capture seule ne suffit pas à détecter toutes les contradictions entre pages ou langues.
+
+### Grille de contrôle éditorial obligatoire
+Pour chaque route et chaque famille de pages, relever :
+1. **Textes hors sujet ou inutiles** : remplissage, commentaires internes, formulations génériques, paragraphes qui n'aident pas à comprendre les pronostics, les données, les offres ou l'action attendue.
+2. **Textes qui diminuent la confiance** : promesses absolues ou invérifiables, superlatifs non étayés, urgence artificielle, pression commerciale, formulations opaques, répétitions de slogans, demandes d'inscription/paiement prématurées, avertissements ambigus.
+3. **Contradictions et incohérences** : chiffres, statuts, dates, conditions, disponibilité, fonctionnalités, offres, codes promo, explications méthodologiques ou promesses divergentes entre composants, pages et langues. Vérifier les affirmations contre les données et règles réellement disponibles ; ne jamais inventer une correction factuelle.
+4. **Hiérarchie de l'information** : ordre titre/sous-titre/preuve/donnée/action, longueur et niveau des titres, densité des paragraphes, répétitions, éléments importants enfouis, CTA trop nombreux ou mal placés, informations secondaires trop dominantes.
+5. **Qualité linguistique et localisation** : français/anglais/arabe naturels, traductions cohérentes, terminologie stable, textes manquants ou restés dans une autre langue, direction RTL et ponctuation adaptées.
+6. **Lisibilité dans le rendu** : textes coupés, superposés, trop petits, contrastes insuffisants, contenus masqués par les bandeaux, libellés tronqués dans les cartes, tableaux et boutons.
+
+### Format de consignation dans la feuille de route
+- Pour chaque anomalie : route/famille, langue, viewport si pertinent, texte exact ou extrait court, catégorie, preuve (capture et/ou HTML), niveau de gravité, conséquence probable pour la compréhension ou la confiance, recommandation proposée.
+- Classer les constats en **bloquant**, **important**, **mineur** et **à vérifier**. Séparer les erreurs factuelles vérifiables des jugements éditoriaux.
+- Ajouter une synthèse des motifs récurrents et des contradictions transversales entre FR/EN/AR.
+- Ne pas réécrire ni supprimer les textes des cinq pages SEO protégées. Pour celles-ci, signaler les problèmes sans modifier le contenu protégé ; toute proposition de reformulation exige une autorisation explicite.
+- Ne pas modifier les textes des autres pages pendant l'audit. Présenter les constats et recommandations dans la roadmap, puis attendre validation avant toute intervention sur une page.
+- Préserver les expressions de marque « Plateforme N°1 Mondiale » et « BTTS & Over 2.5 Master » ; vérifier leur usage cohérent sans les banaliser ni les supprimer.
+
+### État / prochaine action
+- Cette grille s'ajoute à l'audit visuel exhaustif des 931 fichiers HTML décrit au §16.
+- À la récupération de l'artefact, examiner les planches et captures pleine page pour le rendu, puis croiser les textes avec le manifeste/HTML afin de détecter les incohérences qu'une capture isolée ne peut pas révéler.
+- Aucun constat éditorial exhaustif n'est encore déclaré : les captures exhaustives et leur inspection restent en attente.
+- Aucun texte n'a été modifié par cette extension. Aucun merge, aucun déploiement, aucune modification de `main` ou de la production.
