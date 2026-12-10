@@ -6,17 +6,10 @@ on:
       - visual/bttspredict-capture-tool-2026-12-10
     paths:
       - .github/workflows/visual-baseline.yml
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: bttspredict-visual-baseline
-  cancel-in-progress: true
 
 jobs:
   capture:
