@@ -470,20 +470,14 @@ summary:focus-visible {
   white-space: nowrap;
 }
 .pcv2__more {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--at-accent);
-  text-decoration: none;
-  padding: 8px 2px;             /* cible tactile ≥ 40px avec la marge (§9) */
-  margin: -6px 0;
-  border-radius: var(--at-r-sm);
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 12px; border: 1px solid var(--at-accent-line);
+  border-radius: var(--at-r-sm); background: var(--at-accent-soft);
+  color: var(--at-accent-bright); font-size: 12px; font-weight: 750; text-decoration: none;
 }
-.pcv2__more:hover { color: var(--at-accent-bright); text-decoration: underline; }
-.pcv2__more svg { width: 12px; height: 12px; }
+.pcv2__more:hover { color: var(--at-text-1); background: var(--at-accent-line); text-decoration: none; }
+.pcv2__more:focus-visible { outline: 2px solid var(--at-accent); outline-offset: 3px; }
+.pcv2__more svg { width: 14px; height: 14px; }
 
 /* ── Détail maîtrisé : l'analyse longue vit dans un panneau repliable (§5.4) ── */
 .pcv2__details {

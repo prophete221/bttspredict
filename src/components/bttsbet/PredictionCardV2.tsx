@@ -117,20 +117,20 @@ export default function PredictionCardV2({
     ? {
         main: 'Main pick', market: (m: 'BTTS' | 'O2.5') => (m === 'BTTS' ? 'BTTS — Both teams to score' : 'Over 2.5 goals'),
         est: 'estimated probability', odds: 'Odds', fixture: 'Fixture', upcoming: 'Upcoming', live: 'Live', finished: 'Finished',
-        analysis: 'Analysis & data', hide: 'Hide', open: 'Open analysis', noProb: 'No probability published for this pick',
+        analysis: 'Analysis & data', hide: 'Hide', open: 'Match details', noProb: 'No probability published for this pick',
         noOdds: 'No market odds available', source: 'Source', recent: 'recent matches',
       }
     : lang === 'ar'
       ? {
           main: 'التنبؤ الرئيسي', market: (m: 'BTTS' | 'O2.5') => (m === 'BTTS' ? 'كلا الفريقين يسجلان' : 'أكثر من 2.5 هدف'),
           est: 'احتمال تقديري', odds: 'الأودز', fixture: 'المباراة', upcoming: 'قادمة', live: 'مباشر', finished: 'انتهت',
-          analysis: 'التحليل والبيانات', hide: 'إخفاء', open: 'فتح التحليل', noProb: 'لا يوجد احتمال منشور لهذا التوقع',
+          analysis: 'التحليل والبيانات', hide: 'إخفاء', open: 'تفاصيل المباراة', noProb: 'لا يوجد احتمال منشور لهذا التوقع',
           noOdds: 'لا توجد أودز متاحة', source: 'المصدر', recent: 'مباريات حديثة',
         }
       : {
           main: 'Pronostic principal', market: (m: 'BTTS' | 'O2.5') => (m === 'BTTS' ? 'BTTS — Les deux équipes marquent' : 'Over 2.5 buts'),
           est: 'probabilité estimée', odds: 'Cotes', fixture: 'Affiche', upcoming: 'À venir', live: 'En direct', finished: 'Terminé',
-          analysis: 'Analyse et données', hide: 'Masquer', open: 'Ouvrir l’analyse', noProb: 'Aucune probabilité publiée pour cette sélection',
+          analysis: 'Analyse et données', hide: 'Masquer', open: 'Fiche du match', noProb: 'Aucune probabilité publiée pour cette sélection',
           noOdds: 'Aucune cote de marché disponible', source: 'Source', recent: 'matchs récents',
         }
 
