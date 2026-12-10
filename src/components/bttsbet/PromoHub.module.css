@@ -210,3 +210,16 @@
   .cta { transition: none; }
   .cta:hover { transform: none; }
 }
+
+.skipLink {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skipLink:focus {
+  position: fixed; z-index: 9999; top: 12px; inset-inline-start: 12px;
+  width: auto; height: auto; overflow: visible; clip-path: none;
+  padding: 10px 14px; border: 1px solid var(--at-accent-line, rgba(101,185,232,.3));
+  border-radius: 9px; color: #0B1017; background: var(--at-accent, #65B9E8);
+  font-weight: 750; text-decoration: none;
+}
+.disclaimer { margin: 0; color: var(--at-text-3, #8493A6); font-size: .78rem; line-height: 1.7; }
