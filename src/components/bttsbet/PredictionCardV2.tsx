@@ -184,7 +184,7 @@ export default function PredictionCardV2({
     for (const side of ['home', 'away', 'total'] as const) {
       const pick = extendedMarkets?.[market]?.[side]
       if (pick && validProbability(pick.probability)) {
-        const team = side === 'home' ? home : side === 'away' ? away : (lang === 'en' ? 'Match total' : lang === 'ar' ? 'إجمالي المباراة' : 'Total match')
+        const team = side === 'home' ? home : side === 'away' ? away : (lang === 'en' ? 'Match total' : lang === 'ar' ? 'إجمالي المباراة' : 'Total du match')
         compactMarketRows.push({ key: `${market}-${side}`, icon, label: `${label} · ${team}`, selection: `${pick.selection} ${pick.line ?? ''}`.trim(), probability: pick.probability })
       }
     }
