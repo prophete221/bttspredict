@@ -29,16 +29,16 @@ export default function LinebetClient(_props: { reviewDate?: string } = {}) {
         signupUrl={AFFILIATE.linebet}
         downloadUrl={AFFILIATE.linebetDownload}
         lang="fr"
-        title="Code promo Linebet VISION221 : jusqu’à 300 % de bonus en décembre 2026"
+        title="Code promo Linebet Sénégal VISION221 : inscription et conditions"
         badge="CODE PROMO LINEBET · VISION221"
-        intro="Le code Linebet VISION221 est proposé à l’international, du Sénégal à la Côte d’Ivoire en passant par le Kenya et le Maroc. L’annonce associe au code un bonus de dépôt jusqu’à 300 %, du cashback et des bonus hebdomadaires : la fiche exacte (plafond en devise locale, rollover) s’affiche chez Linebet une fois le code reconnu sur le compte."
+        intro="Vous recherchez le code promo Linebet au Sénégal ? BTTSPredict présente VISION221 avec un bonus de dépôt annoncé jusqu’à 300 %, du cashback et des bonus hebdomadaires. Cette page conserve son ciblage Sénégal, mais ne présume ni de l’ouverture des inscriptions ni de l’éligibilité du code : vérifiez directement auprès de Linebet que le service est accessible depuis votre pays et que l’offre apparaît sur votre compte avant tout dépôt."
         offerHeadline="Bonus d’ouverture Linebet : les trois avantages annoncés"
         offerSub="Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires."
-        benefits={['Code international : VISION221', 'Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback sur les mises de la semaine', 'Bonus hebdomadaires reconduits']}
+        benefits={['Code présenté : VISION221', 'Bonus de dépôt annoncé jusqu’à 300 %', 'Cashback annoncé', 'Bonus hebdomadaires annoncés']}
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Recopiez le code en respectant les majuscules, sans espace.' },
-          { n: '02', title: 'Choisir le mode d’inscription', desc: 'Un clic, téléphone, e-mail ou réseaux sociaux : tous mènent au même formulaire Linebet.' },
-          { n: '03', title: 'Cocher les offres bonus et coller le code', desc: 'Tapez VISION221 dans le champ « Code promotionnel » et cochez « Participer aux offres bonus » avant de valider.' },
+          { n: '02', title: 'Vérifier l’accès depuis le Sénégal', desc: 'Consultez les règles et options d’inscription réellement proposées par Linebet pour votre pays. N’utilisez pas de méthode de contournement si le service n’est pas autorisé.' },
+          { n: '03', title: 'Saisir le code si un champ existe', desc: 'Entrez VISION221 uniquement si Linebet affiche un champ promotionnel. Vérifiez que le code est accepté et que les conditions de l’offre sont visibles sur votre compte.' },
           { n: '04', title: 'Vérifier les moyens de paiement', desc: 'Les options dépendent du pays et du compte. Vérifiez les moyens de paiement et les conditions affichés directement par Linebet avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
