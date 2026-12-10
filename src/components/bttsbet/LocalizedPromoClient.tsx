@@ -175,7 +175,11 @@ export default function LocalizedPromoClient({ bookmaker }: { bookmaker: Bookmak
           intro={copy.intro}
           offerHeadline={langKey === 'fr' ? 'Statut du code partenaire' : langKey === 'en' ? 'Partner code status' : 'حالة رمز الشريك'}
           offerSub={copy.status}
-          benefits={[]}
+          benefits={langKey === 'en'
+            ? ['Bonus up to 300%', 'Cashback', 'Weekly bonuses']
+            : langKey === 'ar'
+              ? ['مكافأة تصل إلى 300٪', 'استرداد نقدي', 'مكافآت أسبوعية']
+              : ['Bonus jusqu’à 300 %', 'Cashback', 'Bonus hebdomadaires']}
           steps={copy.steps}
           faq={faq}
         />
