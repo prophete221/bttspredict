@@ -758,3 +758,10 @@ Pour chaque route et chaque famille de pages, relever :
 - À la récupération de l'artefact, examiner les planches et captures pleine page pour le rendu, puis croiser les textes avec le manifeste/HTML afin de détecter les incohérences qu'une capture isolée ne peut pas révéler.
 - Aucun constat éditorial exhaustif n'est encore déclaré : les captures exhaustives et leur inspection restent en attente.
 - Aucun texte n'a été modifié par cette extension. Aucun merge, aucun déploiement, aucune modification de `main` ou de la production.
+
+
+### Correctif d'exécution du run #3
+- Le run #3 `48560099376` a bien terminé le build : 187 pages HTML analysées par les contrôles post-build, 184 graphes JSON-LD, 1 679 images avec alt, liens arabes promo et liens internes match valides.
+- Il s'est arrêté avant les captures pendant `npm install --no-save --package-lock=false playwright@1.57.0`, avec l'erreur npm `Cannot read properties of null (reading 'edgesOut')`. Ce n'est pas un échec du build du site.
+- Correctif appliqué au workflow : installer Playwright dans un préfixe isolé `/tmp/btts-playwright`, créer un lien symbolique vers le module pour le script, puis installer Chromium depuis ce préfixe. Cela évite de relancer une résolution npm dans l'arbre déjà installé par `npm ci`.
+- Un nouveau run sera déclenché par le push de ce seul changement de workflow. Les captures et l'inspection éditoriale restent en attente jusqu'à réussite et récupération de l'artefact.
