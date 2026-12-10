@@ -438,3 +438,86 @@ Le contrôle à venir doit couvrir **toutes les familles de pages**, pas uniquem
 - Le document Canva est créé ; le code du site n'a pas encore été transformé selon l'intégralité de ce nouveau périmètre.
 - Les captures mobiles de cinq pages sont générées ; le contrôle visuel exhaustif, tablette/desktop, FR/EN/AR et avant/après reste à faire.
 - La prochaine priorité est de transformer cette référence en système de composants codé, puis de poursuivre page par page avec captures et tests à chaque lot.
+
+
+---
+
+## 11. Protocole obligatoire de reprise — à appliquer AVANT chaque session de travail (10 décembre 2026)
+
+Cette section est une règle de fonctionnement, pas une simple recommandation. Toute session future consacrée à la refonte de BTTSPredict doit commencer par la lecture de ce fichier sur la branche de travail active.
+
+### 11.1 Porte d'entrée obligatoire avant toute action
+
+Avant de modifier du code, de lancer une génération, de faire un commit ou de reprendre une tâche :
+
+1. Lire intégralement `DESIGN_REFACTOR_PROGRESS.md` depuis la branche dédiée réellement active (ne pas se fier à une copie ancienne en mémoire).
+2. Lire le journal de progression et les derniers commits de cette branche ; vérifier la PR associée, son statut, son dernier SHA et sa base.
+3. Lire les sections « État exact », « Prochaine action », « Blocages », « Décisions du propriétaire » et les cases de checklist non terminées. Si ces rubriques n'existent pas encore, les ajouter lors de la prochaine mise à jour.
+4. Vérifier l'état réel de la CI du dernier SHA avant d'affirmer que les tests sont verts. Une exécution pending, queued, in_progress ou sans jobs récupérés n'est jamais un succès.
+5. Identifier la première tâche non terminée dans l'ordre des dépendances. Reprendre exactement à cet endroit, sans recommencer un audit déjà fait et sans sauter une correction encore ouverte.
+6. Vérifier que la tâche respecte les validations déjà données par le propriétaire. En cas de contradiction entre une ancienne note et une décision explicite plus récente, appliquer la décision la plus récente et documenter la résolution.
+7. Annoncer brièvement le point exact de reprise et les éventuels blocages avant de faire les changements importants.
+
+**Interdiction de commencer directement par une modification de code sans avoir effectué ces vérifications.** Si le fichier de feuille de route est inaccessible, ne pas improviser une reprise : signaler le blocage et demander l'accès ou le chemin correct.
+
+### 11.2 Journalisation continue, pas seulement à la fin
+
+Après chaque lot de corrections :
+- cocher uniquement les tâches réellement terminées ;
+- noter les fichiers touchés et la nature exacte des changements ;
+- enregistrer le commit SHA complet, la branche et la PR ;
+- consigner les commandes de test réellement exécutées et leurs résultats ;
+- noter les tests échoués, ignorés, en attente et les corrections restantes ;
+- archiver les captures avant/après et indiquer les routes, langues et viewports couverts ;
+- consigner toute décision du propriétaire et tout écart par rapport à la feuille de route ;
+- définir une prochaine action unique, précise et exécutable.
+
+Ne jamais transformer une tâche « commencée », « partiellement vérifiée » ou « en attente » en tâche terminée. Ne jamais déclarer une page validée si elle n'a pas été réellement inspectée dans les langues et viewports requis. Ne jamais déclarer la refonte globale terminée sur la base d'une seule PR ou de quelques pages échantillons.
+
+### 11.3 Ordre de travail et critères de complétude
+
+Suivre les phases 0 à 9 du §10 dans l'ordre des dépendances. Le périmètre inclut chaque famille de routes et chaque variante FR, EN, AR/RTL. Construire un inventaire route par route et maintenir une matrice de couverture avec au minimum :
+- route et famille de page ;
+- langue et direction de lecture ;
+- viewport mobile, tablette ou desktop ;
+- statut avant capture, refonte, capture après, inspection et validation ;
+- anomalies constatées, gravité, correction, commit et test associé.
+
+Une famille n'est terminée que lorsque toutes ses routes prévues ont été traitées ou explicitement exclues avec justification. La phase d'audit visuel doit couvrir les pages réelles, pas uniquement les hubs ou captures de démonstration.
+
+### 11.4 Protection absolue des dépôts et de la production
+
+- Projet visé : dépôt `prophete221/bttspredict`, site `bttspredict.com`, branche dédiée de la refonte et PR #181 (ou sa succession documentée).
+- Le projet `prophete221/prophetebeta` / `bttsbet.online` est indépendant : ne pas le modifier et ne pas mélanger ses fichiers, branches ou décisions avec BTTSPredict.
+- Ne jamais pousser sur `main`, merger une PR, lancer un déploiement ou modifier la production sans autorisation explicite distincte du propriétaire.
+- Le travail de refonte reste sur une branche dédiée et une PR draft jusqu'à validation.
+- Ne jamais contourner les tests de préservation SEO en mettant à jour leurs hashes pour masquer une régression.
+- Préserver les cinq pages protégées et leurs signaux SEO, les routes, redirections, contenus de classement, données, intégrations, événements et codes partenaires selon les règles des sections précédentes.
+- Si une correction nécessaire semble toucher un élément protégé, suspendre cette correction et demander une validation spécifique au lieu de l'effectuer silencieusement.
+
+### 11.5 Figma : capacité d'écriture testée
+
+Le 10 décembre 2026, un test réel d'écriture Figma a réussi :
+- fichier de test créé : `2MwNNF3CwIwl3ZP0SM8oJX` ;
+- session de travail : `d007dd55-9f25-43d1-ad0f-156cb31d8f80` ;
+- nœud créé : `1:2`, rectangle 320 × 120 px ;
+- capture du nœud obtenue via Figma.
+Conclusion : les outils Figma disponibles ont effectivement pu écrire dans le fichier de test malgré l'indication de siège « View » remontée par le profil. Cette preuve autorise à tester et utiliser les opérations d'écriture Figma dans un fichier de travail ; elle ne prouve pas que chaque fichier tiers ou chaque opération de partage/publication est autorisé. Ne pas demander à l'utilisateur de reconnecter Figma sans nouvel échec concret.
+
+### 11.6 État de reprise à maintenir à jour
+
+À la fin de chaque session, renseigner explicitement :
+- **Dernière phase active :**
+- **Dernière tâche terminée :**
+- **Tâche exacte à reprendre :**
+- **Branche / PR / dernier SHA :**
+- **État CI du dernier SHA :**
+- **Pages/routes couvertes :**
+- **Langues et viewports inspectés :**
+- **Tests réellement exécutés :**
+- **Défauts ou blocages ouverts :**
+- **Dernières captures / liens :**
+- **Prochaine action unique :**
+- **Autorisation merge/deploy :** toujours « non » tant que le propriétaire ne l'a pas explicitement accordée.
+
+Toute nouvelle session doit actualiser cet état après la lecture initiale, puis le mettre à jour au fil du travail. Cette règle empêche de perdre la progression entre conversations et évite de recommencer ou d'omettre des corrections.
