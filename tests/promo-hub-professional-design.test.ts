@@ -27,6 +27,8 @@ describe('promo hubs — professional Glacier Data presentation', () => {
     expect(fr).toContain('Saisissez le code uniquement si un champ promotionnel est affiché.')
     expect(en).toContain('Enter the code only if a promo-code field is displayed.')
     expect(fr).not.toContain('renseignez le code dans le champ « code promo » du formulaire')
+    expect(fr).not.toContain('bonus sur les pertes')
+    expect(en).not.toContain('losses bonus')
     expect(en).not.toContain('enter the code in the “promo code” field of the sign-up form')
     expect(en).not.toContain('The 888Starz promo field appears during sign-up')
   })
