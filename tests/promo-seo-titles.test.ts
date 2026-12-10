@@ -23,10 +23,6 @@ const PROMO_FILES: Array<{ file: string; code: string }> = [
   { file: 'src/app/[locale]/bonus-888starz-btts221/page.tsx', code: 'btts221' },
   { file: 'src/components/bttsbet/LocalizedPromoClient.tsx', code: 'VISION221' },
   { file: 'src/components/bttsbet/Star888PromoClient.tsx', code: 'btts221' },
-  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'VISION221' },
-  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'vipbtts' },
-  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'Bttswin' },
-  { file: 'src/components/bttsbet/PromoGuideContent.tsx', code: 'btts221' },
 ]
 
 const PROMO_COPY_FILES = [
@@ -49,7 +45,6 @@ const PROMO_COPY_FILES = [
   'src/components/bttsbet/LinebetInternationalGuide.tsx',
   'src/components/bttsbet/PromoLandingShell.tsx',
   'src/components/bttsbet/PromoVerificationGuide.tsx',
-  'src/components/bttsbet/PromoGuideContent.tsx',
   'src/components/bttsbet/PromoCodeFeedback.tsx',
   'src/lib/promo-faq.ts',
 ] as const
@@ -122,26 +117,14 @@ describe('Promo page integrity', () => {
     expect(star888).toMatch(/affiliateDisclosure|data-affiliate-disclosure/)
   })
 
-  it('locks the phase-2 guide sections (code list, monthly bonus, sign-up, app, coupon check) in all languages', () => {
-    const source = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoGuideContent.tsx'), 'utf8')
-    const ids = [
-      // FR
-      'liste-codes', 'bonus-mensuel', 'inscription', 'application-apk', 'verifier-coupon',
-      // EN
-      'code-list', 'monthly-bonus', 'sign-up', 'mobile-app', 'coupon-check',
-      // AR
-      'قائمة-الرموز', 'المكافأة-الشهرية', 'التسجيل', 'التطبيق', 'فحص-القسيمة',
-    ]
-    for (const id of ids) {
-      expect(source).toContain(`id: '${id}'`)
-    }
-    // Sommaire étendu : 12 entrées dans les trois langues.
-    for (const anchors of [
-      "'le-code-aujourdhui', 'les-bonus', 'activation', 'pays', 'liste-codes', 'bonus-mensuel', 'depot', 'inscription', 'application-apk', 'verifier-coupon', 'code-refuse', 'verdict'",
-      "'the-code-today', 'the-bonuses', 'activation', 'countries', 'code-list', 'monthly-bonus', 'deposit', 'sign-up', 'mobile-app', 'coupon-check', 'code-rejected', 'verdict'",
-    ]) {
-      expect(source).toContain(anchors)
-    }
+  it('does not render the duplicated generic promo guide after the main steps and FAQ', () => {
+    const shell = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
+    const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
+    expect(shell).not.toContain('PromoGuideContent')
+    expect(star).not.toContain('PromoGuideContent')
+    expect(shell).toContain('bp-promo__steps')
+    expect(shell).toContain('bp-promo__faq')
+    expect(star).toContain('data-promo-faq')
   })
 
   it('keeps the honest single-code answer (no invented per-country or per-month codes)', () => {
