@@ -3,6 +3,7 @@ import { Navbar, Footer } from '@/components/bttsbet'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { AFFILIATE } from '@/lib/constants'
 import { getDakarDateString } from '@/lib/dakar-date'
+import styles from '@/components/bttsbet/PromoHub.module.css'
 
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/en/promo-codes`
@@ -131,16 +132,16 @@ function faqJsonLd() {
 export default function PromoCodesHubPage() {
   const today = getDakarDateString()
   return (
-    <div className="min-h-screen bg-dark-800 flex flex-col text-papier">
+    <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()) }} />
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-emerald focus:text-dark-900 focus:font-bold focus:rounded-lg">Skip to main content</a>
+      <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
       <Navbar />
-      <main id="main-content" className="flex-1 relative z-10 mx-auto w-full max-w-3xl px-4 py-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-300">Page checked on {today}</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Bookmaker promo codes 2026: the 4 codes tracked by BTTSPredict</h1>
-        <p className="mt-4 text-white/70">
+      <main id="main-content" className={styles.main}>
+        <p className={styles.eyebrow}>Page checked on {today}</p>
+        <h1 className={styles.title}>Bookmaker promo codes 2026: the 4 codes tracked by BTTSPredict</h1>
+        <p className={styles.intro}>
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
           <strong> btts221</strong> (888Starz). This hub lists the codes, the bonuses advertised by the operators and the
@@ -148,28 +149,28 @@ export default function PromoCodesHubPage() {
           the official terms displayed by the bookmaker — always verify them before depositing. 18+.
         </p>
 
-        <div className="mt-8 space-y-6">
+        <div className={styles.grid}>
           {BOOKMAKERS.map((b) => (
-            <section key={b.id} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h2 className="text-xl font-bold text-white">
-                {b.name} promo code <span className="inline-block rounded-lg bg-emerald/15 px-3 py-1 font-mono text-lg text-emerald-300">{b.code}</span>
+            <section key={b.id} className={styles.card}>
+              <h2 className={styles.sectionTitle}>
+                {b.name} promo code <span className={styles.code}>{b.code}</span>
               </h2>
-              <p className="mt-2 text-sm text-white/70">{b.offer}</p>
-              <ul className="mt-3 list-inside list-disc space-y-1 text-sm text-emerald-300">
-                <li><a href={b.guideHref} className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">Full {b.name} {b.code} guide (English)</a></li>
-                <li><a href={b.frHref} className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">Guide {b.name} {b.code} en français</a></li>
+              <p className={styles.cardDescription}>{b.offer}</p>
+              <ul className={styles.links}>
+                <li><a href={b.guideHref} className={styles.link}>Full {b.name} {b.code} guide (English)</a></li>
+                <li><a href={b.frHref} className={styles.link}>Guide {b.name} {b.code} en français</a></li>
                 {b.id === 'linebet' ? (
-                  <li><a href="/en/code-promo-linebet-senegal" className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">Senegal version: VISION221 and advertised 300% bonus (December 2026)</a></li>
+                  <li><a href="/en/code-promo-linebet-senegal" className={styles.link}>Senegal version: VISION221 and advertised 300% bonus (December 2026)</a></li>
                 ) : null}
                 {b.id === '888starz' ? (
-                  <li><a href="/en/bonus-888starz-btts221" className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">Where to enter the btts221 code — application tutorial</a></li>
+                  <li><a href="/en/bonus-888starz-btts221" className={styles.link}>Where to enter the btts221 code — application tutorial</a></li>
                 ) : null}
               </ul>
               <a
                 href={b.signup}
                 target="_blank"
                 rel="sponsored nofollow noopener"
-                className="mt-4 inline-flex items-center rounded-xl bg-emerald px-4 py-2 text-sm font-bold text-dark-900 hover:bg-emerald/90"
+                className={styles.cta}
               >
                 Open {b.name} with code {b.code}
               </a>
@@ -177,39 +178,39 @@ export default function PromoCodesHubPage() {
           ))}
         </div>
 
-        <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">How to use a promo code: the 4 steps</h2>
-          <ol className="mt-4 space-y-3 text-white/75">
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>How to use a promo code: the 4 steps</h2>
+          <ol className={styles.steps}>
             <li><strong>01 — Copy the exact code</strong>: respect the casing (vipbtts lowercase; VISION221, Bttswin, btts221 with their capitals).</li>
-            <li><strong>02 — Create the account</strong>: enter the code in the “promo code” field of the sign-up form, or in your profile if the account already exists.</li>
-            <li><strong>03 — Verify the offer</strong>: the bonus must display in the bonus/promotions section of your account; if it does not, contact support before depositing.</li>
-            <li><strong>04 — Read the terms</strong>: minimum stake, rollover, eligible countries and payment method are defined by the bookmaker, never by BTTSPredict.</li>
+            <li><strong>02 — Open the sign-up flow</strong>: follow the process offered by the operator. Enter the code only if a promo-code field is displayed.</li>
+            <li><strong>03 — Confirm acceptance</strong>: check that the code is accepted and that the offer details appear in your account before depositing.</li>
+            <li><strong>04 — Read the terms</strong>: check eligibility, any applicable amount, the cap, validity period, wagering requirements and withdrawal rules shown by the operator.</li>
           </ol>
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">FAQ — bookmaker promo codes</h2>
-          <div className="mt-4 space-y-4 text-white/75">
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>FAQ — bookmaker promo codes</h2>
+          <div className={styles.faq}>
             <div>
-              <h3 className="font-bold text-white/90">What is the 1xBet promo code in 2026?</h3>
-              <p>The 1xBet promo code provided by BTTSPredict is <strong>vipbtts</strong> (all lowercase). Enter it at sign-up or in your account’s promo field, then confirm the offer displays before depositing.</p>
+              <h3 className={styles.faqQuestion}>What is the 1xBet promo code in 2026?</h3>
+              <p>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). Enter it only if the operator provides a promo field, then confirm it is accepted and the offer appears before depositing.</p>
             </div>
             <div>
-              <h3 className="font-bold text-white/90">Does the Linebet VISION221 promo code work in Senegal?</h3>
-              <p><strong>VISION221</strong> (exact casing) is the Linebet promo code for both the international and the Senegal sign-up. Confirm the advertised bonus shows in your account for your country before depositing.</p>
+              <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
+              <p><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. The Senegal guide covers that route, but availability and acceptance must be confirmed in the operator’s official interface for your account.</p>
             </div>
             <div>
-              <h3 className="font-bold text-white/90">Is the Melbet Bttswin promo code still active?</h3>
-              <p><strong>Bttswin</strong> (capital B) is the current Melbet promo code tracked by BTTSPredict. Operator offers change monthly: verify the code is accepted and the terms display in your account before any deposit.</p>
+              <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
+              <p><strong>Bttswin</strong> (capital B) is the Melbet code currently tracked by BTTSPredict. Only the operator’s official sign-up flow can confirm acceptance and the terms for your account.</p>
             </div>
             <div>
-              <h3 className="font-bold text-white/90">Where do I enter the 888Starz btts221 code?</h3>
-              <p>The promo field appears at sign-up and later in the account’s bonus section. The step-by-step tutorial (app and mobile site) is on the page dedicated to <strong>btts221</strong>.</p>
+              <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
+              <p>Copy <strong>btts221</strong> and check whether 888Starz provides a promo-code field in its official flow. If no field appears, ask official support where the code can be used; the step-by-step tutorial is on the dedicated page.</p>
             </div>
           </div>
         </section>
 
-        <p className="mt-10 text-xs text-white/45">
+        <p className={styles.disclaimer}>
           Betting is prohibited for under-18s. Sports betting carries risk: only stake what you can afford to lose.
           BTTSPredict is an independent information site; bonuses cited are operator announcements subject to change without notice.
         </p>
