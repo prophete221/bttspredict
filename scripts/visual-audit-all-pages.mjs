@@ -25,7 +25,7 @@ function routeFor(file) {
 }
 function safeName(route) {
   if (route === "/") return "home";
-  return route.replace(/^\\/+|\\/+$/g, "").replace(/[^a-zA-Z0-9_-]+/g, "__").slice(0, 170) || "root";
+  return route.replace(/^\/+|\/+$/g, "").replace(/[^a-zA-Z0-9_-]+/g, "__").slice(0, 170) || "root";
 }
 await walk(ROOT);
 const routes = [...new Map(files.map(file => [routeFor(file), file]).filter(([route]) => route !== null)).keys()].sort();
