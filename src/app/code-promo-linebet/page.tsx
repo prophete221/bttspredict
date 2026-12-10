@@ -5,6 +5,7 @@ import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/code-promo-linebet`
@@ -66,6 +67,7 @@ export default function CodePromoLinebetPage() {
         <LinebetClient />
         <PromoVerificationGuide bookmaker="linebet" lang="fr" />
         <PromoValueContent bookmaker="linebet" lang="fr" />
+        <PromoRelatedLinks bookmaker="linebet" lang="fr" />
       </main>
       <Footer />
     </div>

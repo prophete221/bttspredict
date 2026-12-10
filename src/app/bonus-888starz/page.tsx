@@ -4,6 +4,7 @@ import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -73,6 +74,7 @@ export default function Bonus888StarzPage() {
         <Star888Client />
         <PromoVerificationGuide bookmaker="888starz" lang="fr" variant="offer" />
         <PromoValueContent bookmaker="888starz" lang="fr" />
+        <PromoRelatedLinks bookmaker="888starz" lang="fr" />
       </main>
       <ErrorBoundary><Footer /></ErrorBoundary>
     </div>

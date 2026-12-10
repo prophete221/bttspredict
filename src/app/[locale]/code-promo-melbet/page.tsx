@@ -7,6 +7,7 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-melbet'
@@ -83,6 +84,7 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
       <LocalizedPromoClient bookmaker="melbet" />
       <PromoVerificationGuide bookmaker="melbet" lang={lang} />
       <PromoValueContent bookmaker="melbet" lang={lang} />
+      <PromoRelatedLinks bookmaker="melbet" lang={lang} />
     </>
   )
 }

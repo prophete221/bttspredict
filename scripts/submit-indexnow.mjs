@@ -34,17 +34,22 @@ const URLS = [
   'https://bttspredict.com/over-2-5/predictions/today',
   // Pages promotionnelles FR
   'https://bttspredict.com/code-promo-linebet',
+  'https://bttspredict.com/code-promo-linebet-senegal',
   'https://bttspredict.com/code-promo-1xbet',
   'https://bttspredict.com/code-promo-melbet',
   'https://bttspredict.com/bonus-888starz',
   'https://bttspredict.com/bonus-888starz-btts221',
+  // Hub promotionnel FR/EN
+  'https://bttspredict.com/codes-promo',
   // Pages promotionnelles EN
   'https://bttspredict.com/en',
   'https://bttspredict.com/en/code-promo-linebet',
+  'https://bttspredict.com/en/code-promo-linebet-senegal',
   'https://bttspredict.com/en/code-promo-1xbet',
   'https://bttspredict.com/en/code-promo-melbet',
   'https://bttspredict.com/en/bonus-888starz',
   'https://bttspredict.com/en/bonus-888starz-btts221',
+  'https://bttspredict.com/en/promo-codes',
   // Pages promotionnelles AR (arabe réservé aux pages promo)
   'https://bttspredict.com/ar/code-promo-linebet',
   'https://bttspredict.com/ar/code-promo-1xbet',

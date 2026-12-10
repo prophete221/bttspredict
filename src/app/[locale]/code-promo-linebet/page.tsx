@@ -7,6 +7,7 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const FR_URL = `${SITE_URL}/code-promo-linebet`
@@ -78,6 +79,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
       <LocalizedPromoClient bookmaker="linebet" />
       <PromoVerificationGuide bookmaker="linebet" lang={lang} />
       <PromoValueContent bookmaker="linebet" lang={lang} />
+      <PromoRelatedLinks bookmaker="linebet" lang={lang} />
     </>
   )
 }

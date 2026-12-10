@@ -93,10 +93,15 @@ describe('SEO preservation for non-promo routes', () => {
     const sitemap = readFileSync('src/app/sitemap.ts', 'utf8')
     const indexNow = readFileSync('scripts/submit-indexnow.mjs', 'utf8')
     expect(sitemap).toContain("'/code-promo-linebet'")
-    expect(sitemap).not.toContain("'/code-promo-linebet-senegal'")
+    // Résolution du doublon Linebet (décision 2026-12-10) : la page Sénégal
+    // devient une page distincte à intention propre, publiée en FR + EN et
+    // listée dans le sitemap — les anciennes 301 ont été retirées du .htaccess.
+    expect(sitemap).toContain("'/code-promo-linebet-senegal'")
     expect(indexNow).toContain('https://bttspredict.com/code-promo-linebet')
     expect(indexNow).toContain('https://bttspredict.com/en/code-promo-linebet')
     expect(indexNow).toContain('https://bttspredict.com/ar/code-promo-linebet')
+    expect(indexNow).toContain('https://bttspredict.com/code-promo-linebet-senegal')
+    expect(indexNow).toContain('https://bttspredict.com/en/code-promo-linebet-senegal')
   })
 
   it('keeps localized Linebet URLs canonical and indexable without freezing promo wording', () => {

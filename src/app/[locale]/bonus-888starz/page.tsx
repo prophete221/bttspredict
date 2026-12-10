@@ -7,6 +7,7 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz'
@@ -83,6 +84,7 @@ export default async function Localized888StarzPage({ params }: { params: Promis
       <LocalizedPromoClient bookmaker="888starz" />
       <PromoVerificationGuide bookmaker="888starz" lang={lang} variant="offer" />
       <PromoValueContent bookmaker="888starz" lang={lang} />
+      <PromoRelatedLinks bookmaker="888starz" lang={lang} />
     </>
   )
 }

@@ -7,6 +7,7 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import { getDakarDateString } from '@/lib/dakar-date'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
@@ -35,7 +36,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description,
     alternates: {
       canonical: isEnglish ? EN_URL : AR_URL,
-      languages: { fr: FR_URL, en: EN_URL, ar: AR_URL, 'x-default': FR_URL },
+      // NB : pas d'alternate ar — /ar/code-promo-linebet-senegal n'est pas
+      // publié (politique AR : cinq routes promo). L'ar affiché ci-dessous
+      // reste pour le canonical de la branche morte jamais générée.
+      languages: isEnglish
+        ? { fr: FR_URL, en: EN_URL, 'x-default': FR_URL }
+        : { ar: AR_URL, 'x-default': FR_URL },
     },
     openGraph: {
       title,
@@ -83,6 +89,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
       <LocalizedPromoClient bookmaker="linebet" />
       <PromoVerificationGuide bookmaker="linebet" lang={lang} />
       <PromoValueContent bookmaker="linebet" lang={lang} />
+      <PromoRelatedLinks bookmaker="linebet-senegal" lang={lang} />
     </>
   )
 }

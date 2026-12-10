@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
+import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
 const Btts221PromoClient = dynamic(() => import('@/components/bttsbet/Btts221PromoClient'), { loading: () => null })
@@ -71,6 +72,7 @@ export default function Bonus888StarzBtts221Page() {
       <Btts221PromoClient lang="fr" />
       <PromoVerificationGuide bookmaker="888starz" lang="fr" variant="code" />
       <PromoValueContent bookmaker="888starz" lang="fr" />
+      <PromoRelatedLinks bookmaker="888starz-tutorial" lang="fr" />
       </main>
       <Footer />
     </div>
