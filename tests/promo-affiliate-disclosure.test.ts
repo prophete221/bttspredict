@@ -30,7 +30,6 @@ describe('Divulgation affiliée sur les pages promotionnelles', () => {
         benefits: [],
         steps: [],
         faq: [],
-        crossLinks: [],
       }))
       const ctaIndex = html.indexOf('data-cta="promo-signup-linebet"')
       const disclosureIndex = html.indexOf('data-affiliate-disclosure')
