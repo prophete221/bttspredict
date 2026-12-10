@@ -71,12 +71,12 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
       ? [
           { href: '/code-promo-linebet-senegal', label: 'Offre Linebet Sénégal : code VISION221 et bonus annoncé 300 % (décembre 2026)' },
           { href: '/en/code-promo-linebet', label: 'Linebet promo code VISION221 — English guide' },
-          { href: HUB_FR, label: 'Tous les codes promo des bookmakers vérifiés' },
+          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
           { href: '/en/code-promo-linebet-senegal', label: 'Linebet promo code Senegal VISION221 — December 2026 offer' },
           { href: '/code-promo-linebet', label: 'Guide Linebet en français (offre internationale)' },
-          { href: HUB_EN, label: 'All verified bookmaker promo codes' },
+          { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
 
@@ -85,12 +85,12 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
       ? [
           { href: '/code-promo-linebet', label: 'Guide international Linebet : inscription et bonus (tous pays)' },
           { href: '/en/code-promo-linebet-senegal', label: 'Linebet promo code Senegal — English version' },
-          { href: HUB_FR, label: 'Tous les codes promo des bookmakers vérifiés' },
+          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
           { href: '/en/code-promo-linebet', label: 'International Linebet promo code guide (all countries)' },
           { href: '/code-promo-linebet-senegal', label: 'Guide Linebet Sénégal en français' },
-          { href: HUB_EN, label: 'All verified bookmaker promo codes' },
+          { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
 
@@ -98,11 +98,11 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
     return lang === 'fr'
       ? [
           { href: '/bonus-888starz-btts221', label: 'Où saisir le code 888Starz btts221 ? Tutoriel d’application pas à pas' },
-          { href: HUB_FR, label: 'Tous les codes promo des bookmakers vérifiés' },
+          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
           { href: '/en/bonus-888starz-btts221', label: 'Where to enter the 888Starz btts221 code — step-by-step tutorial' },
-          { href: HUB_EN, label: 'All verified bookmaker promo codes' },
+          { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
 
@@ -111,11 +111,11 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
     return lang === 'fr'
       ? [
           { href: '/bonus-888starz', label: 'Code promo 888Starz btts221 : bonus annoncé jusqu’à 300 % et conditions' },
-          { href: HUB_FR, label: 'Tous les codes promo des bookmakers vérifiés' },
+          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
           { href: '/en/bonus-888starz', label: '888Starz promo code btts221: advertised bonus up to 300% and terms' },
-          { href: HUB_EN, label: 'All verified bookmaker promo codes' },
+          { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
 
@@ -133,7 +133,7 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
       ]
   return [
     ...otherBase,
-    { href: lang === 'fr' ? HUB_FR : HUB_EN, label: lang === 'fr' ? 'Tous les codes promo des bookmakers vérifiés' : 'All verified bookmaker promo codes' },
+    { href: lang === 'fr' ? HUB_FR : HUB_EN, label: lang === 'fr' ? 'Tous les codes promo partenaires' : 'All partner promo codes' },
   ]
 }
 
@@ -147,24 +147,24 @@ export default function PromoRelatedLinks({ bookmaker, lang }: { bookmaker: stri
   const links = buildPromoRelatedLinks(bookmaker, lang)
   if (!links.length) return null
   return (
-    <nav aria-label={HEADING[lang]} className="mx-auto w-full max-w-3xl px-4 py-8">
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 className="text-lg font-bold text-white/90">{HEADING[lang]}</h2>
-        <ul className="mt-3 space-y-2">
+    <nav aria-label={HEADING[lang]} className="mx-auto w-full max-w-4xl px-4 py-8">
+      <div className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-[var(--at-text-1)]">{HEADING[lang]}</h2>
+        <ul className="mt-4 space-y-3">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="text-emerald-300 underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">
+              <Link href={link.href} className="font-medium text-[var(--at-accent-bright)] underline decoration-[var(--at-accent-line)] underline-offset-4 hover:text-[var(--at-text-1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--at-accent-bright)]">
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-white/45">
+        <p className="mt-5 border-t border-[var(--at-line)] pt-4 text-xs leading-5 text-[var(--at-text-3)]">
           {lang === 'fr'
-            ? `Page vérifiée le ${getDakarDateString()} — les bonus annoncés et leur disponibilité dépendent du pays et du compte : vérifiez toujours les conditions officielles avant tout dépôt. 18+.`
+            ? `Page générée le ${getDakarDateString()} — les bonus annoncés et leur disponibilité dépendent du pays et du compte : vérifiez toujours les conditions officielles avant tout dépôt. 18+.`
             : lang === 'en'
-              ? `Page checked on ${getDakarDateString()} — advertised bonuses and their availability depend on your country and account: always verify official terms before depositing. 18+.`
-              : `تم التحقق من الصفحة بتاريخ ${getDakarDateString()} — المكافآت المعلنة وتوفرها تعتمد على بلدك وحسابك: تحقق دائمًا من الشروط الرسمية قبل الإيداع. +18.`}
+              ? `Page generated on ${getDakarDateString()} — advertised bonuses and their availability depend on your country and account: always verify official terms before depositing. 18+.`
+              : `تاريخ إنشاء الصفحة ${getDakarDateString()} — المكافآت المعلنة وتوفرها تعتمد على بلدك وحسابك: تحقق دائمًا من الشروط الرسمية قبل الإيداع. +18.`}
         </p>
       </div>
     </nav>
