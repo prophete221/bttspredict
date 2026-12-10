@@ -1235,3 +1235,12 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 5. Corriger les défauts réels, sans supprimer ni masquer les erreurs réseau utiles ; le script doit ignorer uniquement les aborts de navigation explicitement attendus, pas les vraies erreurs de ressources.
 6. La refonte artistique globale reste NON TERMINÉE : les autres familles de pages (accueil, pronostics, fiches match, compétitions, résultats/statistiques/historique, VIP, pages légales et langues) doivent toujours être inspectées et corrigées.
 7. PR #181 reste en brouillon. Aucun merge, aucun changement sur `main`, aucun déploiement de production sans autorisation distincte.
+
+
+### Complément SEO 888Starz — distinction code partenaire / tutoriel
+- L'URL `/bonus-888starz` conserve son intention « code promo 888Starz btts221 ».
+- L'URL existante `/bonus-888starz-btts221` conserve sa route et son canonical, mais son title/H1 devient un vrai angle tutoriel (« Tutoriel 888Starz : comment saisir le code btts221 »), distinct de la page principale.
+- Les métadonnées EN/AR et le headline Article JSON-LD localisés sont alignés sur cette intention tutoriel.
+- Aucun changement de route, canonical ou hreflang n'a été demandé.
+- Tests de distinction ajoutés. Commits : `ad8e3cb4414c33a68f4543b9a83d14f92691cfc1`, `c2cd610dd2a06f4b392ee2213774f57d044e3cd2`, `564b1ecaa11fac645adcdee084103c92a5bba4b7`, `c0092b6ce46d42e9ca7a35063f9965b1ff015108`.
+- Le run visuel #62 a été annulé par les nouveaux commits successifs ; la campagne finale actuellement attendue est le run `48628091827` (visuel) et le build PR `48628096940`, SHA `c0092b6ce46d42e9ca7a35063f9965b1ff015108`.
