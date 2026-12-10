@@ -1,17 +1,15 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
 import LinebetClient from './LinebetClient'
-import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import { getDakarDateString } from '@/lib/dakar-date'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo Linebet Sénégal VISION221 : bonus 300 % (décembre 2026)'
-const DESCRIPTION = 'Code promo Linebet Sénégal VISION221 : bonus de dépôt annoncé jusqu’à 300 %, cashback et bonus hebdomadaires. Vérifiez l’accès au service, l’acceptation du code et les conditions applicables à votre compte avant tout dépôt. 18+.'
+const TITLE = 'Code promo Linebet Sénégal VISION221 : vérifier son acceptation'
+const DESCRIPTION = 'Code partenaire Linebet VISION221 au Sénégal : vérifiez l’accès au service, l’acceptation du code et les conditions applicables à votre compte. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
 const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
@@ -43,7 +41,6 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
-    dateModified: getDakarDateString(),
   }
 }
 
@@ -69,7 +66,6 @@ export default function CodePromoLinebetSenegalPage() {
       <Navbar />
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <LinebetClient />
-        <PromoVerificationGuide bookmaker="linebet" lang="fr" />
         <PromoValueContent bookmaker="linebet" lang="fr" />
         <PromoRelatedLinks bookmaker="linebet-senegal" lang="fr" />
       </main>
