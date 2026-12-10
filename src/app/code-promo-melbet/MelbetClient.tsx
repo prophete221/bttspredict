@@ -12,7 +12,7 @@ export default function MelbetClient() {
     <div className={`${styles.glassPage} ${styles.melbet}`}>
       <PromoLandingShell
         brand="Melbet"
-        code="Bttswin"
+        code={CODE}
         bookmakerId="melbet"
         accent="#F59E0B"
         logo="/logos/melbet-logo.jpg"
