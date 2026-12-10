@@ -240,7 +240,7 @@
   font-weight:750; text-decoration:none;
 }
 .disclaimer { margin:0; padding:14px 16px; border:1px solid rgba(217,165,72,.18); border-radius:12px; color:#9eacba; background:rgba(217,165,72,.045); font-size:.78rem; line-height:1.7; }
-@media (max-width:760px) {
+@media (max-width: 760px) {
   .main { gap:15px; padding-top:18px; }
   .hero { grid-template-columns:minmax(0,1fr); gap:18px; padding:20px 17px; border-radius:16px; }
   .title { max-width:16ch; font-size:clamp(1.85rem,8vw,2.5rem); }
