@@ -548,3 +548,42 @@ Toute nouvelle session doit actualiser cet état après la lecture initiale, pui
 
 ### Prochaine action
 - Reprendre l'inventaire route par route et identifier les premières familles hors promotions à refondre, en commençant par l'accueil et les pages sportives. Lire les composants réels avant chaque changement et préserver strictement les cinq pages SEO protégées.
+
+
+---
+
+## 13. Session du 10 décembre 2026 — correction TypeScript et baseline visuelle accueil
+
+### Reprise et état CI
+- Roadmap et PR #181 relues depuis la branche active.
+- Branche : `refonte/promo-direction-artistique-2026-12-10`.
+- PR #181 : ouverte, brouillon, non fusionnée ; base `main`.
+- SHA avant correction : `710e785d920c20d9e885c7bae91727911e346a50`.
+- Workflow #2210 (run ID `48538731641`) : échec. Le job `pull-request-checks` a exécuté les tests avec succès et le lint avec succès, puis TypeScript a échoué sur `tests/promo-affiliate-disclosure.test.ts:33` : propriété `crossLinks` absente du type `PromoLandingProps`.
+- Les étapes de build et les étapes suivantes ont été ignorées après cet échec. Le statut Vercel associé est un échec de limite de builds du compte, distinct du contrôle TypeScript.
+
+### Correction réellement appliquée
+- Fichier : `tests/promo-affiliate-disclosure.test.ts`.
+- Correction : retrait de la propriété obsolète `crossLinks: []` de l'objet de props de test. Le composant `PromoLandingShell` n'expose plus cette propriété ; aucun code de production, texte de page, métadonnée, route, lien affilié ou signal SEO n'a été modifié.
+- Commit : `dcf445c7d4adcc3edb598f2a69287515058e1b39`.
+- Vérification après commit : aucune exécution GitHub Actions n'était encore retournée pour ce SHA au moment de la mise à jour. Résultat CI : en attente de déclenchement, pas déclaré vert.
+
+### Captures visuelles de référence — accueil en production
+- Mobile 390 px, capture avant : https://storage.googleapis.com/firecrawl-scrape-media/screenshot-c2c654a0-e0ae-4f1e-845d-6c1d530da793.png
+- Desktop 1440 px, capture avant : https://storage.googleapis.com/firecrawl-scrape-media/screenshot-39740536-094b-4a0c-ac09-d1e624ef982d.png
+- Maquette Figma desktop : https://www.figma.com/api/mcp/asset/2fbb3165-b8c7-4c97-bbe7-2c3a32921b7a.png
+- Maquette Figma mobile : https://www.figma.com/api/mcp/asset/3be4c2ea-d3c6-4d46-b576-79002a8544f9.png
+- Fichier Figma de travail : https://www.figma.com/design/2MwNNF3CwIwl3ZP0SM8oJX
+- Les deux maquettes sont des références de direction artistique, pas une intégration live du site.
+
+### Protection des pages SEO
+- Rappel propriétaire confirmé : sur les cinq pages protégées, titres, H1, textes, descriptions, URL, canonical, données structurées, liens stratégiques et signaux SEO restent strictement intacts. Modifications visuelles uniquement, sans reformulation ni déplacement de contenu sans accord.
+
+### État de reprise
+- Dernière tâche terminée : correction de la propriété TypeScript obsolète dans le test.
+- Tâche exacte à reprendre : récupérer l'exécution CI du SHA `dcf445c7d4adcc3edb598f2a69287515058e1b39` ; si elle est verte, démarrer le lot visuel de l'accueil en CSS/composants sans modifier son contenu SEO, puis produire captures après intégration dans un environnement de preview accessible.
+- Routes/pages couvertes : accueil production, captures avant mobile et desktop uniquement.
+- Langues/viewports inspectés : FR, mobile 390 px et desktop 1440 px ; EN/AR, tablette et autres largeurs non inspectées.
+- Tests : sur le SHA précédent, tests et lint verts ; TypeScript rouge pour la propriété obsolète. Après correction, tests complets et build non encore relancés.
+- Blocages ouverts : CI du nouveau SHA non retournée ; absence de preview visuel de la branche à cause de la limite Vercel.
+- Autorisation merge/deploy : non. Production intacte.
