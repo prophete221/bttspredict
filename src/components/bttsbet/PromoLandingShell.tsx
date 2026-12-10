@@ -27,10 +27,9 @@ export type PromoLandingProps = {
   benefits: string[]
   steps: { n: string; title: string; desc: string }[]
   faq: { q: string; a: string }[]
-  crossLinks: { label: string; href: string }[]
   labels?: Partial<{
     copy: string; copied: string; copyFailed: string; signup: string; download: string
-    codeLabel: string; howTitle: string; faqTitle: string; others: string
+    codeLabel: string; howTitle: string; faqTitle: string
     stickySignup: string; responsible: string; affiliateDisclosure: string
   }>
 }
@@ -55,7 +54,6 @@ export default function PromoLandingShell(p: PromoLandingProps) {
     codeLabel: p.labels?.codeLabel ?? (p.lang === 'en' ? 'Your promo code' : p.lang === 'ar' ? 'الرمز الترويجي' : 'Votre code promo'),
     howTitle: p.labels?.howTitle ?? (p.lang === 'en' ? 'How to use the code' : p.lang === 'ar' ? 'طريقة استخدام الرمز' : 'Comment utiliser le code'),
     faqTitle: p.labels?.faqTitle ?? (p.lang === 'en' ? 'Frequently asked questions' : p.lang === 'ar' ? 'الأسئلة الشائعة' : 'Questions fréquentes'),
-    others: p.labels?.others ?? (p.lang === 'en' ? 'Compare other partner guides' : p.lang === 'ar' ? 'أدلة الشركاء الأخرى' : 'Autres guides partenaires'),
     responsible: p.labels?.responsible ?? (p.lang === 'en' ? 'Play responsibly' : p.lang === 'ar' ? 'العب بمسؤولية' : 'Jouez responsable'),
     affiliateDisclosure: p.labels?.affiliateDisclosure ?? (p.lang === 'en'
       ? 'Operator links are affiliate links. BTTSPredict may receive a commission; this does not change the price you pay.'
@@ -142,10 +140,6 @@ export default function PromoLandingShell(p: PromoLandingProps) {
             {openFaq === index && <p>{item.a}</p>}
           </article>)}</div>
         </section>
-
-        {p.crossLinks.length > 0 && <nav className="bp-promo__other" aria-label={L.others}>
-          <h2>{L.others}</h2><div>{p.crossLinks.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}</div>
-        </nav>}
 
         <footer className="bp-promo__footer">
           <p>18+ · {L.responsible} · {p.lang === 'en' ? 'No future result is guaranteed.' : p.lang === 'ar' ? 'لا توجد ضمانات مستقبلية.' : 'Aucun résultat futur n’est garanti.'}</p>
