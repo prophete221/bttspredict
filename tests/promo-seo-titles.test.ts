@@ -128,3 +128,17 @@ describe('Protected SEO routes', () => {
     expect(key).toBeTruthy()
   })
 })
+
+
+describe('distinction des intentions SEO 888Starz', () => {
+  it('distingue la page code partenaire de la page tutoriel sans changer les URL', () => {
+    const main = readFileSync(resolve(ROOT, 'src/app/bonus-888starz/page.tsx'), 'utf8')
+    const tutorial = readFileSync(resolve(ROOT, 'src/app/bonus-888starz-btts221/page.tsx'), 'utf8')
+    const localized = readFileSync(resolve(ROOT, 'src/app/[locale]/bonus-888starz-btts221/page.tsx'), 'utf8')
+    expect(main).toContain('Code promo 888Starz btts221')
+    expect(tutorial).toContain('Tutoriel 888Starz : comment saisir le code btts221')
+    expect(localized).toContain('888Starz code tutorial: how to enter btts221')
+    expect(tutorial).toContain('const PAGE_URL = `\u0024{SITE_URL}/\u0024{SLUG}`')
+    expect(localized).toContain('const SLUG = \'bonus-888starz-btts221\'')
+  })
+})
