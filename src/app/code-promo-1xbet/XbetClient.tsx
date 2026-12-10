@@ -7,14 +7,6 @@ import { getPromoFaq } from '@/lib/promo-faq'
 
 const CODE = 'vipbtts'
 const BRAND = '1xBet'
-const SELF = '1xbet' as const
-const ALL_LINKS = [
-  { id: '1xbet', label: 'Guide 1xBet', href: '/code-promo-1xbet' },
-  { id: 'linebet', label: 'Guide Linebet', href: '/code-promo-linebet' },
-  { id: 'melbet', label: 'Guide Melbet', href: '/code-promo-melbet' },
-  { id: '888starz', label: 'Guide 888Starz', href: '/bonus-888starz' },
-]
-
 export default function XbetClient(_props: { reviewDate?: string } = {}) {
   return (
     <div className={`${styles.glassPage} ${styles.oneXbet}`}>
@@ -41,7 +33,6 @@ export default function XbetClient(_props: { reviewDate?: string } = {}) {
           { n: '04', title: 'Effectuer le dépôt d’ouverture', desc: 'Ne déposez qu’après avoir lu les conditions exactes et vérifié l’offre affichée par l’opérateur.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}
-        crossLinks={ALL_LINKS.filter((link) => link.id !== SELF).map(({ label, href }) => ({ label, href }))}
       />
     </div>
   )
