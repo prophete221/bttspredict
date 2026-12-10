@@ -135,20 +135,35 @@ export default function CodesPromoHubPage() {
       <a href="#main-content" className={styles.skipLink}>Aller au contenu principal</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Codes partenaires suivis · activation et offres à vérifier auprès des opérateurs</p>
-        <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
-        <p className={styles.intro}>
-          BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
-          <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
-          <strong> btts221</strong> (888Starz). Cette page récapitule les codes, les bonus annoncés par les opérateurs
-          et les guides d’utilisation. Les codes affichés sont des codes partenaires suivis par BTTSPredict ; leur acceptation,
-          l’existence d’une promotion et l’éligibilité ne sont pas confirmées indépendamment. Vérifiez les conditions officielles
-          correspondant à votre pays et à votre compte avant tout dépôt. 18+.
-        </p>
+        <header className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Espace partenaires · codes et accès directs</p>
+            <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
+            <p className={styles.intro}>
+              BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
+              <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
+              <strong> btts221</strong> (888Starz). Cette page récapitule les codes, les bonus annoncés par les opérateurs
+              et les guides d’utilisation. Les codes affichés sont des codes partenaires suivis par BTTSPredict ; leur acceptation,
+              l’existence d’une promotion et l’éligibilité ne sont pas confirmées indépendamment. Vérifiez les conditions officielles
+              correspondant à votre pays et à votre compte avant tout dépôt. 18+.
+            </p>
+          </div>
+          <div className={styles.heroAside} aria-label="Résumé des partenaires">
+            <span className={styles.heroAsideLabel}>Répertoire partenaires</span>
+            <strong>04</strong>
+            <span>codes suivis</span>
+            <div className={styles.heroRule} />
+            <small>Code exact · guide dédié · accès opérateur</small>
+          </div>
+        </header>
 
         <div className={styles.grid}>
           {BOOKMAKERS.map((b) => (
-            <section key={b.id} className={styles.card}>
+            <section key={b.id} className={styles.card} data-partner={b.id}>
+              <div className={styles.cardTop}>
+                <span className={styles.cardBrand}>{b.name}</span>
+                <span className={styles.cardType}>Code partenaire</span>
+              </div>
               <h2 className={styles.cardTitle}>
                 Code promo {b.name} <span className={styles.code}>{b.code}</span>
               </h2>
