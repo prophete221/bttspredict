@@ -749,18 +749,14 @@
   min-width: 0;
   max-width: 100%;
 }
-.promoRedesign :global([data-promo-guide]),
 .promoRedesign :global([data-promo-value]),
-.starRedesign :global([data-promo-guide]),
 .starRedesign :global([data-promo-value]) {
   width: 100%;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
 }
-.promoRedesign :global([data-promo-guide] .overflow-x-auto),
 .promoRedesign :global([data-promo-value] .overflow-x-auto),
-.starRedesign :global([data-promo-guide] .overflow-x-auto),
 .starRedesign :global([data-promo-value] .overflow-x-auto) {
   width: 100%;
   min-width: 0;
@@ -769,9 +765,7 @@
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
 }
-.promoRedesign :global([data-promo-guide] > div),
 .promoRedesign :global([data-promo-value] > div),
-.starRedesign :global([data-promo-guide] > div),
 .starRedesign :global([data-promo-value] > div) {
   min-width: 0;
   max-width: 100%;
