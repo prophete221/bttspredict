@@ -6,7 +6,12 @@ on:
       - refonte/promo-direction-artistique-2026-12-10
     paths:
       - .github/workflows/visual-preview.yml
-      - scripts/visual-audit-all-pages.mjs
+      - scripts/**
+      - src/**
+      - public/**
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -53,7 +58,7 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture every generated page on mobile and desktop
+      - name: Capture every generated page on mobile, tablet and desktop
         run: node scripts/visual-audit-all-pages.mjs
 
       - name: Upload complete visual audit
