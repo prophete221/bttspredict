@@ -49,7 +49,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'advertised deposit bonus up to 300%, cashback and weekly bonuses (offers to verify)',
+    offer: 'partner code tracked by BTTSPredict; activation and associated offer not independently confirmed',
     guideHref: '/en/code-promo-melbet',
     frHref: '/code-promo-melbet',
     signup: AFFILIATE.melbet,
