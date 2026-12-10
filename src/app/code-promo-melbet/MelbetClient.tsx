@@ -37,7 +37,7 @@ export default function MelbetClient(_props: { reviewDate?: string } = {}) {
         benefits={['Code exact : Bttswin (B majuscule)', 'Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback et bonus hebdomadaires annoncés', 'Code présenté : Bttswin']}
         steps={[
           { n: '01', title: 'Repérer le code exact', desc: 'Le code Melbet est Bttswin : un B majuscule initial, aucune espace.' },
-          { n: '02', title: 'Cocher « Participer aux offres bonus »', desc: 'Suivez les indications affichées par Melbet ; les étapes peuvent varier selon le pays et le compte.' },
+          { n: '02', title: 'Vérifier les options proposées', desc: 'Suivez uniquement les indications réellement affichées par Melbet ; aucune case précise n’est présentée ici comme obligatoire.' },
           { n: '03', title: 'Saisir le code au bon endroit', desc: 'Saisissez le code uniquement si un champ promotionnel est proposé.' },
           { n: '04', title: 'Déposer et contrôler', desc: 'Avant tout dépôt, vérifiez que l’offre et ses conditions sont clairement confirmées dans votre compte.' },
         ]}
