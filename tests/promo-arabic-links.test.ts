@@ -9,7 +9,7 @@ describe('liens des pages promotionnelles arabes', () => {
     expect(value).toContain('href={`${publicPrefix}/resultats-verifies`}')
     expect(value).toContain('href={`${publicPrefix}/historique`}')
     expect(value).toContain('href={`${publicPrefix}/methodologie`}')
-    expect(value).toContain("lang === 'ar' ? '/en/promo-codes' : '/promo-codes'")
+    expect(value).toContain("const hubHref = lang === 'fr' ? '/codes-promo' : '/en/promo-codes'")
     expect(star).toContain("href={lang === 'fr' ? '/jouer-responsable' : '/en/jouer-responsable'}")
   })
 })
