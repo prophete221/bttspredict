@@ -790,3 +790,138 @@
 .starRedesign:global([data-888starz-promo] a[data-cta^="promo-signup-"]) {
   background: #397cff !important;
 }
+
+
+/* Final shared palette: Glacier Data. Partner logos retain their own identity;
+   page surfaces, hierarchy and primary actions use one platform accent. */
+.promoRedesign {
+  color: var(--at-text-1, #EAF0F6);
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(101,185,232,.10), transparent 42%),
+    var(--at-bg, #0B1017) !important;
+}
+.promoRedesign :global(.bp-promo__hero),
+.promoRedesign :global(.bp-promo__code),
+.promoRedesign :global(.bp-promo__offer),
+.promoRedesign :global(.bp-promo__steps),
+.promoRedesign :global(.bp-promo__faq),
+.promoRedesign :global(.bp-promo__other) {
+  border-color: var(--at-line-strong, rgba(170,183,197,.24)) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, var(--at-surface-2, #182433), var(--at-surface-1, #111A24) 72%) !important;
+  box-shadow: var(--at-shadow-1, 0 8px 24px rgba(0,0,0,.24)) !important;
+}
+.promoRedesign :global(.bp-promo__hero) {
+  background:
+    radial-gradient(ellipse at 92% 4%, rgba(101,185,232,.12), transparent 40%),
+    linear-gradient(145deg, var(--at-surface-2, #182433), var(--at-surface-1, #111A24) 72%) !important;
+}
+.promoRedesign :global(.bp-promo__badge) {
+  border-color: var(--at-accent-line, rgba(101,185,232,.3)) !important;
+  color: var(--at-accent-bright, #8FCCEF) !important;
+  background: var(--at-accent-soft, rgba(101,185,232,.11)) !important;
+}
+.promoRedesign :global(.bp-promo__overline),
+.promoRedesign :global(.bp-promo__offer > div > span),
+.promoRedesign :global(.bp-promo__steps header p) {
+  color: var(--at-accent-bright, #8FCCEF) !important;
+}
+.promoRedesign :global(.bp-promo__copy-button) {
+  border-color: var(--at-accent-line, rgba(101,185,232,.3)) !important;
+  color: var(--at-text-1, #EAF0F6) !important;
+  background: var(--at-inset, #0D141D) !important;
+}
+.promoRedesign :global(.bp-promo__actions a:first-child) {
+  border-color: var(--at-accent, #65B9E8) !important;
+  color: #0B1017 !important;
+  background: var(--at-accent, #65B9E8) !important;
+  box-shadow: 0 9px 24px rgba(101,185,232,.18) !important;
+}
+.promoRedesign :global(.bp-promo__actions a:last-child) {
+  border-color: var(--at-line-strong, rgba(170,183,197,.24)) !important;
+  color: var(--at-text-1, #EAF0F6) !important;
+  background: var(--at-surface-2, #182433) !important;
+}
+.promoRedesign :global(.bp-promo__offer li),
+.promoRedesign :global(.bp-promo__steps li),
+.promoRedesign :global(.bp-promo__faq article),
+.promoRedesign :global(.bp-promo__other a) {
+  border-color: var(--at-line, rgba(170,183,197,.12)) !important;
+  background: var(--at-inset, #0D141D) !important;
+}
+.promoRedesign :global(.bp-promo__offer li i),
+.promoRedesign :global(.bp-promo__steps li > span),
+.promoRedesign :global(.bp-promo__faq article button b) {
+  color: var(--at-accent-bright, #8FCCEF) !important;
+}
+.promoRedesign :global(.bp-promo__faq article button),
+.promoRedesign :global(.bp-promo__main h1),
+.promoRedesign :global(.bp-promo__main h2),
+.promoRedesign :global(.bp-promo__main h3) {
+  color: var(--at-text-1, #EAF0F6) !important;
+}
+.promoRedesign :global(.bp-promo__intro),
+.promoRedesign :global(.bp-promo__offer p),
+.promoRedesign :global(.bp-promo__steps li p),
+.promoRedesign :global(.bp-promo__faq article p) {
+  color: var(--at-text-2, #AAB7C5) !important;
+}
+.promoRedesign :global(.bp-promo__disclosure),
+.promoRedesign :global(.bp-promo__footer) {
+  color: var(--at-text-3, #8493A6) !important;
+}
+.promoRedesign :global(.bp-promo__faq article button:focus-visible),
+.promoRedesign :global(.bp-promo__copy-button:focus-visible),
+.promoRedesign :global(.bp-promo__actions a:focus-visible),
+.promoRedesign :global(.bp-promo__other a:focus-visible) {
+  outline: 2px solid var(--at-accent-bright, #8FCCEF) !important;
+  outline-offset: 3px !important;
+}
+.starRedesign {
+  color: var(--at-text-1, #EAF0F6) !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(101,185,232,.10), transparent 36%),
+    var(--at-bg, #0B1017) !important;
+}
+.starRedesign:global([data-888starz-promo] > section),
+.starRedesign:global([data-888starz-promo] > section[data-promo-steps]),
+.starRedesign:global([data-888starz-promo] > section[data-promo-faq]) {
+  border-color: var(--at-line-strong, rgba(170,183,197,.24)) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, var(--at-surface-2, #182433), var(--at-surface-1, #111A24) 72%) !important;
+  box-shadow: var(--at-shadow-1, 0 8px 24px rgba(0,0,0,.24)) !important;
+}
+.starRedesign:global([data-888starz-promo] [data-promo-highlights] > div),
+.starRedesign:global([data-888starz-promo] [data-promo-steps] > div > div),
+.starRedesign:global([data-888starz-promo] [data-promo-faq] > div > div) {
+  border-color: var(--at-line, rgba(170,183,197,.12)) !important;
+  background: var(--at-inset, #0D141D) !important;
+}
+.starRedesign:global([data-888starz-promo] [data-promo-highlights] span),
+.starRedesign:global([data-888starz-promo] [data-promo-steps] span) {
+  color: var(--at-accent-bright, #8FCCEF) !important;
+}
+.starRedesign:global([data-888starz-promo] button[data-cta^="promo-copy-"]) {
+  border-color: var(--at-accent-line, rgba(101,185,232,.3)) !important;
+  background: var(--at-inset, #0D141D) !important;
+}
+.starRedesign:global([data-888starz-promo] a[data-cta^="promo-signup-"]) {
+  border-color: var(--at-accent, #65B9E8) !important;
+  color: #0B1017 !important;
+  background: var(--at-accent, #65B9E8) !important;
+  box-shadow: 0 9px 24px rgba(101,185,232,.18) !important;
+}
+.starRedesign:global([data-888starz-promo] a[data-cta^="promo-apk-"]) {
+  border-color: var(--at-line-strong, rgba(170,183,197,.24)) !important;
+  color: var(--at-text-1, #EAF0F6) !important;
+  background: var(--at-surface-2, #182433) !important;
+}
+.starRedesign:global([data-888starz-promo] p),
+.starRedesign:global([data-888starz-promo] [data-affiliate-disclosure]) {
+  color: var(--at-text-2, #AAB7C5) !important;
+}
+.starRedesign:global([data-888starz-promo] a:focus-visible),
+.starRedesign:global([data-888starz-promo] button:focus-visible) {
+  outline: 2px solid var(--at-accent-bright, #8FCCEF) !important;
+  outline-offset: 3px !important;
+}
