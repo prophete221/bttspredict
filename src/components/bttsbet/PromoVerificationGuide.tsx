@@ -120,44 +120,44 @@ export default function PromoVerificationGuide({ bookmaker, lang, variant = 'off
     <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={headingId}
       data-promo-verification={`${bookmaker}-${lang}-${variant}`}
       className={`${styles.verificationRedesign} relative z-10`}>
-      <div className="rounded-xl border border-[#303030] bg-[#191919] p-4 sm:p-5">
-        <p className="mb-2 text-xs font-semibold text-[#63D471]">{info.name} · <bdi dir="ltr">{info.code}</bdi></p>
+      <div className="rounded-xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-5">
+        <p className="mb-2 text-xs font-semibold text-[var(--at-accent-bright)]">{info.name} · <bdi dir="ltr">{info.code}</bdi></p>
         <h2 id={headingId} className="text-lg font-bold sm:text-xl">{focus.title}</h2>
-        <p className="mt-2 text-xs leading-5 text-[#A4A4A4]">{focus.body}</p>
-        <details className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-[#151515]">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-white">
+        <p className="mt-2 text-xs leading-5 text-[var(--at-text-2)]">{focus.body}</p>
+        <details className="mt-5 overflow-hidden rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)]">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--at-text-1)]">
             {lang === 'fr' ? 'Conditions et vérifications' : lang === 'en' ? 'Terms and checks' : 'الشروط والتحقق'}
           </summary>
-          <div className="border-t border-white/10 p-4 sm:p-5">
-            <h3 className="text-sm font-semibold text-white">{copy.before}</h3>
+          <div className="border-t border-[var(--at-line)] p-4 sm:p-5">
+            <h3 className="text-sm font-semibold text-[var(--at-text-1)]">{copy.before}</h3>
             <dl className="mt-3 grid gap-3 sm:grid-cols-2">
               {copy.checks.map(([title, body]: readonly [string, string]) => (
-                <div key={title} className="rounded-lg border border-white/10 bg-[#1B1B1B] p-3">
-                  <dt className="text-sm font-semibold text-white">{title}</dt>
-                  <dd className="mt-1 text-xs leading-5 text-[#A4A4A4]">{body}</dd>
+                <div key={title} className="rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
+                  <dt className="text-sm font-semibold text-[var(--at-text-1)]">{title}</dt>
+                  <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{body}</dd>
                 </div>
               ))}
             </dl>
-            <h3 className="mt-5 text-sm font-semibold text-white">{copy.distinction}</h3>
-            <p className="mt-2 text-xs leading-5 text-[#A4A4A4]">{copy.distinctionBody}</p>
-            <h3 className="mt-5 text-sm font-semibold text-white">{copy.trouble}</h3>
-            <ol className="mt-2 list-decimal space-y-1 ps-5 text-xs leading-5 text-[#A4A4A4]">
+            <h3 className="mt-5 text-sm font-semibold text-[var(--at-text-1)]">{copy.distinction}</h3>
+            <p className="mt-2 text-xs leading-5 text-[var(--at-text-2)]">{copy.distinctionBody}</p>
+            <h3 className="mt-5 text-sm font-semibold text-[var(--at-text-1)]">{copy.trouble}</h3>
+            <ol className="mt-2 list-decimal space-y-1 ps-5 text-xs leading-5 text-[var(--at-text-2)]">
               {copy.steps.map((step) => <li key={step}>{step}</li>)}
             </ol>
-            <p className="mt-4 border-s-2 border-[#63D471] ps-3 text-xs leading-5 text-[#A4A4A4]">{copy.limits}</p>
+            <p className="mt-4 border-s-2 border-[var(--at-accent)] ps-3 text-xs leading-5 text-[var(--at-text-2)]">{copy.limits}</p>
             {sources.length > 0 && (
-              <aside className="mt-5 border-t border-white/10 pt-4" aria-label={copy.sources}>
-                <h3 className="text-xs font-semibold text-white">{copy.sources}</h3>
-                <p className="mt-1 text-xs leading-5 text-[#A4A4A4]">{copy.sourceNote}</p>
+              <aside className="mt-5 border-t border-[var(--at-line)] pt-4" aria-label={copy.sources}>
+                <h3 className="text-xs font-semibold text-[var(--at-text-1)]">{copy.sources}</h3>
+                <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.sourceNote}</p>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-                  {sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer" className="text-[#63D471] underline underline-offset-4">{source.label}</a></li>)}
+                  {sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer" className="text-[var(--at-accent-bright)] underline underline-offset-4">{source.label}</a></li>)}
                 </ul>
               </aside>
             )}
           </div>
         </details>
         {bookmaker === '888starz' && variant === 'code' && (
-          <a href={`${lang === 'fr' ? '' : `/${lang}`}/bonus-888starz`} className="mt-4 inline-block text-sm font-semibold text-[#63D471] underline underline-offset-4">{copy.related}</a>
+          <a href={`${lang === 'fr' ? '' : `/${lang}`}/bonus-888starz`} className="mt-4 inline-block text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.related}</a>
         )}
       </div>
     </section>
