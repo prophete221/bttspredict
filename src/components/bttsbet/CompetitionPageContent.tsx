@@ -56,7 +56,7 @@ export default function CompetitionPageContent({ competition, locale, initialFee
             <p className="mt-3 text-sm sm:text-base leading-7 text-[var(--at-text-2)]">{copy.subtitle}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-[var(--at-text-2)]">
               {updated && <span className="inline-flex items-center gap-2"><CalendarDays size={14} aria-hidden="true" />{copy.updated}: <time dateTime={feed.lastUpdated || undefined}>{updated}</time></span>}
-              {feed.status === 'ready' && <span role="status">{copy.count(matches.length)}</span>}
+              {feed.status === 'ready' && <span role="status" className="inline-flex min-h-8 items-center rounded-full border border-[var(--at-accent-line)] bg-[var(--at-accent-soft)] px-3 py-1 font-semibold text-[var(--at-accent-bright)]">{copy.count(matches.length)}</span>}
             </div>
           </section>
           <div className="mt-5 flex flex-wrap items-start justify-between gap-4 rounded-2xl border px-4 py-3.5 text-xs leading-6 text-[var(--at-text-2)]" style={{ borderColor: 'var(--at-line)', backgroundColor: 'var(--at-surface-1)' }}>
