@@ -20,7 +20,7 @@ describe('partner offer summary', () => {
     expect((fr.match(/<table/g) ?? []).length).toBe(1)
     expect(fr).not.toContain('Les quatre codes partenaires en un coup d’œil')
     expect(fr).toContain('href="/codes-promo"')
-    expect(ar).toContain('href="/en/promo-codes"')
+    expect(ar).not.toContain('href="/en/promo-codes"')
     expect(fr).toContain('aria-label="Avantages annoncés et vérifications"')
     expect(fr).toContain('tabindex="0"')
   })
