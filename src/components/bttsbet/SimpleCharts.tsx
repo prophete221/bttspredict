@@ -12,6 +12,12 @@ export function fmtPct(value: number | string | null | undefined, lang: string):
   return lang === 'fr' ? s.replace('.', ',') : s
 }
 
+function outcomeLabels(lang: string) {
+  if (lang === 'fr') return { won: 'Gagnés', lost: 'Perdus' }
+  if (lang === 'ar') return { won: 'فوز', lost: 'خسارة' }
+  return { won: 'WIN', lost: 'LOST' }
+}
+
 /** Barre horizontale de répartition (valeur réelle, libellé + dénominateur). */
 export function RateBar({ label, rate, won, lost, lang, color = '#2F7DFF', note }: {
   label: string
@@ -23,6 +29,7 @@ export function RateBar({ label, rate, won, lost, lang, color = '#2F7DFF', note 
   note?: string
 }) {
   const total = won + lost
+  const outcomes = outcomeLabels(lang)
   const pct = rate !== null && total > 0 ? Math.max(0, Math.min(100, rate)) : null
   const verifiedWord = lang === 'fr' ? `vérifié${total > 1 ? 's' : ''}` : lang === 'ar' ? 'موثقة' : 'verified'
   return (
@@ -34,13 +41,13 @@ export function RateBar({ label, rate, won, lost, lang, color = '#2F7DFF', note 
         </span>
       </div>
       <div className="h-2.5 rounded-full bg-[#0B0F14] border border-[#223041] overflow-hidden" role="img"
-        aria-label={`${label} : ${pct !== null ? fmtPct(pct.toFixed(1), lang) : '—'} % — ${won} WIN / ${lost} LOST / ${total} ${verifiedWord}`}>
+        aria-label={`${label} : ${pct !== null ? fmtPct(pct.toFixed(1), lang) : '—'} % — ${won} ${outcomes.won} / ${lost} ${outcomes.lost} / ${total} ${verifiedWord}`}>
         {pct !== null && (
           <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
         )}
       </div>
       <div className="mt-1 text-xs text-[#9DABBB]">
-        <span className="tracking-win-text">{won} WIN</span> · {lost} LOST · {total} {verifiedWord}
+        <span className="tracking-win-text">{won} {outcomes.won}</span> · {lost} {outcomes.lost} · {total} {verifiedWord}
         {total > 0 && total < 30 && (
           <span className="ml-2 px-1.5 py-0.5 rounded text-[12px]" style={{ backgroundColor: 'rgba(251,191,36,0.12)', color: '#D9A548' }}>
             {lang === 'fr' ? 'échantillon faible' : lang === 'ar' ? 'عينة صغيرة' : 'small sample'}
@@ -73,7 +80,7 @@ export function RateBar({ label, rate, won, lost, lang, color = '#2F7DFF', note 
   return (
     <div>
       <div className="h-4 rounded-full overflow-hidden flex border border-[#223041]" role="img"
-        aria-label={`${won} WIN, ${lost} LOST${pending > 0 ? `, ${pending} ${pendingWord}` : ''}${unverifiable > 0 ? `, ${unverifiable} ${unverifiableWord}` : ''} / ${total} ${countWord}`}>
+        aria-label={`${won} ${labels.won}, ${lost} ${labels.lost}${pending > 0 ? `, ${pending} ${pendingWord}` : ''}${unverifiable > 0 ? `, ${unverifiable} ${unverifiableWord}` : ''} / ${total} ${countWord}`}>
         <div className="tracking-win-fill" style={{ width: seg(won), backgroundColor: '#4CC38A' }} />
         <div style={{ width: seg(lost), backgroundColor: '#F87171' }} />
         {pending > 0 && <div style={{ width: seg(pending), backgroundColor: '#D9A548' }} />}
@@ -102,6 +109,7 @@ export function CumulativeLine({ points, lang }: {
   if (points.length < 2) {
     return <p className="text-xs text-[#9DABBB] py-6 text-center">{lang === 'fr' ? 'Données insuffisantes pour tracer une évolution.' : lang === 'ar' ? 'بيانات غير كافية لتتبع التطور.' : 'Not enough data to plot a trend.'}</p>
   }
+  const outcomes = outcomeLabels(lang)
   const W = 640, H = 200, PAD_L = 34, PAD_R = 10, PAD_T = 12, PAD_B = 26
   const maxY = Math.max(...points.map(p => Math.max(p.cumWon, p.cumLost)), 1)
   const x = (i: number) => PAD_L + (i / (points.length - 1)) * (W - PAD_L - PAD_R)
@@ -112,7 +120,7 @@ export function CumulativeLine({ points, lang }: {
   return (
     <div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img"
-        aria-label={`${lang === 'fr' ? 'Évolution cumulée' : lang === 'ar' ? 'التطور التراكمي' : 'Cumulative trend'} : ${points[points.length - 1].cumWon} WIN, ${points[points.length - 1].cumLost} LOST ${lang === 'fr' ? 'au' : lang === 'ar' ? 'حتى' : 'as of'} ${fmtDate(points[points.length - 1].date)}`}>
+        aria-label={`${lang === 'fr' ? 'Évolution cumulée' : lang === 'ar' ? 'التطور التراكمي' : 'Cumulative trend'} : ${points[points.length - 1].cumWon} ${outcomes.won}, ${points[points.length - 1].cumLost} ${outcomes.lost} ${lang === 'fr' ? 'au' : lang === 'ar' ? 'حتى' : 'as of'} ${fmtDate(points[points.length - 1].date)}`}>
         {yTicks.map(t => (
           <g key={t}>
             <line x1={PAD_L} x2={W - PAD_R} y1={y(t)} y2={y(t)} stroke="#223041" strokeWidth="1" />
@@ -122,10 +130,10 @@ export function CumulativeLine({ points, lang }: {
         <path className="tracking-win-svg-stroke" d={path('cumWon')} fill="none" stroke="#4CC38A" strokeWidth="2.5" />
         <path d={path('cumLost')} fill="none" stroke="#F87171" strokeWidth="2.5" />
         <text className="tracking-win-svg-fill" x={x(points.length - 1)} y={y(points[points.length - 1].cumWon) - 6} textAnchor="end" fontSize="11" fill="#4CC38A" fontWeight="bold">
-          {points[points.length - 1].cumWon} WIN
+          {points[points.length - 1].cumWon} {outcomes.won}
         </text>
         <text x={x(points.length - 1)} y={y(points[points.length - 1].cumLost) + 14} textAnchor="end" fontSize="11" fill="#F87171" fontWeight="bold">
-          {points[points.length - 1].cumLost} LOST
+          {points[points.length - 1].cumLost} {outcomes.lost}
         </text>
         <text x={PAD_L} y={H - 8} fontSize="11" fill="#6B7A8C">{fmtDate(points[0].date)}</text>
         <text x={W - PAD_R} y={H - 8} textAnchor="end" fontSize="11" fill="#6B7A8C">{fmtDate(points[points.length - 1].date)}</text>
@@ -147,14 +155,15 @@ export function DailyBars({ days, lang }: {
   if (days.length === 0) {
     return <p className="text-xs text-[#9DABBB] py-6 text-center">{lang === 'fr' ? 'Aucune vérification sur la période.' : lang === 'ar' ? 'لا يوجد تحقق خلال الفترة.' : 'No verification over this period.'}</p>
   }
+  const outcomes = outcomeLabels(lang)
   const max = Math.max(...days.map(d => d.won + d.lost), 1)
   return (
     <div>
       <div className="flex items-end gap-1 h-32" role="img"
-        aria-label={days.map(d => `${d.date} : ${d.won} WIN, ${d.lost} LOST`).join('; ')}>
+        aria-label={days.map(d => `${d.date} : ${d.won} ${outcomes.won}, ${d.lost} ${outcomes.lost}`).join('; ')}>
         {days.map(d => (
           <div key={d.date} className="flex-1 flex flex-col items-center justify-end h-full min-w-0"
-            title={`${d.date} — ${d.won} WIN / ${d.lost} LOST`}>
+            title={`${d.date} — ${d.won} ${outcomes.won} / ${d.lost} ${outcomes.lost}`}>
             <div className="w-full flex flex-col justify-end" style={{ height: `${((d.won + d.lost) / max) * 100}%`, minHeight: '4px' }}>
               {d.won > 0 && <div className="w-full rounded-t-sm tracking-win-fill" style={{ height: `${(d.won / (d.won + d.lost)) * 100}%`, backgroundColor: '#4CC38A' }} />}
               {d.lost > 0 && <div className="w-full" style={{ height: `${(d.lost / (d.won + d.lost)) * 100}%`, backgroundColor: '#F87171' }} />}
@@ -164,7 +173,7 @@ export function DailyBars({ days, lang }: {
         ))}
       </div>
       <p className="text-xs text-[#6B7A8C] mt-2">
-        {lang === 'fr' ? `${days.length} jour(s) avec au moins une vérification — WIN en vert, LOST en rouge. Aucun jour inventé.` :
+        {lang === 'fr' ? `${days.length} jour(s) avec au moins une vérification — Gagnés en vert, Perdus en rouge. Aucun jour inventé.` :
           lang === 'en' ? `${days.length} day(s) with at least one verification — WIN in green, LOST in red. No fabricated days.` :
             `${days.length} يوم بتحقق واحد على الأقل — الأخضر فوز والأحمر خسارة. لا توجد أيام مؤلفة.`}
       </p>
