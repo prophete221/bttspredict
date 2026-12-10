@@ -69,7 +69,6 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
   if (bookmaker === 'linebet') {
     return lang === 'fr'
       ? [
-          { href: '/code-promo-linebet-senegal', label: 'Code promo Linebet Sénégal : guide local et conditions' },
           { href: '/en/code-promo-linebet', label: 'Linebet promo code VISION221 — English guide' },
           { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
