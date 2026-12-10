@@ -174,7 +174,7 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
             <a href={`${publicPrefix}/resultats-verifies`} className="font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.linkResults}</a>
             <a href={`${publicPrefix}/historique`} className="font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.linkHistory}</a>
             <a href={`${publicPrefix}/methodologie`} className="font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.linkMethod}</a>
-            <a href={hubHref} className="font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.linkHub}</a>
+            {lang !== 'ar' && <a href={hubHref} className="font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.linkHub}</a>}
           </nav>
         </div>
       </div>
