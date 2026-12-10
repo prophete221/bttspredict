@@ -38,7 +38,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       badge: 'CODE PARTENAIRE 1XBET',
       title: 'Code promo 1xBet vipbtts : où le saisir et le vérifier',
       intro: 'BTTSPredict présente vipbtts comme code partenaire 1xBet. Nous n’avons pas confirmé qu’il active une promotion précise. La disponibilité dépend du pays et du compte : vérifiez que 1xBet reconnaît le code et affiche les conditions applicables avant tout dépôt.',
-      status: 'Bonus jusqu’à 300 %, cashback et bonus hebdomadaires annoncés. Vérifiez votre éligibilité et les conditions affichées dans votre compte.',
+      status: 'Code partenaire présenté par BTTSPredict. Activation et offre associée non confirmées indépendamment ; vérifiez leur acceptation et les conditions dans votre compte.',
       steps: [
         { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
         { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez-le uniquement si 1xBet affiche un champ promotionnel, puis vérifiez que le code est accepté.' },
@@ -49,7 +49,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       badge: '1XBET PARTNER CODE',
       title: '1xBet promo code vipbtts: where to enter and check it',
       intro: 'BTTSPredict displays vipbtts as a 1xBet partner code. We have not confirmed that it activates a specific promotion. Availability depends on country and account: check that 1xBet recognises the code and displays the applicable terms before depositing.',
-      status: 'Bonuses up to 300%, cashback and weekly bonuses are announced. Check your eligibility and the terms displayed in your account.',
+      status: 'Partner code displayed by BTTSPredict. Activation and any associated offer have not been independently confirmed; check acceptance and terms in your account.',
       steps: [
         { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
         { n: '02', title: 'Check for a code field', desc: 'Enter it only if 1xBet displays a promo-code field, then confirm that the code is accepted.' },
@@ -60,7 +60,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       badge: 'رمز شريك 1XBET',
       title: 'رمز 1xBet الترويجي vipbtts: مكان إدخاله والتحقق منه',
       intro: 'تعرض BTTSPredict الرمز vipbtts كرمز شريك لـ 1xBet. ولم نؤكد أنه يفعّل عرضاً محدداً. يعتمد التوفر على البلد والحساب؛ تحقق من تعرف 1xBet على الرمز وظهور الشروط المطبقة قبل الإيداع.',
-      status: 'يُعلن عن مكافآت تصل إلى 300٪ واسترداد نقدي ومكافآت أسبوعية. تحقق من أهليتك والشروط الظاهرة في حسابك.',
+      status: 'رمز شريك تعرضه BTTSPredict. لم يتم تأكيد تفعيله أو أي عرض مرتبط به بشكل مستقل؛ تحقق من القبول والشروط في حسابك.',
       steps: [
         { n: '01', title: 'انسخ vipbtts', desc: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
         { n: '02', title: 'تحقق من خانة الرمز', desc: 'أدخله فقط إذا عرضت 1xBet خانة للرمز الترويجي، ثم تأكد من قبوله.' },
@@ -73,7 +73,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       badge: 'CODE PARTENAIRE LINEBET',
       title: 'Code promo Linebet VISION221 : où le saisir et le vérifier',
       intro: 'BTTSPredict présente VISION221 comme code partenaire Linebet. Son acceptation et l’offre éventuellement associée n’ont pas été confirmées indépendamment. L’accès au service et l’éligibilité dépendent du pays et du compte.',
-      status: 'Bonus jusqu’à 300 %, cashback et bonus hebdomadaires annoncés. Vérifiez votre éligibilité et les conditions affichées dans votre compte.',
+      status: 'Code partenaire présenté par BTTSPredict. Activation et offre associée non confirmées indépendamment ; vérifiez leur acceptation et les conditions dans votre compte.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez-le uniquement si Linebet affiche un champ promotionnel, puis vérifiez qu’il est accepté.' },
@@ -84,7 +84,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       badge: 'LINEBET PARTNER CODE',
       title: 'Linebet promo code VISION221: where to enter and check it',
       intro: 'BTTSPredict displays VISION221 as a Linebet partner code. Its acceptance and any associated offer have not been independently confirmed. Service access and eligibility depend on country and account.',
-      status: 'Bonuses up to 300%, cashback and weekly bonuses are announced. Check your eligibility and the terms displayed in your account.',
+      status: 'Partner code displayed by BTTSPredict. Activation and any associated offer have not been independently confirmed; check acceptance and terms in your account.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Check for a code field', desc: 'Enter it only if Linebet displays a promo-code field, then confirm it is accepted.' },
@@ -95,7 +95,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       badge: 'رمز شريك LINEBET',
       title: 'رمز Linebet الترويجي VISION221: مكان إدخاله والتحقق منه',
       intro: 'تعرض BTTSPredict الرمز VISION221 كرمز شريك لـ Linebet. ولم يتم تأكيد قبوله أو أي عرض مرتبط به بشكل مستقل. يعتمد الوصول إلى الخدمة والأهلية على البلد والحساب.',
-      status: 'يُعلن عن مكافآت تصل إلى 300٪ واسترداد نقدي ومكافآت أسبوعية. تحقق من أهليتك والشروط الظاهرة في حسابك.',
+      status: 'رمز شريك تعرضه BTTSPredict. لم يتم تأكيد تفعيله أو أي عرض مرتبط به بشكل مستقل؛ تحقق من القبول والشروط في حسابك.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'تحقق من خانة الرمز', desc: 'أدخله فقط إذا عرضت Linebet خانة للرمز الترويجي، ثم تأكد من قبوله.' },
@@ -176,10 +176,10 @@ export default function LocalizedPromoClient({ bookmaker }: { bookmaker: Bookmak
           offerHeadline={langKey === 'fr' ? 'Statut du code partenaire' : langKey === 'en' ? 'Partner code status' : 'حالة رمز الشريك'}
           offerSub={copy.status}
           benefits={langKey === 'en'
-            ? ['Bonus up to 300%', 'Cashback', 'Weekly bonuses']
+            ? ['Partner code supplied by BTTSPredict', 'Acceptance must be checked in your account', 'Terms depend on country and account']
             : langKey === 'ar'
-              ? ['مكافأة تصل إلى 300٪', 'استرداد نقدي', 'مكافآت أسبوعية']
-              : ['Bonus jusqu’à 300 %', 'Cashback', 'Bonus hebdomadaires']}
+              ? ['رمز شريك تعرضه BTTSPredict', 'يجب التحقق من القبول في حسابك', 'تختلف الشروط حسب البلد والحساب']
+              : ['Code partenaire présenté par BTTSPredict', 'Acceptation à vérifier dans votre compte', 'Conditions selon le pays et le compte']}
           steps={copy.steps}
           faq={faq}
         />
