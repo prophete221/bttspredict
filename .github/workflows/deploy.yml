@@ -506,7 +506,9 @@ jobs:
             # persisted to main. Retry once on a harmless concurrent main push;
             # real data conflicts fail closed before FTP.
             git fetch origin main
-            git rebase origin/main
+            # The static build can update tracked generated files after the data commit.
+            # Autostash those unrelated worktree changes while rebasing the data commit.
+            git -c rebase.autoStash=true rebase origin/main
             git push origin HEAD:main
           else
             echo "Aucune nouvelle donnée à enregistrer; le build utilise le HEAD courant."
