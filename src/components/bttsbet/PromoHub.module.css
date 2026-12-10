@@ -195,7 +195,7 @@
   .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .card { padding: 18px; }
   .section { margin-top: 8px; }
-  .steps li { padding-inline-start: 48px; }
+  .steps li { padding-inline-start: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cta { transition: none; }
