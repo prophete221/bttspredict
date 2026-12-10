@@ -82,6 +82,11 @@ describe('deployment safety gates', () => {
     const commitDataStep = deploy.split('      - name: Commit data')[1]?.split('      - name: ')[0] ?? ''
     expect(commitDataStep).toContain("github.event_name != 'push'")
     expect(commitDataStep).toContain("inputs.mode != 'code'")
+    expect(commitDataStep).not.toContain('continue-on-error: true')
+    expect(commitDataStep).toContain('git fetch origin main')
+    expect(commitDataStep).toContain('git rebase origin/main')
+    expect(commitDataStep).toContain('git push origin HEAD:main')
+    expect(commitDataStep).toContain('set -euo pipefail')
   })
 
   it('limits real Gemini validation to the trusted PR branch and skips VIP on public-only deploys', () => {
