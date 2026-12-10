@@ -1,9 +1,11 @@
 name: Visual baseline captures
 
 on:
-  pull_request:
+  push:
     branches:
-      - main
+      - visual/bttspredict-capture-tool-2026-12-10
+    paths:
+      - .github/workflows/visual-baseline.yml
 
 permissions:
   contents: read
