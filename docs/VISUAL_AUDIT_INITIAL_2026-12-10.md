@@ -58,9 +58,10 @@ Le manifeste de l'artefact indique **186 routes, 186 captures mobiles et 186 cap
 ## Routes promotionnelles auditées
 
 20 routes liées aux promotions : 17 pages partenaires, deux hubs et une route de redirection historique.
-- FR : `/code-promo-1xbet`, `/code-promo-linebet`, `/code-promo-linebet-senegal`, `/code-promo-melbet`, `/bonus-888starz`, `/bonus-888starz-btts221`.
-- EN : les six routes équivalentes sous `/en/`.
+- FR : `/code-promo-1xbet`, `/code-promo-linebet`, `/code-promo-linebet-senegal`, `/code-promo-melbet`, `/bonus-888starz`, `/bonus-888starz-btts221`, `/codes-promo`.
+- EN : `/en/code-promo-1xbet`, `/en/code-promo-linebet`, `/en/code-promo-linebet-senegal`, `/en/code-promo-melbet`, `/en/bonus-888starz`, `/en/bonus-888starz-btts221`, `/en/promo-codes`.
 - AR : `/ar/code-promo-1xbet`, `/ar/code-promo-linebet`, `/ar/code-promo-melbet`, `/ar/bonus-888starz`, `/ar/bonus-888starz-btts221`.
+- Route historique de redirection : `/linebet-promo-code` (redirige vers la page EN canonique).
 
 ## Plan de correction approuvé par le propriétaire
 
@@ -69,7 +70,7 @@ Le manifeste de l'artefact indique **186 routes, 186 captures mobiles et 186 cap
 3. Retirer les pourcentages, cashback, bonus hebdomadaires et promesses « mondial/international » qui ne sont pas prouvés pour le code précis.
 4. Réduire les blocs répétés, les FAQ redondantes et les dates générées automatiquement qui ne correspondent pas à une vérification réelle.
 5. Préserver les routes, canoniques, hreflang, données structurées cohérentes, codes affiliés et les cinq pages SEO protégées.
-6. Générer de nouvelles captures de toutes les routes du build après correction, mobile et desktop (et tablette si le pipeline peut la capturer sans perturber le build).
+6. Générer de nouvelles captures de toutes les routes du build après correction, mobile, tablette et desktop.
 7. Réinspecter visuellement toutes les routes et chaque langue, puis ouvrir individuellement les pages promo corrigées en pleine taille.
 8. Ne valider que si le manifeste, les tests, la comparaison SEO et la revue visuelle confirment le résultat. Aucun merge ni déploiement sans autorisation séparée.
 
