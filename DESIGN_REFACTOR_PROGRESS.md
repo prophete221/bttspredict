@@ -1030,3 +1030,50 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Inspection après correction : à exécuter après captures.
 - Tests/build/CI : non exécutés pendant cette session ; aucun statut vert à annoncer.
 - Prochaine tâche : corriger les composants éditoriaux partagés des pages promotionnelles et leurs métadonnées localisées, sans toucher aux pages protégées.
+
+
+---
+
+## 23. Session du 10 décembre 2026 — corrections éditoriales des pages promo et pipeline de recontrôle
+
+### Couverture corrigée
+- Le périmètre comprend 20 routes liées aux promotions : 17 pages partenaires (6 FR, 6 EN, 5 AR), deux hubs (`/codes-promo`, `/en/promo-codes`) et la route historique de redirection `/linebet-promo-code`.
+- Les hubs FR/EN ont été inclus après inspection individuelle : leurs cartes reprenaient aussi des promesses de bonus non confirmées.
+
+### Corrections éditoriales effectuées sur la branche
+- Les copies FR/EN/AR de 1xBet, Linebet, Melbet et 888Starz distinguent désormais le code partenaire de l'offre opérateur.
+- Retrait des affirmations positives non prouvées sur bonus 300 %, cashback, bonus hebdomadaires et disponibilité mondiale/internationale.
+- Les textes indiquent que l'acceptation, l'offre associée et l'éligibilité par pays/compte ne sont pas confirmées indépendamment.
+- Les étapes d'utilisation sont conditionnelles : saisir le code seulement si l'opérateur affiche un champ prévu à cet effet ; vérifier son acceptation et lire les conditions avant tout dépôt.
+- FAQ ramenées à quatre questions utiles par bookmaker et langue, sans prétendre qu'un bonus est garanti.
+- Le code exact reste inchangé : `vipbtts`, `VISION221`, `Bttswin`, `btts221`.
+- Les hubs FR/EN ne présentent plus les bonus annoncés comme des avantages acquis ; les CTA invitent à consulter l'opérateur et vérifier le code.
+- La route historique `/linebet-promo-code` a été neutralisée sur son texte de secours ; elle conserve sa redirection/canonical existante.
+- Le composant de statut partagé distingue code, activation et conditions, avec lien vers les règles officielles disponibles.
+- Les blocs de vérification redondants ont été retirés des pages promo ; les composants historiques non utilisés ont été neutralisés pour ne pas conserver d'affirmations trompeuses dans le code source.
+- Les dates calculées automatiquement ont été retirées des métadonnées `dateModified` des pages promo/hubs concernées ; ne pas simuler une vérification éditoriale par la date du jour.
+- Divulgation affiliée 888Starz conservée et clarifiée dans les trois langues.
+- Les routes, canoniques, alternates/hreflang et liens affiliés existants ont été préservés autant que possible ; aucun des cinq chemins SEO protégés n'a été modifié.
+
+### Tests et pipeline de captures
+- Les tests ciblés ont été adaptés au nouveau contenu factuel et aux nouvelles sections compactes.
+- Échecs observés sur un premier run de tests : assertions obsolètes qui attendaient les anciennes promesses 300 %, tableaux d'avantages et anciennes formulations ; corrections des tests effectuées. Un second run est en cours ; aucun statut vert n'est encore confirmé.
+- Le pipeline visuel a été étendu à trois formats : mobile 390×844, tablette 768×1024, desktop 1440×900.
+- Chaque route est capturée en pleine page. Le manifeste contrôle HTTP 200, `lang`, RTL arabe, erreurs console/page et débordement horizontal.
+- Des planches top-fold et pleine page sont générées par viewport pour faciliter l'inspection de toutes les routes.
+- Le workflow est déclenché par les changements source/script et annule les captures obsolètes pour éviter les campagnes concurrentes.
+
+### Sécurité
+- Branche dédiée uniquement : `refonte/promo-direction-artistique-2026-12-10`.
+- PR #181 reste en brouillon.
+- Les runs PR affichent les jobs `deploy` en `skipped` sur cette branche ; aucun déploiement de production n'a été lancé.
+- Aucun merge, aucune modification de `main`, aucune modification des cinq pages SEO protégées.
+
+### État actuel
+- Inspection initiale : terminée sur les 186 routes du build de référence, 372 captures mobile/desktop.
+- Corrections éditoriales : effectuées sur les 20 routes promo liées.
+- Nouvelles captures mobile/tablette/desktop : run visuel en cours sur le dernier commit de correction.
+- Réinspection visuelle après correction : à faire après la fin du run et l'examen des nouveaux artefacts.
+- Tests/lint/typecheck/build : en cours via GitHub Actions ; attendre les résultats.
+- Prochaine étape : récupérer le dernier artefact, inspecter les planches de toutes les routes/langues, ouvrir individuellement les pages promo corrigées, corriger tout défaut constaté, puis relancer captures et tests si nécessaire.
+- Autorisation merge/deploy : non.
