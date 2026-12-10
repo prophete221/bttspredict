@@ -1,6 +1,5 @@
-/** Server-rendered help, imported only by the zero-click routes audited on 2026-11-10.
- * No offer validation date, operator-specific eligibility or bonus terms are inferred.
- * Existing shared promo clients and their protected consumers remain untouched.
+/** Shared server-rendered verification section for partner promo pages.
+ * It does not validate live operator offers or infer account-specific eligibility or bonus terms.
  */
 import styles from './PromoPageRedesign.module.css'
 
