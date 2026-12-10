@@ -293,7 +293,7 @@ function StatusBadge({ kind, label }: { kind: 'won' | 'lost' | 'pending'; label:
 export default async function MatchPage({ params }: PageProps) {
   const { slug, locale = 'fr' } = await params as { slug: string; locale?: Locale }
   const sourceMatch = getMatchBySlug(slug)
-  const match = locale === 'fr' ? resolveMatchPageLogos(slug, sourceMatch) : sourceMatch
+  const match = resolveMatchPageLogos(slug, sourceMatch)
 
   if (!match) notFound()
   const copy = MATCH_COPY[locale]

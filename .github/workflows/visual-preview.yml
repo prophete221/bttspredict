@@ -56,6 +56,9 @@ jobs:
       - name: Build static export from this branch
         run: npm run build
 
+      - name: Apply production static-export language correction
+        run: node scripts/fix-html-lang.mjs out
+
       - name: Install Playwright and Chromium in an isolated prefix
         run: |
           npm install --prefix /tmp/btts-playwright playwright@1.57.0

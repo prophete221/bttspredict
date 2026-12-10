@@ -62,7 +62,12 @@ try {
       page.setDefaultNavigationTimeout(30000);
       page.setDefaultTimeout(12000);
       const consoleErrors = [];
+      const networkErrors = [];
       page.on("pageerror", error => consoleErrors.push(error.message.slice(0, 300)));
+      page.on("requestfailed", request => networkErrors.push({ kind: "requestfailed", url: request.url(), resourceType: request.resourceType(), error: request.failure()?.errorText || "request failed" }));
+      page.on("response", response => {
+        if (response.status() >= 400) networkErrors.push({ kind: "http", status: response.status(), url: response.url(), resourceType: response.request().resourceType() });
+      });
       page.on("console", message => {
         if (message.type() === "error") consoleErrors.push(message.text().slice(0, 300));
       });
@@ -101,7 +106,8 @@ try {
           file: fileName,
           status: response?.status() ?? null,
           ...details,
-          consoleErrors
+          consoleErrors,
+          networkErrors
         };
         record.captures[viewport.name] = capture;
 
@@ -124,6 +130,11 @@ try {
           const message = `Arabic route is not RTL: dir=${capture.direction}`;
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
+        }
+        if (networkErrors.length) {
+          const message = `Network errors: ${networkErrors.length} — ${networkErrors.map(error => `${error.kind} ${error.status || ""} ${error.resourceType} ${error.url} ${error.error || ""}`).join(" | ").slice(0, 1200)}`;
+          record.errors.push({ viewport: viewport.name, message, networkErrors });
+          failures.push({ route, viewport: viewport.name, message, networkErrors });
         }
         if (consoleErrors.length) {
           const message = `Console/page errors: ${consoleErrors.length} — ${consoleErrors.join(" | ").slice(0, 900)}`;

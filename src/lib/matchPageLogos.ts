@@ -5,13 +5,8 @@ type MatchWithLogos = {
   awayLogo?: string
 }
 
-const FIXED_MATCH_PAGE_SLUGS = new Set([
-  'brondby-vs-rosenborg-2026-11-11',
-  'nantes-vs-lens-2026-11-13',
-])
-
 export function resolveMatchPageLogos<T extends MatchWithLogos>(slug: string, match: T | null): T | null {
-  if (!match || !FIXED_MATCH_PAGE_SLUGS.has(slug)) return match
+  if (!match) return null
 
   return {
     ...match,
