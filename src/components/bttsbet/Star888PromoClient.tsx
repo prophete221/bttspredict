@@ -200,7 +200,7 @@ export default function Star888PromoClient({
             <p data-affiliate-disclosure className="mt-4 text-center text-xs leading-relaxed text-[#9FB6BB]">{copy.affiliateDisclosure}</p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#9FB6BB]">
               <span>18+</span><span aria-hidden="true">·</span>
-              <a href={lang === 'fr' ? '/jouer-responsable' : lang === 'ar' ? '/en/jouer-responsable' : '/en/jouer-responsable'} className="font-semibold text-white underline underline-offset-2">{copy.responsible}</a>
+              <a href={lang === 'fr' ? '/jouer-responsable' : '/en/jouer-responsable'} className="font-semibold text-white underline underline-offset-2">{copy.responsible}</a>
             </div>
           </div>
         </div>
