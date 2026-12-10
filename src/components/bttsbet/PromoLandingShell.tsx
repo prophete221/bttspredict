@@ -123,7 +123,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
 
         <section className="bp-promo__offer" aria-labelledby="promo-offer-title">
           <div><span>{p.brand}</span><h2 id="promo-offer-title">{p.offerHeadline}</h2><p>{p.offerSub}</p></div>
-          <ul>{p.benefits.map(item => <li key={item}><i aria-hidden="true">✓</i>{item}</li>)}</ul>
+          {p.benefits.length > 0 && <ul>{p.benefits.map(item => <li key={item}><i aria-hidden="true">✓</i>{item}</li>)}</ul>}
         </section>
 
         <section className="bp-promo__steps" aria-labelledby="promo-steps-title">
