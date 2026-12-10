@@ -1152,3 +1152,53 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Les grandes familles à valider restent : accueil, pronostics, fiches match, compétitions, résultats/statistiques/historique, VIP, pages éditoriales/légales et toutes les variantes FR/EN/AR/RTL.
 - Les cinq pages SEO protégées restent protégées ; les expressions Plateforme N°1 Mondiale et BTTS & Over 2.5 Master doivent rester intactes.
 - PR #181 reste en brouillon. Aucun merge, aucun déploiement, aucun changement de main ou de production.
+
+---
+
+## 25. Session du 10 décembre 2026 — correction des fiches match, visibilité des cotes et audit visuel exploitable
+
+### Reprise et garde-fous
+- Roadmap relue avant intervention ; travail poursuivi uniquement sur `refonte/promo-direction-artistique-2026-12-10` / PR #181.
+- `main`, production et les cinq pages SEO protégées n'ont pas été modifiées. Aucun merge ni déploiement.
+- Dernier SHA applicatif poussé : `c37f79aa44386f437ea667a883232dc12c5867fe`.
+
+### Corrections applicatives
+- `src/lib/teamLogoOverrides.ts` : ajout d'un remplacement ciblé pour le logo ESPN invalide de Marseille (ID 131298 vers le logo Marseille 176).
+- `src/lib/matchPageLogos.ts` et `src/app/match/[slug]/page.tsx` : résolution des logos appliquée à toutes les fiches match, y compris EN, au lieu de deux seuls slugs FR.
+- `src/components/bttsbet/PredictionCardV2.tsx` : ajout d'une rangée de cotes visible dans la carte lorsqu'une source fournit réellement les valeurs 1/N/2 et Over 2.5 ; les valeurs absentes restent masquées. Les cotes ne sont plus enfouies uniquement dans le panneau d'analyse.
+- `src/app/art-2026.css` : style compact de la rangée de cotes, alignement RTL conservé par une zone numérique LTR.
+- `tests/art-system.test.ts` : garde-fou sur la présence et l'emplacement visible de la rangée de cotes.
+
+### Audit visuel corrigé
+- `scripts/visual-audit-all-pages.mjs` : journalisation des réponses HTTP 4xx/5xx et des requêtes échouées avec URL et type de ressource, en plus des erreurs console.
+- Les captures des 186 routes sont désormais faites avec un consentement analytique de test déjà enregistré afin que le panneau cookie ne masque pas le contenu des pages pendant l'inspection.
+- Trois captures dédiées du panneau de consentement sont produites séparément (mobile, tablette, desktop) pour contrôler quand même son rendu.
+- La page système `/maintenance` est correctement classée comme document anglais principal avec sections FR et AR ; son `lang=en` n'est pas une anomalie.
+- `.github/workflows/visual-preview.yml` applique désormais `scripts/fix-html-lang.mjs out` après le build, comme le pipeline de déploiement, avant les captures EN/AR.
+
+### Inspection visuelle effectuée sur le précédent artefact
+- Artefact complet `16437297607` : 186 routes, 558 captures, 60 planches de contact.
+- Les dix planches de contact mobile ont été ouvertes ; inspection pleine résolution effectuée sur accueil, hub promo, fiche match Paris FC–Marseille, BTTS du jour, VIP desktop/mobile et page promo Linebet arabe.
+- Défauts confirmés : logo Marseille cassé sur la fiche match ; consentement qui recouvre une partie du contenu en navigation réelle ; densité éditoriale encore élevée sur certaines pages longues. La rangée de cotes était uniquement dans le panneau d'analyse, d'où la correction.
+- Le panneau de consentement reste une interface réelle à examiner séparément ; les captures de contenu sans overlay ne remplacent pas cette vérification.
+- L'inspection des planches permet le tri global mais ne remplace pas l'ouverture individuelle de toutes les captures pleine page. La revue page par page reste à achever.
+
+### Validation en cours
+- Run visuel actuel : `48617674760` (run #55), commit `c37f79aa44386f437ea667a883232dc12c5867fe`.
+- Ce run doit valider tests applicatifs, Python, lint, TypeScript, build, correction `lang`/RTL et 558 captures avec manifeste réseau détaillé, plus les trois captures de consentement.
+- Les runs précédents #51 à #54 sont échoués ou annulés ; aucun statut final n'est revendiqué pour le nouveau lot tant que le run #55 n'a pas terminé.
+
+### Tâches restantes obligatoires
+1. Attendre la fin du run #55 ; corriger tout échec de tests/build/capture avant d'examiner l'artefact.
+2. Récupérer et vérifier l'artefact du SHA exact ; contrôler 186 routes, 558 captures, 60 planches et les 3 captures consentement.
+3. Lire chaque URL de ressource en erreur et corriger les 404/échecs réels ; ne pas masquer les erreurs dans le script.
+4. Ouvrir les nouvelles captures pleine page sans overlay, inspecter le rendu et comparer aux captures avant ; ouvrir aussi les captures consentement séparées.
+5. Examiner individuellement les routes et langues restantes, notamment résultats/statistiques, pages légales, compétitions, pages EN/AR et VIP.
+6. Poursuivre les corrections graphiques/éditoriales par famille, en préservant les cinq pages SEO protégées et les slogans de marque.
+7. Relancer tests et captures après toute correction, puis constituer le ZIP avant/après vérifié et le rapport final.
+8. Garder PR #181 en brouillon ; attendre une autorisation séparée avant tout merge ou déploiement.
+
+### État
+- Refonte globale : NON TERMINÉE.
+- Lot logos/cotes/outillage audit : implémenté, validation CI et inspection après correction en attente.
+- Autorisation merge/deploy : non.
