@@ -27,36 +27,49 @@ function safeName(route) {
   if (route === "/") return "home";
   return route.replace(/^\/+|\/+$/g, "").replace(/[^a-zA-Z0-9_-]+/g, "__").slice(0, 170) || "root";
 }
+function expectedLanguage(route) {
+  if (route.startsWith("/ar/")) return "ar";
+  if (route.startsWith("/en/")) return "en";
+  return "fr";
+}
+
 await walk(ROOT);
 const routes = [...new Map(files.map(file => [routeFor(file), file]).filter(([route]) => route !== null)).keys()].sort();
 await fs.mkdir(DEST, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const manifest = [];
 const failures = [];
+const viewports = [
+  { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
+  { name: "tablet", width: 768, height: 1024, isMobile: true, hasTouch: true },
+  { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false }
+];
+
 try {
   for (let i = 0; i < routes.length; i++) {
     const route = routes[i];
     const slug = safeName(route);
-    const record = { route, slug, captures: {}, errors: [] };
-    for (const viewport of [
-      { name: "mobile", width: 390, height: 844 },
-      { name: "desktop", width: 1440, height: 900 }
-    ]) {
+    const record = { route, slug, expectedLanguage: expectedLanguage(route), captures: {}, errors: [] };
+
+    for (const viewport of viewports) {
       const context = await browser.newContext({
         viewport: { width: viewport.width, height: viewport.height },
         deviceScaleFactor: 1,
-        isMobile: viewport.name === "mobile",
-        hasTouch: viewport.name === "mobile"
+        isMobile: viewport.isMobile,
+        hasTouch: viewport.hasTouch
       });
       const page = await context.newPage();
-      page.setDefaultNavigationTimeout(25000);
-      page.setDefaultTimeout(10000);
+      page.setDefaultNavigationTimeout(30000);
+      page.setDefaultTimeout(12000);
       const consoleErrors = [];
       page.on("pageerror", error => consoleErrors.push(error.message.slice(0, 300)));
+      page.on("console", message => {
+        if (message.type() === "error") consoleErrors.push(message.text().slice(0, 300));
+      });
+
       try {
-        const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 25000 });
+        const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 30000 });
         await page.waitForTimeout(650);
-        // Scroll in small increments to activate lazy sections and images before full-page capture.
         const height = await page.evaluate(() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight));
         for (let y = 0; y < height; y += Math.max(500, viewport.height * 0.8)) {
           await page.evaluate(pos => window.scrollTo(0, pos), y);
@@ -64,23 +77,59 @@ try {
         }
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.waitForTimeout(180);
+
         const fileName = `${slug}-${viewport.name}-full.png`;
         const target = path.join(DEST, fileName);
-        await page.screenshot({ path: target, fullPage: true, animations: "disabled", timeout: 30000 });
-        const details = await page.evaluate(() => ({
-          title: document.title,
-          h1: document.querySelector("h1")?.innerText?.trim().slice(0, 240) || "",
-          lang: document.documentElement.lang || "",
-          direction: document.documentElement.dir || getComputedStyle(document.documentElement).direction,
-          width: document.documentElement.scrollWidth,
-          height: document.documentElement.scrollHeight
-        }));
-        record.captures[viewport.name] = {
+        await page.screenshot({ path: target, fullPage: true, animations: "disabled", timeout: 45000 });
+        const details = await page.evaluate(() => {
+          const viewportWidth = window.innerWidth;
+          const documentWidth = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+          return {
+            title: document.title,
+            h1: document.querySelector("h1")?.innerText?.trim().slice(0, 240) || "",
+            h1Count: document.querySelectorAll("h1").length,
+            lang: document.documentElement.lang || "",
+            direction: document.documentElement.dir || getComputedStyle(document.documentElement).direction,
+            width: documentWidth,
+            viewportWidth,
+            horizontalOverflow: documentWidth > viewportWidth + 1,
+            height: document.documentElement.scrollHeight
+          };
+        });
+
+        const capture = {
           file: fileName,
           status: response?.status() ?? null,
           ...details,
           consoleErrors
         };
+        record.captures[viewport.name] = capture;
+
+        if (capture.status !== 200) {
+          const message = `HTTP ${capture.status}`;
+          record.errors.push({ viewport: viewport.name, message });
+          failures.push({ route, viewport: viewport.name, message });
+        }
+        if (capture.horizontalOverflow) {
+          const message = `Horizontal overflow: document ${capture.width}px, viewport ${capture.viewportWidth}px`;
+          record.errors.push({ viewport: viewport.name, message });
+          failures.push({ route, viewport: viewport.name, message });
+        }
+        if (capture.lang && capture.lang !== record.expectedLanguage) {
+          const message = `Unexpected html lang: ${capture.lang}, expected ${record.expectedLanguage}`;
+          record.errors.push({ viewport: viewport.name, message });
+          failures.push({ route, viewport: viewport.name, message });
+        }
+        if (record.expectedLanguage === "ar" && capture.direction !== "rtl") {
+          const message = `Arabic route is not RTL: dir=${capture.direction}`;
+          record.errors.push({ viewport: viewport.name, message });
+          failures.push({ route, viewport: viewport.name, message });
+        }
+        if (consoleErrors.length) {
+          const message = `Console/page errors: ${consoleErrors.length}`;
+          record.errors.push({ viewport: viewport.name, message });
+          failures.push({ route, viewport: viewport.name, message });
+        }
       } catch (error) {
         const message = String(error?.message || error).slice(0, 500);
         record.errors.push({ viewport: viewport.name, message });
@@ -89,12 +138,20 @@ try {
         await context.close();
       }
     }
+
     manifest.push(record);
-    if ((i + 1) % 25 === 0 || i + 1 === routes.length) {
+    if ((i + 1) % 20 === 0 || i + 1 === routes.length) {
+      const languageCounts = manifest.reduce((acc, item) => {
+        acc[item.expectedLanguage] = (acc[item.expectedLanguage] || 0) + 1;
+        return acc;
+      }, {});
       await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
         generatedAt: new Date().toISOString(),
         source: "built branch static export",
         routeCount: routes.length,
+        viewportCount: viewports.length,
+        captureCount: manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0),
+        languageCounts,
         completed: i + 1,
         failures,
         pages: manifest
@@ -105,10 +162,18 @@ try {
 } finally {
   await browser.close();
 }
+
+const languageCounts = manifest.reduce((acc, item) => {
+  acc[item.expectedLanguage] = (acc[item.expectedLanguage] || 0) + 1;
+  return acc;
+}, {});
 await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
   generatedAt: new Date().toISOString(),
   source: "built branch static export",
   routeCount: routes.length,
+  viewportCount: viewports.length,
+  captureCount: manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0),
+  languageCounts,
   completed: manifest.length,
   failures,
   pages: manifest
@@ -116,36 +181,41 @@ await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
 
 const contactDir = path.join(DEST, "contact-sheets");
 await fs.mkdir(contactDir, { recursive: true });
-for (const viewportName of ["mobile", "desktop"]) {
-  const batchSize = 20;
-  for (let offset = 0; offset < manifest.length; offset += batchSize) {
-    const batch = manifest.slice(offset, offset + batchSize);
-    const cellW = 220, cellH = 430, columns = 4;
-    const composites = [];
-    for (let j = 0; j < batch.length; j++) {
-      const item = batch[j];
-      const capture = item.captures[viewportName];
-      if (!capture?.file) continue;
-      const source = path.join(DEST, capture.file);
-      const meta = await sharp(source).metadata();
-      const cropHeight = Math.min(meta.height || 844, viewportName === "mobile" ? 844 : 900);
-      const cropWidth = Math.min(meta.width || (viewportName === "mobile" ? 390 : 1440), viewportName === "mobile" ? 390 : 1440);
-      const thumb = await sharp(source)
-        .extract({ left: 0, top: 0, width: cropWidth, height: cropHeight })
-        .resize(200, 390, { fit: "contain", background: "#101820" })
-        .png().toBuffer();
-      const label = Buffer.from(`<svg width="210" height="30"><rect width="210" height="30" fill="#101820"/><text x="5" y="19" font-size="11" fill="#ffffff">${String(offset + j + 1).padStart(3, "0")} ${item.route.replace(/&/g, "&amp;").replace(/</g, "&lt;").slice(0, 27)}</text></svg>`);
-      const x = (j % columns) * cellW + 5;
-      const y = Math.floor(j / columns) * cellH;
-      composites.push({ input: thumb, left: x + 5, top: y + 32 });
-      composites.push({ input: label, left: x, top: y });
+for (const viewportName of viewports.map(item => item.name)) {
+  for (const mode of ["topfold", "fullpage"]) {
+    const batchSize = 20;
+    for (let offset = 0; offset < manifest.length; offset += batchSize) {
+      const batch = manifest.slice(offset, offset + batchSize);
+      const cellW = 220, cellH = 430, columns = 4;
+      const composites = [];
+      for (let j = 0; j < batch.length; j++) {
+        const item = batch[j];
+        const capture = item.captures[viewportName];
+        if (!capture?.file) continue;
+        const source = path.join(DEST, capture.file);
+        let thumb;
+        if (mode === "topfold") {
+          const meta = await sharp(source).metadata();
+          const cropHeight = Math.min(meta.height || 844, viewportName === "mobile" ? 844 : viewportName === "tablet" ? 1024 : 900);
+          const cropWidth = Math.min(meta.width || 390, viewportName === "mobile" ? 390 : viewportName === "tablet" ? 768 : 1440);
+          thumb = await sharp(source).extract({ left: 0, top: 0, width: cropWidth, height: cropHeight })
+            .resize(200, 390, { fit: "contain", background: "#101820" }).png().toBuffer();
+        } else {
+          thumb = await sharp(source).resize(200, 390, { fit: "contain", background: "#101820" }).png().toBuffer();
+        }
+        const safeRoute = item.route.replace(/&/g, "&amp;").replace(/</g, "&lt;").slice(0, 27);
+        const label = Buffer.from(`<svg width="210" height="30"><rect width="210" height="30" fill="#101820"/><text x="5" y="19" font-size="11" fill="#ffffff">${String(offset + j + 1).padStart(3, "0")} ${safeRoute}</text></svg>`);
+        const x = (j % columns) * cellW + 5;
+        const y = Math.floor(j / columns) * cellH;
+        composites.push({ input: thumb, left: x + 5, top: y + 32 });
+        composites.push({ input: label, left: x, top: y });
+      }
+      const sheet = path.join(contactDir, `${mode}-${viewportName}-${String(Math.floor(offset / batchSize) + 1).padStart(3, "0")}.jpg`);
+      await sharp({ create: { width: cellW * columns, height: cellH * Math.ceil(batch.length / columns), channels: 3, background: "#0b1117" } })
+        .composite(composites).jpeg({ quality: 78 }).toFile(sheet);
     }
-    const sheet = path.join(contactDir, `${viewportName}-${String(Math.floor(offset / batchSize) + 1).padStart(3, "0")}.jpg`);
-    await sharp({ create: { width: cellW * columns, height: cellH * Math.ceil(batch.length / columns), channels: 3, background: "#0b1117" } })
-      .composite(composites).jpeg({ quality: 78 }).toFile(sheet);
   }
 }
-console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * 2}`);
-
-console.log(`VISUAL_AUDIT_DONE routes=${routes.length} failures=${failures.length}`);
+console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * viewports.length * 2}`);
+console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length}`);
 if (manifest.length !== routes.length || failures.length) process.exitCode = 1;
