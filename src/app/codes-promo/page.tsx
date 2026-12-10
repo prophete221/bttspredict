@@ -193,19 +193,19 @@ export default function CodesPromoHubPage() {
           <div className={styles.faq}>
             <div>
               <h3 className={styles.faqQuestion}>Quel est le code promo 1xBet en 2026 ?</h3>
-              <p>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Saisissez-le uniquement si un champ promotionnel est proposé, puis vérifiez que le code est accepté et que l’offre apparaît avant tout dépôt.</p>
+              <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Saisissez-le uniquement si un champ promotionnel est proposé, puis vérifiez que le code est accepté et que l’offre apparaît avant tout dépôt.</p>
             </div>
             <div>
               <h3 className={styles.faqQuestion}>Quel code promo Linebet pour le Sénégal ?</h3>
-              <p>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). La page Sénégal présente le parcours correspondant, mais la disponibilité et l’acceptation doivent être confirmées dans l’interface officielle pour votre compte.</p>
+              <p className={styles.faqAnswer}>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). La page Sénégal présente le parcours correspondant, mais la disponibilité et l’acceptation doivent être confirmées dans l’interface officielle pour votre compte.</p>
             </div>
             <div>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
-              <p><strong>Bttswin</strong> (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Seul le parcours officiel peut confirmer son acceptation et les conditions applicables à votre compte.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Seul le parcours officiel peut confirmer son acceptation et les conditions applicables à votre compte.</p>
             </div>
             <div>
               <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>
-              <p>Copiez <strong>btts221</strong> et vérifiez si le parcours officiel 888Starz propose un champ promotionnel. Si aucun champ n’apparaît, demandez au support où le code peut être utilisé ; le tutoriel est disponible sur la page dédiée.</p>
+              <p className={styles.faqAnswer}>Copiez <strong>btts221</strong> et vérifiez si le parcours officiel 888Starz propose un champ promotionnel. Si aucun champ n’apparaît, demandez au support où le code peut être utilisé ; le tutoriel est disponible sur la page dédiée.</p>
             </div>
           </div>
         </section>
