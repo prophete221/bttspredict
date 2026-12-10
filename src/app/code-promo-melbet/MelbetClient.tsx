@@ -7,14 +7,6 @@ import { getPromoFaq } from '@/lib/promo-faq'
 
 const CODE = 'Bttswin'
 const BRAND = 'Melbet'
-const SELF = 'melbet' as const
-
-const ALL_LINKS = [
-  { id: '1xbet', label: 'Guide 1xBet', href: '/code-promo-1xbet' },
-  { id: 'linebet', label: 'Guide Linebet', href: '/code-promo-linebet' },
-  { id: 'melbet', label: 'Guide Melbet', href: '/code-promo-melbet' },
-  { id: '888starz', label: 'Guide 888Starz', href: '/bonus-888starz' },
-]
 
 export default function MelbetClient(_props: { reviewDate?: string } = {}) {
   return (
@@ -42,7 +34,6 @@ export default function MelbetClient(_props: { reviewDate?: string } = {}) {
           { n: '04', title: 'Déposer et contrôler', desc: 'Avant tout dépôt, vérifiez que l’offre et ses conditions sont clairement confirmées dans votre compte.' },
         ]}
         faq={getPromoFaq('melbet', 'fr')}
-        crossLinks={ALL_LINKS.filter((l) => l.id !== SELF).map(({ label, href }) => ({ label, href }))}
       />
     </div>
   )
