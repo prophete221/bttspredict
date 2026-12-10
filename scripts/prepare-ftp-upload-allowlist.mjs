@@ -80,7 +80,14 @@ function isInternalPath(rel) {
 }
 
 function isCodeOnlyDataPath(rel) {
-  return CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
+  // Définition alignée sur scripts/ftp-diff.mjs : en code-only, les documents
+  // pré-rendus (HTML/RSC .txt) restent également à distance, car ils peuvent
+  // contenir les pronostics incorporés au build. Sans cet alignement, le diff
+  // marque des .html dans codeOnlyExcludedPaths que la validation refuse,
+  // ce qui fait échouer tout déploiement code-only après un build dont le
+  // contenu HTML a changé.
+  const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
+  return isRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
 }
 
 function getDifferentialPaths(diffStats, { codeOnly, historyJsonMode }) {
@@ -256,7 +263,10 @@ export function assertHistoryJsonOnlyPlan(plan, diffStats) {
   }
   const protectedPutCommands = (Array.isArray(plan.commands) ? plan.commands : []).flatMap(command => {
     const match = command.match(/^put '([^']+)' -o '([^']+)'$/)
-    if (!match || !isCodeOnlyDataPath(match[1])) return []
+    // Les racines explicites (robots.txt, sitemap.xml, clé IndexNow) sont des
+    // uploads délibérés séparés, pas des données du diff; la clé IndexNow est
+    // classée .txt par la définition alignée mais reste toujours autorisée.
+    if (!match || !isCodeOnlyDataPath(match[1]) || EXPLICIT_ROOT_UPLOADS.includes(match[1])) return []
     return [{ source: match[1], destination: match[2] }]
   }).sort((a, b) => a.source.localeCompare(b.source))
   const expectedCommands = REQUIRED_HISTORY_JSON_PATHS.map(path => ({ source: path, destination: `./${path}` }))
