@@ -1432,3 +1432,81 @@ summary:focus-visible {
   opacity: 1 !important;
   transform: none !important;
 }
+
+
+/* ────────────────────────────────────────────────────────────────────────────
+   17. VIP — alignement sur Glacier Data
+   Le VIP garde son niveau premium, mais abandonne l'or casino et les halos
+   décoratifs. La lavande est réservée à l'identification fonctionnelle du VIP.
+   ──────────────────────────────────────────────────────────────────────────── */
+.vipx {
+  --vipx-bg: var(--at-bg);
+  --vipx-bg-2: var(--at-surface-1);
+  --vipx-card: var(--at-surface-1);
+  --vipx-card-2: var(--at-surface-2);
+  --vipx-gold: var(--at-lav);
+  --vipx-gold-hi: var(--at-lav-bright);
+  --vipx-gold-deep: #7B7DD1;
+  --vipx-gold-soft: var(--at-lav-soft);
+  --vipx-line: var(--at-lav-line);
+  --vipx-line-faint: var(--at-line);
+  --vipx-text: var(--at-text-1);
+  --vipx-muted: var(--at-text-2);
+  --vipx-radius: var(--at-r-lg);
+  --vipx-shadow: var(--at-shadow-1);
+  --vipx-shadow-gold: none;
+  background: var(--at-bg) !important;
+  color: var(--at-text-1) !important;
+}
+.vipx .vipx-member,
+.vipx .vipx-plan,
+.vipx .vipx-card,
+.vipx .vipx-history-card {
+  box-shadow: var(--at-shadow-1) !important;
+}
+.vipx .vipx-member {
+  background: linear-gradient(145deg, var(--at-surface-2), var(--at-surface-1)) !important;
+  border-color: var(--at-lav-line) !important;
+}
+.vipx .vipx-btn--gold {
+  background: var(--at-lav) !important;
+  border-color: var(--at-lav) !important;
+  color: #0B1017 !important;
+  box-shadow: none !important;
+}
+.vipx .vipx-btn--gold:hover {
+  background: var(--at-lav-bright) !important;
+  border-color: var(--at-lav-bright) !important;
+  transform: translateY(-1px);
+  box-shadow: none !important;
+}
+.vipx .vipx-btn--ghost {
+  background: var(--at-lav-soft) !important;
+  border-color: var(--at-lav-line) !important;
+  color: var(--at-lav-bright) !important;
+}
+.vipx .vipx-eyebrow,
+.vipx .vipx-hero__trust svg { color: var(--at-lav-bright) !important; }
+.vipx .vipx-hero__copy h1 {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--at-text-1) !important;
+}
+.vipx .vipx-hero__aura { display: none !important; }
+.vipx :focus-visible {
+  outline: 2px solid var(--at-accent) !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+@media (max-width: 600px) {
+  .vipx .vipx-shell { padding-inline: 16px; }
+  .vipx .vipx-hero { padding-block: 34px 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vipx *, .vipx *::before, .vipx *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
