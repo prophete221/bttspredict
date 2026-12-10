@@ -28,8 +28,8 @@ function safeName(route) {
   return route.replace(/^\/+|\/+$/g, "").replace(/[^a-zA-Z0-9_-]+/g, "__").slice(0, 170) || "root";
 }
 function expectedLanguage(route) {
-  if (route.startsWith("/ar/")) return "ar";
-  if (route.startsWith("/en/")) return "en";
+  if (route === "/ar" || route.startsWith("/ar/")) return "ar";
+  if (route === "/en" || route.startsWith("/en/") || route === "/linebet-promo-code") return "en";
   return "fr";
 }
 
