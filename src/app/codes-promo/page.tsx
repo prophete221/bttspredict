@@ -3,12 +3,13 @@ import { Navbar, Footer } from '@/components/bttsbet'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { AFFILIATE } from '@/lib/constants'
 import { getDakarDateString } from '@/lib/dakar-date'
+import styles from '@/components/bttsbet/PromoHub.module.css'
 
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/codes-promo`
 const EN_URL = `${SITE_URL}/en/promo-codes`
 const TITLE = 'Codes promo bookmakers 2026 : 1xBet, Linebet, Melbet, 888Starz'
-const DESCRIPTION = 'Les quatre codes promo vérifiés de BTTSPredict : vipbtts (1xBet), VISION221 (Linebet), Bttswin (Melbet) et btts221 (888Starz). Où saisir chaque code, guides complets et vérifications avant dépôt. 18+.'
+const DESCRIPTION = 'Les quatre codes promo suivis par BTTSPredict : vipbtts (1xBet), VISION221 (Linebet), Bttswin (Melbet) et btts221 (888Starz). Où saisir chaque code, guides complets et vérifications avant dépôt. 18+.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -107,22 +108,22 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Quel est le code promo 1xBet en 2026 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le code 1xBet fourni par BTTSPredict est vipbtts (tout en minuscules, casse exacte). Saisissez-le au moment de l’inscription ou dans le champ promo de votre compte, puis vérifiez que l’offre s’affiche avant tout dépôt.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le code 1xBet communiqué par BTTSPredict est vipbtts (tout en minuscules). Saisissez-le uniquement si un champ promotionnel est proposé, puis vérifiez que le code est accepté et que l’offre apparaît avant tout dépôt.' },
       },
       {
         '@type': 'Question',
         name: 'Quel code promo Linebet pour le Sénégal ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le code Linebet est VISION221 (casse exacte). Il s’applique à l’inscription internationale comme à la version Sénégal : vérifiez dans votre espace que le bonus annoncé s’affiche pour votre pays.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le code communiqué pour Linebet est VISION221 (casse exacte). La page Sénégal présente le parcours correspondant, mais la disponibilité et l’acceptation doivent être confirmées dans l’interface officielle pour votre compte.' },
       },
       {
         '@type': 'Question',
         name: 'Le code Melbet Bttswin fonctionne-t-il encore ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (B majuscule) est le code Melbet actuel de BTTSPredict. Les offres changent chaque mois : vérifiez que le code est accepté et que les conditions s’affichent dans votre compte avant tout dépôt.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Seul le parcours officiel peut confirmer son acceptation et les conditions applicables à votre compte.' },
       },
       {
         '@type': 'Question',
         name: 'Où saisir le code 888Starz btts221 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le champ promo 888Starz se trouve à l’inscription puis dans le profil ou la section bonus du compte. Le tutoriel d’application pas à pas est disponible sur la page dédiée au code btts221.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Copiez btts221 et vérifiez si le parcours officiel 888Starz propose un champ promotionnel. Si aucun champ n’apparaît, demandez au support où le code peut être utilisé ; le tutoriel est disponible sur la page dédiée.' },
       },
     ],
   }
@@ -131,16 +132,16 @@ function faqJsonLd() {
 export default function CodesPromoHubPage() {
   const today = getDakarDateString()
   return (
-    <div className="min-h-screen bg-dark-800 flex flex-col text-papier">
+    <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()) }} />
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-emerald focus:text-dark-900 focus:font-bold focus:rounded-lg">Aller au contenu principal</a>
+      <a href="#main-content" className={styles.skipLink}>Aller au contenu principal</a>
       <Navbar />
-      <main id="main-content" className="flex-1 relative z-10 mx-auto w-full max-w-3xl px-4 py-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-300">Page générée le {today} — offres relues à cette date</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Codes promo bookmakers 2026 : les 4 codes vérifiés par BTTSPredict</h1>
-        <p className="mt-4 text-white/70">
+      <main id="main-content" className={styles.main}>
+        <p className={styles.eyebrow}>Page générée le {today} — offres relues à cette date</p>
+        <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
+        <p className={styles.intro}>
           BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
           <strong> btts221</strong> (888Starz). Cette page récapitule les codes, les bonus annoncés par les opérateurs
@@ -148,28 +149,28 @@ export default function CodesPromoHubPage() {
           du compte et des conditions officielles affichées chez le bookmaker — vérifiez-les toujours avant tout dépôt. 18+.
         </p>
 
-        <div className="mt-8 space-y-6">
+        <div className={styles.grid}>
           {BOOKMAKERS.map((b) => (
-            <section key={b.id} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h2 className="text-xl font-bold text-white">
-                Code promo {b.name} <span className="inline-block rounded-lg bg-emerald/15 px-3 py-1 font-mono text-lg text-emerald-300">{b.code}</span>
+            <section key={b.id} className={styles.card}>
+              <h2 className={styles.sectionTitle}>
+                Code promo {b.name} <span className={styles.code}>{b.code}</span>
               </h2>
-              <p className="mt-2 text-sm text-white/70">{b.offer}</p>
-              <ul className="mt-3 list-inside list-disc space-y-1 text-sm text-emerald-300">
-                <li><a href={b.guideHref} className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">Guide complet {b.name} {b.code} (FR)</a></li>
-                <li><a href={b.enHref} className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">{b.name} promo code {b.code} (English guide)</a></li>
+              <p className={styles.cardDescription}>{b.offer}</p>
+              <ul className={styles.links}>
+                <li><a href={b.guideHref} className={styles.link}>Guide complet {b.name} {b.code} (FR)</a></li>
+                <li><a href={b.enHref} className={styles.link}>{b.name} promo code {b.code} (English guide)</a></li>
                 {b.id === 'linebet' ? (
-                  <li><a href="/code-promo-linebet-senegal" className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">Version Sénégal : VISION221 et bonus annoncé 300 % (décembre 2026)</a></li>
+                  <li><a href="/code-promo-linebet-senegal" className={styles.link}>Version Sénégal : VISION221 et bonus annoncé 300 % (décembre 2026)</a></li>
                 ) : null}
                 {b.id === '888starz' ? (
-                  <li><a href="/bonus-888starz-btts221" className="underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-200">Où saisir le code btts221 ? Tutoriel d’application</a></li>
+                  <li><a href="/bonus-888starz-btts221" className={styles.link}>Où saisir le code btts221 ? Tutoriel d’application</a></li>
                 ) : null}
               </ul>
               <a
                 href={b.signup}
                 target="_blank"
                 rel="sponsored nofollow noopener"
-                className="mt-4 inline-flex items-center rounded-xl bg-emerald px-4 py-2 text-sm font-bold text-dark-900 hover:bg-emerald/90"
+                className={styles.cta}
               >
                 Ouvrir {b.name} avec le code {b.code}
               </a>
@@ -177,39 +178,39 @@ export default function CodesPromoHubPage() {
           ))}
         </div>
 
-        <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">Comment utiliser un code promo : les 4 étapes</h2>
-          <ol className="mt-4 space-y-3 text-white/75">
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Comment utiliser un code promo : les 4 étapes</h2>
+          <ol className={styles.steps}>
             <li><strong>01 — Copier le code exact</strong> : respectez la casse (vipbtts en minuscules ; VISION221, Bttswin, btts221 avec leurs majuscules).</li>
-            <li><strong>02 — Créer le compte</strong> : renseignez le code dans le champ « code promo » du formulaire d’inscription, ou dans le profil si le compte existe déjà.</li>
-            <li><strong>03 — Vérifier l’offre</strong> : le bonus doit s’afficher dans la section bonus/promotions de votre espace client ; s’il n’apparaît pas, contactez le support avant de déposer.</li>
-            <li><strong>04 — Lire les conditions</strong> : mise minimum, délai de rotation, pays éligibles et méthode de paiement : tout est défini par le bookmaker, jamais par BTTSPredict.</li>
+            <li><strong>02 — Ouvrir l’inscription</strong> : suivez le parcours proposé par l’opérateur. Saisissez le code uniquement si un champ promotionnel est affiché.</li>
+            <li><strong>03 — Confirmer l’acceptation</strong> : vérifiez que le code est accepté et que le détail de l’offre apparaît dans votre compte avant tout dépôt.</li>
+            <li><strong>04 — Lire les conditions</strong> : contrôlez l’éligibilité, le montant éventuel, le plafond, la durée, les exigences de mise et les règles de retrait affichés par l’opérateur.</li>
           </ol>
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">FAQ — codes promo bookmakers</h2>
-          <div className="mt-4 space-y-4 text-white/75">
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>FAQ — codes promo bookmakers</h2>
+          <div className={styles.faq}>
             <div>
-              <h3 className="font-bold text-white/90">Quel est le code promo 1xBet en 2026 ?</h3>
-              <p>Le code 1xBet fourni par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Saisissez-le à l’inscription ou dans le champ promo de votre compte, puis vérifiez que l’offre s’affiche avant tout dépôt.</p>
+              <h3 className={styles.faqQuestion}>Quel est le code promo 1xBet en 2026 ?</h3>
+              <p>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Saisissez-le uniquement si un champ promotionnel est proposé, puis vérifiez que le code est accepté et que l’offre apparaît avant tout dépôt.</p>
             </div>
             <div>
-              <h3 className="font-bold text-white/90">Quel code promo Linebet pour le Sénégal ?</h3>
-              <p>Le code Linebet est <strong>VISION221</strong> (casse exacte). Il s’applique à l’inscription internationale comme à la version Sénégal : vérifiez dans votre espace que le bonus annoncé s’affiche pour votre pays.</p>
+              <h3 className={styles.faqQuestion}>Quel code promo Linebet pour le Sénégal ?</h3>
+              <p>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). La page Sénégal présente le parcours correspondant, mais la disponibilité et l’acceptation doivent être confirmées dans l’interface officielle pour votre compte.</p>
             </div>
             <div>
-              <h3 className="font-bold text-white/90">Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
-              <p><strong>Bttswin</strong> (B majuscule) est le code Melbet actuel de BTTSPredict. Les offres changent chaque mois : vérifiez que le code est accepté et que les conditions s’affichent dans votre compte avant tout dépôt.</p>
+              <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
+              <p><strong>Bttswin</strong> (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Seul le parcours officiel peut confirmer son acceptation et les conditions applicables à votre compte.</p>
             </div>
             <div>
-              <h3 className="font-bold text-white/90">Où saisir le code 888Starz btts221 ?</h3>
-              <p>Le champ promo se trouve à l’inscription puis dans la section bonus du compte. Le tutoriel pas à pas (application et site mobile) est disponible sur la page dédiée au code <strong>btts221</strong>.</p>
+              <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>
+              <p>Copiez <strong>btts221</strong> et vérifiez si le parcours officiel 888Starz propose un champ promotionnel. Si aucun champ n’apparaît, demandez au support où le code peut être utilisé ; le tutoriel est disponible sur la page dédiée.</p>
             </div>
           </div>
         </section>
 
-        <p className="mt-10 text-xs text-white/45">
+        <p className={styles.disclaimer}>
           Jeu interdit aux moins de 18 ans. Les paris sportifs comportent des risques : misez uniquement ce que vous pouvez vous permettre de perdre.
           BTTSPredict est un site d’information indépendant ; les bonus cités sont des annonces opérateurs susceptibles de changer sans préavis.
         </p>
