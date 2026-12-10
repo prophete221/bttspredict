@@ -843,3 +843,42 @@ La refonte ne pourra pas être considérée comme terminée sur la seule base du
 - Cette exigence est approuvée par le propriétaire.
 - Prochaine action de refonte : reprendre la phase A déjà proposée dans le rapport d'audit, sans confondre le présent engagement de livraison avec une autorisation de merge ou de déploiement.
 - La campagne comparative finale ne démarrera qu'après la fin de toutes les modifications de la refonte ; la baseline « avant » doit rester conservée entre-temps.
+
+
+---
+
+## 19. Session du 10 décembre 2026 — premier benchmark SERP et pages concurrentes promotionnelles
+
+### Reprise et état de la branche
+- Roadmap relue depuis la branche active.
+- Branche : `refonte/promo-direction-artistique-2026-12-10`.
+- PR #181 : ouverte, en brouillon, non fusionnée ; base `main`.
+- SHA avant cette documentation : `67a106364b83b9d3de75ba9b1ea8c37c62e9709f`.
+- Workflow #2233 / run ID `48569152811` : terminé avec succès sur ce SHA. Ce statut ne valide pas le rendu concurrentiel ni les captures de cette session.
+- Aucun merge, aucun déploiement, aucune modification de `main` ou de la production.
+
+### Périmètre exécuté
+- Captures Google mobile 390 px pour les requêtes FR `code promo linebet`, FR `code promo 888starz`, EN `1xbet promo code` et AR `برومو كود melbet`, avec paramètres de localisation Sénégal.
+- Pages concurrentes extraites et capturées : SportyTrader/Linebet, TopMercato/1xBet, Bookmakers.sn/MelBet, SportyTrader/888Starz.
+- Pages BTTSPredict extraites : Linebet FR, 1xBet EN, MelBet AR, 888Starz FR.
+- Rapport détaillé ajouté : `AUDIT_CONCURRENTIEL_PROMO_2026-12-10.md`.
+- Les URL de captures temporaires, les observations et les limites sont consignées dans ce rapport.
+
+### Diagnostic préliminaire
+- Les données rapportées par les audits secondaires placent les pages promo principalement vers les positions moyennes 20–26 ; elles doivent être rapprochées de l'export GSC brut avant d'être traitées comme référence opérationnelle.
+- Les SERP mobiles capturées montrent des concurrents en haut des résultats ; BTTSPredict n'apparaît pas dans les premiers résultats extraits pour les quatre requêtes observées.
+- Les concurrents mettent souvent en avant code + bonus + pays + date de vérification + CTA. Certains ajoutent tableaux par pays, devises et conditions détaillées.
+- BTTSPredict affiche déjà les codes partenaires exacts et les CTA dans le HTML des pages inspectées ; les pages contiennent aussi des explications de vérification prudentes, parfois répétées.
+- Hypothèse prioritaire : le rang page 2–3 explique une grande partie du zéro clic. Le snippet peut contribuer, mais une amélioration de titre seule ne résoudra pas le déficit de classement.
+- Les concurrents affichent des offres et conditions qui n'ont pas été vérifiées indépendamment. Ne pas copier leurs codes, montants, conditions ou affirmations.
+- Les pages officielles des opérateurs ont renvoyé un blocage géographique HTTP 203 depuis le proxy de capture. Les captures desktop ont échoué ; le périmètre effectivement obtenu est mobile.
+- Les captures ont été générées, mais l'inspection pixel par pixel de chaque image n'a pas pu être réalisée dans cette session. Ne pas déclarer la revue visuelle des captures terminée.
+
+### Garde-fous respectés
+- Aucun texte, code, lien affilié, URL, métadonnée, donnée ou composant BTTSPredict n'a été modifié.
+- Aucun changement sur les pages SEO protégées.
+- Aucun merge, aucun déploiement et aucune modification de production.
+- Les observations concurrentielles sont distinguées des faits GSC, des hypothèses et des recommandations.
+
+### Prochaine action unique
+- Récupérer l'export GSC brut le plus récent et établir une matrice requête → URL → pays → appareil → impressions → clics → CTR → position avant de formuler toute recommandation éditoriale ou SEO.
