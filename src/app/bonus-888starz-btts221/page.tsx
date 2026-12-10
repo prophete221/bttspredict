@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
@@ -11,10 +10,10 @@ const Btts221PromoClient = dynamic(() => import('@/components/bttsbet/Btts221Pro
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz-btts221'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Où saisir le code 888Starz btts221 ? Tutoriel d’application (décembre 2026)'
-const DESCRIPTION = 'Le champ promo 888Starz n’apparaît pas ? Tutoriel btts221 : où saisir le code à l’inscription, comment vérifier son application et quelles conditions lire avant de déposer. 18+.'
+const TITLE = 'Code 888Starz btts221 : où le saisir et vérifier son acceptation'
+const DESCRIPTION = 'Guide du code partenaire 888Starz btts221 : vérifiez où le saisir, son acceptation et les conditions de votre compte. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
-const OPEN_GRAPH_DESCRIPTION = 'Guide 888Starz btts221 : où saisir le code, comment vérifier son application et quelles conditions consulter avant de l’utiliser. 18+.'
+const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -70,7 +69,6 @@ export default function Bonus888StarzBtts221Page() {
         <a href="/bonus-888starz" className="text-emerald underline underline-offset-4">Vous cherchez l’offre 888Starz ? Consultez la page dédiée à l’offre.</a>
       </nav>
       <Btts221PromoClient lang="fr" />
-      <PromoVerificationGuide bookmaker="888starz" lang="fr" variant="code" />
       <PromoValueContent bookmaker="888starz" lang="fr" />
       <PromoRelatedLinks bookmaker="888starz-tutorial" lang="fr" />
       </main>
