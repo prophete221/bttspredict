@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
-import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { AFFILIATE } from '@/lib/constants'
-import { getDakarDateString } from '@/lib/dakar-date'
 import styles from '@/components/bttsbet/PromoHub.module.css'
 
 const SITE_URL = 'https://bttspredict.com'
@@ -32,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'bonus de dépôt annoncé jusqu’à 300 %, cashback et bonus hebdomadaires (annonces à vérifier dans votre espace)',
+    offer: 'code partenaire suivi par BTTSPredict ; activation et offre associée non confirmées indépendamment',
     guideHref: '/code-promo-1xbet',
     enHref: '/en/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -41,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'bonus de dépôt annoncé jusqu’à 300 %, cashback et bonus hebdomadaires annoncés (à vérifier auprès de Linebet)',
+    offer: 'code partenaire suivi par BTTSPredict ; disponibilité au Sénégal et offre associée non confirmées',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     senegalHref: '/code-promo-linebet-senegal',
@@ -51,7 +49,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'bonus de dépôt annoncé jusqu’à 300 %, cashback et bonus hebdomadaires (annonces à vérifier)',
+    offer: 'code partenaire suivi par BTTSPredict ; activation et offre associée non confirmées indépendamment',
     guideHref: '/code-promo-melbet',
     enHref: '/en/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -60,7 +58,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'bonus de bienvenue annoncé jusqu’à 300 % selon la formule choisie (annonces à vérifier)',
+    offer: 'code partenaire suivi par BTTSPredict ; activation et offre associée non confirmées indépendamment',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -76,7 +74,6 @@ function collectionJsonLd() {
     description: DESCRIPTION,
     url: PAGE_URL,
     isPartOf: { '@type': 'WebSite', name: 'BTTSPredict', url: SITE_URL },
-    dateModified: getDakarDateString(),
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: BOOKMAKERS.map((b, index) => ({
@@ -130,7 +127,6 @@ function faqJsonLd() {
 }
 
 export default function CodesPromoHubPage() {
-  const today = getDakarDateString()
   return (
     <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd()) }} />
@@ -139,14 +135,15 @@ export default function CodesPromoHubPage() {
       <a href="#main-content" className={styles.skipLink}>Aller au contenu principal</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Page mise à jour le {today} — conditions à vérifier chez l’opérateur</p>
+        <p className={styles.eyebrow}>Codes partenaires suivis · activation et offres à vérifier auprès des opérateurs</p>
         <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
         <p className={styles.intro}>
           BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
           <strong> btts221</strong> (888Starz). Cette page récapitule les codes, les bonus annoncés par les opérateurs
-          et le lien vers le guide détaillé de chaque marque. Aucun montant n’est acquis d’avance : les offres dépendent du pays,
-          du compte et des conditions officielles affichées chez le bookmaker — vérifiez-les toujours avant tout dépôt. 18+.
+          et les guides d’utilisation. Les codes affichés sont des codes partenaires suivis par BTTSPredict ; leur acceptation,
+          l’existence d’une promotion et l’éligibilité ne sont pas confirmées indépendamment. Vérifiez les conditions officielles
+          correspondant à votre pays et à votre compte avant tout dépôt. 18+.
         </p>
 
         <div className={styles.grid}>
@@ -160,7 +157,7 @@ export default function CodesPromoHubPage() {
                 <li><a href={b.guideHref} className={styles.link}>Guide complet {b.name} {b.code} (FR)</a></li>
                 <li><a href={b.enHref} className={styles.link}>{b.name} promo code {b.code} (English guide)</a></li>
                 {b.id === 'linebet' ? (
-                  <li><a href="/code-promo-linebet-senegal" className={styles.link}>Version Sénégal : VISION221 et bonus annoncé 300 % (décembre 2026)</a></li>
+                  <li><a href="/code-promo-linebet-senegal" className={styles.link}>Version Sénégal : disponibilité et acceptation de VISION221 à vérifier</a></li>
                 ) : null}
                 {b.id === '888starz' ? (
                   <li><a href="/bonus-888starz-btts221" className={styles.link}>Où saisir le code btts221 ? Tutoriel d’application</a></li>
@@ -172,7 +169,7 @@ export default function CodesPromoHubPage() {
                 rel="sponsored nofollow noopener"
                 className={styles.cta}
               >
-                Ouvrir {b.name} avec le code {b.code}
+                Consulter {b.name} et vérifier le code {b.code}
               </a>
             </section>
           ))}
@@ -212,10 +209,9 @@ export default function CodesPromoHubPage() {
 
         <p className={styles.disclaimer}>
           Jeu interdit aux moins de 18 ans. Les paris sportifs comportent des risques : misez uniquement ce que vous pouvez vous permettre de perdre.
-          BTTSPredict est un site d’information indépendant ; les bonus cités sont des annonces opérateurs susceptibles de changer sans préavis.
+          BTTSPredict est un site d’information indépendant. Les codes partenaires affichés ne garantissent ni bonus ni gain ; vérifiez les conditions officielles avant toute mise.
         </p>
       </main>
-      <PromoRelatedLinks bookmaker="hub" lang="fr" />
       <Footer />
     </div>
   )
