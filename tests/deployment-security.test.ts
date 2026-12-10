@@ -85,6 +85,7 @@ describe('deployment safety gates', () => {
     expect(commitDataStep).not.toContain('continue-on-error: true')
     expect(commitDataStep).toContain('git fetch origin main')
     expect(commitDataStep).toContain('git rebase origin/main')
+    expect(commitDataStep).toContain('rebase.autoStash=true')
     expect(commitDataStep).toContain('git push origin HEAD:main')
     expect(commitDataStep).toContain('set -euo pipefail')
   })
