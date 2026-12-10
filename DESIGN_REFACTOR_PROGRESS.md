@@ -935,3 +935,43 @@ La refonte ne pourra pas être considérée comme terminée sur la seule base du
 - **Défauts/blocages ouverts :** limites de couverture des lignes détaillées du connecteur ; preuves actuelles des bonus/conditions opérateurs non vérifiées.
 - **Prochaine action unique :** préparer les recommandations SEO/éditoriales sourcées pour les quatre pages, sans édition avant validation.
 - **Autorisation merge/deploy :** non.
+
+
+---
+
+## 21. Session du 10 décembre 2026 — recommandations SEO/éditoriales des quatre pages promo
+
+### Reprise et vérifications
+- Roadmap relue depuis la branche active avant le travail.
+- Branche confirmée : `refonte/promo-direction-artistique-2026-12-10`.
+- La tâche laissée en §20 était la préparation de recommandations sourcées page par page, sans édition des pages.
+- Aucun contenu applicatif, URL, metadata, lien affilié ou code partenaire n'a été modifié.
+
+### Travail terminé
+- Nouveau document créé : `docs/SEO_PROMO_RECOMMENDATIONS_2026-12-10.md`.
+- Recommandations détaillées pour Linebet FR, 888Starz FR, 1xBet EN et MelBet AR.
+- Chaque fiche inclut les données GSC directes, l'intention dominante, l'angle éditorial, une structure transactionnelle, les garde-fous et les recommandations title/meta à soumettre à validation.
+- Priorité de travail proposée : Linebet, 888Starz, 1xBet, MelBet. Cet ordre est opérationnel et ne promet aucun résultat de classement.
+- Règle commune : code partenaire et offre doivent être séparés ; ne pas présenter une promotion comme vérifiée sans preuve spécifique, actuelle et applicable au pays.
+- Sources officielles vérifiées :
+  - Linebet : page officielle de règles de bonus trouvée, mais lecture bloquée par la barrière anti-bot ; le code VISION221 et les avantages annoncés n'ont pas pu être confirmés.
+  - 1xBet : règles officielles consultées ; les codes sont soumis aux instructions de chaque offre et les promotions peuvent changer. vipbtts n'est pas confirmé par cette source.
+  - MelBet : conditions officielles consultées ; elles signalent notamment des restrictions possibles selon le pays, le compte, la méthode de paiement et l'offre. Bttswin n'est pas confirmé.
+  - 888Starz : conditions officielles consultées ; elles signalent des conditions spécifiques et des restrictions géographiques/individuelles. btts221 n'est pas confirmé.
+  - Google Search Central : documentation sur le contenu utile et le SEO Starter Guide intégrés comme critères de qualité.
+- Les limites de preuve et les liens sources sont consignés dans le nouveau document.
+
+### Garde-fous
+- Les quatre pages restent intactes : aucune réécriture ni modification metadata.
+- Les cinq pages SEO protégées restent intactes.
+- Codes conservés : VISION221, vipbtts, Bttswin, btts221.
+- Aucun changement sur `main`, aucune fusion et aucun déploiement.
+- Les recommandations attendent la validation du propriétaire avant toute édition.
+
+### État de reprise
+- **Tâche précédente terminée :** recommandations SEO/éditoriales sourcées des quatre pages.
+- **Document de référence :** `docs/SEO_PROMO_RECOMMENDATIONS_2026-12-10.md`.
+- **Tests/build :** aucun test applicatif ni build exécuté, car seuls des documents ont été ajoutés.
+- **CI :** à vérifier sur le commit documentaire ; aucun statut vert ne doit être annoncé sans run réussi.
+- **Prochaine étape :** attendre la validation du propriétaire sur le plan avant toute modification éditoriale des pages.
+- **Autorisation merge/deploy :** non.
