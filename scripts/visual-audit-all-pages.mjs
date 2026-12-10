@@ -28,6 +28,8 @@ function safeName(route) {
   return route.replace(/^\/+|\/+$/g, "").replace(/[^a-zA-Z0-9_-]+/g, "__").slice(0, 170) || "root";
 }
 function expectedLanguage(route) {
+  // The standalone maintenance document is English-first and contains localized FR/AR sections.
+  if (route === "/maintenance") return "en";
   if (route === "/ar" || route.startsWith("/ar/")) return "ar";
   if (route === "/en" || route.startsWith("/en/") || route === "/linebet-promo-code") return "en";
   return "fr";
@@ -231,9 +233,10 @@ for (const viewportName of viewports.map(item => item.name)) {
   }
 }
 // Capture the consent panel separately, with a clean browser storage state.
+const consentBrowser = await chromium.launch({ headless: true });
 const consentCaptures = {};
 for (const viewport of viewports) {
-  const context = await browser.newContext({
+  const context = await consentBrowser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     deviceScaleFactor: 1,
     isMobile: viewport.isMobile,
@@ -247,6 +250,7 @@ for (const viewport of viewports) {
   consentCaptures[viewport.name] = file;
   await context.close();
 }
+await consentBrowser.close();
 const finalManifest = JSON.parse(await fs.readFile(path.join(DEST, "manifest.json"), "utf8"));
 finalManifest.consentCaptures = consentCaptures;
 await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify(finalManifest, null, 2));
