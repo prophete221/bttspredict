@@ -1077,3 +1077,34 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Tests/lint/typecheck/build : en cours via GitHub Actions ; attendre les résultats.
 - Prochaine étape : récupérer le dernier artefact, inspecter les planches de toutes les routes/langues, ouvrir individuellement les pages promo corrigées, corriger tout défaut constaté, puis relancer captures et tests si nécessaire.
 - Autorisation merge/deploy : non.
+
+
+---
+
+## 17. Session du 10 décembre 2026 — reprise effective de la refonte artistique
+
+### Reprise et preuves
+- Roadmap relue sur la branche active ; PR #181 toujours ouverte, en brouillon, non fusionnée.
+- SHA avant ce lot : `fc392f970d3ea6325ecc81b2642a31a8ea5408ed`.
+- Artefact visuel #16425363092 récupéré et décompressé : manifeste de 186 routes, 558 captures (mobile 390, tablette 768, desktop 1440), répartition FR 98 / EN 83 / AR 5.
+- Le manifeste signale 9 anomalies sur le SHA de référence : 3 erreurs console pour le match Paris FC–Marseille en FR/EN (chaque langue sur les trois viewports) et 3 écarts `html lang` sur `/maintenance` (langue EN au lieu de FR). Ces défauts restent à corriger.
+- Inspection visuelle réelle effectuée sur l'accueil desktop/mobile, le hub promo, plusieurs pages partenaires FR/EN/AR, BTTS du jour, compétitions et VIP. Le hub promo était trop proche d'une page éditoriale longue ; l'accueil masque ses cartes MatchCenter lorsque le reveal IntersectionObserver ne les révèle pas pendant la capture.
+
+### Modifications réalisées sur la branche
+- `src/app/codes-promo/page.tsx` : structure visuelle du hub réorganisée en répertoire de partenaires, sans modifier les métadonnées, canonicals, liens affiliés, codes ni données structurées.
+- `src/components/bttsbet/PromoHub.module.css` : nouvelle composition premium graphite/glacier, hero compact, panneau de repère, cartes partenaires, CTA, grilles responsive, focus et reduced-motion.
+- `src/app/art-2026.css` : garde-fou de visibilité pour que les cartes `.pcv2` du MatchCenter ne restent jamais à opacity 0 si l'IntersectionObserver ne se déclenche pas.
+- Commits : `16375fe2ba47853a6f7a4903761e1d4225e04a11`, `1ef3372229edcc842cec7a0e78ce3a511c207c8a`, `e0c1d6a706c4eabf0b3adc4b28c27bca04ca5235`, `a3517378aed19932e6ca8f540f0b28b28e2718a7`.
+
+### Validation
+- Le build de référence `fc392f9` avait terminé avec succès ; son contrôle visuel avait échoué sur les 9 anomalies listées ci-dessus.
+- Premier test PR après la refonte du hub : 928 tests réussis, 1 échec dans `promo-hub-professional-design.test.ts`, causé par des tokens CSS attendus (`var(--at-bg)`, `var(--at-accent)`) retirés lors du remplacement de la feuille. Ces tokens et le format de grille attendu ont été rétablis dans le commit `a3517378`.
+- Au moment de cette mise à jour, les nouveaux workflows Build & Deploy (run `48605483977`) et Visual preview (run `48605465792`) sur `a3517378` sont en attente. Aucun résultat vert n'est revendiqué.
+- Le job de déploiement est ignoré pour la branche PR ; aucun merge, aucun push sur `main`, aucun déploiement de production.
+
+### État exact / reprise
+- Premier lot de direction artistique livré : hub `/codes-promo` et correction de visibilité des cartes de l'accueil.
+- Refonte artistique complète : **non terminée**. Les autres familles (accueil complet, pronostics, résultats/statistiques, compétitions, fiches match, VIP, pages légales et cohérence EN/AR/RTL) restent à traiter et à contrôler.
+- Prochaine action : attendre et lire les checks sur le SHA courant, récupérer le nouvel artefact visuel, vérifier le rendu corrigé du hub et des cartes MatchCenter, puis poursuivre les familles de pages dans l'ordre de la roadmap.
+- Pages SEO protégées : aucune modification intentionnelle de contenu ou de signaux SEO ; contrôle de non-régression à refaire avant clôture.
+- Autorisation merge/deploy : non.
