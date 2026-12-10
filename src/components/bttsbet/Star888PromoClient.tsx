@@ -104,9 +104,9 @@ const COPY: Record<Lang, {
 }
 
 const CODE_TITLE: Record<Lang, string> = {
-  fr: 'Code 888Starz btts221 : où le saisir et vérifier son acceptation',
-  en: '888Starz btts221 code: where to enter and check acceptance',
-  ar: 'رمز 888Starz btts221: مكان إدخاله والتحقق من قبوله',
+  fr: 'Tutoriel 888Starz : comment saisir le code btts221',
+  en: '888Starz code tutorial: how to enter btts221',
+  ar: 'دليل 888Starz: كيفية إدخال الرمز btts221',
 }
 
 function titleWithCode(title: string) {
