@@ -1203,3 +1203,35 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Refonte globale : NON TERMINÉE.
 - Lot logos/cotes/outillage audit : implémenté, validation CI et inspection après correction en attente.
 - Autorisation merge/deploy : non.
+
+---
+
+## 26. Session du 10 décembre 2026 — audit ciblé 888Starz et correction de la hiérarchie mobile
+
+### Constat visuel confirmé
+- Artefact du run #58 ouvert et examiné : la capture mobile de `/bonus-888starz` montre bien le bloc code et les CTA avant le H1. Le titre apparaît beaucoup trop bas dans le premier écran.
+- Cause trouvée dans `src/components/bttsbet/Star888PromoClient.tsx` : les deux colonnes du hero utilisent des ordres mobiles inversés (`order-2` pour le titre, `order-1` pour le code). Le desktop affiche le titre à gauche et le code à droite, mais le mobile affiche le code en premier.
+- Le défaut concerne le composant partagé 888Starz : il touche les routes principales FR/EN/AR et la variante tutoriel 888Starz btts221.
+
+### Corrections poussées sur la branche
+- Inversion des ordres mobiles uniquement : le bloc titre/intro passe avant le bloc code/CTA sur petit écran ; l'ordre desktop reste inchangé.
+- Les statuts 888Starz FR/EN/AR ne présentent plus « bonus jusqu'à 300 % », cashback ou bonus hebdomadaires comme avantages disponibles. Ils distinguent le code partenaire présenté par BTTSPredict de l'activation et de toute offre non confirmées.
+- Les cartes de repères 888Starz affichent maintenant le code, la vérification de l'acceptation et la dépendance des conditions au pays/compte.
+- Le composant partagé des pages partenaires localisées 1xBet/Linebet/Melbet/888Starz a été harmonisé : les statuts et repères ne promettent plus de bonus/cashback non vérifiés.
+- Tests ajoutés/modifiés pour la hiérarchie mobile 888Starz et l'absence d'affirmations d'offres non confirmées.
+- Commits applicatifs/tests : `de3743b4825f43e5969716d4407e36af3e32a976`, `5511dc4cb68f13b82e397fd7bbc1a78e980d2ca1`, `1e70969a55ed289287245a4f91570487f5619bf3`, `1d27626fde423deef5a7a2c988dc400fe4243004`.
+
+### Validation en cours
+- Run visuel #62 : `48627734555`, SHA `1d27626fde423deef5a7a2c988dc400fe4243004`.
+- Build & Deploy PR #2319 : `48627743928`, même SHA. Vérifier que le job de déploiement reste ignoré pour cette branche.
+- Aucun statut final n'est encore revendiqué pour ces changements.
+- Le run #58 a bien produit 558 captures, mais a échoué sur des requêtes internes `net::ERR_ABORTED` déclenchées lors de la navigation/capture ; ce résultat ne permet pas de déclarer le contrôle réseau vert.
+
+### Prochaines étapes obligatoires
+1. Attendre les runs #62 et #2319 ; vérifier tests, lint, TypeScript, build et que deploy est `skipped`.
+2. Récupérer le nouvel artefact #62 ; ouvrir individuellement les pages 888Starz FR/EN/AR, la variante btts221, puis Linebet, 1xBet et Melbet en mobile/tablette/desktop.
+3. Confirmer visuellement que le H1 888Starz est le premier élément éditorial du hero mobile et que le code/CTA suit immédiatement.
+4. Vérifier les titles/descriptions, canonical/hreflang, JSON-LD, liens affiliés, codes exacts et contenu rendu dans le HTML exporté pour les 20 routes promo.
+5. Corriger les défauts réels, sans supprimer ni masquer les erreurs réseau utiles ; le script doit ignorer uniquement les aborts de navigation explicitement attendus, pas les vraies erreurs de ressources.
+6. La refonte artistique globale reste NON TERMINÉE : les autres familles de pages (accueil, pronostics, fiches match, compétitions, résultats/statistiques/historique, VIP, pages légales et langues) doivent toujours être inspectées et corrigées.
+7. PR #181 reste en brouillon. Aucun merge, aucun changement sur `main`, aucun déploiement de production sans autorisation distincte.
