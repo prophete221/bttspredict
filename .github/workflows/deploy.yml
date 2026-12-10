@@ -493,15 +493,24 @@ jobs:
 
       - name: Commit data
         if: ${{ (github.event_name != 'push' || !contains(github.event.head_commit.message, '[code-only]')) && (github.event_name != 'workflow_dispatch' || inputs.mode != 'code') }}
-        continue-on-error: true
         run: |
+          set -euo pipefail
           git config --local user.email "bot@bttspredict.com"
           git config --local user.name "BTTSPredict Bot"
           git add public/predictions.json public/win-history.json public/history-exclusions.json public/transfers.json public/vip-combos.json public/predictions-archive/ 2>/dev/null || git add public/predictions.json public/win-history.json public/transfers.json public/vip-combos.json public/predictions-archive/
           if [ -f public/team-context.json ]; then git add public/team-context.json; fi
           if [ -d public/team-media ]; then git add public/team-media/; fi
-          git diff --staged --quiet || git commit -m "chore: auto-update data [skip ci]"
-          git push || echo "No changes"
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-update data [skip ci]"
+            # Never deploy a fresh working tree whose generated data was not
+            # persisted to main. Retry once on a harmless concurrent main push;
+            # real data conflicts fail closed before FTP.
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          else
+            echo "Aucune nouvelle donnée à enregistrer; le build utilise le HEAD courant."
+          fi
 
       - name: Generate local deployment manifest
         run: node scripts/ftp-diff.mjs manifest
