@@ -197,8 +197,7 @@ Comparaison mesurée : moyenne des 27 autres jours = 35,9 clics et 320,6 impress
 | Langue | Clics | Impressions | Part des clics |
 |---|---:|---:|---:|
 | EN (`/en/...`) | 913 | 8 011 | 81,2 % |
-| FR (racine) | 209 | 2 253 | 18,6 % |
-| AR (`/ar/...`) | 2 | 47 | 0,2 % |
+| FR (racine) | 209 | 2 253 | 18,6 % || AR (`/ar/...`) | 2 | 47 | 0,2 % |
 
 ### 3.4 Appareils (28 jours)
 
@@ -398,7 +397,6 @@ Captures mobiles générées pendant cette session :
 Le contrôle à venir doit couvrir **toutes les familles de pages**, pas uniquement ces cinq captures, et doit inclure les trois langues ainsi que les largeurs mobile, tablette et desktop. Chaque défaut observé doit être consigné avec URL, viewport, capture, sévérité et correction.
 
 ### Feuille de route révisée
-
 | Phase | Travail | Critère de sortie |
 |---|---|---|
 | 0 — Inventaire et baseline | Cartographier les routes, familles de pages, composants partagés, cinq pages protégées, métadonnées, liens, langues, données et états. Capturer l'existant. | Inventaire exhaustif et baseline SEO/visuelle archivée. |
@@ -597,8 +595,7 @@ Toute nouvelle session doit actualiser cet état après la lecture initiale, pui
 - Roadmap relue depuis la branche active avant toute modification.
 - PR #181 : ouverte, draft, non fusionnée ; base `main`.
 - Branche : `refonte/promo-direction-artistique-2026-12-10`.
-- SHA au début du lot : `345e3e265ed0400d12f2b1da34e59383bc1ceaed`.
-- Workflow #2212 / run `48540064170` observé en état `pending` sur ce SHA. Aucun résultat de jobs ni conclusion n'était disponible.
+- SHA au début du lot : `345e3e265ed0400d12f2b1da34e59383bc1ceaed`.- Workflow #2212 / run `48540064170` observé en état `pending` sur ce SHA. Aucun résultat de jobs ni conclusion n'était disponible.
 - Après le commit CSS ci-dessous, aucune exécution CI n'a encore été retournée pour le nouveau SHA. Les tests ne sont donc pas déclarés verts.
 - Vercel reste limité par le quota de builds ; aucun preview de branche disponible à ce stade.
 
@@ -775,3 +772,35 @@ Pour chaque route et chaque famille de pages, relever :
 - Correctif appliqué sur la branche dédiée : regex remplacée par `/^\\/+|\\/+$/g`, qui retire correctement les slashs de début/fin. Aucun fichier applicatif, contenu, route, donnée ou signal SEO n'a été modifié par ce correctif.
 - Prochaine action : vérifier le nouveau commit sur la branche et le résultat du workflow relancé. Si le run échoue encore, examiner les logs avant toute autre modification. Si vert, contrôler le manifeste, le nombre réel de routes/captures et les planches de contact avant de déclarer l'audit terminé.
 - PR #181 reste ouverte en brouillon. Aucun merge, aucun déploiement et aucune modification de production.
+
+---
+
+## 15. Session du 10 décembre 2026 — audit visuel exhaustif des captures de la branche
+
+
+### Source et périmètre réellement capturés
+- Artefact GitHub Actions : `bttspredict-complete-visual-audit`, run `48562571903`, artifact ID `16414401788`.
+- Branche : `refonte/promo-direction-artistique-2026-12-10`; SHA de l'artefact : `10e09f2a48c4356f3647f65bdeb9ccc3a3957192`.
+- Manifeste : 186 routes terminées / 186, aucune erreur de capture.
+- Couverture : 372 captures pleine page, mobile 390 px et desktop 1440 px ; tablette non couverte.
+- Archive reçue et extraite dans l'environnement de travail ; manifeste et captures individuelles consultables.
+- Rapport route par route créé dans `RAPPORT_AUDIT_VISUEL_BTTSPREDICT_2026-12-10.md` dans l'environnement de travail. Il comprend inventaire des 186 routes, recommandations par famille, plan de refonte et limites.
+
+### Constats visuels prioritaires
+- Accueil : hero de marque trop dominant par rapport aux matchs/pronostics ; grande zone sombre à expliquer. Conserver « Plateforme N°1 Mondiale » et « BTTS & Over 2.5 Master ».
+- Promotions : pages longues et composées de nombreuses sections/cartes ; condenser les répétitions et donner priorité au code, à l'offre réellement vérifiée, aux conditions et au CTA.
+- Statistiques, résultats et méthodologie : certaines captures mobiles dépassent 27 000 à 31 000 px ; vérifier répétitions, pagination, filtres et découpage sans supprimer de données.
+- Fiches match : le bandeau de consentement recouvre une partie du tableau de bord/graphique dans la capture mobile.
+- Compétitions : certains états « aucune rencontre à venir » laissent un espace important avant le footer.
+- VIP : l'ordre offres puis historique est respecté ; conserver l'historique en bas et l'ancre `#historique-vip`.
+- RTL : les captures arabes sont globalement orientées RTL ; contrôler le bandeau de consentement, les chaînes latines, les chiffres, tableaux et boutons.
+
+### Décisions et limites de cet audit
+- Aucun code de page, texte, URL, métadonnée, donnée ou fonctionnalité n'a été modifié pendant l'audit.
+- Les captures ne valident pas les interactions, les paiements, les liens, les filtres ni les états dynamiques ; tests séparés requis.
+- Aucun viewport tablette capturé ; à ajouter lors du prochain lot.
+- Les cinq pages SEO protégées restent protégées ; aucune retouche éditoriale autorisée.
+- Aucun merge ni déploiement ; PR #181 reste brouillon.
+
+### Prochaine action unique
+- Soumettre le rapport et le plan au propriétaire ; après validation, démarrer la phase A sur la branche dédiée : consentement non masquant, shell/navigation et système de composants, puis nouvelles captures comparatives.
