@@ -41,7 +41,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'advertised deposit bonus up to 300%, weekly cashback and losses bonus (offers to verify)',
+    offer: 'advertised deposit bonus up to 300%, cashback and weekly bonuses (verify with Linebet)',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     senegalHref: '/en/code-promo-linebet-senegal',
