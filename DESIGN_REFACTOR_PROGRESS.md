@@ -1,6 +1,6 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-**Branche de travail** : `redesign/professional-global-2026-11-03`
+**Branche de travail active** : `refonte/promo-direction-artistique-2026-12-10` (PR #181, base `main`).
 **Commit de base (origin)** : `71cf295e9d07794ea04b88710d474561cf128b35` — « chore: auto-update data »
 **Checkout séparé** : `/workspace/btts-redesign` (worktree Git du clone existant)
 **Branche `fix/partner-code-attribution` (`ed20cf69`)** : laissée intacte, non modifiée.
@@ -521,3 +521,30 @@ Conclusion : les outils Figma disponibles ont effectivement pu écrire dans le f
 - **Autorisation merge/deploy :** toujours « non » tant que le propriétaire ne l'a pas explicitement accordée.
 
 Toute nouvelle session doit actualiser cet état après la lecture initiale, puis le mettre à jour au fil du travail. Cette règle empêche de perdre la progression entre conversations et évite de recommencer ou d'omettre des corrections.
+
+
+---
+
+## 12. Session du 10 décembre 2026 — reprise et premier lot global
+
+### Vérifications de reprise
+- Roadmap relue depuis la branche active, y compris le protocole §11.
+- PR #181 vérifiée : ouverte, en brouillon, non fusionnée ; branche `refonte/promo-direction-artistique-2026-12-10`, base `main`.
+- SHA de tête avant ce lot : `ac529ba8828b1a4bfc55500f511339a016f13043`.
+- Aucun workflow GitHub Actions n'a été retourné pour ce SHA lors de la vérification ; cela ne constitue pas un résultat vert. Le dernier commentaire Vercel sur la PR indique également une limite de déploiements quotidiens. Ne pas lancer de déploiement de production.
+- La PR #181 reste une première tranche : elle ne représente pas la refonte générale achevée.
+
+### Lot réalisé
+- Fichier modifié : `src/app/art-2026.css`.
+- Commit : `6d69499d51e4373b9a5deff7c22e43852ad98972`.
+- Harmonisation de la navigation globale avec Glacier Data : sidebar graphite, liens actifs glacier, topbar plus sobre, drawer mobile, navigation basse, focus et prise en compte de `prefers-reduced-motion`.
+- Les données, routes, contenus, métadonnées, liens affiliés et logiques applicatives n'ont pas été modifiés dans ce lot.
+
+### Validation et limites
+- Vérification de lecture GitHub effectuée avant l'édition et écriture confirmée sur la branche dédiée.
+- Tests locaux, lint, TypeScript, build et inspection visuelle après modification : **non exécutés dans cette session**. Aucun résultat de test ne doit être annoncé comme vert.
+- La capture avant/après de toutes les routes, langues et viewports reste à réaliser.
+- Le système Glacier Data et les composants de cartes existent déjà dans la branche ; ce lot les prolonge au niveau du shell global, il ne prétend pas achever les pages.
+
+### Prochaine action
+- Reprendre l'inventaire route par route et identifier les premières familles hors promotions à refondre, en commençant par l'accueil et les pages sportives. Lire les composants réels avant chaque changement et préserver strictement les cinq pages SEO protégées.
