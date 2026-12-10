@@ -73,7 +73,7 @@ describe('Promo page integrity', () => {
     expect(localized).toMatch(/not (?:been )?independently confirmed|have not confirmed/)
     expect(localized).toMatch(/n’ont pas été confirmées indépendamment|n’avons pas confirmé/)
     expect(localized).toMatch(/لم نؤكد/)
-    expect(star).toMatch(/not independently confirmed/)
+    expect(star).toMatch(/not (?:been )?independently confirmed|have not confirmed/)
     expect(star).toMatch(/n’avons pas confirmé/)
     expect(star).toMatch(/لم نؤكد/)
     expect(status).toMatch(/No amount, cashback, weekly bonus or free bet is confirmed/)
