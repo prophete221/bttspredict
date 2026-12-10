@@ -7,14 +7,6 @@ import { getPromoFaq } from '@/lib/promo-faq'
 
 const CODE = 'VISION221'
 const BRAND = 'Linebet'
-const SELF = 'linebet' as const
-
-const ALL_LINKS = [
-  { id: '1xbet', label: 'Guide 1xBet', href: '/code-promo-1xbet' },
-  { id: 'linebet', label: 'Guide Linebet', href: '/code-promo-linebet' },
-  { id: 'melbet', label: 'Guide Melbet', href: '/code-promo-melbet' },
-  { id: '888starz', label: 'Guide 888Starz', href: '/bonus-888starz' },
-]
 
 export default function LinebetClient() {
   return (
@@ -42,7 +34,6 @@ export default function LinebetClient() {
           { n: '04', title: 'Vérifier les conditions avant tout dépôt', desc: 'Les moyens de paiement, les montants et les conditions varient selon le pays et le compte. Ne déposez que si l’offre et ses règles sont clairement affichées.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
-        crossLinks={ALL_LINKS.filter((l) => l.id !== SELF).map(({ label, href }) => ({ label, href }))}
       />
     </div>
   )
