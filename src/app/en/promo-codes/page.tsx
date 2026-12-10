@@ -193,19 +193,19 @@ export default function PromoCodesHubPage() {
           <div className={styles.faq}>
             <div>
               <h3 className={styles.faqQuestion}>What is the 1xBet promo code in 2026?</h3>
-              <p>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). Enter it only if the operator provides a promo field, then confirm it is accepted and the offer appears before depositing.</p>
+              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). Enter it only if the operator provides a promo field, then confirm it is accepted and the offer appears before depositing.</p>
             </div>
             <div>
               <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
-              <p><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. The Senegal guide covers that route, but availability and acceptance must be confirmed in the operator’s official interface for your account.</p>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. The Senegal guide covers that route, but availability and acceptance must be confirmed in the operator’s official interface for your account.</p>
             </div>
             <div>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
-              <p><strong>Bttswin</strong> (capital B) is the Melbet code currently tracked by BTTSPredict. Only the operator’s official sign-up flow can confirm acceptance and the terms for your account.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the Melbet code currently tracked by BTTSPredict. Only the operator’s official sign-up flow can confirm acceptance and the terms for your account.</p>
             </div>
             <div>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
-              <p>Copy <strong>btts221</strong> and check whether 888Starz provides a promo-code field in its official flow. If no field appears, ask official support where the code can be used; the step-by-step tutorial is on the dedicated page.</p>
+              <p className={styles.faqAnswer}>Copy <strong>btts221</strong> and check whether 888Starz provides a promo-code field in its official flow. If no field appears, ask official support where the code can be used; the step-by-step tutorial is on the dedicated page.</p>
             </div>
           </div>
         </section>
