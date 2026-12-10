@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
+import sharp from "sharp";
 
 const ROOT = path.resolve("out");
 const DEST = path.resolve("visual-audit");
@@ -112,5 +113,39 @@ await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
   failures,
   pages: manifest
 }, null, 2));
+
+const contactDir = path.join(DEST, "contact-sheets");
+await fs.mkdir(contactDir, { recursive: true });
+for (const viewportName of ["mobile", "desktop"]) {
+  const batchSize = 20;
+  for (let offset = 0; offset < manifest.length; offset += batchSize) {
+    const batch = manifest.slice(offset, offset + batchSize);
+    const cellW = 220, cellH = 430, columns = 4;
+    const composites = [];
+    for (let j = 0; j < batch.length; j++) {
+      const item = batch[j];
+      const capture = item.captures[viewportName];
+      if (!capture?.file) continue;
+      const source = path.join(DEST, capture.file);
+      const meta = await sharp(source).metadata();
+      const cropHeight = Math.min(meta.height || 844, viewportName === "mobile" ? 844 : 900);
+      const cropWidth = Math.min(meta.width || (viewportName === "mobile" ? 390 : 1440), viewportName === "mobile" ? 390 : 1440);
+      const thumb = await sharp(source)
+        .extract({ left: 0, top: 0, width: cropWidth, height: cropHeight })
+        .resize(200, 390, { fit: "contain", background: "#101820" })
+        .png().toBuffer();
+      const label = Buffer.from(`<svg width="210" height="30"><rect width="210" height="30" fill="#101820"/><text x="5" y="19" font-size="11" fill="#ffffff">${String(offset + j + 1).padStart(3, "0")} ${item.route.replace(/&/g, "&amp;").replace(/</g, "&lt;").slice(0, 27)}</text></svg>`);
+      const x = (j % columns) * cellW + 5;
+      const y = Math.floor(j / columns) * cellH;
+      composites.push({ input: thumb, left: x + 5, top: y + 32 });
+      composites.push({ input: label, left: x, top: y });
+    }
+    const sheet = path.join(contactDir, `${viewportName}-${String(Math.floor(offset / batchSize) + 1).padStart(3, "0")}.jpg`);
+    await sharp({ create: { width: cellW * columns, height: cellH * Math.ceil(batch.length / columns), channels: 3, background: "#0b1117" } })
+      .composite(composites).jpeg({ quality: 78 }).toFile(sheet);
+  }
+}
+console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * 2}`);
+
 console.log(`VISUAL_AUDIT_DONE routes=${routes.length} failures=${failures.length}`);
 if (manifest.length !== routes.length || failures.length) process.exitCode = 1;
