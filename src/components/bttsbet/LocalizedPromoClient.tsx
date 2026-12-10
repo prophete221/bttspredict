@@ -18,196 +18,129 @@ const INFO: Record<BookmakerId, {
   logoBg: string
   accent: string
 }> = {
-  '1xbet': {
-    brand: '1xBet',
-    code: 'vipbtts',
-    signup: AFFILIATE.oneXbet,
-    download: AFFILIATE.oneXbetDownload,
-    logo: '/logos/1xbet-logo.png',
-    logoBg: '#1a237e',
-    accent: '#1B6EF3',
-  },
-  linebet: {
-    brand: 'Linebet',
-    code: 'VISION221',
-    signup: AFFILIATE.linebet,
-    download: AFFILIATE.linebetDownload,
-    logo: '/logos/linebet-logo.jpg',
-    logoBg: '#0d1b2a',
-    accent: '#2F7DFF',
-  },
-  melbet: {
-    brand: 'Melbet',
-    code: 'Bttswin',
-    signup: AFFILIATE.melbet,
-    download: AFFILIATE.melbetDownload,
-    logo: '/logos/melbet-logo.jpg',
-    logoBg: '#1b1b1b',
-    accent: '#F59E0B',
-  },
-  '888starz': {
-    brand: '888Starz',
-    code: 'btts221',
-    signup: AFFILIATE.star888,
-    download: AFFILIATE.star888Download,
-    logo: '/logos/888starz-logo.jpg',
-    logoBg: '#1a0a0f',
-    accent: '#FF4D6D',
-  },
+  '1xbet': { brand: '1xBet', code: 'vipbtts', signup: AFFILIATE.oneXbet, download: AFFILIATE.oneXbetDownload, logo: '/logos/1xbet-logo.png', logoBg: '#1a237e', accent: '#1B6EF3' },
+  linebet: { brand: 'Linebet', code: 'VISION221', signup: AFFILIATE.linebet, download: AFFILIATE.linebetDownload, logo: '/logos/linebet-logo.jpg', logoBg: '#0d1b2a', accent: '#2F7DFF' },
+  melbet: { brand: 'Melbet', code: 'Bttswin', signup: AFFILIATE.melbet, download: AFFILIATE.melbetDownload, logo: '/logos/melbet-logo.jpg', logoBg: '#1b1b1b', accent: '#F59E0B' },
+  '888starz': { brand: '888Starz', code: 'btts221', signup: AFFILIATE.star888, download: AFFILIATE.star888Download, logo: '/logos/888starz-logo.jpg', logoBg: '#1a0a0f', accent: '#FF4D6D' },
 }
 
 type PromoText = {
   badge: string
   title: string
   intro: string
-  offerHeadline: string
-  offerSub: string
-  benefits: string[]
+  status: string
   steps: { n: string; title: string; desc: string }[]
 }
 
-const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', PromoText>> = {
+const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', PromoText>> = {
   '1xbet': {
     fr: {
-      badge: 'GUIDE CODE 1XBET',
-      title: 'Code promo 1xBet vipbtts : jusqu’à 300 % de bonus en décembre 2026',
-      intro: 'Le code 1xBet vipbtts est présenté avec un bonus de dépôt annoncé jusqu’à 300 %, du cashback et des bonus hebdomadaires. Son acceptation n’est pas garantie dans chaque pays ni sur chaque compte : vérifiez que 1xBet reconnaît le code et affiche les conditions applicables avant tout dépôt.',
-      offerHeadline: 'Bonus d’ouverture 1xBet',
-      offerSub: 'Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires.',
-      benefits: ['Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback annoncé (modalités à vérifier)', 'Bonus hebdomadaires annoncés', 'Code présenté : vipbtts'],
+      badge: 'CODE PARTENAIRE 1XBET',
+      title: 'Code promo 1xBet vipbtts : où le saisir et le vérifier',
+      intro: 'BTTSPredict présente vipbtts comme code partenaire 1xBet. Nous n’avons pas confirmé qu’il active une promotion précise. La disponibilité dépend du pays et du compte : vérifiez que 1xBet reconnaît le code et affiche les conditions applicables avant tout dépôt.',
+      status: 'Code partenaire présenté par BTTSPredict. Bonus associé et éligibilité non confirmés indépendamment.',
       steps: [
-        { n: '01', title: 'Copier le code exact', desc: 'Recopiez vipbtts en minuscules, sans espace ni ajout.' },
-        { n: '02', title: 'Vérifier les options de bonus', desc: 'Suivez uniquement les options réellement proposées par 1xBet dans votre parcours. Ne cochez aucune option supposée obligatoire : vérifiez que le code et les conditions sont confirmés sur votre compte.' },
-        { n: '03', title: 'Vérifier l’acceptation du code', desc: 'Après la saisie, l’offre liée au code doit s’afficher dans votre compte. Sans cet affichage, ne déposez pas et contactez le support.' },
-        { n: '04', title: 'Lire les conditions avant de déposer', desc: 'Éligibilité, minimum, plafond, durée de validité et règles de retrait sont fixés par l’opérateur : lisez-les avant de financer votre compte.' },
+        { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
+        { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez-le uniquement si 1xBet affiche un champ promotionnel, puis vérifiez que le code est accepté.' },
+        { n: '03', title: 'Lire les conditions', desc: 'Consultez les règles de l’offre affichée pour votre pays et votre compte avant tout dépôt.' },
       ],
     },
     en: {
-      badge: '1XBET CODE GUIDE',
-      title: '1xBet Promo Code vipbtts: Up to 300% Bonus (December 2026)',
-      intro: 'The 1xBet code vipbtts is presented with an advertised deposit bonus of up to 300%, cashback, weekly bonuses and the free-bet promotions 1xBet advertises in its promo store. Acceptance is not guaranteed in every country or account: confirm that 1xBet recognises the code and displays the applicable terms before depositing.',
-      offerHeadline: '1xBet opening bonus',
-      offerSub: 'Up to 300% on the opening deposit · cashback · weekly bonuses.',
-      benefits: ['Deposit bonus up to 300% (advertised)', 'Cashback advertised (terms to verify)', 'Weekly bonuses advertised', 'Code presented: vipbtts'],
+      badge: '1XBET PARTNER CODE',
+      title: '1xBet promo code vipbtts: where to enter and check it',
+      intro: 'BTTSPredict displays vipbtts as a 1xBet partner code. We have not confirmed that it activates a specific promotion. Availability depends on country and account: check that 1xBet recognises the code and displays the applicable terms before depositing.',
+      status: 'Partner code displayed by BTTSPredict. Associated bonus and eligibility have not been independently confirmed.',
       steps: [
-        { n: '01', title: 'Copy the exact code', desc: 'Copy vipbtts in lowercase, with no added spaces.' },
-        { n: '02', title: 'Check the bonus options', desc: 'Follow only the options actually shown by 1xBet in your sign-up flow. Do not assume a specific box is mandatory; confirm the code and terms in your account.' },
-        { n: '03', title: 'Confirm the code is accepted', desc: 'After entering it, the offer linked to the code must be displayed in your account. Without that display, do not deposit and contact support.' },
-        { n: '04', title: 'Read the terms before depositing', desc: 'Eligibility, minimum, cap, validity and withdrawal rules are set by the operator: read them before funding your account.' },
+        { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
+        { n: '02', title: 'Check for a code field', desc: 'Enter it only if 1xBet displays a promo-code field, then confirm that the code is accepted.' },
+        { n: '03', title: 'Read the terms', desc: 'Review the offer rules shown for your country and account before depositing.' },
       ],
     },
     ar: {
-      badge: 'دليل رمز 1xBet',
-      title: 'برومو كود 1xBet vipbtts: مكافأة حتى 300% (ديسمبر 2026)',
-      intro: 'يُقدَّم الرمز 1xBet vipbtts مع مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. لا يُضمن قبوله في كل بلد أو حساب؛ تحقق من قبول 1xBet للرمز وظهور الشروط المطبقة قبل الإيداع.',
-      offerHeadline: 'مكافأة افتتاح 1xBet',
-      offerSub: 'حتى 300% على إيداع الافتتاح · استرداد نقدي · مكافآت أسبوعية.',
-      benefits: ['مكافأة إيداع حتى 300% (معلنة)', 'استرداد نقدي معلن (تحقق من الشروط)', 'مكافآت أسبوعية معلنة', 'الرمز المعروض: vipbtts'],
+      badge: 'رمز شريك 1XBET',
+      title: 'رمز 1xBet الترويجي vipbtts: مكان إدخاله والتحقق منه',
+      intro: 'تعرض BTTSPredict الرمز vipbtts كرمز شريك لـ 1xBet. ولم نؤكد أنه يفعّل عرضاً محدداً. يعتمد التوفر على البلد والحساب؛ تحقق من تعرف 1xBet على الرمز وظهور الشروط المطبقة قبل الإيداع.',
+      status: 'رمز شريك تعرضه BTTSPredict. لم يتم تأكيد المكافأة المرتبطة به أو الأهلية بشكل مستقل.',
       steps: [
-        { n: '01', title: 'انسخ الرمز الدقيق', desc: 'انسخ vipbtts بالأحرف الصغيرة دون مسافات إضافية.' },
-        { n: '02', title: 'تحقق من خيارات المكافآت', desc: 'اتبع الخيارات التي تعرضها 1xBet فعلياً أثناء التسجيل. لا تفترض وجود خانة إلزامية؛ تحقق من قبول الرمز وظهور الشروط في حسابك.' },
-        { n: '03', title: 'تأكد من قبول الرمز', desc: 'بعد إدخال الرمز يجب أن يظهر العرض المرتبط به في حسابك. بدون ذلك العرض لا تودع وتواصل مع الدعم.' },
-        { n: '04', title: 'اقرأ الشروط قبل الإيداع', desc: 'الأهلية والحد الأدنى والسقف ومدة الصلاحية وقواعد السحب يحددها المشغّل: اقرأها قبل تمويل حسابك.' },
+        { n: '01', title: 'انسخ vipbtts', desc: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
+        { n: '02', title: 'تحقق من خانة الرمز', desc: 'أدخله فقط إذا عرضت 1xBet خانة للرمز الترويجي، ثم تأكد من قبوله.' },
+        { n: '03', title: 'اقرأ الشروط', desc: 'راجع قواعد العرض الظاهرة لبلدك وحسابك قبل الإيداع.' },
       ],
     },
   },
   linebet: {
     fr: {
-      badge: 'CODE PROMO LINEBET',
-      title: 'Code promo Linebet VISION221 : inscription et bonus',
-      intro: 'Vous cherchez un code promo Linebet ? BTTSPredict présente VISION221, annoncé avec un bonus de dépôt jusqu’à 300 %, du cashback et des bonus hebdomadaires. L’acceptation dépend du pays et du compte : vérifiez que Linebet affiche l’offre et ses conditions avant tout dépôt.',
-      offerHeadline: 'Code promo Linebet VISION221 : offre et conditions',
-      offerSub: 'Bonus de dépôt annoncé jusqu’à 300 % · cashback · bonus hebdomadaires. Conditions selon le pays et le compte.',
-      benefits: ['Code présenté : VISION221', 'Bonus de dépôt annoncé jusqu’à 300 %', 'Cashback annoncé', 'Bonus hebdomadaires annoncés'],
+      badge: 'CODE PARTENAIRE LINEBET',
+      title: 'Code promo Linebet VISION221 : où le saisir et le vérifier',
+      intro: 'BTTSPredict présente VISION221 comme code partenaire Linebet. Son acceptation et l’offre éventuellement associée n’ont pas été confirmées indépendamment. L’accès au service et l’éligibilité dépendent du pays et du compte.',
+      status: 'Code partenaire présenté par BTTSPredict. Aucune promotion précise n’est confirmée.',
       steps: [
-        { n: '01', title: 'Copier VISION221', desc: 'Recopiez le code en respectant les majuscules, sans espace.' },
-        { n: '02', title: 'Vérifier l’offre pendant l’inscription', desc: 'Si Linebet propose un champ de code promo, saisissez VISION221 puis vérifiez que l’offre et ses conditions s’affichent pour votre compte.' },
-        { n: '03', title: 'Vérifier l’acceptation du code', desc: 'Après la saisie, l’offre liée au code doit s’afficher dans votre compte. Sans cet affichage, ne déposez pas et contactez le support.' },
-        { n: '04', title: 'Lire les conditions avant de déposer', desc: 'Éligibilité, minimum, plafond, durée de validité et règles de retrait sont fixés par l’opérateur : lisez-les avant de financer votre compte.' },
+        { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
+        { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez-le uniquement si Linebet affiche un champ promotionnel, puis vérifiez qu’il est accepté.' },
+        { n: '03', title: 'Consulter les conditions', desc: 'Vérifiez la disponibilité et les règles affichées pour votre pays et votre compte avant tout dépôt.' },
       ],
     },
     en: {
-      badge: 'LINEBET PROMO CODE',
-      title: 'Linebet promo code VISION221: sign-up and bonus terms',
-      intro: 'Looking for a Linebet promo code? BTTSPredict presents VISION221, advertised with a deposit bonus of up to 300%, cashback and weekly bonuses. Acceptance depends on the country and account: check that Linebet displays the offer and its terms before depositing.',
-      offerHeadline: 'Linebet promo code VISION221: offer and terms',
-      offerSub: 'Deposit bonus advertised up to 300% · cashback · weekly bonuses. Terms depend on country and account.',
-      benefits: ['Code presented: VISION221', 'Deposit bonus advertised up to 300%', 'Cashback advertised', 'Weekly bonuses advertised'],
+      badge: 'LINEBET PARTNER CODE',
+      title: 'Linebet promo code VISION221: where to enter and check it',
+      intro: 'BTTSPredict displays VISION221 as a Linebet partner code. Its acceptance and any associated offer have not been independently confirmed. Service access and eligibility depend on country and account.',
+      status: 'Partner code displayed by BTTSPredict. No specific promotion is confirmed.',
       steps: [
-        { n: '01', title: 'Copy VISION221', desc: 'Copy the code respecting capital letters, with no spaces.' },
-        { n: '02', title: 'Check the offer during sign-up', desc: 'If Linebet provides a promo-code field, enter VISION221 and check that the offer and its terms appear for your account.' },
-        { n: '03', title: 'Confirm the code is accepted', desc: 'After entering it, the offer linked to the code must be displayed in your account. Without that display, do not deposit and contact support.' },
-        { n: '04', title: 'Read the terms before depositing', desc: 'Eligibility, minimum, cap, validity and withdrawal rules are set by the operator: read them before funding your account.' },
+        { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
+        { n: '02', title: 'Check for a code field', desc: 'Enter it only if Linebet displays a promo-code field, then confirm it is accepted.' },
+        { n: '03', title: 'Review the terms', desc: 'Check availability and the rules shown for your country and account before depositing.' },
       ],
     },
     ar: {
-      badge: 'دليل Linebet الدولي',
-      title: 'رمز Linebet الترويجي VISION221: التسجيل وشروط المكافأة',
-      intro: 'هل تبحث عن رمز Linebet الترويجي؟ تعرض BTTSPredict الرمز VISION221 مع مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. يعتمد القبول على البلد والحساب: تحقق من ظهور العرض وشروطه لدى Linebet قبل الإيداع.',
-      offerHeadline: 'رمز Linebet VISION221: العرض والشروط',
-      offerSub: 'مكافأة إيداع معلنة حتى 300% · استرداد نقدي · مكافآت أسبوعية. تختلف الشروط حسب البلد والحساب.',
-      benefits: ['الرمز المعروض: VISION221', 'مكافأة إيداع معلنة حتى 300%', 'استرداد نقدي معلن', 'مكافآت أسبوعية معلنة'],
+      badge: 'رمز شريك LINEBET',
+      title: 'رمز Linebet الترويجي VISION221: مكان إدخاله والتحقق منه',
+      intro: 'تعرض BTTSPredict الرمز VISION221 كرمز شريك لـ Linebet. ولم يتم تأكيد قبوله أو أي عرض مرتبط به بشكل مستقل. يعتمد الوصول إلى الخدمة والأهلية على البلد والحساب.',
+      status: 'رمز شريك تعرضه BTTSPredict. لم يتم تأكيد عرض محدد.',
       steps: [
-        { n: '01', title: 'انسخ VISION221', desc: 'انسخ الرمز مع مراعاة الأحرف الكبيرة، دون مسافات.' },
-        { n: '02', title: 'تحقق من العرض أثناء التسجيل', desc: 'إذا وفّرت Linebet خانة للرمز الترويجي، فأدخل VISION221 وتحقق من ظهور العرض وشروطه لحسابك.' },
-        { n: '03', title: 'تأكد من قبول الرمز', desc: 'بعد إدخال الرمز يجب أن يظهر العرض المرتبط به في حسابك. بدون ذلك العرض لا تودع وتواصل مع الدعم.' },
-        { n: '04', title: 'اقرأ الشروط قبل الإيداع', desc: 'الأهلية والحد الأدنى والسقف ومدة الصلاحية وقواعد السحب يحددها المشغّل: اقرأها قبل تمويل حسابك.' },
+        { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
+        { n: '02', title: 'تحقق من خانة الرمز', desc: 'أدخله فقط إذا عرضت Linebet خانة للرمز الترويجي، ثم تأكد من قبوله.' },
+        { n: '03', title: 'راجع الشروط', desc: 'تحقق من التوفر والقواعد المعروضة لبلدك وحسابك قبل الإيداع.' },
       ],
     },
   },
   melbet: {
     fr: {
-      badge: 'GUIDE MELBET',
-      title: 'Code promo Melbet Bttswin : jusqu’à 300 % de bonus en décembre 2026',
-      intro: 'Le code Melbet Bttswin (B majuscule) est présenté avec un bonus de dépôt annoncé jusqu’à 300 %, du cashback et des bonus hebdomadaires. Son acceptation et l’éligibilité dépendent du pays et du compte : vérifiez les conditions affichées par Melbet avant tout dépôt.',
-      offerHeadline: 'Bonus d’ouverture Melbet',
-      offerSub: 'Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires.',
-      benefits: ['Code exact : Bttswin (B majuscule)', 'Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback annoncé (modalités à vérifier)', 'Bonus hebdomadaires annoncés'],
+      badge: 'CODE PARTENAIRE MELBET',
+      title: 'Code promo Melbet Bttswin : comment le vérifier',
+      intro: 'BTTSPredict présente Bttswin comme code partenaire Melbet. Nous n’avons pas confirmé qu’il active une promotion précise. Respectez le B majuscule initial et vérifiez l’acceptation ainsi que les conditions dans votre compte.',
+      status: 'Code partenaire présenté par BTTSPredict. Bonus associé et éligibilité non confirmés indépendamment.',
       steps: [
-        { n: '01', title: 'Recopier le code Bttswin', desc: 'Le code Melbet est Bttswin : un B initial majuscule, aucune espace.' },
-        { n: '02', title: 'Vérifier les options de bonus', desc: 'Suivez uniquement les options réellement proposées par Melbet. Ne supposez pas qu’une case précise est obligatoire : vérifiez que le code et les conditions sont confirmés sur votre compte.' },
-        { n: '03', title: 'Vérifier l’acceptation du code', desc: 'Après la saisie, l’offre liée au code doit s’afficher dans votre compte. Sans cet affichage, ne déposez pas et contactez le support.' },
-        { n: '04', title: 'Lire les conditions avant de déposer', desc: 'Éligibilité, minimum, plafond, durée de validité et règles de retrait sont fixés par l’opérateur : lisez-les avant de financer votre compte.' },
+        { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
+        { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez le code uniquement si Melbet affiche un champ promotionnel, puis confirmez son acceptation.' },
+        { n: '03', title: 'Lire les conditions', desc: 'Consultez les règles de l’offre affichée pour votre pays et votre compte avant tout dépôt.' },
       ],
     },
     en: {
-      badge: 'MELBET GUIDE',
-      title: 'Melbet Promo Code Bttswin: Up to 300% Bonus (December 2026)',
-      intro: 'The Melbet code Bttswin (capital B) is presented with an advertised deposit bonus of up to 300%, cashback and weekly bonuses. Acceptance and eligibility depend on the country and account: check the terms displayed by Melbet before depositing.',
-      offerHeadline: 'Melbet opening bonus',
-      offerSub: 'Up to 300% on the opening deposit · cashback · weekly bonuses.',
-      benefits: ['Exact code: Bttswin (capital B)', 'Deposit bonus up to 300% (advertised)', 'Cashback advertised (terms to verify)', 'Weekly bonuses advertised'],
+      badge: 'MELBET PARTNER CODE',
+      title: 'Melbet promo code Bttswin: how to check it',
+      intro: 'BTTSPredict displays Bttswin as a Melbet partner code. We have not confirmed that it activates a specific promotion. Keep the initial capital B and check acceptance and terms in your account.',
+      status: 'Partner code displayed by BTTSPredict. Associated bonus and eligibility have not been independently confirmed.',
       steps: [
-        { n: '01', title: 'Copy the Bttswin code', desc: 'The Melbet code is Bttswin: an initial capital B, no spaces.' },
-        { n: '02', title: 'Check the bonus options', desc: 'Follow only the options actually shown by Melbet. Do not assume a specific box is mandatory; confirm the code and terms in your account.' },
-        { n: '03', title: 'Confirm the code is accepted', desc: 'After entering it, the offer linked to the code must be displayed in your account. Without that display, do not deposit and contact support.' },
-        { n: '04', title: 'Read the terms before depositing', desc: 'Eligibility, minimum, cap, validity and withdrawal rules are set by the operator: read them before funding your account.' },
+        { n: '01', title: 'Copy Bttswin', desc: 'The first character is a capital B; do not add spaces.' },
+        { n: '02', title: 'Check for a code field', desc: 'Enter the code only if Melbet displays a promo-code field, then confirm it is accepted.' },
+        { n: '03', title: 'Read the terms', desc: 'Review the offer rules shown for your country and account before depositing.' },
       ],
     },
     ar: {
-      badge: 'دليل Melbet',
-      title: 'برومو كود Melbet Bttswin: مكافأة حتى 300% (ديسمبر 2026)',
-      intro: 'الرمز الترويجي لموقع Melbet (ميلبيت) هو Bttswin بحرف B كبير، ويُعلن معه مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. يعتمد القبول والأهلية على البلد والحساب؛ تحقق من قبول الرمز وظهور الشروط في حسابك قبل الإيداع.',
-      offerHeadline: 'مكافأة افتتاح Melbet',
-      offerSub: 'حتى 300% على إيداع الافتتاح · استرداد نقدي · مكافآت أسبوعية.',
-      benefits: ['الرمز الدقيق: Bttswin (حرف B كبير)', 'مكافأة إيداع حتى 300% (معلنة)', 'استرداد نقدي معلن (تحقق من الشروط)', 'مكافآت أسبوعية معلنة'],
+      badge: 'رمز شريك MELBET',
+      title: 'رمز Melbet الترويجي Bttswin: كيفية التحقق منه',
+      intro: 'تعرض BTTSPredict الرمز Bttswin كرمز شريك لـ Melbet. ولم نؤكد أنه يفعّل عرضاً محدداً. حافظ على الحرف B الكبير في البداية وتحقق من قبول الرمز والشروط في حسابك.',
+      status: 'رمز شريك تعرضه BTTSPredict. لم يتم تأكيد المكافأة المرتبطة به أو الأهلية بشكل مستقل.',
       steps: [
-        { n: '01', title: 'انسخ رمز Bttswin', desc: 'رمز Melbet هو Bttswin بحرف B كبير في البداية ودون مسافات.' },
-        { n: '02', title: 'تحقق من خيارات المكافآت', desc: 'اتبع الخيارات التي تعرضها Melbet فعلياً. لا تفترض وجود خانة إلزامية؛ تحقق من قبول الرمز وظهور الشروط في حسابك.' },
-        { n: '03', title: 'تأكد من قبول الرمز', desc: 'بعد إدخال الرمز يجب أن يظهر العرض المرتبط به في حسابك. بدون ذلك العرض لا تودع وتواصل مع الدعم.' },
-        { n: '04', title: 'اقرأ الشروط قبل الإيداع', desc: 'الأهلية والحد الأدنى والسقف ومدة الصلاحية وقواعد السحب يحددها المشغّل: اقرأها قبل تمويل حسابك.' },
+        { n: '01', title: 'انسخ Bttswin', desc: 'الحرف الأول B كبير؛ لا تضف مسافات.' },
+        { n: '02', title: 'تحقق من خانة الرمز', desc: 'أدخل الرمز فقط إذا عرضت Melbet خانة للرمز الترويجي، ثم تأكد من قبوله.' },
+        { n: '03', title: 'اقرأ الشروط', desc: 'راجع قواعد العرض الظاهرة لبلدك وحسابك قبل الإيداع.' },
       ],
     },
   },
 }
 
-export default function LocalizedPromoClient({
-  bookmaker,
-  reviewDate: _reviewDate,
-}: {
-  bookmaker: BookmakerId
-  reviewDate?: string
-}) {
+export default function LocalizedPromoClient({ bookmaker }: { bookmaker: BookmakerId }) {
   const { lang } = useLanguage()
   const langKey = lang === 'en' || lang === 'ar' ? lang : 'fr'
   const info = INFO[bookmaker]
@@ -217,37 +150,35 @@ export default function LocalizedPromoClient({
     return (
       <>
         <Navbar />
-        <main id="main-content">
-          <Star888PromoClient lang={langKey} showDownload variant="main" />
-        </main>
+        <main id="main-content"><Star888PromoClient lang={langKey} showDownload variant="main" /></main>
       </>
     )
   }
 
-  const copy = LOCALIZED_COPY[bookmaker][langKey]
+  const copy = COPY[bookmaker][langKey]
   return (
     <>
       <Navbar />
       <main id="main-content">
-      <PromoLandingShell
-        brand={info.brand}
-        code={info.code}
-        bookmakerId={bookmaker}
-        accent={info.accent}
-        logo={info.logo}
-        logoBg={info.logoBg}
-        signupUrl={info.signup}
-        downloadUrl={info.download}
-        lang={langKey}
-        title={copy.title}
-        badge={copy.badge}
-        intro={copy.intro}
-        offerHeadline={copy.offerHeadline}
-        offerSub={copy.offerSub}
-        benefits={copy.benefits}
-        steps={copy.steps}
-        faq={faq}
-      />
+        <PromoLandingShell
+          brand={info.brand}
+          code={info.code}
+          bookmakerId={bookmaker}
+          accent={info.accent}
+          logo={info.logo}
+          logoBg={info.logoBg}
+          signupUrl={info.signup}
+          downloadUrl={info.download}
+          lang={langKey}
+          title={copy.title}
+          badge={copy.badge}
+          intro={copy.intro}
+          offerHeadline={langKey === 'fr' ? 'Statut du code partenaire' : langKey === 'en' ? 'Partner code status' : 'حالة رمز الشريك'}
+          offerSub={copy.status}
+          benefits={[]}
+          steps={copy.steps}
+          faq={faq}
+        />
       </main>
     </>
   )
