@@ -1422,3 +1422,13 @@ summary:focus-visible {
   .page-design--home .hp-hero__cta-zone > *,
   .page-design--home .pcv2 { transition: none !important; animation: none !important; }
 }
+
+
+/* VISUAL QA FIX — les cartes MatchCenter ne doivent jamais rester invisibles.
+   Le reveal IntersectionObserver peut ne pas se déclencher pendant une capture
+   pleine page ou dans certains navigateurs mobiles. La donnée reste prioritaire
+   sur l'animation : rendu visible par défaut, sans déplacement résiduel. */
+#main-content #matchs .hp-mc-grid.mc3d .pcv2:not(.is-revealed) {
+  opacity: 1 !important;
+  transform: none !important;
+}
