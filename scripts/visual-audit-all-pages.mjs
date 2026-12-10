@@ -61,7 +61,7 @@ try {
         hasTouch: viewport.hasTouch
       });
       await context.addInitScript(() => {
-        localStorage.setItem("bttsbet_cookie_consent", JSON.stringify({ status: "accepted", preferences: { analytics: true }, timestamp: "visual-audit" }));
+        localStorage.setItem("bttsbet_cookie_consent", JSON.stringify({ status: "accepted", preferences: { analytics: false }, timestamp: "visual-audit" }));
       });
       const page = await context.newPage();
       page.setDefaultNavigationTimeout(30000);
