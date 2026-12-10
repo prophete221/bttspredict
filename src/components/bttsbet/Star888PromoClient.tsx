@@ -44,7 +44,7 @@ const COPY: Record<Lang, {
     guideTitle: 'Comment utiliser ce guide',
     steps: [
       { title: 'Copier le code', body: 'Recopiez btts221 en minuscules, sans espace ni ajout.' },
-      { title: 'Cocher les offres bonus', body: 'Suivez les indications affichées par 888Starz ; les étapes peuvent varier selon le pays et le compte.' },
+      { title: 'Suivre les indications affichées', body: 'Suivez uniquement les instructions présentées dans le parcours officiel de 888Starz ; aucune case précise n’est confirmée ici comme obligatoire.' },
     ],
     codeLabel: 'Code promo',
     copy: 'Copier le code',
@@ -90,7 +90,7 @@ const COPY: Record<Lang, {
     guideTitle: 'طريقة استخدام هذا الدليل',
     steps: [
       { title: 'انسخ الرمز', body: 'انسخ btts221 بالأحرف الصغيرة دون مسافات إضافية.' },
-      { title: 'ضع علامة عروض المكافآت', body: 'اتبع التعليمات التي يعرضها 888Starz؛ فقد تختلف الخطوات حسب البلد والحساب.' },
+      { title: 'اتبع التعليمات الظاهرة', body: 'اتبع فقط التعليمات التي يعرضها المسار الرسمي لدى 888Starz؛ لا نؤكد أن تحديد أي مربع مطلوب.' },
     ],
     codeLabel: 'الرمز الترويجي',
     copy: 'نسخ الرمز',
@@ -134,7 +134,7 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     guideTitle: 'Comment utiliser le code btts221',
     steps: [
       { title: 'Copier btts221', body: 'Recopiez le code en minuscules, sans espace ni ajout, avant d’ouvrir le site 888Starz.' },
-      { title: 'Cocher les offres bonus', body: 'Suivez les indications affichées par 888Starz ; les étapes peuvent varier selon le pays et le compte.' },
+      { title: 'Suivre les indications affichées', body: 'Suivez uniquement les instructions présentées dans le parcours officiel de 888Starz ; aucune case précise n’est confirmée ici comme obligatoire.' },
     ],
   },
   en: {
@@ -145,7 +145,7 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     guideTitle: 'How to use code btts221',
     steps: [
       { title: 'Copy btts221', body: 'Copy the code in lowercase, with no added spaces, before opening the 888Starz site.' },
-      { title: 'Tick the bonus offers box', body: 'Follow the instructions shown by 888Starz; steps may vary by country and account.' },
+      { title: 'Follow the on-screen instructions', body: 'Use only the instructions shown in 888Starz’s official flow; no specific checkbox is confirmed here as mandatory.' },
     ],
   },
   ar: {
@@ -156,7 +156,7 @@ const MAIN_PROMO_COPY: Record<Lang, MainPromoCopy> = {
     guideTitle: 'طريقة استخدام الرمز btts221',
     steps: [
       { title: 'انسخ btts221', body: 'انسخ الرمز بالأحرف الصغيرة دون مسافات، قبل فتح موقع 888Starz.' },
-      { title: 'ضع علامة عروض المكافآت', body: 'اتبع التعليمات التي يعرضها 888Starz؛ فقد تختلف الخطوات حسب البلد والحساب.' },
+      { title: 'اتبع التعليمات الظاهرة', body: 'اتبع فقط التعليمات التي يعرضها المسار الرسمي لدى 888Starz؛ لا نؤكد أن تحديد أي مربع مطلوب.' },
     ],
   },
 }
