@@ -11,13 +11,13 @@ type FAQSet = Record<PromoLang, PromoFaqItem[]>
 const FAQ: Record<PromoBookmakerId, FAQSet> = {
   linebet: {
     fr: [
-      { q: 'Quel est le code partenaire Linebet ?', a: 'Le code présenté par BTTSPredict est VISION221. Son acceptation par Linebet n’a pas été testée indépendamment.' },
+      { q: 'Quel est le code partenaire Linebet ?', a: 'Le code présenté par BTTSPredict est VISION221 ; son acceptation par Linebet n’a pas été testée indépendamment.' },
       { q: 'Comment utiliser VISION221 ?', a: 'Saisissez le code uniquement si Linebet affiche un champ prévu à cet effet. Vérifiez que le code est accepté et que les conditions de l’offre apparaissent dans votre compte.' },
       { q: 'VISION221 fonctionne-t-il au Sénégal ou dans un autre pays ?', a: 'La disponibilité dépend du pays et du compte. Cette page ne confirme pas l’éligibilité de VISION221 au Sénégal ni dans un autre marché. Demandez confirmation à Linebet avant tout dépôt.' },
       { q: 'Que faire si le code est refusé ?', a: 'Vérifiez l’orthographe, puis contactez l’assistance Linebet pour connaître les règles applicables à votre pays et à votre compte. Ne déposez pas dans l’espoir d’activer un code non reconnu.' },
     ],
     en: [
-      { q: 'What is the Linebet partner code?', a: 'BTTSPredict displays VISION221. Its acceptance by Linebet has not been independently tested.' },
+      { q: 'What is the Linebet partner code?', a: 'BTTSPredict displays VISION221; its acceptance by Linebet has not been independently tested.' },
       { q: 'How do I use VISION221?', a: 'Enter the code only if Linebet displays a field for it. Check that the code is accepted and that the offer terms appear in your account.' },
       { q: 'Does VISION221 work in my country?', a: 'Availability depends on your country and account. This page does not confirm eligibility in any specific market. Ask Linebet before depositing.' },
       { q: 'What if Linebet rejects the code?', a: 'Check the spelling, then contact Linebet support about the rules for your country and account. Do not deposit in the hope of activating an unrecognised code.' },
