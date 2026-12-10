@@ -203,7 +203,7 @@ export default function ResultatsClient({ initialData, archiveSummary }: { initi
                     <td className="rv-cell rv-cell--date">{(h.date || '').slice(5)}</td>
                     <td className="rv-cell rv-cell--match">{h.match || '—'}</td>
                     <td className="rv-cell rv-cell--market">
-                      {getMarket(h)}
+                      {getMarket(h)}{' '}
                       {isGold && <span className="rv-gold-flag">GOLD</span>}
                     </td>
                     <td className="rv-cell rv-cell--pick">{getPick(h)}</td>
