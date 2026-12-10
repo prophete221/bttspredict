@@ -139,7 +139,7 @@ export default function CodesPromoHubPage() {
       <a href="#main-content" className={styles.skipLink}>Aller au contenu principal</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Page générée le {today} — offres relues à cette date</p>
+        <p className={styles.eyebrow}>Page mise à jour le {today} — conditions à vérifier chez l’opérateur</p>
         <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
         <p className={styles.intro}>
           BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
