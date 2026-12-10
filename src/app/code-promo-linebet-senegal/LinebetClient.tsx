@@ -7,15 +7,6 @@ import { getPromoFaq } from '@/lib/promo-faq'
 
 const CODE = 'VISION221'
 const BRAND = 'Linebet'
-const SELF = 'linebet' as const
-
-const ALL_LINKS = [
-  { id: '1xbet', label: 'Guide 1xBet', href: '/code-promo-1xbet' },
-  { id: 'linebet', label: 'Guide Linebet', href: '/code-promo-linebet' },
-  { id: 'melbet', label: 'Guide Melbet', href: '/code-promo-melbet' },
-  { id: '888starz', label: 'Guide 888Starz', href: '/bonus-888starz' },
-]
-
 export default function LinebetClient(_props: { reviewDate?: string } = {}) {
   return (
     <div className={`${styles.glassPage} ${styles.linebet}`}>
@@ -42,7 +33,6 @@ export default function LinebetClient(_props: { reviewDate?: string } = {}) {
           { n: '04', title: 'Vérifier les moyens de paiement', desc: 'Les options dépendent du pays et du compte. Vérifiez les moyens de paiement et les conditions affichés directement par Linebet avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
-        crossLinks={ALL_LINKS.filter((l) => l.id !== SELF).map(({ label, href }) => ({ label, href }))}
       />
     </div>
   )
