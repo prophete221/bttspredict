@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
-import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { AFFILIATE } from '@/lib/constants'
-import { getDakarDateString } from '@/lib/dakar-date'
 import styles from '@/components/bttsbet/PromoHub.module.css'
 
 const SITE_URL = 'https://bttspredict.com'
@@ -32,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'advertised deposit bonus up to 300%, cashback and weekly bonuses (offers to verify in your account)',
+    offer: 'partner code tracked by BTTSPredict; activation and associated offer not independently confirmed',
     guideHref: '/en/code-promo-1xbet',
     frHref: '/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -41,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'advertised deposit bonus up to 300%, cashback and weekly bonuses (verify with Linebet)',
+    offer: 'partner code tracked by BTTSPredict; Senegal availability and associated offer not confirmed',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     senegalHref: '/en/code-promo-linebet-senegal',
@@ -60,7 +58,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'advertised welcome bonus up to 300% depending on the selected plan (offers to verify)',
+    offer: 'partner code tracked by BTTSPredict; activation and associated offer not independently confirmed',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -76,7 +74,6 @@ function collectionJsonLd() {
     description: DESCRIPTION,
     url: PAGE_URL,
     isPartOf: { '@type': 'WebSite', name: 'BTTSPredict', url: SITE_URL },
-    dateModified: getDakarDateString(),
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: BOOKMAKERS.map((b, index) => ({
@@ -130,7 +127,6 @@ function faqJsonLd() {
 }
 
 export default function PromoCodesHubPage() {
-  const today = getDakarDateString()
   return (
     <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd()) }} />
@@ -139,14 +135,14 @@ export default function PromoCodesHubPage() {
       <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Page updated on {today} — check the operator’s current terms</p>
+        <p className={styles.eyebrow}>Partner codes tracked · check activation and offers with each operator</p>
         <h1 className={styles.title}>Bookmaker promo codes 2026: the 4 codes tracked by BTTSPredict</h1>
         <p className={styles.intro}>
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
           <strong> btts221</strong> (888Starz). This hub lists the codes, the bonuses advertised by the operators and the
-          link to each brand’s detailed guide. No amount is assured upfront: offers depend on your country, your account and
-          the official terms displayed by the bookmaker — always verify them before depositing. 18+.
+          links to the usage guides. These are partner codes tracked by BTTSPredict; acceptance, an associated promotion and
+          eligibility have not been independently confirmed. Check the official terms for your country and account before depositing. 18+.
         </p>
 
         <div className={styles.grid}>
@@ -160,7 +156,7 @@ export default function PromoCodesHubPage() {
                 <li><a href={b.guideHref} className={styles.link}>Full {b.name} {b.code} guide (English)</a></li>
                 <li><a href={b.frHref} className={styles.link}>Guide {b.name} {b.code} en français</a></li>
                 {b.id === 'linebet' ? (
-                  <li><a href="/en/code-promo-linebet-senegal" className={styles.link}>Senegal version: VISION221 and advertised 300% bonus (December 2026)</a></li>
+                  <li><a href="/en/code-promo-linebet-senegal" className={styles.link}>Senegal version: check VISION221 availability and acceptance</a></li>
                 ) : null}
                 {b.id === '888starz' ? (
                   <li><a href="/en/bonus-888starz-btts221" className={styles.link}>Where to enter the btts221 code — application tutorial</a></li>
@@ -172,7 +168,7 @@ export default function PromoCodesHubPage() {
                 rel="sponsored nofollow noopener"
                 className={styles.cta}
               >
-                Open {b.name} with code {b.code}
+                Visit {b.name} and check code {b.code}
               </a>
             </section>
           ))}
@@ -212,10 +208,9 @@ export default function PromoCodesHubPage() {
 
         <p className={styles.disclaimer}>
           Betting is prohibited for under-18s. Sports betting carries risk: only stake what you can afford to lose.
-          BTTSPredict is an independent information site; bonuses cited are operator announcements subject to change without notice.
+          BTTSPredict is an independent information site. Displayed partner codes do not guarantee a bonus or winnings; check official terms before placing a bet.
         </p>
       </main>
-      <PromoRelatedLinks bookmaker="hub" lang="en" />
       <Footer />
     </div>
   )
