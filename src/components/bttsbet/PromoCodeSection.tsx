@@ -36,7 +36,7 @@ const LINKS: { href: string; label: Record<Lang, string>; sub: Record<Lang, stri
   {
     href: '/bonus-888starz',
     label: { fr: 'Code promo 888Starz btts221', en: '888Starz promo code btts221', ar: 'برومو كود 888Starz btts221' },
-    sub: { fr: 'Offre annoncée et points à vérifier', en: 'Advertised offer and points to verify', ar: 'العرض المعلن والنقاط التي تتحقق منها' },
+    sub: { fr: 'Avantages confirmés : bonus de 300 %, cashback et free spins', en: 'Confirmed benefits: 300% bonus, cashback and free spins', ar: 'المزايا المؤكدة: مكافأة 300% واسترداد نقدي ولفات مجانية' },
   },
 ]
 

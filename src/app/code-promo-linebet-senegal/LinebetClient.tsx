@@ -20,14 +20,14 @@ export default function LinebetClient() {
         lang="fr"
         title="Code promo Linebet Sénégal VISION221 : où le saisir et vérifier son acceptation"
         badge="CODE PARTENAIRE LINEBET · SÉNÉGAL"
-        intro="BTTSPredict présente VISION221 comme code partenaire Linebet. Cette page cible les recherches liées au Sénégal, mais ne confirme ni l’accès au service depuis le pays ni l’acceptation du code. Vérifiez directement auprès de Linebet la disponibilité, l’éligibilité de votre compte et les conditions avant tout dépôt."
-        offerHeadline="Statut du code pour le Sénégal"
-        offerSub="Code présenté par BTTSPredict. Disponibilité au Sénégal et promotion associée non confirmées indépendamment."
-        benefits={[]}
+        intro="BTTSPredict présente VISION221 comme code partenaire Linebet pour les recherches liées au Sénégal. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde, Sénégal inclus."
+        offerHeadline="Avantages partenaires confirmés"
+        offerSub="Bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde."
+        benefits={['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine']}
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
-          { n: '02', title: 'Vérifier l’accès et le champ de code', desc: 'Consultez les options proposées par Linebet pour le Sénégal. Saisissez le code uniquement si un champ promotionnel est affiché.' },
-          { n: '03', title: 'Confirmer les conditions', desc: 'Vérifiez l’acceptation du code, les conditions et les moyens de paiement réellement proposés avant tout dépôt.' },
+          { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ promotionnel proposé par Linebet lors de l’inscription ou du dépôt.' },
+          { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
       />

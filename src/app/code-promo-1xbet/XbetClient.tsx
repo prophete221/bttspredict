@@ -22,14 +22,14 @@ export default function XbetClient() {
         lang="fr"
         title="Code promo 1xBet vipbtts : où le saisir et le vérifier"
         badge="CODE PARTENAIRE 1XBET"
-        intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Nous n’avons pas confirmé qu’il active une promotion précise. La disponibilité dépend du pays et du compte : vérifiez que 1xBet reconnaît le code et affiche les conditions applicables avant tout dépôt."
-        offerHeadline="Statut du code partenaire"
-        offerSub="Code présenté par BTTSPredict. Bonus associé et éligibilité non confirmés indépendamment."
-        benefits={[]}
+        intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde."
+        offerHeadline="Avantages partenaires confirmés"
+        offerSub="Bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde."
+        benefits={['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine']}
         steps={[
           { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
-          { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez-le uniquement si 1xBet affiche un champ promotionnel, puis vérifiez qu’il est accepté.' },
-          { n: '03', title: 'Lire les conditions', desc: 'Consultez les règles de l’offre affichée pour votre pays et votre compte avant tout dépôt.' },
+          { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ promotionnel proposé par 1xBet lors de l’inscription ou du dépôt.' },
+          { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}
       />

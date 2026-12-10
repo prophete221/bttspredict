@@ -31,9 +31,16 @@ describe('hiérarchie mobile 888Starz', () => {
     expect(html).toContain('order-1')
     expect(html).toContain('order-2')
   })
-  it.each(languages)('ne présente pas un bonus non confirmé comme avantage acquis — %s', (lang) => {
+  it.each(languages)("présente les avantages confirmés par le propriétaire comme acquis — %s", (lang) => {
     const html = renderToStaticMarkup(createElement(Star888PromoClient, { lang, variant: 'main' }))
-    expect(html).not.toMatch(/Bonus jusqu.?à 300|Bonuses up to 300|مكافأة تصل إلى 300/i)
-    expect(html).toMatch(/non confirm|not been independently confirmed|لم يتم تأكيد/i)
+    // Les avantages confirmés par le propriétaire doivent être affirmés sans détour.
+    expect(html).toMatch(/Bonus de 300 %|300% bonus|مكافأة 300%/i)
+    expect(html).toMatch(/cashback|استرداد نقدي/i)
+    expect(html).toMatch(/bonus hebdomadaires|weekly bonuses|مكافآت أسبوعية/i)
+    expect(html).toMatch(/free spins|لفات مجانية/i)
+    expect(html).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/i)
+    // Aucune formulation de doute ne doit revenir après confirmation par le propriétaire.
+    expect(html).not.toMatch(/non confirm|not been independently confirmed|لم يتم تأكيد/i)
+    expect(html).not.toMatch(/disponibilité dépend du pays|availability depends on country|يعتمد التوفر على البلد/i)
   })
 })

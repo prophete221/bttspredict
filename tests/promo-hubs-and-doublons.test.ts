@@ -35,9 +35,13 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Honnêteté : aucune promesse d’activation ou d’éligibilité.
+    // Confiance : les avantages partenaires confirmés sont affichés sur le hub FR.
+    expect(source).toMatch(/Avantages confirmés pour tous les partenaires|avantages partenaires confirmés/)
+    expect(source).toMatch(/bonus de 300 %/)
+    expect(source).toMatch(/cashback/)
+    expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
     expect(source).not.toMatch(/garanti|guaranteed/i)
-    expect(source).toMatch(/annoncés à vérifier|annonces à vérifier|à vérifier/)
+    expect(source).not.toMatch(/non confirmées|pas confirmées|n’ont pas été confirmées/)
   })
 
   it('affiche les quatre codes exacts sur le hub EN et renvoie vers le hub FR', () => {
@@ -47,7 +51,9 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).not.toMatch(/guaranteed/i)
+    expect(source).toMatch(/300% bonus, cashback, weekly bonuses and free spins every week/)
+    expect(source).toMatch(/every country worldwide/)
+    expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
   })
 
 

@@ -23,9 +23,14 @@ describe('promo hubs — professional Glacier Data presentation', () => {
     expect(styles).toContain('prefers-reduced-motion')
   })
 
-  it('does not promise a promo-code field or activation path for every operator', () => {
-    expect(fr).toContain('Saisissez le code uniquement si un champ promotionnel est affiché.')
-    expect(en).toContain('Enter the code only if a promo-code field is displayed.')
+  it('gives one consistent activation path backed by the owner-confirmed benefits', () => {
+    expect(fr).toContain('saisissez le code dans le champ promotionnel affiché')
+    expect(en).toContain('enter the code in the displayed promo-code field')
+    expect(fr).toContain('bonus de 300 %')
+    expect(en).toContain('300% bonus')
+    expect(fr).toContain('free spins')
+    expect(en).toContain('free spins')
+    // Restent interdits : inventer un libellé de champ précis ou un « bonus sur les pertes ».
     expect(fr).not.toContain('renseignez le code dans le champ « code promo » du formulaire')
     expect(fr).not.toContain('bonus sur les pertes')
     expect(en).not.toContain('losses bonus')

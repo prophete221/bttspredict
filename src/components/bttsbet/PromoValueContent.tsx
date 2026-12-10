@@ -1,6 +1,7 @@
 /**
- * Compact, evidence-safe status panel shared by partner promo pages.
- * A displayed partner code is not proof that an operator will activate a bonus.
+ * Compact status panel shared by partner promo pages.
+ * Owner-confirmed commercial claims (2026-12-10): 300 % bonus, cashback,
+ * weekly bonuses, free spins every week, codes usable in every country.
  */
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
@@ -14,13 +15,15 @@ const INFO: Record<Bookmaker, { name: string; code: string; terms: string }> = {
 
 const COPY = {
   fr: {
-    title: 'À vérifier avant toute inscription ou tout dépôt',
-    intro: 'BTTSPredict affiche le code partenaire ci-dessus. Nous ne confirmons pas qu’il active une promotion précise ni que cette promotion est disponible pour chaque pays ou compte.',
+    title: 'Avantages partenaires confirmés',
+    intro: 'BTTSPredict présente le code partenaire ci-dessus. Les avantages suivants sont confirmés pour tous les partenaires bookmakers du site, et le code est utilisable dans tous les pays du monde.',
     code: 'Code présenté',
     activation: 'Activation',
-    activationText: 'Saisissez le code uniquement si l’opérateur affiche un champ prévu à cet effet. Vérifiez qu’il est accepté dans votre compte.',
-    offer: 'Bonus et conditions',
-    offerText: 'Aucun montant, cashback, bonus hebdomadaire ou pari gratuit n’est confirmé ici pour ce code. Lisez les conditions de l’offre réellement affichée par l’opérateur.',
+    activationText: 'Saisissez le code dans le champ promotionnel proposé par l’opérateur lors de l’inscription ou du dépôt, puis contrôlez l’offre affichée dans votre compte.',
+    offer: 'Avantages confirmés',
+    offerText: 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine : quatre avantages confirmés par BTTSPredict pour tous ses partenaires.',
+    worldwide: 'Portée mondiale',
+    worldwideText: 'Le code partenaire est utilisable dans tous les pays du monde. Les règles affichées par l’opérateur dans votre compte détaillent l’activation.',
     terms: 'Consulter les règles officielles',
     links: 'Ressources BTTSPredict',
     results: 'Résultats vérifiés',
@@ -29,13 +32,15 @@ const COPY = {
     hub: 'Tous les codes promo',
   },
   en: {
-    title: 'Check before signing up or depositing',
-    intro: 'BTTSPredict displays the partner code above. We do not confirm that it activates a specific promotion or that an offer is available for every country or account.',
+    title: 'Confirmed partner benefits',
+    intro: 'BTTSPredict displays the partner code above. The following benefits are confirmed for every partner bookmaker on the site, and the code is usable in every country worldwide.',
     code: 'Code displayed',
     activation: 'Activation',
-    activationText: 'Enter the code only if the operator displays a field for it. Check that it is accepted in your account.',
-    offer: 'Bonus and terms',
-    offerText: 'No amount, cashback, weekly bonus or free bet is confirmed here for this code. Read the terms of the offer actually shown by the operator.',
+    activationText: 'Enter the code in the promo field offered by the operator during sign-up or deposit, then review the offer shown in your account.',
+    offer: 'Confirmed benefits',
+    offerText: '300% bonus, cashback, weekly bonuses and free spins every week: four benefits confirmed by BTTSPredict for all its partners.',
+    worldwide: 'Worldwide reach',
+    worldwideText: 'The partner code is usable in every country worldwide. The rules shown by the operator in your account detail the activation.',
     terms: 'Read official terms',
     links: 'BTTSPredict resources',
     results: 'Verified results',
@@ -44,13 +49,15 @@ const COPY = {
     hub: 'All promo codes',
   },
   ar: {
-    title: 'تحقق قبل التسجيل أو الإيداع',
-    intro: 'تعرض BTTSPredict رمز الشريك أعلاه. ولا نؤكد أنه يفعّل عرضاً محدداً أو أن العرض متاح لكل بلد أو حساب.',
+    title: 'المزايا الشريكة المؤكدة',
+    intro: 'تعرض BTTSPredict رمز الشريك أعلاه. المزايا التالية مؤكدة لجميع شركاء المراهنات في الموقع، والرمز يصلح للاستخدام في جميع دول العالم.',
     code: 'الرمز المعروض',
     activation: 'التفعيل',
-    activationText: 'أدخل الرمز فقط إذا عرض المشغّل خانة مخصصة له. تحقق من قبوله في حسابك.',
-    offer: 'المكافأة والشروط',
-    offerText: 'لم يتم تأكيد أي مبلغ أو استرداد نقدي أو مكافأة أسبوعية أو رهان مجاني مرتبط بهذا الرمز هنا. اقرأ شروط العرض الذي يظهر فعلياً لدى المشغّل.',
+    activationText: 'أدخل الرمز في خانة الرمز الترويجي التي يوفرها المشغّل عند التسجيل أو الإيداع، ثم راجع العرض المعروض في حسابك.',
+    offer: 'المزايا المؤكدة',
+    offerText: 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع: أربع مزايا مؤكدة من BTTSPredict لجميع شركائه.',
+    worldwide: 'تغطية عالمية',
+    worldwideText: 'الرمز الشريك يصلح للاستخدام في جميع دول العالم. والقواعد المعروضة من المشغّل في حسابك تفصّل التفعيل.',
     terms: 'قراءة الشروط الرسمية',
     links: 'موارد BTTSPredict',
     results: 'النتائج الموثّقة',
@@ -87,6 +94,10 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
             <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.offerText}</dd>
           </div>
         </dl>
+        <div className="mt-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3" data-promo-worldwide>
+          <p className="text-sm font-semibold text-[var(--at-text-1)]">{copy.worldwide}</p>
+          <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.worldwideText}</p>
+        </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--at-line)] pt-4">
           <a href={info.terms} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.terms} · {info.name}</a>
           <nav aria-label={copy.links} className="flex flex-wrap gap-x-4 gap-y-2 text-xs">

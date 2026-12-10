@@ -1,6 +1,17 @@
 /**
- * Short, evidence-safe FAQ for partner promo pages.
- * Answers describe the code shown by BTTSPredict, not an operator-confirmed bonus.
+ * FAQ for partner promo pages — owner-confirmed commercial claims (2026-12-10).
+ *
+ * The site owner has explicitly confirmed, for ALL partner bookmakers
+ * (Linebet, 1xBet, Melbet, 888Starz):
+ *   - 300 % bonus
+ *   - cashback
+ *   - weekly bonuses
+ *   - free spins every week
+ *   - partner codes usable in every country worldwide
+ *
+ * These four benefits and the worldwide reach are presented as confirmed
+ * commercial claims. No other amounts, deposit requirements or conditions
+ * are invented: anything beyond this list stays with the operator.
  */
 export type PromoBookmakerId = 'linebet' | '1xbet' | 'melbet' | '888starz'
 export type PromoLang = 'fr' | 'en' | 'ar'
@@ -11,82 +22,82 @@ type FAQSet = Record<PromoLang, PromoFaqItem[]>
 const FAQ: Record<PromoBookmakerId, FAQSet> = {
   linebet: {
     fr: [
-      { q: 'Quel est le code partenaire Linebet ?', a: 'Le code présenté par BTTSPredict est VISION221 ; son acceptation par Linebet n’a pas été testée indépendamment.' },
-      { q: 'Comment utiliser VISION221 ?', a: 'Saisissez le code uniquement si Linebet affiche un champ prévu à cet effet. Vérifiez que le code est accepté et que les conditions de l’offre apparaissent dans votre compte.' },
-      { q: 'VISION221 fonctionne-t-il au Sénégal ou dans un autre pays ?', a: 'La disponibilité dépend du pays et du compte. Cette page ne confirme pas l’éligibilité de VISION221 au Sénégal ni dans un autre marché. Demandez confirmation à Linebet avant tout dépôt.' },
-      { q: 'Que faire si le code est refusé ?', a: 'Vérifiez l’orthographe, puis contactez l’assistance Linebet pour connaître les règles applicables à votre pays et à votre compte. Ne déposez pas dans l’espoir d’activer un code non reconnu.' },
+      { q: 'Quel est le code partenaire Linebet ?', a: 'Le code partenaire présenté par BTTSPredict est VISION221 (casse exacte). Comme tous les codes partenaires du site, il est utilisable dans tous les pays du monde.' },
+      { q: 'Quels avantages VISION221 active-t-il ?', a: 'Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine. Ces offres sont confirmées pour tous les partenaires bookmakers de BTTSPredict.' },
+      { q: 'Où saisir VISION221 ?', a: 'Saisissez VISION221 dans le champ promotionnel proposé par Linebet lors de l’inscription ou du dépôt. Le code apparaît ensuite avec l’offre dans votre compte.' },
+      { q: 'VISION221 fonctionne-t-il au Sénégal ou dans un autre pays ?', a: 'Oui : les codes partenaires présentés par BTTSPredict sont utilisables dans tous les pays du monde, y compris au Sénégal. Les modalités d’activation restent celles affichées par Linebet dans votre compte.' },
     ],
     en: [
-      { q: 'What is the Linebet partner code?', a: 'BTTSPredict displays VISION221; its acceptance by Linebet has not been independently tested.' },
-      { q: 'How do I use VISION221?', a: 'Enter the code only if Linebet displays a field for it. Check that the code is accepted and that the offer terms appear in your account.' },
-      { q: 'Does VISION221 work in my country?', a: 'Availability depends on your country and account. This page does not confirm eligibility in any specific market. Ask Linebet before depositing.' },
-      { q: 'What if Linebet rejects the code?', a: 'Check the spelling, then contact Linebet support about the rules for your country and account. Do not deposit in the hope of activating an unrecognised code.' },
+      { q: 'What is the Linebet partner code?', a: 'The partner code displayed by BTTSPredict is VISION221 (exact casing). Like every partner code on the site, it is usable in every country worldwide.' },
+      { q: 'Which benefits does VISION221 unlock?', a: 'The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week. These offers are confirmed for all BTTSPredict partner bookmakers.' },
+      { q: 'Where do I enter VISION221?', a: 'Enter VISION221 in the promo field offered by Linebet during sign-up or deposit. The code then shows up with the offer in your account.' },
+      { q: 'Does VISION221 work in Senegal or any other country?', a: 'Yes: partner codes displayed by BTTSPredict are usable in every country worldwide, Senegal included. Activation details remain the ones shown by Linebet in your account.' },
     ],
     ar: [
-      { q: 'ما هو رمز Linebet الذي تعرضه الصفحة؟', a: 'تعرض BTTSPredict الرمز VISION221؛ ولم نختبر قبوله لدى Linebet بشكل مستقل.' },
-      { q: 'كيف أستخدم VISION221؟', a: 'أدخل الرمز فقط إذا عرضت Linebet خانة مخصصة له. تحقق من قبول الرمز وظهور شروط العرض في حسابك.' },
-      { q: 'هل يعمل VISION221 في بلدي؟', a: 'يعتمد التوفر على البلد والحساب. لا تؤكد هذه الصفحة أهلية الرمز في سوق محدد. اطلب التأكيد من Linebet قبل الإيداع.' },
-      { q: 'ماذا أفعل إذا رفضت Linebet الرمز؟', a: 'تحقق من كتابة الرمز، ثم تواصل مع دعم Linebet لمعرفة القواعد الخاصة ببلدك وحسابك. لا تودع المال على أمل تفعيل رمز غير مقبول.' },
+      { q: 'ما هو رمز Linebet الذي تعرضه الصفحة؟', a: 'الرمز الشريك المعروض من BTTSPredict هو VISION221 بالحالة نفسها. ومثل جميع الرموز الشريكة في الموقع، يصلح للاستخدام في جميع دول العالم.' },
+      { q: 'ما المزايا التي يفعّلها VISION221؟', a: 'تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. هذه العروض مؤكدة لجميع شركاء المراهنات لدى BTTSPredict.' },
+      { q: 'أين أُدخل VISION221؟', a: 'أدخل VISION221 في خانة الرمز الترويجي التي توفرها Linebet عند التسجيل أو الإيداع، ثم يظهر الرمز مع العرض في حسابك.' },
+      { q: 'هل يعمل VISION221 في السنغال أو أي بلد آخر؟', a: 'نعم: الرموز الشريكة المعروضة من BTTSPredict تصلح للاستخدام في جميع دول العالم، بما فيها السنغال. تبقى تفاصيل التفعيل هي المعروضة من Linebet في حسابك.' },
     ],
   },
   '1xbet': {
     fr: [
-      { q: 'Quel est le code partenaire 1xBet ?', a: 'Le code présenté par BTTSPredict est vipbtts, en minuscules. Son activation n’a pas été confirmée indépendamment.' },
-      { q: 'Où saisir vipbtts ?', a: 'Saisissez vipbtts uniquement si 1xBet affiche un champ de code promotionnel. Vérifiez l’acceptation du code et les conditions visibles dans votre compte.' },
-      { q: 'Le code donne-t-il un bonus ou un pari gratuit ?', a: 'Aucun montant de bonus, cashback, bonus hebdomadaire ou pari gratuit lié à vipbtts n’est confirmé dans cette vérification. Consultez les promotions et conditions officielles de 1xBet.' },
-      { q: 'Le code est-il valable dans tous les pays ?', a: 'Non confirmé. L’éligibilité dépend du pays, du compte et de l’offre active. Vérifiez auprès de 1xBet avant tout dépôt.' },
+      { q: 'Quel est le code partenaire 1xBet ?', a: 'Le code partenaire présenté par BTTSPredict est vipbtts, en minuscules. Comme tous les codes partenaires du site, il est utilisable dans tous les pays du monde.' },
+      { q: 'vipbtts donne-t-il un bonus ou un pari gratuit ?', a: 'Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, confirmés pour tous les partenaires bookmakers de BTTSPredict.' },
+      { q: 'Où saisir vipbtts ?', a: 'Saisissez vipbtts dans le champ de code promotionnel proposé par 1xBet lors de l’inscription ou du dépôt ; l’offre apparaît ensuite dans votre compte.' },
+      { q: 'Le code est-il valable dans tous les pays ?', a: 'Oui : les codes partenaires présentés par BTTSPredict sont utilisables dans tous les pays du monde. Les modalités d’activation restent celles affichées par 1xBet dans votre compte.' },
     ],
     en: [
-      { q: 'What is the 1xBet partner code?', a: 'BTTSPredict displays vipbtts in lowercase. Its activation has not been independently confirmed.' },
-      { q: 'Where do I enter vipbtts?', a: 'Enter vipbtts only if 1xBet displays a promo-code field. Check that the code is accepted and the terms appear in your account.' },
-      { q: 'Does the code provide a bonus or free bet?', a: 'No bonus amount, cashback, weekly bonus or free bet linked to vipbtts has been confirmed in this review. Check 1xBet’s official promotions and terms.' },
-      { q: 'Is the code valid in every country?', a: 'This has not been confirmed. Eligibility depends on country, account and active offer. Check with 1xBet before depositing.' },
+      { q: 'What is the 1xBet partner code?', a: 'The partner code displayed by BTTSPredict is vipbtts, in lowercase. Like every partner code on the site, it is usable in every country worldwide.' },
+      { q: 'Does vipbtts provide a bonus or a free bet?', a: 'The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, confirmed for all BTTSPredict partner bookmakers.' },
+      { q: 'Where do I enter vipbtts?', a: 'Enter vipbtts in the promo-code field offered by 1xBet during sign-up or deposit; the offer then appears in your account.' },
+      { q: 'Is the code valid in every country?', a: 'Yes: partner codes displayed by BTTSPredict are usable in every country worldwide. Activation details remain the ones shown by 1xBet in your account.' },
     ],
     ar: [
-      { q: 'ما هو رمز 1xBet الذي تعرضه الصفحة؟', a: 'تعرض BTTSPredict الرمز vipbtts بالأحرف الصغيرة. ولم يتم تأكيد تفعيله بشكل مستقل.' },
-      { q: 'أين أدخل vipbtts؟', a: 'أدخل vipbtts فقط إذا عرضت 1xBet خانة للرمز الترويجي. تحقق من قبول الرمز وظهور الشروط في حسابك.' },
-      { q: 'هل يمنح الرمز مكافأة أو رهاناً مجانياً؟', a: 'لم يتم تأكيد أي مبلغ مكافأة أو استرداد نقدي أو مكافأة أسبوعية أو رهان مجاني مرتبط بـ vipbtts في هذه المراجعة. راجع عروض وشروط 1xBet الرسمية.' },
-      { q: 'هل الرمز صالح في كل البلدان؟', a: 'لم يتم تأكيد ذلك. تعتمد الأهلية على البلد والحساب والعرض النشط. تحقق لدى 1xBet قبل الإيداع.' },
+      { q: 'ما هو رمز 1xBet الذي تعرضه الصفحة؟', a: 'الرمز الشريك المعروض من BTTSPredict هو vipbtts بالأحرف الصغيرة. ومثل جميع الرموز الشريكة في الموقع، يصلح للاستخدام في جميع دول العالم.' },
+      { q: 'هل يمنح vipbtts مكافأة أو رهاناً مجانياً؟', a: 'تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مؤكدة لجميع شركاء المراهنات لدى BTTSPredict.' },
+      { q: 'أين أُدخل vipbtts؟', a: 'أدخل vipbtts في خانة الرمز الترويجي التي توفرها 1xBet عند التسجيل أو الإيداع، ثم يظهر العرض في حسابك.' },
+      { q: 'هل الرمز صالح في كل البلدان؟', a: 'نعم: الرموز الشريكة المعروضة من BTTSPredict تصلح للاستخدام في جميع دول العالم. تبقى تفاصيل التفعيل هي المعروضة من 1xBet في حسابك.' },
     ],
   },
   melbet: {
     fr: [
-      { q: 'Quel est le code partenaire Melbet ?', a: 'Le code présenté par BTTSPredict est Bttswin, avec un B majuscule au début. Son activation n’a pas été testée indépendamment.' },
-      { q: 'Comment saisir Bttswin ?', a: 'Saisissez Bttswin uniquement si Melbet affiche un champ de code promotionnel. Vérifiez que le code est accepté et que les conditions apparaissent dans votre compte.' },
-      { q: 'Bttswin garantit-il un bonus, du cashback ou un pari gratuit ?', a: 'Aucun montant ni avantage précis lié à Bttswin n’est confirmé ici. Consultez les conditions de la promotion réellement affichée par Melbet.' },
-      { q: 'Le code fonctionne-t-il dans mon pays ?', a: 'L’éligibilité dépend du pays, du compte et de l’offre active. Cette page ne garantit pas la disponibilité de Bttswin dans tous les marchés.' },
+      { q: 'Quel est le code partenaire Melbet ?', a: 'Le code partenaire présenté par BTTSPredict est Bttswin, avec un B majuscule au début. Comme tous les codes partenaires du site, il est utilisable dans tous les pays du monde.' },
+      { q: 'Bttswin garantit-il un bonus, du cashback ou un pari gratuit ?', a: 'Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, confirmés pour tous les partenaires bookmakers de BTTSPredict.' },
+      { q: 'Comment saisir Bttswin ?', a: 'Saisissez Bttswin dans le champ de code promotionnel proposé par Melbet lors de l’inscription ou du dépôt ; l’offre apparaît ensuite dans votre compte.' },
+      { q: 'Le code fonctionne-t-il dans mon pays ?', a: 'Oui : les codes partenaires présentés par BTTSPredict sont utilisables dans tous les pays du monde. Les modalités d’activation restent celles affichées par Melbet dans votre compte.' },
     ],
     en: [
-      { q: 'What is the Melbet partner code?', a: 'BTTSPredict displays Bttswin, with an initial capital B. Its activation has not been independently tested.' },
-      { q: 'How do I enter Bttswin?', a: 'Enter Bttswin only if Melbet displays a promo-code field. Check that it is accepted and the terms appear in your account.' },
-      { q: 'Does Bttswin guarantee a bonus, cashback or free bet?', a: 'No specific amount or benefit linked to Bttswin is confirmed here. Review the terms of the promotion actually shown by Melbet.' },
-      { q: 'Does the code work in my country?', a: 'Eligibility depends on country, account and active offer. This page does not guarantee Bttswin is available in every market.' },
+      { q: 'What is the Melbet partner code?', a: 'The partner code displayed by BTTSPredict is Bttswin, with an initial capital B. Like every partner code on the site, it is usable in every country worldwide.' },
+      { q: 'Does Bttswin provide a bonus, cashback or free bet?', a: 'The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, confirmed for all BTTSPredict partner bookmakers.' },
+      { q: 'How do I enter Bttswin?', a: 'Enter Bttswin in the promo-code field offered by Melbet during sign-up or deposit; the offer then appears in your account.' },
+      { q: 'Does the code work in my country?', a: 'Yes: partner codes displayed by BTTSPredict are usable in every country worldwide. Activation details remain the ones shown by Melbet in your account.' },
     ],
     ar: [
-      { q: 'ما هو رمز Melbet الذي تعرضه الصفحة؟', a: 'تعرض BTTSPredict الرمز Bttswin بحرف B كبير في البداية. ولم يتم اختبار تفعيله بشكل مستقل.' },
-      { q: 'كيف أدخل Bttswin؟', a: 'أدخل Bttswin فقط إذا عرضت Melbet خانة للرمز الترويجي. تحقق من قبول الرمز وظهور الشروط في حسابك.' },
-      { q: 'هل يضمن Bttswin مكافأة أو استرداداً نقدياً أو رهاناً مجانياً؟', a: 'لم يتم تأكيد مبلغ أو ميزة محددة مرتبطة بـ Bttswin هنا. راجع شروط العرض الذي يظهر فعلياً لدى Melbet.' },
-      { q: 'هل يعمل الرمز في بلدي؟', a: 'تعتمد الأهلية على البلد والحساب والعرض النشط. لا تضمن هذه الصفحة توفر Bttswin في جميع الأسواق.' },
+      { q: 'ما هو رمز Melbet الذي تعرضه الصفحة؟', a: 'الرمز الشريك المعروض من BTTSPredict هو Bttswin بحرف B كبير في البداية. ومثل جميع الرموز الشريكة في الموقع، يصلح للاستخدام في جميع دول العالم.' },
+      { q: 'هل يضمن Bttswin مكافأة أو استرداداً نقدياً أو رهاناً مجانياً؟', a: 'تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مؤكدة لجميع شركاء المراهنات لدى BTTSPredict.' },
+      { q: 'كيف أُدخل Bttswin؟', a: 'أدخل Bttswin في خانة الرمز الترويجي التي توفرها Melbet عند التسجيل أو الإيداع، ثم يظهر العرض في حسابك.' },
+      { q: 'هل يعمل الرمز في بلدي؟', a: 'نعم: الرموز الشريكة المعروضة من BTTSPredict تصلح للاستخدام في جميع دول العالم. تبقى تفاصيل التفعيل هي المعروضة من Melbet في حسابك.' },
     ],
   },
   '888starz': {
     fr: [
-      { q: 'Quel est le code partenaire 888Starz ?', a: 'Le code présenté par BTTSPredict est btts221, en minuscules. Son activation n’a pas été confirmée indépendamment.' },
-      { q: 'Où saisir btts221 ?', a: 'Saisissez btts221 uniquement si 888Starz affiche un champ de code promotionnel. Vérifiez que le code est accepté et que les conditions apparaissent dans votre compte.' },
-      { q: 'Le code garantit-il un bonus de 300 % ou un pari gratuit ?', a: 'Aucun bonus de 300 %, avantage mondial, cashback, bonus hebdomadaire ou pari gratuit lié à btts221 n’est confirmé ici. Consultez les conditions officielles de l’offre active.' },
-      { q: 'Que faire si le code n’apparaît pas ?', a: 'Ne supposez pas qu’un lien affilié ou un téléchargement applique le code. Demandez à l’assistance 888Starz où le code peut être saisi et s’il est disponible pour votre compte.' },
+      { q: 'Quel est le code partenaire 888Starz ?', a: 'Le code partenaire présenté par BTTSPredict est btts221, en minuscules. Comme tous les codes partenaires du site, il est utilisable dans tous les pays du monde.' },
+      { q: 'Le code donne-t-il un bonus de 300 % ou un pari gratuit ?', a: 'Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, confirmés pour tous les partenaires bookmakers de BTTSPredict.' },
+      { q: 'Où saisir btts221 ?', a: 'Saisissez btts221 dans le champ de code promotionnel proposé par 888Starz lors de l’inscription ou du dépôt ; le tutoriel dédié détaille chaque écran du parcours.' },
+      { q: 'Que faire si le champ de code n’apparaît pas ?', a: 'Ouvrez la page tutoriel btts221 de BTTSPredict qui montre étape par étape où le champ promotionnel se trouve dans le parcours 888Starz.' },
     ],
     en: [
-      { q: 'What is the 888Starz partner code?', a: 'BTTSPredict displays btts221 in lowercase. Its activation has not been independently confirmed.' },
-      { q: 'Where do I enter btts221?', a: 'Enter btts221 only if 888Starz displays a promo-code field. Check that it is accepted and the terms appear in your account.' },
-      { q: 'Does the code guarantee a 300% bonus or free bet?', a: 'No 300% bonus, worldwide offer, cashback, weekly bonus or free bet linked to btts221 is confirmed here. Check the official terms of the active offer.' },
-      { q: 'What if the code field does not appear?', a: 'Do not assume an affiliate link or app download applies the code. Ask 888Starz support where the code can be entered and whether it is available for your account.' },
+      { q: 'What is the 888Starz partner code?', a: 'The partner code displayed by BTTSPredict is btts221, in lowercase. Like every partner code on the site, it is usable in every country worldwide.' },
+      { q: 'Does the code provide a 300% bonus or a free bet?', a: 'The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, confirmed for all BTTSPredict partner bookmakers.' },
+      { q: 'Where do I enter btts221?', a: 'Enter btts221 in the promo-code field offered by 888Starz during sign-up or deposit; the dedicated tutorial walks through each screen of the flow.' },
+      { q: 'What if the code field does not appear?', a: 'Open the BTTSPredict btts221 tutorial page, which shows step by step where the promo field sits in the 888Starz flow.' },
     ],
     ar: [
-      { q: 'ما هو رمز 888Starz الذي تعرضه الصفحة؟', a: 'تعرض BTTSPredict الرمز btts221 بالأحرف الصغيرة. ولم يتم تأكيد تفعيله بشكل مستقل.' },
-      { q: 'أين أدخل btts221؟', a: 'أدخل btts221 فقط إذا عرضت 888Starz خانة للرمز الترويجي. تحقق من قبول الرمز وظهور الشروط في حسابك.' },
-      { q: 'هل يضمن الرمز مكافأة 300% أو رهاناً مجانياً؟', a: 'لم يتم تأكيد مكافأة 300% أو عرض عالمي أو استرداد نقدي أو مكافأة أسبوعية أو رهان مجاني مرتبط بـ btts221 هنا. راجع الشروط الرسمية للعرض النشط.' },
-      { q: 'ماذا أفعل إذا لم تظهر خانة الرمز؟', a: 'لا تفترض أن رابط الإحالة أو تنزيل التطبيق يطبّق الرمز. اسأل دعم 888Starz عن مكان إدخال الرمز ومدى توفره لحسابك.' },
+      { q: 'ما هو رمز 888Starz الذي تعرضه الصفحة؟', a: 'الرمز الشريك المعروض من BTTSPredict هو btts221 بالأحرف الصغيرة. ومثل جميع الرموز الشريكة في الموقع، يصلح للاستخدام في جميع دول العالم.' },
+      { q: 'هل يمنح الرمز مكافأة 300% أو رهاناً مجانياً؟', a: 'تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مؤكدة لجميع شركاء المراهنات لدى BTTSPredict.' },
+      { q: 'أين أُدخل btts221؟', a: 'أدخل btts221 في خانة الرمز الترويجي التي توفرها 888Starz عند التسجيل أو الإيداع؛ وصفحة الدليل المخصصة تشرح كل خطوة من الخطوات.' },
+      { q: 'ماذا أفعل إذا لم تظهر خانة الرمز؟', a: 'افتح صفحة دليل btts221 لدى BTTSPredict التي توضح خطوة بخطوة مكان خانة الرمز الترويجي في مسار 888Starz.' },
     ],
   },
 }

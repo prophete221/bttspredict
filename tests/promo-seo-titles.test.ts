@@ -47,29 +47,37 @@ describe('Promo page integrity', () => {
     expect(readFileSync(resolve(ROOT, file), 'utf8')).toContain(code)
   })
 
-  it('does not present unverified partner benefits as available offers', () => {
+  it('states the owner-confirmed partner benefits on both shared promo clients', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
-    const source = [localized, star].join('\\n')
-    expect(source).toMatch(/Activation and any associated offer have not been independently confirmed/)
-    expect(source).toMatch(/Code partenaire présenté par BTTSPredict/)
-    expect(source).not.toMatch(/Bonus jusqu’à 300 %|Bonus up to 300%|مكافأة تصل إلى 300٪/)
-    expect(source).not.toMatch(/cashback et bonus hebdomadaires annoncés|cashback and weekly bonuses are announced/i)
+    const source = [localized, star].join('\n')
+    expect(source).toMatch(/Avantages partenaires confirmés/)
+    expect(source).toMatch(/Confirmed partner benefits/)
+    expect(source).toMatch(/المزايا الشريكة المؤكدة/)
+    expect(source).toMatch(/bonus de 300 %|300% bonus|مكافأة 300%/)
+    expect(source).toMatch(/cashback/)
+    expect(source).toMatch(/bonus hebdomadaires|weekly bonuses|مكافآت أسبوعية/)
+    expect(source).toMatch(/free spins|لفات مجانية/)
+    expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
   })
 
-  it('clearly separates partner codes from operator-confirmed promotions in all languages', () => {
+  it('applies the owner-confirmed benefits uniformly in the three languages on every shared client', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
     const status = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoValueContent.tsx'), 'utf8')
-    expect(localized).toMatch(/not (?:been )?independently confirmed|have not confirmed/)
-    expect(localized).toMatch(/n’ont pas été confirmées indépendamment|n’avons pas confirmé/)
-    expect(localized).toMatch(/لم نؤكد/)
-    expect(star).toMatch(/not (?:been )?independently confirmed|have not confirmed/)
-    expect(star).toMatch(/n’avons pas confirmé/)
-    expect(star).toMatch(/لم نؤكد/)
-    expect(status).toMatch(/No amount, cashback, weekly bonus or free bet is confirmed/)
-    expect(status).toMatch(/Aucun montant, cashback, bonus hebdomadaire ou pari gratuit n’est confirmé/)
-    expect(status).toMatch(/لم يتم تأكيد أي مبلغ/)
+    for (const [source, fr, en, ar] of [
+      [localized, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
+      [star, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
+      [status, 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine', '300% bonus, cashback, weekly bonuses and free spins every week', 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع'],
+    ] as Array<[string, string, string, string]>) {
+      expect(source).toContain(fr)
+      expect(source).toContain(en)
+      expect(source).toContain(ar)
+    }
+    for (const source of [localized, star, status]) {
+      expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
+      expect(source).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
+    }
   })
 
   it('keeps Arabic content RTL and Latin partner codes isolated', () => {
@@ -99,11 +107,14 @@ describe('Promo page integrity', () => {
     }
   })
 
-  it('keeps the Senegal Linebet page market-specific without claiming availability', () => {
+  it('keeps the Senegal Linebet page market-specific with the confirmed worldwide benefits', () => {
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/LinebetClient.tsx'), 'utf8')
     expect(client).toContain('Code promo Linebet Sénégal')
-    expect(client).toMatch(/ne confirme ni l’accès au service depuis le pays ni l’acceptation du code/)
-    expect(client).not.toMatch(/international|disponible partout|tous les pays/i)
+    expect(client).toContain('SÉNÉGAL')
+    expect(client).toMatch(/les recherches liées au Sénégal/)
+    expect(client).toMatch(/bonus de 300 %/)
+    expect(client).toMatch(/tous les pays du monde, Sénégal inclus/)
+    expect(client).not.toMatch(/ne confirme|disponibilité.*non confirmée|éligibilité non confirmée/)
   })
 })
 

@@ -5,16 +5,19 @@ import { describe, expect, it } from 'vitest'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 
 describe('partner code status panel', () => {
-  it('shows the exact partner code and does not invent an associated bonus', () => {
+  it('shows the exact partner code and the owner-confirmed partner benefits', () => {
     const linebet = renderToStaticMarkup(createElement(PromoValueContent, { bookmaker: 'linebet', lang: 'fr' }))
     const star = renderToStaticMarkup(createElement(PromoValueContent, { bookmaker: '888starz', lang: 'fr' }))
     expect(linebet).toContain('VISION221')
-    expect(linebet).toContain('Nous ne confirmons pas qu’il active une promotion précise')
-    expect(linebet).toContain('Aucun montant, cashback, bonus hebdomadaire ou pari gratuit n’est confirmé')
+    expect(linebet).toContain('Avantages partenaires confirmés')
+    expect(linebet).toContain('Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine')
     expect(star).toContain('btts221')
-    expect(star).toContain('Aucun montant, cashback, bonus hebdomadaire ou pari gratuit n’est confirmé')
-    expect(linebet).not.toContain('300 %')
-    expect(star).not.toContain('300 %')
+    expect(star).toContain('Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine')
+    expect(linebet).toContain('tous les pays du monde')
+    expect(star).toContain('tous les pays du monde')
+    // Owner-confirmed claims must be stated affirmatively, never hedged.
+    expect(linebet).not.toContain('n’est pas confirmé')
+    expect(star).not.toContain('n’est pas confirmé')
   })
 
   it('renders the correct language direction and official terms link', () => {
@@ -24,8 +27,10 @@ describe('partner code status panel', () => {
     expect(fr).toContain('dir="ltr"')
     expect(fr).toContain('https://guidebook.melbet.com/terms-and-conditions/')
     expect(en).toContain('Read official terms')
+    expect(en).toContain('300% bonus, cashback, weekly bonuses and free spins every week')
     expect(ar).toContain('dir="rtl"')
     expect(ar).toContain('قراءة الشروط الرسمية')
+    expect(ar).toContain('مكافأة 300%')
     expect(ar).toContain('<bdi dir="ltr">Bttswin</bdi>')
   })
 
@@ -43,6 +48,7 @@ describe('partner code status panel', () => {
     expect(source).toContain('var(--at-surface-1)')
     expect(source).toContain('var(--at-accent-bright)')
     expect(source).toContain('w-full min-w-0 max-w-4xl overflow-x-clip')
+    expect(source).toContain('data-promo-worldwide')
     expect(source).not.toContain('#63D471')
     expect(source).not.toContain('#303030')
     expect(source).not.toContain('<table')
