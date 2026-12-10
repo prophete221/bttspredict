@@ -108,22 +108,22 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'What is the 1xBet promo code in 2026?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The 1xBet promo code provided by BTTSPredict is vipbtts (all lowercase, exact casing). Enter it during sign-up or in the promo field of your account, then confirm the offer displays before depositing.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'The 1xBet code tracked by BTTSPredict is vipbtts (all lowercase). Enter it only if the operator provides a promo field, then confirm it is accepted and the offer appears before depositing.' },
       },
       {
         '@type': 'Question',
         name: 'Does the Linebet VISION221 promo code work in Senegal?',
-        acceptedAnswer: { '@type': 'Answer', text: 'VISION221 (exact casing) is the Linebet promo code for both the international and the Senegal sign-up. Confirm the advertised bonus shows in your account for your country before depositing.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'VISION221 (exact casing) is the Linebet code tracked by BTTSPredict. The Senegal guide covers that route, but availability and acceptance must be confirmed in the operator’s official interface for your account.' },
       },
       {
         '@type': 'Question',
         name: 'Is the Melbet Bttswin promo code still active?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (capital B) is the current Melbet promo code tracked by BTTSPredict. Operator offers change monthly: verify the code is accepted and the terms display in your account before any deposit.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (capital B) is the Melbet code currently tracked by BTTSPredict. Only the operator’s official sign-up flow can confirm acceptance and the terms for your account.' },
       },
       {
         '@type': 'Question',
         name: 'Where do I enter the 888Starz btts221 code?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The 888Starz promo field appears during sign-up and later in the profile or bonus section of your account. The step-by-step tutorial (app and mobile site) is on the dedicated btts221 page.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Copy btts221 and check whether 888Starz provides a promo-code field in its official flow. If no field appears, ask official support where the code can be used; the step-by-step tutorial is on the dedicated page.' },
       },
     ],
   }
