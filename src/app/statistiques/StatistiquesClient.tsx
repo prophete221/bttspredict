@@ -79,7 +79,8 @@ function makeCopy(lang: 'fr' | 'en' | 'ar') {
       composition: 'Outcome composition', compositionDesc: (_p: number) => 'Wins and losses from verified match results.',
       evolution: 'Cumulative verified results', daily: 'Daily verifications', dailyDesc: 'Match results verified over the last 30 days.',
       markets: 'By market', tiers: 'Verified results by selection tier', leagues: 'Verified results by competition',
-      tableLeague: 'Competition', tableWin: 'WIN', tableLost: 'LOST', tableRate: 'Rate', tableSample: 'Sample',
+      tableLeague: 'Competition', tableWin: 'Wins', tableLost: 'Losses', tableRate: 'Rate', tableSample: 'Sample',
+      won: 'Wins', lost: 'Losses',
       verifiedOn: 'Verified match results only.', updated: 'Last data update', method: 'Methodology', results: 'Verified results →', today: 'Today’s predictions →',
       loading: 'Loading statistics…', error: 'Unable to load statistics data.', retry: 'Retry',
       disclaimer: '18+ · Sports betting carries a risk of loss. No future result is guaranteed. BTTSPredict does not take bets or hold funds.',
@@ -95,6 +96,7 @@ function makeCopy(lang: 'fr' | 'en' | 'ar') {
       evolution: 'النتائج الموثقة التراكمية', daily: 'التحققات اليومية', dailyDesc: 'نتائج المباريات التي تم التحقق منها خلال آخر 30 يوماً.',
       markets: 'حسب السوق', tiers: 'حسب مستوى الاختيار', leagues: 'حسب المسابقة',
       tableLeague: 'المسابقة', tableWin: 'فوز', tableLost: 'خسارة', tableRate: 'المعدل', tableSample: 'العينة',
+      won: 'فوز', lost: 'خسارة',
       verifiedOn: 'النتائج الموثقة فقط.', updated: 'آخر تحديث للبيانات', method: 'المنهجية', results: 'النتائج الموثقة ←', today: 'توقعات اليوم ←',
       loading: 'جار تحميل الإحصائيات…', error: 'تعذر تحميل بيانات الإحصائيات.', retry: 'إعادة المحاولة',
       disclaimer: '18+ · المراهنات الرياضية تنطوي على خطر الخسارة. لا توجد ضمانات لأي نتيجة مستقبلية. BTTSPredict لا يقبل الرهانات ولا يحتفظ بالأموال.',
@@ -108,7 +110,8 @@ function makeCopy(lang: 'fr' | 'en' | 'ar') {
     composition: 'Composition des résultats', compositionDesc: (_p: number) => 'Résultats gagnants et perdants des matchs vérifiés.',
     evolution: 'Évolution des résultats vérifiés', daily: 'Vérifications par jour', dailyDesc: 'Résultats vérifiés au cours des 30 derniers jours.',
     markets: 'Par marché', tiers: 'Résultats vérifiés par niveau de sélection', leagues: 'Résultats vérifiés par compétition',
-    tableLeague: 'Compétition', tableWin: 'WIN', tableLost: 'LOST', tableRate: 'Taux', tableSample: 'Échantillon',
+    tableLeague: 'Compétition', tableWin: 'Gagnés', tableLost: 'Perdus', tableRate: 'Taux', tableSample: 'Échantillon',
+    won: 'Gagnés', lost: 'Perdus',
     verifiedOn: 'Résultats de matchs vérifiés.', updated: 'Dernière mise à jour des données', method: 'Méthodologie', results: 'Résultats vérifiés →', today: 'Pronostics du jour →',
     loading: 'Chargement des statistiques…', error: 'Impossible de charger les données de statistiques.', retry: 'Réessayer',
     disclaimer: '18+ · Les paris sportifs comportent un risque de perte. Aucun résultat futur n\'est garanti. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP se fait en crypto ; l’accès est activé après vérification du paiement.',
@@ -201,7 +204,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
         <h2 id="st-composition" className="text-base font-bold text-[var(--text-primary)] mb-1" style={{ fontFamily: 'Poppins, sans-serif' }}>{copy.composition}</h2>
         <p className="text-xs text-[var(--text-secondary)] mb-4">{lang === 'fr' ? 'Résultats enregistrés dans les archives.' : lang === 'en' ? 'Results recorded in the archive.' : 'النتائج المسجلة في الأرشيف.'}</p>
         <CompositionBar won={archiveSummary.won} lost={archiveSummary.lost} lang={lang} countKind="recorded"
-          labels={{ won: 'WIN', lost: 'LOST' }} />
+          labels={{ won: copy.won, lost: copy.lost }} />
       </section>}
 
       {/* Évolution cumulée */}
@@ -236,23 +239,23 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
         {leagues.length === 0 ? (
           <p className="text-sm text-[var(--text-secondary)]">—</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table className="w-full min-w-[560px] text-sm border-collapse">
               <thead>
-                <tr className="border-b border-[var(--border)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-                  <th className="text-left py-2 px-2 font-bold">{copy.tableLeague}</th>
-                  <th className="text-center py-2 px-2 font-bold">{copy.tableWin}</th>
-                  <th className="text-center py-2 px-2 font-bold">{copy.tableLost}</th>
-                  <th className="text-center py-2 px-2 font-bold">{copy.tableRate}</th>
+                <tr className="border-b border-[var(--border)] bg-[var(--card)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                  <th className="text-left py-3 px-3 font-bold">{copy.tableLeague}</th>
+                  <th className="text-center py-3 px-3 font-bold">{copy.tableWin}</th>
+                  <th className="text-center py-3 px-3 font-bold">{copy.tableLost}</th>
+                  <th className="text-center py-3 px-3 font-bold">{copy.tableRate}</th>
                 </tr>
               </thead>
               <tbody>
                 {leagues.map(l => (
-                  <tr key={l.league} className="border-b border-[var(--border)]/50">
-                    <td className="py-2.5 px-2 text-[var(--text-primary)] font-medium">{l.league}</td>
-                    <td className="py-2.5 px-2 text-center font-mono tracking-win-text" style={{ color: '#4CC38A' }}>{l.won}</td>
-                    <td className="py-2.5 px-2 text-center font-mono" style={{ color: '#F87171' }}>{l.lost}</td>
-                    <td className="py-2.5 px-2 text-center font-mono text-[var(--text-primary)]">
+                  <tr key={l.league} className="border-b border-[var(--border)]/50 transition-colors hover:bg-white/[0.025]">
+                    <td className="py-3 px-3 text-[var(--text-primary)] font-medium">{l.league}</td>
+                    <td className="py-3 px-3 text-center font-mono tracking-win-text" style={{ color: '#4CC38A' }}>{l.won}</td>
+                    <td className="py-3 px-3 text-center font-mono" style={{ color: '#F87171' }}>{l.lost}</td>
+                    <td className="py-3 px-3 text-center font-mono text-[var(--text-primary)]">
                       {l.rate !== null ? `${fmtPct(l.rate.toFixed(1), lang)} %` : '—'}
                       <span className="ml-1 text-xs text-[#6B7A8C]">({l.total})</span>
                     </td>
