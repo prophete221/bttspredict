@@ -6,7 +6,6 @@ import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
-import PromoGuideContent from './PromoGuideContent'
 import PromoCodeFeedback from './PromoCodeFeedback'
 import styles from './PromoPageRedesign.module.css'
 
@@ -323,7 +322,6 @@ export default function Star888PromoClient({
           ))}
         </div>
       </section>
-      <PromoGuideContent bookmaker="888starz" lang={lang} />
     </div>
   )
 }
