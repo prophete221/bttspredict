@@ -57,7 +57,7 @@ Le manifeste de l'artefact indique **186 routes, 186 captures mobiles et 186 cap
 
 ## Routes promotionnelles auditées
 
-17 routes :
+20 routes liées aux promotions : 17 pages partenaires, deux hubs et une route de redirection historique.
 - FR : `/code-promo-1xbet`, `/code-promo-linebet`, `/code-promo-linebet-senegal`, `/code-promo-melbet`, `/bonus-888starz`, `/bonus-888starz-btts221`.
 - EN : les six routes équivalentes sous `/en/`.
 - AR : `/ar/code-promo-1xbet`, `/ar/code-promo-linebet`, `/ar/code-promo-melbet`, `/ar/bonus-888starz`, `/ar/bonus-888starz-btts221`.
