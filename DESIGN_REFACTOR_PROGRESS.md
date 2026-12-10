@@ -681,3 +681,11 @@ Toute nouvelle session doit actualiser cet état après la lecture initiale, pui
 - Routes réellement inspectées : accueil FR (390×844, 1440×900, pleine page mobile/desktop), BTTS aujourd'hui mobile, hub promo mobile, VIP mobile. EN/AR sont dans l'artefact ; `/ar` est en 404 et les captures EN restent à inspecter.
 - Tests : le run #2214 est vert sur le SHA indiqué ; le run Playwright #6 est vert et a remis 24 PNG. Aucun test de code applicatif n'a été exécuté dans cette session.
 - Autorisation merge/deploy : non. Production intacte.
+
+
+### Complément de session — aperçu de la branche de refonte
+- Pour ne pas confondre le site public et le code de la PR #181, un second workflow a été ajouté sur la branche de refonte : `.github/workflows/visual-preview.yml`.
+- Commit d'outillage : `627660ccd85b32016c15fb8d0e681a735fc77f38`.
+- Run #1 : `48558405040`, actuellement en cours au moment de cette mise à jour.
+- Ce workflow exécute le build statique de la branche, sert `out/` localement dans le runner GitHub Actions et capture `/`, `/codes-promo`, `/btts/predictions/today` et `/vip` en mobile 390×844 et desktop 1440×900.
+- Aucun preview Vercel, aucun déploiement LWS et aucune modification de production. Les captures de la branche ne sont pas encore disponibles ; ne pas les présenter comme inspectées tant que l'artefact n'a pas été récupéré et ouvert.
