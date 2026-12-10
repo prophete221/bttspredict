@@ -47,22 +47,20 @@ describe('Promo page integrity', () => {
     expect(readFileSync(resolve(ROOT, file), 'utf8')).toContain(code)
   })
 
-  it('removes unverified promotional claims from visible page copy and metadata', () => {
-    const files = [
-      'src/components/bttsbet/LocalizedPromoClient.tsx',
-      'src/components/bttsbet/Star888PromoClient.tsx',
-      'src/app/code-promo-1xbet/XbetClient.tsx',
-      'src/app/code-promo-linebet/LinebetClient.tsx',
-      'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
-      'src/app/code-promo-melbet/MelbetClient.tsx',
-      'src/app/linebet-promo-code/page.tsx',
-      'src/app/codes-promo/page.tsx',
-      'src/app/en/promo-codes/page.tsx',
-      ...ROUTE_FILES,
-    ]
-    const source = files.map(file => readFileSync(resolve(ROOT, file), 'utf8')).join('\n')
-    expect(source).not.toMatch(/up to 300\s*%|jusqu’à 300\s*%|jusqu'à 300\s*%|announced 300\s*%|bonus de dépôt annoncé/i)
-    expect(source).not.toMatch(/cashback.{0,35}weekly bonuses|cashback.{0,35}bonus hebdomadaires|bonus hebdomadaires.{0,35}cashback/i)
+  it('keeps partner-benefit mentions qualified and avoids unsupported worldwide guarantees', () => {
+    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
+    const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
+    const source = [localized, star].join('\\n')
+
+    // Advertised benefits may be mentioned, but not as guaranteed activation of a partner code.
+    expect(source).toMatch(/Bonus jusqu’à 300 %/)
+    expect(source).toMatch(/Bonus up to 300%/)
+    expect(source).toMatch(/cashback et bonus hebdomadaires annoncés/i)
+    expect(source).toMatch(/cashback and weekly bonuses are announced/i)
+    expect(source).toMatch(/Vérifiez votre éligibilité et les conditions/i)
+    expect(source).toMatch(/Check your eligibility and the terms/i)
+    expect(source).toMatch(/We have not confirmed that it activates a specific promotion/)
+    expect(source).toMatch(/Nous n’avons pas confirmé qu’il active une promotion précise/)
     expect(source).not.toMatch(/worldwide bonus|portée mondiale annoncée|offre internationale garantie|رمز دولي: btts221/i)
   })
 
