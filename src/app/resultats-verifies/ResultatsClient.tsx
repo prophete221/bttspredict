@@ -65,7 +65,7 @@ type Copy = {
 
 const COPIES: Record<'fr' | 'en' | 'ar', Copy> = {
   fr: {
-    loading: 'Chargement…', verified: 'Vérifiés', allRate: 'Taux global', goldPicks: 'Sélections Gold', verifiedCount: 'vérifiés', premiumSelection: 'Sélection premium', last30: '30 derniers jours', lastScan: 'Dernière vérification', detailed: 'Pronostics BTTS', date: 'Date', match: 'Match', market: 'Marché', pick: 'Prono', score: 'Score', result: 'Résultat', empty: 'Aucun résultat vérifié.', marketBreakdown: 'Performance par marché', sample: 'vérifiés', noMarketData: 'Pas encore de données suffisantes par marché.', btts: 'BTTS', over: 'Over 2.5', won: 'WIN', lost: 'LOST', yes: 'Oui', no: 'Non', source: 'Source : ESPN',
+    loading: 'Chargement…', verified: 'Vérifiés', allRate: 'Taux global', goldPicks: 'Sélections Gold', verifiedCount: 'vérifiés', premiumSelection: 'Sélection premium', last30: '30 derniers jours', lastScan: 'Dernière vérification', detailed: 'Pronostics BTTS', date: 'Date', match: 'Match', market: 'Marché', pick: 'Prono', score: 'Score', result: 'Résultat', empty: 'Aucun résultat vérifié.', marketBreakdown: 'Performance par marché', sample: 'vérifiés', noMarketData: 'Pas encore de données suffisantes par marché.', btts: 'BTTS', over: 'Over 2.5', won: 'Gagné', lost: 'Perdu', yes: 'Oui', no: 'Non', source: 'Source : ESPN',
   },
   en: {
     loading: 'Loading…', verified: 'Verified', allRate: 'Overall rate', goldPicks: 'Gold picks', verifiedCount: 'verified', premiumSelection: 'Premium selection', last30: 'Last 30 days', lastScan: 'Last verification', detailed: 'BTTS predictions', date: 'Date', match: 'Match', market: 'Market', pick: 'Pick', score: 'Score', result: 'Result', empty: 'No verified result.', marketBreakdown: 'Performance by market', sample: 'verified', noMarketData: 'Not enough market-level data yet.', btts: 'BTTS', over: 'Over 2.5', won: 'WIN', lost: 'LOST', yes: 'Yes', no: 'No', source: 'Source: ESPN',
@@ -211,7 +211,7 @@ export default function ResultatsClient({ initialData, archiveSummary }: { initi
                     <td className="rv-cell rv-cell--result">
                       <span className={`rv-badge rv-badge--${isWon ? 'win' : 'loss'}${tableVisible ? ' is-visible' : ''}${isWon ? ' tracking-win-badge' : ''}`} style={{ transitionDelay: `${60 + rowDelay}ms` }}>
                         <span className="rv-badge__dot" aria-hidden="true" />
-                        {isWon ? 'WIN' : 'LOST'}
+                        {isWon ? copy.won : copy.lost}
                       </span>
                     </td>
                   </tr>
