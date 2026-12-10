@@ -1321,3 +1321,41 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 2. Récupérer l'artefact CI et contrôler les captures des pages promo et des pages protégées.
 3. Constituer l'archive avant/après (run #66 avant, run post-corrrections après) avec inventaire des routes et contrôle d'intégrité.
 - PR #181 reste en brouillon. Aucun merge, aucune modification de `main`, aucun déploiement de production sans autorisation explicite.
+
+---
+
+## 30. Session du 11 décembre 2026 — SEO transactionnel complet des pages promo, fraîcheur honnête et audit metadata précis
+
+### Reprise et état au démarrage
+- Branche à `737ee0f` (session 29), les deux workflows CI du SHA `737ee0f` verts (build PR + audit visuel), deploy ignoré.
+- Le travail SEO transactionnel de la session précédente était resté non commité localement (module `promo-seo.ts` + 13 fichiers modifiés). Il a été terminé, testé, committé (`f1d5483a`) et poussé au lieu d'être refait.
+
+### Titles/H1 transactionnels — requête exacte, année, code
+- Nouveau module `src/lib/promo-seo.ts` (unique source de vérité) : title, meta description et H1 construits par bookmaker × langue × variante (`main`, `senegal`, `tutorial`), avec année dérivée du module de date de build Dakar (`promo-build-date.generated.ts`, généré par `scripts/update-promo-dates.mjs` en prebuild).
+- Formules : FR « Code promo {marque} {année} : {code} — bonus de 300 % » ; EN « {Brand} Promo Code {année}: {code} — 300% Bonus » ; AR « برومو كود {marque} {année}: {code} — بونص 300% » ; variante Sénégal distincte ; tutoriel 888Starz distinct.
+- Les anciens H1 visibles de vérification (« où le saisir et le vérifier », « comment le vérifier », équivalents EN/AR) ont été remplacés dans `LocalizedPromoClient`, `Star888PromoClient`, `PromoLandingShell` (via `promoSeoH1`) et les clients FR dédiés (`XbetClient`, `LinebetClient` international et Sénégal, `MelbetClient`) : la promesse de la SERP est désormais la même sur la page, pour ne plus perdre le clic entre Google et l'atterrissage.
+- Libellé breadcrumb JSON-LD 1xBet harmonisé (« Code promo 1xBet vipbtts »).
+- `dateModified` JSON-LD alimenté par la date de build sur toutes les routes promo ; label visible « Mis à jour le 10 décembre 2026 » (FR/EN/AR) ajouté au hero de `PromoLandingShell` et du client 888Starz. La date reste une actualisation éditoriale, jamais une vérification d'offre opérateur (règle verrouillée par test).
+
+### Audit metadata précis (fin des faux positifs)
+- `scripts/verify-seo.mjs` distingue désormais les **vrais doublons** de titles (URL canoniques distinctes qui se concurrencent) des **alias volontaires** (même canonical consolidé ; jumeaux 404 `404.html`/`_not-found.html`).
+- Résultat sur 187 pages : 187/187 titles, 184/187 descriptions (3 pages volontairement noindex), 0 vrai doublon, alias documentés.
+- Contrôle du HTML exporté : titles transactionnels présents FR/EN/AR sur les routes promo, codes exacts, `dateModified`, liens affiliés `rel="sponsored nofollow noopener"`.
+
+### Tests
+- Nouveau fichier `tests/promo-seo-transactional.test.ts` (45 verrous) : formules exactes par langue, présence du code et de l'année, longueurs SERP, avantages confirmés sans montants inventés (aucun autre chiffre que 300 %), interdiction des anciens titles de vérification, H1 par langue, fraîcheur honnête, gel des 5 pages protégées (aucun import du module).
+- Tests historiques mis à jour sur la nouvelle intention (`promo-seo-titles.test.ts`) : fraîcheur honest-by-design, distinction code/tutoriel via le module, H1 Sénégal via la variante dédiée.
+- Suite : **983/983** ; lint 0 erreur ; `tsc --noEmit` succès ; build exit 0.
+
+### Validation CI sur `f1d5483a`
+- Build & Deploy PR run `48663527047` : **success**, job `deploy` **skipped**.
+- Audit visuel run `48663518429` : **success** — 186 routes, 3 viewports, 558 captures, 0 échec, 0 débordement, 0 erreur console, 0 HTTP ≥ 400, 1292 aborts bénins re-vérifiés.
+- Vérification visuelle en pleine résolution : hero Linebet FR (H1 transactionnel + label fraîcheur + code + avantages), 888Starz FR mobile (H1 en premier élément éditorial, défaut mobile confirmé corrigé), Linebet AR (RTL, code isolé LTR, label fraîcheur arabe), accueil FR protégée (direction artistique cohérente, SEO intact).
+
+### Preuves archivées
+- `download/btts-seo-refonte-2026-12-11/` : hero avant/après (run #67 vs run #68) des 10 routes promo clés FR/EN/AR, manifestes complets des deux runs, `VERIFICATIONS.txt`, `LISEZMOI.md` avec l'historique des trois points de contrôle (runs #66/#67/#68).
+- Artefacts CI complets (249 Mo, 563 fichiers) : runs `48628091827` (c0092b6), `48663518429` (f1d5483a).
+
+### Restant
+- Publication : PR #181 toujours en brouillon, aucun merge, aucun changement de `main`, aucun déploiement de production sans autorisation explicite du propriétaire.
+- Après publication : suivre l'évolution des impressions/clics des requêtes promo dans la Search Console ; l'année du title se mettra à jour automatiquement à chaque build (aucun entretien manuel).
