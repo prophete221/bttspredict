@@ -38,6 +38,20 @@ jobs:
       - name: Install project dependencies
         run: npm ci
 
+      - name: Run application tests
+        run: npm test
+
+      - name: Run Python validation tests
+        run: python3 -m unittest discover -s tests -p '*_test.py' -v
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run TypeScript check
+        run: npx tsc --noEmit
+
       - name: Build static export from this branch
         run: npm run build
 
