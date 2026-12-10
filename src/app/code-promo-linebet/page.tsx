@@ -1,16 +1,14 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
 import LinebetClient from './LinebetClient'
-import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import { getDakarDateString } from '@/lib/dakar-date'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/code-promo-linebet`
-const TITLE = 'Code promo Linebet VISION221 : inscription et bonus'
-const DESCRIPTION = 'Code promo Linebet VISION221 : découvrez où saisir le code, comment vous inscrire et vérifier le bonus disponible dans votre pays avant tout dépôt. 18+.'
+const TITLE = 'Code promo Linebet VISION221 : où le saisir et le vérifier'
+const DESCRIPTION = 'Code partenaire Linebet VISION221 : vérifiez son acceptation et les conditions affichées pour votre pays et votre compte. 18+.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -39,7 +37,6 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
-    dateModified: getDakarDateString(),
   }
 }
 
@@ -65,7 +62,6 @@ export default function CodePromoLinebetPage() {
       <Navbar />
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <LinebetClient />
-        <PromoVerificationGuide bookmaker="linebet" lang="fr" />
         <PromoValueContent bookmaker="linebet" lang="fr" />
         <PromoRelatedLinks bookmaker="linebet" lang="fr" />
       </main>
