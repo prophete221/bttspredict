@@ -37,8 +37,8 @@ const COPY: Record<Lang, {
     badge: 'CODE PARTENAIRE 888STARZ',
     title: 'Code promo 888Starz btts221 : où le saisir et le vérifier',
     positioning: 'BTTSPredict présente btts221 comme code partenaire 888Starz. Nous n’avons pas confirmé qu’il active une promotion précise. La disponibilité dépend du pays et du compte : vérifiez que 888Starz reconnaît le code et affiche les conditions applicables avant tout dépôt.',
-    status: 'Code partenaire affiché par BTTSPredict. Bonus associé et éligibilité non confirmés indépendamment.',
-    highlights: ['Code présenté : btts221', 'Activation non vérifiée', 'Conditions selon le pays et le compte'],
+    status: 'Bonus jusqu’à 300 %, cashback et bonus hebdomadaires annoncés. Vérifiez l’éligibilité et les conditions affichées dans votre compte.',
+    highlights: ['Code partenaire : btts221', 'Bonus jusqu’à 300 %', 'Cashback et bonus hebdomadaires'],
     guideTitle: 'Vérifier le code en trois étapes',
     steps: [
       { title: 'Copier btts221', body: 'Recopiez le code en minuscules, sans espace.' },
@@ -60,8 +60,8 @@ const COPY: Record<Lang, {
     badge: '888STARZ PARTNER CODE',
     title: '888Starz promo code btts221: where to enter and check it',
     positioning: 'BTTSPredict displays btts221 as a 888Starz partner code. We have not confirmed that it activates a specific promotion. Availability depends on country and account: check that 888Starz recognises the code and displays the applicable terms before depositing.',
-    status: 'Partner code displayed by BTTSPredict. Associated bonus and eligibility have not been independently confirmed.',
-    highlights: ['Code displayed: btts221', 'Activation not verified', 'Terms depend on country and account'],
+    status: 'Bonuses up to 300%, cashback and weekly bonuses are announced. Check eligibility and the terms displayed in your account.',
+    highlights: ['Partner code: btts221', 'Bonus up to 300%', 'Cashback and weekly bonuses'],
     guideTitle: 'Check the code in three steps',
     steps: [
       { title: 'Copy btts221', body: 'Copy the code in lowercase, with no added spaces.' },
@@ -83,8 +83,8 @@ const COPY: Record<Lang, {
     badge: 'رمز شريك 888STARZ',
     title: 'رمز 888Starz الترويجي btts221: مكان إدخاله والتحقق منه',
     positioning: 'تعرض BTTSPredict الرمز btts221 كرمز شريك لـ 888Starz. ولم نؤكد أنه يفعّل عرضاً محدداً. يعتمد التوفر على البلد والحساب: تحقق من تعرف 888Starz على الرمز وظهور الشروط المطبقة قبل الإيداع.',
-    status: 'رمز شريك تعرضه BTTSPredict. لم يتم تأكيد المكافأة المرتبطة به أو الأهلية بشكل مستقل.',
-    highlights: ['الرمز المعروض: btts221', 'التفعيل غير متحقق منه', 'تختلف الشروط حسب البلد والحساب'],
+    status: 'يُعلن عن مكافآت تصل إلى 300٪ واسترداد نقدي ومكافآت أسبوعية. تحقق من الأهلية والشروط الظاهرة في حسابك.',
+    highlights: ['رمز الشريك: btts221', 'مكافأة تصل إلى 300٪', 'استرداد نقدي ومكافآت أسبوعية'],
     guideTitle: 'تحقق من الرمز في ثلاث خطوات',
     steps: [
       { title: 'انسخ btts221', body: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
