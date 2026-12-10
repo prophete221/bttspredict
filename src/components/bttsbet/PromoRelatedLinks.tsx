@@ -73,7 +73,6 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
           { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
-          { href: '/code-promo-linebet-senegal', label: 'Linebet Senegal promo code — French local guide' },
           { href: '/code-promo-linebet', label: 'Guide Linebet en français (offre internationale)' },
           { href: HUB_EN, label: 'All partner promo codes' },
         ]
