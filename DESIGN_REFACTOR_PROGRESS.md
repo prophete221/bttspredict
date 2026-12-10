@@ -1160,18 +1160,19 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 ### Reprise et garde-fous
 - Roadmap relue avant intervention ; travail poursuivi uniquement sur `refonte/promo-direction-artistique-2026-12-10` / PR #181.
 - `main`, production et les cinq pages SEO protégées n'ont pas été modifiées. Aucun merge ni déploiement.
-- Dernier SHA applicatif poussé : `c37f79aa44386f437ea667a883232dc12c5867fe`.
+- Dernier SHA applicatif poussé : `fc6b65c11cb4ebf13e0f70b6befeb1fe2fc6a673`.
 
 ### Corrections applicatives
 - `src/lib/teamLogoOverrides.ts` : ajout d'un remplacement ciblé pour le logo ESPN invalide de Marseille (ID 131298 vers le logo Marseille 176).
 - `src/lib/matchPageLogos.ts` et `src/app/match/[slug]/page.tsx` : résolution des logos appliquée à toutes les fiches match, y compris EN, au lieu de deux seuls slugs FR.
 - `src/components/bttsbet/PredictionCardV2.tsx` : ajout d'une rangée de cotes visible dans la carte lorsqu'une source fournit réellement les valeurs 1/N/2 et Over 2.5 ; les valeurs absentes restent masquées. Les cotes ne sont plus enfouies uniquement dans le panneau d'analyse.
+- Le CTA de fiche est désormais un bouton visible et explicite (« Fiche du match » / « Match details » / traduction arabe), avec état focus accessible.
 - `src/app/art-2026.css` : style compact de la rangée de cotes, alignement RTL conservé par une zone numérique LTR.
 - `tests/art-system.test.ts` : garde-fou sur la présence et l'emplacement visible de la rangée de cotes.
 
 ### Audit visuel corrigé
 - `scripts/visual-audit-all-pages.mjs` : journalisation des réponses HTTP 4xx/5xx et des requêtes échouées avec URL et type de ressource, en plus des erreurs console.
-- Les captures des 186 routes sont désormais faites avec un consentement analytique de test déjà enregistré afin que le panneau cookie ne masque pas le contenu des pages pendant l'inspection.
+- Les captures des 186 routes sont désormais faites avec un consentement de test enregistré et analytics désactivé afin que le panneau cookie ne masque pas le contenu et qu'aucun appel Google Analytics externe ne pollue les erreurs réseau.
 - Trois captures dédiées du panneau de consentement sont produites séparément (mobile, tablette, desktop) pour contrôler quand même son rendu.
 - La page système `/maintenance` est correctement classée comme document anglais principal avec sections FR et AR ; son `lang=en` n'est pas une anomalie.
 - `.github/workflows/visual-preview.yml` applique désormais `scripts/fix-html-lang.mjs out` après le build, comme le pipeline de déploiement, avant les captures EN/AR.
@@ -1184,8 +1185,8 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - L'inspection des planches permet le tri global mais ne remplace pas l'ouverture individuelle de toutes les captures pleine page. La revue page par page reste à achever.
 
 ### Validation en cours
-- Run visuel actuel : `48617674760` (run #55), commit `c37f79aa44386f437ea667a883232dc12c5867fe`.
-- Ce run doit valider tests applicatifs, Python, lint, TypeScript, build, correction `lang`/RTL et 558 captures avec manifeste réseau détaillé, plus les trois captures de consentement.
+- Run visuel actuel : `48618357998` (run #58), commit `fc6b65c11cb4ebf13e0f70b6befeb1fe2fc6a673`.
+- Au dernier contrôle, le run #58 était encore sur l'installation des dépendances ; tests applicatifs, Python, lint, TypeScript, build, correction `lang`/RTL et captures n'avaient pas encore commencé. Attendre sa conclusion avant toute déclaration de réussite.
 - Les runs précédents #51 à #54 sont échoués ou annulés ; aucun statut final n'est revendiqué pour le nouveau lot tant que le run #55 n'a pas terminé.
 
 ### Tâches restantes obligatoires
