@@ -67,10 +67,19 @@ export default async function Localized888StarzPage({ params }: { params: Promis
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     dateModified: getDakarDateString(),
   }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'الرئيسية', item: 'https://bttspredict.com/' },
+      { '@type': 'ListItem', position: 2, name: lang === 'en' ? '888Starz promo code btts221' : 'برومو كود 888Starz btts221', item: articleUrl },
+    ],
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="888starz" />
       <PromoVerificationGuide bookmaker="888starz" lang={lang} variant="offer" />
       <PromoValueContent bookmaker="888starz" lang={lang} />

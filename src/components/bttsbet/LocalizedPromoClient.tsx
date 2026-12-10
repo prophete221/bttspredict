@@ -85,18 +85,22 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       steps: [
         { n: '01', title: 'Copier le code exact', desc: 'Recopiez vipbtts en minuscules, sans espace ni ajout.' },
         { n: '02', title: 'Vérifier les options de bonus', desc: 'Suivez uniquement les options réellement proposées par 1xBet dans votre parcours. Ne cochez aucune option supposée obligatoire : vérifiez que le code et les conditions sont confirmés sur votre compte.' },
+        { n: '03', title: 'Vérifier l’acceptation du code', desc: 'Après la saisie, l’offre liée au code doit s’afficher dans votre compte. Sans cet affichage, ne déposez pas et contactez le support.' },
+        { n: '04', title: 'Lire les conditions avant de déposer', desc: 'Éligibilité, minimum, plafond, durée de validité et règles de retrait sont fixés par l’opérateur : lisez-les avant de financer votre compte.' },
       ],
     },
     en: {
       badge: '1XBET CODE GUIDE',
       title: '1xBet Promo Code vipbtts: Up to 300% Bonus (December 2026)',
-      intro: 'The 1xBet code vipbtts is presented with an advertised deposit bonus of up to 300%, cashback and weekly bonuses. Acceptance is not guaranteed in every country or account: confirm that 1xBet recognises the code and displays the applicable terms before depositing.',
+      intro: 'The 1xBet code vipbtts is presented with an advertised deposit bonus of up to 300%, cashback, weekly bonuses and the free-bet promotions 1xBet advertises in its promo store. Acceptance is not guaranteed in every country or account: confirm that 1xBet recognises the code and displays the applicable terms before depositing.',
       offerHeadline: '1xBet opening bonus',
       offerSub: 'Up to 300% on the opening deposit · cashback · weekly bonuses.',
       benefits: ['Deposit bonus up to 300% (advertised)', 'Cashback advertised (terms to verify)', 'Weekly bonuses advertised', 'Code presented: vipbtts'],
       steps: [
         { n: '01', title: 'Copy the exact code', desc: 'Copy vipbtts in lowercase, with no added spaces.' },
         { n: '02', title: 'Check the bonus options', desc: 'Follow only the options actually shown by 1xBet in your sign-up flow. Do not assume a specific box is mandatory; confirm the code and terms in your account.' },
+        { n: '03', title: 'Confirm the code is accepted', desc: 'After entering it, the offer linked to the code must be displayed in your account. Without that display, do not deposit and contact support.' },
+        { n: '04', title: 'Read the terms before depositing', desc: 'Eligibility, minimum, cap, validity and withdrawal rules are set by the operator: read them before funding your account.' },
       ],
     },
     ar: {
@@ -109,6 +113,8 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       steps: [
         { n: '01', title: 'انسخ الرمز الدقيق', desc: 'انسخ vipbtts بالأحرف الصغيرة دون مسافات إضافية.' },
         { n: '02', title: 'تحقق من خيارات المكافآت', desc: 'اتبع الخيارات التي تعرضها 1xBet فعلياً أثناء التسجيل. لا تفترض وجود خانة إلزامية؛ تحقق من قبول الرمز وظهور الشروط في حسابك.' },
+        { n: '03', title: 'تأكد من قبول الرمز', desc: 'بعد إدخال الرمز يجب أن يظهر العرض المرتبط به في حسابك. بدون ذلك العرض لا تودع وتواصل مع الدعم.' },
+        { n: '04', title: 'اقرأ الشروط قبل الإيداع', desc: 'الأهلية والحد الأدنى والسقف ومدة الصلاحية وقواعد السحب يحددها المشغّل: اقرأها قبل تمويل حسابك.' },
       ],
     },
   },
@@ -123,6 +129,8 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Recopiez le code en respectant les majuscules, sans espace.' },
         { n: '02', title: 'Vérifier l’offre pendant l’inscription', desc: 'Si Linebet propose un champ de code promo, saisissez VISION221 puis vérifiez que l’offre et ses conditions s’affichent pour votre compte.' },
+        { n: '03', title: 'Vérifier l’acceptation du code', desc: 'Après la saisie, l’offre liée au code doit s’afficher dans votre compte. Sans cet affichage, ne déposez pas et contactez le support.' },
+        { n: '04', title: 'Lire les conditions avant de déposer', desc: 'Éligibilité, minimum, plafond, durée de validité et règles de retrait sont fixés par l’opérateur : lisez-les avant de financer votre compte.' },
       ],
     },
     en: {
@@ -135,6 +143,8 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Copy the code respecting capital letters, with no spaces.' },
         { n: '02', title: 'Check the offer during sign-up', desc: 'If Linebet provides a promo-code field, enter VISION221 and check that the offer and its terms appear for your account.' },
+        { n: '03', title: 'Confirm the code is accepted', desc: 'After entering it, the offer linked to the code must be displayed in your account. Without that display, do not deposit and contact support.' },
+        { n: '04', title: 'Read the terms before depositing', desc: 'Eligibility, minimum, cap, validity and withdrawal rules are set by the operator: read them before funding your account.' },
       ],
     },
     ar: {
@@ -147,6 +157,8 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'انسخ الرمز مع مراعاة الأحرف الكبيرة، دون مسافات.' },
         { n: '02', title: 'تحقق من العرض أثناء التسجيل', desc: 'إذا وفّرت Linebet خانة للرمز الترويجي، فأدخل VISION221 وتحقق من ظهور العرض وشروطه لحسابك.' },
+        { n: '03', title: 'تأكد من قبول الرمز', desc: 'بعد إدخال الرمز يجب أن يظهر العرض المرتبط به في حسابك. بدون ذلك العرض لا تودع وتواصل مع الدعم.' },
+        { n: '04', title: 'اقرأ الشروط قبل الإيداع', desc: 'الأهلية والحد الأدنى والسقف ومدة الصلاحية وقواعد السحب يحددها المشغّل: اقرأها قبل تمويل حسابك.' },
       ],
     },
   },
@@ -161,6 +173,8 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       steps: [
         { n: '01', title: 'Recopier le code Bttswin', desc: 'Le code Melbet est Bttswin : un B initial majuscule, aucune espace.' },
         { n: '02', title: 'Vérifier les options de bonus', desc: 'Suivez uniquement les options réellement proposées par Melbet. Ne supposez pas qu’une case précise est obligatoire : vérifiez que le code et les conditions sont confirmés sur votre compte.' },
+        { n: '03', title: 'Vérifier l’acceptation du code', desc: 'Après la saisie, l’offre liée au code doit s’afficher dans votre compte. Sans cet affichage, ne déposez pas et contactez le support.' },
+        { n: '04', title: 'Lire les conditions avant de déposer', desc: 'Éligibilité, minimum, plafond, durée de validité et règles de retrait sont fixés par l’opérateur : lisez-les avant de financer votre compte.' },
       ],
     },
     en: {
@@ -173,18 +187,22 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
       steps: [
         { n: '01', title: 'Copy the Bttswin code', desc: 'The Melbet code is Bttswin: an initial capital B, no spaces.' },
         { n: '02', title: 'Check the bonus options', desc: 'Follow only the options actually shown by Melbet. Do not assume a specific box is mandatory; confirm the code and terms in your account.' },
+        { n: '03', title: 'Confirm the code is accepted', desc: 'After entering it, the offer linked to the code must be displayed in your account. Without that display, do not deposit and contact support.' },
+        { n: '04', title: 'Read the terms before depositing', desc: 'Eligibility, minimum, cap, validity and withdrawal rules are set by the operator: read them before funding your account.' },
       ],
     },
     ar: {
       badge: 'دليل Melbet',
       title: 'برومو كود Melbet Bttswin: مكافأة حتى 300% (ديسمبر 2026)',
-      intro: 'يُقدَّم رمز Melbet Bttswin بحرف B كبير مع مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. يعتمد القبول والأهلية على البلد والحساب؛ تحقق من الشروط التي تعرضها Melbet قبل الإيداع.',
+      intro: 'الرمز الترويجي لموقع Melbet (ميلبيت) هو Bttswin بحرف B كبير، ويُعلن معه مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. يعتمد القبول والأهلية على البلد والحساب؛ تحقق من قبول الرمز وظهور الشروط في حسابك قبل الإيداع.',
       offerHeadline: 'مكافأة افتتاح Melbet',
       offerSub: 'حتى 300% على إيداع الافتتاح · استرداد نقدي · مكافآت أسبوعية.',
       benefits: ['الرمز الدقيق: Bttswin (حرف B كبير)', 'مكافأة إيداع حتى 300% (معلنة)', 'استرداد نقدي معلن (تحقق من الشروط)', 'مكافآت أسبوعية معلنة'],
       steps: [
         { n: '01', title: 'انسخ رمز Bttswin', desc: 'رمز Melbet هو Bttswin بحرف B كبير في البداية ودون مسافات.' },
         { n: '02', title: 'تحقق من خيارات المكافآت', desc: 'اتبع الخيارات التي تعرضها Melbet فعلياً. لا تفترض وجود خانة إلزامية؛ تحقق من قبول الرمز وظهور الشروط في حسابك.' },
+        { n: '03', title: 'تأكد من قبول الرمز', desc: 'بعد إدخال الرمز يجب أن يظهر العرض المرتبط به في حسابك. بدون ذلك العرض لا تودع وتواصل مع الدعم.' },
+        { n: '04', title: 'اقرأ الشروط قبل الإيداع', desc: 'الأهلية والحد الأدنى والسقف ومدة الصلاحية وقواعد السحب يحددها المشغّل: اقرأها قبل تمويل حسابك.' },
       ],
     },
   },

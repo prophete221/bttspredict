@@ -26,6 +26,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Comment télécharger l’application Linebet (APK Android) ?', a: 'Le bouton « Télécharger l’APK » de cette page pointe vers le fichier publié par Linebet pour Android. Autorisez l’installation depuis le navigateur, ouvrez l’application puis créez votre compte : le champ « Code promotionnel » y est identique à celui du site.' },
       { q: 'Comment vérifier un coupon Linebet ?', a: 'Un coupon de pari est un ticket de sélection, différent du code promo VISION221 — Consultez l’historique des paris de votre compte Linebet pour retrouver le ticket et son statut.' },
       { q: 'Existe-t-il une liste de codes promo Linebet différents par pays ?', a: 'BTTSPredict présente le code Linebet VISION221 ; les offres et l’éligibilité peuvent varier selon le pays et le compte : vérifiez les conditions affichées par Linebet avant tout dépôt.' },
+      { q: 'Existe-t-il un code promo Linebet pour les jeux crash ?', a: 'Le code VISION221 se saisit à l’inscription ou dans le compte : il est rattaché à l’offre d’ouverture annoncée, pas à un jeu précis. Les promotions spécifiques aux jeux crash changent régulièrement : ouvrez la section promotions de Linebet pour voir ce qui est actif aujourd’hui, et vérifiez le code et ses conditions avant de déposer.' },
     ],
     en: [
       { q: 'What is the Linebet promo code?', a: 'The exact code presented by BTTSPredict is VISION221 (case-sensitive). VISION221 is described as an international code, but availability depends on the country and account. Confirm recognition directly with Linebet before depositing.' },
@@ -84,6 +85,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'How do I download the 1xBet app (APK)?', a: 'The “Download the APK” button on this page points to the file published by 1xBet for Android. Allow installation from the browser, open the app, then create your account: the promo field is the same as on the website.' },
       { q: 'How do I check a 1xBet coupon?', a: 'Log in, open “My account” then “Check coupon” (or the bet history depending on the version) and enter the coupon number to see its status and selections. The final check happens in your 1xBet account.' },
       { q: 'Is there a list of different 1xBet promo codes by country?', a: 'No: a single code is presented by BTTSPredict for 1xBet, vipbtts, described as international. Only the cap varies with the country’s currency; real eligibility is confirmed with 1xBet before depositing.' },
+      { q: 'Is there a 1xBet promo code for a free bet today?', a: 'No guaranteed free bet is attached to the vipbtts code here. The offer advertised with the code covers a deposit bonus of up to 300%, cashback and weekly bonuses; the free-bet promotions 1xBet runs change regularly. Open the promotions or promo-store section of your 1xBet account to see what is active today, and confirm the code and its terms before depositing.' },
     ],
     ar: [
       { q: 'ما هو رمز 1xBet الترويجي؟', a: 'الرمز الدقيق المعروض لـ 1xBet هو vipbtts بالأحرف الصغيرة.' },
@@ -131,6 +133,8 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
     ],
     ar: [
       { q: 'ما هو رمز Melbet الترويجي؟', a: 'الرمز الدقيق المعروض لـ Melbet هو Bttswin ويبدأ بحرف B كبير.' },
+      { q: 'ما هو الرمز الترويجي لموقع Melbet (ميلبيت)؟', a: 'الرمز الترويجي لموقع Melbet — المكتوبة بالعربية ميلبيت أو ميل بيت — هو Bttswin بحرف B كبير، بلا مسافات. انسخه وأدخله في خانة الرمز الترويجي إن ظهرت في مسار التسجيل أو الحساب، ثم تأكد من قبول الرمز وظهور تفاصيل العرض قبل أي إيداع.' },
+      { q: 'ما هو أفضل برومو كود Melbet؟', a: 'تعرض BTTSPredict رمزاً واحداً لميلبيت هو Bttswin وتُعلن معه مكافأة إيداع تصل إلى 300% واسترداداً نقدياً ومكافآت أسبوعية. المقارنة «الأفضل» تكون على الشروط المعروضة في حسابك لدى المشغّل لا على أعلاها إعلاناً؛ تحقق من قبول الرمز وشروطه قبل الإيداع.' },
       { q: 'هل يوفر برومو كود MelBet رهانًا مجانيًا؟', a: 'لا يوجد تأكيد على أن برومو كود MelBet Bttswin يمنح رهانًا مجانيًا أو مكافأة دون إيداع. المزايا المعلنة هي مكافأة إيداع بنسبة 300% واسترداد نقدي ومكافآت أسبوعية؛ تحقق من الشروط لدى MelBet قبل الإيداع.' },
       { q: 'ما الذي يتضمنه عرض Bttswin؟', a: 'يُعلن مع الرمز Bttswin عن مكافأة إيداع تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. قد تختلف خطوات التفعيل والأهلية؛ اتبع التعليمات التي تعرضها Melbet فعلياً وراجع الشروط قبل الإيداع.' },
       { q: 'هل يتضمن Bttswin رهانًا مجانيًا منفصلًا؟', a: 'لا يوجد هنا تأكيد لرهان مجاني منفصل أو مكافأة دون إيداع. المزايا المعروضة هي مكافأة إيداع واسترداد نقدي ومكافآت أسبوعية.' },
@@ -159,7 +163,8 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'Comment créer un compte 888Starz avec le code btts221 ?', a: 'Ouvrez le parcours d’inscription officiel de 888Starz et suivez les options réellement proposées dans votre pays. Saisissez btts221 uniquement si un champ promotionnel est affiché ; vérifiez que le code est accepté et consultez les conditions de l’offre avant tout dépôt.' },
       { q: 'Comment télécharger l’application 888Starz ?', a: 'Le bouton « Télécharger l’APK » de cette page renvoie vers le fichier Android publié par 888Starz. Autorisez l’installation depuis le navigateur, ouvrez l’application puis créez votre compte : le champ promo y est identique à celui du site.' },
       { q: 'Comment vérifier un coupon 888Starz ?', a: '888Starz propose une section « Vérifier coupon » sur son site officiel, et l’historique des paris dans votre compte. Entrez le numéro du coupon pour afficher son statut et ses sélections ; la vérification définitive se fait dans votre espace client.' },
-      { q: 'Existe-t-il une liste de codes promo 888Starz différents par pays ?', a: 'BTTSPredict présente un seul code, btts221, associé à un bonus de 300 % est annoncé avec une portée mondiale, mais l’acceptation et l’éligibilité ne sont pas garanties dans chaque pays ni sur chaque compte ; vérifiez les conditions de 888Starz avant tout dépôt.' },
+      { q: 'Existe-t-il une liste de codes promo 888Starz différents par pays ?', a: 'BTTSPredict présente un seul code, btts221 ; un bonus de dépôt de 300 % est annoncé avec une portée mondiale, mais l’acceptation et l’éligibilité ne sont pas garanties dans chaque pays ni sur chaque compte ; vérifiez les conditions de 888Starz avant tout dépôt.' },
+      { q: 'Le code promo 888Starz btts221 est-il valable en 2026 et en 2027 ?', a: 'Aucune date d’expiration n’est confirmée ici pour le code btts221 ; les offres 888Starz évoluent en cours d’année : contrôlez la validité du code et les conditions affichées dans votre compte au moment de votre inscription, puis avant chaque dépôt.' },
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The exact code presented for 888Starz is btts221, in lowercase.' },
@@ -174,7 +179,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'How do I create a 888Starz account with the btts221 code?', a: 'Open 888Starz’s official sign-up flow and follow the options actually offered for your location. Enter btts221 only if a promo-code field is displayed, then confirm that the code is accepted and review the offer terms before depositing.' },
       { q: 'How do I download the 888Starz app?', a: 'The “Download the APK” button on this page points to the Android file published by 888Starz. Allow installation from the browser, open the app, then create your account: the promo field is the same as on the website.' },
       { q: 'How do I check a 888Starz coupon?', a: '888Starz provides a “Check coupon” section on its official site, plus the bet history in your account. Enter the coupon number to display its status and selections; the final check happens in your player account.' },
-      { q: 'Is there a list of different 888Starz promo codes by country?', a: 'BTTSPredict presents one code, btts221, associated with the 300% bonus is advertised with worldwide scope, but acceptance and eligibility are not guaranteed in every country or account; check 888Starz’s terms before depositing.' },
+      { q: 'Is there a list of different 888Starz promo codes by country?', a: 'BTTSPredict presents one code, btts221; the 300% bonus is advertised with worldwide scope, but acceptance and eligibility are not guaranteed in every country or account; check 888Starz’s terms before depositing.' },
     ],
     ar: [
       { q: 'ما هو الرمز الترويجي لـ 888Starz؟', a: 'الرمز الدقيق المعروض لـ 888Starz هو btts221 بالأحرف الصغيرة.' },
@@ -188,7 +193,7 @@ const FAQ: Record<PromoBookmakerId, PromoFaqByLang> = {
       { q: 'كيف أنشئ حساب 888Starz مع الرمز btts221؟', a: 'افتح مسار التسجيل الرسمي لدى 888Starz واتبع الخيارات المتاحة لموقعك. أدخل btts221 فقط إذا ظهر حقل للرمز الترويجي، ثم تحقق من قبول الرمز وراجع شروط العرض قبل الإيداع.' },
       { q: 'كيف أنزّل تطبيق 888Starz؟', a: 'زر « تنزيل الـ APK » في هذه الصفحة يشير إلى ملف أندرويد المنشور من 888Starz. اسمح بالتثبيت من المتصفح، وافتح التطبيق، ثم أنشئ حسابك: خانة الرمز هي نفسها في الموقع.' },
       { q: 'كيف أتحقق من قسيمة 888Starz؟', a: 'يوفر 888Starz قسم « فحص القسيمة » على موقعه الرسمي، وسجل الرهانات داخل حسابك. أدخل رقم القسيمة لعرض حالتها واختياراتها؛ التحقق النهائي يتم في مساحة عميلك.' },
-      { q: 'هل توجد قائمة برومو كود 888Starz مختلفة لكل بلد؟', a: 'يعرض BTTSPredict الرمز btts221. يُعلن عن المكافأة المرتبطة به بنسبة 300% على نطاق عالمي، لكن القبول والأهلية غير مضمونين في كل بلد أو حساب؛ تحقق من شروط 888Starz قبل الإيداع.' },
+      { q: 'هل توجد قائمة برومو كود 888Starz مختلفة لكل بلد؟', a: 'يعرض BTTSPredict الرمز btts221 ويُعلن عن المكافأة المرتبطة به بنسبة 300% على نطاق عالمي، لكن القبول والأهلية غير مضمونين في كل بلد أو حساب؛ تحقق من شروط 888Starz قبل الإيداع.' },
     ],
   },
 }

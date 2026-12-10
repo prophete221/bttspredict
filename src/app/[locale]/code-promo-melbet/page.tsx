@@ -67,10 +67,19 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     dateModified: getDakarDateString(),
   }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'الرئيسية', item: 'https://bttspredict.com/' },
+      { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Melbet promo code Bttswin' : 'برومو كود Melbet Bttswin', item: articleUrl },
+    ],
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="melbet" />
       <PromoVerificationGuide bookmaker="melbet" lang={lang} />
       <PromoValueContent bookmaker="melbet" lang={lang} />

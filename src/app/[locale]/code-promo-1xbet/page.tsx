@@ -67,10 +67,19 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     dateModified: getDakarDateString(),
   }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'الرئيسية', item: 'https://bttspredict.com/' },
+      { '@type': 'ListItem', position: 2, name: lang === 'en' ? '1xBet promo code vipbtts' : 'برومو كود 1xBet vipbtts', item: articleUrl },
+    ],
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="1xbet" />
       <PromoVerificationGuide bookmaker="1xbet" lang={lang} />
       <PromoValueContent bookmaker="1xbet" lang={lang} />
