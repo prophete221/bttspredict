@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import { getDakarDateString } from '@/lib/dakar-date'
-import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
@@ -14,10 +12,10 @@ const Star888Client = dynamic(() => import('./Star888Client'), { loading: () => 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
-const TITLE = 'Code promo 888Starz btts221 : jusqu’à 300 % de bonus (décembre 2026)'
-const DESCRIPTION = 'Code 888Starz btts221 : bonus de dépôt annoncé à 300 % avec une portée mondiale annoncée, cashback et bonus hebdomadaires. Guide d’utilisation en 4 étapes et conditions à vérifier. 18+.'
+const TITLE = 'Code promo 888Starz btts221 : où le saisir et le vérifier'
+const DESCRIPTION = 'Code partenaire 888Starz btts221 : vérifiez son acceptation et les conditions affichées pour votre pays et votre compte. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
-const OPEN_GRAPH_DESCRIPTION = 'Code 888Starz btts221 : bonus de dépôt annoncé à 300 % avec une portée mondiale annoncée, cashback et bonus hebdomadaires. Découvrez comment utiliser le code et vérifier les conditions. 18+.'
+const OPEN_GRAPH_DESCRIPTION = DESCRIPTION
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,7 +44,6 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
-    dateModified: getDakarDateString(),
   }
 }
 
@@ -72,7 +69,6 @@ export default function Bonus888StarzPage() {
       <ErrorBoundary><Navbar /></ErrorBoundary>
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <Star888Client />
-        <PromoVerificationGuide bookmaker="888starz" lang="fr" variant="offer" />
         <PromoValueContent bookmaker="888starz" lang="fr" />
         <PromoRelatedLinks bookmaker="888starz" lang="fr" />
       </main>
