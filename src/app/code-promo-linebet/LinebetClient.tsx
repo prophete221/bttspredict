@@ -5,15 +5,12 @@ import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
 
-const CODE = 'VISION221'
-const BRAND = 'Linebet'
-
 export default function LinebetClient() {
   return (
     <div className={`${styles.glassPage} ${styles.linebet}`}>
       <PromoLandingShell
-        brand={BRAND}
-        code={CODE}
+        brand="Linebet"
+        code="VISION221"
         bookmakerId="linebet"
         accent="#2F7DFF"
         logo="/logos/linebet-logo.jpg"
@@ -21,17 +18,16 @@ export default function LinebetClient() {
         signupUrl={AFFILIATE.linebet}
         downloadUrl={AFFILIATE.linebetDownload}
         lang="fr"
-        title="Code promo Linebet VISION221 : inscription et bonus"
-        badge="CODE PROMO LINEBET · VISION221"
-        intro="Vous cherchez un code promo Linebet ? BTTSPredict présente VISION221, annoncé avec un bonus de dépôt jusqu’à 300 %, du cashback et des bonus hebdomadaires. L’offre n’est pas automatiquement disponible dans tous les pays : vérifiez que Linebet accepte le code et affiche ses conditions pour votre pays et votre compte avant tout dépôt."
-        offerHeadline="Code promo Linebet VISION221 : bonus annoncés et conditions à vérifier"
-        offerSub="Bonus de dépôt annoncé jusqu’à 300 % · cashback · bonus hebdomadaires. Les conditions exactes dépendent de l’offre affichée par Linebet."
-        benefits={['Code promo présenté : VISION221', 'Bonus de dépôt annoncé jusqu’à 300 %', 'Cashback annoncé', 'Bonus hebdomadaires annoncés']}
+        title="Code promo Linebet VISION221 : où le saisir et le vérifier"
+        badge="CODE PARTENAIRE LINEBET"
+        intro="BTTSPredict présente VISION221 comme code partenaire Linebet. Son acceptation et l’offre éventuellement associée n’ont pas été confirmées indépendamment. L’accès au service et l’éligibilité dépendent du pays et du compte."
+        offerHeadline="Statut du code partenaire"
+        offerSub="Code présenté par BTTSPredict. Aucune promotion précise n’est confirmée."
+        benefits={[]}
         steps={[
-          { n: '01', title: 'Copier le code promo Linebet', desc: 'Recopiez VISION221 en respectant les majuscules, sans espace.' },
-          { n: '02', title: 'Ouvrir le formulaire d’inscription Linebet', desc: 'Choisissez uniquement un mode d’inscription et un pays proposés directement par Linebet.' },
-          { n: '03', title: 'Saisir le code promo Linebet', desc: 'Entrez VISION221 dans le champ de code promo s’il est proposé, puis vérifiez que l’offre correspondante apparaît sur votre compte.' },
-          { n: '04', title: 'Vérifier les conditions avant tout dépôt', desc: 'Les moyens de paiement, les montants et les conditions varient selon le pays et le compte. Ne déposez que si l’offre et ses règles sont clairement affichées.' },
+          { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
+          { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez-le uniquement si Linebet affiche un champ promotionnel, puis vérifiez qu’il est accepté.' },
+          { n: '03', title: 'Consulter les conditions', desc: 'Vérifiez la disponibilité et les règles affichées pour votre pays et votre compte avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
       />
