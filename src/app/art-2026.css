@@ -1004,3 +1004,127 @@ summary:focus-visible {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+
+/* ────────────────────────────────────────────────────────────────────────────
+   15. APP SHELL — cohérence produit globale (10 décembre 2026)
+   La navigation devient une structure de plateforme sobre : aucune esthétique
+   sportsbook/casino, surfaces graphite, accent glacier et états fonctionnels.
+   ──────────────────────────────────────────────────────────────────────────── */
+.fi-sidebar {
+  background: var(--at-bg) !important;
+  border-inline-end: 1px solid var(--at-line) !important;
+  box-shadow: 1px 0 0 rgba(255,255,255,.015) !important;
+}
+.fi-sidebar__brand {
+  min-height: 58px;
+  border-bottom-color: var(--at-line) !important;
+}
+.fi-sidebar__brand img { filter: none !important; }
+.fi-brand-copy strong {
+  color: var(--at-text-1) !important;
+  font-size: 14px;
+  letter-spacing: -.035em;
+}
+.fi-nav-group { padding-bottom: 16px; }
+.fi-nav-group__label {
+  color: var(--at-text-3) !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: .04em !important;
+  text-transform: none !important;
+}
+.fi-nav-link {
+  min-height: 42px !important;
+  margin: 2px 0 !important;
+  border-radius: var(--at-r-sm) !important;
+  color: var(--at-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease !important;
+}
+.fi-nav-link:hover {
+  color: var(--at-text-1) !important;
+  background: var(--at-surface-2) !important;
+  border-color: var(--at-line) !important;
+}
+.fi-nav-link[aria-current="page"] {
+  color: var(--at-text-1) !important;
+  background: var(--at-accent-soft) !important;
+  border-color: var(--at-accent-line) !important;
+  box-shadow: inset 2px 0 0 var(--at-accent) !important;
+}
+.fi-nav-icon { color: var(--at-text-3) !important; }
+.fi-nav-link[aria-current="page"] .fi-nav-icon { color: var(--at-accent) !important; }
+.fi-sidebar__foot {
+  border-top: 1px solid var(--at-line) !important;
+  color: var(--at-text-3) !important;
+}
+.fi-topbar {
+  min-height: 64px !important;
+  background: rgba(11, 16, 23, .94) !important;
+  border-bottom: 1px solid var(--at-line) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.015) !important;
+}
+.fi-topbar__page {
+  color: var(--at-text-1) !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+.fi-topbar__vip, .fi-topbar__promo {
+  border-radius: var(--at-r-sm) !important;
+  border-color: var(--at-line-strong) !important;
+  background: var(--at-surface-1) !important;
+  color: var(--at-text-1) !important;
+}
+.fi-topbar__vip:hover, .fi-topbar__promo:hover {
+  border-color: var(--at-accent-line) !important;
+  background: var(--at-accent-soft) !important;
+}
+.fi-icon-button {
+  border-radius: var(--at-r-sm) !important;
+  color: var(--at-text-2) !important;
+}
+.fi-icon-button:hover {
+  color: var(--at-text-1) !important;
+  background: var(--at-surface-2) !important;
+}
+.fi-nav-drawer {
+  background: var(--at-bg) !important;
+  border-inline-end: 1px solid var(--at-line) !important;
+}
+.fi-nav-drawer__head { border-bottom-color: var(--at-line) !important; }
+.fi-nav-backdrop { background: rgba(0,0,0,.68) !important; backdrop-filter: blur(3px); }
+
+.bottomnav-shell {
+  background: rgba(11, 16, 23, .96) !important;
+  border-top: 1px solid var(--at-line) !important;
+  box-shadow: 0 -8px 28px rgba(0,0,0,.22) !important;
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+.bottomnav-shell .bottomnav-tab {
+  color: var(--at-text-3) !important;
+  min-height: 62px;
+}
+.bottomnav-shell .bottomnav-tab.is-active {
+  color: var(--at-accent-bright) !important;
+}
+.bottomnav-shell .bottomnav-tab.is-active::before,
+.bottomnav-shell .bottomnav-tab.is-active::after { box-shadow: none !important; }
+.bottomnav-shell .bottomnav-tab--vip { color: var(--at-lav) !important; }
+.bottomnav-shell .bottomnav-tab--vip.is-active { color: var(--at-lav-bright) !important; }
+
+@media (max-width: 767px) {
+  body:has(.fi-sidebar) { padding-inline-start: 0 !important; }
+  .fi-topbar {
+    min-height: 58px !important;
+    padding-inline: 14px !important;
+  }
+  .fi-topbar__fresh { display: none !important; }
+  #main-content { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fi-sidebar, .fi-nav-link, .fi-topbar, .bottomnav-shell,
+  .bottomnav-tab { transition: none !important; animation: none !important; }
+}
