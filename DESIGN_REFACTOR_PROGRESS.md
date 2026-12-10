@@ -882,3 +882,56 @@ La refonte ne pourra pas être considérée comme terminée sur la seule base du
 
 ### Prochaine action unique
 - Récupérer l'export GSC brut le plus récent et établir une matrice requête → URL → pays → appareil → impressions → clics → CTR → position avant de formuler toute recommandation éditoriale ou SEO.
+
+
+---
+
+## 20. Session du 10 décembre 2026 — croisement direct Search Console des pages promotionnelles
+
+### Reprise et vérifications
+- Roadmap relue depuis la branche active avant cette session.
+- Branche de travail : `refonte/promo-direction-artistique-2026-12-10`.
+- PR #181 reste la PR de travail identifiée dans cette roadmap ; aucun merge ni déploiement n'a été demandé ni effectué.
+- Le fichier de progression et le rapport concurrentiel ont été relus depuis cette branche avant leur mise à jour.
+- Source GSC : propriété `sc-domain:bttspredict.com`, via la connexion Search Console déjà disponible dans Windsor.ai.
+- Fenêtre demandée : preset glissant `last_28d`, extraction réalisée le 10 décembre 2026.
+
+### Extraction et résultats
+- Extraction croisée requête + URL + pays + appareil, avec clics, impressions, CTR et position ; 350 lignes retournées sur les pages filtrées.
+- Les agrégats par URL sont conservés comme référence, car les lignes détaillées ne couvrent pas toutes les impressions/clics :
+  - `/ar/code-promo-melbet` : 4 clics, 2 855 impressions, CTR 0,14 %, position 25,68.
+  - `/code-promo-linebet-senegal` : 0 clic, 386 impressions, position 26,01.
+  - `/bonus-888starz` : 0 clic, 297 impressions, position 22,62.
+  - `/en/code-promo-1xbet` : 0 clic, 203 impressions, position 26,41.
+- Linebet : `code promo linebet` = 280 impressions détaillées, position pondérée 25,2 ; Sénégal = 287 impressions ; mobile = 347.
+- 1xBet : `1xbet promo code` = 46 impressions, position 15,8 ; pays les plus représentés dans les lignes détaillées : Cambodge 44, Sri Lanka 19, Myanmar 16, Zambie 11, Bangladesh 10 ; mobile = 147.
+- MelBet AR : requête `برومو كود melbet` = 581 impressions, position 27,8 ; pays principaux : Maroc 834, Égypte 801, Algérie 354 ; mobile = 1 741.
+- 888Starz : `code promo 888starz` = 173 impressions, position 20,7 ; Côte d'Ivoire = 60, Sénégal = 40, France = 41 ; mobile = 182.
+- Les ventilations détaillées sont partielles par rapport aux agrégats URL (écart impressions : Linebet 23, 1xBet 8, MelBet 17, 888Starz 22). Les clics MelBet visibles dans les lignes détaillées sont 2 contre 4 dans l'agrégat. Aucun ajustement artificiel.
+
+### Diagnostic actualisé
+1. Linebet : demande sénégalaise réelle, essentiellement mobile ; problème principal observé = position autour de 25 sur la requête exacte.
+2. 1xBet : exposition internationale diffuse, pas de preuve que la page EN soit principalement sénégalaise ; séparer requêtes principales et longues traînes « free bet ».
+3. MelBet AR : page arabe régionale MENA, avec Maroc/Égypte/Algérie en tête ; ne pas la traiter comme une page ciblée Sénégal.
+4. 888Starz : demande répartie notamment entre Côte d'Ivoire, France et Sénégal ; requête exacte autour de la position 21.
+5. Pour les quatre pages, les positions 20–26 constituent un obstacle important au CTR ; un simple changement de snippet ne suffira probablement pas.
+
+### Décisions et garde-fous
+- Aucun contenu ni code du site modifié pendant cette session.
+- Aucune page protégée touchée.
+- Aucun lien affilié, code partenaire, URL, métadonnée, flux, intégration ou donnée modifié.
+- Aucun merge, push sur `main` ou déploiement.
+- Les chiffres de l'export ZIP précédent et ceux du preset glissant `last_28d` ne sont pas fusionnés.
+- Le rapport concurrentiel reçoit le détail de la matrice et ses limites dans son addendum §10.
+
+### État de reprise
+- **Dernière phase active :** audit concurrentiel et SEO des pages promotionnelles.
+- **Dernière tâche terminée :** extraction directe GSC et croisement des quatre pages prioritaires.
+- **Tâche exacte à reprendre :** établir un plan d'optimisation SEO/éditorial page par page, avec sources vérifiables pour les offres et conditions ; ne modifier aucun contenu avant présentation et validation.
+- **Branche / PR :** `refonte/promo-direction-artistique-2026-12-10` / PR #181 draft selon le dernier état documenté.
+- **État CI :** non vérifié dans cette session ; ne pas déclarer les tests verts.
+- **Routes couvertes :** Linebet FR, 1xBet EN, MelBet AR, 888Starz FR ; analyse GSC, pas d'inspection visuelle nouvelle.
+- **Tests exécutés :** aucun test de code, aucun build.
+- **Défauts/blocages ouverts :** limites de couverture des lignes détaillées du connecteur ; preuves actuelles des bonus/conditions opérateurs non vérifiées.
+- **Prochaine action unique :** préparer les recommandations SEO/éditoriales sourcées pour les quatre pages, sans édition avant validation.
+- **Autorisation merge/deploy :** non.
