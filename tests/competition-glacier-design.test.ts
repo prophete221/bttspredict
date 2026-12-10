@@ -9,6 +9,7 @@ describe('competition pages use the shared Glacier Data system', () => {
     expect(page).toContain('var(--at-surface-2)')
     expect(page).toContain('var(--at-line-strong)')
     expect(page).toContain('text-[var(--at-accent-bright)]')
+    expect(page).toContain('rounded-full border border-[var(--at-accent-line)]')
     expect(page).not.toContain('#2F7DFF')
     expect(page).not.toContain('#7FB2FF')
     expect(page).not.toContain('#B7D6FF')
