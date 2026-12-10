@@ -33,6 +33,7 @@ L'audit SEO_PROMO_AUDIT_2026-12-05.md rapporte 750 tests, lint, typecheck et bui
 - [ ] Établir un tableau URL → requêtes GSC → impressions/clics/CTR/position → backlinks → action retenue.
 
 ## Phase 1 — qualité éditoriale et conversion par opérateur
+- [x] Première correction : supprimer les formulations affirmant que les codes 1xBet et Melbet s'appliquent automatiquement dans tous les pays desservis ; l'acceptation est explicitement conditionnée au pays et au compte dans les versions FR/EN/AR. Test de non-régression ajouté.
 - [ ] Linebet : corriger les incohérences historiques Sénégal/international ; répondre à code promo, inscription, coupon sans prétendre à une disponibilité universelle ; contrôler toutes les CTA et le code VISION221.
 - [ ] 1xBet : renforcer la page FR et la page EN qui a des impressions ; expliquer activation et validation du code vipbtts ; supprimer les formulations ambiguës ou non démontrées.
 - [ ] Melbet : priorité à la page AR (fortes impressions signalées dans l'audit) ; réviser l'arabe natif/RTL, l'intention code promo, l'activation Bttswin et les variantes FR/EN.
