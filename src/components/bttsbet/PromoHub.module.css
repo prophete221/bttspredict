@@ -8,10 +8,10 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  color: #eaf0f6;
+  color: var(--at-text-1, #eaf0f6);
   background:
     radial-gradient(ellipse at 78% 0%, rgba(101,185,232,.12), transparent 34rem),
-    linear-gradient(180deg,#0b1017 0%,#0d141d 55%,#0b1017 100%);
+    var(--at-bg, #0b1017);
 }
 .main {
   position: relative;
@@ -43,7 +43,7 @@
   align-items: center;
   gap: 9px;
   margin: 0 0 15px;
-  color: #83c8ef;
+  color: var(--at-accent, #83c8ef);
   font-size: .72rem;
   font-weight: 750;
   letter-spacing: .08em;
@@ -107,7 +107,7 @@
 .heroAside small { color: #9cabbc; font-size: .72rem; line-height: 1.55; }
 .grid {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
   margin-top: 2px;
 }
