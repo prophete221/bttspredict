@@ -10,9 +10,9 @@ const HUB_EN = '/en/promo-codes'
 
 /**
  * Maillage interne contextuel des pages promotionnelles.
- * - linebet vs senegal : différenciation d'intention (international vs Sénégal)
+ * - linebet vs senegal : différenciation d'intention (page générale vs Sénégal)
  *   avec des ancres descriptives dans les deux sens.
- * - 888starz : page « offre » ↔ page « tutoriel btts221 ».
+ * - 888starz : page générale du code partenaire ↔ page tutoriel btts221.
  * - hubs : /codes-promo (FR) et /en/promo-codes (EN) reliés depuis chaque page
  *   FR/EN. Aucun lien hub depuis l'arabe : l'arabe ne publie que les cinq
  *   routes promo autorisées (voir ARABIC_PROMO_PATHS), les liens AR restent
@@ -73,7 +73,7 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
           { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
-          { href: '/code-promo-linebet', label: 'Guide Linebet en français (offre internationale)' },
+          { href: '/code-promo-linebet', label: 'Guide général Linebet en français : code partenaire et vérification' },
           { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
@@ -81,12 +81,12 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
   if (bookmaker === 'linebet-senegal') {
     return lang === 'fr'
       ? [
-          { href: '/code-promo-linebet', label: 'Guide international Linebet : inscription et bonus (tous pays)' },
+          { href: '/code-promo-linebet', label: 'Guide général Linebet : code partenaire et vérification' },
           { href: '/en/code-promo-linebet-senegal', label: 'Linebet promo code Senegal — English version' },
           { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
-          { href: '/en/code-promo-linebet', label: 'International Linebet promo code guide (all countries)' },
+          { href: '/en/code-promo-linebet', label: 'General Linebet partner-code guide and checks' },
           { href: '/code-promo-linebet-senegal', label: 'Guide Linebet Sénégal en français' },
           { href: HUB_EN, label: 'All partner promo codes' },
         ]
@@ -108,11 +108,11 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
   if (bookmaker === '888starz-tutorial') {
     return lang === 'fr'
       ? [
-          { href: '/bonus-888starz', label: 'Code promo 888Starz btts221 : bonus annoncé jusqu’à 300 % et conditions' },
+          { href: '/bonus-888starz', label: 'Code partenaire 888Starz btts221 : page générale et conditions à vérifier' },
           { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
-          { href: '/en/bonus-888starz', label: '888Starz promo code btts221: advertised bonus up to 300% and terms' },
+          { href: '/en/bonus-888starz', label: '888Starz partner code btts221: main page and terms to check' },
           { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
@@ -159,10 +159,10 @@ export default function PromoRelatedLinks({ bookmaker, lang }: { bookmaker: stri
         </ul>
         <p className="mt-5 border-t border-[var(--at-line)] pt-4 text-xs leading-5 text-[var(--at-text-3)]">
           {lang === 'fr'
-            ? `Page générée le ${getDakarDateString()} — les bonus annoncés et leur disponibilité dépendent du pays et du compte : vérifiez toujours les conditions officielles avant tout dépôt. 18+.`
+            ? `Page générée le ${getDakarDateString()} — l’acceptation du code et l’éligibilité dépendent du pays et du compte : vérifiez les conditions officielles avant tout dépôt. 18+.`
             : lang === 'en'
-              ? `Page generated on ${getDakarDateString()} — advertised bonuses and their availability depend on your country and account: always verify official terms before depositing. 18+.`
-              : `تاريخ إنشاء الصفحة ${getDakarDateString()} — المكافآت المعلنة وتوفرها تعتمد على بلدك وحسابك: تحقق دائمًا من الشروط الرسمية قبل الإيداع. +18.`}
+              ? `Page generated on ${getDakarDateString()} — code acceptance and eligibility depend on your country and account: always verify official terms before depositing. 18+.`
+              : `تاريخ إنشاء الصفحة ${getDakarDateString()} — قبول الرمز والأهلية يعتمدان على بلدك وحسابك: تحقق دائمًا من الشروط الرسمية قبل الإيداع. +18.`}
         </p>
       </div>
     </nav>
