@@ -804,3 +804,42 @@ Pour chaque route et chaque famille de pages, relever :
 
 ### Prochaine action unique
 - Soumettre le rapport et le plan au propriétaire ; après validation, démarrer la phase A sur la branche dédiée : consentement non masquant, shell/navigation et système de composants, puis nouvelles captures comparatives.
+
+
+---
+
+## 18. Validation finale obligatoire — captures comparatives avant/après
+
+### Validation expressément approuvée par le propriétaire — 10 décembre 2026
+La refonte ne pourra pas être considérée comme terminée sur la seule base du code, du build ou de tests automatisés. La livraison finale dépend d'une nouvelle campagne de captures et d'une inspection visuelle réelle après la fin de toutes les modifications.
+
+### Baseline « avant »
+- Référence actuelle : run visuel #5, ID `48562571903`, artefact `16414401788`, SHA `10e09f2a48c4356f3647f65bdeb9ccc3a3957192`.
+- Manifeste de cette baseline : 186 routes / 186, 372 captures pleine page, mobile 390 px et desktop 1440 px, sans échec de capture.
+- L'archive source complète « avant » doit être conservée sans modification et intégrée à la livraison comparative. Si une route manque dans cette baseline ou si une capture est invalide, le manque doit être signalé et, si possible, la baseline complétée avant de comparer.
+
+### Campagne « après » — obligatoire une fois toute la refonte terminée
+1. Reconstruire la version finale de la branche dédiée et établir l'inventaire exact de toutes les routes HTML réellement générées. La couverture ne doit pas être limitée au sitemap ni à une sélection de pages.
+2. Capturer chaque route en pleine page, en mobile et en desktop ; ajouter un viewport tablette pour fermer la limite de couverture de l'audit initial. Consigner dimensions, URL, langue, direction, statut HTTP, titre/H1 et erreurs JavaScript dans un manifeste.
+3. Contrôler que chaque route attendue possède ses captures valides. Les erreurs, pages blanches, captures tronquées ou réponses 404 inattendues bloquent la validation.
+4. Ouvrir et inspecter visuellement les captures « après » page par page, et les comparer aux captures « avant » correspondantes. Les planches de contact servent à naviguer et repérer les écarts, mais ne remplacent pas l'ouverture et l'inspection individuelle des pages.
+5. Vérifier explicitement : responsive et débordements, hiérarchie, lisibilité, cartes, navigation, consentement non masquant, états vides, tableaux/graphes, cohérence FR/EN/AR et RTL, textes tronqués/superposés, cohérence visuelle entre familles de pages et respect des pages SEO protégées.
+6. Consigner les anomalies par route, langue, viewport, preuve visuelle, gravité, impact et correction. Corriger les défauts bloquants/importants puis refaire les captures des pages corrigées et répéter l'inspection jusqu'à validation.
+7. Compléter la revue visuelle par les tests fonctionnels nécessaires : navigation, filtres, liens, formulaires, consentement, parcours VIP et intégrations pertinentes. Une capture statique ne prouve pas le fonctionnement d'une interaction.
+
+### Livrables finaux obligatoires
+- Rapport final détaillé : couverture réelle, méthode, résultats de comparaison avant/après, pages inspectées, défauts constatés, corrections effectuées, défauts résiduels/limites et résultats des tests.
+- Une archive ZIP complète contenant les captures « avant » et « après », les manifestes, les planches de contact et un classement clair par route, langue et viewport. Les captures sources ne doivent pas être remplacées par des vignettes ni omises pour réduire artificiellement l'archive.
+- Une table de correspondance permettant de retrouver, pour chaque route, les fichiers avant et après et leur statut d'inspection.
+- Vérifier l'intégrité de l'archive (liste des fichiers, tailles, extraction et ouverture d'un échantillon représentatif) avant de fournir les liens de livraison.
+
+### Critères de clôture
+- Aucune livraison présentée comme « rapport fini » tant que toutes les routes inventoriées ne sont pas couvertes, que les nouvelles captures n'ont pas été inspectées individuellement et que le ZIP comparatif complet n'est pas vérifié.
+- Si une route ne peut réellement pas être capturée ou inspectée, l'indiquer explicitement avec la cause ; ne jamais la déclarer validée.
+- La comparaison doit préserver l'identité « Plateforme N°1 Mondiale » et « BTTS & Over 2.5 Master », les cinq pages SEO protégées, les URLs, les données et intégrations protégées, ainsi que les règles VIP déjà consignées.
+- Tous les travaux restent sur la branche dédiée. Aucun merge, aucun déploiement et aucune modification de `main` ou de la production sans autorisation explicite.
+
+### État / prochaine action
+- Cette exigence est approuvée par le propriétaire.
+- Prochaine action de refonte : reprendre la phase A déjà proposée dans le rapport d'audit, sans confondre le présent engagement de livraison avec une autorisation de merge ou de déploiement.
+- La campagne comparative finale ne démarrera qu'après la fin de toutes les modifications de la refonte ; la baseline « avant » doit rester conservée entre-temps.
