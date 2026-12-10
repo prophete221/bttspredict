@@ -153,27 +153,18 @@
   padding: 0;
   color: var(--at-text-2, #AAB7C5);
   list-style: none;
-  counter-reset: promo-step;
+  counter-reset: none;
 }
 .steps li {
   position: relative;
-  padding: 14px 16px 14px 52px;
+  padding: 14px 16px;
   border: 1px solid var(--at-line, rgba(170,183,197,.12));
   border-radius: 12px;
   background: var(--at-inset, #0D141D);
   line-height: 1.65;
-  counter-increment: promo-step;
+  counter-increment: none;
 }
-.steps li::before {
-  content: counter(promo-step, decimal-leading-zero);
-  position: absolute;
-  inset-inline-start: 14px;
-  top: 14px;
-  color: var(--at-accent, #65B9E8);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: .78rem;
-  font-weight: 700;
-}
+.steps li strong { color: var(--at-text-1, #EAF0F6); font-weight: 720; }
 .faq {
   display: grid;
   gap: 14px;
