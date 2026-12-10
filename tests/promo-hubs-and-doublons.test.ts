@@ -88,7 +88,10 @@ describe('résolution du doublon Linebet (Sénégal vs international)', () => {
     const fr = buildPromoRelatedLinks('linebet-senegal', 'fr')
     expect(fr.map((link) => link.href)).toContain('/code-promo-linebet')
     const intlFr = buildPromoRelatedLinks('linebet', 'fr')
-    expect(intlFr.map((link) => link.href)).toContain('/code-promo-linebet-senegal')
+    // La page internationale ne doit pas renvoyer vers l’ancienne page locale :
+    // cela brouillerait l’intention principale et recréerait un lien croisé inutile.
+    expect(intlFr.map((link) => link.href)).not.toContain('/code-promo-linebet-senegal')
+    expect(intlFr.map((link) => link.href)).toContain('/en/code-promo-linebet')
     const en = buildPromoRelatedLinks('linebet-senegal', 'en')
     expect(en.map((link) => link.href)).toContain('/en/code-promo-linebet')
   })
