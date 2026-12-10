@@ -354,3 +354,87 @@ Mesuré sur `71cf295e` + documentation, le 3 novembre 2026 :
 | 2026-11-03 | Analyse de l'export GSC fourni (28 j, 04→31/10) | 1 080 clics / 9 462 impressions ; 31/10 = 110 clics, 807 impr., 13,63 %, pos. 11,1 |
 | 2026-11-03 | Build, tests, lint, tsc de référence | Tous verts |
 | 2026-11-03 | Rédaction des documents d'audit | **Aucune modification visuelle effectuée** |
+
+
+---
+
+## 10. Mise à jour de la feuille de route — périmètre global confirmé le 10 décembre 2026
+
+### Décision explicite du propriétaire
+
+La refonte n'est **pas limitée aux pages non protégées ni aux seules pages promotionnelles**. Le périmètre cible couvre **toutes les pages du site**, sans exception visuelle : accueil, pronostics, matchs, compétitions, statistiques, historique, pages éditoriales, pages promotionnelles FR/EN/AR, VIP, pages légales et les cinq pages SEO protégées.
+
+Le propriétaire autorise la refonte complète du **design et de la hiérarchie de présentation** des pages protégées. Cette autorisation ne vaut pas autorisation de modifier leurs signaux SEO ni leur contenu de classement.
+
+### Principes de conception obligatoires
+
+1. **Mobile-first, expérience proche d'une application sportive** : prendre FotMob comme référence d'ergonomie et de densité d'information, sans copier son identité. Navigation mobile persistante et claire, accès rapide aux matchs, pronostics et VIP, filtres tactiles, cartes compactes, tableaux adaptés et typographie lisible.
+2. **Responsive réel** : conception et validation distinctes pour mobile (320/360/375/390 px), tablette (768/820 px) et desktop (1280/1440 px et plus). Aucun débordement horizontal, aucun tableau illisible, aucun contenu masqué par la navigation fixe.
+3. **Identité cohérente à l'échelle du site** : tokens uniques pour couleurs, typographies, surfaces, espacements, bordures, états, boutons, badges, tableaux, graphiques, navigation et cartes. Une page ne doit plus sembler appartenir à un blog ou à un autre produit.
+4. **Zéro présentation façon blog** : les pages éditoriales et promotionnelles doivent adopter une hiérarchie de produit sportif : résumé utile, informations clés, modules, étapes, tableaux et FAQ compacte. Éviter les longs blocs monotones, les répétitions, les héros génériques et les cartes décoratives sans fonction.
+5. **Pages promotionnelles** : refonte intégrale du parcours et de la hiérarchie de chaque page partenaire FR/EN/AR : identité du partenaire, code exact, offre uniquement si vérifiée, conditions et limites, activation prudente, CTA, guide pratique, FAQ et liens contextuels. Pas de duplication de sections ni de claims non confirmés.
+6. **Logo** : créer une nouvelle identité/logo et une version animée légère (SVG/CSS/Lottie ou équivalent adapté), avec version statique de secours, respect de prefers-reduced-motion, faible poids, contraste suffisant et cohérence favicon/PWA/OG.
+7. **Internationalisation** : FR, EN et AR/RTL traités comme des variantes de première classe, pas comme des adaptations tardives. Vérifier alignements, ordre des icônes, chiffres, tableaux, navigation et animations en RTL.
+8. **Accessibilité et performance** : contraste WCAG, tailles de texte confortables, focus visible, zones tactiles suffisantes, animation non intrusive, chargement différé des éléments non essentiels et aucune régression Core Web Vitals recherchée.
+
+### Référence de conception créée
+
+- Canva — guide visuel et maquettes de référence : https://canva.link/u8pa2v3n8cvdw9i
+- Identifiant Canva : `DAHdU1PoaiM`
+- Document généré avec palette dark premium, système de composants, maquettes et déclinaisons desktop/mobile/RTL. Il s'agit d'une référence de conception, pas d'une preuve que le code du site a déjà été refondu.
+- Aucun Brand Kit BTTSPredict existant n'a été trouvé dans Canva au moment du contrôle.
+
+### Contrôle visuel par captures
+
+Firecrawl a été utilisé pour capturer et relever les styles des pages représentatives sur mobile : hubs promo, page Linebet, pronostics du jour, statistiques, VIP et historique. L'inspection complète des captures et la comparaison avant/après restent une étape de validation obligatoire ; une URL de capture ou une extraction HTML ne doit jamais être présentée comme un audit visuel terminé.
+
+Captures mobiles générées pendant cette session :
+- Hub promotions : https://storage.googleapis.com/firecrawl-scrape-media/screenshot-ed47e824-f3fe-4a73-b679-d99350ff7b25.png
+- Page Linebet : https://storage.googleapis.com/firecrawl-scrape-media/screenshot-1e1605e9-8622-4c69-b2b7-e77cd815de58.png
+- Pronostics BTTS du jour : https://storage.googleapis.com/firecrawl-scrape-media/screenshot-691bfe5c-c8ca-48c6-a2f1-6b88979761a2.png
+- Statistiques : https://storage.googleapis.com/firecrawl-scrape-media/screenshot-31c6cfb5-fbad-4c20-87d6-69a4c8a3ae2e.png
+- VIP : https://storage.googleapis.com/firecrawl-scrape-media/screenshot-987b98bc-3349-4517-a6e7-c051f2a93e77.png
+
+Le contrôle à venir doit couvrir **toutes les familles de pages**, pas uniquement ces cinq captures, et doit inclure les trois langues ainsi que les largeurs mobile, tablette et desktop. Chaque défaut observé doit être consigné avec URL, viewport, capture, sévérité et correction.
+
+### Feuille de route révisée
+
+| Phase | Travail | Critère de sortie |
+|---|---|---|
+| 0 — Inventaire et baseline | Cartographier les routes, familles de pages, composants partagés, cinq pages protégées, métadonnées, liens, langues, données et états. Capturer l'existant. | Inventaire exhaustif et baseline SEO/visuelle archivée. |
+| 1 — Identité et design system | Finaliser le système Canva, palette, typographie, tokens, grille, composants, navigation, logo statique et animé. | Une seule référence validée et composants réutilisables documentés. |
+| 2 — Architecture app mobile | Refaire shell, header, navigation mobile, navigation desktop/tablette, filtres et responsive. | Parcours cohérent à 320–390 px, tablette et desktop. |
+| 3 — Pages promotionnelles complètes | Refaire hiérarchie, composition et parcours de toutes les pages promo FR/EN/AR, hubs et pages partenaires. | Aucune page promo façon blog, contenu exact, claims vérifiés, CTA et liens contrôlés. |
+| 4 — Pages sportives et données | Accueil, pronostics, match center, pages matchs, compétitions, statistiques et historique. | Présentation de plateforme sportive, cartes/tableaux/graphiques homogènes, données inchangées. |
+| 5 — Pages éditoriales, VIP et légales | Guides, méthodologie, pages explicatives, VIP et pages légales avec les composants du produit. | Plus de mise en page de blog ; ordre VIP plans d'abord, historique en bas et ancre `#historique-vip` préservée. |
+| 6 — Pages SEO protégées | Refaire le design et la hiérarchie visuelle uniquement, sans changer les contenus de classement ni signaux SEO. Captures avant/après et diff automatisé. | URLs, title, description, canonical, H1/contenu protégé, données structurées, hreflang et maillage critique inchangés sans validation distincte. |
+| 7 — Audit visuel assisté par outils | Captures Firecrawl et contrôles navigateur sur toutes les familles, FR/EN/AR, mobile/tablette/desktop ; détection des débordements, collisions, contrastes, texte trop petit, cartes mal équilibrées, densité et hiérarchie blog. | Aucun défaut critique/majeur ouvert ; rapport de captures et corrections traçable. |
+| 8 — Qualité, SEO et performance | Tests unitaires/intégration, build, TypeScript, lint, tests SEO gelés, comparaison des métadonnées, liens, accessibilité et budgets performance. | Tous les contrôles obligatoires verts, sans suppression ni mise à jour opportuniste des garde-fous SEO. |
+| 9 — Revue finale et livraison | Revue des captures, inventaire des fichiers, rapport des tests, risques résiduels et liste de changements. | Validation explicite du propriétaire avant merge ou déploiement. |
+
+### Garde-fous SEO renforcés
+
+- Les cinq pages protégées gardent leurs URLs, canonical, title, meta description, H1 et contenu de classement. Leur structure visuelle et l'ordre de présentation peuvent changer, mais pas le contenu SEO sans accord séparé.
+- Pas de réécriture, suppression, déplacement hors contexte ou réduction substantielle de texte indexé sans comparaison avant/après et justification.
+- Ne pas modifier sitemap, robots, redirections, JSON-LD, hreflang, liens internes stratégiques ou données de match au titre du seul design.
+- Avant chaque lot : exporter les métadonnées et captures. Après chaque lot : comparer automatiquement et expliquer chaque différence.
+- Aucun outil ne peut garantir « zéro variation Google ». L'objectif de contrôle est d'éviter les changements SEO non voulus et de réduire les risques mesurables.
+- Les tests de gel SEO existants restent obligatoires ; ne pas actualiser leurs hashes pour faire passer une modification.
+- Aucune fusion, aucun déploiement, aucun changement sur main ou production sans autorisation distincte.
+
+### Outils à mobiliser selon leur utilité
+
+- **Canva** : direction artistique, palette, maquettes, logo et référence de composants.
+- **Firecrawl** : crawl des routes, captures d'écran, extraction de structure/branding et comparaison visuelle assistée.
+- **GitHub** : branche dédiée, revue des diffs, CI, garde-fous et journal des changements.
+- **Figma** : seulement si un fichier/design collaboratif devient nécessaire et si les permissions du compte le permettent.
+- **Windsor.ai / Search Console** : baseline de performance organique avant/après ; aucune réécriture des pages protégées basée sur une fluctuation courte.
+- **OpenSEO / Similarweb / Ahrefs** : recherches complémentaires uniquement si les quotas et permissions le permettent. Ne pas bloquer le travail sur un outil payant ou indisponible.
+
+### État exact au moment de cette mise à jour
+
+- La PR #181 reste une première tranche de travail promo/cartes/compétitions, pas la refonte globale achevée.
+- La branche reste `refonte/promo-direction-artistique-2026-12-10`. Aucun merge ni déploiement de cette refonte.
+- Le document Canva est créé ; le code du site n'a pas encore été transformé selon l'intégralité de ce nouveau périmètre.
+- Les captures mobiles de cinq pages sont générées ; le contrôle visuel exhaustif, tablette/desktop, FR/EN/AR et avant/après reste à faire.
+- La prochaine priorité est de transformer cette référence en système de composants codé, puis de poursuivre page par page avec captures et tests à chaque lot.
