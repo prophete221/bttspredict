@@ -1108,3 +1108,47 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Prochaine action : attendre et lire les checks sur le SHA courant, récupérer le nouvel artefact visuel, vérifier le rendu corrigé du hub et des cartes MatchCenter, puis poursuivre les familles de pages dans l'ordre de la roadmap.
 - Pages SEO protégées : aucune modification intentionnelle de contenu ou de signaux SEO ; contrôle de non-régression à refaire avant clôture.
 - Autorisation merge/deploy : non.
+
+
+---
+
+## 24. Session de reprise — design system global, identité, VIP et validation automatisée
+
+### Changements réalisés sur la branche dédiée
+- tests/promo-seo-titles.test.ts : le garde-fou promo distingue désormais les avantages annoncés des garanties d'activation. Les textes peuvent mentionner les avantages approuvés, mais doivent conserver les réserves sur l'acceptation du code, l'éligibilité et les conditions. Aucune promesse de disponibilité mondiale n'est autorisée.
+- src/app/art-2026.css : ajout d'un pont de tokens pour que les composants hérités utilisent la palette Glacier Data au lieu de conserver des accents teal/or divergents.
+- src/app/art-2026.css : harmonisation visuelle VIP avec graphite et lavande fonctionnelle, réduction des effets dorés décoratifs, focus visible et respect de prefers-reduced-motion.
+- src/components/bttsbet/BrandMark.tsx : symbole SVG simplifié (deux buts et ballon central), bleu glacier/lavande, sans dépendance externe.
+- src/app/art-2026.css : animation légère du ballon avec désactivation automatique lorsque prefers-reduced-motion est activé.
+- tests/glacier-data-identity.test.ts : tests de cohérence du symbole, de l'animation, du thème VIP et des tokens.
+- scripts/visual-audit-all-pages.mjs : les messages d'erreurs navigateur complets sont désormais consignés dans le manifeste au lieu d'un simple compteur.
+- .github/workflows/visual-preview.yml : le pipeline visuel exécute désormais les tests Vitest, les tests Python, ESLint, TypeScript et le build avant de lancer les captures. Les changements sous tests/** déclenchent aussi ce pipeline.
+
+### Validation réelle
+- Run 48610850002 sur un commit intermédiaire : tests applicatifs, tests Python et lint réussis ; TypeScript échoué uniquement à cause de deux regex de test utilisant le flag /s, non disponible avec la cible TypeScript du projet. Aucun build ni aucune capture n'ont été exécutés après cet échec.
+- Correctif appliqué aux regex dans tests/glacier-data-identity.test.ts.
+- Run 48611677880 sur le commit aced5e1bab9ab808ff8c802855f08294f3a8ef8f :
+  - npm test : succès.
+  - tests Python : succès.
+  - npm run lint : succès.
+  - npx tsc --noEmit : succès.
+  - npm run build : succès.
+  - installation Playwright/Chromium : succès.
+  - serveur local : succès.
+  - captures exhaustives : en cours au moment de cette mise à jour.
+- Run intermédiaire 48607137940, artefact 16435249014 : 140 routes sur 186 et 420 captures sur 558 ; 27 anomalies consignées. Cet artefact est incomplet et ne constitue pas une preuve finale. Il ne doit pas être livré comme ZIP comparatif final.
+- Baseline avant vérifiée : /mnt/data/BTTSPredict-visual-before.zip, 186 routes, 558 captures, 3 viewports, manifeste complet.
+
+### Prochaine tâche obligatoire
+1. Terminer le run 48611677880 et récupérer l'artefact de son SHA exact.
+2. Vérifier dans le manifeste 186 routes et 558 captures valides, plus les planches de contact.
+3. Examiner les erreurs de navigateur détaillées et les écarts lang/RTL sans modifier les cinq pages SEO protégées sans autorisation.
+4. Inspecter les captures représentatives et les familles de pages, comparer les rendus avec la baseline et corriger les défauts bloquants/importants.
+5. Relancer tests et captures après toute correction de code.
+6. Ne créer le ZIP comparatif qu'après une campagne complète, une inspection visuelle suffisante et une vérification d'intégrité de l'archive.
+
+### État de la refonte globale
+- Les changements de cette session améliorent les tokens transversaux, l'identité SVG, le VIP et le pipeline qualité ; ils ne signifient pas que toutes les familles de pages ont déjà été inspectées ou que la refonte complète est close.
+- Les grandes familles à valider restent : accueil, pronostics, fiches match, compétitions, résultats/statistiques/historique, VIP, pages éditoriales/légales et toutes les variantes FR/EN/AR/RTL.
+- Les cinq pages SEO protégées restent protégées ; les expressions Plateforme N°1 Mondiale et BTTS & Over 2.5 Master doivent rester intactes.
+- PR #181 reste en brouillon. Aucun merge, aucun déploiement, aucun changement de main ou de production.
