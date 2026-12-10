@@ -28,18 +28,18 @@ L'audit SEO_PROMO_AUDIT_2026-12-05.md rapporte 750 tests, lint, typecheck et bui
 - [x] Confirmer le dépôt et la branche main.
 - [x] Inventorier les routes promotionnelles FR/EN/AR présentes dans src/app et src/app/[locale].
 - [x] Lire l'audit SEO du 5 décembre et l'analyse GSC Linebet.
-- [ ] Lire intégralement les rapports Meta, Grok, Gemini et GLM, et rapprocher les chiffres des exports bruts.
+- [x] Lire les synthèses Meta/Grok/Gemini du plan du 9 décembre, l'audit PDF du 4 décembre et les rapports GLM présents dans le dépôt. Les exports GSC bruts et les fichiers originaux Meta/Grok/Gemini ne sont pas disponibles dans la Library consultable : les chiffres restent donc des données rapportées, non recoupées.
 - [ ] Vérifier les réponses HTTP, HTML, canonical, hreflang, title, description, H1, robots et sitemap en production.
 - [ ] Établir un tableau URL → requêtes GSC → impressions/clics/CTR/position → backlinks → action retenue.
 
 ## Phase 1 — qualité éditoriale et conversion par opérateur
 - [x] Première correction : supprimer les formulations affirmant que les codes 1xBet et Melbet s'appliquent automatiquement dans tous les pays desservis ; l'acceptation est explicitement conditionnée au pays et au compte dans les versions FR/EN/AR. Test de non-régression ajouté.
-- [ ] Linebet : contrôler le HTML en production (consultation non accessible à cette passe) ; corriger les incohérences historiques Sénégal/international ; répondre à code promo, inscription, coupon sans prétendre à une disponibilité universelle ; contrôler toutes les CTA et le code VISION221.
+- [x] Linebet : séparer l'intention internationale de la page historique Sénégal sans déplacer les URL ; retirer les pays/modes d'inscription non vérifiés de la page Sénégal ; conserver VISION221 et les liens affiliés. Contrôle complet des CTA et du HTML live encore ouvert.
 - [x] 1xBet : première correction des formulations d'éligibilité et d'activation non confirmées dans les FAQ FR/EN/AR ; validation complète de la page FR/EN et de son parcours encore ouverte.
-- [ ] Melbet : priorité à la page AR (fortes impressions signalées dans l'audit) ; réviser l'arabe natif/RTL, l'intention code promo, l'activation Bttswin et les variantes FR/EN.
-- [ ] 888Starz : première correction des affirmations d'activation automatique et d'éligibilité mondiale dans la FAQ ; audit de duplication entre la page offre et le tutoriel encore ouvert.
-- [ ] Vérifier la qualité des 12 combinaisons opérateur/langue ; FAQ spécifique et naturelle, sans keyword stuffing. Première passe FAQ corrigée sur les quatre codes.
-- [ ] Vérifier le code copiable, les CTA, les liens affiliés, le disclosure et le rendu mobile. Les pages 1xBet, MelBet et 888Starz ont été inspectées en HTML public ; vérification fonctionnelle complète à faire.
+- [ ] Melbet : première correction des instructions d'activation non confirmées et des métadonnées ; audit éditorial natif de l'arabe RTL et de l'intention code promo encore à effectuer.
+- [x] 888Starz : qualifier l'avantage de 300 % comme annonce à portée mondiale, sans garantie d'éligibilité par pays/compte ; supprimer les instructions d'activation automatique non prouvées dans les FAQ et la page principale. Le doublon offre/tutoriel reste conservé en attendant les données GSC/backlinks nécessaires à une décision.
+- [ ] Vérifier la qualité des 12 combinaisons opérateur/langue ; première passe FAQ corrigée sur les quatre codes, mais contrôle éditorial intégral et natif encore ouvert.
+- [ ] Le code copiable, le tracking de copie/CTA et le disclosure existent dans les composants source ; contrôle fonctionnel réel, mobile et RTL sur les 12 pages encore à effectuer.
 
 ## Phase 2 — SEO technique
 - [ ] Vérifier chaque canonical et hreflang réciproque FR/EN/AR.
@@ -56,7 +56,8 @@ L'audit SEO_PROMO_AUDIT_2026-12-05.md rapporte 750 tests, lint, typecheck et bui
 - [ ] Pas de pages pays générées artificiellement ; traiter les pays dans des FAQ prudentes quand les preuves manquent.
 
 ## Phase 4 — validation
-- [ ] Tests ciblés promotionnels.
+- [x] Ajouter des tests ciblés contre les affirmations d'activation obligatoire, les instructions Linebet Sénégal non vérifiées et la garantie mondiale 888Starz.
+- [ ] Exécuter et valider les tests ciblés promotionnels sur le dernier SHA.
 - [ ] Suite Vitest complète.
 - [ ] ESLint, TypeScript, build statique.
 - [ ] Contrôle du contenu généré dans out/ pour toutes les routes promotionnelles.
@@ -71,6 +72,13 @@ L'audit SEO_PROMO_AUDIT_2026-12-05.md rapporte 750 tests, lint, typecheck et bui
 - [ ] Soumettre le sitemap dans GSC si nécessaire ; IndexNow pour Bing.
 - [ ] Mesurer à J+7/J+14/J+28/J+56 : impressions, clics, CTR, position, requêtes, clics CTA affiliés et inscriptions confirmées par bookmaker.
 - [ ] Comparer aux valeurs de référence, expliquer les écarts et corriger les régressions.
+
+## Journal de la passe du 10 décembre
+- Corrections de contenu sur 1xBet, Melbet, Linebet Sénégal et 888Starz ; code et liens affiliés conservés.
+- FAQ 1xBet/Melbet/888Starz : retrait des instructions d'inscription/activation non confirmées.
+- Le libellé de date a été changé de « guide mis à jour » à « page générée » pour ne pas faire passer une date de build pour une vérification de l'offre.
+- Tests de non-régression ajoutés. Les runs GitHub Actions précédents ont été annulés lors des mises à jour successives ; le run final est en attente d'exécution. Aucun résultat de test n'est donc revendiqué à cette heure.
+- Aucun merge ni déploiement. Les rapports GSC bruts manquants empêchent de statuer sur les redirections/cannibalisation 888Starz et sur les changements d'URL proposés dans les audits antérieurs.
 
 ## Critère de fin
 Aucune phase n'est déclarée terminée sans preuve. « Code écrit », « tests verts », « PR fusionnée », « FTP terminé » et « page vérifiée en ligne » sont des états distincts.
