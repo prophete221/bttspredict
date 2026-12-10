@@ -41,7 +41,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'bonus de dépôt annoncé jusqu’à 300 %, cashback hebdomadaire et bonus sur les pertes (annonces à vérifier)',
+    offer: 'bonus de dépôt annoncé jusqu’à 300 %, cashback et bonus hebdomadaires annoncés (à vérifier auprès de Linebet)',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     senegalHref: '/code-promo-linebet-senegal',
