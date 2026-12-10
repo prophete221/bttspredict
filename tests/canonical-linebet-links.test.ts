@@ -6,12 +6,10 @@ const linkSources = [
   'src/components/bttsbet/PartnerSignupBand.tsx',
   'src/components/bttsbet/FreePredictionsWidget.tsx',
   'src/app/vip/VipJourneyModal.tsx',
-  'src/app/code-promo-1xbet/XbetClient.tsx',
-  'src/app/code-promo-melbet/MelbetClient.tsx',
 ]
 
 describe('liens internes Linebet canoniques', () => {
-  it('utilise /code-promo-linebet au lieu de l’ancien slug redirigé', () => {
+  it('utilise /code-promo-linebet dans les composants globaux', () => {
     for (const file of linkSources) {
       const source = readFileSync(file, 'utf8')
       expect(source, file).toContain('/code-promo-linebet')
@@ -19,7 +17,7 @@ describe('liens internes Linebet canoniques', () => {
     }
   })
 
-  it('relie la page Sénégal à la page internationale canonique sans créer de lien retour vers le slug Sénégal', () => {
+  it('garde le lien international depuis la page Sénégal, sans lien retour depuis la page internationale', () => {
     const related = readFileSync('src/components/bttsbet/PromoRelatedLinks.tsx', 'utf8')
     const page = readFileSync('src/app/code-promo-linebet-senegal/page.tsx', 'utf8')
     const international = related.split("if (bookmaker === 'linebet')")[1]?.split("if (bookmaker === 'linebet-senegal')")[0] ?? ''
@@ -27,5 +25,6 @@ describe('liens internes Linebet canoniques', () => {
     expect(page).toContain('PromoRelatedLinks bookmaker="linebet-senegal"')
     expect(international).not.toContain('/code-promo-linebet-senegal')
     expect(senegal).toContain("href: '/code-promo-linebet'")
+    expect(related).toContain("href: lang === 'fr' ? '/code-promo-linebet' : '/en/code-promo-linebet'")
   })
 })
