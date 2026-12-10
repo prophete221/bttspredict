@@ -71,7 +71,7 @@ function writeJsonAtomically(file, payload) {
 // de la homepage vide). Le plafond du jour ne doit pas priver Gemini des affiches futures.
 const MAX_FREE_TODAY = 24     // matchs du jour en accès libre (budget Gemini ≈ 6 chunks)
 const MAX_PER_DAY_UPCOMING = 8 // limite publique existante par date
-const MAX_UPCOMING_DAYS = 5    // 40 futurs au plus = 20 lots Gemini de deux
+const MAX_UPCOMING_DAYS = 7    // 56 futurs au plus = couverture complète de J+1 à J+7
 const MIN_KICKOFF_LEAD_MINUTES = 30 // safety buffer for long enrichment/verification steps
 
 // Ligues ESPN suivies. Aucune moyenne de ligue n'est utilisée pour fabriquer

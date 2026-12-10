@@ -68,20 +68,20 @@ describe('ftp-diff forced paths', () => {
     expect(stats.codeOnlyMode).toBe(true)
     expect(stats.remoteManifestMustNotBePublished).toBe(true)
     expect(stats.codeOnlyExcludedPaths).toEqual([
+      'index.html',
       'predictions-archive/2026-11-04.json',
       'predictions.json',
       'team-context.json',
     ])
-    expect(stats.changedCount).toBe(5)
-    expect(stats.changedPaths).toHaveLength(5)
+    expect(stats.changedCount).toBe(4)
+    expect(stats.changedPaths).toHaveLength(4)
     expect(stats.bytesToAdd).toBe(
-      Buffer.byteLength(files['index.html'])
-      + Buffer.byteLength(files['team-media/crest.jpg'])
+      Buffer.byteLength(files['team-media/crest.jpg'])
       + Buffer.byteLength(files['_next/static/chunks/app/predictions.json/route-123.js'])
       + Buffer.byteLength(files['robots.txt'])
       + Buffer.byteLength(files['sitemap.xml']),
     )
-    expect(deployList).toContain('^index\\.html$')
+    expect(deployList).not.toContain('^index\\.html$')
     expect(deployList).toContain('team-media/crest\\.jpg')
     expect(deployList).toContain('predictions\\.json/route-123\\.js')
     expect(deployList).toContain('^robots\\.txt$')
@@ -135,11 +135,12 @@ describe('ftp-diff forced paths', () => {
     expect(stats.historyJsonMode).toBe(true)
     expect(stats.remoteManifestMustNotBePublished).toBe(true)
     expect(stats.codeOnlyExcludedPaths).toEqual([
+      'index.html',
       'predictions-archive/old.json', 'predictions.json', 'team-context.json', 'transfers.json', 'vip-combos.json',
     ])
-    expect(stats.changedCount).toBe(3)
-    expect(stats.changedPaths).toEqual(['index.html', 'history-exclusions.json', 'win-history.json'])
-    expect(deployList).toContain('^history-exclusions\\.json$')
+    expect(stats.changedCount).toBe(2)
+    expect(stats.changedPaths).toEqual(['history-exclusions.json', 'win-history.json'])
+    expect(deployList).not.toContain('^index\\.html$')
     expect(deployList).toContain('^win-history\\.json$')
     expect(deployList).not.toContain('predictions-archive')
     expect(deployList).not.toContain('^predictions\\.json$')

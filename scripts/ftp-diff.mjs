@@ -80,8 +80,9 @@ const EXCLUDED_FILES = new Set([
 // Dossiers internes du déploiement exclus du manifeste et du transfert.
 const EXCLUDED_DIRS = new Set(['predeploy-backups', 'ftp-diag'])
 
-// En code-only, les fichiers de données restent distants, sauf les deux JSON
-// d'historique explicitement forcés dans le mode history-json-only.
+// En code-only, les données ET les documents HTML/RSC pré-rendus restent distants.
+// Ils peuvent contenir les pronostics incorporés au build : publier un HTML
+// construit depuis le JSON du dépôt écraserait silencieusement le feed live.
 const CODE_ONLY_DATA_FILES = new Set([
   'predictions.json',
   'win-history.json',
@@ -95,7 +96,8 @@ const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
 const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
 
 function isCodeOnlyDataPath(rel) {
-  return CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
+  const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
+  return isRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
 }
 
 function walk(dir, base = dir, acc = []) {
