@@ -79,9 +79,11 @@ describe('Promo page integrity', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const xbet = readFileSync(resolve(ROOT, 'src/app/code-promo-1xbet/XbetClient.tsx'), 'utf8')
     const melbet = readFileSync(resolve(ROOT, 'src/app/code-promo-melbet/MelbetClient.tsx'), 'utf8')
+    const star888 = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
     expect(localized).not.toMatch(/case .*active le bonus|box .*activates the bonus|خانة .*تفعّل المكافأة/i)
     expect(xbet).not.toMatch(/cocher les offres bonus|tick the bonus offers box/i)
     expect(melbet).not.toMatch(/Cocher « Participer aux offres bonus »/)
+    expect(star888).not.toMatch(/Cocher les offres bonus|Tick the bonus offers box|ضع علامة عروض المكافآت/i)
   })
 
   it('keeps the Linebet Senegal page useful without asserting country availability or fake registration methods', () => {
