@@ -5,14 +5,15 @@ on:
     branches:
       - refonte/promo-direction-artistique-2026-12-10
     paths:
-      - .github/workflows/visual-preview.yml\n      - scripts/visual-audit-all-pages.mjs
+      - .github/workflows/visual-preview.yml
+      - scripts/visual-audit-all-pages.mjs
 
 permissions:
   contents: read
 
 jobs:
   build-and-capture:
-    name: Build branch and capture rendered pages
+    name: Build branch and capture every generated page
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -31,8 +32,10 @@ jobs:
       - name: Build static export from this branch
         run: npm run build
 
-      - name: Install Playwright Chromium
-        run: npx --yes playwright@1.57.0 install chromium
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install chromium
 
       - name: Serve the built branch locally
         shell: bash
@@ -52,7 +55,7 @@ jobs:
       - name: Capture every generated page on mobile and desktop
         run: node scripts/visual-audit-all-pages.mjs
 
-      - name: Upload branch screenshot evidence
+      - name: Upload complete visual audit
         uses: actions/upload-artifact@v4
         with:
           name: bttspredict-complete-visual-audit
