@@ -765,3 +765,13 @@ Pour chaque route et chaque famille de pages, relever :
 - Il s'est arrêté avant les captures pendant `npm install --no-save --package-lock=false playwright@1.57.0`, avec l'erreur npm `Cannot read properties of null (reading 'edgesOut')`. Ce n'est pas un échec du build du site.
 - Correctif appliqué au workflow : installer Playwright dans un préfixe isolé `/tmp/btts-playwright`, créer un lien symbolique vers le module pour le script, puis installer Chromium depuis ce préfixe. Cela évite de relancer une résolution npm dans l'arbre déjà installé par `npm ci`.
 - Un nouveau run sera déclenché par le push de ce seul changement de workflow. Les captures et l'inspection éditoriale restent en attente jusqu'à réussite et récupération de l'artefact.
+
+
+### Correctif après échec du run #4 — syntaxe du script de capture
+- Run #4 : [48561749138](https://github.com/prophete221/bttspredict/actions/runs/48561749138), commit exécuté `e2bfa223c0808ac0eae84cdff4ba87b3cd413510`, conclusion `failure`.
+- Le build Next.js s'est terminé avec succès : 187 pages HTML exportées. Les contrôles post-build ont aussi réussi pour les données BTTS FR/EN, les cinq pages promo arabes, les liens internes de matchs, les 470 blocs JSON-LD contrôlés et les attributs alt (1 679 images, zéro manquant). L'audit SEO a relevé 2 titles identiques et 3 descriptions absentes, à examiner ultérieurement ; ce ne sont pas la cause de l'échec.
+- L'installation isolée de Playwright 1.57.0 et le téléchargement de Chromium ont réussi. Le serveur statique local a été lancé.
+- Cause exacte : erreur de syntaxe dans `scripts/visual-audit-all-pages.mjs`, fonction `safeName()`, ligne 28. La regex contenait des antislashs doublés et Node 22 a levé `SyntaxError: Unexpected token '|'`. Le script s'est arrêté avant la première capture ; aucun artefact n'a été produit.
+- Correctif appliqué sur la branche dédiée : regex remplacée par `/^\\/+|\\/+$/g`, qui retire correctement les slashs de début/fin. Aucun fichier applicatif, contenu, route, donnée ou signal SEO n'a été modifié par ce correctif.
+- Prochaine action : vérifier le nouveau commit sur la branche et le résultat du workflow relancé. Si le run échoue encore, examiner les logs avant toute autre modification. Si vert, contrôler le manifeste, le nombre réel de routes/captures et les planches de contact avant de déclarer l'audit terminé.
+- PR #181 reste ouverte en brouillon. Aucun merge, aucun déploiement et aucune modification de production.
