@@ -16,6 +16,64 @@ async function walk(dir) {
     else if (entry.isFile() && entry.name.endsWith(".html")) files.push(full);
   }
 }
+
+/**
+ * Evidence-based classification of net::ERR_ABORTED request failures.
+ *
+ * Chromium emits net::ERR_ABORTED only when the browser itself cancels a
+ * request — i.e. page teardown or a client-side navigation aborting in-flight
+ * work (Next.js client-router prefetches, scripts still loading at capture
+ * time). It is never emitted for a server-side failure (those surface as
+ * ERR_CONNECTION_REFUSED, ERR_NAME_NOT_RESOLVED, HTTP 4xx/5xx responses...).
+ *
+ * To *demonstrate* the abort is navigation-related and not a broken resource,
+ * every unique aborted URL is re-fetched with a plain HTTP GET after capture:
+ *   - URL answers 2xx/304  → the resource exists; the abort was a navigation
+ *     cancel: counted as `benignAborts` (still visible in the manifest, not a
+ *     failure).
+ *   - URL answers 4xx/5xx or the fetch fails → real broken resource: kept as a
+ *     failure.
+ * Any requestfailed with an error code other than net::ERR_ABORTED is always a
+ * real failure and is never classified as benign.
+ */
+const BENIGN_ABORT_RESOURCE_TYPES = new Set(["fetch", "script", "stylesheet", "other"]);
+async function checkAbortedUrl(url) {
+  try {
+    const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000) });
+    if (response.ok || response.status === 304) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+async function splitNetworkErrors(networkErrors) {
+  const realErrors = [];
+  const benignAborts = [];
+  const pending = new Map();
+  for (const error of networkErrors) {
+    const isAbort = error.kind === "requestfailed"
+      && error.error === "net::ERR_ABORTED"
+      && BENIGN_ABORT_RESOURCE_TYPES.has(error.resourceType);
+    if (!isAbort) {
+      realErrors.push(error);
+      continue;
+    }
+    // Same-origin checks only; cross-origin URLs stay flagged as real errors.
+    if (!error.url.startsWith(BASE)) {
+      realErrors.push(error);
+      continue;
+    }
+    if (!pending.has(error.url)) pending.set(error.url, checkAbortedUrl(error.url));
+    benignAborts.push(error);
+  }
+  const verified = new Map(await Promise.all([...pending].map(async ([url, promise]) => [url, await promise])));
+  const confirmedAborts = [];
+  for (const error of benignAborts) {
+    if (verified.get(error.url)) confirmedAborts.push(error);
+    else realErrors.push({ ...error, error: `${error.error} (URL now answers a non-2xx status — real broken resource)` });
+  }
+  return { realErrors, confirmedAborts };
+}
 function routeFor(file) {
   const rel = path.relative(ROOT, file).split(path.sep).join("/");
   if (IGNORE.has(rel) || rel.endsWith("/404.html")) return null;
@@ -116,6 +174,14 @@ try {
         };
         record.captures[viewport.name] = capture;
 
+        const { realErrors, confirmedAborts } = await splitNetworkErrors(networkErrors);
+        if (confirmedAborts.length) {
+          // Navigation-related aborts: demonstrated by re-fetching each URL after
+          // the capture (all answer 2xx). Kept visible, but not counted as failures.
+          record.benignAborts = record.benignAborts || {};
+          record.benignAborts[viewport.name] = confirmedAborts.map(error => `${error.resourceType} ${error.url}`);
+        }
+
         if (capture.status !== 200) {
           const message = `HTTP ${capture.status}`;
           record.errors.push({ viewport: viewport.name, message });
@@ -136,10 +202,10 @@ try {
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
         }
-        if (networkErrors.length) {
-          const message = `Network errors: ${networkErrors.length} — ${networkErrors.map(error => `${error.kind} ${error.status || ""} ${error.resourceType} ${error.url} ${error.error || ""}`).join(" | ").slice(0, 1200)}`;
-          record.errors.push({ viewport: viewport.name, message, networkErrors });
-          failures.push({ route, viewport: viewport.name, message, networkErrors });
+        if (realErrors.length) {
+          const message = `Network errors: ${realErrors.length} — ${realErrors.map(error => `${error.kind} ${error.status || ""} ${error.resourceType} ${error.url} ${error.error || ""}`).join(" | ").slice(0, 1200)}`;
+          record.errors.push({ viewport: viewport.name, message, networkErrors: realErrors });
+          failures.push({ route, viewport: viewport.name, message, networkErrors: realErrors });
         }
         if (consoleErrors.length) {
           const message = `Console/page errors: ${consoleErrors.length} — ${consoleErrors.join(" | ").slice(0, 900)}`;
@@ -190,6 +256,7 @@ await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
   viewportCount: viewports.length,
   captureCount: manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0),
   languageCounts,
+  benignAbortCount: manifest.reduce((sum, item) => sum + Object.values(item.benignAborts || {}).reduce((acc, list) => acc + list.length, 0), 0),
   completed: manifest.length,
   failures,
   pages: manifest
@@ -254,8 +321,9 @@ await consentBrowser.close();
 const finalManifest = JSON.parse(await fs.readFile(path.join(DEST, "manifest.json"), "utf8"));
 finalManifest.consentCaptures = consentCaptures;
 await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify(finalManifest, null, 2));
+const benignAbortCount = manifest.reduce((sum, item) => sum + Object.values(item.benignAborts || {}).reduce((acc, list) => acc + list.length, 0), 0);
 console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * viewports.length * 2}`);
 console.log(`VISUAL_AUDIT_CONSENT_CAPTURES count=${Object.keys(consentCaptures).length}`);
-console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length}`);
+console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length} benignAborts=${benignAbortCount}`);
 if (failures.length) console.error(`VISUAL_AUDIT_FAILURES ${JSON.stringify(failures)}`);
 if (manifest.length !== routes.length || failures.length) process.exitCode = 1;

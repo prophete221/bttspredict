@@ -1585,3 +1585,33 @@ summary:focus-visible {
   .pcv2__odds-value { padding-inline: 6px; }
   .pcv2__odds-source { flex-basis: 100%; margin-inline-start: 0; }
 }
+
+/* ── Sélection « Non » : présentation affirmée, pas un état désactivé ──
+   La valeur « Non » est une sélection publiée au même titre que « Oui » :
+   elle reçoit une pastille neutre bordée pour rester lisible comme un
+   pronostic délibéré, sans porter l'information par la couleur seule. */
+.pcv2__selection[data-prediction="no"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  padding: 4px 14px;
+  border: 1px solid rgba(183, 200, 221, 0.42);
+  border-radius: var(--at-r-pill);
+  background: rgba(183, 200, 221, 0.08);
+  color: #D9E4F1;
+}
+.pcv2__tile-k span[data-prediction="no"] {
+  padding: 1px 9px;
+  border: 1px solid rgba(183, 200, 221, 0.42);
+  border-radius: var(--at-r-pill);
+  background: rgba(183, 200, 221, 0.08);
+  color: #D9E4F1;
+}
+.pcv2__tile-k span[data-prediction="yes"] {
+  padding: 1px 9px;
+  border: 1px solid var(--at-accent-line);
+  border-radius: var(--at-r-pill);
+  background: var(--at-accent-soft);
+  color: var(--at-accent);
+}
