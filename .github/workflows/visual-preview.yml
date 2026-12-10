@@ -32,10 +32,11 @@ jobs:
       - name: Build static export from this branch
         run: npm run build
 
-      - name: Install Playwright and Chromium
+      - name: Install Playwright and Chromium in an isolated prefix
         run: |
-          npm install --no-save --package-lock=false playwright@1.57.0
-          npx playwright install chromium
+          npm install --prefix /tmp/btts-playwright playwright@1.57.0
+          ln -s /tmp/btts-playwright/node_modules/playwright node_modules/playwright
+          /tmp/btts-playwright/node_modules/.bin/playwright install chromium
 
       - name: Serve the built branch locally
         shell: bash
