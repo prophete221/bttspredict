@@ -1510,3 +1510,18 @@ summary:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Symbole BTTSPredict : mouvement discret du ballon, désactivé si demandé. */
+.brand-mark__ball {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+  animation: brand-mark-orbit 18s linear infinite;
+}
+@keyframes brand-mark-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark__ball { animation: none !important; }
+}
