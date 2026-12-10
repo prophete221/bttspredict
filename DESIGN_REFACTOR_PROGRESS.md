@@ -631,3 +631,53 @@ Toute nouvelle session doit actualiser cet état après la lecture initiale, pui
 - Routes couvertes par ce lot : `/` uniquement.
 - Tests exécutés après ce lot : aucun résultat de tests disponible sur le nouveau SHA au moment de l'écriture.
 - Autorisation merge/deploy : non. Production intacte.
+
+
+---
+
+## 15. Session du 10 décembre 2026 — preuve visuelle réelle du site public
+
+### Outil de capture et preuve récupérée
+- Le besoin était de voir les pixels réels du site, pas seulement son DOM, son code ou une maquette.
+- Branche d'outillage indépendante : `visual/bttspredict-capture-tool-2026-12-10`.
+- PR d'outillage : [#183 — Captures visuelles Playwright](https://github.com/prophete221/bttspredict/pull/183), ouverte en brouillon, non fusionnée.
+- La branche a été créée directement depuis `main` ; elle ne contient pas les 81 commits de la PR #181.
+- Fichier ajouté : `.github/workflows/visual-baseline.yml`. Aucun PNG n'est commité dans le dépôt.
+- Run Playwright réussi : [GitHub Actions run #6](https://github.com/prophete221/bttspredict/actions/runs/48555966765), job « Capture real website pages », toutes les étapes terminées avec succès.
+- Artefact : `bttspredict-visual-baseline`, ID `16410913324`, 8 592 222 octets, 24 PNG, expiration prévue le 24 décembre 2026.
+- Dimensions : mobile 390×844 et desktop 1440×900 ; pour chaque route, capture du viewport et capture pleine page.
+- Routes capturées : `/`, `/en`, `/ar`, `/btts/predictions/today`, `/codes-promo`, `/vip`.
+- L'artefact a été téléchargé et décompressé ; les images PNG ont été ouvertes et examinées visuellement. Les captures Firecrawl supplémentaires ont aussi été récupérées sous forme d'images et ouvertes : accueil mobile/desktop, accueil pleine page mobile, BTTS du jour, hub promo et VIP.
+- Les captures sont des images du site public actuel, pas un aperçu de la branche de refonte. Aucune modification de production, aucun merge et aucun déploiement.
+
+### Constat visuel — accueil
+- Desktop : le premier écran est dominé par le hero de marque, le H1 « Plateforme N°1 Mondiale BTTS & Over 2.5 Master » et un grand panneau « Signal en vedette ». Le match mis en avant est présent, mais la liste de matchs du jour n'est pas au centre de la première lecture.
+- Mobile : le H1, les trois actions principales, la bande de métadonnées et le panneau vedette occupent presque tout le premier écran. La bannière de consentement analytics recouvre une partie du contenu.
+- La capture pleine page montre une très grande zone vide après l'en-tête « Pronostics du jour et matchs à venir » et avant les statistiques d'archives. Ce défaut est à confirmer par un vrai défilement : la capture pleine page peut ne pas déclencher les composants chargés par IntersectionObserver. Ne pas corriger sur cette seule preuve.
+- Le footer, les statistiques et les blocs de méthode sont visuellement très éloignés des premiers matchs. La hiérarchie actuelle donne la priorité à la présentation de marque plutôt qu'à l'exploration rapide des rencontres.
+
+### Constat visuel — pages produit
+- `/btts/predictions/today` : structure plus proche d'une application sportive : titre court, compteur de 7 matchs, filtres Tous/BTTS/Over 2.5 et carte de rencontre. C'est une référence visuelle à conserver et à harmoniser avec l'accueil.
+- `/codes-promo` : cas le plus net du rendu « blog ». Sur mobile, un horodatage éditorial précède un H1 très long, puis un paragraphe explicatif d'environ dix lignes. La première carte de code n'arrive qu'après ce bloc ; son contenu et son action sont donc repoussés sous la ligne de flottaison. La page doit devenir un hub transactionnel à cartes partenaires et codes visibles immédiatement, sans inventer d'offre ni supprimer les informations nécessaires.
+- `/vip` : la capture directe Firecrawl (HTTP 200) montre le hero VIP, puis « Les formules » et la carte « Accès découverte » dès le premier écran. L'ordre offres avant historique est respecté visuellement sur cette capture ; conserver cette règle. Attention : la capture Playwright de cette route dans l'artefact a renvoyé une page LWS « ERROR 429 — QUOTA LIMIT EXCEEDED » et ne constitue pas une capture valide du contenu VIP.
+
+### Anomalies et limites constatées
+- `/ar` : la capture Playwright montre une page 404 en français, pas l'accueil arabe. C'est un problème de route à traiter séparément ; aucune correction n'a été faite.
+- Le bandeau de consentement analytics masque une partie du contenu au premier chargement sur l'accueil et BTTS.
+- La capture pleine page mobile du hub promo est blanche et trop petite (2 739 octets) : elle est invalide. La capture viewport du même hub est exploitable et a été inspectée.
+- La zone vide de l'accueil en pleine page reste un constat visuel à confirmer par défilement réel avant toute correction.
+- Le système de captures ne remplace pas la revue visuelle : chaque image doit être ouverte, comparée au rendu attendu et validée page par page.
+
+### Validation technique et sécurité
+- Sur le SHA `4fe4ac22ef51be3a87a7b6627e13d665f58c7386` de la PR #181, le run GitHub Actions #2214 s'est terminé avec succès : tests, lint, TypeScript et build statique réussis ; les jobs de déploiement et de publication de routage ont été ignorés. Cela ne signifie pas que la refonte globale est terminée.
+- La PR #181 reste ouverte, en brouillon et non fusionnée.
+- La PR #183 reste une PR d'outillage distincte. Aucun merge, aucun déploiement, aucune modification de `main` ou de la production.
+- Les cinq pages SEO protégées, leurs textes et signaux SEO, les routes, les données et les intégrations n'ont pas été modifiés pendant cette session.
+
+### État exact / prochaine action
+- Dernière tâche terminée : capture et inspection réelle des écrans publics FR mobile/desktop, BTTS du jour, hub promo et VIP ; artefact Playwright récupéré et ouvert.
+- Première page à traiter après validation de cette baseline : `/codes-promo`, car c'est l'exemple le plus manifeste de hiérarchie éditoriale de type blog. Garder le contenu factuel et les codes exacts, faire apparaître les cartes partenaires et les actions utiles plus tôt, et préserver les signaux SEO.
+- Avant cette modification : obtenir une capture par défilement de l'accueil pour confirmer la zone vide ; capturer les pages promo de la branche de refonte après modification dans un environnement local/CI, sans dépendre de Vercel.
+- Routes réellement inspectées : accueil FR (390×844, 1440×900, pleine page mobile/desktop), BTTS aujourd'hui mobile, hub promo mobile, VIP mobile. EN/AR sont dans l'artefact ; `/ar` est en 404 et les captures EN restent à inspecter.
+- Tests : le run #2214 est vert sur le SHA indiqué ; le run Playwright #6 est vert et a remis 24 PNG. Aucun test de code applicatif n'a été exécuté dans cette session.
+- Autorisation merge/deploy : non. Production intacte.
