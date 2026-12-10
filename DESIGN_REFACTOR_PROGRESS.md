@@ -689,3 +689,40 @@ Toute nouvelle session doit actualiser cet état après la lecture initiale, pui
 - Run #1 : `48558405040`, actuellement en cours au moment de cette mise à jour.
 - Ce workflow exécute le build statique de la branche, sert `out/` localement dans le runner GitHub Actions et capture `/`, `/codes-promo`, `/btts/predictions/today` et `/vip` en mobile 390×844 et desktop 1440×900.
 - Aucun preview Vercel, aucun déploiement LWS et aucune modification de production. Les captures de la branche ne sont pas encore disponibles ; ne pas les présenter comme inspectées tant que l'artefact n'a pas été récupéré et ouvert.
+
+
+---
+
+## 16. Session du 10 décembre 2026 — extension de l'audit visuel à toutes les pages exportées
+
+### Demande et décision
+- Le propriétaire a demandé explicitement que les captures ne se limitent plus à quelques pages, mais couvrent l'intégralité du site pour juger la direction artistique, les cartes, les pages VIP et la cohérence globale.
+- La volumétrie de référence documentée dans §1 est de 931 fichiers HTML générés : 864 pages de matchs (288 matchs × FR/EN/AR) et 67 pages éditoriales/localisées.
+- Décision : capturer toutes les routes HTML produites par le build de la branche, et non une sélection manuelle de routes ni le seul sitemap.
+
+### Implémentation sur la branche de refonte
+- Script ajouté : `scripts/visual-audit-all-pages.mjs`.
+- Workflow étendu : `.github/workflows/visual-preview.yml`.
+- Commits successifs : `a3e9fd16e09a7a1675fc83ec632f0f1d189b5da5`, `663510c9ec24f51284ee0ebef3fae20db1380b80`, `8652ae73652a56c9f04c7c6580f8737fc29ab06f`, puis `bb7b6a6b144397f1317ee3148def8a4dcbb9bd35`.
+- Le workflow reconstruit la branche, sert le dossier statique `out/` dans le runner GitHub Actions et parcourt récursivement tous les fichiers HTML.
+- Pour chaque route : capture pleine page en mobile 390×844 et desktop 1440×900 ; défilement préalable pour déclencher les contenus paresseux ; manifeste JSON avec route, statut HTTP, titre, H1, langue, direction, dimensions et erreurs JavaScript.
+- Planches de contact générées par lots de 20 routes, séparément mobile et desktop, pour permettre une inspection visuelle systématique de toutes les pages.
+- Les captures restent dans un artefact GitHub Actions de 14 jours ; aucun PNG n'est commité dans le dépôt.
+
+### Exécutions
+- Run #2 : `48559988110`, déclenché sur le commit `8652ae73652a56c9f04c7c6580f8737fc29ab06f`, en cours au moment de cette mise à jour.
+- Run #3 : `48560099376`, déclenché sur le commit `bb7b6a6b144397f1317ee3148def8a4dcbb9bd35`, en cours au moment de cette mise à jour ; cette version inclut les planches de contact.
+- Les captures exhaustives ne sont pas encore disponibles au moment de cette mise à jour. Ne pas annoncer 931 pages capturées ou inspectées tant que le workflow n'est pas terminé, que l'artefact n'est pas récupéré et que les planches/images ne sont pas ouvertes.
+- Une fois l'artefact disponible : contrôler le nombre réel de routes et de PNG, récupérer les planches de contact mobile/desktop, inspecter les planches et les captures pleine page des familles/routes qui révèlent des écarts, puis rédiger un audit visuel concret par famille de pages.
+
+### Sécurité
+- Tous les changements restent sur `refonte/promo-direction-artistique-2026-12-10`, PR #181 en brouillon.
+- Aucun merge, aucun push sur `main`, aucun déploiement et aucune modification de production.
+- Aucun changement volontaire de contenu, données, URL ou signaux SEO dans cette extension d'outillage.
+
+### État exact / reprise
+- Dernière tâche terminée : script et workflow d'audit exhaustif ajoutés ; les runs #2 et #3 ont démarré.
+- Tâche exacte à reprendre : suivre le run #3 `48560099376`, corriger toute erreur d'exécution, récupérer l'artefact exhaustif, vérifier sa couverture et examiner les planches de contact et captures.
+- Couverture visuelle exhaustive : en attente ; aucune page supplémentaire ne doit être déclarée inspectée avant examen des images.
+- Tests applicatifs : non exécutés dans cette extension ; le build statique est une étape du workflow visuel.
+- Autorisation merge/deploy : non.
