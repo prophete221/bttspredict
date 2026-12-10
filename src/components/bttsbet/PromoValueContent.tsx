@@ -26,6 +26,7 @@ const COPY = {
     results: 'Résultats vérifiés',
     history: 'Historique',
     method: 'Méthodologie',
+    hub: 'Tous les codes promo',
   },
   en: {
     title: 'Check before signing up or depositing',
@@ -40,6 +41,7 @@ const COPY = {
     results: 'Verified results',
     history: 'History',
     method: 'Methodology',
+    hub: 'All promo codes',
   },
   ar: {
     title: 'تحقق قبل التسجيل أو الإيداع',
@@ -54,6 +56,7 @@ const COPY = {
     results: 'النتائج الموثّقة',
     history: 'السجل',
     method: 'المنهجية',
+    hub: 'جميع الرموز الترويجية',
   },
 } as const
 
@@ -62,10 +65,11 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
   const info = INFO[bookmaker]
   const prefix = lang === 'fr' ? '' : `/${lang}`
   const publicPrefix = lang === 'ar' ? '/en' : prefix
+  const hubHref = lang === 'fr' ? '/codes-promo' : '/en/promo-codes'
   return (
     <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={`promo-status-${bookmaker}-${lang}`}
       data-promo-value={`${bookmaker}-${lang}`}
-      className="mx-auto my-5 w-full max-w-5xl px-4 sm:px-6">
+      className="mx-auto my-5 w-full min-w-0 max-w-4xl overflow-x-clip px-4 sm:px-6">
       <div className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-6">
         <h2 id={`promo-status-${bookmaker}-${lang}`} className="text-lg font-bold text-[var(--at-text-1)] sm:text-xl">{copy.title}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--at-text-2)]">{copy.intro}</p>
@@ -89,6 +93,7 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
             <a href={`${publicPrefix}/resultats-verifies`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.results}</a>
             <a href={`${publicPrefix}/historique`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.history}</a>
             <a href={`${publicPrefix}/methodologie`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.method}</a>
+            {lang !== 'ar' && <a href={hubHref} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.hub}</a>}
           </nav>
         </div>
       </div>
