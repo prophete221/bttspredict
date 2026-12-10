@@ -744,7 +744,6 @@
 .promoRedesign :global(.bp-promo__hero > *),
 .starRedesign :global(main),
 .starRedesign :global(main > *),
-.starRedesign :global(main [data-promo-guide]),
 .starRedesign :global(main [data-promo-value]) {
   min-width: 0;
   max-width: 100%;
