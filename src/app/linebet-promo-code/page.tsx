@@ -20,7 +20,7 @@ const SITE_URL = 'https://bttspredict.com'
 
 export const metadata: Metadata = {
   title: 'Linebet promo code VISION221 | BTTSPredict',
-  description: 'Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Where to enter the code, how to verify it and what to check before depositing. 18+.',
+  description: 'Linebet partner code VISION221: check acceptance and the terms shown for your country and account. 18+.',
   robots: { index: false, follow: true },
   alternates: {
     // Canonical vers la page principale — conformément à l'intention
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Linebet Promo Code VISION221 | BTTSPredict',
-    description: 'Linebet promo code VISION221: advertised 300% deposit bonus, cashback and weekly bonuses. Verify availability and terms for your country and account before depositing. 18+.',
+    description: 'Linebet partner code VISION221: check acceptance and the terms shown for your country and account before depositing. 18+.',
     url: `${SITE_URL}${TARGET}`,
     type: 'website',
   },
@@ -57,7 +57,7 @@ export default function LinebetPromoCodePage() {
           Linebet Promo Code VISION221
         </h1>
         <p style={{ fontSize: '0.875rem', marginBottom: '1.5rem', color: '#9DABBB', lineHeight: 1.6 }}>
-          The code <strong style={{ color: '#8fb5ff' }}>VISION221</strong> is presented as international in the countries where Linebet accepts it. Check its availability and the terms of your account before any deposit.
+          BTTSPredict displays <strong style={{ color: '#8fb5ff' }}>VISION221</strong> as a Linebet partner code. Its acceptance and any associated offer have not been independently confirmed. Check availability and terms for your country and account before depositing.
         </p>
         <a
           href={TARGET}
