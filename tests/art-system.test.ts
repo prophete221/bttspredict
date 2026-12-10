@@ -91,6 +91,9 @@ describe('art-2026 — cartes de pronostics V2 (§5)', () => {
     expect(cardV2).toContain('pcv2__focus')
     expect(cardV2).toContain('pcv2__more')
     expect(cardV2).toContain('<details className="pcv2__details">')
+    expect(cardV2).toContain('pcv2__odds-strip')
+    expect(cardV2.indexOf('pcv2__odds-strip')).toBeLessThan(cardV2.indexOf('<details className="pcv2__details">'))
+    expect(art).toContain('.pcv2__odds-strip')
   })
 
   it('never invents data: missing probability renders an explicit neutral state', () => {

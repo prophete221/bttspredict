@@ -149,7 +149,7 @@ export default function PredictionCardV2({
   const heroPct = clampPct(heroPick?.proba)
   const otherPct = clampPct(otherPick?.proba)
   const hasOdds = !!(odds && (odds.home != null || odds.draw != null || odds.away != null || odds.over25 != null))
-  const hasDetails = !!(analysis || keyFact || formSummary || detailsExtra || hasOdds)
+  const hasDetails = !!(analysis || keyFact || formSummary || detailsExtra)
 
   const marketDay = lang === 'en' ? 'Today' : lang === 'ar' ? 'اليوم' : 'Aujourd’hui'
   const marketTomorrow = lang === 'en' ? 'Tomorrow' : lang === 'ar' ? 'غداً' : 'Demain'
@@ -324,6 +324,17 @@ export default function PredictionCardV2({
           ))}
         </div>
       )}
+      {/* Verified market odds are visible in the card, only when a source publishes them. */}
+      {hasOdds && odds && (
+        <div className="pcv2__odds-strip" aria-label={L.odds} dir="ltr">
+          <span className="pcv2__odds-title">{L.odds}</span>
+          {odds.home != null && <span className="pcv2__odds-value"><small>1</small><b>{odds.home}</b></span>}
+          {odds.draw != null && <span className="pcv2__odds-value"><small>N</small><b>{odds.draw}</b></span>}
+          {odds.away != null && <span className="pcv2__odds-value"><small>2</small><b>{odds.away}</b></span>}
+          {odds.over25 != null && <span className="pcv2__odds-value pcv2__odds-value--over"><small>O2.5</small><b>{odds.over25}</b></span>}
+          {(odds.provider || sourceLabel) && <span className="pcv2__odds-source">{odds.provider || sourceLabel}</span>}
+        </div>
+      )}
       {showVipTeaser && <div className="pcv2__vip-slot"><VipMarketTeaser locale={lang} /></div>}
 
       {/* ── Détails maîtrisés : analyse, forme, cotes réelles ── */}
@@ -340,16 +351,7 @@ export default function PredictionCardV2({
             {formSummary && <p>{formSummary}</p>}
             {analysis && <p>{analysis}</p>}
             {detailsExtra}
-            {hasOdds && odds && (
-              <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))', gap: 6 }}>
-                <span>{L.odds}:</span>
-                {odds.home != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>1 </i><b>{odds.home}</b></span>}
-                {odds.draw != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>N </i><b>{odds.draw}</b></span>}
-                {odds.away != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>2 </i><b>{odds.away}</b></span>}
-                {odds.over25 != null && <span><i style={{ color: 'var(--at-text-3)', fontStyle: 'normal' }}>O2.5 </i><b>{odds.over25}</b></span>}
-              </div>
-            )}
-            {!hasOdds && !analysis && !keyFact && !formSummary && !detailsExtra && <p>{L.noOdds}</p>}
+
           </div>
         </details>
       )}

@@ -1570,3 +1570,24 @@ summary:focus-visible {
   --warn: var(--at-pending);
   --warning: var(--at-pending);
 }
+
+/* Verified market odds: visible, compact, and separate from prediction picks. */
+.pcv2__odds-strip {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 9px 10px; border: 1px solid var(--at-line); border-radius: 10px;
+  background: var(--at-inset); color: var(--at-text-2); font-variant-numeric: tabular-nums;
+}
+.pcv2__odds-title { margin-inline-end: 3px; color: var(--at-text-3); font-size: 10px; font-weight: 700; }
+.pcv2__odds-value {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 8px;
+  border: 1px solid var(--at-line); border-radius: 7px; background: var(--at-surface-1); color: var(--at-text-1); font-size: 12px;
+}
+.pcv2__odds-value small { color: var(--at-text-3); font-size: 10px; }
+.pcv2__odds-value--over { border-color: var(--at-lav-line); }
+.pcv2__odds-value--over small { color: var(--at-lav-bright); }
+.pcv2__odds-source { margin-inline-start: auto; color: var(--at-text-3); font-size: 9px; }
+@media (max-width: 420px) {
+  .pcv2__odds-strip { gap: 5px; padding: 8px; }
+  .pcv2__odds-value { padding-inline: 6px; }
+  .pcv2__odds-source { flex-basis: 100%; margin-inline-start: 0; }
+}
