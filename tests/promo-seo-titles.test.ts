@@ -65,6 +65,14 @@ describe('Promo page integrity', () => {
     expect(source).not.toMatch(/100\s*free spins|100\s*لفة مجانية|no wagering requirements|sans condition de mise|بدون شروط مراهنة|first deposit|premier dépôt|dépôt de 1\s*€/i)
   })
 
+  it('does not state that 1xBet or Melbet codes are accepted in every country served', () => {
+    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
+    expect(localized).not.toMatch(/it applies in the countries served by 1xBet|s'applique dans les pays desservis par 1xBet|يُطبق في البلدان التي تخدمها 1xBet/i)
+    expect(localized).not.toMatch(/it applies in the countries served by Melbet|s'applique dans les pays desservis par Melbet|يُطبق في البلدان التي تخدمها Melbet/i)
+    expect(localized).toMatch(/Acceptance is not guaranteed in every country or account/)
+    expect(localized).toMatch(/Son acceptation et l’éligibilité dépendent du pays et du compte/)
+  })
+
   it('uses the international Linebet route and does not restrict the code to Senegal', () => {
     const page = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/page.tsx'), 'utf8')
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/LinebetClient.tsx'), 'utf8')
