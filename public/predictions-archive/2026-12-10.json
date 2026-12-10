@@ -4176,7 +4176,8 @@
       "bttsProb": 0.5,
       "prediction": "Oui",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "afcbourn-vs-viktoria-2026-12-10",
@@ -4555,7 +4556,8 @@
       "over25Prob": 0.78,
       "prediction": "Oui",
       "proba": 0.78,
-      "confidence": 78
+      "confidence": 78,
+      "status": "PENDING"
     },
     {
       "id": "benfica-vs-oficrete-2026-12-10",
@@ -4943,7 +4945,8 @@
       "bttsProb": 0.5,
       "prediction": "Oui",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "benfica-vs-oficrete-2026-12-10",
@@ -5331,7 +5334,8 @@
       "over25Prob": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "lechpozn-vs-ferencva-2026-12-10",
@@ -5719,7 +5723,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "lechpozn-vs-ferencva-2026-12-10",
@@ -6107,7 +6112,8 @@
       "over25Prob": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "levskiso-vs-lillestr-2026-12-10",
@@ -6457,7 +6463,8 @@
       "bttsProb": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "levskiso-vs-lillestr-2026-12-10",
@@ -6807,7 +6814,8 @@
       "over25Prob": 0.7,
       "prediction": "Non",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "lyon-vs-unionstg-2026-12-10",
@@ -7704,8 +7712,24 @@
               "selection": "Over",
               "line": 0.5,
               "probability": 0.6,
-              "confidence": "medium",
+              "confidence": "low",
               "reason": "RB Salzburg a marqué 5 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "La moyenne de buts de RB Salzburg est de 1 par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aucun indice récent ne montre un volume de 3 buts ou plus pour l'équipe seule.",
               "sample_size": 5
             }
           },
@@ -7713,17 +7737,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.7,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Sparta Prague a inscrit 8 buts en 5 rencontres.",
+              "reason": "Sparta Prague a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.5,
+              "probability": 0.55,
               "confidence": "low",
-              "reason": "La moyenne extérieure de Sparta Prague est de 2 buts.",
+              "reason": "Moyenne extérieure de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire 3 buts ou plus reste rare pour Sparta Prague.",
               "sample_size": 5
             }
           }
@@ -7733,34 +7765,26 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 5.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de corners de RB Salzburg est de 5.33 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Sparta Prague a une moyenne de 2.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.55,
             "confidence": "low",
-            "reason": "La somme des moyennes de corners est proche de 8.",
+            "reason": "La moyenne de corners de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de cartons de RB Salzburg est de 2 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -7768,15 +7792,7 @@
             "line": 2.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Sparta Prague a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "reason": "La moyenne de cartons de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -7788,9 +7804,9 @@
             "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.45,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           },
           {
             "name": "Jonatan Brunes",
@@ -7801,25 +7817,25 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.48,
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 2.",
+          "reason": "Basé sur les moyennes de buts observées (1 pour domicile, 2 pour extérieur ajusté à la baisse).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux BTTS observé de RB Salzburg est de 0.2 sur 5 matchs.",
-      "ai_analysis": "L'analyse des derniers matchs montre une tendance faible pour le BTTS du côté de RB Salzburg, malgré un taux plus élevé pour Sparta Prague. La statistique empirique globale s'établit à 0.5, ce qui offre peu de certitude. Par conséquent, la prudence est de mise pour ce marché.",
-      "ai_analysis_en": "Analysis of recent matches shows a low BTTS tendency for RB Salzburg, despite a higher rate for Sparta Prague. The overall empirical BTTS rate is 0.5, providing little certainty. Therefore, caution is advised for this market.",
-      "ai_form_summary": "RB Salzburg présente 2 victoires, 1 nul et 2 défaites avec 5 buts marqués et 8 encaissés. Sparta Prague enregistre 1 victoire, 1 nul et 3 défaites avec 8 buts marqués et 10 encaissés.",
-      "ai_form_summary_en": "RB Salzburg has 2 wins, 1 draw and 2 losses with 5 goals scored and 8 conceded. Sparta Prague records 1 win, 1 draw and 3 losses with 8 goals scored and 10 conceded.",
+      "ai_key_fact": "Le taux BTTS empirique global pour ce match est de 0.5.",
+      "ai_analysis": "RB Salzburg présente une tendance aux matchs fermés avec un taux BTTS de 0.2 sur son échantillon de 5 rencontres. En face, Sparta Prague montre de meilleures dispositions offensives mais encaisse également beaucoup. La confrontation des styles reste incertaine, limitant la visibilité sur un score partagé.",
+      "ai_analysis_en": "RB Salzburg shows a low BTTS rate of 0.2 over 5 matches. Sparta Prague displays a higher rate of 0.8, creating a clash of tendencies between a cautious home side and a more open away team.",
+      "ai_form_summary": "RB Salzburg : 2W-1D-2L, 5 buts pour, 8 buts contre. Sparta Prague : 1W-1D-3L, 8 buts pour, 10 buts contre.",
+      "ai_form_summary_en": "RB Salzburg: 2W-1D-2L, 5 GF, 8 GA. Sparta Prague: 1W-1D-3L, 8 GF, 10 GA.",
       "ai_reasons": [
-        "Le taux BTTS observé de RB Salzburg à domicile est de 0.2.",
-        "La moyenne empirique BTTS du match est de 0.5."
+        "Le taux BTTS observé de RB Salzburg à domicile est de 0.2 sur 5 matchs.",
+        "RB Salzburg a enregistré plusieurs matchs sans marquer récemment."
       ],
       "ai_risks": [
         "Sparta Prague affiche un taux BTTS de 0.8 sur ses derniers matchs."
@@ -7843,7 +7859,8 @@
       "bttsProb": 0.5,
       "prediction": "Non",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "rbsalzbu-vs-spartapr-2026-12-10",
@@ -8067,8 +8084,24 @@
               "selection": "Over",
               "line": 0.5,
               "probability": 0.6,
-              "confidence": "medium",
+              "confidence": "low",
               "reason": "RB Salzburg a marqué 5 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "La moyenne de buts de RB Salzburg est de 1 par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aucun indice récent ne montre un volume de 3 buts ou plus pour l'équipe seule.",
               "sample_size": 5
             }
           },
@@ -8076,17 +8109,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.7,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Sparta Prague a inscrit 8 buts en 5 rencontres.",
+              "reason": "Sparta Prague a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.5,
+              "probability": 0.55,
               "confidence": "low",
-              "reason": "La moyenne extérieure de Sparta Prague est de 2 buts.",
+              "reason": "Moyenne extérieure de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire 3 buts ou plus reste rare pour Sparta Prague.",
               "sample_size": 5
             }
           }
@@ -8096,34 +8137,26 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 5.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de corners de RB Salzburg est de 5.33 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Sparta Prague a une moyenne de 2.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.55,
             "confidence": "low",
-            "reason": "La somme des moyennes de corners est proche de 8.",
+            "reason": "La moyenne de corners de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de cartons de RB Salzburg est de 2 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -8131,15 +8164,7 @@
             "line": 2.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Sparta Prague a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "reason": "La moyenne de cartons de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -8151,9 +8176,9 @@
             "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.45,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           },
           {
             "name": "Jonatan Brunes",
@@ -8164,25 +8189,25 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.48,
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 2.",
+          "reason": "Basé sur les moyennes de buts observées (1 pour domicile, 2 pour extérieur ajusté à la baisse).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique global est de 0.5.",
-      "ai_analysis": "Aucune tendance nette ne se dégage pour l'option Over 2.5 au vu des statistiques observées. Les deux équipes affichent des moyennes de buts relativement modérées dans leurs échantillons respectifs. Le marché reste donc très incertain.",
-      "ai_analysis_en": "No clear trend emerges for the Over 2.5 option given the observed statistics. Both teams display relatively moderate goal averages in their respective samples. The market thus remains very uncertain.",
-      "ai_form_summary": "RB Salzburg affiche un taux Over 2.5 de 0.4 tandis que Sparta Prague est à 0.6.",
-      "ai_form_summary_en": "RB Salzburg shows an Over 2.5 rate of 0.4 while Sparta Prague is at 0.6.",
+      "ai_key_fact": "La moyenne de buts observée est de 1 pour RB Salzburg et de 2 pour Sparta Prague.",
+      "ai_analysis": "L'analyse des derniers scores de RB Salzburg indique des rencontres souvent sous la barre des 2.5 buts. Bien que Sparta Prague ait connu des matchs plus ouverts, la moyenne offensive globale de l'équipe à domicile reste mesurée à 1 but par match sur l'échantillon.",
+      "ai_analysis_en": "RB Salzburg's recent matches point towards lower scoring affairs with an over 2.5 rate of 0.4. Sparta Prague's matches are more volatile, but overall metrics remain balanced.",
+      "ai_form_summary": "RB Salzburg a une moyenne de 1 but marqué par match. Sparta Prague a une moyenne de 2 buts marqués par match.",
+      "ai_form_summary_en": "RB Salzburg averages 1 goal per match. Sparta Prague averages 2 goals per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique du match est de 0.5.",
-        "RB Salzburg a un taux Over 2.5 de 0.4."
+        "Le taux Over 2.5 de RB Salzburg est de 0.4 sur 5 matchs.",
+        "Le taux empirique global de la rencontre pour les plus de 2.5 buts est de 0.5."
       ],
       "ai_risks": [
         "Sparta Prague affiche un taux Over 2.5 de 0.6."
@@ -8206,7 +8231,8 @@
       "over25Prob": 0.5,
       "prediction": "Non",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "realsoci-vs-torreens-2026-12-10",
@@ -8370,14 +8396,15 @@
       "statsOnly": true,
       "ai_abstain": false,
       "ai_market": "BTTS",
-      "ai_key_fact": "Le taux BTTS empirique global est de 0.9.",
-      "ai_analysis": "L'analyse des statistiques montre un taux de BTTS exceptionnellement haut de 0.9 pour cette confrontation. Real Sociedad et Torreense présentent toutes deux des indicateurs offensifs et défensifs propices aux buts des deux côtés. C'est l'un des marchés les plus solides de cette sélection.",
-      "ai_analysis_en": "Statistical analysis shows an exceptionally high BTTS rate of 0.9 for this matchup. Both Real Sociedad and Torreense display offensive and defensive indicators favorable to goals from both sides. This is one of the strongest markets in this selection.",
-      "ai_form_summary": "Real Sociedad compte 1 victoire, 2 nuls et 2 défaites avec 10 buts marqués et 6 encaissés. Torreense affiche 2 victoires et 3 défaites avec 8 buts marqués et 11 encaissés.",
-      "ai_form_summary_en": "Real Sociedad has 1 win, 2 draws and 2 losses with 10 goals scored and 6 conceded. Torreense records 2 wins and 3 losses with 8 goals scored and 11 conceded.",
+      "ai_key_fact": "Le taux BTTS combiné des deux équipes dépasse les 80% sur les derniers échantillons.",
+      "ai_analysis": "Real Sociedad et Torreense affichent tous deux de très fortes statistiques de buts des deux côtés. Avec un taux de BTTS atteignant 80% à 100% sur leurs 5 derniers matchs respectifs, les conditions statistiques sont réunies pour voir les deux formations marquer.",
+      "ai_analysis_en": "Both Real Sociedad and Torreense display extremely high BTTS metrics, ranging from 0.8 to 1.0 over their recent fixtures, strongly pointing towards goals from both sides.",
+      "ai_form_summary": "Real Sociedad : 1W-2D-2L, 10 buts pour, 6 buts contre. Torreense : 2W-0D-3L, 8 buts pour, 11 buts contre.",
+      "ai_form_summary_en": "Real Sociedad: 1W-2D-2L, 10 GF, 6 GA. Torreense: 2W-0D-3L, 8 GF, 11 GA.",
       "ai_reasons": [
-        "Le taux BTTS empirique est de 0.9.",
-        "Real Sociedad a un taux BTTS de 0.8."
+        "Le taux BTTS observé de Real Sociedad est de 0.8 sur 5 matchs.",
+        "Le taux BTTS observé de Torreense est de 1.0 sur ses 5 derniers matchs.",
+        "Le taux empirique global de BTTS est de 0.9."
       ],
       "ai_risks": [
         "Real Sociedad à domicile possède une moyenne de buts marqués plus faible (1 but/match).",
@@ -8411,15 +8438,23 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "Real Sociedad a inscrit 10 buts en 5 matchs.",
+              "reason": "Real Sociedad a marqué 10 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
               "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 2 buts marqués par match pour Real Sociedad.",
+              "reason": "Inscrire 3 buts ou plus reste moins fréquent malgré la bonne forme.",
               "sample_size": 5
             }
           },
@@ -8429,7 +8464,7 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Torreense a marqué 8 buts en 5 rencontres.",
+              "reason": "Torreense a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
@@ -8437,7 +8472,15 @@
               "line": 1.5,
               "probability": 0.55,
               "confidence": "medium",
-              "reason": "Moyenne extérieure de 1.5 buts pour Torreense.",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts en individuel est rare.",
               "sample_size": 5
             }
           }
@@ -8446,25 +8489,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 5.33 corners sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 5.33 corners pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 9.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 3.67 corners pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -8472,25 +8507,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 3 cartons sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées atteignent 6 cartons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -8513,16 +8540,16 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.52,
+          "probability": 0.5,
           "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "reason": "Cohérent avec le taux élevé d'Over 2.5 et les moyennes de buts respectives.",
           "sample_size": 5
         }
       },
@@ -8691,14 +8718,15 @@
       "statsOnly": true,
       "ai_abstain": false,
       "ai_market": "OVER_25",
-      "ai_key_fact": "Le taux Over 2.5 empirique global atteint 0.8.",
-      "ai_analysis": "Les données indiquent clairement une propension aux matchs ouverts, avec un taux Over 2.5 de 0.8. Torreense a atteint ce seuil dans l'intégralité de ses 5 derniers matchs. Les moyennes de buts observées appuient fortement cette option.",
-      "ai_analysis_en": "The data clearly indicates a propensity for open matches, with an Over 2.5 rate of 0.8. Torreense reached this threshold in all of its last 5 matches. The observed goal averages strongly support this option.",
-      "ai_form_summary": "Real Sociedad a un taux Over 2.5 de 0.6 et Torreense de 1.0.",
-      "ai_form_summary_en": "Real Sociedad has an Over 2.5 rate of 0.6 and Torreense of 1.0.",
+      "ai_key_fact": "Torreense a atteint le seuil des 2.5 buts dans 100% de ses 5 derniers matchs.",
+      "ai_analysis": "L'historique récent de Torreense se solde systématiquement par des rencontres riches en buts, tandis que Real Sociedad présente également un bon volume offensif (10 buts inscrits en 5 matchs). Le total cumulé favorise nettement le marché des plus de 2.5 buts.",
+      "ai_analysis_en": "Torreense has hit over 2.5 in all of their last 5 matches, and Real Sociedad brings solid offensive output, supporting a high probability for more than 2.5 goals.",
+      "ai_form_summary": "Real Sociedad a une moyenne de 1 but marqué et Torreense de 1.5 but marqué par match.",
+      "ai_form_summary_en": "Real Sociedad averages 1 goal per match and Torreense averages 1.5 goals per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique est de 0.8.",
-        "Torreense a un taux Over 2.5 de 1.0."
+        "Le taux Over 2.5 de Real Sociedad est de 0.6 sur 5 matchs.",
+        "Le taux Over 2.5 de Torreense est de 1.0 sur ses 5 derniers matchs.",
+        "Le taux empirique global d'Over 2.5 est de 0.8."
       ],
       "ai_risks": [
         "Moyenne de buts de la Real Sociedad limitée à 1 par match"
@@ -8731,15 +8759,23 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "Real Sociedad a inscrit 10 buts en 5 matchs.",
+              "reason": "Real Sociedad a marqué 10 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
               "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 2 buts marqués par match pour Real Sociedad.",
+              "reason": "Inscrire 3 buts ou plus reste moins fréquent malgré la bonne forme.",
               "sample_size": 5
             }
           },
@@ -8749,7 +8785,7 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Torreense a marqué 8 buts en 5 rencontres.",
+              "reason": "Torreense a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
@@ -8757,7 +8793,15 @@
               "line": 1.5,
               "probability": 0.55,
               "confidence": "medium",
-              "reason": "Moyenne extérieure de 1.5 buts pour Torreense.",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts en individuel est rare.",
               "sample_size": 5
             }
           }
@@ -8766,25 +8810,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 5.33 corners sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 5.33 corners pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 9.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 3.67 corners pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -8792,25 +8828,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 3 cartons sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées atteignent 6 cartons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -8833,16 +8861,16 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.52,
+          "probability": 0.5,
           "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "reason": "Cohérent avec le taux élevé d'Over 2.5 et les moyennes de buts respectives.",
           "sample_size": 5
         }
       },
@@ -9056,9 +9084,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
               "reason": "Kairat Almaty a marqué 4 buts en 4 matchs.",
+              "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 1 but par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Volume de buts insuffisant pour atteindre 3 buts par l'équipe seule.",
               "sample_size": 4
             }
           },
@@ -9070,6 +9114,22 @@
               "confidence": "medium",
               "reason": "Universitatea Craiova a inscrit 6 buts en 4 matchs.",
               "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Rare d'inscrire 3 buts dans cette configuration.",
+              "sample_size": 4
             }
           }
         },
@@ -9078,8 +9138,8 @@
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 3.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 3.33 corners pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -9087,41 +9147,25 @@
             "line": 3.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Universitatea Craiova a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Under",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners est faible.",
+            "reason": "Moyenne de 3.67 corners pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 2.67 cartons sur 3 échantillons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Universitatea Craiova a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 5 cartons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -9133,9 +9177,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           },
           {
             "name": "Alexandru Cicaldau",
@@ -9145,26 +9189,26 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Basé sur les moyennes de 1 et 1.5 buts et la tendance vers un match fermé.",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux BTTS empirique est de 0.625 sur 4 matchs.",
-      "ai_analysis": "L'examen des données montre un taux BTTS de 0.625, soutenu par la propension de Kairat Almaty à concéder et marquer (0.75). Bien que Universitatea Craiova soit à l'équilibre, les indicateurs globaux penchent favorablement vers une rencontre où les deux formations trouveront le chemin des filets.",
-      "ai_analysis_en": "Data review shows a BTTS rate of 0.625, supported by Kairat Almaty's tendency to concede and score (0.75). Although Universitatea Craiova is balanced, the overall indicators lean favorably toward a match where both teams will find the back of the net.",
-      "ai_form_summary": "Kairat Almaty compte 1 victoire, 2 nuls et 1 défaite avec 4 buts marqués et 7 encaissés. Universitatea Craiova enregistre 2 victoires, 1 nul et 1 défaite avec 6 buts marqués et 6 encaissés.",
-      "ai_form_summary_en": "Kairat Almaty has 1 win, 2 draws and 1 loss with 4 goals scored and 7 conceded. Universitatea Craiova records 2 wins, 1 draw and 1 loss with 6 goals scored and 6 conceded.",
+      "ai_key_fact": "Kairat Almaty encaisse régulièrement mais trouve aussi le chemin des filets.",
+      "ai_analysis": "Avec un taux de BTTS de 75% pour Kairat Almaty sur son échantillon, l'équipe à domicile favorise les rencontres où les deux camps marquent. Universitatea Craiova présente un profil plus équilibré mais offre des garanties suffisantes pour valider un choix positif.",
+      "ai_analysis_en": "Kairat Almaty's 0.75 BTTS rate indicates a strong tendency for both teams to score. Universitatea Craiova provides a balanced 0.5 rate, making 'Yes' a solid statistical option.",
+      "ai_form_summary": "Kairat Almaty : 1W-2D-1L, 4 buts pour, 7 buts contre. Universitatea Craiova : 2W-1D-1L, 6 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "Kairat Almaty: 1W-2D-1L, 4 GF, 7 GA. Universitatea Craiova: 2W-1D-1L, 6 GF, 6 GA.",
       "ai_reasons": [
-        "Le taux BTTS empirique est de 0.625.",
-        "Kairat Almaty affiche un taux BTTS de 0.75."
+        "Le taux BTTS de Kairat Almaty est de 0.75 sur 4 matchs.",
+        "Le taux empirique global de BTTS est de 0.625."
       ],
       "ai_risks": [
         "Universitatea Craiova a un taux BTTS de 0.5."
@@ -9188,7 +9232,8 @@
       "bttsProb": 0.63,
       "prediction": "Oui",
       "proba": 0.63,
-      "confidence": 63
+      "confidence": 63,
+      "status": "PENDING"
     },
     {
       "id": "kairatal-vs-universi-2026-12-10",
@@ -9397,9 +9442,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
               "reason": "Kairat Almaty a marqué 4 buts en 4 matchs.",
+              "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 1 but par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Volume de buts insuffisant pour atteindre 3 buts par l'équipe seule.",
               "sample_size": 4
             }
           },
@@ -9411,6 +9472,22 @@
               "confidence": "medium",
               "reason": "Universitatea Craiova a inscrit 6 buts en 4 matchs.",
               "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Rare d'inscrire 3 buts dans cette configuration.",
+              "sample_size": 4
             }
           }
         },
@@ -9419,8 +9496,8 @@
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 3.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 3.33 corners pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -9428,41 +9505,25 @@
             "line": 3.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Universitatea Craiova a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Under",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners est faible.",
+            "reason": "Moyenne de 3.67 corners pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 2.67 cartons sur 3 échantillons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Universitatea Craiova a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 5 cartons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -9474,9 +9535,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           },
           {
             "name": "Alexandru Cicaldau",
@@ -9486,26 +9547,26 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Basé sur les moyennes de 1 et 1.5 buts et la tendance vers un match fermé.",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique global est de 0.375.",
-      "ai_analysis": "Les statistiques d'échantillon indiquent clairement une faiblesse sur le marché des buts, avec un taux Over 2.5 de seulement 0.375. Kairat Almaty se distingue particulièrement par des scores étriqués ou peu prolifiques (0.25 d'Over 2.5). Le choix Under 2.5 / No Over 2.5 est donc logiquement retenu.",
-      "ai_analysis_en": "Sample statistics clearly indicate a weakness in the goals market, with an Over 2.5 rate of only 0.375. Kairat Almaty is particularly noted for tight or low-scoring matches (0.25 Over 2.5 rate). The Under 2.5 / No Over 2.5 choice is therefore logically selected.",
-      "ai_form_summary": "Kairat Almaty a un taux Over 2.5 de 0.25 et Universitatea Craiova de 0.5.",
-      "ai_form_summary_en": "Kairat Almaty has an Over 2.5 rate of 0.25 and Universitatea Craiova of 0.5.",
+      "ai_key_fact": "Kairat Almaty affiche une faible proportion de matchs dépassant les 2 buts.",
+      "ai_analysis": "Les statistiques de Kairat Almaty montrent une forte propension à rester sous la barre des 2.5 buts (taux de 0.25). Même si Universitatea Craiova est plus prolifique, la tendance globale de l'échantillon penche vers un match à score restreint.",
+      "ai_analysis_en": "Kairat Almaty's low over 2.5 rate of 0.25 anchors the expectation towards a lower-scoring match, counterbalancing Craiova's balanced metrics.",
+      "ai_form_summary": "Kairat Almaty a une moyenne de 1 but marqué et Craiova de 1.5 but marqué par match.",
+      "ai_form_summary_en": "Kairat Almaty averages 1 goal per match and Craiova averages 1.5 goals per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique est de 0.375.",
-        "Kairat Almaty a un taux Over 2.5 de 0.25."
+        "Le taux Over 2.5 de Kairat Almaty est de 0.25 sur 4 matchs.",
+        "Le taux empirique global d'Over 2.5 est de 0.375."
       ],
       "ai_risks": [
         "Universitatea Craiova affiche un taux Over 2.5 de 0.5."
@@ -9529,7 +9590,8 @@
       "over25Prob": 0.625,
       "prediction": "Non",
       "proba": 0.625,
-      "confidence": 62
+      "confidence": 62,
+      "status": "PENDING"
     },
     {
       "id": "fckbenha-vs-fclugano-2026-12-10",
@@ -9740,7 +9802,7 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "F.C. København a inscrit 7 buts en 4 matchs.",
+              "reason": "F.C. København a marqué 7 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -9748,7 +9810,15 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Moyenne de 2.5 buts par match pour F.C. København.",
+              "reason": "Moyenne offensive élevée de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts par l'équipe seule reste moins fréquent.",
               "sample_size": 4
             }
           },
@@ -9758,7 +9828,7 @@
               "line": 0.5,
               "probability": 0.9,
               "confidence": "high",
-              "reason": "FC Lugano a marqué 11 buts en 4 matchs.",
+              "reason": "FC Lugano a inscrit 11 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -9766,7 +9836,15 @@
               "line": 1.5,
               "probability": 0.75,
               "confidence": "high",
-              "reason": "Moyenne extérieure de 2.5 buts pour FC Lugano.",
+              "reason": "Moyenne offensive extérieure de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Marquer 3 buts ou plus individuellement demeure un scénario tendu.",
               "sample_size": 4
             }
           }
@@ -9776,24 +9854,16 @@
             "selection": "Over",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 4.67 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 4.67 corners pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 3 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 7.5.",
+            "confidence": "low",
+            "reason": "Moyenne de 3 corners pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -9802,24 +9872,16 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 2 cartons pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 2.33 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.33 cartons pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -9831,9 +9893,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.65,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           },
           {
             "name": "Yanis Cimignani",
@@ -9842,27 +9904,27 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les fortes moyennes de buts de 2.5 pour chaque équipe.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Soutenu par les fortes moyennes de buts des deux équipes (2.5 chacune).",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux BTTS empirique est exactement de 0.5 sur 4 matchs.",
-      "ai_analysis": "Les données historiques des deux équipes affichent un taux de BTTS partagé à 50 %. Ni la dynamique offensive ni les statistiques défensives ne permettent de dégager un avantage clair pour ou contre ce marché. L'incertitude statistique conduit à une position modérée.",
-      "ai_analysis_en": "Historical data for both teams shows a split BTTS rate of 50%. Neither the offensive momentum nor the defensive statistics allow for a clear advantage for or against this market. Statistical uncertainty leads to a moderate position.",
-      "ai_form_summary": "F.C. København totalise 2 victoires, 1 nul et 1 défaite avec 7 buts marqués et 5 encaissés. FC Lugano compte 3 victoires et 1 défaite avec 11 buts marqués et 6 encaissés.",
-      "ai_form_summary_en": "F.C. København totals 2 wins, 1 draw and 1 loss with 7 goals scored and 5 conceded. FC Lugano records 3 wins and 1 loss with 11 goals scored and 6 conceded.",
+      "ai_key_fact": "Les deux équipes partagent un taux BTTS identique de 50% sur leurs échantillons récents.",
+      "ai_analysis": "F.C. København et FC Lugano affichent des statistiques parfaitement neutres en matière de BTTS, avec un taux de 0.5 pour chaque formation. L'absence de signal fort rend l'issue indécise sur ce marché.",
+      "ai_analysis_en": "Both teams share an identical 0.5 BTTS rate, presenting a balanced statistical profile that lacks a strong directional indicator.",
+      "ai_form_summary": "F.C. København : 2W-1D-1L, 7 buts pour, 5 buts contre. FC Lugano : 3W-0D-1L, 11 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "F.C. København: 2W-1D-1L, 7 GF, 5 GA. FC Lugano: 3W-0D-1L, 11 GF, 6 GA.",
       "ai_reasons": [
-        "Le taux BTTS empirique du match est de 0.5.",
-        "F.C. København a un taux BTTS de 0.5."
+        "Le taux BTTS de F.C. København est de 0.5 sur 4 matchs.",
+        "Le taux BTTS de FC Lugano est de 0.5 sur 4 matchs."
       ],
       "ai_risks": [
         "FC Lugano présente également un taux BTTS de 0.5."
@@ -9886,7 +9948,8 @@
       "bttsProb": 0.5,
       "prediction": "Oui",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "fckbenha-vs-fclugano-2026-12-10",
@@ -10097,7 +10160,7 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "F.C. København a inscrit 7 buts en 4 matchs.",
+              "reason": "F.C. København a marqué 7 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -10105,7 +10168,15 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Moyenne de 2.5 buts par match pour F.C. København.",
+              "reason": "Moyenne offensive élevée de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts par l'équipe seule reste moins fréquent.",
               "sample_size": 4
             }
           },
@@ -10115,7 +10186,7 @@
               "line": 0.5,
               "probability": 0.9,
               "confidence": "high",
-              "reason": "FC Lugano a marqué 11 buts en 4 matchs.",
+              "reason": "FC Lugano a inscrit 11 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -10123,7 +10194,15 @@
               "line": 1.5,
               "probability": 0.75,
               "confidence": "high",
-              "reason": "Moyenne extérieure de 2.5 buts pour FC Lugano.",
+              "reason": "Moyenne offensive extérieure de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Marquer 3 buts ou plus individuellement demeure un scénario tendu.",
               "sample_size": 4
             }
           }
@@ -10133,24 +10212,16 @@
             "selection": "Over",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 4.67 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 4.67 corners pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 3 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 7.5.",
+            "confidence": "low",
+            "reason": "Moyenne de 3 corners pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -10159,24 +10230,16 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 2 cartons pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 2.33 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.33 cartons pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -10188,9 +10251,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.65,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           },
           {
             "name": "Yanis Cimignani",
@@ -10199,27 +10262,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les fortes moyennes de buts de 2.5 pour chaque équipe.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Soutenu par les fortes moyennes de buts des deux équipes (2.5 chacune).",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique atteint 0.75 sur 4 matchs.",
-      "ai_analysis": "Le marché Over 2.5 est fortement appuyé par les données empiriques à 0.75. Les deux formations affichent d'excellentes moyennes de buts (2.5 de moyenne chacune). Les indicateurs offensifs convergent vers une confrontation riche en buts.",
-      "ai_analysis_en": "The Over 2.5 market is strongly supported by empirical data at 0.75. Both teams display excellent goal averages (2.5 average each). Offensive indicators converge towards a goal-rich matchup.",
-      "ai_form_summary": "F.C. København et FC Lugano affichent toutes deux un taux Over 2.5 de 0.75 dans leurs échantillons.",
-      "ai_form_summary_en": "Both F.C. København and FC Lugano show an Over 2.5 rate of 0.75 in their samples.",
+      "ai_key_fact": "Les deux équipes affichent une moyenne de 2.5 buts marqués par match dans leurs échantillons.",
+      "ai_analysis": "Les deux formations affichent de fortes moyennes offensives (2.5 buts par match) et un taux de 0.75 pour les matchs de plus de 2.5 buts. Les données convergent vers une rencontre ouverte et prolifique.",
+      "ai_analysis_en": "Both F.C. København and FC Lugano register a strong 0.75 over 2.5 rate and identical high scoring averages, heavily favoring the over market.",
+      "ai_form_summary": "F.C. København a une moyenne de 2.5 buts marqués et FC Lugano de 2.5 buts marqués par match.",
+      "ai_form_summary_en": "F.C. København averages 2.5 goals scored and FC Lugano averages 2.5 goals scored per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique est de 0.75.",
-        "F.C. København a un taux Over 2.5 de 0.75."
+        "Le taux Over 2.5 de F.C. København est de 0.75 sur 4 matchs.",
+        "Le taux Over 2.5 de FC Lugano est de 0.75 sur 4 matchs.",
+        "Le taux empirique global d'Over 2.5 est de 0.75."
       ],
       "ai_risks": [
         "Un score serré en fin de match pourrait bloquer l'évolution du score."
@@ -10243,7 +10307,1040 @@
       "over25Prob": 0.75,
       "prediction": "Oui",
       "proba": 0.75,
-      "confidence": 75
+      "confidence": 75,
+      "status": "PENDING"
+    },
+    {
+      "id": "anderlec-vs-tsghoffe-2026-12-10",
+      "match": "Anderlecht vs TSG Hoffenheim",
+      "home": "Anderlecht",
+      "away": "TSG Hoffenheim",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "17:45",
+      "matchSemantic": "anderlec-vs-tsghoffe-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+      "tier": "SILVER",
+      "reliabilityScore": 67,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 0.5,
+      "xgTotal": 2,
+      "formBTTS": 50,
+      "analysis": "Anderlecht : forme V-V-V-D-D (3V 0N 2D, 9 buts marqués / 4 encaissés sur 5) · TSG Hoffenheim : forme V-N-V-D-D (2V 1N 2D, 9 buts marqués / 7 encaissés sur 5). Classement : Anderlecht 11e (9 pts), TSG Hoffenheim 15e (7 pts). Moyennes de buts observées : 2. BTTS 50.0%; Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.8 / 2: 2.5. Couverture des données 67%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 0.5,
+        "xgTotal": 2
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.8,
+        "away": 2.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 4,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 5.33,
+        "cornersSample": 3,
+        "cardsForAvg": 3.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "369978",
+            "name": "Mihajlo Cvetkovic",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "319271",
+            "name": "Marten Winkler",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "287172",
+            "name": "Enric Llansana",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-V-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 8.67,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "139520",
+            "name": "Andrej Kramaric",
+            "goals": 4,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "292169",
+            "name": "Adam Hlozek",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "303792",
+            "name": "Tim Lemperle",
+            "goals": 2,
+            "matchesWithGoal": 2
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "OFI Crete",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "RB Salzburg",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Jagiellonia Bialystok",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Dinamo Zagreb",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "SK Sturm Graz",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Crystal Palace",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Besiktas",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "OFI Crete",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 9,
+        "played": 5,
+        "gf": 9,
+        "ga": 4
+      },
+      "standingsAway": {
+        "rank": 15,
+        "points": 7,
+        "played": 5,
+        "gf": 9,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Anderlecht a marqué 9 buts en 5 matchs (moyenne de 1.5 buts par match)",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Anderlecht a une moyenne de 5.33 corners sur son échantillon",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "TSG Hoffenheim affiche une moyenne élevée de 8.67 corners",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Les moyennes combinées de corners des deux équipes dépassent la ligne de 9.5",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 2.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Anderlecht a une moyenne de 3.67 cartons par match",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "TSG Hoffenheim a une moyenne de 2 cartons par match",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons des deux équipes est de 5.67",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Mihajlo Cvetkovic",
+            "team": "Anderlecht",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts dans 2 matchs récents"
+          },
+          {
+            "name": "Andrej Kramaric",
+            "team": "TSG Hoffenheim",
+            "goals_recent": 4,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A marqué 4 buts dans 2 matchs récents"
+          }
+        ],
+        "exact_score": {
+          "score": "1-1",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur les moyennes de buts observées et l'équilibre des performances récentes",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 buts est de 60% sur l'échantillon observé.",
+      "ai_analysis": "Les données historiques des cinq derniers matchs de chaque équipe indiquent un taux d'Over 2.5 buts de 60%. Anderlecht et Hoffenheim ont régulièrement dépassé cette ligne dans leurs confrontations récentes. Bien que la prudence reste de mise, la récurrence de matchs ouverts chez les deux formations justifie un positionnement mesuré sur le dépassement de la ligne de 2.5 buts.",
+      "ai_analysis_en": "Historical data from the last five matches of each team indicate a 60% Over 2.5 goals rate. Both Anderlecht and Hoffenheim have frequently crossed this line in recent fixtures. Although caution is advised, the recurrence of open matches for both teams justifies a measured position on exceeding the 2.5 goals line.",
+      "ai_form_summary": "Les deux formations affichent un taux d'Over 2.5 de 60% sur leurs 5 derniers matchs respectifs.",
+      "ai_form_summary_en": "Both teams show a 60% Over 2.5 rate in their last 5 respective matches.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 de 60% pour les deux équipes",
+        "Anderlecht et Hoffenheim affichent toutes deux 60% d'Over 2.5 dans leurs 5 derniers matchs"
+      ],
+      "ai_risks": [
+        "Moyenne de buts extérieure de 0.5 pour Hoffenheim."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "araratar-vs-necnijme-2026-12-10",
+      "match": "Ararat-Armenia vs NEC Nijmegen",
+      "home": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "araratar-vs-necnijme-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "tier": "SILVER",
+      "reliabilityScore": 67,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 0.5,
+      "xgAway": 2,
+      "xgTotal": 2.5,
+      "formBTTS": 70,
+      "analysis": "Ararat-Armenia : forme D-D-D-D-D (0V 0N 5D, 4 buts marqués / 16 encaissés sur 5) · NEC Nijmegen : forme V-V-V-N-D (3V 1N 1D, 11 buts marqués / 10 encaissés sur 5). Classement : Ararat-Armenia 36e (? pts), NEC Nijmegen 8e (10 pts). Moyennes de buts observées : 2.5. BTTS 70.0%; Over 2.5 80.0%. Affinage AI ensuite. Cotes DraftKings — 1: 6.5 / N: 5.25 / 2: 1.42. Couverture des données 67%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.8,
+        "homeLambda": 0.5,
+        "awayLambda": 2,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 6.5,
+        "draw": 5.25,
+        "away": 1.42,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-D",
+        "wins": 0,
+        "draws": 0,
+        "losses": 5,
+        "goalsFor": 4,
+        "goalsAgainst": 16,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 4.67,
+        "cornersSample": 3,
+        "cardsForAvg": 4,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3.67,
+        "redCardsForAvg": 0.33,
+        "playerScorers": [
+          {
+            "id": "31969",
+            "name": "Karen Muradyan",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "289159",
+            "name": "Zhirayr Shaghoyan",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "250920",
+            "name": "Bruno Wilson",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-V-V-N-D",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 2.67,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "122954",
+            "name": "Bryan Linssen",
+            "goals": 5,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "372851",
+            "name": "Clement Bischoff",
+            "goals": 4,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "116893",
+            "name": "Tjaronn Chery",
+            "goals": 3,
+            "matchesWithGoal": 3
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "RB Salzburg",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Torreense",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "AZ Alkmaar",
+          "venue": "H",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Jagiellonia Bialystok",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Sparta Prague",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Stade Rennais",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Omonia Nicosia",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Dinamo Zagreb",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Levski Sofia",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Juventus",
+          "venue": "A",
+          "score": "0-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 36,
+        "points": null,
+        "played": 5,
+        "gf": 4,
+        "ga": 16
+      },
+      "standingsAway": {
+        "rank": 8,
+        "points": 10,
+        "played": 5,
+        "gf": 11,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.8,
+      "homeLambda": 0.5,
+      "awayLambda": 2,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.6,
+              "confidence": "low",
+              "reason": "Ararat-Armenia a inscrit 4 buts en 5 matchs",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.75,
+              "confidence": "high",
+              "reason": "NEC Nijmegen a une moyenne de 2 buts marqués par match et affronte une défense ayant concédé 16 buts",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Ararat-Armenia a une moyenne de 4.67 corners",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 3.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "NEC Nijmegen a une moyenne de 2.67 corners",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners est de 7.34",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "NEC Nijmegen a une moyenne de 2 cartons par match",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Bryan Linssen",
+            "team": "NEC Nijmegen",
+            "goals_recent": 5,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.7,
+            "confidence": "high",
+            "reason": "A marqué 5 buts lors des matchs récents"
+          },
+          {
+            "name": "Clement Bischoff",
+            "team": "NEC Nijmegen",
+            "goals_recent": 4,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "A marqué 4 buts lors des matchs récents"
+          }
+        ],
+        "exact_score": {
+          "score": "1-3",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la forte production offensive extérieure et les difficultés défensives de l'équipe à domicile",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique global de BTTS est de 70.0% pour cette rencontre.",
+      "ai_analysis": "Bien qu'Ararat-Armenia éprouve de grandes difficultés offensives et défensives (16 buts encaissés), NEC Nijmegen se déplace avec une dynamique offensive solide (11 buts marqués) et un taux de BTTS de 80%. L'empirisme global de 70% sur le marché des deux équipes marquent suggère une probabilité favorable pour que les visiteurs fassent trembler les filets, tout en ouvrant la porte à une potentielle réaction des hôtes.",
+      "ai_analysis_en": "Although Ararat-Armenia struggles offensively and defensively (16 goals conceded), NEC Nijmegen travels with a solid offensive dynamic (11 goals scored) and an 80% BTTS rate. The overall empirical rate of 70% for BTTS suggests a favorable probability of goals from the visitors, while leaving room for a potential response from the hosts.",
+      "ai_form_summary": "Ararat-Armenia est sur une série de 5 défaites (4 buts pour, 16 contre). NEC Nijmegen compte 3 victoires, 1 nul et 1 défaite (11 buts pour, 10 contre).",
+      "ai_form_summary_en": "Ararat-Armenia is on a 5-match losing streak (4 goals for, 16 against). NEC Nijmegen has 3 wins, 1 draw and 1 loss (11 goals for, 10 against).",
+      "ai_reasons": [
+        "Taux empirique BTTS de 70% sur l'échantillon des deux équipes",
+        "NEC Nijmegen affiche un taux de BTTS de 80% lors de ses derniers matchs"
+      ],
+      "ai_risks": [
+        "Faible efficacité offensive d'Ararat-Armenia (0.5 but en moyenne)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.7
+        }
+      ],
+      "bttsProb": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    },
+    {
+      "id": "azalkmaa-vs-sksturmg-2026-12-10",
+      "match": "AZ Alkmaar vs SK Sturm Graz",
+      "home": "AZ Alkmaar",
+      "away": "SK Sturm Graz",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "17:45",
+      "matchSemantic": "azalkmaa-vs-sksturmg-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "tier": "SILVER",
+      "reliabilityScore": 67,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 0.5,
+      "xgTotal": 2,
+      "formBTTS": 50,
+      "analysis": "AZ Alkmaar : forme V-D-V-V-D (3V 0N 2D, 11 buts marqués / 6 encaissés sur 5) · SK Sturm Graz : forme D-D-V-D-N (1V 1N 3D, 4 buts marqués / 9 encaissés sur 5). Classement : AZ Alkmaar 10e (9 pts), SK Sturm Graz 31e (4 pts). Moyennes de buts observées : 2. BTTS 50.0%; Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.43 / N: 5 / 2: 6.5. Couverture des données 67%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.5,
+        "awayLambda": 0.5,
+        "xgTotal": 2
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.43,
+        "draw": 5,
+        "away": 6.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-V-V-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 3.33,
+        "cornersSample": 3,
+        "cardsForAvg": 1.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "338775",
+            "name": "Ro-Zangelo Daal",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "338959",
+            "name": "Weslley Patati",
+            "goals": 3,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "389354",
+            "name": "Ayoub Oufkir",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "D-D-V-D-N",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 4,
+        "goalsAgainst": 9,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 6,
+        "cornersSample": 3,
+        "cardsForAvg": 2.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "329483",
+            "name": "Oumar Diakité",
+            "goals": 4,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "342523",
+            "name": "Gizo Mamageishvili",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "411273",
+            "name": "Luca Weinhandl",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Sparta Prague",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Juventus",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ararat-Armenia",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Hapoel Be'er",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Sunderland",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "TSG Hoffenheim",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "NK Celje",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Marseille",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "AFC Bournemouth",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Stade Rennais",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 10,
+        "points": 9,
+        "played": 5,
+        "gf": 11,
+        "ga": 6
+      },
+      "standingsAway": {
+        "rank": 31,
+        "points": 4,
+        "played": 5,
+        "gf": 4,
+        "ga": 9
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.65,
+              "confidence": "medium",
+              "reason": "AZ Alkmaar a marqué 11 buts en 5 matchs (moyenne de 1.5 buts selon les données)",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "AZ Alkmaar a une moyenne de 3.33 corners",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "SK Sturm Graz a une moyenne de 6 corners",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners est de 9.33",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "AZ Alkmaar a une moyenne de 1.33 cartons par match",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "SK Sturm Graz a une moyenne de 2.33 cartons par match",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons est de 3.66",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Ro-Zangelo Daal",
+            "team": "AZ Alkmaar",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.55,
+            "confidence": "medium",
+            "reason": "A marqué 3 buts dans 2 matchs récents"
+          },
+          {
+            "name": "Oumar Diakité",
+            "team": "SK Sturm Graz",
+            "goals_recent": 4,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A marqué 4 buts dans 3 matchs récents"
+          }
+        ],
+        "exact_score": {
+          "score": "2-0",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la supériorité offensive d'AZ Alkmaar à domicile et la faiblesse offensive de Sturm Graz",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 buts est de 70% sur l'échantillon.",
+      "ai_analysis": "Le marché de l'Over 2.5 buts bénéficie d'un support statistique plus net, affichant un taux empirique global de 70%. AZ Alkmaar tire cette moyenne vers le haut avec un taux individuel de 80% et 11 buts inscrits. Même si les visiteurs affichent des statistiques offensives plus modestes, la propension d'AZ Alkmaar à animer ses rencontres offre une base favorable à ce choix.",
+      "ai_analysis_en": "The Over 2.5 goals market benefits from clearer statistical support, displaying an overall empirical rate of 70%. AZ Alkmaar pulls this average up with an individual rate of 80% and 11 goals scored. Even though the visitors display more modest offensive statistics, AZ Alkmaar's propensity to animate their matches provides a favorable basis for this selection.",
+      "ai_form_summary": "AZ Alkmaar a 80% d'Over 2.5, tandis que Sturm Graz est à 60%.",
+      "ai_form_summary_en": "AZ Alkmaar has 80% Over 2.5, while Sturm Graz sits at 60%.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 de 70% pour l'ensemble des deux équipes",
+        "AZ Alkmaar présente un taux d'Over 2.5 de 80% sur ses 5 derniers matchs"
+      ],
+      "ai_risks": [
+        "SK Sturm Graz a une moyenne de buts marqués très faible (0.5 but par match)",
+        "Les matchs de Sturm Graz sont souvent fermés"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.7
+        }
+      ],
+      "over25Prob": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70
     }
   ],
   "fixtures": [
@@ -20576,8 +21673,24 @@
               "selection": "Over",
               "line": 0.5,
               "probability": 0.6,
-              "confidence": "medium",
+              "confidence": "low",
               "reason": "RB Salzburg a marqué 5 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "La moyenne de buts de RB Salzburg est de 1 par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aucun indice récent ne montre un volume de 3 buts ou plus pour l'équipe seule.",
               "sample_size": 5
             }
           },
@@ -20585,17 +21698,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.7,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Sparta Prague a inscrit 8 buts en 5 rencontres.",
+              "reason": "Sparta Prague a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.5,
+              "probability": 0.55,
               "confidence": "low",
-              "reason": "La moyenne extérieure de Sparta Prague est de 2 buts.",
+              "reason": "Moyenne extérieure de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire 3 buts ou plus reste rare pour Sparta Prague.",
               "sample_size": 5
             }
           }
@@ -20605,34 +21726,26 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 5.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de corners de RB Salzburg est de 5.33 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Sparta Prague a une moyenne de 2.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.55,
             "confidence": "low",
-            "reason": "La somme des moyennes de corners est proche de 8.",
+            "reason": "La moyenne de corners de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de cartons de RB Salzburg est de 2 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -20640,15 +21753,7 @@
             "line": 2.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Sparta Prague a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "reason": "La moyenne de cartons de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -20660,9 +21765,9 @@
             "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.45,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           },
           {
             "name": "Jonatan Brunes",
@@ -20673,25 +21778,25 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.48,
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 2.",
+          "reason": "Basé sur les moyennes de buts observées (1 pour domicile, 2 pour extérieur ajusté à la baisse).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux BTTS observé de RB Salzburg est de 0.2 sur 5 matchs.",
-      "ai_analysis": "L'analyse des derniers matchs montre une tendance faible pour le BTTS du côté de RB Salzburg, malgré un taux plus élevé pour Sparta Prague. La statistique empirique globale s'établit à 0.5, ce qui offre peu de certitude. Par conséquent, la prudence est de mise pour ce marché.",
-      "ai_analysis_en": "Analysis of recent matches shows a low BTTS tendency for RB Salzburg, despite a higher rate for Sparta Prague. The overall empirical BTTS rate is 0.5, providing little certainty. Therefore, caution is advised for this market.",
-      "ai_form_summary": "RB Salzburg présente 2 victoires, 1 nul et 2 défaites avec 5 buts marqués et 8 encaissés. Sparta Prague enregistre 1 victoire, 1 nul et 3 défaites avec 8 buts marqués et 10 encaissés.",
-      "ai_form_summary_en": "RB Salzburg has 2 wins, 1 draw and 2 losses with 5 goals scored and 8 conceded. Sparta Prague records 1 win, 1 draw and 3 losses with 8 goals scored and 10 conceded.",
+      "ai_key_fact": "Le taux BTTS empirique global pour ce match est de 0.5.",
+      "ai_analysis": "RB Salzburg présente une tendance aux matchs fermés avec un taux BTTS de 0.2 sur son échantillon de 5 rencontres. En face, Sparta Prague montre de meilleures dispositions offensives mais encaisse également beaucoup. La confrontation des styles reste incertaine, limitant la visibilité sur un score partagé.",
+      "ai_analysis_en": "RB Salzburg shows a low BTTS rate of 0.2 over 5 matches. Sparta Prague displays a higher rate of 0.8, creating a clash of tendencies between a cautious home side and a more open away team.",
+      "ai_form_summary": "RB Salzburg : 2W-1D-2L, 5 buts pour, 8 buts contre. Sparta Prague : 1W-1D-3L, 8 buts pour, 10 buts contre.",
+      "ai_form_summary_en": "RB Salzburg: 2W-1D-2L, 5 GF, 8 GA. Sparta Prague: 1W-1D-3L, 8 GF, 10 GA.",
       "ai_reasons": [
-        "Le taux BTTS observé de RB Salzburg à domicile est de 0.2.",
-        "La moyenne empirique BTTS du match est de 0.5."
+        "Le taux BTTS observé de RB Salzburg à domicile est de 0.2 sur 5 matchs.",
+        "RB Salzburg a enregistré plusieurs matchs sans marquer récemment."
       ],
       "ai_risks": [
         "Sparta Prague affiche un taux BTTS de 0.8 sur ses derniers matchs."
@@ -20940,8 +22045,24 @@
               "selection": "Over",
               "line": 0.5,
               "probability": 0.6,
-              "confidence": "medium",
+              "confidence": "low",
               "reason": "RB Salzburg a marqué 5 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "La moyenne de buts de RB Salzburg est de 1 par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aucun indice récent ne montre un volume de 3 buts ou plus pour l'équipe seule.",
               "sample_size": 5
             }
           },
@@ -20949,17 +22070,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.7,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Sparta Prague a inscrit 8 buts en 5 rencontres.",
+              "reason": "Sparta Prague a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.5,
+              "probability": 0.55,
               "confidence": "low",
-              "reason": "La moyenne extérieure de Sparta Prague est de 2 buts.",
+              "reason": "Moyenne extérieure de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire 3 buts ou plus reste rare pour Sparta Prague.",
               "sample_size": 5
             }
           }
@@ -20969,34 +22098,26 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 5.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de corners de RB Salzburg est de 5.33 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Sparta Prague a une moyenne de 2.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.55,
             "confidence": "low",
-            "reason": "La somme des moyennes de corners est proche de 8.",
+            "reason": "La moyenne de corners de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "RB Salzburg a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "La moyenne de cartons de RB Salzburg est de 2 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -21004,15 +22125,7 @@
             "line": 2.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Sparta Prague a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "reason": "La moyenne de cartons de Sparta Prague est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -21024,9 +22137,9 @@
             "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.45,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           },
           {
             "name": "Jonatan Brunes",
@@ -21037,25 +22150,25 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts lors de ses matchs récents."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.48,
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 2.",
+          "reason": "Basé sur les moyennes de buts observées (1 pour domicile, 2 pour extérieur ajusté à la baisse).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique global est de 0.5.",
-      "ai_analysis": "Aucune tendance nette ne se dégage pour l'option Over 2.5 au vu des statistiques observées. Les deux équipes affichent des moyennes de buts relativement modérées dans leurs échantillons respectifs. Le marché reste donc très incertain.",
-      "ai_analysis_en": "No clear trend emerges for the Over 2.5 option given the observed statistics. Both teams display relatively moderate goal averages in their respective samples. The market thus remains very uncertain.",
-      "ai_form_summary": "RB Salzburg affiche un taux Over 2.5 de 0.4 tandis que Sparta Prague est à 0.6.",
-      "ai_form_summary_en": "RB Salzburg shows an Over 2.5 rate of 0.4 while Sparta Prague is at 0.6.",
+      "ai_key_fact": "La moyenne de buts observée est de 1 pour RB Salzburg et de 2 pour Sparta Prague.",
+      "ai_analysis": "L'analyse des derniers scores de RB Salzburg indique des rencontres souvent sous la barre des 2.5 buts. Bien que Sparta Prague ait connu des matchs plus ouverts, la moyenne offensive globale de l'équipe à domicile reste mesurée à 1 but par match sur l'échantillon.",
+      "ai_analysis_en": "RB Salzburg's recent matches point towards lower scoring affairs with an over 2.5 rate of 0.4. Sparta Prague's matches are more volatile, but overall metrics remain balanced.",
+      "ai_form_summary": "RB Salzburg a une moyenne de 1 but marqué par match. Sparta Prague a une moyenne de 2 buts marqués par match.",
+      "ai_form_summary_en": "RB Salzburg averages 1 goal per match. Sparta Prague averages 2 goals per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique du match est de 0.5.",
-        "RB Salzburg a un taux Over 2.5 de 0.4."
+        "Le taux Over 2.5 de RB Salzburg est de 0.4 sur 5 matchs.",
+        "Le taux empirique global de la rencontre pour les plus de 2.5 buts est de 0.5."
       ],
       "ai_risks": [
         "Sparta Prague affiche un taux Over 2.5 de 0.6."
@@ -21244,14 +22357,15 @@
       "statsOnly": true,
       "ai_abstain": false,
       "ai_market": "BTTS",
-      "ai_key_fact": "Le taux BTTS empirique global est de 0.9.",
-      "ai_analysis": "L'analyse des statistiques montre un taux de BTTS exceptionnellement haut de 0.9 pour cette confrontation. Real Sociedad et Torreense présentent toutes deux des indicateurs offensifs et défensifs propices aux buts des deux côtés. C'est l'un des marchés les plus solides de cette sélection.",
-      "ai_analysis_en": "Statistical analysis shows an exceptionally high BTTS rate of 0.9 for this matchup. Both Real Sociedad and Torreense display offensive and defensive indicators favorable to goals from both sides. This is one of the strongest markets in this selection.",
-      "ai_form_summary": "Real Sociedad compte 1 victoire, 2 nuls et 2 défaites avec 10 buts marqués et 6 encaissés. Torreense affiche 2 victoires et 3 défaites avec 8 buts marqués et 11 encaissés.",
-      "ai_form_summary_en": "Real Sociedad has 1 win, 2 draws and 2 losses with 10 goals scored and 6 conceded. Torreense records 2 wins and 3 losses with 8 goals scored and 11 conceded.",
+      "ai_key_fact": "Le taux BTTS combiné des deux équipes dépasse les 80% sur les derniers échantillons.",
+      "ai_analysis": "Real Sociedad et Torreense affichent tous deux de très fortes statistiques de buts des deux côtés. Avec un taux de BTTS atteignant 80% à 100% sur leurs 5 derniers matchs respectifs, les conditions statistiques sont réunies pour voir les deux formations marquer.",
+      "ai_analysis_en": "Both Real Sociedad and Torreense display extremely high BTTS metrics, ranging from 0.8 to 1.0 over their recent fixtures, strongly pointing towards goals from both sides.",
+      "ai_form_summary": "Real Sociedad : 1W-2D-2L, 10 buts pour, 6 buts contre. Torreense : 2W-0D-3L, 8 buts pour, 11 buts contre.",
+      "ai_form_summary_en": "Real Sociedad: 1W-2D-2L, 10 GF, 6 GA. Torreense: 2W-0D-3L, 8 GF, 11 GA.",
       "ai_reasons": [
-        "Le taux BTTS empirique est de 0.9.",
-        "Real Sociedad a un taux BTTS de 0.8."
+        "Le taux BTTS observé de Real Sociedad est de 0.8 sur 5 matchs.",
+        "Le taux BTTS observé de Torreense est de 1.0 sur ses 5 derniers matchs.",
+        "Le taux empirique global de BTTS est de 0.9."
       ],
       "ai_risks": [
         "Real Sociedad à domicile possède une moyenne de buts marqués plus faible (1 but/match).",
@@ -21285,15 +22399,23 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "Real Sociedad a inscrit 10 buts en 5 matchs.",
+              "reason": "Real Sociedad a marqué 10 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
               "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 2 buts marqués par match pour Real Sociedad.",
+              "reason": "Inscrire 3 buts ou plus reste moins fréquent malgré la bonne forme.",
               "sample_size": 5
             }
           },
@@ -21303,7 +22425,7 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Torreense a marqué 8 buts en 5 rencontres.",
+              "reason": "Torreense a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
@@ -21311,7 +22433,15 @@
               "line": 1.5,
               "probability": 0.55,
               "confidence": "medium",
-              "reason": "Moyenne extérieure de 1.5 buts pour Torreense.",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts en individuel est rare.",
               "sample_size": 5
             }
           }
@@ -21320,25 +22450,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 5.33 corners sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 5.33 corners pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 9.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 3.67 corners pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -21346,25 +22468,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 3 cartons sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées atteignent 6 cartons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -21387,16 +22501,16 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.52,
+          "probability": 0.5,
           "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "reason": "Cohérent avec le taux élevé d'Over 2.5 et les moyennes de buts respectives.",
           "sample_size": 5
         }
       },
@@ -21565,14 +22679,15 @@
       "statsOnly": true,
       "ai_abstain": false,
       "ai_market": "OVER_25",
-      "ai_key_fact": "Le taux Over 2.5 empirique global atteint 0.8.",
-      "ai_analysis": "Les données indiquent clairement une propension aux matchs ouverts, avec un taux Over 2.5 de 0.8. Torreense a atteint ce seuil dans l'intégralité de ses 5 derniers matchs. Les moyennes de buts observées appuient fortement cette option.",
-      "ai_analysis_en": "The data clearly indicates a propensity for open matches, with an Over 2.5 rate of 0.8. Torreense reached this threshold in all of its last 5 matches. The observed goal averages strongly support this option.",
-      "ai_form_summary": "Real Sociedad a un taux Over 2.5 de 0.6 et Torreense de 1.0.",
-      "ai_form_summary_en": "Real Sociedad has an Over 2.5 rate of 0.6 and Torreense of 1.0.",
+      "ai_key_fact": "Torreense a atteint le seuil des 2.5 buts dans 100% de ses 5 derniers matchs.",
+      "ai_analysis": "L'historique récent de Torreense se solde systématiquement par des rencontres riches en buts, tandis que Real Sociedad présente également un bon volume offensif (10 buts inscrits en 5 matchs). Le total cumulé favorise nettement le marché des plus de 2.5 buts.",
+      "ai_analysis_en": "Torreense has hit over 2.5 in all of their last 5 matches, and Real Sociedad brings solid offensive output, supporting a high probability for more than 2.5 goals.",
+      "ai_form_summary": "Real Sociedad a une moyenne de 1 but marqué et Torreense de 1.5 but marqué par match.",
+      "ai_form_summary_en": "Real Sociedad averages 1 goal per match and Torreense averages 1.5 goals per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique est de 0.8.",
-        "Torreense a un taux Over 2.5 de 1.0."
+        "Le taux Over 2.5 de Real Sociedad est de 0.6 sur 5 matchs.",
+        "Le taux Over 2.5 de Torreense est de 1.0 sur ses 5 derniers matchs.",
+        "Le taux empirique global d'Over 2.5 est de 0.8."
       ],
       "ai_risks": [
         "Moyenne de buts de la Real Sociedad limitée à 1 par match"
@@ -21605,15 +22720,23 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "Real Sociedad a inscrit 10 buts en 5 matchs.",
+              "reason": "Real Sociedad a marqué 10 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 2 buts par match sur l'échantillon.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
               "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 2 buts marqués par match pour Real Sociedad.",
+              "reason": "Inscrire 3 buts ou plus reste moins fréquent malgré la bonne forme.",
               "sample_size": 5
             }
           },
@@ -21623,7 +22746,7 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Torreense a marqué 8 buts en 5 rencontres.",
+              "reason": "Torreense a inscrit 8 buts en 5 matchs.",
               "sample_size": 5
             },
             "over_1_5": {
@@ -21631,7 +22754,15 @@
               "line": 1.5,
               "probability": 0.55,
               "confidence": "medium",
-              "reason": "Moyenne extérieure de 1.5 buts pour Torreense.",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts en individuel est rare.",
               "sample_size": 5
             }
           }
@@ -21640,25 +22771,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 5.33 corners sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 5.33 corners pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 9.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 3.67 corners pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -21666,25 +22789,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Real Sociedad a une moyenne de 3 cartons sur 3 échantillons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Real Sociedad sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Torreense a une moyenne de 3 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées atteignent 6 cartons.",
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Moyenne de 3 cartons pour Torreense sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -21707,16 +22822,16 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.52,
+          "probability": 0.5,
           "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "reason": "Cohérent avec le taux élevé d'Over 2.5 et les moyennes de buts respectives.",
           "sample_size": 5
         }
       },
@@ -21930,9 +23045,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
               "reason": "Kairat Almaty a marqué 4 buts en 4 matchs.",
+              "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 1 but par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Volume de buts insuffisant pour atteindre 3 buts par l'équipe seule.",
               "sample_size": 4
             }
           },
@@ -21944,6 +23075,22 @@
               "confidence": "medium",
               "reason": "Universitatea Craiova a inscrit 6 buts en 4 matchs.",
               "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Rare d'inscrire 3 buts dans cette configuration.",
+              "sample_size": 4
             }
           }
         },
@@ -21952,8 +23099,8 @@
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 3.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 3.33 corners pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -21961,41 +23108,25 @@
             "line": 3.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Universitatea Craiova a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Under",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners est faible.",
+            "reason": "Moyenne de 3.67 corners pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 2.67 cartons sur 3 échantillons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Universitatea Craiova a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 5 cartons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -22007,9 +23138,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           },
           {
             "name": "Alexandru Cicaldau",
@@ -22019,26 +23150,26 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Basé sur les moyennes de 1 et 1.5 buts et la tendance vers un match fermé.",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux BTTS empirique est de 0.625 sur 4 matchs.",
-      "ai_analysis": "L'examen des données montre un taux BTTS de 0.625, soutenu par la propension de Kairat Almaty à concéder et marquer (0.75). Bien que Universitatea Craiova soit à l'équilibre, les indicateurs globaux penchent favorablement vers une rencontre où les deux formations trouveront le chemin des filets.",
-      "ai_analysis_en": "Data review shows a BTTS rate of 0.625, supported by Kairat Almaty's tendency to concede and score (0.75). Although Universitatea Craiova is balanced, the overall indicators lean favorably toward a match where both teams will find the back of the net.",
-      "ai_form_summary": "Kairat Almaty compte 1 victoire, 2 nuls et 1 défaite avec 4 buts marqués et 7 encaissés. Universitatea Craiova enregistre 2 victoires, 1 nul et 1 défaite avec 6 buts marqués et 6 encaissés.",
-      "ai_form_summary_en": "Kairat Almaty has 1 win, 2 draws and 1 loss with 4 goals scored and 7 conceded. Universitatea Craiova records 2 wins, 1 draw and 1 loss with 6 goals scored and 6 conceded.",
+      "ai_key_fact": "Kairat Almaty encaisse régulièrement mais trouve aussi le chemin des filets.",
+      "ai_analysis": "Avec un taux de BTTS de 75% pour Kairat Almaty sur son échantillon, l'équipe à domicile favorise les rencontres où les deux camps marquent. Universitatea Craiova présente un profil plus équilibré mais offre des garanties suffisantes pour valider un choix positif.",
+      "ai_analysis_en": "Kairat Almaty's 0.75 BTTS rate indicates a strong tendency for both teams to score. Universitatea Craiova provides a balanced 0.5 rate, making 'Yes' a solid statistical option.",
+      "ai_form_summary": "Kairat Almaty : 1W-2D-1L, 4 buts pour, 7 buts contre. Universitatea Craiova : 2W-1D-1L, 6 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "Kairat Almaty: 1W-2D-1L, 4 GF, 7 GA. Universitatea Craiova: 2W-1D-1L, 6 GF, 6 GA.",
       "ai_reasons": [
-        "Le taux BTTS empirique est de 0.625.",
-        "Kairat Almaty affiche un taux BTTS de 0.75."
+        "Le taux BTTS de Kairat Almaty est de 0.75 sur 4 matchs.",
+        "Le taux empirique global de BTTS est de 0.625."
       ],
       "ai_risks": [
         "Universitatea Craiova a un taux BTTS de 0.5."
@@ -22272,9 +23403,25 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
               "reason": "Kairat Almaty a marqué 4 buts en 4 matchs.",
+              "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Under",
+              "line": 1.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Moyenne offensive de 1 but par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Volume de buts insuffisant pour atteindre 3 buts par l'équipe seule.",
               "sample_size": 4
             }
           },
@@ -22286,6 +23433,22 @@
               "confidence": "medium",
               "reason": "Universitatea Craiova a inscrit 6 buts en 4 matchs.",
               "sample_size": 4
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Rare d'inscrire 3 buts dans cette configuration.",
+              "sample_size": 4
             }
           }
         },
@@ -22294,8 +23457,8 @@
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 3.33 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 3.33 corners pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -22303,41 +23466,25 @@
             "line": 3.5,
             "probability": 0.55,
             "confidence": "low",
-            "reason": "Universitatea Craiova a une moyenne de 3.67 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Under",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners est faible.",
+            "reason": "Moyenne de 3.67 corners pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Kairat Almaty a une moyenne de 2.67 cartons sur 3 échantillons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Kairat Almaty sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "Universitatea Craiova a une moyenne de 2.67 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 5 cartons.",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.67 cartons pour Universitatea Craiova sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -22349,9 +23496,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           },
           {
             "name": "Alexandru Cicaldau",
@@ -22361,26 +23508,26 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans 2 matchs différents récemment."
           }
         ],
         "exact_score": {
           "score": "1-1",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les moyennes de buts observées de 1 et 1.5.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Basé sur les moyennes de 1 et 1.5 buts et la tendance vers un match fermé.",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique global est de 0.375.",
-      "ai_analysis": "Les statistiques d'échantillon indiquent clairement une faiblesse sur le marché des buts, avec un taux Over 2.5 de seulement 0.375. Kairat Almaty se distingue particulièrement par des scores étriqués ou peu prolifiques (0.25 d'Over 2.5). Le choix Under 2.5 / No Over 2.5 est donc logiquement retenu.",
-      "ai_analysis_en": "Sample statistics clearly indicate a weakness in the goals market, with an Over 2.5 rate of only 0.375. Kairat Almaty is particularly noted for tight or low-scoring matches (0.25 Over 2.5 rate). The Under 2.5 / No Over 2.5 choice is therefore logically selected.",
-      "ai_form_summary": "Kairat Almaty a un taux Over 2.5 de 0.25 et Universitatea Craiova de 0.5.",
-      "ai_form_summary_en": "Kairat Almaty has an Over 2.5 rate of 0.25 and Universitatea Craiova of 0.5.",
+      "ai_key_fact": "Kairat Almaty affiche une faible proportion de matchs dépassant les 2 buts.",
+      "ai_analysis": "Les statistiques de Kairat Almaty montrent une forte propension à rester sous la barre des 2.5 buts (taux de 0.25). Même si Universitatea Craiova est plus prolifique, la tendance globale de l'échantillon penche vers un match à score restreint.",
+      "ai_analysis_en": "Kairat Almaty's low over 2.5 rate of 0.25 anchors the expectation towards a lower-scoring match, counterbalancing Craiova's balanced metrics.",
+      "ai_form_summary": "Kairat Almaty a une moyenne de 1 but marqué et Craiova de 1.5 but marqué par match.",
+      "ai_form_summary_en": "Kairat Almaty averages 1 goal per match and Craiova averages 1.5 goals per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique est de 0.375.",
-        "Kairat Almaty a un taux Over 2.5 de 0.25."
+        "Le taux Over 2.5 de Kairat Almaty est de 0.25 sur 4 matchs.",
+        "Le taux empirique global d'Over 2.5 est de 0.375."
       ],
       "ai_risks": [
         "Universitatea Craiova affiche un taux Over 2.5 de 0.5."
@@ -22616,7 +23763,7 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "F.C. København a inscrit 7 buts en 4 matchs.",
+              "reason": "F.C. København a marqué 7 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -22624,7 +23771,15 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Moyenne de 2.5 buts par match pour F.C. København.",
+              "reason": "Moyenne offensive élevée de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts par l'équipe seule reste moins fréquent.",
               "sample_size": 4
             }
           },
@@ -22634,7 +23789,7 @@
               "line": 0.5,
               "probability": 0.9,
               "confidence": "high",
-              "reason": "FC Lugano a marqué 11 buts en 4 matchs.",
+              "reason": "FC Lugano a inscrit 11 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -22642,7 +23797,15 @@
               "line": 1.5,
               "probability": 0.75,
               "confidence": "high",
-              "reason": "Moyenne extérieure de 2.5 buts pour FC Lugano.",
+              "reason": "Moyenne offensive extérieure de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Marquer 3 buts ou plus individuellement demeure un scénario tendu.",
               "sample_size": 4
             }
           }
@@ -22652,24 +23815,16 @@
             "selection": "Over",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 4.67 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 4.67 corners pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 3 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 7.5.",
+            "confidence": "low",
+            "reason": "Moyenne de 3 corners pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -22678,24 +23833,16 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 2 cartons pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 2.33 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.33 cartons pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -22707,9 +23854,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.65,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           },
           {
             "name": "Yanis Cimignani",
@@ -22718,27 +23865,27 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les fortes moyennes de buts de 2.5 pour chaque équipe.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Soutenu par les fortes moyennes de buts des deux équipes (2.5 chacune).",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux BTTS empirique est exactement de 0.5 sur 4 matchs.",
-      "ai_analysis": "Les données historiques des deux équipes affichent un taux de BTTS partagé à 50 %. Ni la dynamique offensive ni les statistiques défensives ne permettent de dégager un avantage clair pour ou contre ce marché. L'incertitude statistique conduit à une position modérée.",
-      "ai_analysis_en": "Historical data for both teams shows a split BTTS rate of 50%. Neither the offensive momentum nor the defensive statistics allow for a clear advantage for or against this market. Statistical uncertainty leads to a moderate position.",
-      "ai_form_summary": "F.C. København totalise 2 victoires, 1 nul et 1 défaite avec 7 buts marqués et 5 encaissés. FC Lugano compte 3 victoires et 1 défaite avec 11 buts marqués et 6 encaissés.",
-      "ai_form_summary_en": "F.C. København totals 2 wins, 1 draw and 1 loss with 7 goals scored and 5 conceded. FC Lugano records 3 wins and 1 loss with 11 goals scored and 6 conceded.",
+      "ai_key_fact": "Les deux équipes partagent un taux BTTS identique de 50% sur leurs échantillons récents.",
+      "ai_analysis": "F.C. København et FC Lugano affichent des statistiques parfaitement neutres en matière de BTTS, avec un taux de 0.5 pour chaque formation. L'absence de signal fort rend l'issue indécise sur ce marché.",
+      "ai_analysis_en": "Both teams share an identical 0.5 BTTS rate, presenting a balanced statistical profile that lacks a strong directional indicator.",
+      "ai_form_summary": "F.C. København : 2W-1D-1L, 7 buts pour, 5 buts contre. FC Lugano : 3W-0D-1L, 11 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "F.C. København: 2W-1D-1L, 7 GF, 5 GA. FC Lugano: 3W-0D-1L, 11 GF, 6 GA.",
       "ai_reasons": [
-        "Le taux BTTS empirique du match est de 0.5.",
-        "F.C. København a un taux BTTS de 0.5."
+        "Le taux BTTS de F.C. København est de 0.5 sur 4 matchs.",
+        "Le taux BTTS de FC Lugano est de 0.5 sur 4 matchs."
       ],
       "ai_risks": [
         "FC Lugano présente également un taux BTTS de 0.5."
@@ -22974,7 +24121,7 @@
               "line": 0.5,
               "probability": 0.85,
               "confidence": "high",
-              "reason": "F.C. København a inscrit 7 buts en 4 matchs.",
+              "reason": "F.C. København a marqué 7 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -22982,7 +24129,15 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Moyenne de 2.5 buts par match pour F.C. København.",
+              "reason": "Moyenne offensive élevée de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts par l'équipe seule reste moins fréquent.",
               "sample_size": 4
             }
           },
@@ -22992,7 +24147,7 @@
               "line": 0.5,
               "probability": 0.9,
               "confidence": "high",
-              "reason": "FC Lugano a marqué 11 buts en 4 matchs.",
+              "reason": "FC Lugano a inscrit 11 buts en 4 matchs.",
               "sample_size": 4
             },
             "over_1_5": {
@@ -23000,7 +24155,15 @@
               "line": 1.5,
               "probability": 0.75,
               "confidence": "high",
-              "reason": "Moyenne extérieure de 2.5 buts pour FC Lugano.",
+              "reason": "Moyenne offensive extérieure de 2.5 buts par match.",
+              "sample_size": 4
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Marquer 3 buts ou plus individuellement demeure un scénario tendu.",
               "sample_size": 4
             }
           }
@@ -23010,24 +24173,16 @@
             "selection": "Over",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 4.67 corners sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 4.67 corners pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 3 corners sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners dépasse 7.5.",
+            "confidence": "low",
+            "reason": "Moyenne de 3 corners pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -23036,24 +24191,16 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "medium",
-            "reason": "F.C. København a une moyenne de 2 cartons sur 3 échantillons.",
+            "confidence": "low",
+            "reason": "Moyenne de 2 cartons pour F.C. København sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.65,
-            "confidence": "medium",
-            "reason": "FC Lugano a une moyenne de 2.33 cartons sur 3 échantillons.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Les moyennes combinées dépassent 4 cartons.",
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de 2.33 cartons pour FC Lugano sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -23065,9 +24212,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.65,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans les matchs récents."
+            "reason": "A inscrit 3 buts dans 2 matchs récents différents."
           },
           {
             "name": "Yanis Cimignani",
@@ -23076,27 +24223,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.6,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 2 buts dans les matchs récents."
+            "reason": "A inscrit 2 buts dans 2 matchs récents différents."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.5,
-          "confidence": "medium",
-          "reason": "Basé sur les fortes moyennes de buts de 2.5 pour chaque équipe.",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Soutenu par les fortes moyennes de buts des deux équipes (2.5 chacune).",
           "sample_size": 4
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique atteint 0.75 sur 4 matchs.",
-      "ai_analysis": "Le marché Over 2.5 est fortement appuyé par les données empiriques à 0.75. Les deux formations affichent d'excellentes moyennes de buts (2.5 de moyenne chacune). Les indicateurs offensifs convergent vers une confrontation riche en buts.",
-      "ai_analysis_en": "The Over 2.5 market is strongly supported by empirical data at 0.75. Both teams display excellent goal averages (2.5 average each). Offensive indicators converge towards a goal-rich matchup.",
-      "ai_form_summary": "F.C. København et FC Lugano affichent toutes deux un taux Over 2.5 de 0.75 dans leurs échantillons.",
-      "ai_form_summary_en": "Both F.C. København and FC Lugano show an Over 2.5 rate of 0.75 in their samples.",
+      "ai_key_fact": "Les deux équipes affichent une moyenne de 2.5 buts marqués par match dans leurs échantillons.",
+      "ai_analysis": "Les deux formations affichent de fortes moyennes offensives (2.5 buts par match) et un taux de 0.75 pour les matchs de plus de 2.5 buts. Les données convergent vers une rencontre ouverte et prolifique.",
+      "ai_analysis_en": "Both F.C. København and FC Lugano register a strong 0.75 over 2.5 rate and identical high scoring averages, heavily favoring the over market.",
+      "ai_form_summary": "F.C. København a une moyenne de 2.5 buts marqués et FC Lugano de 2.5 buts marqués par match.",
+      "ai_form_summary_en": "F.C. København averages 2.5 goals scored and FC Lugano averages 2.5 goals scored per match.",
       "ai_reasons": [
-        "Le taux Over 2.5 empirique est de 0.75.",
-        "F.C. København a un taux Over 2.5 de 0.75."
+        "Le taux Over 2.5 de F.C. København est de 0.75 sur 4 matchs.",
+        "Le taux Over 2.5 de FC Lugano est de 0.75 sur 4 matchs.",
+        "Le taux empirique global d'Over 2.5 est de 0.75."
       ],
       "ai_risks": [
         "Un score serré en fin de match pourrait bloquer l'évolution du score."
@@ -23121,6 +24269,1039 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
+      "status": "PENDING"
+    },
+    {
+      "id": "anderlec-vs-tsghoffe-2026-12-10",
+      "match": "Anderlecht vs TSG Hoffenheim",
+      "home": "Anderlecht",
+      "away": "TSG Hoffenheim",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "17:45",
+      "matchSemantic": "anderlec-vs-tsghoffe-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+      "tier": "SILVER",
+      "reliabilityScore": 67,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 0.5,
+      "xgTotal": 2,
+      "formBTTS": 50,
+      "analysis": "Anderlecht : forme V-V-V-D-D (3V 0N 2D, 9 buts marqués / 4 encaissés sur 5) · TSG Hoffenheim : forme V-N-V-D-D (2V 1N 2D, 9 buts marqués / 7 encaissés sur 5). Classement : Anderlecht 11e (9 pts), TSG Hoffenheim 15e (7 pts). Moyennes de buts observées : 2. BTTS 50.0%; Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.8 / 2: 2.5. Couverture des données 67%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 1.5,
+        "awayLambda": 0.5,
+        "xgTotal": 2
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.8,
+        "away": 2.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-V-D-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 4,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 5.33,
+        "cornersSample": 3,
+        "cardsForAvg": 3.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "369978",
+            "name": "Mihajlo Cvetkovic",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "319271",
+            "name": "Marten Winkler",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "287172",
+            "name": "Enric Llansana",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-V-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 7,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 8.67,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "139520",
+            "name": "Andrej Kramaric",
+            "goals": 4,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "292169",
+            "name": "Adam Hlozek",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "303792",
+            "name": "Tim Lemperle",
+            "goals": 2,
+            "matchesWithGoal": 2
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "OFI Crete",
+          "venue": "A",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "RB Salzburg",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Jagiellonia Bialystok",
+          "venue": "A",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Dinamo Zagreb",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "SK Sturm Graz",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Crystal Palace",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Lyon",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Besiktas",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "OFI Crete",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 11,
+        "points": 9,
+        "played": 5,
+        "gf": 9,
+        "ga": 4
+      },
+      "standingsAway": {
+        "rank": 15,
+        "points": 7,
+        "played": 5,
+        "gf": 9,
+        "ga": 7
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 1.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Anderlecht a marqué 9 buts en 5 matchs (moyenne de 1.5 buts par match)",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Anderlecht a une moyenne de 5.33 corners sur son échantillon",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "TSG Hoffenheim affiche une moyenne élevée de 8.67 corners",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Les moyennes combinées de corners des deux équipes dépassent la ligne de 9.5",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 2.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Anderlecht a une moyenne de 3.67 cartons par match",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "TSG Hoffenheim a une moyenne de 2 cartons par match",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons des deux équipes est de 5.67",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Mihajlo Cvetkovic",
+            "team": "Anderlecht",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts dans 2 matchs récents"
+          },
+          {
+            "name": "Andrej Kramaric",
+            "team": "TSG Hoffenheim",
+            "goals_recent": 4,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A marqué 4 buts dans 2 matchs récents"
+          }
+        ],
+        "exact_score": {
+          "score": "1-1",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur les moyennes de buts observées et l'équilibre des performances récentes",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 buts est de 60% sur l'échantillon observé.",
+      "ai_analysis": "Les données historiques des cinq derniers matchs de chaque équipe indiquent un taux d'Over 2.5 buts de 60%. Anderlecht et Hoffenheim ont régulièrement dépassé cette ligne dans leurs confrontations récentes. Bien que la prudence reste de mise, la récurrence de matchs ouverts chez les deux formations justifie un positionnement mesuré sur le dépassement de la ligne de 2.5 buts.",
+      "ai_analysis_en": "Historical data from the last five matches of each team indicate a 60% Over 2.5 goals rate. Both Anderlecht and Hoffenheim have frequently crossed this line in recent fixtures. Although caution is advised, the recurrence of open matches for both teams justifies a measured position on exceeding the 2.5 goals line.",
+      "ai_form_summary": "Les deux formations affichent un taux d'Over 2.5 de 60% sur leurs 5 derniers matchs respectifs.",
+      "ai_form_summary_en": "Both teams show a 60% Over 2.5 rate in their last 5 respective matches.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 de 60% pour les deux équipes",
+        "Anderlecht et Hoffenheim affichent toutes deux 60% d'Over 2.5 dans leurs 5 derniers matchs"
+      ],
+      "ai_risks": [
+        "Moyenne de buts extérieure de 0.5 pour Hoffenheim."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Oui",
+      "proba": 0.6,
+      "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "araratar-vs-necnijme-2026-12-10",
+      "match": "Ararat-Armenia vs NEC Nijmegen",
+      "home": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "BTTS",
+      "time": "17:45",
+      "matchSemantic": "araratar-vs-necnijme-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "tier": "SILVER",
+      "reliabilityScore": 67,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 0.5,
+      "xgAway": 2,
+      "xgTotal": 2.5,
+      "formBTTS": 70,
+      "analysis": "Ararat-Armenia : forme D-D-D-D-D (0V 0N 5D, 4 buts marqués / 16 encaissés sur 5) · NEC Nijmegen : forme V-V-V-N-D (3V 1N 1D, 11 buts marqués / 10 encaissés sur 5). Classement : Ararat-Armenia 36e (? pts), NEC Nijmegen 8e (10 pts). Moyennes de buts observées : 2.5. BTTS 70.0%; Over 2.5 80.0%. Affinage AI ensuite. Cotes DraftKings — 1: 6.5 / N: 5.25 / 2: 1.42. Couverture des données 67%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.8,
+        "homeLambda": 0.5,
+        "awayLambda": 2,
+        "xgTotal": 2.5
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 6.5,
+        "draw": 5.25,
+        "away": 1.42,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-D-D-D",
+        "wins": 0,
+        "draws": 0,
+        "losses": 5,
+        "goalsFor": 4,
+        "goalsAgainst": 16,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 4.67,
+        "cornersSample": 3,
+        "cardsForAvg": 4,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3.67,
+        "redCardsForAvg": 0.33,
+        "playerScorers": [
+          {
+            "id": "31969",
+            "name": "Karen Muradyan",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "289159",
+            "name": "Zhirayr Shaghoyan",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "250920",
+            "name": "Bruno Wilson",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-V-V-N-D",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 10,
+        "bttsRate": 0.8,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 2.67,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "122954",
+            "name": "Bryan Linssen",
+            "goals": 5,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "372851",
+            "name": "Clement Bischoff",
+            "goals": 4,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "116893",
+            "name": "Tjaronn Chery",
+            "goals": 3,
+            "matchesWithGoal": 3
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "RB Salzburg",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Torreense",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "AZ Alkmaar",
+          "venue": "H",
+          "score": "0-4",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Jagiellonia Bialystok",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Sparta Prague",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Stade Rennais",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Omonia Nicosia",
+          "venue": "H",
+          "score": "3-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Dinamo Zagreb",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Levski Sofia",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Juventus",
+          "venue": "A",
+          "score": "0-5",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 36,
+        "points": null,
+        "played": 5,
+        "gf": 4,
+        "ga": 16
+      },
+      "standingsAway": {
+        "rank": 8,
+        "points": 10,
+        "played": 5,
+        "gf": 11,
+        "ga": 10
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.8,
+      "homeLambda": 0.5,
+      "awayLambda": 2,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.6,
+              "confidence": "low",
+              "reason": "Ararat-Armenia a inscrit 4 buts en 5 matchs",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.75,
+              "confidence": "high",
+              "reason": "NEC Nijmegen a une moyenne de 2 buts marqués par match et affronte une défense ayant concédé 16 buts",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Ararat-Armenia a une moyenne de 4.67 corners",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 3.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "NEC Nijmegen a une moyenne de 2.67 corners",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners est de 7.34",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "NEC Nijmegen a une moyenne de 2 cartons par match",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Bryan Linssen",
+            "team": "NEC Nijmegen",
+            "goals_recent": 5,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.7,
+            "confidence": "high",
+            "reason": "A marqué 5 buts lors des matchs récents"
+          },
+          {
+            "name": "Clement Bischoff",
+            "team": "NEC Nijmegen",
+            "goals_recent": 4,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "A marqué 4 buts lors des matchs récents"
+          }
+        ],
+        "exact_score": {
+          "score": "1-3",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la forte production offensive extérieure et les difficultés défensives de l'équipe à domicile",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique global de BTTS est de 70.0% pour cette rencontre.",
+      "ai_analysis": "Bien qu'Ararat-Armenia éprouve de grandes difficultés offensives et défensives (16 buts encaissés), NEC Nijmegen se déplace avec une dynamique offensive solide (11 buts marqués) et un taux de BTTS de 80%. L'empirisme global de 70% sur le marché des deux équipes marquent suggère une probabilité favorable pour que les visiteurs fassent trembler les filets, tout en ouvrant la porte à une potentielle réaction des hôtes.",
+      "ai_analysis_en": "Although Ararat-Armenia struggles offensively and defensively (16 goals conceded), NEC Nijmegen travels with a solid offensive dynamic (11 goals scored) and an 80% BTTS rate. The overall empirical rate of 70% for BTTS suggests a favorable probability of goals from the visitors, while leaving room for a potential response from the hosts.",
+      "ai_form_summary": "Ararat-Armenia est sur une série de 5 défaites (4 buts pour, 16 contre). NEC Nijmegen compte 3 victoires, 1 nul et 1 défaite (11 buts pour, 10 contre).",
+      "ai_form_summary_en": "Ararat-Armenia is on a 5-match losing streak (4 goals for, 16 against). NEC Nijmegen has 3 wins, 1 draw and 1 loss (11 goals for, 10 against).",
+      "ai_reasons": [
+        "Taux empirique BTTS de 70% sur l'échantillon des deux équipes",
+        "NEC Nijmegen affiche un taux de BTTS de 80% lors de ses derniers matchs"
+      ],
+      "ai_risks": [
+        "Faible efficacité offensive d'Ararat-Armenia (0.5 but en moyenne)."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.7
+        }
+      ],
+      "bttsProb": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    },
+    {
+      "id": "azalkmaa-vs-sksturmg-2026-12-10",
+      "match": "AZ Alkmaar vs SK Sturm Graz",
+      "home": "AZ Alkmaar",
+      "away": "SK Sturm Graz",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "type": "Over 2.5",
+      "time": "17:45",
+      "matchSemantic": "azalkmaa-vs-sksturmg-2026-12-10",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "tier": "SILVER",
+      "reliabilityScore": 67,
+      "dataQuality": "MEDIUM",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 5,
+      "matchCountAway": 5,
+      "h2hAvailable": false,
+      "xgHome": 1.5,
+      "xgAway": 0.5,
+      "xgTotal": 2,
+      "formBTTS": 50,
+      "analysis": "AZ Alkmaar : forme V-D-V-V-D (3V 0N 2D, 11 buts marqués / 6 encaissés sur 5) · SK Sturm Graz : forme D-D-V-D-N (1V 1N 3D, 4 buts marqués / 9 encaissés sur 5). Classement : AZ Alkmaar 10e (9 pts), SK Sturm Graz 31e (4 pts). Moyennes de buts observées : 2. BTTS 50.0%; Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.43 / N: 5 / 2: 6.5. Couverture des données 67%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 1.5,
+        "awayLambda": 0.5,
+        "xgTotal": 2
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.43,
+        "draw": 5,
+        "away": 6.5,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-D-V-V-D",
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 3.33,
+        "cornersSample": 3,
+        "cardsForAvg": 1.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "338775",
+            "name": "Ro-Zangelo Daal",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "338959",
+            "name": "Weslley Patati",
+            "goals": 3,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "389354",
+            "name": "Ayoub Oufkir",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "D-D-V-D-N",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 4,
+        "goalsAgainst": 9,
+        "bttsRate": 0.4,
+        "over25Rate": 0.6,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 6,
+        "cornersSample": 3,
+        "cardsForAvg": 2.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "329483",
+            "name": "Oumar Diakité",
+            "goals": 4,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "342523",
+            "name": "Gizo Mamageishvili",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "411273",
+            "name": "Luca Weinhandl",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-11-26",
+          "opponent": "Sparta Prague",
+          "venue": "A",
+          "score": "4-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Juventus",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Ararat-Armenia",
+          "venue": "A",
+          "score": "4-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Hapoel Be'er",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Sunderland",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-11-26",
+          "opponent": "TSG Hoffenheim",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "NK Celje",
+          "venue": "H",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-22",
+          "opponent": "Marseille",
+          "venue": "H",
+          "score": "1-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "AFC Bournemouth",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Stade Rennais",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 10,
+        "points": 9,
+        "played": 5,
+        "gf": 11,
+        "ga": 6
+      },
+      "standingsAway": {
+        "rank": 31,
+        "points": 4,
+        "played": 5,
+        "gf": 4,
+        "ga": 9
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 1.5,
+      "awayLambda": 0.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.65,
+              "confidence": "medium",
+              "reason": "AZ Alkmaar a marqué 11 buts en 5 matchs (moyenne de 1.5 buts selon les données)",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "AZ Alkmaar a une moyenne de 3.33 corners",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "SK Sturm Graz a une moyenne de 6 corners",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners est de 9.33",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "AZ Alkmaar a une moyenne de 1.33 cartons par match",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "SK Sturm Graz a une moyenne de 2.33 cartons par match",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons est de 3.66",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Ro-Zangelo Daal",
+            "team": "AZ Alkmaar",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.55,
+            "confidence": "medium",
+            "reason": "A marqué 3 buts dans 2 matchs récents"
+          },
+          {
+            "name": "Oumar Diakité",
+            "team": "SK Sturm Graz",
+            "goals_recent": 4,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A marqué 4 buts dans 3 matchs récents"
+          }
+        ],
+        "exact_score": {
+          "score": "2-0",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la supériorité offensive d'AZ Alkmaar à domicile et la faiblesse offensive de Sturm Graz",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 buts est de 70% sur l'échantillon.",
+      "ai_analysis": "Le marché de l'Over 2.5 buts bénéficie d'un support statistique plus net, affichant un taux empirique global de 70%. AZ Alkmaar tire cette moyenne vers le haut avec un taux individuel de 80% et 11 buts inscrits. Même si les visiteurs affichent des statistiques offensives plus modestes, la propension d'AZ Alkmaar à animer ses rencontres offre une base favorable à ce choix.",
+      "ai_analysis_en": "The Over 2.5 goals market benefits from clearer statistical support, displaying an overall empirical rate of 70%. AZ Alkmaar pulls this average up with an individual rate of 80% and 11 goals scored. Even though the visitors display more modest offensive statistics, AZ Alkmaar's propensity to animate their matches provides a favorable basis for this selection.",
+      "ai_form_summary": "AZ Alkmaar a 80% d'Over 2.5, tandis que Sturm Graz est à 60%.",
+      "ai_form_summary_en": "AZ Alkmaar has 80% Over 2.5, while Sturm Graz sits at 60%.",
+      "ai_reasons": [
+        "Taux empirique Over 2.5 de 70% pour l'ensemble des deux équipes",
+        "AZ Alkmaar présente un taux d'Over 2.5 de 80% sur ses 5 derniers matchs"
+      ],
+      "ai_risks": [
+        "SK Sturm Graz a une moyenne de buts marqués très faible (0.5 but par match)",
+        "Les matchs de Sturm Graz sont souvent fermés"
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.7
+        }
+      ],
+      "over25Prob": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
       "status": "PENDING"
     }
   ],
