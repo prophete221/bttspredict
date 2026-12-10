@@ -78,7 +78,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     fr: {
       badge: 'GUIDE CODE 1XBET',
       title: 'Code promo 1xBet vipbtts : jusqu’à 300 % de bonus en décembre 2026',
-      intro: 'Le code 1xBet vipbtts est annoncé avec un bonus de dépôt jusqu’à 300 % pour l’ouverture du compte, du cashback et des bonus hebdomadaires. Code international, il s’applique dans les pays desservis par 1xBet : la fiche exacte s’affiche chez l’opérateur une fois le code reconnu.',
+      intro: 'Le code 1xBet vipbtts est présenté avec un bonus de dépôt annoncé jusqu’à 300 %, du cashback et des bonus hebdomadaires. Son acceptation n’est pas garantie dans chaque pays ni sur chaque compte : vérifiez que 1xBet reconnaît le code et affiche les conditions applicables avant tout dépôt.',
       offerHeadline: 'Bonus d’ouverture 1xBet',
       offerSub: 'Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires.',
       benefits: ['Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback sur les mises de la semaine', 'Bonus hebdomadaires reconduits', 'Code international : vipbtts'],
@@ -90,7 +90,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     en: {
       badge: '1XBET CODE GUIDE',
       title: '1xBet Promo Code vipbtts: Up to 300% Bonus (December 2026)',
-      intro: 'The 1xBet code vipbtts is advertised with a deposit bonus of up to 300% on your opening deposit, plus cashback and weekly bonuses. An international code, it applies in the countries served by 1xBet: the exact terms display at the operator once the code is recognised.',
+      intro: 'The 1xBet code vipbtts is presented with an advertised deposit bonus of up to 300%, cashback and weekly bonuses. Acceptance is not guaranteed in every country or account: confirm that 1xBet recognises the code and displays the applicable terms before depositing.',
       offerHeadline: '1xBet opening bonus',
       offerSub: 'Up to 300% on the opening deposit · cashback · weekly bonuses.',
       benefits: ['Deposit bonus up to 300% (advertised)', 'Cashback on weekly stakes', 'Weekly bonuses renewed', 'International code: vipbtts'],
@@ -102,7 +102,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     ar: {
       badge: 'دليل رمز 1xBet',
       title: 'برومو كود 1xBet vipbtts: مكافأة حتى 300% (ديسمبر 2026)',
-      intro: 'الرمز 1xBet vipbtts مُعلن معه مكافأة إيداع تصل إلى 300% عند فتح الحساب، مع استرداد نقدي ومكافآت أسبوعية. الرمز دولي ويُطبق في البلدان التي تخدمها 1xBet: تظهر الشروط الدقيقة لدى المشغّل عند قبول الرمز.',
+      intro: 'يُقدَّم الرمز 1xBet vipbtts مع مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. لا يُضمن قبوله في كل بلد أو حساب؛ تحقق من قبول 1xBet للرمز وظهور الشروط المطبقة قبل الإيداع.',
       offerHeadline: 'مكافأة افتتاح 1xBet',
       offerSub: 'حتى 300% على إيداع الافتتاح · استرداد نقدي · مكافآت أسبوعية.',
       benefits: ['مكافأة إيداع حتى 300% (معلنة)', 'استرداد نقدي على مراهنات الأسبوع', 'مكافآت أسبوعية متجددة', 'رمز دولي: vipbtts'],
@@ -154,7 +154,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     fr: {
       badge: 'GUIDE MELBET',
       title: 'Code promo Melbet Bttswin : jusqu’à 300 % de bonus en décembre 2026',
-      intro: 'Le code Melbet Bttswin (B majuscule) est annoncé avec un bonus de dépôt jusqu’à 300 %, du cashback et des bonus hebdomadaires. Code international, il s’applique dans les pays desservis par Melbet : recopiez-le exactement et contrôlez la fiche affichée par l’opérateur.',
+      intro: 'Le code Melbet Bttswin (B majuscule) est présenté avec un bonus de dépôt annoncé jusqu’à 300 %, du cashback et des bonus hebdomadaires. Son acceptation et l’éligibilité dépendent du pays et du compte : vérifiez les conditions affichées par Melbet avant tout dépôt.',
       offerHeadline: 'Bonus d’ouverture Melbet',
       offerSub: 'Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires.',
       benefits: ['Code exact : Bttswin (B majuscule)', 'Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback sur les mises de la semaine', 'Bonus hebdomadaires reconduits'],
@@ -166,7 +166,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     en: {
       badge: 'MELBET GUIDE',
       title: 'Melbet Promo Code Bttswin: Up to 300% Bonus (December 2026)',
-      intro: 'The Melbet code Bttswin (capital B) is advertised with a deposit bonus of up to 300%, cashback and weekly bonuses. An international code, it applies in the countries served by Melbet: copy it exactly and check the page displayed by the operator.',
+      intro: 'The Melbet code Bttswin (capital B) is presented with an advertised deposit bonus of up to 300%, cashback and weekly bonuses. Acceptance and eligibility depend on the country and account: check the terms displayed by Melbet before depositing.',
       offerHeadline: 'Melbet opening bonus',
       offerSub: 'Up to 300% on the opening deposit · cashback · weekly bonuses.',
       benefits: ['Exact code: Bttswin (capital B)', 'Deposit bonus up to 300% (advertised)', 'Cashback on weekly stakes', 'Weekly bonuses renewed'],
@@ -178,7 +178,7 @@ const LOCALIZED_COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en
     ar: {
       badge: 'دليل Melbet',
       title: 'برومو كود Melbet Bttswin: مكافأة حتى 300% (ديسمبر 2026)',
-      intro: 'برومو كود Melbet هو Bttswin بحرف B كبير، ومُعلن معه مكافأة إيداع تصل إلى 300% مع استرداد نقدي ومكافآت أسبوعية. الرمز دولي ويُطبق في البلدان التي تخدمها Melbet: انسخه بدقة وتحقق من الصفحة المعروضة لدى المشغّل.',
+      intro: 'يُقدَّم رمز Melbet Bttswin بحرف B كبير مع مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. يعتمد القبول والأهلية على البلد والحساب؛ تحقق من الشروط التي تعرضها Melbet قبل الإيداع.',
       offerHeadline: 'مكافأة افتتاح Melbet',
       offerSub: 'حتى 300% على إيداع الافتتاح · استرداد نقدي · مكافآت أسبوعية.',
       benefits: ['الرمز الدقيق: Bttswin (حرف B كبير)', 'مكافأة إيداع حتى 300% (معلنة)', 'استرداد نقدي على مراهنات الأسبوع', 'مكافآت أسبوعية متجددة'],
