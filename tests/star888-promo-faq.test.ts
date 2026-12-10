@@ -19,3 +19,21 @@ describe('FAQ visibles des pages promotionnelles 888Starz', () => {
     })
   }
 })
+
+
+describe('hiérarchie mobile 888Starz', () => {
+  it('place le titre principal avant le bloc code sur mobile', () => {
+    const html = renderToStaticMarkup(createElement(Star888PromoClient, { lang: 'fr', variant: 'main' }))
+    const title = html.indexOf('id="star888-title"')
+    const code = html.indexOf('Code partenaire</p>')
+    expect(title).toBeGreaterThan(-1)
+    expect(code).toBeGreaterThan(title)
+    expect(html).toContain('order-1')
+    expect(html).toContain('order-2')
+  })
+  it.each(languages)('ne présente pas un bonus non confirmé comme avantage acquis — %s', (lang) => {
+    const html = renderToStaticMarkup(createElement(Star888PromoClient, { lang, variant: 'main' }))
+    expect(html).not.toMatch(/Bonus jusqu.?à 300|Bonuses up to 300|مكافأة تصل إلى 300/i)
+    expect(html).toMatch(/non confirm|not been independently confirmed|لم يتم تأكيد/i)
+  })
+})
