@@ -81,7 +81,7 @@ describe('ftp-diff forced paths', () => {
       + Buffer.byteLength(files['robots.txt'])
       + Buffer.byteLength(files['sitemap.xml']),
     )
-    expect(deployList).not.toContain('^index\\.html
+    expect(deployList).not.toContain('^index\\.html$')
     expect(deployList).toContain('team-media/crest\\.jpg')
     expect(deployList).toContain('predictions\\.json/route-123\\.js')
     expect(deployList).toContain('^robots\\.txt$')
@@ -140,7 +140,7 @@ describe('ftp-diff forced paths', () => {
     ])
     expect(stats.changedCount).toBe(2)
     expect(stats.changedPaths).toEqual(['history-exclusions.json', 'win-history.json'])
-    expect(deployList).not.toContain('^index\\.html
+    expect(deployList).not.toContain('^index\\.html$')
     expect(deployList).toContain('^win-history\\.json$')
     expect(deployList).not.toContain('predictions-archive')
     expect(deployList).not.toContain('^predictions\\.json$')
