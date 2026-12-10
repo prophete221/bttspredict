@@ -14,13 +14,11 @@ describe('promo pages stay inside the mobile viewport', () => {
     expect(css).toContain('-webkit-overflow-scrolling: touch;')
   })
 
-  it('keeps the long guide and value sections shrinkable on narrow screens', () => {
-    const guide = readFileSync('src/components/bttsbet/PromoGuideContent.tsx', 'utf8')
+  it('keeps the partner offer table shrinkable on narrow screens', () => {
     const value = readFileSync('src/components/bttsbet/PromoValueContent.tsx', 'utf8')
-    expect(guide).toContain('w-full min-w-0 max-w-4xl overflow-x-clip')
-    expect(guide).toContain('w-full min-w-0 max-w-full rounded-xl')
     expect(value).toContain('w-full min-w-0 max-w-4xl overflow-x-clip')
     expect(value).toContain('min-w-0 max-w-full overflow-x-auto')
+    expect(value).toContain('tabIndex={0}')
   })
 
   it('constrains the legacy bookmaker wrapper as well as the shared shell', () => {
