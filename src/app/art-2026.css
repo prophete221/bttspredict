@@ -1525,3 +1525,48 @@ summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .brand-mark__ball { animation: none !important; }
 }
+
+
+/* Alias bridge — les anciennes familles de composants consomment les mêmes
+   tokens Glacier Data. Évite qu'une page conserve un accent teal/or hérité. */
+:root {
+  --bg-elev-1: var(--at-surface-1);
+  --bg-elev-2: var(--at-surface-2);
+  --bg-inset: var(--at-inset);
+  --card: var(--at-surface-1);
+  --card-hover: var(--at-surface-3);
+  --surface-card: var(--at-surface-1);
+  --surface-card-hover: var(--at-surface-3);
+  --surface-premium: var(--at-surface-2);
+  --border: var(--at-line);
+  --border-strong: var(--at-line-strong);
+  --line: var(--at-line);
+  --line-strong: var(--at-line-strong);
+  --text-primary: var(--at-text-1);
+  --text-secondary: var(--at-text-2);
+  --text-tertiary: var(--at-text-3);
+  --text-muted: var(--at-text-3);
+  --text-hi: var(--at-text-1);
+  --text-mid: var(--at-text-2);
+  --text-low: var(--at-text-3);
+  --accent: var(--at-accent);
+  --accent-hover: var(--at-accent-bright);
+  --accent-soft: var(--at-accent-soft);
+  --accent-soft-2: rgba(101, 185, 232, 0.07);
+  --action-primary: var(--at-accent);
+  --action-primary-hover: var(--at-accent-bright);
+  --action-primary-text: #0B1017;
+  --primary: var(--at-accent);
+  --primary-hover: var(--at-accent-bright);
+  --focus: var(--at-accent);
+  --market-btts: var(--at-accent);
+  --market-over: var(--at-lav);
+  --trust-accent: var(--at-accent);
+  --vip-accent: var(--at-lav);
+  --ok: var(--at-win);
+  --success: var(--at-win);
+  --err: var(--at-lost);
+  --error: var(--at-lost);
+  --warn: var(--at-pending);
+  --warning: var(--at-pending);
+}
