@@ -5,7 +5,7 @@ on:
     branches:
       - refonte/promo-direction-artistique-2026-12-10
     paths:
-      - .github/workflows/visual-preview.yml
+      - .github/workflows/visual-preview.yml\n      - scripts/visual-audit-all-pages.mjs
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
   build-and-capture:
     name: Build branch and capture rendered pages
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 180
     steps:
       - name: Checkout redesign branch
         uses: actions/checkout@v4
@@ -49,35 +49,13 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture branch pages at mobile and desktop sizes
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p visual-preview
-          capture_page() {
-            local slug="$1"
-            local path="$2"
-            for viewport in "mobile:390,844" "desktop:1440,900"; do
-              local name="${viewport%%:*}"
-              local size="${viewport#*:}"
-              local url="http://127.0.0.1:3000${path}"
-              npx --yes playwright@1.57.0 screenshot \
-                --browser chromium --viewport-size="$size" --wait-for-timeout=5000 \
-                "$url" "visual-preview/${slug}-${name}-viewport.png"
-              npx --yes playwright@1.57.0 screenshot \
-                --browser chromium --viewport-size="$size" --full-page --wait-for-timeout=5000 \
-                "$url" "visual-preview/${slug}-${name}-full.png"
-            done
-          }
-          capture_page home-fr /
-          capture_page promo-hub /codes-promo
-          capture_page btts-today /btts/predictions/today
-          capture_page vip /vip
+      - name: Capture every generated page on mobile and desktop
+        run: node scripts/visual-audit-all-pages.mjs
 
       - name: Upload branch screenshot evidence
         uses: actions/upload-artifact@v4
         with:
-          name: bttspredict-redesign-branch-preview
-          path: visual-preview/
+          name: bttspredict-complete-visual-audit
+          path: visual-audit/
           if-no-files-found: error
           retention-days: 14
