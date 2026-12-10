@@ -14,9 +14,9 @@ const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz'
 const PAGE_URL = `${SITE_URL}/${SLUG}`
 const TITLE = 'Code promo 888Starz btts221 : jusqu’à 300 % de bonus (décembre 2026)'
-const DESCRIPTION = 'Code 888Starz btts221 : bonus de dépôt annoncé à 300 % dans le monde entier, cashback et bonus hebdomadaires. Guide d’activation en 4 étapes et conditions à vérifier. 18+.'
+const DESCRIPTION = 'Code 888Starz btts221 : bonus de dépôt annoncé à 300 % avec une portée mondiale annoncée, cashback et bonus hebdomadaires. Guide d’utilisation en 4 étapes et conditions à vérifier. 18+.'
 const OPEN_GRAPH_TITLE = TITLE
-const OPEN_GRAPH_DESCRIPTION = 'Code 888Starz btts221 : bonus de dépôt annoncé à 300 % dans le monde entier, cashback et bonus hebdomadaires. Découvrez comment utiliser le code et vérifier les conditions. 18+.'
+const OPEN_GRAPH_DESCRIPTION = 'Code 888Starz btts221 : bonus de dépôt annoncé à 300 % avec une portée mondiale annoncée, cashback et bonus hebdomadaires. Découvrez comment utiliser le code et vérifier les conditions. 18+.'
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -37,7 +37,7 @@ export default function XbetClient(_props: { reviewDate?: string } = {}) {
         steps={[
           { n: '01', title: 'Copier le code exact', desc: 'Recopiez vipbtts en minuscules, sans espace ni ajout.' },
           { n: '02', title: 'Choisir le mode d’inscription', desc: 'Choisissez l’un des modes proposés par 1xBet dans votre pays.' },
-          { n: '03', title: 'Saisir le code et cocher les offres bonus', desc: 'Saisissez vipbtts si un champ promotionnel est proposé, puis vérifiez que l’offre est bien confirmée sur votre compte.' },
+          { n: '03', title: 'Saisir le code et vérifier les options', desc: 'Saisissez vipbtts uniquement si un champ promotionnel est proposé. Suivez les options réellement affichées, puis vérifiez que le code et les conditions sont confirmés sur votre compte.' },
           { n: '04', title: 'Effectuer le dépôt d’ouverture', desc: 'Ne déposez qu’après avoir lu les conditions exactes et vérifié l’offre affichée par l’opérateur.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}

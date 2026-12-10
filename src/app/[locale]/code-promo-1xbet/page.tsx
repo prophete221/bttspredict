@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
-    ? '1xBet promo code vipbtts: advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step activation guide and checks before depositing. 18+.'
-    : 'برومو كود 1xBet وهو vipbtts: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل التفعيل في 4 خطوات وما يجب التحقق منه قبل الإيداع. +18.'
+    ? '1xBet promo code vipbtts: advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step usage guide and checks before depositing. 18+.'
+    : 'برومو كود 1xBet وهو vipbtts: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل الاستخدام في 4 خطوات وما يجب التحقق منه قبل الإيداع. +18.'
   return {
     title,
     description,
@@ -67,10 +67,19 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     dateModified: getDakarDateString(),
   }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'الرئيسية', item: 'https://bttspredict.com/' },
+      { '@type': 'ListItem', position: 2, name: lang === 'en' ? '1xBet promo code vipbtts' : 'برومو كود 1xBet vipbtts', item: articleUrl },
+    ],
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="1xbet" />
       <PromoVerificationGuide bookmaker="1xbet" lang={lang} />
       <PromoValueContent bookmaker="1xbet" lang={lang} />

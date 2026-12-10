@@ -65,6 +65,45 @@ describe('Promo page integrity', () => {
     expect(source).not.toMatch(/100\s*free spins|100\s*لفة مجانية|no wagering requirements|sans condition de mise|بدون شروط مراهنة|first deposit|premier dépôt|dépôt de 1\s*€/i)
   })
 
+  it('does not state that 1xBet or Melbet codes are accepted in every country served', () => {
+    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
+    expect(localized).not.toMatch(/it applies in the countries served by 1xBet|s'applique dans les pays desservis par 1xBet|يُطبق في البلدان التي تخدمها 1xBet/i)
+    expect(localized).not.toMatch(/it applies in the countries served by Melbet|s'applique dans les pays desservis par Melbet|يُطبق في البلدان التي تخدمها Melbet/i)
+    expect(localized).toMatch(/Acceptance is not guaranteed in every country or account/)
+    expect(localized).toMatch(/Son acceptation et l’éligibilité dépendent du pays et du compte/)
+  })
+
+  it('does not invent mandatory bonus activation or confirmed post-deposit credit', () => {
+    const faq = readFileSync(resolve(ROOT, 'src/lib/promo-faq.ts'), 'utf8')
+    expect(faq).not.toMatch(/must appear on your bonus balance|doit apparaître sur votre solde bonus|s’active au dépôt d’ouverture|activates at the opening deposit|تُفعّل المكافأة.*إيداع الافتتاح/i)
+    expect(faq).not.toMatch(/tick “Participate in bonus offers” at sign-up|cochez « Participer aux offres bonus » à l’inscription|ضع علامة في خانة « المشاركة في عروض المكافآت » عند التسجيل/i)
+    expect(faq).toMatch(/only if a promo-code field is displayed/i)
+  })
+
+  it('does not present an unverified bonus checkbox as mandatory', () => {
+    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
+    const xbet = readFileSync(resolve(ROOT, 'src/app/code-promo-1xbet/XbetClient.tsx'), 'utf8')
+    const melbet = readFileSync(resolve(ROOT, 'src/app/code-promo-melbet/MelbetClient.tsx'), 'utf8')
+    expect(localized).not.toMatch(/case .*active le bonus|box .*activates the bonus|خانة .*تفعّل المكافأة/i)
+    expect(xbet).not.toMatch(/cocher les offres bonus|tick the bonus offers box/i)
+    expect(melbet).not.toMatch(/Cocher « Participer aux offres bonus »/)
+  })
+
+  it('keeps the Linebet Senegal page useful without asserting country availability or fake registration methods', () => {
+    const page = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/page.tsx'), 'utf8')
+    const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/LinebetClient.tsx'), 'utf8')
+    expect(page).toContain('Code promo Linebet Sénégal VISION221')
+    expect(client).toContain('Vérifier l’accès depuis le Sénégal')
+    expect(client).not.toMatch(/du Sénégal à la Côte d’Ivoire|Kenya et le Maroc|tous mènent au même formulaire|cocher « Participer aux offres bonus »/)
+  })
+
+  it('qualifies the 888Starz worldwide offer as an advertised claim, not guaranteed account eligibility', () => {
+    const star888 = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
+    const faq = readFileSync(resolve(ROOT, 'src/lib/promo-faq.ts'), 'utf8')
+    expect(star888).toMatch(/worldwide claim|portée mondiale annoncée|نطاق عالمي معلن/i)
+    expect(faq).toMatch(/not guaranteed in every country or account|ne sont pas garanties dans chaque pays|غير مضمونين في كل بلد/i)
+  })
+
   it('uses the international Linebet route and does not restrict the code to Senegal', () => {
     const page = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/page.tsx'), 'utf8')
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/LinebetClient.tsx'), 'utf8')

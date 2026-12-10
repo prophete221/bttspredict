@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
-    ? 'Melbet promo code Bttswin (capital B): advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step activation guide and checks before depositing. 18+.'
-    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل التفعيل في 4 خطوات وما يجب التحقق منه قبل الإيداع. +18.'
+    ? 'Melbet promo code Bttswin (capital B): advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step usage guide and checks before depositing. 18+.'
+    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل الاستخدام في 4 خطوات وما يجب التحقق منه قبل الإيداع. +18.'
   return {
     title,
     description,
@@ -67,10 +67,19 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     dateModified: getDakarDateString(),
   }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'الرئيسية', item: 'https://bttspredict.com/' },
+      { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Melbet promo code Bttswin' : 'برومو كود Melbet Bttswin', item: articleUrl },
+    ],
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="melbet" />
       <PromoVerificationGuide bookmaker="melbet" lang={lang} />
       <PromoValueContent bookmaker="melbet" lang={lang} />

@@ -20,7 +20,7 @@ const PARTNERS: Record<Bookmaker, { name: string; code: string; href: string }> 
 
 const COPY = {
   fr: {
-    updated: 'Guide mis à jour le',
+    updated: 'Page générée le',
     offerTitle: 'Ce que l’offre annonce — et ce qu’il reste à vérifier',
     offerIntro: 'Les avantages ci-dessous sont ceux communiqués par BTTSPredict. Ils ne préjugent pas des conditions finales que l’opérateur applique à votre compte et à votre pays : chaque ligne indique le point à contrôler avant de déposer.',
     colItem: 'Avantage',
@@ -28,8 +28,8 @@ const COPY = {
     colCheck: 'Ce que vous devez vérifier',
     rows: [
       ['Bonus de dépôt', 'Annoncé à 300 %', 'Le plafond, le dépôt éligible et les exigences de mise affichés par l’opérateur'],
-      ['Cashback', 'Présent dans l’offre communiquée', 'Le taux, le périmètre et la fréquence confirmés chez l’opérateur'],
-      ['Bonus hebdomadaires', 'Présents dans l’offre communiquée', 'L’éligibilité et les modalités hebdomadaires fixées par l’opérateur'],
+      ['Cashback', 'Annoncé dans l’offre communiquée', 'Le taux, le périmètre et la fréquence confirmés chez l’opérateur'],
+      ['Bonus hebdomadaires', 'Annoncés dans l’offre communiquée', 'L’éligibilité et les modalités hebdomadaires fixées par l’opérateur'],
     ] as Array<[string, string, string]>,
     compareTitle: 'Les quatre codes partenaires en un coup d’œil',
     compareIntro: 'Chaque code correspond à un opérateur différent. Ouvrez le guide du code qui vous intéresse et vérifiez toujours les conditions chez l’opérateur avant de déposer.',
@@ -46,7 +46,7 @@ const COPY = {
     disclaimer: '18+ · Les paris sportifs comportent un risque de perte · Aucun gain n’est garanti · Liens d’affiliation rémunérés',
   },
   en: {
-    updated: 'Guide updated on',
+    updated: 'Page generated on',
     offerTitle: 'What the offer advertises — and what you still need to check',
     offerIntro: 'The benefits below are the ones communicated by BTTSPredict. They do not pre-empt the final terms the operator applies to your account and country: each line lists the point to verify before depositing.',
     colItem: 'Benefit',
@@ -54,8 +54,8 @@ const COPY = {
     colCheck: 'What you must verify',
     rows: [
       ['Deposit bonus', 'Advertised at 300%', 'The cap, the eligible deposit and wagering requirements displayed by the operator'],
-      ['Cashback', 'Part of the communicated offer', 'The rate, scope and frequency confirmed by the operator'],
-      ['Weekly bonuses', 'Part of the communicated offer', 'The eligibility and weekly terms set by the operator'],
+      ['Cashback', 'Advertised in the communicated offer', 'The rate, scope and frequency confirmed by the operator'],
+      ['Weekly bonuses', 'Advertised in the communicated offer', 'The eligibility and weekly terms set by the operator'],
     ] as Array<[string, string, string]>,
     compareTitle: 'The four partner codes at a glance',
     compareIntro: 'Each code belongs to a different operator. Open the guide for the code you need and always check the terms with the operator before depositing.',
@@ -72,7 +72,7 @@ const COPY = {
     disclaimer: '18+ · Sports betting carries a risk of loss · No winnings are guaranteed · Paid affiliate links',
   },
   ar: {
-    updated: 'آخر تحديث للدليل في',
+    updated: 'تاريخ إنشاء الصفحة',
     offerTitle: 'ما يعلنه العرض — وما يجب أن تتحقق منه',
     offerIntro: 'المزايا أدناه هي التي تنقلها BTTSPredict. وهي لا تسبق الشروط النهائية التي يطبقها المشغّل على حسابك وبلدك: كل سطر تُشير إلى النقطة التي تتحقق منها قبل الإيداع.',
     colItem: 'الميزة',
@@ -80,8 +80,8 @@ const COPY = {
     colCheck: 'ما يجب أن تتحقق منه',
     rows: [
       ['مكافأة الإيداع', 'معلنة بنسبة 300%', 'السقف والإيداع المؤهل وشروط المراهنة المعروضة لدى المشغّل'],
-      ['الاسترداد النقدي', 'جزء من العرض المنقول', 'النسبة والنطاق والتكرار المؤكدة لدى المشغّل'],
-      ['المكافآت الأسبوعية', 'جزء من العرض المنقول', 'الأهلية والتفاصيل الأسبوعية التي يحددها المشغّل'],
+      ['الاسترداد النقدي', 'معلن ضمن العرض المنقول', 'النسبة والنطاق والتكرار المؤكدة لدى المشغّل'],
+      ['المكافآت الأسبوعية', 'معلنة ضمن العرض المنقول', 'الأهلية والتفاصيل الأسبوعية التي يحددها المشغّل'],
     ] as Array<[string, string, string]>,
     compareTitle: 'رموز الشركاء الأربعة في لمحة واحدة',
     compareIntro: 'كل رمز يخص مشغّلاً مختلفاً. افتح دليل الرمز الذي تحتاجه وتحقق دائماً من الشروط لدى المشغّل قبل الإيداع.',
