@@ -2,11 +2,9 @@ import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
-import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import { getDakarDateString } from '@/lib/dakar-date'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
@@ -14,8 +12,8 @@ const SLUG = 'code-promo-melbet'
 const FR_URL = `${SITE_URL}/${SLUG}`
 const EN_URL = `${SITE_URL}/en/${SLUG}`
 const AR_URL = `${SITE_URL}/ar/${SLUG}`
-const TITLE_EN = 'Melbet Promo Code Bttswin: Up to 300% Bonus (December 2026)'
-const TITLE_AR = 'برومو كود Melbet Bttswin: مكافأة حتى 300% (ديسمبر 2026)'
+const TITLE_EN = 'Melbet promo code Bttswin: how to check it'
+const TITLE_AR = 'رمز Melbet الترويجي Bttswin: كيفية التحقق منه'
 
 export const dynamicParams = false
 
@@ -29,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
-    ? 'Melbet promo code Bttswin (capital B): advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step usage guide and checks before depositing. 18+.'
-    : 'برومو كود Melbet هو Bttswin بحرف B كبير: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل الاستخدام في 4 خطوات وما يجب التحقق منه قبل الإيداع. +18.'
+    ? 'Melbet partner code Bttswin: check acceptance and the terms shown for your country and account. 18+.'
+    : 'رمز Melbet الشريك Bttswin: تحقق من قبوله والشروط المعروضة لبلدك وحسابك. +18.'
   return {
     title,
     description,
@@ -66,7 +64,6 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-    dateModified: getDakarDateString(),
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -82,7 +79,6 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="melbet" />
-      <PromoVerificationGuide bookmaker="melbet" lang={lang} />
       <PromoValueContent bookmaker="melbet" lang={lang} />
       <PromoRelatedLinks bookmaker="melbet" lang={lang} />
     </>
