@@ -89,7 +89,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
       className={`${styles.promoRedesign} bp-promo`}
       style={{ '--bp-promo-accent': p.accent, '--bp-promo-logo-bg': p.logoBg } as CSSProperties}
     >
-      <div className="bp-promo__main">
+      <div className="bp-promo__main min-w-0">
         <section className="bp-promo__hero" aria-labelledby="promo-page-title">
           <header className="bp-promo__copy">
             <div className="bp-promo__identity">
