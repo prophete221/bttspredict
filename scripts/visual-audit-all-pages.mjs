@@ -218,4 +218,5 @@ for (const viewportName of viewports.map(item => item.name)) {
 }
 console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * viewports.length * 2}`);
 console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length}`);
+if (failures.length) console.error(`VISUAL_AUDIT_FAILURES ${JSON.stringify(failures)}`);
 if (manifest.length !== routes.length || failures.length) process.exitCode = 1;
