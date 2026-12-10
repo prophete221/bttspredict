@@ -73,6 +73,13 @@ describe('Promo page integrity', () => {
     expect(localized).toMatch(/Son acceptation et l’éligibilité dépendent du pays et du compte/)
   })
 
+  it('does not invent mandatory bonus activation or confirmed post-deposit credit', () => {
+    const faq = readFileSync(resolve(ROOT, 'src/lib/promo-faq.ts'), 'utf8')
+    expect(faq).not.toMatch(/must appear on your bonus balance|doit apparaître sur votre solde bonus|s’active au dépôt d’ouverture|activates at the opening deposit|تُفعّل المكافأة.*إيداع الافتتاح/i)
+    expect(faq).not.toMatch(/tick “Participate in bonus offers” at sign-up|cochez « Participer aux offres bonus » à l’inscription|ضع علامة في خانة « المشاركة في عروض المكافآت » عند التسجيل/i)
+    expect(faq).toMatch(/only if a promo-code field is displayed/i)
+  })
+
   it('uses the international Linebet route and does not restrict the code to Senegal', () => {
     const page = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/page.tsx'), 'utf8')
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet/LinebetClient.tsx'), 'utf8')
