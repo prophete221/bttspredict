@@ -69,13 +69,16 @@ export default function LinebetInternationalGuide({ lang }: { lang: Lang }) {
         <p className="mt-2 text-sm leading-6 text-[var(--at-text-2)]">{copy.intro}</p>
         <h3 className="mt-5 text-sm font-bold text-[var(--at-text-1)]">{copy.stepsTitle}</h3>
         <ol className="mt-3 grid gap-3 sm:grid-cols-3">
-          {copy.steps.map(([title, body], index) => (
-            <li key={title} className="rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-              <span className="text-xs font-bold text-[var(--at-accent-bright)]">0{index + 1}</span>
-              <h4 className="mt-1 text-sm font-semibold text-[var(--at-text-1)]">{title}</h4>
-              <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{body}</p>
-            </li>
-          ))}
+          {copy.steps.map((step, index) => {
+            const [title, body] = step
+            return (
+              <li key={title} className="rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
+                <span className="text-xs font-bold text-[var(--at-accent-bright)]">0{index + 1}</span>
+                <h4 className="mt-1 text-sm font-semibold text-[var(--at-text-1)]">{title}</h4>
+                <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{body}</p>
+              </li>
+            )
+          })}
         </ol>
         <h3 className="mt-5 text-sm font-bold text-[var(--at-text-1)]">{copy.countryTitle}</h3>
         <p className="mt-2 text-sm leading-6 text-[var(--at-text-2)]">{copy.country}</p>
