@@ -49,7 +49,7 @@ function breadcrumbJsonLd() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Code promo 1xBet vipbtts : jusqu’à 300 % de bonus', item: PAGE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Code promo 1xBet vipbtts : où le saisir et le vérifier', item: PAGE_URL },
     ],
   }
 }
