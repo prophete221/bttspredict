@@ -2,11 +2,9 @@ import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
-import PromoVerificationGuide from '@/components/bttsbet/PromoVerificationGuide'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import { getDakarDateString } from '@/lib/dakar-date'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 
 const SITE_URL = 'https://bttspredict.com'
@@ -14,8 +12,8 @@ const SLUG = 'code-promo-linebet-senegal'
 const FR_URL = `${SITE_URL}/${SLUG}`
 const EN_URL = `${SITE_URL}/en/${SLUG}`
 const AR_URL = `${SITE_URL}/ar/${SLUG}`
-const TITLE_EN = 'Linebet Promo Code VISION221: Up to 300% Bonus (December 2026)'
-const TITLE_AR = 'برومو كود Linebet VISION221: مكافأة حتى 300% (ديسمبر 2026)'
+const TITLE_EN = 'Linebet promo code VISION221 for Senegal: check availability'
+const TITLE_AR = 'رمز Linebet الترويجي VISION221 للسنغال: تحقق من التوفر'
 
 export const dynamicParams = false
 
@@ -29,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
   const description = isEnglish
-    ? 'Linebet promo code VISION221, international: advertised deposit bonus up to 300%, cashback and weekly bonuses. Four-step activation guide and checks before depositing. 18+.'
-    : 'برومو كود Linebet الدولي VISION221: مكافأة إيداع معلنة تصل إلى 300% واسترداد نقدي ومكافآت أسبوعية. دليل التفعيل في 4 خطوات والتحقق من الشروط قبل الإيداع. +18.'
+    ? 'Linebet partner code VISION221 for Senegal: check service access, code acceptance and account terms. 18+.'
+    : 'رمز Linebet الشريك VISION221 للسنغال: تحقق من الوصول إلى الخدمة وقبول الرمز وشروط الحساب. +18.'
   return {
     title,
     description,
@@ -71,7 +69,6 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-    dateModified: getDakarDateString(),
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -87,7 +84,6 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="linebet" />
-      <PromoVerificationGuide bookmaker="linebet" lang={lang} />
       <PromoValueContent bookmaker="linebet" lang={lang} />
       <PromoRelatedLinks bookmaker="linebet-senegal" lang={lang} />
     </>
