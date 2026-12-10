@@ -58,6 +58,9 @@ try {
         isMobile: viewport.isMobile,
         hasTouch: viewport.hasTouch
       });
+      await context.addInitScript(() => {
+        localStorage.setItem("bttsbet_cookie_consent", JSON.stringify({ status: "accepted", preferences: { analytics: true }, timestamp: "visual-audit" }));
+      });
       const page = await context.newPage();
       page.setDefaultNavigationTimeout(30000);
       page.setDefaultTimeout(12000);
@@ -227,7 +230,28 @@ for (const viewportName of viewports.map(item => item.name)) {
     }
   }
 }
+// Capture the consent panel separately, with a clean browser storage state.
+const consentCaptures = {};
+for (const viewport of viewports) {
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    deviceScaleFactor: 1,
+    isMobile: viewport.isMobile,
+    hasTouch: viewport.hasTouch
+  });
+  const page = await context.newPage();
+  await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForTimeout(500);
+  const file = `consent-${viewport.name}.png`;
+  await page.screenshot({ path: path.join(DEST, file), fullPage: false, animations: "disabled" });
+  consentCaptures[viewport.name] = file;
+  await context.close();
+}
+const finalManifest = JSON.parse(await fs.readFile(path.join(DEST, "manifest.json"), "utf8"));
+finalManifest.consentCaptures = consentCaptures;
+await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify(finalManifest, null, 2));
 console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * viewports.length * 2}`);
+console.log(`VISUAL_AUDIT_CONSENT_CAPTURES count=${Object.keys(consentCaptures).length}`);
 console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length}`);
 if (failures.length) console.error(`VISUAL_AUDIT_FAILURES ${JSON.stringify(failures)}`);
 if (manifest.length !== routes.length || failures.length) process.exitCode = 1;
