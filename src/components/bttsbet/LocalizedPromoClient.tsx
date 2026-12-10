@@ -150,7 +150,7 @@ export default function LocalizedPromoClient({ bookmaker }: { bookmaker: Bookmak
     return (
       <>
         <Navbar />
-        <main id="main-content"><Star888PromoClient lang={langKey} showDownload variant="main" /></main>
+        <main id="main-content" lang={langKey} dir={langKey === 'ar' ? 'rtl' : 'ltr'}><Star888PromoClient lang={langKey} showDownload variant="main" /></main>
       </>
     )
   }
@@ -159,7 +159,7 @@ export default function LocalizedPromoClient({ bookmaker }: { bookmaker: Bookmak
   return (
     <>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" lang={langKey} dir={langKey === 'ar' ? 'rtl' : 'ltr'}>
         <PromoLandingShell
           brand={info.brand}
           code={info.code}
