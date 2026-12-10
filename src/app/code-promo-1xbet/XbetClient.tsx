@@ -12,7 +12,7 @@ export default function XbetClient() {
     <div className={`${styles.glassPage} ${styles.oneXbet}`}>
       <PromoLandingShell
         brand="1xBet"
-        code="vipbtts"
+        code={CODE}
         bookmakerId="1xbet"
         accent="#1B6EF3"
         logo="/logos/1xbet-logo.png"
