@@ -60,7 +60,7 @@ describe('hubs promotionnels FR/EN', () => {
     expect(related).toContain('All partner promo codes')
     expect(related).toContain('Page générée le')
     expect(related).not.toContain('Page vérifiée le')
-    expect(related).not.toMatch(/300\\s*%|cashback.{0,35}weekly bonus|bonus annoncé.{0,35}300|advertised bonus.{0,35}300|all countries/i)
+    expect(related).not.toMatch(/300\s*%|cashback.{0,35}weekly bonus|bonus annoncé.{0,35}300|advertised bonus.{0,35}300|all countries/i)
     expect(related).not.toContain('emerald')
   })
 
