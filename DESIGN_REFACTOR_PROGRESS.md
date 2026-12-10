@@ -1244,3 +1244,32 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Aucun changement de route, canonical ou hreflang n'a été demandé.
 - Tests de distinction ajoutés. Commits : `ad8e3cb4414c33a68f4543b9a83d14f92691cfc1`, `c2cd610dd2a06f4b392ee2213774f57d044e3cd2`, `564b1ecaa11fac645adcdee084103c92a5bba4b7`, `c0092b6ce46d42e9ca7a35063f9965b1ff015108`.
 - Le run visuel #62 a été annulé par les nouveaux commits successifs ; la campagne finale actuellement attendue est le run `48628091827` (visuel) et le build PR `48628096940`, SHA `c0092b6ce46d42e9ca7a35063f9965b1ff015108`.
+
+
+---
+
+## 28. Instruction propriétaire du 10 décembre 2026 — audit prioritaire des pages à trafic et vérité des offres partenaires
+
+### Périmètre visuel autorisé sur les pages SEO protégées
+- Instruction explicite du propriétaire : réaliser un audit visuel sérieux des pages les plus visitées et refaire leur design ainsi que leur hiérarchie visuelle.
+- Les cinq pages historiquement protégées peuvent recevoir une refonte strictement visuelle : structure de présentation, hiérarchie, hero, composants, cartes, typographie, espacements, contrastes, navigation visuelle, responsive mobile/tablette/desktop.
+- Interdictions inchangées sur ces cinq pages : ne pas modifier les URL, titles SEO, H1 textuels, meta descriptions, contenu éditorial stratégique/classé, canonical, hreflang, JSON-LD, redirections, liens SEO critiques ni fonctionnalités/données. Le texte existant peut être déplacé visuellement, jamais réécrit ou supprimé dans ce périmètre.
+- Pages protégées : `/en/btts-and-over-2-5-predictions-today`, `/en`, `/en/over-2-5/predictions/today`, `/`, `/en/ai-correct-score-predictions`.
+- Priorisation issue de l'export GSC 4–31 octobre 2026 : EN BTTS+Over 2.5 (333 clics), EN accueil (281), EN Over 2.5 (279), accueil FR (96), puis pages FR BTTS du jour (23) et Over 2.5 du jour (16). 90,2 % des clics de l'export viennent du mobile.
+- Chaque audit doit inclure captures réelles à 390 px mobile, 768 px tablette et 1440 px desktop, inspection pleine page, défauts de hiérarchie/lisibilité/densité/CTA, et comparaison avant/après. Les planches de contact seules ne suffisent pas.
+
+### Données commerciales confirmées par le propriétaire — règle obligatoire
+- Le propriétaire confirme pour TOUS les bookmakers partenaires concernés (Linebet, 1xBet, Melbet et 888Starz) les avantages suivants : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine.
+- Le propriétaire confirme que les codes partenaires sont utilisables dans tous les pays du monde.
+- Présenter ces avantages et la portée mondiale comme des affirmations commerciales confirmées par le propriétaire, dans les versions FR/EN/AR. Ne plus les qualifier de non confirmés, hypothétiques, dépendants du pays, ni demander au visiteur de vérifier si le code fonctionne dans son pays.
+- Codes exacts à préserver : Linebet `VISION221`, 1xBet `vipbtts`, Melbet `Bttswin`, 888Starz `btts221`.
+- Ne pas inventer d'autres montants, avantages, exigences de dépôt, free spins supplémentaires ou conditions chiffrées qui n'ont pas été fournis.
+- Les formulations contradictoires actuellement présentes dans `Star888PromoClient.tsx`, `LocalizedPromoClient.tsx`, `PromoValueContent.tsx`, les clients promo dédiés et les tests doivent être corrigées. Les tests ne doivent plus interdire les avantages confirmés par le propriétaire.
+
+### Reprise immédiate
+1. Terminer le run visuel #63 (`48628091827`, SHA applicatif `c0092b6ce46d42e9ca7a35063f9965b1ff015108`) et récupérer son artefact complet.
+2. Inspecter en pleine résolution les cinq pages protégées et les pages FR/EN à trafic, en mobile/tablette/desktop ; établir les corrections visuelles sans toucher aux textes/SEO gelés.
+3. Corriger les messages promotionnels partagés et dédiés pour appliquer uniformément les confirmations du propriétaire aux quatre bookmakers et aux trois langues ; mettre à jour les tests associés.
+4. Effectuer un contrôle de diff SEO avant/après sur les cinq pages protégées, puis build, tests et nouvelle campagne visuelle.
+5. Poursuivre ensuite l'audit des autres familles de pages selon la priorité de trafic et de conversion.
+6. PR #181 reste en brouillon. Aucun merge, aucune modification de `main`, aucun déploiement de production sans autorisation explicite.
