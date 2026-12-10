@@ -20,7 +20,7 @@ const PARTNERS: Record<Bookmaker, { name: string; code: string; href: string }> 
 
 const COPY = {
   fr: {
-    updated: 'Guide mis à jour le',
+    updated: 'Page générée le',
     offerTitle: 'Ce que l’offre annonce — et ce qu’il reste à vérifier',
     offerIntro: 'Les avantages ci-dessous sont ceux communiqués par BTTSPredict. Ils ne préjugent pas des conditions finales que l’opérateur applique à votre compte et à votre pays : chaque ligne indique le point à contrôler avant de déposer.',
     colItem: 'Avantage',
@@ -46,7 +46,7 @@ const COPY = {
     disclaimer: '18+ · Les paris sportifs comportent un risque de perte · Aucun gain n’est garanti · Liens d’affiliation rémunérés',
   },
   en: {
-    updated: 'Guide updated on',
+    updated: 'Page generated on',
     offerTitle: 'What the offer advertises — and what you still need to check',
     offerIntro: 'The benefits below are the ones communicated by BTTSPredict. They do not pre-empt the final terms the operator applies to your account and country: each line lists the point to verify before depositing.',
     colItem: 'Benefit',
@@ -72,7 +72,7 @@ const COPY = {
     disclaimer: '18+ · Sports betting carries a risk of loss · No winnings are guaranteed · Paid affiliate links',
   },
   ar: {
-    updated: 'آخر تحديث للدليل في',
+    updated: 'تاريخ إنشاء الصفحة',
     offerTitle: 'ما يعلنه العرض — وما يجب أن تتحقق منه',
     offerIntro: 'المزايا أدناه هي التي تنقلها BTTSPredict. وهي لا تسبق الشروط النهائية التي يطبقها المشغّل على حسابك وبلدك: كل سطر تُشير إلى النقطة التي تتحقق منها قبل الإيداع.',
     colItem: 'الميزة',
