@@ -975,3 +975,58 @@ La refonte ne pourra pas être considérée comme terminée sur la seule base du
 - **CI :** à vérifier sur le commit documentaire ; aucun statut vert ne doit être annoncé sans run réussi.
 - **Prochaine étape :** attendre la validation du propriétaire sur le plan avant toute modification éditoriale des pages.
 - **Autorisation merge/deploy :** non.
+
+
+---
+
+## 22. Session du 10 décembre 2026 — inspection visuelle initiale complète et feu vert éditorial
+
+### Autorisation reçue
+Le propriétaire autorise les corrections éditoriales après inspection visuelle de chaque page et de chaque langue, puis exige de nouvelles captures et une seconde inspection visuelle des corrections.
+
+### Vérification de reprise
+- Roadmap relue sur la branche active.
+- Branche : `refonte/promo-direction-artistique-2026-12-10`.
+- PR #181 toujours ouverte en brouillon.
+- Aucun changement de `main`, aucun merge ni déploiement.
+- Le run visuel #5 est attaché au commit source `10e09f2a48c4356f3647f65bdeb9ccc3a3957192`. Les commits depuis ce run sont documentaires uniquement ; aucune source applicative n'a changé depuis les captures.
+
+### Inspection visuelle initiale effectuée
+- Artefact #5 récupéré et extrait : `bttspredict-visual-audit-run-5.zip`.
+- Manifeste : 186 routes capturées, 186 mobiles à 390 px et 186 desktops à 1440 px, soit 372 captures.
+- Répartition : 97 FR, 84 EN, 5 AR/RTL.
+- Toutes les 186 routes ont été couvertes dans les planches de contact mobiles et desktop, ainsi que dans les planches pleine page. Les principales pages promotionnelles ont également été ouvertes individuellement à pleine résolution.
+- 0 échec de capture, 0 erreur console consignée, statut 200 dans l'environnement de prévisualisation pour les routes du manifeste.
+- Écart important à réconcilier : la description de PR mentionne 931 pages HTML, mais le manifeste du run #5 en atteste 186. Ne pas annoncer une couverture de 931 tant qu'un nouveau build ne le confirme pas.
+
+### Rapport
+- Créé : `docs/VISUAL_AUDIT_INITIAL_2026-12-10.md`.
+- Constat principal : pages promo trop longues et répétitives, allégations de bonus/300 %/cashback/bonus hebdomadaires/portée mondiale insuffisamment étayées pour les codes précis, FAQ trop longues et parfois redondantes, dates générées pouvant suggérer une vérification récente non effectuée, panneau de consentement masquant une partie du contenu mobile.
+- La base graphique sombre est cohérente ; les problèmes prioritaires sont la hiérarchie, la densité, la longueur et la fiabilité éditoriale, pas une simple recoloration.
+- La page d'accueil desktop présente un grand vide lorsque le flux de matchs est vide ; noter seulement, car les routes `/` et `/en` sont protégées.
+
+### Périmètre éditorial
+- 17 routes promo dans l'export : six FR, six EN et cinq AR.
+- Préserver les codes exacts : `VISION221`, `vipbtts`, `Bttswin`, `btts221`.
+- Réviser les variantes localisées des quatre partenaires ; distinguer code partenaire, lien affilié, APK et activation de l'offre.
+- Supprimer les avantages chiffrés ou promesses de portée internationale non vérifiés pour le code exact et le pays/compte.
+- Réduire les répétitions, FAQ, tableaux d'avantages non confirmés et dates générées qui ne représentent pas une vérification éditoriale réelle.
+- Conserver routes, canoniques, hreflang, données structurées cohérentes et liens affiliés, sous réserve des corrections éditoriales nécessaires.
+- Ne pas modifier les cinq pages SEO protégées, même si des observations visuelles y figurent.
+
+### Séquence obligatoire
+1. Inspection visuelle initiale (faite pour les 186 routes exportées).
+2. Corrections éditoriales des variantes promo publiées.
+3. Build/tests et contrôle des routes, SEO, codes, liens et structured data.
+4. Nouvelles captures complètes de toutes les routes exportées sur mobile et desktop ; ajouter tablette si le pipeline est adapté.
+5. Réinspection visuelle de chaque route et chaque langue, avec ouverture individuelle des pages promo corrigées.
+6. Rapport final avec les preuves et les limites.
+7. Aucun merge ni déploiement sans autorisation distincte.
+
+### État de reprise
+- Inspection initiale : terminée.
+- Corrections éditoriales : autorisées, à exécuter.
+- Captures après correction : à produire.
+- Inspection après correction : à exécuter après captures.
+- Tests/build/CI : non exécutés pendant cette session ; aucun statut vert à annoncer.
+- Prochaine tâche : corriger les composants éditoriaux partagés des pages promotionnelles et leurs métadonnées localisées, sans toucher aux pages protégées.
