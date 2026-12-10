@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: visual-preview-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-capture:
     name: Build branch and capture every generated page
