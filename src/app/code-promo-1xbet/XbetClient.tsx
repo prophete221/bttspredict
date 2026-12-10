@@ -5,14 +5,12 @@ import PromoLandingShell from '@/components/bttsbet/PromoLandingShell'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 import { getPromoFaq } from '@/lib/promo-faq'
 
-const CODE = 'vipbtts'
-const BRAND = '1xBet'
-export default function XbetClient(_props: { reviewDate?: string } = {}) {
+export default function XbetClient() {
   return (
     <div className={`${styles.glassPage} ${styles.oneXbet}`}>
       <PromoLandingShell
-        brand={BRAND}
-        code={CODE}
+        brand="1xBet"
+        code="vipbtts"
         bookmakerId="1xbet"
         accent="#1B6EF3"
         logo="/logos/1xbet-logo.png"
@@ -20,17 +18,16 @@ export default function XbetClient(_props: { reviewDate?: string } = {}) {
         signupUrl={AFFILIATE.oneXbet}
         downloadUrl={AFFILIATE.oneXbetDownload}
         lang="fr"
-        title="Code promo 1xBet vipbtts : jusqu’à 300 % de bonus en décembre 2026"
-        badge="CODE PROMO 1XBET"
-        intro="Le code 1xBet vipbtts est annoncé avec un bonus de dépôt jusqu’à 300 % pour l’ouverture du compte, du cashback et des bonus hebdomadaires. La disponibilité dépend du pays et du compte. Vérifiez que 1xBet accepte le code et affiche les conditions de l’offre dans votre espace avant tout dépôt."
-        offerHeadline="Bonus d’ouverture 1xBet : les trois avantages annoncés"
-        offerSub="Jusqu’à 300 % sur le dépôt d’ouverture · cashback · bonus hebdomadaires."
-        benefits={['Bonus de dépôt jusqu’à 300 % (annonce)', 'Cashback sur les mises de la semaine', 'Bonus hebdomadaires annoncés', 'Code présenté : vipbtts']}
+        title="Code promo 1xBet vipbtts : où le saisir et le vérifier"
+        badge="CODE PARTENAIRE 1XBET"
+        intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Nous n’avons pas confirmé qu’il active une promotion précise. La disponibilité dépend du pays et du compte : vérifiez que 1xBet reconnaît le code et affiche les conditions applicables avant tout dépôt."
+        offerHeadline="Statut du code partenaire"
+        offerSub="Code présenté par BTTSPredict. Bonus associé et éligibilité non confirmés indépendamment."
+        benefits={[]}
         steps={[
-          { n: '01', title: 'Copier le code exact', desc: 'Recopiez vipbtts en minuscules, sans espace ni ajout.' },
-          { n: '02', title: 'Choisir le mode d’inscription', desc: 'Choisissez l’un des modes proposés par 1xBet dans votre pays.' },
-          { n: '03', title: 'Saisir le code et vérifier les options', desc: 'Saisissez vipbtts uniquement si un champ promotionnel est proposé. Suivez les options réellement affichées, puis vérifiez que le code et les conditions sont confirmés sur votre compte.' },
-          { n: '04', title: 'Effectuer le dépôt d’ouverture', desc: 'Ne déposez qu’après avoir lu les conditions exactes et vérifié l’offre affichée par l’opérateur.' },
+          { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
+          { n: '02', title: 'Vérifier le champ de code', desc: 'Saisissez-le uniquement si 1xBet affiche un champ promotionnel, puis vérifiez qu’il est accepté.' },
+          { n: '03', title: 'Lire les conditions', desc: 'Consultez les règles de l’offre affichée pour votre pays et votre compte avant tout dépôt.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}
       />
