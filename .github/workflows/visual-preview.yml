@@ -1,0 +1,83 @@
+name: Visual preview of redesign branch
+
+on:
+  push:
+    branches:
+      - refonte/promo-direction-artistique-2026-12-10
+    paths:
+      - .github/workflows/visual-preview.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-capture:
+    name: Build branch and capture rendered pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout redesign branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Build static export from this branch
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx --yes playwright@1.57.0 install chromium
+
+      - name: Serve the built branch locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes serve@14.2.4 out --listen 3000 >/tmp/bttspredict-preview.log 2>&1 &
+          echo $! >/tmp/bttspredict-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/bttspredict-preview.log
+          exit 1
+
+      - name: Capture branch pages at mobile and desktop sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p visual-preview
+          capture_page() {
+            local slug="$1"
+            local path="$2"
+            for viewport in "mobile:390,844" "desktop:1440,900"; do
+              local name="${viewport%%:*}"
+              local size="${viewport#*:}"
+              local url="http://127.0.0.1:3000${path}"
+              npx --yes playwright@1.57.0 screenshot \
+                --browser chromium --viewport-size="$size" --wait-for-timeout=5000 \
+                "$url" "visual-preview/${slug}-${name}-viewport.png"
+              npx --yes playwright@1.57.0 screenshot \
+                --browser chromium --viewport-size="$size" --full-page --wait-for-timeout=5000 \
+                "$url" "visual-preview/${slug}-${name}-full.png"
+            done
+          }
+          capture_page home-fr /
+          capture_page promo-hub /codes-promo
+          capture_page btts-today /btts/predictions/today
+          capture_page vip /vip
+
+      - name: Upload branch screenshot evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: bttspredict-redesign-branch-preview
+          path: visual-preview/
+          if-no-files-found: error
+          retention-days: 14
