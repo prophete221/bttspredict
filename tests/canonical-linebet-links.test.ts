@@ -6,7 +6,6 @@ const linkSources = [
   'src/components/bttsbet/PartnerSignupBand.tsx',
   'src/components/bttsbet/FreePredictionsWidget.tsx',
   'src/app/vip/VipJourneyModal.tsx',
-  'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
   'src/app/code-promo-1xbet/XbetClient.tsx',
   'src/app/code-promo-melbet/MelbetClient.tsx',
 ]
@@ -18,5 +17,15 @@ describe('liens internes Linebet canoniques', () => {
       expect(source, file).toContain('/code-promo-linebet')
       expect(source, file).not.toContain('/code-promo-linebet-senegal')
     }
+  })
+
+  it('relie la page Sénégal à la page internationale canonique sans créer de lien retour vers le slug Sénégal', () => {
+    const related = readFileSync('src/components/bttsbet/PromoRelatedLinks.tsx', 'utf8')
+    const page = readFileSync('src/app/code-promo-linebet-senegal/page.tsx', 'utf8')
+    const international = related.split("if (bookmaker === 'linebet')")[1]?.split("if (bookmaker === 'linebet-senegal')")[0] ?? ''
+    const senegal = related.split("if (bookmaker === 'linebet-senegal')")[1]?.split("if (bookmaker === '888starz')")[0] ?? ''
+    expect(page).toContain('PromoRelatedLinks bookmaker="linebet-senegal"')
+    expect(international).not.toContain('/code-promo-linebet-senegal')
+    expect(senegal).toContain("href: '/code-promo-linebet'")
   })
 })
