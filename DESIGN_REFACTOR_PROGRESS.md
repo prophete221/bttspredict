@@ -1635,3 +1635,101 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le mode `history-json-only` continue d'exclure `index.html` et n'autorise que `win-history.json` et `history-exclusions.json`.
 - Branche de correction : `fix/code-only-home-shell-2026-12-11`, basée sur le dernier commit de production. Tests de diff et d'allowlist mis à jour pour prouver l'inclusion du shell racine et le maintien des exclusions.
 - Aucun nouveau déploiement avant CI verte. La production n'est pas encore conforme au nouveau hero.
+
+
+---
+
+## 40. Règles obligatoires — audit artistique et refonte globale avec outillage réel (11 décembre 2026)
+
+### Décision du propriétaire
+
+Le propriétaire exige que chaque outil présenté pour l'audit et la refonte soit réellement employé en temps réel. Il est interdit de déclarer un audit, un rapport, une correction ou une refonte terminé si la chaîne complète de contrôles ci-dessous n'a pas été exécutée et si ses preuves ne sont pas archivées. Une recommandation d'outil, une capture générée mais non ouverte, une lecture du code seule ou un test automatisé isolé ne constituent jamais une preuve d'inspection visuelle.
+
+### Outils obligatoires et preuve d'emploi
+
+Chaque campagne d'audit/refonte doit utiliser tous les outils suivants. L'absence d'accès, l'échec d'exécution ou l'absence de preuve bloque le statut « terminé » ; ne jamais simuler leur utilisation ni remplacer silencieusement un outil par un autre.
+
+1. **Figma — référence artistique et design system**
+   - Utiliser réellement le connecteur Figma pour créer ou mettre à jour le fichier de référence de la refonte.
+   - Documenter les variables/tokens (couleurs, typographie, espacements, rayons, ombres, états), composants et variantes responsive.
+   - Les décisions artistiques finales doivent être représentées dans Figma avant leur intégration.
+   - Preuve obligatoire : URL/identifiant du fichier, pages/frames modifiés et captures ou résultat du connecteur.
+
+2. **MagicPath — exploration et prototype**
+   - Utiliser réellement MagicPath pour explorer/prototyper la direction artistique validée et les gabarits représentatifs.
+   - Comparer le prototype aux captures de production et au design system Figma ; ne pas traiter une maquette comme preuve du rendu de production.
+   - Preuve obligatoire : identifiant/URL du projet ou du canvas et vues effectivement produites.
+
+3. **Playwright — navigateur et régression visuelle**
+   - Exécuter un vrai navigateur sur le build contrôlé, après hydratation JavaScript.
+   - Capturer chaque route publique et chaque famille de gabarits, au minimum mobile 390×844 et 375×812, tablette 768×1024 et desktop 1440×1000 ; ajouter 320 px pour les cas étroits et les largeurs nécessaires aux layouts.
+   - Contrôler les pages FR/EN/AR uniquement lorsque ces routes existent réellement ; tester RTL sur toutes les routes arabes publiées.
+   - Parcourir le haut, le milieu et le bas des pages longues, ainsi que les états utiles : consentement, menu, filtres, données présentes/absentes, verrouillage VIP, formulaires et navigation.
+   - Les captures doivent être ouvertes et inspectées visuellement. Une URL de capture ou une mesure DOM non visualisée ne suffit pas.
+   - Effectuer des comparaisons avant/après et conserver les captures datées avec les dimensions, route, langue, commit et état de consentement.
+
+4. **Product Design — audit UX spécialisé**
+   - Charger et suivre le workflow Product Design approprié (brief/contexte puis audit) avant chaque campagne correspondante.
+   - Employer réellement son audit de parcours/écrans lorsque l'accès au workflow est disponible ; consigner les constats UX, accessibilité, hiérarchie et parcours.
+   - Si ce workflow n'est pas accessible dans l'environnement courant, l'indiquer comme BLOQUÉ et ne pas déclarer l'audit complet. Ne pas prétendre que la lecture de sa documentation équivaut à l'exécution de l'audit.
+
+5. **axe-core — accessibilité**
+   - Exécuter axe-core sur les routes et états représentatifs, après rendu/hydratation, pour mobile et desktop.
+   - Rapporter les violations, sévérités, éléments concernés et règles ; corriger ou documenter explicitement chaque exception justifiée.
+   - Preuve obligatoire : résultats JSON/rapport horodaté liés au commit et aux URL testées.
+
+6. **Stylelint — qualité et cohérence CSS**
+   - Exécuter Stylelint sur l'ensemble des feuilles CSS/SCSS incluses dans le périmètre, avec la configuration du dépôt.
+   - Identifier règles dupliquées, conflits, spécificité excessive, sélecteurs morts, !important, exceptions et incohérences de tokens. Ne pas réécrire aveuglément les styles historiques.
+   - Corriger les problèmes pertinents, ajouter/ajuster des tests de garde lorsque cela est approprié et relancer Stylelint.
+   - Preuve obligatoire : commande, version, périmètre, sortie complète et statut.
+
+7. **GitHub — traçabilité et validation**
+   - Toutes les modifications sur une branche dédiée, jamais directement sur main.
+   - Chaque session lit cette feuille de route, reprend le dernier point non terminé et la met à jour avec les preuves.
+   - CI complète obligatoire : tests, guards, lint, TypeScript, build et contrôles spécifiques de préservation SEO/données.
+   - Conserver les commits, PR, checks et liens de preuves. Aucun merge ou déploiement sans autorisation explicite du propriétaire.
+
+### Portes de validation non négociables
+
+Une étape ne peut être marquée TERMINÉE que si toutes les conditions applicables sont remplies :
+
+- [ ] Inventaire actuel des routes vérifié depuis le dépôt et comparé aux routes réellement publiées ; distinguer pages éditoriales, locales, dynamiques et gabarits de match.
+- [ ] Captures Playwright réellement ouvertes et inspectées pour chaque route/gabarit requis et chaque viewport défini.
+- [ ] Audit Product Design exécuté et rapport conservé ; sinon statut BLOQUÉ.
+- [ ] Fichier Figma de référence réellement créé/mis à jour et décisions de design documentées.
+- [ ] Prototype MagicPath réellement créé/actualisé et comparé au design system.
+- [ ] axe-core exécuté ; violations corrigées ou exceptions justifiées.
+- [ ] Stylelint exécuté sur le périmètre CSS complet ; erreurs pertinentes corrigées et commande relancée.
+- [ ] Tests fonctionnels, tests unitaires, guards, lint, TypeScript et build tous verts sur le SHA final.
+- [ ] Comparaison visuelle avant/après réalisée sur les mêmes routes, viewports, langues et états.
+- [ ] Aucun texte, titre, description, canonical, signal SEO protégé, lien affilié, donnée, calcul, historique ou parcours métier modifié sans autorisation spécifique.
+- [ ] Feuille de route mise à jour avec SHA, outils réellement utilisés, versions/commandes, résultats, captures, liens de preuves, limites et tâches restantes.
+
+**Règle de blocage :** si un seul outil obligatoire ne peut pas être exécuté, si une capture n'a pas été effectivement visualisée, si une route reste non inspectée dans le périmètre déclaré ou si un contrôle échoue, le livrable reste EN COURS ou BLOQUÉ. Il est interdit de remettre un « rapport final », de déclarer une correction terminée ou de passer à l'étape suivante. Communiquer uniquement les faits vérifiés, les blocages et la prochaine action nécessaire.
+
+### Ordre obligatoire de la refonte artistique
+
+1. Geler le périmètre et inventorier les routes, gabarits, langues, composants partagés et états.
+2. Auditer visuellement la production actuelle avec Playwright ; ouvrir et examiner les captures.
+3. Réaliser l'audit UX Product Design et les contrôles axe-core/Stylelint.
+4. Établir et faire valider la direction artistique et le design system dans Figma.
+5. Produire les prototypes MagicPath correspondant aux gabarits représentatifs.
+6. Corriger d'abord les fondations CSS et composants partagés, puis les pages par famille de gabarits.
+7. Répéter l'intégralité des contrôles et comparer avant/après.
+8. Seulement après réussite de toutes les portes, soumettre le rapport complet et demander l'autorisation de passer à l'étape suivante.
+
+### Protection des pages et du périmètre
+
+- L'audit initial est strictement en lecture seule.
+- Ne pas considérer une route accessible comme une page produit achevée : vérifier son statut dans le code, son contenu, sa fonction et son historique. En particulier, le statut de `/prediction-aviator` doit être établi avant toute décision.
+- La page VIP et son historique de création/implémentation doivent être vérifiés dans Git avant d'affirmer qui l'a créée ou à quel moment.
+- Les cinq pages SEO protégées, les textes/titres/métadonnées, les données et historiques, les URL affiliées, les parcours de paiement et les pipelines restent gelés sauf autorisation explicite.
+- Priorité mobile ; aucune régression tablette/desktop ni EN/AR/RTL.
+- Pas de fusion ni de déploiement sans validation explicite.
+
+### État de démarrage de cette règle
+
+- Cette règle est ajoutée à la feuille de route sur une branche documentaire dédiée.
+- Aucun code applicatif, CSS, donnée, route, SEO, main ou production n'est modifié par cette mise à jour.
+- Les outils Figma, MagicPath, Playwright, Product Design, axe-core et Stylelint ne sont **pas déclarés exécutés** par le seul fait de cette mise à jour. Leur exécution réelle constitue le travail restant de la campagne d'audit/refonte.
