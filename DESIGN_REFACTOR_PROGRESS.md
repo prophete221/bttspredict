@@ -1,3 +1,17 @@
+> **MISE À JOUR — 11 DÉCEMBRE 2026, extension des règles à l'ensemble des familles**
+>
+> - Base : `main` @ `e2be4988c9287a04314aa9714d342c1776663aac`. Branche dédiée : `refactor/unified-visual-system-2026-12-11`.
+> - Migration visuelle étendue : accueil, système de navigation, dashboard BTTS, cartes partagées, pages BTTS/Over 2.5/Score exact/match/résultats/statistiques, pages promo et pages VIP.
+> - Fichiers modifiés : `src/app/art-2026.css`, `src/app/layout.tsx`, `src/app/vip/vip.css`, `src/app/vip/VipPlans.tsx`, `src/components/bttsbet/PromoBookmakerGlass.module.css`, `src/components/bttsbet/PromoPageRedesign.module.css`, `.github/workflows/visual-preview.yml`, ce document.
+> - Les accents rouges/verts décoratifs historiques des pages VIP et les palettes saturées des pages promo ont été ramenés à Glacier Data. Les verts WhatsApp/états de résultat gardent leur rôle sémantique ou de marque. Les liens, libellés, codes, prix, routes, contenus, données et parcours n'ont pas été modifiés.
+> - Contrôle statique après la dernière tranche : équilibre des accolades = 0 sur les quatre feuilles CSS principales contrôlées. Ce contrôle ne remplace pas un build ni un rendu navigateur.
+> - CI sur un SHA antérieur (`2f4229ef`) : tests Node, tests Python, lint et TypeScript observés réussis ; build encore en cours au dernier relevé. Les changements CSS supplémentaires ont déclenché de nouveaux workflows sur le SHA final `f52d394e874dae6800def6c1e76b4b8065cd7b33), mais leurs résultats finaux restent en attente.
+> - Audit visuel Playwright complet multi-pages / multi-viewports également en attente ; les workflows plus anciens ont été annulés automatiquement lors de la mise à jour de la branche. Ne pas déclarer la refonte validée avant le run final.
+> - PR #187 ouverte vers `main). Le job `deploy` est sauté sur PR ; aucun merge ni transfert FTP n'a été effectué. Si les validations sont vertes, la livraison autorisée doit rester code-only avec marqueur `[code-only]`, sans actualisation des données ni purge d'archives.
+> - Dernier contrôle de comparaison avant cette mise à jour : 16 commits devant `main`, 0 derrière ; 8 fichiers dans le diff. `main) et la production restent inchangées.
+>
+---
+
 > **MISE À JOUR — 11 DÉCEMBRE 2026, tranche de cohérence étendue**
 >
 > - Branche active : `refactor/unified-visual-system-2026-12-11`, basée sur `main` @ `e2be4988c9287a04314aa9714d342c1776663aac`.
