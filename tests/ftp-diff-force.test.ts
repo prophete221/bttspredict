@@ -76,7 +76,8 @@ describe('ftp-diff forced paths', () => {
     expect(stats.changedPaths).toContain('index.html')
     expect(stats.changedPaths).toHaveLength(5)
     expect(stats.bytesToAdd).toBe(
-      Buffer.byteLength(files['team-media/crest.jpg'])
+      Buffer.byteLength(files['index.html'])
+      + Buffer.byteLength(files['team-media/crest.jpg'])
       + Buffer.byteLength(files['_next/static/chunks/app/predictions.json/route-123.js'])
       + Buffer.byteLength(files['robots.txt'])
       + Buffer.byteLength(files['sitemap.xml']),
