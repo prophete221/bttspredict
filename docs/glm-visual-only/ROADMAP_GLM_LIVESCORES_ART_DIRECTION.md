@@ -52,3 +52,13 @@ Réutiliser uniquement les principes visuels observables de LiveScoresWebApp. BT
 - Cahier des charges et feuille de route créés sur une branche documentaire.
 - Pas de modification applicative.
 - En attente de transmission à GLM et de son rapport d'arrêt.
+
+
+## Verrou de livraison — obligatoire
+
+- GLM crée une **nouvelle branche d'implémentation dédiée** depuis le `main` vérifié. La branche documentaire actuelle sert uniquement à conserver le cahier des charges.
+- Tous les changements applicatifs restent sur cette branche. `main` est strictement intouchable : aucun commit, push, cherry-pick, rebase, écriture ou modification directe sans autorisation explicite préalable du propriétaire.
+- Avant toute fusion ou tout déploiement, GLM remet un rapport final complet au propriétaire et à ChatGPT : SHA/base, diff exhaustif, fichiers modifiés, captures avant/après post-hydratation, tests et logs, comparatifs de non-régression (contenus, titres, routes, liens, fonctions, données, API et SEO), contrôle FR/EN/AR/RTL et responsive, risques et éléments NON VÉRIFIÉS.
+- ChatGPT examine les preuves et rend une recommandation explicite **VALIDER** ou **REJETER / DEMANDER DES CORRECTIONS**. Tout manque ou échec bloque la livraison.
+- Une recommandation favorable ne constitue pas une autorisation de fusion ou de déploiement : le propriétaire doit donner une autorisation explicite pour la fusion dans `main`, puis une autorisation distincte pour le déploiement.
+- Sans ces autorisations, la PR reste non fusionnée et aucun déploiement n'est lancé.
