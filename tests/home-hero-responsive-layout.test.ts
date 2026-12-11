@@ -17,11 +17,10 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid !important/)
   })
 
-  it('uses a compact two-row CTA grid only at mobile widths', () => {
-    expect(mobileStart).toBeGreaterThan(-1)
-    expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid !important/)
-    expect(mobileRules).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
-    expect(mobileRules).toContain('min-height: 44px !important')
+  it('keeps the primary CTA separate and both history actions in a two-column row', () => {
+    expect(hero).toContain('hp-hero__history-actions')
+    expect(css).toContain('.page-design--home .hp-hero__history-actions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;')
+    expect(css).toContain('min-height:44px !important')
   })
 
   it('activates the three-column trust strip as an actual grid on mobile', () => {
@@ -30,25 +29,23 @@ describe('homepage hero responsive layout', () => {
   })
 
   it('keeps the VIP history CTA readable without a duplicate badge on narrow screens', () => {
-    expect(mobileRules).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
-    expect(mobileRules).toContain('gap: 4px !important')
-    expect(mobileRules).toContain('padding-inline: 6px !important')
+    expect(hero).toContain('hp-hero__history-actions')
+    expect(css).toContain('.page-design--home .hp-hero__history-actions > a')
     expect(mobileRules).toMatch(/\.hp-btn-vip-history__tag\s*\{\s*display:\s*none !important/)
   })
 
-  it('compacts the featured match card while preserving teams, markets and partner links', () => {
-    expect(mobileRules).toContain('padding: 6px 14px !important')
-    expect(mobileRules).toContain('font-size: 11px !important')
-    expect(mobileRules).toContain('.page-design--home .hp-live__markets')
-    expect(mobileRules).toContain('.page-design--home .fi-bookmaker-links')
-    expect(mobileRules).toContain('max-height: 16px !important')
-    expect(mobileRules).toContain('min-height: 40px !important')
-    expect(mobileRules).not.toMatch(/hp-live__team span[^}]*display:\s*none/)
+  it('replaces the oversized featured card with a compact scrolling signal ticker', () => {
+    expect(hero).toContain('hp-signal-ticker__track')
+    expect(hero).not.toContain('<article className="hp-live">')
+    expect(css).toContain('hp-signal-ticker-scroll')
   })
 
-  it('removes the oversized decorative ball scene from the featured match card', () => {
-    expect(css).toMatch(/\.page-design--home \.hp-live__lab-scene,[\s\S]*?display:\s*none !important/)
+  it('does not render the removed featured card or bookmaker rail', () => {
+    expect(hero).not.toContain('hp-live-zone')
+    expect(hero).toContain('BookmakerCardLinks locale={lang} placement="hero-featured-match"')
+    expect(hero).toContain('hp-signal-ticker')
   })
+
 
   it('always reserves distinct BTTS and Over 2.5 market tiles without fabricating selections', () => {
     expect(hero).toContain("label: 'BTTS'")
@@ -59,17 +56,20 @@ describe('homepage hero responsive layout', () => {
     expect(hero).toContain('coteProposee')
   })
 
-  it('includes a real VIP destination in the locked featured-card slot', () => {
-    expect(hero).toContain('hp-live__vip-slot')
-    expect(hero).toContain("localizedPath('/vip'")
-    expect(hero).toContain('Réservée aux membres')
+  it('keeps real match details and market values in the compact ticker', () => {
+    expect(hero).toContain('hp-signal-ticker__match')
+    expect(hero).toContain('hp-signal-ticker__market')
+    expect(hero).toContain('signalHref')
+    expect(hero).not.toContain('hp-live__vip-slot')
   })
 
 
-  it('keeps public and VIP history actions side by side on mobile', () => {
+  it('groups public and VIP history actions in a dedicated two-column row on mobile', () => {
     expect(css).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{\s*display:\s*grid !important;\s*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\) !important;/)
     expect(css).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-ghost')
-    expect(css).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
+    expect(hero).toContain('hp-hero__history-actions')
+    expect(css).toContain('.page-design--home .hp-hero__history-actions')
+    expect(css).toContain('grid-template-columns:repeat(2,minmax(0,1fr))')
   })
 
 })

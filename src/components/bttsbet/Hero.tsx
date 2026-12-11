@@ -17,10 +17,9 @@ import { getDakarDayDiff, hasDakarKickoffPassed } from '@/lib/dakar-date'
  * puis bandeau défilant des grands clubs européens suivis (décoratif,
  * logos locaux, défilement infini, pause au survol, désactivable via
  * prefers-reduced-motion).
- * Colonne droite : carte « Signal en vedette » — un match à venir du flux
- * predictions.json, avec uniquement les marchés publics suivis (BTTS et Over 2.5).
- * sans aucune statistique inventée. Fallback si flux vide : pipeline
- * de traitement factuel (4 étapes de la méthode).
+ * Sous le hero : un ticker compact des matchs à venir du flux predictions.json,
+ * avec uniquement les marchés publics suivis (BTTS et Over 2.5).
+ * Aucune sélection ni cote n'est inventée.
  * La carte « Centre de transparence » est supprimée (décision produit).
  * Aucun pourcentage de réussite affiché ici.
  */
@@ -122,7 +121,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
 
-  const [featured, setFeatured] = useState<FeedItem | null>(null)
+  const [featuredMatches, setFeaturedMatches] = useState<FeedItem[]>([])
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -139,37 +138,18 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
         const upcoming = raw
           .filter(m => !hasDakarKickoffPassed(m.date, m.time) && publicPicks(m).length > 0)
           .sort((a, b) => dataRichness(b) - dataRichness(a))
-        setFeatured(upcoming[0] || null)
+        setFeaturedMatches(upcoming.slice(0, 6))
         setReady(true)
       })
     return () => { cancelled = true }
   }, [])
 
-  const m = featured
-  const diff = m ? dayDiff(m.date) : 999
-  const dayLabel = !m
-    ? ''
-    : diff === 0 ? t.home2.mcToday : diff === 1 ? t.home2.mcTomorrow : formatDay(m.date, lang)
-
-  const picks: MarketPick[] = m ? publicPicks(m) : []
-  const featuredMarkets = [
-    { key: 'btts', label: 'BTTS', pick: picks.find(p => isBttsMarket(p.type)) },
-    { key: 'over25', label: 'Over 2.5', pick: picks.find(p => isOver25Market(p.type)) },
-  ]
+  const m = featuredMatches[0] ?? null
 
   const pickWord = (word: string) =>
     word === 'Oui' ? t.predictions.bttsYes : word === 'Non' ? t.predictions.bttsNo : word
 
-  const liveHref = m && m.home && m.away && m.date
-    ? localizedPath(`/match/${generateMatchSlug(m.home, m.away, m.date)}`, lang)
-    : ''
 
-  const pipeline = [
-    { n: '01', title: t.home2.met1T },
-    { n: '02', title: t.home2.met2T },
-    { n: '03', title: t.home2.met3T },
-    { n: '04', title: t.home2.met4T },
-  ]
 
   return (
     <section ref={sectionRef} className="hp-hero hp-hero--refonte relative overflow-hidden">
@@ -225,19 +205,14 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                 {t.home2.heroCtaPrimary}
                 
               </MovingGradientButton>
-              <a href={localizedPath('/historique', lang)} data-cta="hero-history" className="hp-btn-ghost">
-                {t.home2.heroCtaSecondary}
-              </a>
-              <a
-                href={`${localizedPath('/vip', lang === 'ar' ? 'en' : lang)}#historique-vip`}
-                data-cta="hero-vip-history"
-                className="hp-btn-vip-history"
-                aria-label={lang === 'en' ? 'View VIP prediction history' : lang === 'ar' ? 'عرض سجل توقعات VIP' : 'Consulter l’historique des pronostics VIP'}
-              >
-                <span className="hp-btn-vip-history__spark" aria-hidden="true">✦</span>
-                {lang === 'en' ? 'VIP history' : lang === 'ar' ? 'سجل VIP' : 'Historique VIP'}
-                <span className="hp-btn-vip-history__tag" aria-hidden="true">VIP</span>
-              </a>
+              <div className="hp-hero__history-actions">
+                <a href={localizedPath('/historique', lang)} data-cta="hero-history" className="hp-btn-ghost">{t.home2.heroCtaSecondary}</a>
+                <a href={`${localizedPath('/vip', lang === 'ar' ? 'en' : lang)}#historique-vip`} data-cta="hero-vip-history" className="hp-btn-vip-history" aria-label={lang === 'en' ? 'View VIP prediction history' : lang === 'ar' ? 'عرض سجل توقعات VIP' : 'Consulter l’historique des pronostics VIP'}>
+                  <span className="hp-btn-vip-history__spark" aria-hidden="true">✦</span>
+                  {lang === 'en' ? 'VIP history' : lang === 'ar' ? 'سجل VIP' : 'Historique VIP'}
+                  <span className="hp-btn-vip-history__tag" aria-hidden="true">VIP</span>
+                </a>
+              </div>
             </div>
 
             <ul className="hp-hero__trust" aria-label={lang === 'en' ? 'Platform signals' : lang === 'ar' ? 'إشارات المنصة' : 'Signaux plateforme'}>
@@ -262,99 +237,47 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
 
           </div>
 
-          {/* ═══ Carte « Signal en vedette » — vraies données du flux ═══ */}
-          <aside className="hp-live-zone" aria-label={t.home2.heroLiveEyebrow}>
-            <div className="hp-live-halo" aria-hidden="true" />
-            <article className="hp-live">
-              <header className="hp-live__head">
-                <p className="hp-live__eyebrow">
-                  <span className="hp-live__pulse" aria-hidden="true" />
-                  {t.home2.heroLiveEyebrow}
-                </p>
-                <span className="hp-live__badge">{t.home2.heroLiveBadge}</span>
-              </header>
 
-              {!ready ? (
-                <div className="hp-live__skeleton" aria-hidden="true" />
-              ) : m ? (
-                <>
-                  <div className="hp-live__meta">
-                    <span className="hp-live__league">{m.league}</span>
-                    <span className="hp-live__when">
-                      <time dateTime={`${m.date}T${m.time || '00:00'}:00Z`}>{m.time}</time>
-                      <small>{t.home2.mcTz}</small>
-                      <em>{dayLabel}</em>
-                    </span>
-                  </div>
-
-                  <div className="hp-live__teams">
-                    <div className="hp-live__team">
-                      {m.homeLogo && <img src={m.homeLogo} alt="" width={30} height={30} loading="lazy" />}
-                      <span>{m.home}</span>
-                    </div>
-                    <div className="hp-live__sep" aria-hidden="true"><i>VS</i></div>
-                    <div className="hp-live__team">
-                      {m.awayLogo && <img src={m.awayLogo} alt="" width={30} height={30} loading="lazy" />}
-                      <span>{m.away}</span>
-                    </div>
-                  </div>
-
-                  <div className="hp-live__markets" aria-label={lang === 'en' ? 'Featured markets' : lang === 'ar' ? 'الأسواق المعروضة' : 'Marchés présentés'}>
-                    {featuredMarkets.map(({ key, label, pick }) => {
-                      const odds = formatOdds(pick)
+        </div>
+        <div className="hp-signal-ticker" aria-label={lang === 'en' ? 'Featured match signals' : lang === 'ar' ? 'إشارات المباريات' : 'Signaux des matchs'}>
+          {ready && m ? (
+            <div className="hp-signal-ticker__viewport">
+              <div className="hp-signal-ticker__track">
+                {[0, 1].map(copy => (
+                  <div className="hp-signal-ticker__group" key={copy} aria-hidden={copy === 1}>
+                    {featuredMatches.map(signal => {
+                      const signalPicks = publicPicks(signal)
+                      const signalDiff = dayDiff(signal.date)
+                      const signalDayLabel = signalDiff === 0 ? t.home2.mcToday : signalDiff === 1 ? t.home2.mcTomorrow : formatDay(signal.date, lang)
+                      const signalHref = signal.home && signal.away && signal.date
+                        ? localizedPath(`/match/${generateMatchSlug(signal.home, signal.away, signal.date)}`, lang)
+                        : ''
+                      const markets = [
+                        { key: 'btts', label: 'BTTS', pick: signalPicks.find(p => isBttsMarket(p.type)) },
+                        { key: 'over25', label: 'Over 2.5', pick: signalPicks.find(p => isOver25Market(p.type)) },
+                      ]
                       return (
-                        <div key={key} className={`hp-live__market-card hp-live__market-card--${key}`}>
-                          <span className="hp-live__market-label">{label}</span>
-                          <strong>{pick ? pickWord(pick.prediction) : (lang === 'en' ? 'Not published' : lang === 'ar' ? 'غير منشور' : 'Non publié')}</strong>
-                          <small>{odds ? `${lang === 'en' ? 'Odds' : lang === 'ar' ? 'السعر' : 'Cote'} ${odds}` : (lang === 'en' ? 'Not supplied' : lang === 'ar' ? 'غير متاح' : 'Non fournie')}</small>
+                        <div className="hp-signal-ticker__item" key={`${signal.date}-${signal.home}-${signal.away}`}>
+                          <span className="hp-signal-ticker__live"><i />SIGNAL</span>
+                          <span className="hp-signal-ticker__league">{signal.league}</span>
+                          <span className="hp-signal-ticker__match">{signal.home} <b>VS</b> {signal.away}</span>
+                          <span className="hp-signal-ticker__time">{signal.time} GMT · {signalDayLabel}</span>
+                          {markets.map(({ key, label, pick }) => (
+                            <span className={`hp-signal-ticker__market hp-signal-ticker__market--${key}`} key={key}>
+                              <b>{label}</b>{pick ? pickWord(pick.prediction) : (lang === 'en' ? 'Not published' : lang === 'ar' ? 'غير منشور' : 'Non publié')}
+                              {formatOdds(pick) ? <small>{formatOdds(pick)}</small> : null}
+                            </span>
+                          ))}
+                          {signalHref && <a href={signalHref} tabIndex={copy === 1 ? -1 : undefined}>{lang === 'en' ? 'Analysis' : lang === 'ar' ? 'التحليل' : 'Analyse'}</a>}
                         </div>
                       )
                     })}
+                    <BookmakerCardLinks locale={lang} placement="hero-featured-match" />
                   </div>
-
-                  <div className="hp-live__vip-slot">
-                    <div>
-                      <span className="hp-live__vip-label">{lang === 'en' ? 'VIP selection' : lang === 'ar' ? 'اختيار VIP' : 'Sélection VIP'}</span>
-                      <strong>{lang === 'en' ? 'Members only' : lang === 'ar' ? 'للأعضاء فقط' : 'Réservée aux membres'}</strong>
-                    </div>
-                    <a href={localizedPath('/vip', lang === 'ar' ? 'en' : lang)} aria-label={lang === 'en' ? 'Access VIP membership' : lang === 'ar' ? 'الدخول إلى VIP' : 'Accéder à l’espace VIP'}>🔒 {lang === 'en' ? 'Access VIP' : lang === 'ar' ? 'دخول VIP' : 'Accéder au VIP'}</a>
-                  </div>
-
-                  {picks.length > 0 && (
-                    <div className="hp-live__bookmakers">
-                      <BookmakerCardLinks locale={lang} placement="hero-featured-match" />
-                    </div>
-                  )}
-
-                  <footer className="hp-live__foot">
-                    <span className="hp-live__pub">
-                      <span className="hp-status-dot" aria-hidden="true" />
-                      {lang === 'en' ? 'Public selection' : lang === 'ar' ? 'اختيار عام' : 'Sélection publique'}
-                    </span>
-                    {liveHref && (
-                      <a href={liveHref} className="hp-live__open" data-cta="hero-live-open">
-                        {t.home2.mcOpen}
-                        
-                      </a>
-                    )}
-                  </footer>
-                </>
-              ) : (
-                /* Fallback factuel : pipeline de traitement (aucune donnée inventée) */
-                <div className="hp-live__pipeline">
-                  <ol>
-                    {pipeline.map(s => (
-                      <li key={s.n}>
-                        <span className="hp-live__step-n" aria-hidden="true">{s.n}</span>
-                        <span className="hp-live__step-t">{s.title}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="hp-live__pipeline-note">{t.home2.mcEmptyText}</p>
-                </div>
-              )}
-            </article>
-          </aside>
+                ))}
+              </div>
+            </div>
+          ) : <div className="hp-signal-ticker__empty" role="status">{lang === 'en' ? 'Match signals are being prepared' : lang === 'ar' ? 'جارٍ إعداد إشارات المباريات' : 'Les signaux des matchs sont en préparation'}</div>}
         </div>
       </div>
     </section>
