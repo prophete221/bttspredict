@@ -41,9 +41,12 @@ describe('homepage SEO structure and market styling', () => {
     expect(homepage).not.toContain('300% worldwide')
   })
 
-  it('styles BTTS and Over picks by their Gemini market, not their array position', () => {
-    // Hero marque (maquette validée) : classes par marché, jamais par position.
-    expect(hero).toContain("p.type === 'BTTS' ? ' is-btts' : p.type.includes('Over')")
+  it('identifies BTTS and Over picks from their market labels, not their array position', () => {
+    // La carte Signal sélectionne chaque marché via ses libellés normalisés.
+    expect(hero).toContain('function isBttsMarket(type: string)')
+    expect(hero).toContain('function isOver25Market(type: string)')
+    expect(hero).toContain("picks.find(p => isBttsMarket(p.type))")
+    expect(hero).toContain("picks.find(p => isOver25Market(p.type))")
     // Carte V2 : le marché pilote la variante via data-market (jamais la position).
     expect(cardV2).toContain('data-market={heroPick?.market ?? undefined}')
     expect(cardV2).toContain('data-market={otherPick.market}')
