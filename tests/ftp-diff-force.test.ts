@@ -82,7 +82,7 @@ describe('ftp-diff forced paths', () => {
       + Buffer.byteLength(files['robots.txt'])
       + Buffer.byteLength(files['sitemap.xml']),
     )
-    expect(deployList).toContain('^index\\.html
+    expect(deployList).toContain('^index\\.html$')
     expect(deployList).toContain('team-media/crest\\.jpg')
     expect(deployList).toContain('predictions\\.json/route-123\\.js')
     expect(deployList).toContain('^robots\\.txt$')
