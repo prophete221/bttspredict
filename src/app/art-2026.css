@@ -1615,3 +1615,79 @@ summary:focus-visible {
   background: var(--at-accent-soft);
   color: var(--at-accent);
 }
+
+
+/* ────────────────────────────────────────────────────────────────────────────
+   14. HERO MOBILE + SIGNAL CORE — tranche visuelle 11/12/2026
+   ──────────────────────────────────────────────────────────────────────────── */
+.page-design--home .hp-hero__cta-zone {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  margin-top: 18px !important;
+}
+.page-design--home .hp-hero__cta-zone > :first-child {
+  grid-column: 1 / -1;
+}
+.page-design--home .hp-hero__cta-zone > a,
+.page-design--home .hp-hero__cta-zone > button {
+  min-width: 0;
+  min-height: 44px !important;
+  padding: 9px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+}
+.page-design--home .hp-hero__trust {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin-top: 18px !important;
+  padding-top: 10px !important;
+}
+.page-design--home .hp-hero__trust li {
+  min-width: 0;
+  padding-inline: 9px !important;
+}
+.page-design--home .hp-hero__trust-v {
+  overflow-wrap: anywhere;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+.page-design--home .hp-live__lab-scene {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  margin: 0 14px;
+}
+.page-design--home .hp-live__lab-scene .hp-signal-core {
+  position: relative;
+  height: 100%;
+  inset: auto;
+}
+.page-design--home .hp-live__lab-scene .hp-signal-core__mark {
+  transform-origin: center;
+  animation: hp-signal-breathe 5s ease-in-out infinite;
+}
+.page-design--home .hp-live__lab-scene .hp-signal-core__scan {
+  animation: hp-signal-scan 7s ease-in-out infinite;
+}
+@keyframes hp-signal-breathe {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+@keyframes hp-signal-scan {
+  0%, 100% { opacity: .18; transform: translateX(-18px); }
+  50% { opacity: .8; transform: translateX(18px); }
+}
+@media (max-width: 640px) {
+  .page-design--home .hp-live__lab-scene { height: 86px; margin-inline: 10px; }
+  .page-design--home .hp-live__head { padding-block: 9px !important; }
+  .page-design--home .hp-live__teams { gap: 8px !important; }
+  .page-design--home .hp-live__team { min-width: 0; }
+  .page-design--home .hp-live__team span { overflow-wrap: anywhere; }
+  .page-design--home .hp-live__markets { gap: 6px !important; }
+  .page-design--home .hp-live__foot { gap: 8px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-signal-core__mark,
+  .hp-signal-core__scan { animation: none !important; }
+}
