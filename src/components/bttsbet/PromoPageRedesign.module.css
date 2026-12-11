@@ -237,7 +237,7 @@
 }
 .promoRedesign :global(.bp-promo__offer > div > span),
 .promoRedesign :global(.bp-promo__steps header p) {
-  color: #8fb5ff;
+  color: #8FCCEF;
   font-size: 11px;
   font-weight: 850;
   letter-spacing: .13em;
@@ -281,7 +281,7 @@
   line-height: 1.5;
 }
 .promoRedesign :global(.bp-promo__offer li i) {
-  color: #79a8ff;
+  color: #65B9E8;
   font-style: normal;
   font-weight: 900;
 }
@@ -304,7 +304,7 @@
 }
 .promoRedesign :global(.bp-promo__steps li > span) {
   flex: 0 0 auto;
-  color: #80aaff;
+  color: #8FCCEF;
   font-size: 12px;
   font-weight: 900;
 }
@@ -347,7 +347,7 @@
   font-weight: 800;
   text-align: start;
 }
-.promoRedesign :global(.bp-promo__faq article button b) { color: #83adff; font-size: 19px; }
+.promoRedesign :global(.bp-promo__faq article button b) { color: #8FCCEF; font-size: 19px; }
 .promoRedesign :global(.bp-promo__faq article > p) {
   margin: 0;
   padding: 0 15px 15px;
@@ -391,7 +391,7 @@
   margin-inline: auto;
   border: 1px solid var(--promo-line) !important;
   border-radius: 24px !important;
-  background: linear-gradient(145deg, #111c2e, #0b1321) !important;
+  background: linear-gradient(145deg, #182433, #0D141D) !important;
   box-shadow: 0 22px 58px rgba(0,0,0,.26) !important;
 }
 .starRedesign:global([data-888starz-promo] > section:first-of-type > div) {
@@ -421,7 +421,7 @@
 }
 .starRedesign:global([data-888starz-promo] a[data-cta^='promo-signup-']) {
   border-radius: 12px !important;
-  background: #397cff !important;
+  background: #65B9E8 !important;
   box-shadow: 0 10px 26px rgba(57,124,255,.25) !important;
 }
 .starRedesign:global([data-888starz-promo] [data-promo-steps]),
@@ -458,7 +458,7 @@
   padding: clamp(18px, 3vw, 28px) !important;
   border: 1px solid var(--promo-line) !important;
   border-radius: 20px !important;
-  background: linear-gradient(145deg, #111c2e, #0b1321) !important;
+  background: linear-gradient(145deg, #182433, #0D141D) !important;
   box-shadow: 0 16px 38px rgba(0,0,0,.2);
 }
 .verificationRedesign h2,
@@ -472,7 +472,7 @@
   background: rgba(255,255,255,.035) !important;
 }
 .verificationRedesign summary { color: #edf3ff !important; }
-.verificationRedesign a { color: #8fb5ff !important; }
+.verificationRedesign a { color: #8FCCEF !important; }
 
 @media (max-width: 760px) {
   .promoRedesign :global(.bp-promo__main) { gap: 13px; padding: 14px 12px 30px; }
@@ -515,15 +515,15 @@
 /* December 2026 — premium partner landing system, isolated to promo routes. */
 .promoRedesign {
   --promo-bg: #07090e;
-  --promo-panel: #0d111a;
-  --promo-panel-2: #121a27;
+  --promo-panel: #0B1017;
+  --promo-panel-2: #182433;
   --promo-line: rgba(155, 177, 211, .16);
   --promo-muted: #a7b3c5;
   --promo-text: #f4f7fc;
-  --promo-blue: #397cff;
+  --promo-blue: #65B9E8;
   background:
     radial-gradient(ellipse at 12% 0%, rgba(57,124,255,.11), transparent 34%),
-    linear-gradient(180deg, #07090e 0%, #090d14 52%, #07090e 100%);
+    linear-gradient(180deg, #07090e 0%, #0B1017 52%, #07090e 100%);
 }
 .promoRedesign :global(.bp-promo__main) {
   width: min(1160px, 100%);
@@ -540,7 +540,7 @@
   border-radius: 24px;
   background:
     radial-gradient(ellipse at 0% 0%, rgba(57,124,255,.12), transparent 45%),
-    linear-gradient(145deg, #111722 0%, #0b1019 72%, #0a0e15 100%);
+    linear-gradient(145deg, #111A24 0%, #0B1017 72%, #0B1017 100%);
   box-shadow: 0 22px 60px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.045);
 }
 .promoRedesign :global(.bp-promo__identity) { margin-bottom: 26px; }
@@ -557,7 +557,7 @@
   border-color: rgba(255,255,255,.16);
 }
 .promoRedesign :global(.bp-promo__overline) {
-  color: #7fa9f5;
+  color: #65B9E8;
   letter-spacing: .13em;
 }
 .promoRedesign :global(.bp-promo__copy h1) {
@@ -584,7 +584,7 @@
   border-radius: 20px;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(57,124,255,.14), transparent 64%),
-    linear-gradient(160deg, #111c2d, #0b111c 78%);
+    linear-gradient(160deg, #182433, #0D141D 78%);
   box-shadow: 0 16px 38px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.06);
 }
 .promoRedesign :global(.bp-promo__code-label) {
@@ -619,8 +619,8 @@
 .promoRedesign :global(.bp-promo__actions a) { min-height: 49px; }
 .promoRedesign :global(.bp-promo__actions a:first-child) {
   color: #fff;
-  background: #397cff;
-  border-color: #397cff;
+  background: #65B9E8;
+  border-color: #65B9E8;
   box-shadow: 0 9px 24px rgba(57,124,255,.22);
 }
 .promoRedesign :global(.bp-promo__actions a:last-child) {
@@ -643,7 +643,7 @@
   box-shadow: 0 12px 30px rgba(0,0,0,.12);
 }
 .promoRedesign :global(.bp-promo__offer > div > span),
-.promoRedesign :global(.bp-promo__steps header p) { color: #7fa9f5; }
+.promoRedesign :global(.bp-promo__steps header p) { color: #65B9E8; }
 .promoRedesign :global(.bp-promo__offer li),
 .promoRedesign :global(.bp-promo__steps li),
 .promoRedesign :global(.bp-promo__faq article),
@@ -653,12 +653,12 @@
 }
 .promoRedesign :global(.bp-promo__offer li i),
 .promoRedesign :global(.bp-promo__steps li > span),
-.promoRedesign :global(.bp-promo__faq article button b) { color: #83adff; }
+.promoRedesign :global(.bp-promo__faq article button b) { color: #8FCCEF; }
 .promoRedesign :global(.bp-promo__faq article button:focus-visible),
 .promoRedesign :global(.bp-promo__copy-button:focus-visible),
 .promoRedesign :global(.bp-promo__actions a:focus-visible),
 .promoRedesign :global(.bp-promo__other a:focus-visible) {
-  outline: 2px solid #8ab2ff;
+  outline: 2px solid #8FCCEF;
   outline-offset: 3px;
 }
 .promoRedesign :global(.bp-promo__footer) {
@@ -672,14 +672,14 @@
 .starRedesign {
   background:
     radial-gradient(ellipse at 12% 0%, rgba(57,124,255,.1), transparent 36%),
-    linear-gradient(180deg, #07090e, #090d14 55%, #07090e);
+    linear-gradient(180deg, #07090e, #0B1017 55%, #07090e);
 }
 .starRedesign:global([data-888starz-promo] > section),
 .starRedesign:global([data-888starz-promo] > section[data-promo-steps]),
 .starRedesign:global([data-888starz-promo] > section[data-promo-faq]) {
   border-color: rgba(145,170,207,.16) !important;
   border-radius: 22px !important;
-  background: linear-gradient(145deg, #111722, #0b1019) !important;
+  background: linear-gradient(145deg, #111A24, #0B1017) !important;
   box-shadow: 0 20px 55px rgba(0,0,0,.3) !important;
 }
 .starRedesign:global([data-888starz-promo] > section:first-of-type > div > div) {
@@ -691,13 +691,13 @@
   border-color: rgba(145,170,207,.14) !important;
   background: rgba(255,255,255,.03) !important;
 }
-.starRedesign:global([data-888starz-promo] [data-promo-highlights] span) { color: #83adff !important; }
+.starRedesign:global([data-888starz-promo] [data-promo-highlights] span) { color: #8FCCEF !important; }
 .starRedesign:global([data-888starz-promo] button[data-cta^="promo-copy-"]) {
   border-color: rgba(112,160,255,.68) !important;
   background: rgba(3,8,16,.58) !important;
 }
 .starRedesign:global([data-888starz-promo] a[data-cta^="promo-signup-"]) {
-  background: #397cff !important;
+  background: #65B9E8 !important;
   box-shadow: 0 10px 26px rgba(57,124,255,.24) !important;
 }
 .starRedesign:global([data-888starz-promo] a[data-cta^="promo-apk-"]) {
@@ -714,7 +714,7 @@
 .starRedesign:global([data-888starz-promo] [data-affiliate-disclosure]) { color: #8e9db2 !important; }
 .starRedesign:global([data-888starz-promo] a:focus-visible),
 .starRedesign:global([data-888starz-promo] button:focus-visible) {
-  outline: 2px solid #8ab2ff;
+  outline: 2px solid #8FCCEF;
   outline-offset: 3px;
 }
 @media (max-width: 760px) {
@@ -775,13 +775,13 @@
   border-color: rgba(112,160,255,.28) !important;
 }
 .starRedesign:global([data-888starz-promo] [class*="FF7A9C"]) {
-  color: #8fb5ff !important;
+  color: #8FCCEF !important;
 }
 .starRedesign:global([data-888starz-promo] [class*="D9164C"]) {
   background-color: rgba(57,124,255,.1) !important;
 }
 .starRedesign:global([data-888starz-promo] a[data-cta^="promo-signup-"]) {
-  background: #397cff !important;
+  background: #65B9E8 !important;
 }
 
 
