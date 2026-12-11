@@ -1,0 +1,59 @@
+name: Visual baseline captures
+
+on:
+  push:
+    branches:
+      - visual/bttspredict-capture-tool-2026-12-10
+    paths:
+      - .github/workflows/visual-baseline.yml
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture real website pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Install Playwright Chromium
+        run: npx --yes playwright@1.57.0 install chromium
+
+      - name: Capture mobile and desktop pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p visual-baseline
+          capture_page() {
+            local slug="$1"
+            local url="$2"
+            for viewport in "mobile:390,844" "desktop:1440,900"; do
+              local name="${viewport%%:*}"
+              local size="${viewport#*:}"
+              npx --yes playwright@1.57.0 screenshot \
+                --browser chromium \
+                --viewport-size="$size" \
+                --wait-for-timeout=5000 \
+                "$url" "visual-baseline/${slug}-${name}-viewport.png"
+              npx --yes playwright@1.57.0 screenshot \
+                --browser chromium \
+                --viewport-size="$size" \
+                --full-page \
+                --wait-for-timeout=5000 \
+                "$url" "visual-baseline/${slug}-${name}-full.png"
+            done
+          }
+          capture_page home-fr https://bttspredict.com/
+          capture_page home-en https://bttspredict.com/en
+          capture_page home-ar https://bttspredict.com/ar
+          capture_page btts-today https://bttspredict.com/btts/predictions/today
+          capture_page promo-hub https://bttspredict.com/codes-promo
+          capture_page vip https://bttspredict.com/vip
+
+      - name: Upload screenshot evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: bttspredict-visual-baseline
+          path: visual-baseline/
+          if-no-files-found: error
+          retention-days: 14
