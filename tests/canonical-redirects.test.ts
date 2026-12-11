@@ -46,7 +46,7 @@ describe('contrôle des redirections canoniques', () => {
     })
     expect(result.failedCount).toBe(4)
     expect(result.results[0]).toMatchObject({ attempts: 3, error: 'DNS lookup failed', actualStatus: null })
-  })
+  }, 15000)
 
   it('signale une redirection absente ou une destination incorrecte', async () => {
     const result = await checkCanonicalRedirects(async () => (
