@@ -11,7 +11,12 @@ export interface CorrectScorePick {
   reason?: string
 }
 
-type RawRow = Record<string, unknown>
+type RawRow = {
+  id?: unknown; home?: unknown; away?: unknown; league?: unknown; date?: unknown; time?: unknown
+  matchCountHome?: unknown; matchCountAway?: unknown; dataSource?: unknown
+  ai_source?: unknown; ai_model?: unknown; ai_prompt_version?: unknown; ai_response_status?: unknown; ai_abstain?: unknown
+  ai_extended_markets?: { exact_score?: { score?: unknown; probability?: unknown; sample_size?: unknown } }
+}
 
 function dakarDateTime(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -40,7 +45,7 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
       !exact || typeof exact.score !== 'string' || !/^\d{1,2}-\d{1,2}$/.test(exact.score) ||
       typeof exact.probability !== 'number' || !Number.isFinite(exact.probability) ||
       exact.probability < 0.4 || exact.probability > 0.9 ||
-      !Number.isInteger(exact.sample_size) || exact.sample_size < 5 ||
+      typeof exact.sample_size !== 'number' || !Number.isInteger(exact.sample_size) || exact.sample_size < 5 ||
       typeof row.matchCountHome !== 'number' || !Number.isInteger(row.matchCountHome) || row.matchCountHome < 4 ||
       typeof row.matchCountAway !== 'number' || !Number.isInteger(row.matchCountAway) || row.matchCountAway < 4 ||
       typeof row.home !== 'string' || !row.home || typeof row.away !== 'string' || !row.away || typeof row.league !== 'string' || !row.league ||
