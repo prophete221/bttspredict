@@ -65,10 +65,11 @@ describe('homepage hero responsive layout', () => {
     expect(hero).toContain('coteProposee')
   })
 
-  it('includes a real VIP destination in the locked featured-card slot', () => {
-    expect(hero).toContain('hp-live__vip-slot')
-    expect(hero).toContain("localizedPath('/vip'")
-    expect(hero).toContain('Réservée aux membres')
+  it('keeps real match details and market values in the compact ticker', () => {
+    expect(hero).toContain('hp-signal-ticker__match')
+    expect(hero).toContain('hp-signal-ticker__market')
+    expect(hero).toContain('liveHref')
+    expect(hero).not.toContain('hp-live__vip-slot')
   })
 
 
