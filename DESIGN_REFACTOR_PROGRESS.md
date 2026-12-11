@@ -1,3 +1,14 @@
+> **MISE À JOUR — 11 DÉCEMBRE 2026, début de correction applicative autorisée**
+>
+> - Autorisation utilisateur reçue pour corriger les incohérences visuelles sur BTTSPredict.
+> - Branche dédiée créée depuis `main` @ `e2be4988c9287a04314aa9714d342c1776663aac` : `refactor/unified-visual-system-2026-12-11`.
+> - Première tranche : migration des couleurs de la page d'accueil vers les tokens Glacier Data partagés ; harmonisation des surfaces de hero/cartes ; mise au net de la zone cotes et du slot VIP verrouillé ; couleur de thème système alignée sur le fond principal.
+> - Fichiers applicatifs concernés dans cette tranche : `src/app/art-2026.css`, `src/app/layout.tsx`. Aucun texte SEO, titre, route, donnée, API, lien ou comportement métier modifié.
+> - Limite de validation actuelle : les outils GitHub disponibles permettent la modification et la relecture du code, mais pas l'exécution locale du projet ni les captures navigateur dans cette session. Aucun test/build ne doit être déclaré vert sans exécution réelle.
+> - Suite obligatoire : harmoniser les pages secondaires, vérifier la navigation et les pages FR/EN/AR/RTL, exécuter tests/build et contrôler les captures desktop/mobile. Aucun merge ni déploiement.
+>
+---
+
 # Progression de la refonte professionnelle globale — BTTSPredict
 
 > **ÉTAT ACTUEL — AUDIT PRODUCTION DU 11 DÉCEMBRE 2026, 08:13 UTC**
