@@ -62,20 +62,25 @@ describe('deployment safety gates', () => {
     }
     expect(deploy).toContain("github.ref == 'refs/heads/main'")
     expect(deploy).toContain("github.event_name != 'pull_request'")
-    // 18 occurrences since 2026-11-24: the empty-public-feed guard
-    // (Gemini outage protection) is one more data-gated step before FTP.
-    expect(deploy.split("github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]')").length - 1).toBe(18)
+    // The public job no longer contains the three private VIP candidate steps.
+    // Keep a guard on the remaining public data-gated steps before FTP.
+    expect(deploy.split("github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]')").length - 1).toBe(15)
     expect(deploy).not.toContain("github.event_name == 'schedule' || github.event_name == 'push' ||")
     expect(workflow).toContain("paths-ignore:\n      - 'public/**'")
-    expect(workflow).toContain("cancel-in-progress: ${{ github.event_name == 'push'")
-    expect(workflow).toContain("github.actor == github.repository_owner")
-    expect(workflow).toContain("[recover-stuck-queue]")
-    const publicEnrichment = deploy.indexOf('run: python scripts/enrich_predictions.py')
-    const privateVipAnalysis = deploy.indexOf('run: python scripts/enrich_vip_candidates.py')
-    const privateVipFilter = deploy.indexOf('run: node scripts/vip-candidate-source.mjs')
-    expect(privateVipAnalysis).toBeGreaterThan(publicEnrichment)
-    expect(privateVipAnalysis).toBeLessThan(privateVipFilter)
-    const privateVipStep = deploy.split('      - name: Analyze private VIP candidate variants')[1]?.split('      - name: ')[0] ?? ''
+    expect(workflow.split('\njobs:\n')[0]).not.toContain('concurrency:')
+    expect(deploy).toContain('group: deploy-${{ github.ref }}')
+    expect(deploy).toContain("cancel-in-progress: ${{ github.event_name == 'push'")
+    expect(deploy).toContain("github.actor == github.repository_owner")
+    expect(deploy).toContain("[recover-stuck-queue]")
+    const routing = jobSection('deploy-routing-config-only')
+    expect(routing).toContain('group: deploy-${{ github.ref }}')
+    expect(routing).toContain("cancel-in-progress: ${{ github.event_name == 'push'")
+    const vipJob = jobSection('vip-candidates-only')
+    const privateVipAnalysis = vipJob.indexOf('run: python scripts/enrich_vip_candidates.py')
+    const privateVipFilter = vipJob.indexOf('run: node scripts/vip-candidate-source.mjs')
+    expect(privateVipAnalysis).toBeGreaterThan(vipJob.indexOf('name: Analyze VIP candidates privately'))
+    expect(privateVipFilter).toBeGreaterThan(privateVipAnalysis)
+    const privateVipStep = vipJob.split('      - name: Analyze VIP candidates privately')[1]?.split('      - name: ')[0] ?? ''
     expect(privateVipStep).toContain('GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}')
     expect(privateVipStep).toContain('run: python scripts/enrich_vip_candidates.py')
     expect(privateVipStep).not.toContain('run: python scripts/enrich_predictions.py')
@@ -105,17 +110,20 @@ describe('deployment safety gates', () => {
     expect(staticBuild).toContain('run: npm run build -- --webpack')
 
     const scheduleGate = deploy.indexOf('name: Require fresh public schedule content before private jobs or deployment')
-    const privateCollect = deploy.indexOf('name: Collect fresh ESPN fixtures privately')
+    const publicFinalize = deploy.indexOf('name: Finalize enriched immutable publication')
     expect(scheduleGate).toBeGreaterThan(deploy.indexOf('run: node scripts/filter-gemini-current-picks.mjs'))
-    expect(scheduleGate).toBeLessThan(privateCollect)
+    expect(scheduleGate).toBeLessThan(publicFinalize)
     expect(deploy).toContain('--require-gemini --require-scheduled-content')
+    expect(deploy).not.toContain('Collect fresh ESPN fixtures privately')
+    expect(deploy).not.toContain('Analyze VIP candidates privately')
+    expect(deploy).not.toContain('Build private candidate approval payload')
 
-    for (const stepName of ['Collect fresh ESPN fixtures privately', 'Analyze private VIP candidate variants', 'Generate private VIP candidate source']) {
-      const step = deploy.split(`- name: ${stepName}`)[1]?.split('- name: ')[0] ?? ''
-      expect(step).toContain("!contains(github.event.head_commit.message, '[public-gemini-only]')")
-    }
     const vipJob = jobSection('vip-candidates-only')
-    expect(vipJob).toContain("!contains(github.event.head_commit.message, '[public-gemini-only]')")
+    for (const stepName of ['Collect fresh ESPN fixtures privately', 'Analyze VIP candidates privately', 'Build private candidate approval payload']) {
+      expect(vipJob).toContain(`- name: ${stepName}`)
+    }
+    expect(vipJob).toContain("(github.event_name == 'schedule')")
+    expect(vipJob).toContain('needs: deploy')
   })
 
   it('uses the historical plain FTP host for preflight and restoration', () => {
@@ -337,7 +345,8 @@ describe('deployment safety gates', () => {
   it('keeps manual VIP generation private and separate from public deployment', () => {
     const vipJob = jobSection('vip-candidates-only')
     expect(workflow).toContain('          - vip')
-    expect(workflow).toContain("group: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'vip' || (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '30 6 * * *' || github.event.schedule == '30 15 * * *'))) && 'vip-candidates-only' || format('deploy-{0}', github.ref) }}")
+    expect(vipJob).toContain('group: vip-candidates-only')
+    expect(deploy).toContain('group: deploy-${{ github.ref }}')
     expect(workflow).toContain("cron: '30 23 * * *'")
     expect(workflow).toContain("cron: '30 6 * * *'")
     expect(workflow).toContain("cron: '30 15 * * *'")
@@ -352,7 +361,7 @@ describe('deployment safety gates', () => {
     expect(vipJob).toContain('GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}')
     expect(vipJob.match(/VIP_CANDIDATE_API_URL: https:\/\/bttspredict-vip-production-api\.luxxdii\.workers\.dev/g)).toHaveLength(2)
     expect(vipJob).not.toContain('vars.VIP_CANDIDATE_API_URL')
-    expect(workflow.match(/VIP_CANDIDATE_API_URL: https:\/\/bttspredict-vip-production-api\.luxxdii\.workers\.dev/g)).toHaveLength(3)
+    expect(workflow.match(/VIP_CANDIDATE_API_URL: https:\/\/bttspredict-vip-production-api\.luxxdii\.workers\.dev/g)).toHaveLength(2)
     expect(workflow).not.toContain('vars.VIP_CANDIDATE_API_URL')
     for (const step of [
       'node scripts/quick-update-predictions.mjs --private-vip',
