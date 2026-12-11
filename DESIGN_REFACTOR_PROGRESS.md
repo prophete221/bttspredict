@@ -1,12 +1,16 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-**Branche de travail active** : `refonte/promo-direction-artistique-2026-12-10` (PR #181, base `main`).
-**Commit de base (origin)** : `71cf295e9d07794ea04b88710d474561cf128b35` — « chore: auto-update data »
-**Checkout séparé** : `/workspace/btts-redesign` (worktree Git du clone existant)
-**Branche `fix/partner-code-attribution` (`ed20cf69`)** : laissée intacte, non modifiée.
-**`main`** : jamais touchée. Aucun merge, aucun déploiement (le workflow `.github/workflows/deploy.yml` ne se déclenche que sur `push: main`, `schedule` et `workflow_dispatch` — un push sur cette branche ne déploie rien).
-
-**Statut au 3 novembre 2026** : phase 0 (audit technique et SEO) terminée. **Aucune modification visuelle n'a été commencée.** Les seuls fichiers ajoutés sont de la documentation (`DESIGN_REFACTOR_PROGRESS.md`, `SEO_AUDIT_BTTSPREDICT_2026-11-03.md`).
+> **ÉTAT ACTUEL — AUDIT PRODUCTION DU 11 DÉCEMBRE 2026, 08:13 UTC**
+>
+> - Production / `main` : `3571e2d43c067e542f65ac167d7a80dfd65b0fea`.
+> - PR #181 (refonte globale), PR #184 (pages Score exact IA FR/EN) et PR #185 (correctif de transfert code-only des shells HTML/RSC Score exact) sont fusionnées.
+> - Déploiement code-only du correctif #185 : workflow `48737875162`, terminé avec succès à 07:47 UTC. Tests de régression, lint, TypeScript, build, préparation FTP, transfert FTP et vérification live réussis. Rafraîchissement des données et purge d'archives ignorés.
+> - Branche de travail de la présente tranche : `fix/visual-home-score-cards-2026-12-11`, créée depuis le SHA de production ci-dessus.
+> - **Aucun fichier applicatif, aucune donnée, aucune page SEO et aucune configuration de production n'ont été modifiés pendant cet audit.** Seule cette feuille de route est mise à jour sur la branche dédiée. Aucun merge ni déploiement pour la tranche visuelle.
+> - Priorité immédiate : uniformiser les cartes Score exact IA FR/EN, compacter le bloc d'actions du hero mobile et réduire/reconcevoir le visuel central de la carte « Signal en vedette ».
+> - Verrous permanents : conserver les URL, titres, H1, meta descriptions, canonicals, hreflang, données et liens stratégiques des pages SEO protégées ; conserver les pipelines et historiques ; aucune donnée/prédiction inventée ; FR/EN/AR et RTL ; tests et audit visuel avant toute livraison.
+>
+> **Référence technique active** : le travail part exclusivement de `main` au SHA ci-dessus, sur la branche dédiée. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
 
 ---
 
@@ -1387,3 +1391,57 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Audit visuel mobile/desktop du Preview à effectuer après disponibilité du build.
 - Fusion puis publication autorisées uniquement si tests, Python, lint, TypeScript, build et vérifications visuelles sont tous verts.
 - Publication strictement **code-only** : aucun rafraîchissement des données, aucune modification d'archives et aucune purge non requise.
+
+
+---
+
+## 32. Session du 11 décembre 2026 — Audit production après GLM et plan de correction visuelle
+
+### 32.1 État réel de la production vérifié avant toute modification
+
+- SHA de production au démarrage : `3571e2d43c067e542f65ac167d7a80dfd65b0fea`.
+- PR #184 : fusionnée (`06c6eccc78ea15ccd9cd8d0d4c9170a112ea3e51)); raccourci Score exact IA ajouté à la navigation et pages FR/EN alimentées depuis le flux public.
+- PR #185 : fusionnée (`3571e2d43c067e542f65ac167d7a80dfd65b0fea)); correctif du déploiement code-only autorisant uniquement les shells HTML/RSC des deux pages Score exact, sans ouvrir le transfert des autres pages ou des données.
+- Workflow de déploiement #48737875162 : **success**. Tests de régression, tests des gardes d'enrichissement, lint, TypeScript, build statique, allowlist FTP, sauvegarde de rollback, transfert FTP et vérification du site live sont réussis. Étapes de refresh ESPN/Gemini, mise à jour d'historique, commit de données et prune d'archives ignorées conformément au mode code-only.
+- Le flux de production `/predictions.json` contient 31 lignes ; 30 lignes passent les critères exact-score du composant ; après déduplication, **16 rencontres à venir distinctes** sont publiables au contrôle de 08:13 UTC. Exemple observé : Stade Laval–Dunkerque, score estimé 1-1, probabilité modèle 48 %, échantillon 5. Ces valeurs proviennent du flux existant et ne doivent pas être recalculées ou inventées par l'interface.
+- La capture HTML brute des pages Score exact renvoie encore le placeholder serveur « Chargement des pronostics… » et un compteur initial à zéro. Ce HTML est rendu avant l'exécution du composant client : il ne prouve donc pas à lui seul que le navigateur affiche zéro après hydratation. **Le contrôle navigateur après hydratation et les captures visuelles mobiles/desktop restent obligatoires** avant validation de la correction.
+- La capture de référence fournie par le propriétaire (06:58) montre le bloc hero entouré avec trois boutons très hauts et empilés, une bande de métadonnées volumineuse, puis une carte vedette dont le ballon holographique central prend beaucoup de place. Le code de la branche de production comporte déjà une règle mobile en grille (CTA principal sur une ligne, deux secondaires sur la ligne suivante) : vérifier le rendu calculé réel et les éventuelles règles CSS concurrentes au lieu de supposer que cette règle est appliquée.
+- Le composant exact-score actuel utilise `grid gap-4 md:grid-cols-2`; chaque `article` n'a pas de contrat explicite `h-full/flex-col`, les zones d'équipes et le pied de carte peuvent grandir selon la longueur des noms/libellés. C'est une cause structurelle plausible des hauteurs irrégulières et débordements rapportés. Elle doit être confirmée par mesures DOM et captures sur les deux langues.
+
+### 32.2 Plan de travail validé pour la prochaine tranche
+
+**Phase A — Cartes Score exact IA (FR et EN en priorité, AR à contrôler pour cohérence)**
+
+1. Construire une grille responsive dont les cartes d'une même rangée ont une hauteur uniforme (`grid-auto-rows: 1fr`, cartes en `flex flex-col h-full` ou équivalent robuste).
+2. Stabiliser les zones internes : en-tête compétition/date, ligne équipes-score, tuiles probabilité/échantillon et pied de carte. Les noms longs doivent pouvoir revenir à la ligne sans pousser le score, déborder du cadre ou créer des hauteurs aléatoires.
+3. Donner au pied de carte une position cohérente en bas (`margin-top: auto`), conserver les données, probabilités, horaires et avertissements. Ne pas tronquer les noms de clubs ni masquer une information utile.
+4. Vérifier les cas extrêmes : noms longs, ligues longues, horaires, traduction anglaise, arabe RTL, 0/1/plusieurs cartes, erreurs/chargement et écran étroit.
+
+**Phase B — Hero et CTA de l'accueil mobile**
+
+1. Recomposer les trois actions sans en supprimer aucune : CTA principal compact et clairement prioritaire ; Historique public et Historique VIP sur une seconde rangée compacte, avec libellés lisibles.
+2. Réduire hauteur, padding, taille typographique et espaces verticaux sans descendre sous une cible tactile accessible (44 px recommandés).
+3. Compacter la bande Marchés / Méthode / Fuseau en trois cellules alignées, sans texte coupé ni défilement horizontal.
+4. Contrôler les règles CSS concurrentes et le rendu réel aux largeurs 320, 360, 375, 390, 430 et 520 px, puis tablette et desktop. Le visuel de référence est un point de comparaison, pas une preuve de l'état exact après le dernier déploiement.
+
+**Phase C — Carte « Signal en vedette » et artefact de marque**
+
+1. Réduire la hauteur globale de la carte et les espacements superflus sans retirer les informations de match, les sélections BTTS/Over 2.5, les partenaires ni le bouton d'analyse.
+2. Remplacer le grand ballon holographique générique par un artefact graphique propriétaire BTTSPredict : « Signal Core » compact, construit autour d'un emblème géométrique/monogramme de marque, d'un tracé tactique et d'anneaux de signal discrets. L'artefact doit évoquer l'analyse et la détection de signaux football, pas un logo de bookmaker ou une illustration de casino. La direction finale sera contrôlée sur capture avant validation.
+3. Réduire le poids visuel du décor et donner la priorité à l'affiche, au marché, à la sélection et à l'accès à l'analyse. Préserver `prefers-reduced-motion`, pause hors écran et faible consommation sur Android.
+
+### 32.3 Protocole d'audit obligatoire avant validation
+
+- Captures pleine page et captures rapprochées de chaque composant avant/après, en production de référence puis sur preview de la branche : accueil FR/EN/AR ; Score exact FR/EN/AR.
+- Viewports : 320×740, 360×800, 375×812, 390×844, 430×932, 768×1024, 1024×900 et 1440×1000.
+- Mesures DOM après hydratation : nombre de cartes, hauteur de chaque carte, bounding boxes des enfants, overflow horizontal/vertical, textes qui sortent du cadre, CTA et zone hologramme/artefact.
+- Critères d'acceptation : aucune carte d'une même rangée de hauteur incohérente ; aucun contenu qui déborde ; aucun texte coupé ; pas de scroll horizontal ; CTA accessibles et hiérarchie claire ; carte vedette sensiblement plus compacte ; identité BTTSPredict reconnaissable ; FR/EN/AR/RTL corrects.
+- Tests automatisés à ajouter : hauteur/stretch et structure de cartes, longues chaînes, CTA mobile, absence de débordement, reduced-motion et conservation des données. Puis tests complets, Python, lint, TypeScript, build et audit visuel exhaustif.
+- Toute capture ou mesure non obtenue doit être explicitement signalée comme non vérifiée ; ne jamais déclarer l'audit visuel vert sur la seule base du build ou du HTML statique.
+
+### 32.4 Garde-fous et statut
+
+- Aucune modification des URL, titles, H1, descriptions, canonicals, hreflang, JSON-LD, contenus stratégiques ou signaux SEO des cinq pages protégées.
+- Aucun changement au pipeline ESPN/Gemini, à `predictions.json`, aux historiques publics/VIP, aux archives, aux cotes ou aux liens partenaires dans cette tranche de design.
+- Ne pas modifier `main`. Pas de merge, publication ni déploiement tant que l'audit visuel n'est pas réellement terminé et que le propriétaire n'a pas autorisé la livraison. Si la livraison est autorisée, mode **code-only** strict, sans refresh de données, sans modification d'archives et sans prune.
+- **État de cette session :** audit production et plan consignés ; branche dédiée créée ; feuille de route mise à jour. Aucun code applicatif modifié, aucune PR ouverte, aucun déploiement déclenché.
