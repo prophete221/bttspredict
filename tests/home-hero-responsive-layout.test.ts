@@ -17,11 +17,10 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid !important/)
   })
 
-  it('uses a compact two-row CTA grid only at mobile widths', () => {
-    expect(mobileStart).toBeGreaterThan(-1)
-    expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid !important/)
-    expect(mobileRules).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
-    expect(mobileRules).toContain('min-height: 44px !important')
+  it('keeps the primary CTA separate and both history actions in a two-column row', () => {
+    expect(hero).toContain('hp-hero__history-actions')
+    expect(css).toContain('.page-design--home .hp-hero__history-actions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;')
+    expect(css).toContain('min-height:44px !important')
   })
 
   it('activates the three-column trust strip as an actual grid on mobile', () => {
@@ -30,9 +29,8 @@ describe('homepage hero responsive layout', () => {
   })
 
   it('keeps the VIP history CTA readable without a duplicate badge on narrow screens', () => {
-    expect(mobileRules).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
-    expect(mobileRules).toContain('gap: 4px !important')
-    expect(mobileRules).toContain('padding-inline: 6px !important')
+    expect(hero).toContain('hp-hero__history-actions')
+    expect(css).toContain('.page-design--home .hp-hero__history-actions > a')
     expect(mobileRules).toMatch(/\.hp-btn-vip-history__tag\s*\{\s*display:\s*none !important/)
   })
 
@@ -42,19 +40,12 @@ describe('homepage hero responsive layout', () => {
     expect(css).toContain('hp-signal-ticker-scroll')
   })
 
-  it('compacts the featured match card while preserving teams, markets and partner links', () => {
-    expect(mobileRules).toContain('padding: 6px 14px !important')
-    expect(mobileRules).toContain('font-size: 11px !important')
-    expect(mobileRules).toContain('.page-design--home .hp-live__markets')
-    expect(mobileRules).toContain('.page-design--home .fi-bookmaker-links')
-    expect(mobileRules).toContain('max-height: 16px !important')
-    expect(mobileRules).toContain('min-height: 40px !important')
-    expect(mobileRules).not.toMatch(/hp-live__team span[^}]*display:\s*none/)
+  it('does not render the removed featured card or bookmaker rail', () => {
+    expect(hero).not.toContain('hp-live-zone')
+    expect(hero).not.toContain('BookmakerCardLinks')
+    expect(hero).toContain('hp-signal-ticker')
   })
 
-  it('removes the oversized decorative ball scene from the featured match card', () => {
-    expect(css).toMatch(/\.page-design--home \.hp-live__lab-scene,[\s\S]*?display:\s*none !important/)
-  })
 
   it('always reserves distinct BTTS and Over 2.5 market tiles without fabricating selections', () => {
     expect(hero).toContain("label: 'BTTS'")
