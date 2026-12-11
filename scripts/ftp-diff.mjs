@@ -107,9 +107,8 @@ function isCodeOnlyRenderedPage(rel) {
 }
 
 function isCodeOnlyDataPath(rel) {
-  const isRenderedDocument = /\\.html$/i.test(rel) || (/\\.txt$/i.test(rel) && rel !== 'robots.txt')
+  const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
   return (isRenderedDocument && !isCodeOnlyRenderedPage(rel)) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
-}
 }
 
 function walk(dir, base = dir, acc = []) {
