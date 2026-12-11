@@ -1656,7 +1656,8 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - `.github/workflows/deploy.yml` : suppression des étapes de génération/synchronisation VIP privées du job public `deploy`. Le job séparé `vip-candidates-only` est maintenant autorisé à s'exécuter pour chaque événement planifié, après le job public (ou seul aux fenêtres VIP-only). Une annulation ou un échec de génération VIP ne doit donc plus interrompre la finalisation, la publication de l'historique ou le déploiement public.
 - Test ajouté : `tests/workflow-public-vip-decoupling.test.ts`, qui vérifie que les tâches privées sont absentes du job public et que le job VIP séparé reste planifié.
 - Commits de branche : workflow `77278c908aa4e56441b86cf8bb005d6a19a5a64a` ; test `8590a945302a367516560b875904ed47b43cdc9f`.
-- État : CI du nouveau head à exécuter et à examiner ; PR non créée ; aucun merge, aucun déploiement, aucun changement de `main` ou de production.
+- PR brouillon #193 créée : https://github.com/prophete221/bttspredict/pull/193 ; head `ac834718552014b59acb7dbb836349cedd745639`. Au dernier contrôle, aucun run GitHub Actions `pull_request` n'était encore retourné pour ce SHA ; le statut CI reste donc en attente/non confirmé. Le contrôle de statut GitHub affichait uniquement un check de preview en attente, sans déploiement de production.
+- État : PR #193 ouverte en brouillon ; aucun merge, aucun déploiement de production, aucun changement de `main` ou des données.
 
 ### Suite obligatoire
 1. Vérifier le diff complet du workflow et les conditions GitHub Actions pour les quatre cas : planification publique 3 h, fenêtres VIP-only, push code-only et dispatch manuel full/vip.
