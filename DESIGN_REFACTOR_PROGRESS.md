@@ -1,3 +1,14 @@
+> **MISE À JOUR — 11 DÉCEMBRE 2026, première tranche de code enregistrée**
+>
+> - HEAD de la branche : `be4444b5380cc7212b613d1f369d740b5b89a14a` (4 commits devant `main`, 0 derrière au contrôle).
+> - La page d'accueil a été migrée plus largement vers les tokens partagés Glacier Data : fond graphite neutre, surfaces communes, texte principal/secondaire, accents et lignes. Les cotes et l'emplacement VIP de `PredictionCardV2` ont reçu des règles de cohérence visuelle. `themeColor` du navigateur est maintenant `#0B1017`.
+> - Contrôle statique : équilibre des accolades CSS = 0 ; `main` reste la base inchangée. Le diff ne touche que `DESIGN_REFACTOR_PROGRESS.md`, `src/app/art-2026.css` et `src/app/layout.tsx`.
+> - Dette restante mesurée dans les neuf feuilles CSS de base : environ 5 834 occurrences de `!important` et 3 141 couleurs hexadécimales littérales. Ces nombres sont des occurrences brutes, pas 5 834 conflits distincts ; il faut migrer les règles par famille, sans suppression automatique risquée.
+> - Aucun test, build, navigateur, capture ou computed style n'a été exécuté ; aucune validation visuelle n'est revendiquée. Aucun workflow de déploiement n'a été lancé.
+> - Prochaine tranche : migration des familles de pages et composants partagés hors accueil, en commençant par navigation, pages pronostics, pages VIP et pages promo ; puis contrôle automatisé multi-langue/RTL et captures mobile/tablette/desktop.
+>
+---
+
 > **MISE À JOUR — 11 DÉCEMBRE 2026, début de correction applicative autorisée**
 >
 > - Autorisation utilisateur reçue pour corriger les incohérences visuelles sur BTTSPredict.
