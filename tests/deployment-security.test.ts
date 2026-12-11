@@ -70,12 +70,12 @@ describe('deployment safety gates', () => {
     expect(workflow).toContain("cancel-in-progress: ${{ github.event_name == 'push'")
     expect(workflow).toContain("github.actor == github.repository_owner")
     expect(workflow).toContain("[recover-stuck-queue]")
-    const publicEnrichment = deploy.indexOf('run: python scripts/enrich_predictions.py')
-    const privateVipAnalysis = deploy.indexOf('run: python scripts/enrich_vip_candidates.py')
-    const privateVipFilter = deploy.indexOf('run: node scripts/vip-candidate-source.mjs')
-    expect(privateVipAnalysis).toBeGreaterThan(publicEnrichment)
-    expect(privateVipAnalysis).toBeLessThan(privateVipFilter)
-    const privateVipStep = deploy.split('      - name: Analyze private VIP candidate variants')[1]?.split('      - name: ')[0] ?? ''
+    const vipJob = jobSection('vip-candidates-only')
+    const privateVipAnalysis = vipJob.indexOf('run: python scripts/enrich_vip_candidates.py')
+    const privateVipFilter = vipJob.indexOf('run: node scripts/vip-candidate-source.mjs')
+    expect(privateVipAnalysis).toBeGreaterThan(vipJob.indexOf('name: Analyze VIP candidates privately'))
+    expect(privateVipFilter).toBeGreaterThan(privateVipAnalysis)
+    const privateVipStep = vipJob.split('      - name: Analyze VIP candidates privately')[1]?.split('      - name: ')[0] ?? ''
     expect(privateVipStep).toContain('GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}')
     expect(privateVipStep).toContain('run: python scripts/enrich_vip_candidates.py')
     expect(privateVipStep).not.toContain('run: python scripts/enrich_predictions.py')
