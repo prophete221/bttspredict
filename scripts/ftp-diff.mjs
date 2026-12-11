@@ -100,9 +100,16 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
 
 const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
 
+function isCodeOnlyRenderedPage(rel) {
+  return CODE_ONLY_RENDERED_PAGE_PREFIXES.some((prefix) =>
+    rel === `${prefix}.html` || rel === `${prefix}.txt` || rel.startsWith(`${prefix}/`),
+  )
+}
+
 function isCodeOnlyDataPath(rel) {
-  const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
-  return isRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
+  const isRenderedDocument = /\\.html$/i.test(rel) || (/\\.txt$/i.test(rel) && rel !== 'robots.txt')
+  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel)) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
+}
 }
 
 function walk(dir, base = dir, acc = []) {
