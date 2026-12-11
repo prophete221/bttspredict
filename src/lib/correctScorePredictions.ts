@@ -53,7 +53,6 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
       typeof row.time !== 'string' || !/^\d{2}:\d{2}$/.test(row.time)
     ) continue
 
-    if (typeof row.date !== 'string' || typeof row.time !== 'string') continue
     if (row.date < clock.date || (row.date === clock.date && row.time <= clock.time)) continue
 
     const id = typeof row.id === 'string' && row.id ? row.id : `${row.home}-${row.away}-${row.date}`
