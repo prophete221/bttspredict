@@ -1620,38 +1620,6 @@ summary:focus-visible {
 /* ────────────────────────────────────────────────────────────────────────────
    14. HERO MOBILE + SIGNAL CORE — tranche visuelle 11/12/2026
    ──────────────────────────────────────────────────────────────────────────── */
-.page-design--home .hp-hero__cta-zone {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px !important;
-  margin-top: 18px !important;
-}
-.page-design--home .hp-hero__cta-zone > :first-child {
-  grid-column: 1 / -1;
-}
-.page-design--home .hp-hero__cta-zone > a,
-.page-design--home .hp-hero__cta-zone > button {
-  min-width: 0;
-  min-height: 44px !important;
-  padding: 9px 12px !important;
-  font-size: 13px !important;
-  line-height: 1.25 !important;
-}
-.page-design--home .hp-hero__trust {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 0 !important;
-  margin-top: 18px !important;
-  padding-top: 10px !important;
-}
-.page-design--home .hp-hero__trust li {
-  min-width: 0;
-  padding-inline: 9px !important;
-}
-.page-design--home .hp-hero__trust-v {
-  overflow-wrap: anywhere;
-  font-size: 11px !important;
-  line-height: 1.35 !important;
-}
 .page-design--home .hp-live__lab-scene {
   position: relative;
   height: 112px;
@@ -1679,6 +1647,40 @@ summary:focus-visible {
   50% { opacity: .8; transform: translateX(18px); }
 }
 @media (max-width: 640px) {
+  /* La grille compacte ne s'applique qu'au mobile : desktop conserve ses CTA en ligne. */
+  .page-design--home .hp-hero__cta-zone {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+    margin-top: 18px !important;
+  }
+  .page-design--home .hp-hero__cta-zone > :first-child {
+    grid-column: 1 / -1;
+  }
+  .page-design--home .hp-hero__cta-zone > a,
+  .page-design--home .hp-hero__cta-zone > button {
+    min-width: 0;
+    min-height: 44px !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  .page-design--home .hp-hero__trust {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    margin-top: 18px !important;
+    padding-top: 10px !important;
+  }
+  .page-design--home .hp-hero__trust li {
+    min-width: 0;
+    padding-inline: 9px !important;
+  }
+  .page-design--home .hp-hero__trust-v {
+    overflow-wrap: anywhere;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
   .page-design--home .hp-live__lab-scene { height: 86px; margin-inline: 10px; }
   .page-design--home .hp-live__head { padding-block: 9px !important; }
   .page-design--home .hp-live__teams { gap: 8px !important; }
