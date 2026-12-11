@@ -1582,3 +1582,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commits de correction : `5f04cef56337cf5f86275ee5a521c7a9bac1b2fc`, puis `acecbfb660ba2e2a020c11cac2edc085852aa116`.
 - À faire : attendre et examiner la CI du dernier SHA ; tests, guards, lint, TypeScript et build doivent tous réussir avant merge. Après réussite, déploiement uniquement en mode `[code-only]` confirmé par le workflow ; aucune purge/prune ni rafraîchissement de données.
 - État : PR #188 toujours non fusionnée ; production/main inchangée ; aucun déploiement déclenché.
+
+
+## 37. Session du 11 décembre 2026 — Signal compact et cartes Score Exact uniformes
+
+- Demande : retirer la grande carte vedette et la remplacer par un signal défilant compact ; garder Historique public et Historique VIP côte à côte ; rendre les cartes Score Exact de dimensions homogènes.
+- Branche : `fix/home-signal-ticker-score-uniform-2026-12-11`, issue de la production `4679e31f6723de846d8ce392c45a44251be397de`.
+- `Hero.tsx` : retrait de la carte vedette ; ajout d'un bandeau défilant avec les données réellement présentes du match, BTTS, Over 2.5 et les cotes uniquement si fournies. Pas de sélection inventée.
+- CTA : regroupement des deux historiques dans une rangée dédiée à deux colonnes sur mobile ; bouton principal séparé au-dessus.
+- `CorrectScoreFeed.tsx` et `art-2026.css` : structure de carte à rangées fixes, grille à hauteurs égales, textes longs limités sans déformer les cartes.
+- Tests ajoutés pour le ticker, les deux CTA et les dimensions Score Exact.
+- État : modifications sur branche de travail uniquement. CI et rendu navigateur réels à exécuter. Aucun merge ni déploiement.
