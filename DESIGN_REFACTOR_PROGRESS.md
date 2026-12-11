@@ -1563,9 +1563,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - CSS de hiérarchie : `2cb2c07d42b999189bf89eb746543b7382075f33`.
 - Tests de régression : `f341c85a0d1ae308e870ce937aeebafd714de1d3`.
 - Simplification des fixtures : `48c0a6d0c55481bb9eae767dd803691b61a857db`.
+- Renforcement du layout mobile CTA en deux colonnes (historique public et VIP côte à côte) : `a2d6287b72c6e34e8e8efaf977b4bf174e0d5c7c`.
 
 ### Validation restante
-- Le commit courant a été confirmé comme head de la PR #188 ; aucun workflow CI n'est retourné pour ce SHA par les requêtes de runs disponibles. Les tests, lint, TypeScript et build ne sont donc pas encore confirmés sur cette série.
+- Dernier head confirmé par comparaison GitHub : `a2d6287b72c6e34e8e8efaf977b4bf174e0d5c7c` (à reporter également dans le corps de PR après cette mise à jour documentaire). Aucun workflow CI n'est retourné pour le SHA précédent par les requêtes de runs disponibles ; la CI du dernier head reste non confirmée. Les tests, lint, TypeScript et build ne sont donc pas encore confirmés sur cette série.
 - Contrôle visuel sur build de branche encore requis, aux viewports mobile/tablette/desktop, et en FR/EN/AR lorsque les routes sont réellement disponibles.
 - Vérifier que les cotes réelles du flux sont bien transmises sous `odds` ou `coteProposee` ; en leur absence, l'interface indique clairement qu'elles ne sont pas fournies.
 - PR #188 reste brouillon, non fusionnée. `main` reste au SHA `e2be4988c9287a04314aa9714d342c1776663aac`. Aucun déploiement.
