@@ -65,4 +65,11 @@ describe('homepage hero responsive layout', () => {
     expect(hero).toContain('Réservée aux membres')
   })
 
+
+  it('keeps public and VIP history actions side by side on mobile', () => {
+    expect(css).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{\s*display:\s*grid !important;\s*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\) !important;/)
+    expect(css).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-ghost')
+    expect(css).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
+  })
+
 })
