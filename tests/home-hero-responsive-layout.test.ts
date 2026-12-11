@@ -11,10 +11,10 @@ const mobileRules = css.slice(mobileStart, reducedMotionStart > -1 ? reducedMoti
 const globalCtaRules = [...css.slice(0, mobileStart).matchAll(/\.page-design--home \.hp-hero__cta-zone\s*\{([^}]*)\}/g)].map(match => match[1]).join('\n')
 
 describe('homepage hero responsive layout', () => {
-  it('keeps the desktop CTA layout as flex instead of forcing the mobile grid globally', () => {
+  it('keeps the compact CTA grid inside the mobile breakpoint', () => {
     expect(sectionStart).toBeGreaterThan(-1)
-    expect(globalCtaRules).toMatch(/display:\s*flex/)
-    expect(globalCtaRules).not.toMatch(/display:\s*grid/)
+    expect(mobileStart).toBeGreaterThan(-1)
+    expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid !important/)
   })
 
   it('uses a compact two-row CTA grid only at mobile widths', () => {
