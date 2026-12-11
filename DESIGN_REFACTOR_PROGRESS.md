@@ -3,7 +3,7 @@
 > **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026 (PR #193)**
 >
 > - Production / main : base de la PR #193 `598017a4521ddec1b744130f43c665d6f1c2dd87` ; aucune modification de `main` ou de la production dans cette session.
-> - Branche active : `fix/decouple-vip-candidates-from-public-refresh-2026-12-11` ; PR #193 ouverte en brouillon, non fusionnée. Dernier commit après revue et tests renforcés : `043af33693000f70d143f5d8aa8d56925bea1315`.
+> - Branche active : `fix/decouple-vip-candidates-from-public-refresh-2026-12-11` ; PR #193 ouverte en brouillon, non fusionnée. Dernier commit après revue et tests renforcés : `12e6a727a1d13c7fa2761c806ec2cf8ba24020c4`.
 > - CI : le commit de code antérieur `3dc6871523d4f5312306047957b126b4c69b465a` a une CI complète verte (#48883418688). Une correction supplémentaire de concurrence au niveau des jobs et ses tests sont maintenant poussés ; la nouvelle CI doit être confirmée avant toute conclusion.
 > - Revue workflow : le job public `deploy` n'a aucune dépendance envers le job VIP. La concurrence a été déplacée au niveau des jobs : `deploy` et `deploy-routing-config-only` partagent le verrou FTP ; `vip-candidates-only` a son propre verrou. Le traitement VIP ne conserve donc plus le verrou de publication publique après la fin du job FTP.
 > - Scénarios contrôlés statiquement : planification publique toutes les 3 h ; fenêtres VIP-only à 23:30, 06:30 et 15:30 UTC ; push `[code-only]` ; dispatch manuel `full`, `code` et `vip`. Détails et limites en section 41.
@@ -1716,3 +1716,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commits de correction : workflow `703b5717b9e6f0f89090a426b62176572daa23c9`, tests de sécurité `2e35bdbccb4f1495a39cfdaf2f45001043342e84`, tests de découplage `30265744842cc2dfdd2db856700dae865ff2b2fe`, ajustement d'extraction des sections de job `043af33693000f70d143f5d8aa8d56925bea1315`.
 - Validation restante : CI de ce dernier état à attendre. Aucun déclenchement manuel de workflow planifié, aucune simulation avec secrets, aucun transfert FTP et aucune validation runtime de production dans cette revue statique.
 - Aucun merge ni déploiement sans autorisation explicite.
+
+### Ajustement des assertions CI après déplacement de la concurrence — 11 décembre 2026
+
+- Run #48884914637 sur le commit `2e35bdbccb4f1495a39cfdaf2f45001043342e84` : échec de 2 assertions dans `tests/deployment-security.test.ts` ; 142 fichiers passés, 1 fichier échoué ; 1 007 tests réussis, 2 échoués.
+- Cause : deux assertions conservaient l'ancien emplacement/format de la concurrence globale : extraction du préambule YAML avec un mauvais séparateur `jobs:` et attente de l'ancien groupe conditionnel au niveau workflow.
+- Correction : test de l'absence de concurrence globale avec le séparateur racine exact ; vérification du verrou VIP dans `vip-candidates-only` et du verrou FTP dans `deploy`. Aucun changement supplémentaire au workflow dans cette correction.
+- Commit correctif : `12e6a727a1d13c7fa2761c806ec2cf8ba24020c4`.
+- Nouveau run PR #48885304771 déclenché sur ce commit ; au dernier contrôle, installation des dépendances en cours, tests non encore démarrés. Aucun résultat vert n'est revendiqué à ce stade.
