@@ -260,11 +260,11 @@ describe('validated FTP upload allowlist', () => {
       'index.html': 'home',
       'unchanged.css': 'unchanged',
     }), { codeOnly: true, diffStats: diffStats(['index.html']) })
-    expect(plan.uploadPaths).toEqual([])
+    expect(plan.uploadPaths).toEqual(['index.html'])
     const success = buildTransferReport(plan, 'STOR robots.txt', 0)
     expect(success.status).toBe('success')
     expect(success.ftpExitCode).toBe(0)
-    expect(success.confirmedUploadedPaths).toEqual(['robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
+    expect(success.confirmedUploadedPaths).toEqual(['index.html', 'robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
     expect(success.observedTransferLogLines).toEqual(['STOR robots.txt'])
     expect(success.explicitRootFiles.map(file => file.result)).toEqual(['confirmed-by-command-exit', 'confirmed-by-command-exit', 'confirmed-by-command-exit'])
     expect(success.remoteManifestUpdated).toBe(false)
