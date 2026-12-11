@@ -1,17 +1,17 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-> **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026**
+> **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026 (PR #193)**
 >
-> - Production / main : e2be4988c9287a04314aa9714d342c1776663aac (PR #186 fusionnée). Aucune modification de production pendant la session QA.
-> - Branche active : fix/visual-home-mobile-qa-2026-12-11, PR brouillon #188 vers main, toujours non fusionnée.
-> - CI du commit 43eb8057854a9260409d37502bfab7521a88b801 : tests, guards, lint, TypeScript et build statique réussis ; déploiement ignoré. Les nouveaux commits de correction VIP/test doivent encore recevoir leur propre CI.
-> - Correction responsive : grille CTA limitée à ≤640 px, bande confiance explicitement en grille, desktop en flex. Correctif supplémentaire : le badge VIP décoratif redondant est masqué sur mobile et l'espacement/padding du CTA VIP est réduit pour éviter la coupe du libellé.
-> - Audit navigateur post-hydratation : mesures obtenues en navigateur réel sur la production, puis simulation sans écriture de la CSS exacte de la PR #188. FR contrôlé à 320, 360, 375, 390, 430, 520, 768, 1024 et 1440 px ; EN contrôlé aux mêmes largeurs. Aucun débordement horizontal du document. Les CTA mobile passent en grille 2 rangées, les 3 cellules de confiance en grille, le desktop conserve flex. Après correction VIP, aucun overflow interne du CTA VIP de 320 à 520 px et hauteur tactile ≥44 px.
-> - Politique de routes confirmée dans main : locale-route-policy.ts n'autorise l'arabe que sur les cinq pages promotionnelles listées dans arabic-promo-routes.ts ; /ar et /ar/ai-correct-score-predictions sont donc volontairement non générées (404 attendu). Les pages arabes publiées testées répondent 200 avec lang=ar et dir=rtl. Étendre l'arabe à l'accueil ou à Score exact nécessitera une tâche séparée couvrant politique de routes, traductions et SEO ; aucun changement de ce type dans cette PR responsive.
-> - Carte Signal : compaction mobile ajoutée dans la branche. Simulation navigateur de la CSS exacte : 351 px à 360–520 px et 358 px à 320 px, contre environ 401 px à 390 px avant, sans débordement horizontal ; les quatre logos partenaires tiennent sur une seule rangée. L'empilement vertical des noms d'équipes est conservé pour éviter la troncature. À confirmer sur un build complet de la branche.
+> - Production / main : base de la PR #193 `598017a4521ddec1b744130f43c665d6f1c2dd87` ; aucune modification de `main` ou de la production dans cette session.
+> - Branche active : `fix/decouple-vip-candidates-from-public-refresh-2026-12-11` ; PR #193 ouverte en brouillon, non fusionnée. Dernier commit après revue et tests renforcés : `12e6a727a1d13c7fa2761c806ec2cf8ba24020c4`.
+> - CI : correction de concurrence et tests renforcés validés. Le run #48885682979 sur le commit de code `cc9f347bf6c77d52d0ddad6a94b6ec8979bc11bb` est vert ; le run #48885703730 sur le dernier head `66811508197809b762e8cb564bdab31b9a5bdbae` (mise à jour documentaire seule après le code) est également vert.
+> - Revue workflow : le job public `deploy` n'a aucune dépendance envers le job VIP. La concurrence a été déplacée au niveau des jobs : `deploy` et `deploy-routing-config-only` partagent le verrou FTP ; `vip-candidates-only` a son propre verrou. Le traitement VIP ne conserve donc plus le verrou de publication publique après la fin du job FTP.
+> - Scénarios contrôlés statiquement : planification publique toutes les 3 h ; fenêtres VIP-only à 23:30, 06:30 et 15:30 UTC ; push `[code-only]` ; dispatch manuel `full`, `code` et `vip`. Détails et limites en section 41.
+> - Aucun refresh manuel, aucune génération de données publiques, aucun transfert FTP, aucun merge ni déploiement. Les données et le Worker restent intacts.
+> - L'audit visuel live n'a pas été exécuté dans cette tranche ; aucune capture ou mesure visuelle nouvelle n'est revendiquée.
 > - Verrous permanents : préserver les cinq pages SEO protégées, les URL/métadonnées/contenus stratégiques, les données, les historiques et les pipelines ; FR/EN/AR et RTL ; aucune donnée/prédiction inventée. Aucun merge ni déploiement sans autorisation explicite.
 >
-> **Référence technique active** : poursuivre exclusivement sur fix/visual-home-mobile-qa-2026-12-11. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
+> **Référence technique active** : poursuivre exclusivement sur `fix/decouple-vip-candidates-from-public-refresh-2026-12-11`. Les sections historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
 
 ---
 
@@ -1635,3 +1635,108 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le mode `history-json-only` continue d'exclure `index.html` et n'autorise que `win-history.json` et `history-exclusions.json`.
 - Branche de correction : `fix/code-only-home-shell-2026-12-11`, basée sur le dernier commit de production. Tests de diff et d'allowlist mis à jour pour prouver l'inclusion du shell racine et le maintien des exclusions.
 - Aucun nouveau déploiement avant CI verte. La production n'est pas encore conforme au nouveau hero.
+
+
+## 40. Session du 11 décembre 2026 — Découplage du pipeline VIP privé et de la publication publique
+
+### État de départ vérifié sur GitHub
+- La PR #188 a depuis été fusionnée par le propriétaire : merge commit `4679e31f6723de846d8ce392c45a44251be397de`. Le `main` courant au début de cette session était `598017a4521ddec1b744130f43c665d6f1c2dd87`. Le déploiement du commit `598017a` (run `48854208182`) est terminé avec succès en mode code-only ; les étapes ESPN/Gemini, mise à jour de l'historique et génération VIP ont été ignorées. Ce n'est donc pas une actualisation des données.
+- Le fichier `public/predictions.json` sur la branche de référence porte `lastUpdated = 2026-12-11T02:12:58.187Z`. Au contrôle de 21:36 UTC, cet horodatage avait environ 19 h 24 min.
+- Le run planifié `48851392796` du 11/12 à 18:48 UTC a bien terminé les étapes publiques ESPN, validation, enrichissement Gemini et garde anti-flux vide. Il a ensuite été annulé pendant `Analyze private VIP candidate variants`. Par conséquence, `Finalize enriched immutable publication`, vérification des résultats, mise à jour de `win-history.json`, build, commit des données et transfert FTP ont tous été ignorés. La génération privée VIP bloquait donc la publication publique alors que le flux public avait déjà été rafraîchi avec succès.
+- Le run planifié précédent à 12:14 UTC (`48780550642`) était également annulé ; le run public complet à 02:08 UTC (`48695750034`) avait terminé avec succès. Le run de 07:43 UTC était un run VIP-only, pas un refresh public.
+- Aucun refresh manuel, aucune nouvelle génération de pronostics, aucun transfert FTP et aucune modification des fichiers de données n'ont été déclenchés pendant cette session.
+
+### VIP — constats source
+- Le parcours découverte 72 h (`VipJourneyModal.tsx` et `workers/vip-api/src/index.js`) accepte uniquement Telegram et WhatsApp. Le checkout crypto Gold/Diamond+ accepte Telegram, WhatsApp et e-mail ; la migration `0012_vip_crypto_email_delivery.sql` concerne uniquement les commandes crypto. L'e-mail n'est donc pas disponible pour le parcours découverte, contrairement au checkout payant. Aucun ajout front-end seul ne serait sûr sans prise en charge serveur, stockage, notification et livraison.
+- Le composant `VipWinHistory.tsx` lit `/win-history.json` et `selectWonMainHistoryEntries` ; il affiche des victoires de l'historique principal public. Le test `vip-win-history.test.ts` documente explicitement ce comportement comme un « VIP teaser from principal history » et ne requiert aucun marqueur VIP. Aucun endpoint public d'historique VIP dédié n'a été identifié dans le Worker. Ne pas présenter ces lignes comme des résultats VIP privés vérifiés et ne pas exposer directement les snapshots/candidats privés. Une vraie histoire VIP nécessite une décision et un endpoint public explicitement filtré/sécurisé, avec résultats vérifiés.
+- La vérification visuelle live n'a pas pu être menée dans cette session : les crédits Firecrawl du compte connecté étaient épuisés. Aucune capture ou mesure DOM nouvelle n'est revendiquée.
+
+### Correctif préparé sur branche dédiée
+- Branche : `fix/decouple-vip-candidates-from-public-refresh-2026-12-11`, créée depuis le `main` `598017a4521ddec1b744130f43c665d6f1c2dd87`.
+- `.github/workflows/deploy.yml` : suppression des étapes de génération/synchronisation VIP privées du job public `deploy`. Le job séparé `vip-candidates-only` est maintenant autorisé à s'exécuter pour chaque événement planifié, après le job public (ou seul aux fenêtres VIP-only). Une annulation ou un échec de génération VIP ne doit donc plus interrompre la finalisation, la publication de l'historique ou le déploiement public.
+- Test ajouté : `tests/workflow-public-vip-decoupling.test.ts`, qui vérifie que les tâches privées sont absentes du job public et que le job VIP séparé reste planifié.
+- Commits de branche : workflow `77278c908aa4e56441b86cf8bb005d6a19a5a64a` ; test `8590a945302a367516560b875904ed47b43cdc9f`.
+- PR brouillon #193 créée : https://github.com/prophete221/bttspredict/pull/193 ; head `ac834718552014b59acb7dbb836349cedd745639`. Au dernier contrôle, aucun run GitHub Actions `pull_request` n'était encore retourné pour ce SHA ; le statut CI reste donc en attente/non confirmé. Le contrôle de statut GitHub affichait uniquement un check de preview en attente, sans déploiement de production.
+- État : PR #193 ouverte en brouillon ; aucun merge, aucun déploiement de production, aucun changement de `main` ou des données.
+
+### Suite obligatoire
+1. Vérifier le diff complet du workflow et les conditions GitHub Actions pour les quatre cas : planification publique 3 h, fenêtres VIP-only, push code-only et dispatch manuel full/vip.
+2. Exécuter tests, guards Python, lint, TypeScript et build sur la branche ; corriger les échecs sans toucher aux données.
+3. Vérifier le run planifié après fusion seulement lorsque le propriétaire autorisera la livraison ; confirmer que la publication publique aboutit même si le job VIP privé échoue ou est annulé.
+4. Traiter séparément l'e-mail sur le parcours découverte en ajoutant un vrai support Worker de bout en bout, si validé.
+5. Définir une source et une politique de publication dédiées pour l'historique VIP avant toute modification du composant d'affichage.
+6. Aucun merge ni déploiement sans autorisation explicite ; aucun refresh de données manuel dans cette tranche.
+
+
+### Correctif du premier échec CI — 11 décembre 2026
+- Run initial #48881307489 : échec dans `pull-request-checks`, étape `Run tests`. Résultat : 142 fichiers de tests réussis, 1 en échec ; 1 006 tests réussis, 3 échoués.
+- Les trois échecs venaient d'assertions obsolètes dans `tests/deployment-security.test.ts` : compteur de conditions du job public (18 au lieu de 15 après déplacement des tâches VIP), recherche des étapes VIP privées dans le job public, et compteur d'URL Worker (3 au lieu de 2 après suppression de la référence publique privée).
+- Corrections apportées uniquement aux tests de sécurité : assertions adaptées à la séparation réelle des jobs, contrôle de l'absence des étapes privées dans `deploy`, contrôle de leur présence dans `vip-candidates-only`, et compteur d'URL mis à jour. Aucun changement du workflow dans cette correction, aucun changement de données ou de Worker.
+- Commit de correction : `ddfdc495292b9c7e3b75a869dbab8e1e0abc4980`.
+- Nouveau run CI #48882272830 sur le commit corrigé : démarré, job `pull-request-checks` en cours d'installation des dépendances au dernier contrôle ; les jobs de déploiement, routage et VIP sont ignorés comme attendu sur une PR. Résultat final CI non encore disponible.
+
+
+### Correctif du deuxième échec CI — 11 décembre 2026
+- Run #48882363649 sur le head `bba8e9e` : échec d'une assertion résiduelle dans `tests/deployment-security.test.ts` qui cherchait encore l'analyse VIP privée dans le job public `deploy`.
+- Les 1 008 autres tests passaient ; le test en échec vérifiait l'ancien emplacement des étapes VIP, devenu obsolète après leur déplacement dans `vip-candidates-only`.
+- Correction : les assertions d'ordre et de configuration de l'analyse VIP vérifient maintenant le job privé séparé. Le job public reste contrôlé comme exempt de ces étapes.
+- Aucun changement du workflow, des données, des pages ou du Worker. Aucun merge ni déploiement.
+- Commit de test : `5180d7733650bc392849c2c6ee578a904913610c`.
+- CI à relancer et à vérifier sur le nouveau head avant toute conclusion.
+
+
+### CI verte confirmée — 11 décembre 2026
+- Run GitHub Actions #48883418688, sur le head final `3dc6871523d4f5312306047957b126b4c69b465a` : conclusion globale `success`.
+- Job `pull-request-checks` : `success`. Étapes exécutées et réussies : installation dépendances, tests Vitest, guards d'enrichissement narratif, lint, TypeScript/typecheck et build statique.
+- Étapes de collecte/enrichissement ESPN/Gemini ignorées comme attendu sur une PR ; les jobs `deploy`, routage et génération VIP privée sont également ignorés. Cette CI ne constitue donc ni un refresh des données ni un déploiement.
+- Vérifications post-build visibles dans les logs : 181 pages HTML analysées ; titles 181/181 ; 180 pages avec JSON-LD, 453 blocs vérifiés, 0 invalide ; 1 652 images, 0 alt manquant ; contrôles BTTS FR/EN, liens promo arabes et liens internes de matchs réussis.
+- PR #193 toujours ouverte en brouillon, non fusionnée. Aucun déploiement de production, aucune modification de `main`, aucun changement des données.
+- Prochaine étape : revue fonctionnelle du diff et des conditions du workflow avant toute demande d'autorisation de fusion. Ne pas fusionner ni déployer sans feu vert explicite.
+
+## 41. Revue complète des déclencheurs, dépendances et verrous du workflow — 11 décembre 2026
+
+### Scénarios contrôlés sur `.github/workflows/deploy.yml`
+
+| Scénario | Job public `deploy` | Job privé `vip-candidates-only` | Conclusion |
+|---|---|---|---|
+| Schedule public `0 */3 * * *` | Exécuté : ESPN, validation Gemini, finalisation, historique, build et FTP | Démarre après la fin du job public via `needs: deploy` ; la condition `always()` + schedule l'autorise même si le job public échoue | Le VIP ne peut plus interrompre le job public déjà en cours ; il peut poursuivre indépendamment ensuite |
+| Fenêtres VIP-only `30 23`, `30 6`, `30 15` UTC | Ignoré explicitement par la condition du job | Exécuté grâce à `always()` et à l'événement schedule, même si `deploy` est ignoré | Pas de build ni de transfert FTP sur ces fenêtres |
+| Push `[code-only]` | Build et transfert code-only ; étapes de refresh public ignorées | Condition push exclut `[code-only]` | Pas de génération VIP ni de refresh public |
+| Push normal sur main | Déploiement public complet | Exécuté seulement si `needs.deploy.result == success` ; les marqueurs `[public-gemini-only]` et `[skip ci]` l'excluent | Un échec public ne déclenche pas le job VIP pour ce push |
+| Dispatch manuel `full` | Refresh public complet et FTP | Exécuté seulement après succès de `deploy` | Dépendance volontaire |
+| Dispatch manuel `code` | Build et FTP sans refresh | Non exécuté | Mode code-only respecté |
+| Dispatch manuel `vip` | Ignoré explicitement | Exécuté uniquement par le propriétaire ; `always()` permet de passer le job public ignoré | VIP seul, sans publication publique |
+
+### Défaut découvert et correction apportée
+
+- Le premier découplage avait déplacé le travail VIP dans un job distinct, mais la clé `concurrency` était encore au niveau workflow. Pour un schedule public, le verrou `deploy-main` restait donc détenu jusqu'à la fin du job VIP, même après la fin du FTP. Le job VIP pouvait ainsi retarder le prochain run public.
+- Correction sur la branche : suppression du verrou global ; verrou de job `deploy-${{ github.ref }}` partagé par `deploy` et `deploy-routing-config-only` pour protéger les opérations FTP concurrentes ; verrou indépendant `vip-candidates-only` pour la génération privée.
+- Le comportement de récupération de file bloquée (`[code-only]` + `[recover-stuck-queue]`, propriétaire uniquement) est conservé sur les deux jobs qui partagent le verrou FTP.
+- Tests renforcés dans `tests/deployment-security.test.ts` et `tests/workflow-public-vip-decoupling.test.ts` : absence de concurrence globale, verrou FTP commun, verrou VIP distinct, maintien de `needs: deploy` et de `always()`.
+- Commits de correction : workflow `703b5717b9e6f0f89090a426b62176572daa23c9`, tests de sécurité `2e35bdbccb4f1495a39cfdaf2f45001043342e84`, tests de découplage `30265744842cc2dfdd2db856700dae865ff2b2fe`, ajustement d'extraction des sections de job `043af33693000f70d143f5d8aa8d56925bea1315`.
+- Validation restante : CI de ce dernier état à attendre. Aucun déclenchement manuel de workflow planifié, aucune simulation avec secrets, aucun transfert FTP et aucune validation runtime de production dans cette revue statique.
+- Aucun merge ni déploiement sans autorisation explicite.
+
+### Ajustement des assertions CI après déplacement de la concurrence — 11 décembre 2026
+
+- Run #48884914637 sur le commit `2e35bdbccb4f1495a39cfdaf2f45001043342e84` : échec de 2 assertions dans `tests/deployment-security.test.ts` ; 142 fichiers passés, 1 fichier échoué ; 1 007 tests réussis, 2 échoués.
+- Cause : deux assertions conservaient l'ancien emplacement/format de la concurrence globale : extraction du préambule YAML avec un mauvais séparateur `jobs:` et attente de l'ancien groupe conditionnel au niveau workflow.
+- Correction : test de l'absence de concurrence globale avec le séparateur racine exact ; vérification du verrou VIP dans `vip-candidates-only` et du verrou FTP dans `deploy`. Aucun changement supplémentaire au workflow dans cette correction.
+- Commit correctif : `12e6a727a1d13c7fa2761c806ec2cf8ba24020c4`.
+- Nouveau run PR #48885304771 déclenché sur ce commit ; au dernier contrôle, installation des dépendances en cours, tests non encore démarrés. Aucun résultat vert n'est revendiqué à ce stade.
+
+### Ajustement du test de découplage — 11 décembre 2026
+
+- Run #48885304771 sur `12e6a727` : échec d'une assertion dans `tests/workflow-public-vip-decoupling.test.ts` ; 142 fichiers passés, 1 fichier échoué ; 1 008 tests réussis, 1 échoué.
+- Cause : le test utilisait encore le séparateur indenté `  jobs:` au lieu de `jobs:` à la racine YAML. La même erreur avait été corrigée dans `tests/deployment-security.test.ts`, mais pas dans le test dédié au découplage.
+- Correction : extraction du préambule workflow avec le séparateur racine exact. Aucun changement de logique workflow.
+- Commit correctif : `cc9f347bf6c77d52d0ddad6a94b6ec8979bc11bb`.
+- Nouvelle CI requise sur ce commit ; aucun résultat vert n'est encore revendiqué.
+
+### Validation finale de la concurrence indépendante — 11 décembre 2026
+
+- Run #48885682979 sur le commit de code `cc9f347bf6c77d52d0ddad6a94b6ec8979bc11bb` : conclusion `success`. Tests Vitest, guards Python, lint, TypeScript et build statique réussis.
+- Run #48885703730 sur le dernier head `66811508197809b762e8cb564bdab31b9a5bdbae` : conclusion `success` ; mêmes étapes réussies. Les jobs de production `deploy`, `deploy-routing-config-only` et `vip-candidates-only` sont ignorés comme attendu pour une PR.
+- Le dernier head ajoute uniquement la mise à jour de cette feuille de route après le commit de code testé ; aucune modification de code supplémentaire après le commit `cc9f347`.
+- Résultat de revue : séparation du verrou FTP et du verrou VIP vérifiée dans le YAML et couverte par les tests ; les quatre familles de déclencheurs et les trois modes manuels sont contrôlés statiquement. La validation runtime sur un vrai schedule reste à faire après autorisation de fusion, sans déclenchement manuel pendant cette session.
+- PR #193 toujours ouverte, en brouillon et non fusionnée. Aucun déploiement, aucun refresh de données, aucune modification de `main` ou du Worker.
