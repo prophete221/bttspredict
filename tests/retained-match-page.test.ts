@@ -102,7 +102,7 @@ const PROTECTED_SEO_ROUTES = [
       ['src/app/[locale]/ai-correct-score-predictions/page.tsx', [
         "const url = `https://bttspredict.com/${locale}/ai-correct-score-predictions`",
         "const title = 'AI Correct Score Predictions — Exact Scores'",
-        "const description = 'Correct-score picks appear only after passing the publication checks. No local calculation or Poisson model is used. 18+.'",
+        "const description = 'AI exact-score estimates for upcoming matches, based on recent team data and publication checks. Probabilities are indicative. 18+.'",
         "fr: 'https://bttspredict.com/ai-correct-score-predictions'",
         "en: 'https://bttspredict.com/en/ai-correct-score-predictions'",
         "'x-default': 'https://bttspredict.com/ai-correct-score-predictions'",
@@ -111,14 +111,15 @@ const PROTECTED_SEO_ROUTES = [
       ]],
       ['src/app/ai-correct-score-predictions/layout.tsx', [
         "title: 'Pronostics de score exact par IA | BTTSPredict'",
-        "description: 'Les scores exacts ne sont publiés que si une sélection passe les contrôles de validation.",
+        description: 'Pronostics de score exact estimés par IA pour les prochains matchs, à partir des données récentes des équipes et de contrôles de publication. Probabilités indicatives. 18+.'",
         "canonical: 'https://bttspredict.com/ai-correct-score-predictions'",
       ]],
       ['src/app/ai-correct-score-predictions/page.tsx', [
         "title: 'Prédictions de score exact par IA'",
         "title: 'AI Correct Score Predictions'",
-        "message: 'Aucune sélection de score exact validée n’est actuellement publiée. BTTSPredict ne complète pas ce marché avec un calcul local ou un modèle de Poisson.",
-        'There is currently no validated correct-score pick in the public selections. BTTSPredict does not fill this market with a local calculation or a Poisson model.',
+        'CorrectScoreFeed',
+        'Découvrez les scores exacts estimés pour les prochaines rencontres',
+        'Explore estimated exact scores for upcoming fixtures',
       ]],
     ],
   },
