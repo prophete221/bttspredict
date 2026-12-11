@@ -4,16 +4,16 @@
   max-width: 100%;
   box-sizing: border-box;
   overflow-x: clip;
-  --glass-accent: #8dbaff;
-  --glass-highlight: #a8ccff;
-  --glass-border: rgba(101, 160, 242, 0.3);
-  --glass-tint: rgba(46, 104, 185, 0.15);
-  --glass-cta: #205fc5;
-  --glass-cta-text: #ffffff;
+  --glass-accent: #65B9E8;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
+  --glass-cta-text: #0B1017;
 }
 
 .oneXbet {
-  --glass-accent: #4f94ff;
+  --glass-accent: #65B9E8;
   --glass-highlight: #a8ccff;
   --glass-border: rgba(97, 158, 255, 0.32);
   --glass-tint: rgba(43, 101, 181, 0.16);
@@ -22,7 +22,7 @@
 }
 
 .linebet {
-  --glass-accent: #68a6ff;
+  --glass-accent: #65B9E8;
   --glass-highlight: #b4d4ff;
   --glass-border: rgba(110, 174, 255, 0.34);
   --glass-tint: rgba(50, 111, 197, 0.16);
@@ -31,20 +31,20 @@
 }
 
 .melbet {
-  --glass-accent: #f2b846;
-  --glass-highlight: #ffd477;
-  --glass-border: rgba(242, 184, 70, 0.32);
-  --glass-tint: rgba(157, 107, 27, 0.16);
-  --glass-cta: #e6ad3d;
-  --glass-cta-text: #171208;
+  --glass-accent: #65B9E8;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
+  --glass-cta-text: #0B1017;
 }
 
 .star888 {
   --glass-accent: #ff6686;
-  --glass-highlight: #ff9eb2;
-  --glass-border: rgba(112, 169, 228, 0.28);
-  --glass-tint: rgba(42, 85, 135, 0.2);
-  --glass-cta: #c91443;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
   --glass-cta-text: #ffffff;
 }
 
