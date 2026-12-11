@@ -7,13 +7,13 @@ const sectionStart = css.indexOf('14. HERO MOBILE + SIGNAL CORE')
 const mobileStart = css.indexOf('@media (max-width: 640px)', sectionStart)
 const reducedMotionStart = css.indexOf('@media (prefers-reduced-motion: reduce)', mobileStart)
 const mobileRules = css.slice(mobileStart, reducedMotionStart > -1 ? reducedMotionStart : undefined)
-const globalCtaRules = [...css.slice(0, mobileStart).matchAll(/\\.page-design--home \\.hp-hero__cta-zone\\s*\\{([^}]*)\\}/g)].map(match => match[1]).join('\\n')
+const globalCtaRules = [...css.slice(0, mobileStart).matchAll(/\.page-design--home \.hp-hero__cta-zone\s*\{([^}]*)\}/g)].map(match => match[1]).join('\n')
 
 describe('homepage hero responsive layout', () => {
   it('keeps the desktop CTA layout as flex instead of forcing the mobile grid globally', () => {
     expect(sectionStart).toBeGreaterThan(-1)
-    expect(css).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{\s*display:\s*flex/)
-    expect(sectionBeforeMobile).not.toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid/)
+    expect(globalCtaRules).toMatch(/display:\s*flex/)
+    expect(globalCtaRules).not.toMatch(/display:\s*grid/)
   })
 
   it('uses a compact two-row CTA grid only at mobile widths', () => {
@@ -27,6 +27,7 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__trust\s*\{[^}]*display:\s*grid !important/)
     expect(mobileRules).toContain('grid-template-columns: repeat(3, minmax(0, 1fr)) !important')
   })
+
   it('keeps the VIP history CTA readable without a duplicate badge on narrow screens', () => {
     expect(mobileRules).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
     expect(mobileRules).toContain('gap: 4px !important')
@@ -41,7 +42,6 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toContain('.page-design--home .fi-bookmaker-links')
     expect(mobileRules).toContain('max-height: 16px !important')
     expect(mobileRules).toContain('min-height: 40px !important')
-    expect(mobileRules).not.toMatch(/hp-live__team span[^}]*display:\\s*none/)
+    expect(mobileRules).not.toMatch(/hp-live__team span[^}]*display:\s*none/)
   })
-
 })
