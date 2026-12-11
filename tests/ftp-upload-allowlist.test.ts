@@ -87,8 +87,8 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.uploadPaths.slice(firstHtml).every(path => path.endsWith('.html'))).toBe(true)
     expect(plan.diffFileCount).toBe(paths.length)
     expect(plan.excludedDataPaths).toEqual([
-      'history-exclusions.json',
       'en/ai-correct-score-predictions-evil.html',
+      'history-exclusions.json',
       'index.html',
       'partners/partner-page.html',
       'predictions-archive/2026-11-04.json',
