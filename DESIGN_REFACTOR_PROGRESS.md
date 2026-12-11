@@ -4,7 +4,7 @@
 >
 > - Production / main : base de la PR #193 `598017a4521ddec1b744130f43c665d6f1c2dd87` ; aucune modification de `main` ou de la production dans cette session.
 > - Branche active : `fix/decouple-vip-candidates-from-public-refresh-2026-12-11` ; PR #193 ouverte en brouillon, non fusionnée. Dernier commit après revue et tests renforcés : `12e6a727a1d13c7fa2761c806ec2cf8ba24020c4`.
-> - CI : le commit de code antérieur `3dc6871523d4f5312306047957b126b4c69b465a` a une CI complète verte (#48883418688). Une correction supplémentaire de concurrence au niveau des jobs et ses tests sont maintenant poussés ; la nouvelle CI doit être confirmée avant toute conclusion.
+> - CI : correction de concurrence et tests renforcés validés. Le run #48885682979 sur le commit de code `cc9f347bf6c77d52d0ddad6a94b6ec8979bc11bb` est vert ; le run #48885703730 sur le dernier head `66811508197809b762e8cb564bdab31b9a5bdbae` (mise à jour documentaire seule après le code) est également vert.
 > - Revue workflow : le job public `deploy` n'a aucune dépendance envers le job VIP. La concurrence a été déplacée au niveau des jobs : `deploy` et `deploy-routing-config-only` partagent le verrou FTP ; `vip-candidates-only` a son propre verrou. Le traitement VIP ne conserve donc plus le verrou de publication publique après la fin du job FTP.
 > - Scénarios contrôlés statiquement : planification publique toutes les 3 h ; fenêtres VIP-only à 23:30, 06:30 et 15:30 UTC ; push `[code-only]` ; dispatch manuel `full`, `code` et `vip`. Détails et limites en section 41.
 > - Aucun refresh manuel, aucune génération de données publiques, aucun transfert FTP, aucun merge ni déploiement. Les données et le Worker restent intacts.
@@ -1732,3 +1732,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Correction : extraction du préambule workflow avec le séparateur racine exact. Aucun changement de logique workflow.
 - Commit correctif : `cc9f347bf6c77d52d0ddad6a94b6ec8979bc11bb`.
 - Nouvelle CI requise sur ce commit ; aucun résultat vert n'est encore revendiqué.
+
+### Validation finale de la concurrence indépendante — 11 décembre 2026
+
+- Run #48885682979 sur le commit de code `cc9f347bf6c77d52d0ddad6a94b6ec8979bc11bb` : conclusion `success`. Tests Vitest, guards Python, lint, TypeScript et build statique réussis.
+- Run #48885703730 sur le dernier head `66811508197809b762e8cb564bdab31b9a5bdbae` : conclusion `success` ; mêmes étapes réussies. Les jobs de production `deploy`, `deploy-routing-config-only` et `vip-candidates-only` sont ignorés comme attendu pour une PR.
+- Le dernier head ajoute uniquement la mise à jour de cette feuille de route après le commit de code testé ; aucune modification de code supplémentaire après le commit `cc9f347`.
+- Résultat de revue : séparation du verrou FTP et du verrou VIP vérifiée dans le YAML et couverte par les tests ; les quatre familles de déclencheurs et les trois modes manuels sont contrôlés statiquement. La validation runtime sur un vrai schedule reste à faire après autorisation de fusion, sans déclenchement manuel pendant cette session.
+- PR #193 toujours ouverte, en brouillon et non fusionnée. Aucun déploiement, aucun refresh de données, aucune modification de `main` ou du Worker.
