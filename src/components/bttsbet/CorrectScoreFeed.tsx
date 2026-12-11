@@ -64,7 +64,7 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
                 <div className="rounded-xl border border-primary/30 bg-black/30 px-4 py-2 text-2xl font-black tabular-nums tracking-wider text-primary" aria-label={`Exact score ${pick.score}`}>{pick.score}</div>
                 <span className="min-w-0 break-words text-center text-sm font-semibold leading-5 text-papier">{pick.away}</span>
               </div>
-              <div className="correct-score-card__metrics mx-4 mb-4 grid min-h-[88px] grid-cols-2 gap-2 sm:mx-5">
+              <div className="correct-score-card__metrics mx-4 grid min-h-[88px] grid-cols-2 gap-2 sm:mx-5">
                 <div className="correct-score-card__metric rounded-xl border border-edge bg-black/20 p-3">
                   <p className="correct-score-card__metric-label text-[11px] text-cendre">{copy.estimate}</p>
                   <p className="mt-1 text-xl font-bold tabular-nums text-papier">{Math.round(pick.probability * 100)}%</p>
