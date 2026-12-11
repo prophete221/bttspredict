@@ -1838,7 +1838,8 @@ summary:focus-visible {
 .page-design--home .hp-live-zone { display:none !important; }
 .page-design--home .hp-signal-ticker { width:100%; min-width:0; margin:16px auto 0; overflow:hidden; border:1px solid var(--bp-line); border-radius:10px; background:#10151d; }
 .page-design--home .hp-signal-ticker__viewport { overflow:hidden; }
-.page-design--home .hp-signal-ticker__track { display:flex; width:max-content; animation:hp-signal-ticker-scroll 34s linear infinite; }
+.page-design--home .hp-signal-ticker__track { display:flex; width:max-content; direction:ltr; animation:hp-signal-ticker-scroll 34s linear infinite; }
+.page-design--home .hp-signal-ticker__group { display:flex; flex:0 0 auto; align-items:center; gap:12px; padding-inline-end:12px; }
 .page-design--home .hp-signal-ticker__viewport:hover .hp-signal-ticker__track { animation-play-state:paused; }
 .page-design--home .hp-signal-ticker__item { display:flex; min-height:54px; flex:0 0 auto; align-items:center; gap:12px; padding:8px 16px; border-inline-end:1px solid var(--bp-line); white-space:nowrap; }
 .page-design--home .hp-signal-ticker__live { display:inline-flex; align-items:center; gap:6px; color:#9bb8ff; font-size:10px; font-weight:800; letter-spacing:.08em; }
