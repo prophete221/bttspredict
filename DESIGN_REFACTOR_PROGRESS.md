@@ -2,15 +2,16 @@
 
 > **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026**
 >
-> - Production / `main` : `e2be4988c9287a04314aa9714d342c1776663aac` (PR #186 fusionnée).
-> - PR #181 (refonte globale), PR #184 (pages Score exact IA FR/EN), PR #185 (transfert code-only des shells HTML/RSC Score exact) et PR #186 (première tranche visuelle Score exact / hero) sont fusionnées.
-> - Workflow PR #186 : `48746656813`, terminé avec succès ; tests, lint, TypeScript et build statique réussis. Le job `deploy` est **skipped** : aucune publication de cette tranche.
-> - Branche active de correction QA : `fix/visual-home-mobile-qa-2026-12-11`, créée depuis `e2be4988c9287a04314aa9714d342c1776663aac`.
-> - Correction CSS en cours : les règles de grille compacte des CTA et de la bande Marchés/Méthode/Fuseau sont désormais limitées au mobile (≤640 px) ; la bande de confiance reçoit explicitement `display:grid`. Le layout desktop conserve son comportement flex initial.
-> - Audit navigateur post-hydratation : **non validé**. Le scrape public confirme le HTML et les métadonnées, mais le runner navigateur disponible ne possède pas Playwright ; aucune mesure DOM ni capture après hydratation n'est donc déclarée comme obtenue.
+> - Production / main : e2be4988c9287a04314aa9714d342c1776663aac (PR #186 fusionnée). Aucune modification de production pendant la session QA.
+> - Branche active : fix/visual-home-mobile-qa-2026-12-11, PR brouillon #188 vers main, toujours non fusionnée.
+> - CI du commit 43eb8057854a9260409d37502bfab7521a88b801 : tests, guards, lint, TypeScript et build statique réussis ; déploiement ignoré. Les nouveaux commits de correction VIP/test doivent encore recevoir leur propre CI.
+> - Correction responsive : grille CTA limitée à ≤640 px, bande confiance explicitement en grille, desktop en flex. Correctif supplémentaire : le badge VIP décoratif redondant est masqué sur mobile et l'espacement/padding du CTA VIP est réduit pour éviter la coupe du libellé.
+> - Audit navigateur post-hydratation : mesures obtenues en navigateur réel sur la production, puis simulation sans écriture de la CSS exacte de la PR #188. FR contrôlé à 320, 360, 375, 390, 430, 520, 768, 1024 et 1440 px ; EN contrôlé aux mêmes largeurs. Aucun débordement horizontal du document. Les CTA mobile passent en grille 2 rangées, les 3 cellules de confiance en grille, le desktop conserve flex. Après correction VIP, aucun overflow interne du CTA VIP de 320 à 520 px et hauteur tactile ≥44 px.
+> - Limite : les routes publiques /ar, /ar/ et /ar/ai-correct-score-predictions ont répondu 404 pendant ce contrôle ; le RTL arabe n'a donc pas pu être audité. Ne pas modifier les routes/SEO dans cette PR responsive sans diagnostic séparé.
+> - Limite : la carte Signal en vedette reste haute (environ 401 px à 390 px). Le décor Signal Core est réduit à 86 px sur mobile, mais le contenu de la carte reste vertical ; la phase de compaction globale de cette carte reste ouverte.
 > - Verrous permanents : préserver les cinq pages SEO protégées, les URL/métadonnées/contenus stratégiques, les données, les historiques et les pipelines ; FR/EN/AR et RTL ; aucune donnée/prédiction inventée. Aucun merge ni déploiement sans autorisation explicite.
 >
-> **Référence technique active** : poursuivre exclusivement sur `fix/visual-home-mobile-qa-2026-12-11`. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
+> **Référence technique active** : poursuivre exclusivement sur fix/visual-home-mobile-qa-2026-12-11. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
 
 ---
 
@@ -1513,3 +1514,22 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 3. Obtenir un vrai navigateur avec Playwright ou équivalent et réaliser les captures/mesures après hydratation sur les viewports du §32, accueil FR/EN/AR et Score exact FR/EN/AR.
 4. Vérifier les hauteurs des cartes, le rendu des noms longs, le RTL, l'absence de débordement, la taille tactile des CTA, la hiérarchie desktop et mobile, le Signal Core et reduced-motion.
 5. Mettre à jour cette feuille après les résultats. Aucun merge ni déploiement sans autorisation explicite.
+
+
+## 35. Session du 11 décembre 2026 — Audit navigateur post-hydratation et correction du CTA VIP
+
+### Mesures navigateur réelles
+- Ouverture de la homepage publique dans le navigateur Firecrawl, puis exécution des mesures DOM après chargement du JavaScript. La largeur du viewport a été réglée explicitement par le navigateur, et non déduite du paramètre mobile du scraper.
+- À 390 px sur la production de référence : les trois CTA étaient empilés verticalement (display:flex, direction colonne), le bandeau de confiance était déjà rendu en grille par les styles actifs du site, et le document ne présentait pas de scroll horizontal.
+- La CSS exacte de la branche fix/visual-home-mobile-qa-2026-12-11 a ensuite été injectée temporairement dans les pages publiques en lecture seule, sans écrire sur le site. Cela permet de tester le delta CSS de la PR sur le DOM réellement hydraté ; ce n'est pas un déploiement ni un preview de build complet.
+- Résultats FR et EN aux largeurs 320, 360, 375, 390, 430, 520, 768, 1024 et 1440 px : aucun débordement horizontal du document ; CTA en grille deux rangées jusqu'à 640 px ; CTA en flex au-dessus de 640 px ; bande confiance en trois colonnes sur mobile.
+- Défaut complémentaire identifié : à 320 px, le CTA Historique VIP avait un scrollWidth de 146 px pour 120 px disponibles ; à 390 px, 164 px pour 155 px disponibles. Le badge décoratif VIP répétait le mot déjà présent dans le libellé et provoquait la coupe.
+- Correction ajoutée dans src/app/art-2026.css : sur mobile, gap 4 px, padding horizontal 6 px, texte 12 px et masquage du badge décoratif redondant. Re-test navigateur 320–520 px : scrollWidth === clientWidth pour le CTA VIP, hauteur 44 px minimum.
+- Test tests/home-hero-responsive-layout.test.ts étendu pour verrouiller ce comportement. Le test a aussi été corrigé pour repérer le véritable titre de section CSS (14. HERO MOBILE + SIGNAL CORE) plutôt qu'un commentaire inexistant ; cela évite que les assertions ciblent accidentellement une autre media query.
+
+### Limites constatées et suite
+- Les chemins publics /ar, /ar/ et /ar/ai-correct-score-predictions renvoient 404 pendant cette session. Impossible de confirmer l'accueil arabe ou le RTL par ce contrôle ; investiguer la publication/les routes dans une tâche dédiée avant de déclarer FR/EN/AR validé.
+- La carte .hp-live mesure environ 401 px de haut à 390 px. Le Signal Core est bien réduit à 86 px, mais il s'agit d'un élément positionné en absolu et sa réduction ne réduit pas à elle seule la hauteur de la carte. La carte conserve ses rangées verticales d'équipes, marchés, partenaires et pied. Sa compaction globale reste une tâche distincte.
+- Le rendu testé est une simulation CSS appliquée temporairement à la production publique ; il ne remplace pas les captures d'un build de la branche ni un audit des pages Score exact.
+- Commits de correction de cette session : CSS VIP e43dff42ac456ed7234926fda280aadfa475fb6b ; test VIP 95ebb2e1b6f899488e99d92f2da45943d6dfdd92 ; ancrage du test CSS 81329e7066636a09dd0834aff6ccd6b7ac7b3a64.
+- PR #188 reste brouillon, non fusionnée ; main reste au SHA e2be4988c9287a04314aa9714d342c1776663aac. Aucun déploiement déclenché. Attendre une CI verte sur le dernier SHA et compléter les captures/contrôles manquants avant validation.
