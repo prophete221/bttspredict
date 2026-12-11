@@ -1533,3 +1533,40 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Le rendu testé est une simulation CSS appliquée temporairement à la production publique ; il ne remplace pas les captures d'un build de la branche ni un audit des pages Score exact.
 - Commits de correction de cette session : CSS VIP e43dff42ac456ed7234926fda280aadfa475fb6b ; test VIP 95ebb2e1b6f899488e99d92f2da45943d6dfdd92 ; ancrage test 81329e7066636a09dd0834aff6ccd6b7ac7b3a64 ; compaction carte 6162da52eddb4f8a66bcde6bb156b133894ddb4b ; test carte a5be0aea78fc2c583f801a3d75874afbf6a465cc ; test de portée renforcé 5969397ce8c56de07a475d590798035457cbdbf8 ; test final réécrit 2376f3ead26467755f77f9da4920d0513a39aea5 ; correction de la note RTL 2c34856fa33af790b5aba797bd80c5b888887d0d.
 - PR #188 reste brouillon, non fusionnée ; main reste au SHA e2be4988c9287a04314aa9714d342c1776663aac. Aucun déploiement déclenché. Attendre une CI verte sur le dernier SHA et compléter les captures/contrôles manquants avant validation.
+
+## 36. Session du 11 décembre 2026 — Refonte structurelle validée de la carte vedette mobile
+
+### Décision produit
+Le propriétaire a validé la nouvelle hiérarchie proposée après rejet du rendu mobile précédent. Le périmètre est la carte « Signal en vedette » et son hero d'accueil ; la validation ne vaut ni fusion ni déploiement.
+
+### Modifications poussées sur la branche dédiée
+Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
+
+- `src/components/bttsbet/Hero.tsx` :
+  - retrait de la scène holographique du ballon qui occupait le centre de la carte ;
+  - deux tuiles de marché toujours présentes : BTTS et Over 2.5 ;
+  - lorsqu'un marché n'est pas présent dans les données, affichage explicite « Non publié » / « Not published » / traduction arabe, sans fabriquer de sélection ;
+  - prise en charge des champs de cote existants `odds` et `coteProposee`, uniquement si une valeur numérique valide supérieure à 1 est fournie ; sinon affichage « Non fournie » ;
+  - ajout d'un emplacement VIP verrouillé avec lien localisé réel vers la page VIP ;
+  - maintien des données de match, des liens partenaires et du bouton d'analyse.
+- `src/app/art-2026.css` :
+  - suppression visuelle de la scène décorative et de son halo ;
+  - deux tuiles de marché côte à côte avec accents distincts BTTS / Over 2.5 ;
+  - zone VIP discrète et accessible, logos partenaires réduits ;
+  - réduction supplémentaire des espaces verticaux du hero mobile.
+- `tests/home-hero-responsive-layout.test.ts` :
+  - tests de régression ajoutés pour l'absence de ballon décoratif, les deux marchés sans données inventées, la lecture des cotes et la destination VIP.
+
+### Commits
+- Carte et marchés : `c272b0c471806ef78fb4273530bcfa4da3193926`.
+- Nettoyage import / libellés : `0e92a75a946c16ff9ef834b9b38a3720b39303de`.
+- CSS de hiérarchie : `2cb2c07d42b999189bf89eb746543b7382075f33`.
+- Tests de régression : `f341c85a0d1ae308e870ce937aeebafd714de1d3`.
+- Simplification des fixtures : `48c0a6d0c55481bb9eae767dd803691b61a857db`.
+
+### Validation restante
+- Le commit courant a été confirmé comme head de la PR #188 ; aucun workflow CI n'est retourné pour ce SHA par les requêtes de runs disponibles. Les tests, lint, TypeScript et build ne sont donc pas encore confirmés sur cette série.
+- Contrôle visuel sur build de branche encore requis, aux viewports mobile/tablette/desktop, et en FR/EN/AR lorsque les routes sont réellement disponibles.
+- Vérifier que les cotes réelles du flux sont bien transmises sous `odds` ou `coteProposee` ; en leur absence, l'interface indique clairement qu'elles ne sont pas fournies.
+- PR #188 reste brouillon, non fusionnée. `main` reste au SHA `e2be4988c9287a04314aa9714d342c1776663aac`. Aucun déploiement.
+
