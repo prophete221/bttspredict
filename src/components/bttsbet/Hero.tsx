@@ -7,6 +7,7 @@ import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
 import AnimatedTitle from './HeroWordmark'
 import MovingGradientButton from './MovingGradientButton'
+import BookmakerCardLinks from './BookmakerCardLinks'
 import { getDakarDayDiff, hasDakarKickoffPassed } from '@/lib/dakar-date'
 
 /**
@@ -16,10 +17,9 @@ import { getDakarDayDiff, hasDakarKickoffPassed } from '@/lib/dakar-date'
  * puis bandeau défilant des grands clubs européens suivis (décoratif,
  * logos locaux, défilement infini, pause au survol, désactivable via
  * prefers-reduced-motion).
- * Colonne droite : carte « Signal en vedette » — un match à venir du flux
- * predictions.json, avec uniquement les marchés publics suivis (BTTS et Over 2.5).
- * sans aucune statistique inventée. Fallback si flux vide : pipeline
- * de traitement factuel (4 étapes de la méthode).
+ * Sous le hero : un ticker compact des matchs à venir du flux predictions.json,
+ * avec uniquement les marchés publics suivis (BTTS et Over 2.5).
+ * Aucune sélection ni cote n'est inventée.
  * La carte « Centre de transparence » est supprimée (décision produit).
  * Aucun pourcentage de réussite affiché ici.
  */
@@ -273,6 +273,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                       )
                     })}
                   </div>
+                  <BookmakerCardLinks locale={lang} placement="hero-featured-match" />
                 ))}
               </div>
             </div>
