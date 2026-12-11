@@ -44,6 +44,13 @@ describe('validated FTP upload allowlist', () => {
       'predictions-archive/2026-11-04.json': 'archive',
       'team-media/crest.jpg': 'media',
       'partners/partner-page.html': 'partner',
+      'ai-correct-score-predictions.html': 'score-fr',
+      'ai-correct-score-predictions.txt': 'score-fr-rsc',
+      'ai-correct-score-predictions/__next._full.txt': 'score-fr-full',
+      'en/ai-correct-score-predictions.html': 'score-en',
+      'en/ai-correct-score-predictions.txt': 'score-en-rsc',
+      'en/ai-correct-score-predictions/__next._full.txt': 'score-en-full',
+      'en/ai-correct-score-predictions-evil.html': 'not-allowed',
       '_next/static/chunks/app/[locale]/predictions.json/route.js': 'code-chunk',
       'predeploy-backups/sitemap.xml': 'backup',
       'deploy-manifest.json': 'manifest',
@@ -53,20 +60,34 @@ describe('validated FTP upload allowlist', () => {
       'history-exclusions.json', 'predictions-archive/2026-11-04.json', 'predictions.json',
       'team-context.json', 'transfers.json', 'vip-combos.json', 'win-history.json',
     ]
+    const excludedPaths = [...dataPaths, 'index.html', 'partners/partner-page.html', 'en/ai-correct-score-predictions-evil.html']
     const paths = [
       'index.html', '.htaccess', 'robots.txt', 'sitemap.xml',
       ...dataPaths, 'team-media/crest.jpg', 'partners/partner-page.html',
+      'ai-correct-score-predictions.html', 'ai-correct-score-predictions.txt', 'ai-correct-score-predictions/__next._full.txt',
+      'en/ai-correct-score-predictions.html', 'en/ai-correct-score-predictions.txt', 'en/ai-correct-score-predictions/__next._full.txt',
+      'en/ai-correct-score-predictions-evil.html',
       '_next/static/chunks/app/[locale]/predictions.json/route.js',
       'predeploy-backups/sitemap.xml', 'deploy-manifest.json', 'remote-inventory.tsv',
     ]
-    const plan = buildUploadPlan(input, { codeOnly: true, diffStats: diffStats(paths, { excluded: dataPaths }) })
+    const plan = buildUploadPlan(input, { codeOnly: true, diffStats: diffStats(paths, { excluded: excludedPaths }) })
     const script = plan.commands.join('\n')
-    expect(plan.uploadPaths).toEqual([
+    expect(plan.uploadPaths).toEqual(expect.arrayContaining([
       '_next/static/chunks/app/[locale]/predictions.json/route.js',
       'team-media/crest.jpg',
-    ])
+      'ai-correct-score-predictions.txt',
+      'ai-correct-score-predictions/__next._full.txt',
+      'en/ai-correct-score-predictions.txt',
+      'en/ai-correct-score-predictions/__next._full.txt',
+      'ai-correct-score-predictions.html',
+      'en/ai-correct-score-predictions.html',
+    ]))
+    expect(plan.uploadPaths).not.toContain('en/ai-correct-score-predictions-evil.html')
+    const firstHtml = plan.uploadPaths.findIndex(path => path.endsWith('.html'))
+    expect(plan.uploadPaths.slice(firstHtml).every(path => path.endsWith('.html'))).toBe(true)
     expect(plan.diffFileCount).toBe(paths.length)
     expect(plan.excludedDataPaths).toEqual([
+      'en/ai-correct-score-predictions-evil.html',
       'history-exclusions.json',
       'index.html',
       'partners/partner-page.html',
@@ -87,6 +108,11 @@ describe('validated FTP upload allowlist', () => {
     expect(script).toContain("put '_next/static/chunks/app/[locale]/predictions.json/route.js' -o './_next/static/chunks/app/[locale]/predictions.json/route.js'")
     expect(script).not.toContain("put 'index.html'")
     expect(script).not.toContain("put 'partners/partner-page.html'")
+    expect(script).not.toContain("put 'en/ai-correct-score-predictions-evil.html'")
+    expect(script).toContain("put 'ai-correct-score-predictions.html' -o './ai-correct-score-predictions.html'")
+    expect(script).toContain("put 'en/ai-correct-score-predictions.html' -o './en/ai-correct-score-predictions.html'")
+    expect(script).toContain("put 'ai-correct-score-predictions/__next._full.txt' -o './ai-correct-score-predictions/__next._full.txt'")
+    expect(script).toContain("put 'en/ai-correct-score-predictions/__next._full.txt' -o './en/ai-correct-score-predictions/__next._full.txt'")
     expect(script).toContain("put 'robots.txt' -o './robots.txt'")
     expect(script).toContain("put 'sitemap.xml' -o './sitemap.xml'")
     expect(script).toContain(`put '${INDEXNOW_KEY_FILE}' -o './${INDEXNOW_KEY_FILE}'`)

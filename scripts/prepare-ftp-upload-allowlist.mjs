@@ -51,6 +51,10 @@ const CODE_ONLY_DATA_FILES = new Set([
   'team-context.json',
 ])
 const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
+const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
+  'ai-correct-score-predictions',
+  'en/ai-correct-score-predictions',
+]
 const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
 const REQUIRED_HISTORY_JSON_PATHS = ['history-exclusions.json', 'win-history.json']
 const EXPLICIT_ROOT_UPLOADS = ['robots.txt', 'sitemap.xml', 'ba48253f4d8544b3a93cc49a1498381a.txt']
@@ -79,15 +83,18 @@ function isInternalPath(rel) {
   return ALWAYS_EXCLUDED_DIRS.has(rel.split('/')[0])
 }
 
+function isCodeOnlyRenderedPage(rel) {
+  return CODE_ONLY_RENDERED_PAGE_PREFIXES.some(prefix =>
+    rel === `${prefix}.html` || rel === `${prefix}.txt` || rel.startsWith(`${prefix}/`),
+  )
+}
+
 function isCodeOnlyDataPath(rel) {
-  // Définition alignée sur scripts/ftp-diff.mjs : en code-only, les documents
-  // pré-rendus (HTML/RSC .txt) restent également à distance, car ils peuvent
-  // contenir les pronostics incorporés au build. Sans cet alignement, le diff
-  // marque des .html dans codeOnlyExcludedPaths que la validation refuse,
-  // ce qui fait échouer tout déploiement code-only après un build dont le
-  // contenu HTML a changé.
+  // Aligné sur ftp-diff.mjs : les shells pré-rendus restent exclus par défaut.
+  // Seules les pages Score exact IA FR/EN sont publiées en code-only, car elles
+  // chargent le flux de données à l'exécution sans embarquer les pronostics.
   const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
-  return isRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
+  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel)) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
 }
 
 function getDifferentialPaths(diffStats, { codeOnly, historyJsonMode }) {
