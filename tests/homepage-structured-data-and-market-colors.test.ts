@@ -45,8 +45,8 @@ describe('homepage SEO structure and market styling', () => {
     // La carte Signal sélectionne chaque marché via ses libellés normalisés.
     expect(hero).toContain('function isBttsMarket(type: string)')
     expect(hero).toContain('function isOver25Market(type: string)')
-    expect(hero).toContain("picks.find(p => isBttsMarket(p.type))")
-    expect(hero).toContain("picks.find(p => isOver25Market(p.type))")
+    expect(hero).toContain("signalPicks.find(p => isBttsMarket(p.type))")
+    expect(hero).toContain("signalPicks.find(p => isOver25Market(p.type))")
     // Carte V2 : le marché pilote la variante via data-market (jamais la position).
     expect(cardV2).toContain('data-market={heroPick?.market ?? undefined}')
     expect(cardV2).toContain('data-market={otherPick.market}')
