@@ -7,8 +7,9 @@ describe('exact score card dimensions', () => {
   it('uses equal grid rows and a fixed card structure', () => {
     expect(feed).toContain('correct-score-feed__grid')
     expect(feed).toContain('correct-score-card')
-    expect(css).toContain('grid-auto-rows:minmax(320px,1fr)')
-    expect(css).toContain('grid-template-rows:56px 112px 88px minmax(48px,1fr)')
+    expect(css).toContain('grid-auto-rows:320px')
+    expect(css).toContain('height:320px; max-height:320px')
+    expect(css).toContain('grid-template-rows:56px 112px 88px minmax(0,1fr)')
   })
   it('bounds long league and team names', () => {
     expect(feed).toContain('correct-score-card__league')
