@@ -1635,3 +1635,56 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le mode `history-json-only` continue d'exclure `index.html` et n'autorise que `win-history.json` et `history-exclusions.json`.
 - Branche de correction : `fix/code-only-home-shell-2026-12-11`, basée sur le dernier commit de production. Tests de diff et d'allowlist mis à jour pour prouver l'inclusion du shell racine et le maintien des exclusions.
 - Aucun nouveau déploiement avant CI verte. La production n'est pas encore conforme au nouveau hero.
+
+
+## 44. Extension de l'audit live et préparation de la CI — 11 décembre 2026
+
+### Inspection supplémentaire de la production (Firecrawl Browser)
+
+Les routes suivantes ont été ouvertes sur le site public, avec lecture du DOM réel et captures d'écran pour les pages indiquées :
+
+- `/en/btts-and-over-2-5-predictions-today` — capture mobile 390×844 ouverte. La page est en anglais, mais `<html lang="fr">` : anomalie de localisation confirmée.
+- `/historique` — capture mobile ouverte ; largeur de document 310 px pour une fenêtre de 320 px, sans débordement horizontal global.
+- `/resultats-verifies` — capture mobile ouverte ; même largeur 310/320 px.
+- `/match/bolton-wanderers-vs-wrexham-2026-12-11` — capture mobile ouverte ; carte match, BTTS et Over 2.5 visibles.
+- `/ar/methodologie` et `/ar/resultats-verifies` — les deux URL renvoient réellement une page 404 française, avec `lang=fr-SN` et sans direction RTL.
+- `/ar/code-promo-melbet` et `/ar/bonus-888starz` — les deux pages sont accessibles, avec `lang=ar` et `dir=rtl`. Elles confirment que le routage arabe fonctionne pour certaines familles de pages, pas pour toutes.
+- `/en/historique` — page accessible avec `lang=en` et `dir=ltr`.
+
+### Cohérence des chiffres publics
+
+Les pages `/historique`, `/resultats-verifies`, `/statistiques` et `/en/historique` affichent toutes, au moment de la vérification live, le même bilan global : **747 gagnés, 249 perdus, 996 résultats, soit 75 %**. Les sous-totaux visibles sont BTTS : 536/169 sur 705 et Over 2.5 : 211/80 sur 291. La page `/btts/statistics` précise qu'elle décrit le périmètre des ligues et ne publie pas de taux non vérifiés.
+
+Ces valeurs sont une observation horodatée de la production, pas une validation indépendante de la source des résultats. Toute comparaison avec les anciens chiffres d'audit doit tenir compte de la date et de la période d'archives ; aucune statistique n'a été modifiée.
+
+### Branche d'audit et adaptations techniques
+
+Branche dédiée créée depuis le SHA main `598017a4521ddec1b744130f43c665d6f1c2dd87` :
+
+`audit/visual-quality-mobile-first-2026-12-11`
+
+Modifications limitées à l'outillage d'audit, sans changement applicatif :
+
+- `scripts/visual-audit-all-pages.mjs` : ajout du viewport 320×844 à la matrice existante 390/768/1440.
+- `scripts/accessibility-audit-all-pages.mjs` : nouveau scan axe-core de toutes les pages HTML générées, avec rapport JSON et seuil d'échec sur violations critiques/sérieuses et erreurs de navigation.
+- `.stylelintrc.json` : configuration Stylelint ciblée sur les feuilles CSS applicatives.
+- `.github/workflows/visual-preview.yml` : ajout du motif de branche d'audit, de l'installation isolée d'axe-core/Stylelint, de l'exécution Stylelint, du scan axe-core et du viewport 320 px.
+
+Commits de la branche :
+- `f503323e17bf11ffeb50e7c36eb3c223de863daf` — script axe-core.
+- `0c64d20e6ae53f81ff1a6611a9c92487b8cd578b` — viewport 320 px.
+- `0f0fbcba43bcc2170dcda17ed5f2fa7f446bb109` — workflow d'audit.
+- `ea0fbd829942aa6325260210fcc21881b7c0f088` — configuration Stylelint.
+- `65f745abb0a868524da556142f714fbff10736dd` — résolution du chargement isolé de la configuration Stylelint.
+
+### Blocage de validation CI
+
+- La recherche des runs GitHub Actions associés au dernier commit avec l'événement `push` a retourné **zéro run**.
+- Aucun outil de déclenchement manuel GitHub Actions n'est disponible dans la connexion actuelle.
+- Le workflow modifié est uniquement sur la branche d'audit ; il n'a pas été ajouté à `main`, conformément à l'interdiction de modifier `main`.
+- L'environnement local du conteneur n'a pas pu cloner GitHub : résolution DNS de `github.com` impossible. Aucun test Playwright, axe-core ou Stylelint n'est donc déclaré exécuté.
+- Les scripts et le workflow sont préparés, mais leurs résultats restent **NON EXÉCUTÉS / NON VALIDÉS** tant qu'un vrai run n'est pas obtenu.
+
+### État de sécurité
+
+Aucune modification de `main`, aucune fusion, aucun déploiement, aucune modification des pages applicatives, des textes SEO, des données, des statistiques, des liens affiliés ou du parcours VIP. La branche d'audit ne doit pas être fusionnée avant l'obtention et l'examen des rapports réels.
