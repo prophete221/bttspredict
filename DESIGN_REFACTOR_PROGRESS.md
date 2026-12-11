@@ -1819,3 +1819,47 @@ Les outils Figma, MagicPath et Product Design ne sont plus des prérequis de la 
 - axe-core et Stylelint : pas encore exécutés ; leur intégration CI et leurs premiers résultats sont des tâches à accomplir.
 - Aucun code applicatif, CSS, donnée, page SEO, main ou production n'a été modifié par cette décision documentaire.
 - Statut global : **PLAN DE REMPLACEMENT DÉFINI / EXÉCUTION DE LA CAMPAGNE EN COURS**.
+
+
+## 43. Première exécution de la chaîne remplacée — preuves live du 11 décembre 2026
+
+### Référentiel Canva créé et relu
+
+- Design : **BTTSPredict UI Direction**.
+- Design ID : `DAHddOAmcdQ`.
+- URL d'édition : https://canva.link/yhoonpmsk2iv1o9
+- Génération Canva terminée avec statut `completed`.
+- Lecture du design réalisée après génération : 12 pages, présentation 1920×1080.
+- Contenu vérifié : principes visuels, tokens, composants, anatomie des cartes de match, états VIP verrouillés/déverrouillés, promotions, historique public/VIP, responsive mobile/tablette/desktop, RTL arabe et garde-fous SEO.
+- Limite : c'est une présentation de référence visuelle, pas un prototype web interactif ni un design system exporté en code. Les visuels doivent encore être revus et comparés à la production avant validation.
+
+### Inspection réelle de la production avec Firecrawl Browser
+
+Session navigateur Firecrawl ouverte le 11 décembre 2026 ; aucune action d'écriture ni soumission de formulaire.
+
+| Route | Viewport | Résultat vérifié |
+|---|---:|---|
+| `/` | 390×844 | Capture réelle ouverte. `document.scrollWidth=380`, viewport=390, aucun débordement horizontal global. |
+| `/vip` | 390×844 | Capture réelle ouverte. H1 « Passe au niveau supérieur. » ; les titres plans et Historique VIP sont présents dans le DOM. Capture initiale dominée par de très grandes icônes de validation, à examiner sur le reste de la page. |
+| `/btts/predictions/today` | 390×844 | Capture réelle ouverte. H1 « Pronostics BTTS du jour » ; le DOM annonce 8 sélections aujourd'hui, 8 à venir et 232 fixtures sans pronostic. Ne pas assimiler les fixtures sans pronostic à des sélections publiées. |
+| `/code-promo-1xbet` | 390×844 | Capture réelle ouverte. Le haut de page est dense ; le bloc code `vipbtts` et les CTA sont visibles. Le texte d'avantages partenaires doit être contrôlé contre les règles d'offres et les preuves disponibles avant toute modification. |
+
+### Constat de navigation mobile
+
+- Accueil : la capture révèle une grande zone visuellement vide entre le bandeau des clubs et le texte/CTA du hero ; le contenu principal est poussé vers le bas. Le bandeau des clubs semble avoir peu de valeur immédiate dans cette composition. À comparer avec le design Canva.
+- Accueil : navigation basse fixe visible ; CTA « Consulter l'historique » et « Historique VIP » visibles.
+- VIP : la capture au sommet montre deux icônes de validation surdimensionnées qui prennent une part importante du viewport avant la présentation détaillée des offres. Il faut inspecter la page complète avant de déterminer si c'est un bug d'illustration ou une séquence volontaire.
+- Pronostics : cartes compactes et filtres Tous/BTTS/Over 2.5 visibles ; le nombre de sélections du jour est cohérent entre le compteur supérieur (16 matches avec pronostic) et les sections (8 aujourd'hui + 8 à venir) dans cette capture.
+- Promotion 1xBet : hiérarchie du code lisible mais la description et le bloc promotion occupent une grande hauteur sur mobile. Aucun texte ni lien n'a été modifié.
+
+### Inventaire de navigation initial de la page d'accueil
+
+Les liens internes extraits du DOM comprennent notamment : accueil, ancre matchs, pronostics BTTS, score exact, résultats vérifiés, VIP, statistiques, historique, méthodologie, définition BTTS, pages promo 1xBet/LineBet/MelBet/888Starz, jouer responsable, CGU, mentions légales et confidentialité. Cette extraction de liens n'est pas encore l'inventaire exhaustif des routes statiques générées, ni des routes dynamiques de matchs/compétitions et variantes EN/AR.
+
+### Limites et prochaine exécution
+
+- Playwright n'a pas encore été lancé sur un nouveau SHA ; le workflow existant doit être adapté sur une branche d'audit et déclenché réellement avant d'être compté comme preuve.
+- axe-core et Stylelint ne sont pas encore exécutés.
+- Les captures Firecrawl ci-dessus sont des preuves de production réelles, mais elles ne couvrent que quatre routes au viewport mobile.
+- Aucun code applicatif, CSS, contenu SEO, donnée, lien affilié, branche `main`, production ou flux VIP n'a été modifié.
+- Statut : **RÉFÉRENTIEL CANVA CRÉÉ / PREMIER ÉCHANTILLON VISUEL LIVE / AUDIT EXHAUSTIF EN COURS**.
