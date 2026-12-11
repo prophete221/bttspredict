@@ -299,15 +299,6 @@ describe('ftp-diff forced paths', () => {
   })
 
 })
-)
-    expect(deployList).toContain('team-media/crest\\.jpg')
-    expect(deployList).toContain('predictions\\.json/route-123\\.js')
-    expect(deployList).toContain('^robots\\.txt$')
-    expect(deployList).toContain('^sitemap\\.xml$')
-    expect(deployList).not.toContain('predictions-archive')
-    expect(deployList).not.toContain('^predictions\\.json$')
-    expect(deployList).not.toContain('^team-context\\.json$')
-  })
 
   it('forces only the two history JSON paths in targeted code-only mode', () => {
     const { root, outDir, script } = makeFixture()
