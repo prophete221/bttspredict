@@ -5,7 +5,7 @@ import { cleanup, render } from '@testing-library/react'
 import HeroHologram from '@/components/bttsbet/HeroHologram'
 
 /**
- * Hologramme du hero (brief refonte §6) :
+ * Emblème Signal Core du hero :
  * - scène SVG pure, sans image statique ni dépendance d'animation ajoutée ;
  * - décoratif (aria-hidden), n'intercepte aucun pointeur ;
  * - mouvement CSS borné par prefers-reduced-motion et pausable hors écran.
@@ -22,8 +22,10 @@ describe('hologramme du hero', () => {
     const root = container.querySelector('.hp-holo')
     expect(root).toBeTruthy()
     expect(root?.getAttribute('aria-hidden')).toBe('true')
-    expect(container.querySelector('.hp-holo__ball')).toBeTruthy()
-    expect(container.querySelector('.hp-holo__field')).toBeTruthy()
+    expect(container.querySelector('.hp-holo__scene')).toBeTruthy()
+    expect(container.querySelector('.hp-signal-core__mark')).toBeTruthy()
+    expect(container.querySelector('.hp-signal-core__scan')).toBeTruthy()
+    expect(container.querySelector('.hp-holo__ball')).toBeNull()
     expect(container.querySelector('img')).toBeNull()
   })
 
