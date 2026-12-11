@@ -1,0 +1,28 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
+const mobileStart = css.indexOf('@media (max-width: 640px)', css.indexOf('14. HERO MOBILE + SIGNAL CORE'))
+const reducedMotionStart = css.indexOf('@media (prefers-reduced-motion: reduce)', mobileStart)
+const mobileRules = css.slice(mobileStart, reducedMotionStart > -1 ? reducedMotionStart : undefined)
+const desktopRules = css.slice(css.indexOf('/* 14. HERO MOBILE + SIGNAL CORE'))
+
+describe('homepage hero responsive layout', () => {
+  it('keeps the desktop CTA layout as flex instead of forcing the mobile grid globally', () => {
+    expect(css).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{\s*display:\s*flex/)
+    expect(desktopRules).not.toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid/)
+  })
+
+  it('uses a compact two-row CTA grid only at mobile widths', () => {
+    expect(mobileStart).toBeGreaterThan(-1)
+    expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid !important/)
+    expect(mobileRules).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
+    expect(mobileRules).toContain('min-height: 44px !important')
+  })
+
+  it('activates the three-column trust strip as an actual grid on mobile', () => {
+    expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__trust\s*\{[^}]*display:\s*grid !important/)
+    expect(mobileRules).toContain('grid-template-columns: repeat(3, minmax(0, 1fr)) !important')
+  })
+})
