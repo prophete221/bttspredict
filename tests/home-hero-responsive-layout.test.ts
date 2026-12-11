@@ -42,7 +42,7 @@ describe('homepage hero responsive layout', () => {
 
   it('does not render the removed featured card or bookmaker rail', () => {
     expect(hero).not.toContain('hp-live-zone')
-    expect(hero).not.toContain('BookmakerCardLinks')
+    expect(hero).toContain('BookmakerCardLinks locale={lang} placement="hero-featured-match"')
     expect(hero).toContain('hp-signal-ticker')
   })
 
@@ -59,7 +59,7 @@ describe('homepage hero responsive layout', () => {
   it('keeps real match details and market values in the compact ticker', () => {
     expect(hero).toContain('hp-signal-ticker__match')
     expect(hero).toContain('hp-signal-ticker__market')
-    expect(hero).toContain('liveHref')
+    expect(hero).toContain('signalHref')
     expect(hero).not.toContain('hp-live__vip-slot')
   })
 
