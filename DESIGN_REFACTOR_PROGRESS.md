@@ -8,7 +8,7 @@
 > - CI sur un SHA antérieur (`2f4229ef`) : tests Node, tests Python, lint et TypeScript observés réussis ; build encore en cours au dernier relevé. Les changements CSS supplémentaires ont déclenché de nouveaux workflows sur le SHA final `f52d394e874dae6800def6c1e76b4b8065cd7b33), mais leurs résultats finaux restent en attente.
 > - Audit visuel Playwright complet multi-pages / multi-viewports également en attente ; les workflows plus anciens ont été annulés automatiquement lors de la mise à jour de la branche. Ne pas déclarer la refonte validée avant le run final.
 > - PR #187 ouverte vers `main). Le job `deploy` est sauté sur PR ; aucun merge ni transfert FTP n'a été effectué. Si les validations sont vertes, la livraison autorisée doit rester code-only avec marqueur `[code-only]`, sans actualisation des données ni purge d'archives.
-> - Dernier contrôle de comparaison avant cette mise à jour : 16 commits devant `main`, 0 derrière ; 8 fichiers dans le diff. `main` et la production restent inchangées.
+> - Dernier contrôle de comparaison avant cette mise à jour : 20 commits devant `main`, 0 derrière ; 8 fichiers dans le diff. HEAD documentaire courant : `7e0ae8b5c62a3a2f075ea2f6ccd02f62906c9aa1` ; dernier SHA applicatif validé par build : `f52d394e874dae6800def6c1e76b4b8065cd7b33`. `main` et la production restent inchangées.
 >
 ---
 
