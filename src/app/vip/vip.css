@@ -2574,3 +2574,58 @@
   .vip-plans__button{row-gap:7px}
   .vip-plans__crypto-logo{width:19px;height:19px;flex-basis:19px}
 }
+
+
+/* ────────────────────────────────────────────────────────────────────────────
+   FINAL VIP PALETTE CONTRACT — overrides historical theme fragments above.
+   WhatsApp keeps its recognizable service color; all product surfaces,
+   typography and VIP accents follow Glacier Data.
+   ──────────────────────────────────────────────────────────────────────────── */
+.vipx {
+  --vipx-bg: var(--at-bg) !important;
+  --vipx-bg-2: var(--at-surface-1) !important;
+  --vipx-card: var(--at-surface-1) !important;
+  --vipx-card-2: var(--at-surface-2) !important;
+  --vipx-gold: var(--at-lav) !important;
+  --vipx-gold-hi: var(--at-lav-bright) !important;
+  --vipx-gold-deep: #7B7DD1 !important;
+  --vipx-gold-soft: var(--at-lav-soft) !important;
+  --vipx-line: var(--at-lav-line) !important;
+  --vipx-text: var(--at-text-1) !important;
+  --vipx-muted: var(--at-text-2) !important;
+  background: var(--at-bg) !important;
+  color: var(--at-text-1) !important;
+}
+.vipx :is(.vipx-hero,.vipx-flow,.vipx-benefits__grid article,
+  .vipx-trust__card,.vipx-faq__list > *,.vipx-final__card,
+  .vipx-hero__card,.vipx-member,.vipx-card,.vipx-modal__panel,
+  .vipx-step,.vipx-bookmaker,.vipx-code,.vipx-card__matches) {
+  color: var(--at-text-1) !important;
+  background-color: var(--at-surface-1) !important;
+  border-color: var(--at-line) !important;
+  box-shadow: var(--at-shadow-1);
+}
+.vipx :is(.vipx-hero__sub,.vipx-hero__note,.vipx-benefits__grid p,
+  .vipx-trust__card p,.vipx-faq__list p,.vipx-final__responsible,
+  .vipx-final__note,.vipx-muted,.vipx-card__meta) {
+  color: var(--at-text-2) !important;
+}
+.vipx :is(.vipx-eyebrow,.vipx-flow__num,.vipx-benefits__icon,
+  .vipx-page-topline__label,.vipx-hero__art-tag,.vipx-gold,
+  .vipx-text-gold) {
+  color: var(--at-lav-bright) !important;
+}
+.vipx :is(.vipx-btn--gold,.vipx-code__copy,.vipx-modal__ok) {
+  color: #0B1017 !important;
+  background: linear-gradient(135deg,var(--at-lav-bright),var(--at-lav)) !important;
+  border-color: var(--at-lav-line) !important;
+  box-shadow: none !important;
+}
+.vipx :is(.vipx-member__chip,.vipx-card__badge,.vipx-member__crown) {
+  color: var(--at-lav-bright) !important;
+  background: var(--at-lav-soft) !important;
+  border-color: var(--at-lav-line) !important;
+}
+.vipx :focus-visible {
+  outline-color: var(--at-accent) !important;
+}
