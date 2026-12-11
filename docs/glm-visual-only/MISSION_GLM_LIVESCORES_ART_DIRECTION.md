@@ -222,3 +222,37 @@ La seule première tâche autorisée est :
 6. préparer une proposition visuelle/captures pour validation.
 
 Aucune modification applicative n'est autorisée avant validation de la proposition artistique. Aucun merge ni déploiement n'est autorisé à aucun moment sans permission explicite.
+
+
+## 11. Verrou absolu : branche de travail et validation obligatoire avant livraison
+
+Cette section prime sur toute instruction antérieure ambiguë.
+
+### Branche et protection de `main`
+1. GLM doit créer une **nouvelle branche dédiée** pour cette mission, depuis le `main` actuel vérifié, avec un nom explicite (par exemple `design/livescores-art-direction-YYYY-MM-DD`). La branche documentaire ne doit pas devenir la branche d'implémentation.
+2. Tous les changements applicatifs, commits, corrections et tests doivent être réalisés exclusivement sur cette nouvelle branche.
+3. **Interdiction absolue de modifier `main)** : ne pas y faire de commit, push, cherry-pick, rebase, reset, écriture de fichier ou modification directe. Ne pas basculer le travail applicatif sur `main`.
+4. GLM ne peut pas fusionner, publier, déployer ni déclencher un workflow de livraison de sa propre initiative. Même si les tests sont verts ou qu'une PR est prête, il doit attendre.
+5. Toute opération touchant `main), y compris la fusion d'une PR, nécessite une autorisation explicite et préalable du propriétaire. Une autorisation de travailler, de créer une branche ou d'ouvrir une PR ne vaut jamais autorisation de fusionner ou déployer.
+
+### Rapport final obligatoire avant toute fusion ou tout déploiement
+Avant de demander une fusion ou un déploiement, GLM doit remettre un **rapport final complet**, puis s'arrêter. Le rapport doit être transmis au propriétaire et à ChatGPT pour une vérification indépendante. Il doit contenir au minimum :
+
+- branche de travail, SHA exact du dernier commit, SHA de base `main`, état de synchronisation et lien PR éventuel ;
+- liste exhaustive des fichiers modifiés, créés ou supprimés, avec justification visuelle précise de chaque changement ;
+- captures avant/après réelles, après hydratation, pour les pages représentatives et tous les viewports/langues prévus ; préciser les captures manquantes ;
+- résultats exacts des tests unitaires, tests de régression, lint, TypeScript, build, tests SEO et audits visuels, avec liens/identifiants de workflows et logs utiles ;
+- comparatif avant/après démontrant que titres, textes, libellés, contenus, routes, URLs, redirections, liens/destinations, actions, fonctionnalités, données, API, marchés, cotes, historiques, VIP, paiements, intégrations et analytics sont inchangés ;
+- preuve de conservation des métadonnées SEO et des cinq pages protégées ;
+- vérification FR/EN/AR, RTL, responsive, accessibilité, absence de débordement et fonctionnement des interactions ;
+- écarts, risques, régressions, contrôles non exécutés ou éléments NON VÉRIFIÉS ;
+- état de la PR, de `main`, des workflows et de la production ; confirmation explicite qu'aucune fusion ni aucun déploiement n'a été effectué.
+
+**Procédure de validation :**
+1. GLM remet le rapport complet et les preuves, sans fusionner ni déployer.
+2. ChatGPT examine le rapport, les diffs, les captures et les résultats disponibles, puis formule une recommandation motivée : **VALIDER** ou **REJETER / DEMANDER DES CORRECTIONS**.
+3. Si le rapport est incomplet, si une preuve manque, si un contrôle échoue ou si une régression est constatée, la livraison est rejetée ou suspendue. GLM corrige sur la même branche dédiée et soumet un nouveau rapport complet.
+4. Même après une recommandation « VALIDER », GLM doit attendre l'autorisation explicite du propriétaire pour fusionner dans `main`, puis attendre une autorisation distincte pour déployer en production.
+5. Sans ces autorisations explicites, le travail reste sur sa branche et la PR reste non fusionnée. Aucun déploiement automatique ou implicite n'est permis.
+
+Aucun rapport auto-évalué par GLM, aucun statut CI vert et aucune PR prête ne remplacent cette revue indépendante et l'autorisation du propriétaire.
