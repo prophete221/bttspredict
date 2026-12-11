@@ -1,3 +1,15 @@
+> **MISE À JOUR — 11 DÉCEMBRE 2026, tranche de cohérence étendue**
+>
+> - Branche active : `refactor/unified-visual-system-2026-12-11`, basée sur `main` @ `e2be4988c9287a04314aa9714d342c1776663aac`.
+> - Modifications applicatives supplémentaires : harmonisation des surfaces de navigation desktop/mobile et du dashboard pronostics dans `src/app/art-2026.css) ; palette VIP neutralisée dans `src/app/vip/vip.css` et `src/app/vip/VipPlans.tsx` ; surfaces des pages promo modernisées dans `PromoPageRedesign.module.css` et `PromoBookmakerGlass.module.css`.
+> - La navigation conserve ses liens, libellés et états ; les tableaux de bord conservent filtres et flux ; les pages VIP conservent les plans, prix et parcours ; les pages promo conservent codes, liens partenaires et contenus. Seules les règles visuelles/palettes ont été modifiées.
+> - Le workflow `visual-preview.yml` inclut désormais la branche active pour demander l'audit complet à chaque push. Aucun workflow n'était encore retourné au contrôle après le dernier commit ; l'exécution visuelle n'est donc pas confirmée.
+> - Comparaison au dernier contrôle : 11 commits devant `main`, 0 derrière ; 8 fichiers modifiés dans le diff. `main) n'a pas été modifiée.
+> - Contrôles locaux impossibles via les outils disponibles dans cette session : tests, lint, TypeScript, build, navigateur et captures ne sont pas encore exécutés. Ne pas déclarer la refonte validée.
+> - Prochaine étape : ouvrir une PR de validation vers `main` pour déclencher les tests/build de `deploy.yml` (le job de déploiement ne doit pas s'exécuter sur une PR), puis inspecter les résultats CI et l'artefact d'audit visuel. Aucun déploiement de production lancé.
+>
+---
+
 > **MISE À JOUR — 11 DÉCEMBRE 2026, première tranche de code enregistrée**
 >
 > - HEAD de la branche : `be4444b5380cc7212b613d1f369d740b5b89a14a` (4 commits devant `main`, 0 derrière au contrôle).
