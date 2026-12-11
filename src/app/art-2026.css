@@ -1665,6 +1665,15 @@ summary:focus-visible {
     font-size: 13px !important;
     line-height: 1.25 !important;
   }
+  .page-design--home .hp-hero__cta-zone > .hp-btn-vip-history {
+    gap: 4px !important;
+    padding-inline: 6px !important;
+    font-size: 12px !important;
+  }
+  /* Le libellé contient déjà « VIP » : masquer le badge redondant pour éviter sa coupe. */
+  .page-design--home .hp-hero__cta-zone > .hp-btn-vip-history .hp-btn-vip-history__tag {
+    display: none !important;
+  }
   .page-design--home .hp-hero__trust {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
