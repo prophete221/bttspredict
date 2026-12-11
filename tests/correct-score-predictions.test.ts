@@ -30,7 +30,7 @@ describe('extractCorrectScorePicks', () => {
       { ...base, ai_source: 'local-model' },
       { ...base, matchCountHome: 2 },
       { ...base, ai_extended_markets: { exact_score: { score: 'home win', probability: 0.52, sample_size: 5 } } },
-      { ...base, ai_extended_markets: { exact_score: { score: '1-0', probability: 0.9, sample_size: 5 } } },
+      { ...base, ai_extended_markets: { exact_score: { score: '1-0', probability: 0.91, sample_size: 5 } } },
       { ...base, ai_abstain: true },
     ]
     expect(extractCorrectScorePicks({ free: invalid }, now)).toEqual([])
