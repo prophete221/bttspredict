@@ -51,6 +51,10 @@ const CODE_ONLY_DATA_FILES = new Set([
   'team-context.json',
 ])
 const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
+const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
+  'ai-correct-score-predictions',
+  'en/ai-correct-score-predictions',
+]
 const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
 const REQUIRED_HISTORY_JSON_PATHS = ['history-exclusions.json', 'win-history.json']
 const EXPLICIT_ROOT_UPLOADS = ['robots.txt', 'sitemap.xml', 'ba48253f4d8544b3a93cc49a1498381a.txt']
