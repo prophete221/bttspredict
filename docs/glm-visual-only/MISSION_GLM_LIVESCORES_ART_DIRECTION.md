@@ -256,3 +256,20 @@ Avant de demander une fusion ou un déploiement, GLM doit remettre un **rapport 
 5. Sans ces autorisations explicites, le travail reste sur sa branche et la PR reste non fusionnée. Aucun déploiement automatique ou implicite n'est permis.
 
 Aucun rapport auto-évalué par GLM, aucun statut CI vert et aucune PR prête ne remplacent cette revue indépendante et l'autorisation du propriétaire.
+
+
+## 12. Preuves visuelles exhaustives : chaque page après refonte
+
+Cette exigence est obligatoire et s'ajoute aux captures représentatives déjà demandées.
+
+1. GLM doit établir un inventaire exhaustif de **toutes les pages et routes existantes** de BTTSPredict avant intervention, en identifiant leurs variantes linguistiques FR, EN et AR lorsqu'elles existent.
+2. Après la refonte artistique, GLM doit fournir une preuve visuelle réelle de **chaque page**, sans exception : au minimum une capture pleine page après hydratation pour chaque URL/page et chaque variante linguistique existante. Une capture de la page d'accueil ou d'un composant partagé ne remplace jamais la preuve des autres pages.
+3. Pour chaque page, fournir aussi les captures rapprochées des zones visuellement importantes ou complexes (navigation, hero, cartes, tableaux, pronostics, cotes, historique, VIP, formulaires et pied de page, selon les éléments réellement présents).
+4. Les preuves doivent montrer le rendu navigateur réel après chargement et hydratation. Le HTML statique, une maquette Figma, un rendu isolé de composant ou une capture avant refonte ne constituent pas une preuve du résultat final.
+5. Les captures doivent être classées et nommées clairement par route, langue, viewport et état (ex. `/fr/accueil__FR__390x844__apres.png`). Fournir un index ou manifeste permettant de vérifier qu'aucune page n'a été oubliée.
+6. Pour chaque page, fournir au minimum une capture mobile et une capture desktop. Les pages présentant des comportements ou mises en page spécifiques doivent également être vérifiées sur tablette et aux viewports pertinents de la matrice de tests. Les pages arabes doivent être capturées en RTL.
+7. Fournir les captures avant/après correspondantes lorsque l'ancienne page existe, afin de comparer la transformation. Si une page n'a pas de variante linguistique ou si une capture avant est techniquement impossible, le signaler précisément sans inventer de preuve.
+8. Les captures doivent provenir de la branche/preview exacte correspondant au SHA soumis pour validation. Indiquer le SHA, la date, l'environnement, la route, la langue et la taille d'écran pour chaque capture.
+9. Le rapport final doit inclure le nombre total de pages/variantes attendues, le nombre de pages effectivement capturées, le nombre de captures mobile/desktop/tablette et la liste explicite de toute page manquante.
+
+**Critère bloquant :** si une seule page existante ou variante linguistique applicable n'a pas sa preuve visuelle après refonte, le dossier est incomplet et la livraison doit être **REJETÉE / DEMANDER DES CORRECTIONS**. Aucun merge ni déploiement ne peut être autorisé avant réception et vérification de l'ensemble des preuves.
