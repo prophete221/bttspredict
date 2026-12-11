@@ -129,7 +129,7 @@ jobs:
     if: >-
       ${{ always() && github.ref == 'refs/heads/main' && (
         (github.event_name == 'workflow_dispatch' && inputs.mode == 'vip' && github.actor == github.repository_owner) ||
-        (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '30 6 * * *' || github.event.schedule == '30 15 * * *')) ||
+        (github.event_name == 'schedule') ||
         (github.event_name == 'workflow_dispatch' && inputs.mode == 'full' && needs.deploy.result == 'success') ||
         (github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]') && !contains(github.event.head_commit.message, '[public-gemini-only]') && !contains(github.event.head_commit.message, '[skip ci]') && needs.deploy.result == 'success')
       ) }}
@@ -366,29 +366,6 @@ jobs:
       - name: Require fresh public schedule content before private jobs or deployment
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode != 'code') }}
         run: node scripts/validate-predictions.mjs public/predictions.json --require-timestamp --require-gemini --require-scheduled-content
-
-      - name: Collect fresh ESPN fixtures privately
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]') && !contains(github.event.head_commit.message, '[public-gemini-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode != 'code') }}
-        timeout-minutes: 10
-        run: node scripts/quick-update-predictions.mjs --private-vip
-
-      - name: Analyze private VIP candidate variants (public feed unchanged)
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]') && !contains(github.event.head_commit.message, '[public-gemini-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode != 'code') }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PYTHONUNBUFFERED: '1'
-        timeout-minutes: 5
-        run: python scripts/enrich_vip_candidates.py .private/vip-fixtures.json
-
-      - name: Generate private VIP candidate source (no publication)
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]') && !contains(github.event.head_commit.message, '[public-gemini-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode != 'code') }}
-        run: node scripts/vip-candidate-source.mjs .private/vip-gemini-candidates.json public/predictions.json .private/vip-candidates.json
-
-      - name: Sync private VIP candidates to durable approval store
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'code') }}
-        env:
-          VIP_CANDIDATE_API_URL: https://bttspredict-vip-production-api.luxxdii.workers.dev
-        run: node scripts/sync-vip-candidates.mjs .private/vip-candidates.json
 
       - name: Finalize enriched immutable publication
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode != 'code') }}
