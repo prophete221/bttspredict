@@ -1513,3 +1513,15 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Même après une recommandation favorable, aucune fusion dans `main` sans autorisation explicite du propriétaire. Le déploiement exige une autorisation distincte et explicite.
 - Les sections 11 de la mission et « Verrou de livraison » de la feuille de route détaillent la procédure obligatoire.
 - Mise à jour documentaire uniquement ; aucun code applicatif, merge ou déploiement effectué dans cette session.
+
+
+## 37. 11 décembre 2026 — Preuves visuelles exigées pour chaque page
+
+- Nouvelle exigence du propriétaire : GLM doit fournir des preuves visuelles réelles **pour toutes les pages du site après leur refonte artistique**, et non uniquement pour l'accueil ou quelques pages représentatives.
+- Inventaire exhaustif de toutes les routes et variantes FR/EN/AR existantes avant/après.
+- Pour chaque page et chaque variante linguistique existante : au minimum une capture pleine page mobile et une capture desktop, après hydratation ; captures tablette et rapprochées supplémentaires selon les composants et comportements propres à la page.
+- Les pages arabes doivent être vérifiées et capturées en RTL.
+- Chaque capture doit être rattachée au SHA exact du Preview et identifiée par route, langue, viewport, date et environnement. GLM fournit un manifeste indexé ainsi que le décompte total attendu/obtenu.
+- Les captures avant/après doivent être fournies lorsque possible. Toute page ou capture manquante doit être explicitement listée.
+- **Critère bloquant :** si une page ou variante linguistique existante n'a pas de preuve visuelle après refonte, le rapport final est incomplet et doit être rejeté ou renvoyé en correction. Aucun merge ni déploiement avant vérification complète.
+- Mise à jour documentaire uniquement ; aucun code applicatif, merge ou déploiement effectué.
