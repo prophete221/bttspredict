@@ -17,7 +17,7 @@ describe('public deployment and private VIP pipeline isolation', () => {
   })
 
   it('runs private VIP candidate generation with an independent concurrency lock', () => {
-    expect(workflow.split('\n  jobs:\n')[0]).not.toContain('concurrency:')
+    expect(workflow.split('\njobs:\n')[0]).not.toContain('concurrency:')
     expect(vipJob).toContain('needs: deploy')
     expect(vipJob).toContain('always()')
     expect(vipJob).toContain("(github.event_name == 'schedule')")
