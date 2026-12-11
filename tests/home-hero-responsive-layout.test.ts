@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
+const hero = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Hero.tsx'), 'utf8')
 const sectionStart = css.indexOf('14. HERO MOBILE + SIGNAL CORE')
 const mobileStart = css.indexOf('@media (max-width: 640px)', sectionStart)
 const reducedMotionStart = css.indexOf('@media (prefers-reduced-motion: reduce)', mobileStart)
@@ -49,10 +50,7 @@ describe('homepage hero responsive layout', () => {
     expect(css).toMatch(/\.page-design--home \.hp-live__lab-scene,[\s\S]*?display:\s*none !important/)
   })
 
-  it('always reserves distinct BTTS and Over 2.5 market tiles without fabricating selections', async () => {
-    const hero = await import('node:fs').then(({ readFileSync }) =>
-      readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Hero.tsx'), 'utf8'),
-    )
+  it('always reserves distinct BTTS and Over 2.5 market tiles without fabricating selections', () => {
     expect(hero).toContain("label: 'BTTS'")
     expect(hero).toContain("label: 'Over 2.5'")
     expect(hero).toContain('Not published')
@@ -61,10 +59,7 @@ describe('homepage hero responsive layout', () => {
     expect(hero).toContain('coteProposee')
   })
 
-  it('includes a real VIP destination in the locked featured-card slot', async () => {
-    const hero = await import('node:fs').then(({ readFileSync }) =>
-      readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Hero.tsx'), 'utf8'),
-    )
+  it('includes a real VIP destination in the locked featured-card slot', () => {
     expect(hero).toContain('hp-live__vip-slot')
     expect(hero).toContain("localizedPath('/vip'")
     expect(hero).toContain('Réservée aux membres')
