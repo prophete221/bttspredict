@@ -1603,3 +1603,24 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Correction : mise à jour des assertions pour refléter le comportement réel du ticker, sans désactiver ni supprimer les tests.
 - Commits correctifs : `63f90e03b99dc1a81c7fe98c43aa2fae5d36ee5b`, `0bfec40ed414a70480c10f499bee88d6ff708599`.
 - Suite : nouvelle CI à contrôler ; aucun merge/déploiement tant que tous les tests ne passent pas.
+
+
+## 38. Session du 11 décembre 2026 — diagnostic et reprise du déploiement code-only
+
+- PR #189 fusionnée : commit production `358b21a06a1a950ef3cd4a3656634b34f1f45d82`.
+- CI de PR : tests, guards Python, lint, TypeScript et build statique réussis.
+- Workflow production `48845359444` : code-only confirmé ; ESPN/Gemini, génération privée VIP et purge/prune ont tous été ignorés.
+- Transfert FTP différentiel : 65 fichiers confirmés ; upload `.htaccess` direct réussi ; site HTTP 200 ; allowlist arabe 16/16 conforme.
+- Contrôle canonical : 3/4 ; seul `http://bttspredict.com/` n'a pas retourné de réponse HTTP au runner. La vérification navigateur indépendante a ensuite confirmé les quatre réponses attendues, dont la 301 HTTP→HTTPS. Le script actuel n'effectuait aucun retry et masquait le détail de l'erreur réseau dans le log.
+- Rollback automatique exécuté et vérifié HTTP 200. Le nouveau hero n'est donc pas considéré comme en ligne.
+- Branche de correction : `fix/canonical-redirect-retry-2026-12-11`, basée sur le commit de fusion. Ajout de trois tentatives uniquement sur erreurs de transport, timeout borné et journalisation explicite ; les mauvais codes HTTP ou destinations restent des échecs stricts.
+- Tests de régression ajoutés pour succès normal, erreur réseau transitoire, erreur réseau persistante et mauvaise destination.
+- Aucun nouveau déploiement avant CI verte.
+
+
+### Ajustement du test de retry — 11 décembre 2026
+
+- Run PR #190 `48847684796` : 1002 tests réussis, un seul test expiré.
+- Cause : le test simulant quatre pannes réseau persistantes accumulait les délais de retry (6 secondes) au-delà du timeout Vitest par défaut (5 secondes). Le code de retry transitoire a passé son test.
+- Correction : timeout propre à ce test porté à 15 secondes ; aucune réduction de la couverture ni modification de la logique de production.
+- Nouvelle CI requise avant fusion.
