@@ -1674,3 +1674,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Corrections apportées uniquement aux tests de sécurité : assertions adaptées à la séparation réelle des jobs, contrôle de l'absence des étapes privées dans `deploy`, contrôle de leur présence dans `vip-candidates-only`, et compteur d'URL mis à jour. Aucun changement du workflow dans cette correction, aucun changement de données ou de Worker.
 - Commit de correction : `ddfdc495292b9c7e3b75a869dbab8e1e0abc4980`.
 - Nouveau run CI #48882272830 sur le commit corrigé : démarré, job `pull-request-checks` en cours d'installation des dépendances au dernier contrôle ; les jobs de déploiement, routage et VIP sont ignorés comme attendu sur une PR. Résultat final CI non encore disponible.
+
+
+### Correctif du deuxième échec CI — 11 décembre 2026
+- Run #48882363649 sur le head `bba8e9e` : échec d'une assertion résiduelle dans `tests/deployment-security.test.ts` qui cherchait encore l'analyse VIP privée dans le job public `deploy`.
+- Les 1 008 autres tests passaient ; le test en échec vérifiait l'ancien emplacement des étapes VIP, devenu obsolète après leur déplacement dans `vip-candidates-only`.
+- Correction : les assertions d'ordre et de configuration de l'analyse VIP vérifient maintenant le job privé séparé. Le job public reste contrôlé comme exempt de ces étapes.
+- Aucun changement du workflow, des données, des pages ou du Worker. Aucun merge ni déploiement.
+- Commit de test : `5180d7733650bc392849c2c6ee578a904913610c`.
+- CI à relancer et à vérifier sur le nouveau head avant toute conclusion.
