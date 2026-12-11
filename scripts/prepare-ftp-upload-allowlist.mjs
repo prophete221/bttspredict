@@ -93,7 +93,7 @@ function isCodeOnlyDataPath(rel) {
   // Aligné sur ftp-diff.mjs : les shells pré-rendus restent exclus par défaut.
   // Seules les pages Score exact IA FR/EN sont publiées en code-only, car elles
   // chargent le flux de données à l'exécution sans embarquer les pronostics.
-  const isRenderedDocument = /\\.html$/i.test(rel) || (/\\.txt$/i.test(rel) && rel !== 'robots.txt')
+  const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
   return (isRenderedDocument && !isCodeOnlyRenderedPage(rel)) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
 }
 
