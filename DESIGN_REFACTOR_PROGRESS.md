@@ -1683,3 +1683,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun changement du workflow, des données, des pages ou du Worker. Aucun merge ni déploiement.
 - Commit de test : `5180d7733650bc392849c2c6ee578a904913610c`.
 - CI à relancer et à vérifier sur le nouveau head avant toute conclusion.
+
+
+### CI verte confirmée — 11 décembre 2026
+- Run GitHub Actions #48883418688, sur le head final `3dc6871523d4f5312306047957b126b4c69b465a` : conclusion globale `success`.
+- Job `pull-request-checks` : `success`. Étapes exécutées et réussies : installation dépendances, tests Vitest, guards d'enrichissement narratif, lint, TypeScript/typecheck et build statique.
+- Étapes de collecte/enrichissement ESPN/Gemini ignorées comme attendu sur une PR ; les jobs `deploy`, routage et génération VIP privée sont également ignorés. Cette CI ne constitue donc ni un refresh des données ni un déploiement.
+- Vérifications post-build visibles dans les logs : 181 pages HTML analysées ; titles 181/181 ; 180 pages avec JSON-LD, 453 blocs vérifiés, 0 invalide ; 1 652 images, 0 alt manquant ; contrôles BTTS FR/EN, liens promo arabes et liens internes de matchs réussis.
+- PR #193 toujours ouverte en brouillon, non fusionnée. Aucun déploiement de production, aucune modification de `main`, aucun changement des données.
+- Prochaine étape : revue fonctionnelle du diff et des conditions du workflow avant toute demande d'autorisation de fusion. Ne pas fusionner ni déployer sans feu vert explicite.
