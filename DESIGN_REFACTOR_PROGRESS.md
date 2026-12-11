@@ -1502,12 +1502,13 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 ### Correction appliquée sur branche dédiée
 - Branche : `fix/visual-home-mobile-qa-2026-12-11`, créée depuis le nouveau `main` (`e2be4988...`).
 - Fichier : `src/app/art-2026.css`.
-- Commit : `252017b3718f3d3a3332f97a1ee85a5280848398`.
+- Commit CSS : `252017b3718f3d3a3332f97a1ee85a5280848398`.
 - Les CTA compacts et la bande de confiance en grille sont maintenant limités à `max-width:640px`. `display:grid` est explicite pour la bande de confiance. Le desktop conserve le layout flex initial. Les styles du Signal Core et les animations reduced-motion sont conservés.
+- Test ajouté : `tests/home-hero-responsive-layout.test.ts` (commit `e33bd41b52e5fb0de5a1b0a1c3e0bed1127ec9b5`, puis assertion desktop/mobile affinée dans `8a1fbe8f105a21002a08a0540c213f91e172ed32`). Il verrouille le flex desktop, la grille CTA uniquement mobile, le minimum tactile 44 px et la vraie grille de confiance.
 - Aucun texte, lien, URL, metadata, donnée, historique, pipeline ou fichier de configuration de déploiement n'a été modifié.
 
 ### Suite obligatoire
-1. Ouvrir une PR brouillon pour déclencher la CI sur le commit CSS et vérifier que le déploiement reste ignoré.
+1. PR brouillon #188 ouverte : https://github.com/prophete221/bttspredict/pull/188. Workflow PR #48799488833 en cours sur le commit initial de la PR ; job `deploy` ignoré. Le dernier commit de test `8a1fbe8` doit encore recevoir une exécution CI confirmée.
 2. Exécuter les tests complets, lint, TypeScript et build ; corriger tout échec.
 3. Obtenir un vrai navigateur avec Playwright ou équivalent et réaliser les captures/mesures après hydratation sur les viewports du §32, accueil FR/EN/AR et Score exact FR/EN/AR.
 4. Vérifier les hauteurs des cartes, le rendu des noms longs, le RTL, l'absence de débordement, la taille tactile des CTA, la hiérarchie desktop et mobile, le Signal Core et reduced-motion.
