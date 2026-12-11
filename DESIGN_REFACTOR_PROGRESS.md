@@ -1,3 +1,16 @@
+> **MISE À JOUR — 11 DÉCEMBRE 2026, reprise ChatGPT**
+>
+> - `main` vérifié : `e2be4988c9287a04314aa9714d342c1776663aac` (commit du 11 décembre à 08:56 UTC). L'ancien SHA `3571e2d43c067e542f65ac167d7a80dfd65b0fea` ci-dessous est historique et ne doit plus être utilisé comme base.
+> - PR #186 est fermée et fusionnée à 08:56 UTC ; son commit de merge est le SHA ci-dessus. Les contrôles navigateur post-hydratation et captures multi-viewports/RTL étaient indiqués comme restant à faire dans le corps de la PR.
+> - Branche documentaire/audit dédiée : `audit/livescores-art-direction-2026-12-11`, créée depuis le SHA `e2be4988c9287a04314aa9714d342c1776663aac`. Aucun fichier applicatif modifié.
+> - Audit comparatif LiveScoresWebApp/BTTSPredict consigné dans `docs/glm-visual-only/AUDIT_COMPARATIF_LIVESCORES_BTTSPREDICT_2026-12-11.md`.
+> - PR #183 (captures visuelles), #164, #140, #139, #86 et #56 apparaissent encore ouvertes dans la recherche GitHub effectuée ; elles ne sont ni modifiées ni fermées ici.
+> - La branche distante `fix/hero-maquette1-sans-signal-core-2026-12-11` n'a pas été trouvée dans la recherche de branches. Son état local ne peut pas être inspecté via GitHub ; elle n'a pas été touchée.
+> - Aucun processus GLM externe ne peut être arrêté ou confirmé depuis les outils GitHub disponibles. Aucun rapport d'arrêt GLM n'a été retrouvé dans les fichiers lus ; ce point reste NON VÉRIFIÉ.
+> - Étape active : cartographie exhaustive de la cascade CSS et préparation d'une proposition visuelle. Aucune implémentation applicative avant validation des captures par le propriétaire. Aucun merge ni déploiement.
+>
+---
+
 # Progression de la refonte professionnelle globale — BTTSPredict
 
 > **ÉTAT ACTUEL — AUDIT PRODUCTION DU 11 DÉCEMBRE 2026, 08:13 UTC**
