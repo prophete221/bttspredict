@@ -1,3 +1,12 @@
+> **MISE À JOUR — 11 DÉCEMBRE 2026, cartographie CSS**
+>
+> - Ordre d'import vérifié dans `src/app/layout.tsx` : globals → football-intelligence → design-system → matchday-ui → rebuild → refonte → identity → hologram → art. `art-2026.css` est la dernière feuille importée.
+> - Les couches antérieures contiennent plusieurs déclarations `!important` et des styles ciblés qui peuvent primer sur les tokens finaux selon la spécificité. Les risques et la matrice des zones sont consignés dans `docs/glm-visual-only/CARTOGRAPHIE_CASCADE_CSS_2026-12-11.md`.
+> - Pas de suppression de CSS, pas de modification applicative, pas de capture navigateur ni de test exécuté. La vérification des styles calculés reste à faire.
+> - Prochaine tâche : compléter la matrice sélecteur/composant et préparer la proposition artistique de l'accueil et d'une carte de pronostic, avant toute implémentation.
+>
+---
+
 > **MISE À JOUR — 11 DÉCEMBRE 2026, reprise ChatGPT**
 >
 > - `main` vérifié : `e2be4988c9287a04314aa9714d342c1776663aac` (commit du 11 décembre à 08:56 UTC). L'ancien SHA `3571e2d43c067e542f65ac167d7a80dfd65b0fea` ci-dessous est historique et ne doit plus être utilisé comme base.
