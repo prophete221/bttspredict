@@ -1697,6 +1697,21 @@ summary:focus-visible {
   .page-design--home .hp-live__team span { overflow-wrap: anywhere; }
   .page-design--home .hp-live__markets { gap: 6px !important; }
   .page-design--home .hp-live__foot { gap: 8px !important; }
+  /* Compacte la carte sans tronquer les équipes ni supprimer les liens partenaires. */
+  .page-design--home .hp-live__head { padding-block: 7px !important; }
+  .page-design--home .hp-live__meta { padding: 8px 14px 2px !important; gap: 8px !important; }
+  .page-design--home .hp-live__teams { gap: 3px !important; padding: 6px 14px !important; }
+  .page-design--home .hp-live__team { gap: 6px !important; font-size: 11px !important; line-height: 1.25 !important; }
+  .page-design--home .hp-live__team img { width: 20px !important; height: 20px !important; }
+  .page-design--home .hp-live__sep { padding-inline-start: 28px !important; line-height: 12px !important; }
+  .page-design--home .hp-live__markets { gap: 6px !important; padding: 0 14px 8px !important; }
+  .page-design--home .hp-live__pick { min-height: 26px !important; padding: 4px 7px !important; font-size: 10px !important; }
+  .page-design--home .hp-live__bookmakers { padding: 0 14px 8px !important; }
+  .page-design--home .fi-bookmaker-links { gap: 4px !important; }
+  .page-design--home .fi-bookmaker-link { padding: 3px !important; }
+  .page-design--home .fi-bookmaker-link img { height: 16px !important; max-height: 16px !important; }
+  .page-design--home .hp-live__foot { min-height: 38px !important; padding: 6px 14px !important; }
+  .page-design--home .hp-live__open { min-height: 40px !important; padding: 8px 12px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hp-signal-core__mark,
