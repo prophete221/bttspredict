@@ -1488,3 +1488,17 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Commit correctif : `7fcb59b328ba1b9018936e085483469f910c6a42`.
 - Nouvelle exécution PR : workflow `48746656813`, observé en cours d'exécution. Aucun résultat final n'est encore confirmé.
 - Le déploiement reste sauté par le workflow PR ; aucune publication ni modification de production.
+
+
+## 35. 11 décembre 2026 — Transfert de la refonte artistique à GLM (mission visuelle stricte)
+
+- Le propriétaire demande de confier l'exécution longue à GLM, avec arrêt préalable de ses autres tâches BTTSPredict et sécurisation de tout travail en cours.
+- Cahier des charges complet : `docs/glm-visual-only/MISSION_GLM_LIVESCORES_ART_DIRECTION.md`.
+- Feuille de route dédiée : `docs/glm-visual-only/ROADMAP_GLM_LIVESCORES_ART_DIRECTION.md`.
+- Référence artistique unique : https://github.com/raul0073/LiveScoresWebApp.
+- Périmètre : apparence uniquement (direction artistique, hiérarchie visuelle, mise en page, traitement du logo BTTSPredict, typographies, fonds, couleurs, textes en tant que styles, cartes, boutons, navigation et responsive).
+- Interdits : toute modification de contenus, titres, H1, libellés, routes, URLs, liens, pages, ordre fonctionnel, fonctionnalités, données, API, pipelines, marchés, cotes, historiques, VIP, intégrations, analytics ou SEO.
+- GLM doit d'abord arrêter proprement ses autres tâches, préserver tout travail non commité/non poussé et produire un rapport d'état. Aucune implémentation applicative avant étude de la référence, audit comparatif et validation explicite des propositions visuelles.
+- **Correction de statut Git vérifiée :** PR #186 est fermée et fusionnée le 11 décembre 2026 ; commit de merge `e2be4988c9287a04314aa9714d342c1776663aac`. Les changements antérieurs Score exact/hero sont déjà dans `main` et doivent être audités, pas décrits comme non fusionnés.
+- Branche documentaire : `docs/glm-livescores-art-direction-2026-12-11`. Aucun code applicatif modifié pendant la préparation ; aucun déploiement déclenché.
+- Aucun message direct n'a été envoyé à GLM depuis cette session. Le propriétaire doit lui transmettre le texte court de lancement et les liens du dossier.
