@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - refonte/promo-direction-artistique-2026-12-10
+      - 'audit/visual-quality-*'
     paths:
       - .github/workflows/visual-preview.yml
       - scripts/**
@@ -12,6 +13,7 @@ on:
       - tests/**
       - package.json
       - package-lock.json
+      - .stylelintrc.json
   workflow_dispatch:
 
 permissions:
@@ -38,6 +40,13 @@ jobs:
 
       - name: Install project dependencies
         run: npm ci
+
+      - name: Install isolated Stylelint and axe-core audit tools
+        run: |
+          npm install --prefix /tmp/btts-audit stylelint@16.26.1 stylelint-config-standard@39.0.1 axe-core@4.10.3
+
+      - name: Run Stylelint on application styles
+        run: /tmp/btts-audit/node_modules/.bin/stylelint 'src/**/*.css' --config .stylelintrc.json
 
       - name: Run application tests
         run: npm test
@@ -80,8 +89,13 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture every generated page on mobile, tablet and desktop
+      - name: Capture every generated page on 320px, mobile, tablet and desktop
         run: node scripts/visual-audit-all-pages.mjs
+
+      - name: Run axe-core accessibility audit on every generated page
+        run: node scripts/accessibility-audit-all-pages.mjs
+        env:
+          AXE_CORE_PATH: /tmp/btts-audit/node_modules/axe-core/axe.min.js
 
       - name: Upload complete visual audit
         if: always()
