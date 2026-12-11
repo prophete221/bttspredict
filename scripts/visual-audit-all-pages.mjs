@@ -100,6 +100,7 @@ const browser = await chromium.launch({ headless: true });
 const manifest = [];
 const failures = [];
 const viewports = [
+  { name: "mobile-small", width: 320, height: 844, isMobile: true, hasTouch: true },
   { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "tablet", width: 768, height: 1024, isMobile: true, hasTouch: true },
   { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false }
