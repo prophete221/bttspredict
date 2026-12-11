@@ -26,4 +26,11 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toMatch(/\.page-design--home \.hp-hero__trust\s*\{[^}]*display:\s*grid !important/)
     expect(mobileRules).toContain('grid-template-columns: repeat(3, minmax(0, 1fr)) !important')
   })
+  it('keeps the VIP history CTA readable without a duplicate badge on narrow screens', () => {
+    expect(mobileRules).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
+    expect(mobileRules).toContain('gap: 4px !important')
+    expect(mobileRules).toContain('padding-inline: 6px !important')
+    expect(mobileRules).toMatch(/\\.hp-btn-vip-history__tag\\s*\\{\\s*display:\\s*none !important/)
+  })
+
 })
