@@ -63,7 +63,7 @@ describe('code-only deployment preserves rendered production documents except ex
       'partners/partner-page.html',
       'predictions.json',
     ])
-    expect(upload).toContain('^index\\.html
+    expect(upload).toContain('^index\\.html$')
     expect(upload).not.toContain('today\\.html')
     expect(upload).not.toContain('partner-page')
     expect(upload).not.toContain('correct-score-predictions-evil')
