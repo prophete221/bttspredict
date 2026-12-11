@@ -1478,3 +1478,13 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 3. Obtenir un rendu navigateur post-hydratation et capturer les pages Score Exact FR/EN ainsi que les trois variantes de la page d'accueil FR/EN/AR.
 4. Mesurer les hauteurs des cartes et les débordements aux viewports définis au §32 ; ajuster si nécessaire.
 5. Reprendre la feuille de route après les résultats réels, puis soumettre le rapport à validation. Aucun merge ou déploiement sans autorisation explicite.
+
+
+### 33.1 — Échec CI identifié et correction du test
+
+- Première exécution PR #186 : workflow `48744837994`, job `pull-request-checks` en échec pendant `Run tests`.
+- Résultat : 988 tests réussis sur 989 ; seul `tests/hero-hologram.test.tsx` échouait car il exigeait les anciens sélecteurs `.hp-holo__ball` et `.hp-holo__field`, retirés intentionnellement avec l'ancien ballon.
+- Correction : le test vérifie maintenant la scène SVG, le monogramme `.hp-signal-core__mark`, le balayage `.hp-signal-core__scan`, l'absence d'image et l'absence de l'ancien ballon.
+- Commit correctif : `7fcb59b328ba1b9018936e085483469f910c6a42`.
+- Nouvelle exécution PR : workflow `48746656813`, observé en cours d'exécution. Aucun résultat final n'est encore confirmé.
+- Le déploiement reste sauté par le workflow PR ; aucune publication ni modification de production.
