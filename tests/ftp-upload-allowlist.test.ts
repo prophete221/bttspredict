@@ -60,7 +60,7 @@ describe('validated FTP upload allowlist', () => {
       'history-exclusions.json', 'predictions-archive/2026-11-04.json', 'predictions.json',
       'team-context.json', 'transfers.json', 'vip-combos.json', 'win-history.json',
     ]
-    const excludedPaths = [...dataPaths, 'index.html', 'partners/partner-page.html', 'en/ai-correct-score-predictions-evil.html']
+    const excludedPaths = [...dataPaths, 'partners/partner-page.html', 'en/ai-correct-score-predictions-evil.html']
     const paths = [
       'index.html', '.htaccess', 'robots.txt', 'sitemap.xml',
       ...dataPaths, 'team-media/crest.jpg', 'partners/partner-page.html',
@@ -82,6 +82,8 @@ describe('validated FTP upload allowlist', () => {
       'ai-correct-score-predictions.html',
       'en/ai-correct-score-predictions.html',
     ]))
+    expect(plan.uploadPaths).toContain('index.html')
+    expect(plan.uploadPaths).not.toContain('200.html')
     expect(plan.uploadPaths).not.toContain('en/ai-correct-score-predictions-evil.html')
     const firstHtml = plan.uploadPaths.findIndex(path => path.endsWith('.html'))
     expect(plan.uploadPaths.slice(firstHtml).every(path => path.endsWith('.html'))).toBe(true)
@@ -89,7 +91,6 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.excludedDataPaths).toEqual([
       'en/ai-correct-score-predictions-evil.html',
       'history-exclusions.json',
-      'index.html',
       'partners/partner-page.html',
       'predictions-archive/2026-11-04.json',
       'predictions.json',
@@ -106,7 +107,7 @@ describe('validated FTP upload allowlist', () => {
     expect(script).toContain('lcd out')
     expect(script).toContain("mkdir -pf '_next/static/chunks/app/[locale]/predictions.json'")
     expect(script).toContain("put '_next/static/chunks/app/[locale]/predictions.json/route.js' -o './_next/static/chunks/app/[locale]/predictions.json/route.js'")
-    expect(script).not.toContain("put 'index.html'")
+    expect(script).toContain("put 'index.html' -o './index.html'")
     expect(script).not.toContain("put 'partners/partner-page.html'")
     expect(script).not.toContain("put 'en/ai-correct-score-predictions-evil.html'")
     expect(script).toContain("put 'ai-correct-score-predictions.html' -o './ai-correct-score-predictions.html'")
@@ -259,11 +260,11 @@ describe('validated FTP upload allowlist', () => {
       'index.html': 'home',
       'unchanged.css': 'unchanged',
     }), { codeOnly: true, diffStats: diffStats(['index.html']) })
-    expect(plan.uploadPaths).toEqual([])
+    expect(plan.uploadPaths).toEqual(['index.html'])
     const success = buildTransferReport(plan, 'STOR robots.txt', 0)
     expect(success.status).toBe('success')
     expect(success.ftpExitCode).toBe(0)
-    expect(success.confirmedUploadedPaths).toEqual(['robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
+    expect(success.confirmedUploadedPaths).toEqual(['index.html', 'robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE])
     expect(success.observedTransferLogLines).toEqual(['STOR robots.txt'])
     expect(success.explicitRootFiles.map(file => file.result)).toEqual(['confirmed-by-command-exit', 'confirmed-by-command-exit', 'confirmed-by-command-exit'])
     expect(success.remoteManifestUpdated).toBe(false)

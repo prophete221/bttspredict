@@ -60,11 +60,10 @@ describe('code-only deployment preserves rendered production documents except ex
       'btts/predictions/today.html',
       'btts/predictions/today/__next._full.txt',
       'en/ai-correct-score-predictions-evil.html',
-      'index.html',
       'partners/partner-page.html',
       'predictions.json',
     ])
-    expect(upload).not.toContain('index\\.html')
+    expect(upload).toContain('^index\\.html$')
     expect(upload).not.toContain('today\\.html')
     expect(upload).not.toContain('partner-page')
     expect(upload).not.toContain('correct-score-predictions-evil')

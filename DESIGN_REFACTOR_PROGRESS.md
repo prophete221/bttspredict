@@ -1624,3 +1624,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Cause : le test simulant quatre pannes réseau persistantes accumulait les délais de retry (6 secondes) au-delà du timeout Vitest par défaut (5 secondes). Le code de retry transitoire a passé son test.
 - Correction : timeout propre à ce test porté à 15 secondes ; aucune réduction de la couverture ni modification de la logique de production.
 - Nouvelle CI requise avant fusion.
+
+
+## 39. Diagnostic production — 11 décembre 2026
+
+- PR #189 et PR #190 fusionnées ; CI applicative et déploiement code-only #48848793807 tous verts.
+- Vérification navigateur après déploiement : le site servait encore l'ancien bloc « Signal en vedette », malgré le transfert FTP réussi.
+- Cause exacte trouvée dans les scripts `ftp-diff.mjs` et `prepare-ftp-upload-allowlist.mjs` : la politique code-only excluait tous les documents HTML/RSC pré-rendus sauf les pages Score Exact IA. Le shell racine `index.html` était donc exclu du diff et du transfert. Le ticker et les deux boutons ne pouvaient pas apparaître en production.
+- Correction prévue : autoriser uniquement `index.html` en code-only normal, en plus des pages Score Exact IA et des chunks ; `200.html`, toutes les autres pages HTML, les cinq pages SEO protégées et toutes les données restent exclues.
+- Le mode `history-json-only` continue d'exclure `index.html` et n'autorise que `win-history.json` et `history-exclusions.json`.
+- Branche de correction : `fix/code-only-home-shell-2026-12-11`, basée sur le dernier commit de production. Tests de diff et d'allowlist mis à jour pour prouver l'inclusion du shell racine et le maintien des exclusions.
+- Aucun nouveau déploiement avant CI verte. La production n'est pas encore conforme au nouveau hero.
