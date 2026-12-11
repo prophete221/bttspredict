@@ -1724,3 +1724,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Correction : test de l'absence de concurrence globale avec le séparateur racine exact ; vérification du verrou VIP dans `vip-candidates-only` et du verrou FTP dans `deploy`. Aucun changement supplémentaire au workflow dans cette correction.
 - Commit correctif : `12e6a727a1d13c7fa2761c806ec2cf8ba24020c4`.
 - Nouveau run PR #48885304771 déclenché sur ce commit ; au dernier contrôle, installation des dépendances en cours, tests non encore démarrés. Aucun résultat vert n'est revendiqué à ce stade.
+
+### Ajustement du test de découplage — 11 décembre 2026
+
+- Run #48885304771 sur `12e6a727` : échec d'une assertion dans `tests/workflow-public-vip-decoupling.test.ts` ; 142 fichiers passés, 1 fichier échoué ; 1 008 tests réussis, 1 échoué.
+- Cause : le test utilisait encore le séparateur indenté `  jobs:` au lieu de `jobs:` à la racine YAML. La même erreur avait été corrigée dans `tests/deployment-security.test.ts`, mais pas dans le test dédié au découplage.
+- Correction : extraction du préambule workflow avec le séparateur racine exact. Aucun changement de logique workflow.
+- Commit correctif : `cc9f347bf6c77d52d0ddad6a94b6ec8979bc11bb`.
+- Nouvelle CI requise sur ce commit ; aucun résultat vert n'est encore revendiqué.
