@@ -1647,3 +1647,34 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Fichiers applicatifs/test modifiés : `src/app/art-2026.css`, `tests/correct-score-card-layout.test.ts`.
 - Validation restante : CI complète et contrôle visuel réel mobile/tablette/desktop sur les pages Score Exact, notamment contenu court/long et FR/EN/AR. Aucun merge ni déploiement avant résultats verts et contrôle visuel.
 - Capture récente des Sources du projet : non accessible via la recherche de fichiers disponible dans cette session ; aucun constat visuel ne lui est attribué. La correction ci-dessus est fondée sur le code CSS réel et le défaut de dimensions variable décrit par l'utilisateur.
+
+
+## 41. RÈGLE PERMANENTE OBLIGATOIRE — inspection visuelle intégrale avant toute correction (11 décembre 2026)
+
+Cette règle est prioritaire pour toutes les sessions futures BTTSPredict. Ne jamais commencer une correction d'interface sur la seule base du code, du CSS, d'une description utilisateur, d'une capture partielle ou d'une supposition.
+
+### Avant toute modification
+1. Lire cette roadmap sur la branche active et reprendre la dernière tâche réellement inachevée.
+2. Définir la portée : inventorier toutes les routes/pages concernées, leurs variantes linguistiques réellement disponibles et les états UI utiles.
+3. Ouvrir chaque page concernée dans un vrai navigateur avec une session exploitable. Capturer chaque page en entier (full-page, du haut jusqu'au bas), pas seulement le hero ou le viewport initial.
+4. Faire au minimum des captures desktop, tablette et mobile. Pour les pages longues, vérifier aussi les sections intermédiaires et le bas de page ; conserver les captures comme preuves avant modification.
+5. Examiner visuellement les captures réellement rendues. Relever la hiérarchie, densité, espacements, typographie, couleurs, alignements, hauteurs/largeurs de cartes, répétitions, navigation, CTA, responsive, débordements et cohérence entre pages.
+6. Comparer les pages entre elles et aux références artistiques validées. Détecter les problèmes non signalés par l'utilisateur. Ne pas limiter l'audit au défaut explicitement rapporté.
+7. Produire un diagnostic factuel et une liste priorisée des défauts avant de choisir les changements. Si une page, une capture ou une variante ne peut pas être ouverte, arrêter la correction concernée et expliquer précisément le blocage ; ne jamais prétendre l'avoir inspectée.
+
+### Après toute modification
+1. Refaire les captures intégrales des mêmes routes et viewports, dans les mêmes conditions autant que possible.
+2. Comparer avant/après visuellement, page par page. Vérifier aussi les effets secondaires sur les pages voisines et les composants partagés.
+3. Inspecter les cartes en contenu court/long, les grilles et toutes les variantes linguistiques concernées ; vérifier dimensions réellement rendues, pas seulement les règles CSS déclarées.
+4. Exécuter tests, lint, typecheck, build et contrôles SEO/routing pertinents.
+5. Joindre ou conserver les preuves avant/après et documenter ce qui a été réellement observé, les écarts restants et les limites d'accès.
+6. Aucun merge/déploiement d'une correction visuelle tant que l'inspection visuelle post-correction n'est pas faite et jugée satisfaisante, en plus de tous les tests requis. La réussite CI seule ne prouve jamais la réussite visuelle.
+
+### Diagnostic global de direction artistique
+L'utilisateur estime que le site ressemble encore trop à un blog. Chaque audit visuel doit donc examiner la page comme un produit/app sportive premium et non comme un article éditorial : densité et rythme de l'information sportive, navigation persistante, cartes compactes et cohérentes, hiérarchie des matchs/marchés/cotes, actions rapides, états live, cohérence inter-pages et absence de longs blocs éditoriaux inutiles. Ne pas ajouter de décor ou de texte pour remplir l'espace. La direction validée reste fond noir/neutre, cartes graphite, forte lisibilité, accent bleu froid, or VIP discret, expérience mobile de type application sportive. Préserver strictement les cinq pages SEO protégées et leur contenu/métadonnées.
+
+### Outils et preuve
+Utiliser le navigateur réel disponible (Firecrawl Browser/Playwright ou équivalent) pour charger les pages et générer des captures full-page ; utiliser les outils de rendu Figma/MagicPath seulement quand ils apportent une preuve pertinente, sans substituer une maquette à la production. Si l'accès production/preview est protégé ou indisponible, utiliser une preview de branche authentifiée ou un environnement local reproductible. Les captures doivent être ouvertes et examinées par l'agent, pas simplement générées puis ignorées.
+
+### Priorité immédiate
+Avant de poursuivre la PR #192 (cartes Score Exact), réaliser un audit visuel intégral des pages Score Exact concernées, mobile/tablette/desktop, relever tous les défauts qui contribuent à l'impression de blog et comparer les cartes sur les pages et contenus différents. La hauteur fixe de 320px actuellement proposée n'est pas validée visuellement et ne doit pas être considérée comme solution définitive sans cet audit. PR #192 reste en brouillon, non fusionnée et non déployée.
