@@ -33,14 +33,6 @@ on:
 permissions:
   contents: read
 
-# Les déploiements publics sont sérialisés sans annulation : un nouveau run site
-# attend le précédent. Le mode VIP-only a son propre groupe et évite la file FTP.
-concurrency:
-  group: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'vip' || (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '30 6 * * *' || github.event.schedule == '30 15 * * *'))) && 'vip-candidates-only' || format('deploy-{0}', github.ref) }}
-  # Do not cancel active or pending deployments; serialize them safely.
-  # One-time recovery: only an owner-pushed code-only commit with this marker may release the stale main queue.
-  cancel-in-progress: ${{ github.event_name == 'push' && github.actor == github.repository_owner && contains(github.event.head_commit.message || '', '[code-only]') && contains(github.event.head_commit.message || '', '[recover-stuck-queue]') }}
-
 jobs:
   pull-request-checks:
     if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/fix/btts-static-html-ai-crawl-deploy-safety') }}
@@ -126,6 +118,10 @@ jobs:
   vip-candidates-only:
     name: Private VIP candidate generation and approval sync
     needs: deploy
+    # Private candidate generation must never hold the public FTP deployment lock.
+    concurrency:
+      group: vip-candidates-only
+      cancel-in-progress: false
     if: >-
       ${{ always() && github.ref == 'refs/heads/main' && (
         (github.event_name == 'workflow_dispatch' && inputs.mode == 'vip' && github.actor == github.repository_owner) ||
@@ -200,6 +196,10 @@ jobs:
 
   deploy-routing-config-only:
     name: Publish routing configuration only (no build, data refresh or deletion)
+    # Share the FTP lock with the full public deploy job.
+    concurrency:
+      group: deploy-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'push' && github.actor == github.repository_owner && contains(github.event.head_commit.message || '', '[code-only]') && contains(github.event.head_commit.message || '', '[recover-stuck-queue]') }}
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message || '', '[routing-config-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -240,6 +240,10 @@ jobs:
 
   deploy:
     # Jamais de déploiement depuis une branche de travail ou un tag.
+    # The FTP lock ends with this job; the private VIP job has its own lock.
+    concurrency:
+      group: deploy-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'push' && github.actor == github.repository_owner && contains(github.event.head_commit.message || '', '[code-only]') && contains(github.event.head_commit.message || '', '[recover-stuck-queue]') }}
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'vip') && (github.event_name != 'schedule' || (github.event.schedule != '30 23 * * *' && github.event.schedule != '30 6 * * *' && github.event.schedule != '30 15 * * *')) && !contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[seo-targeted-four-urls]') && !contains(github.event.head_commit.message || '', '[routing-config-only]')
     permissions:
       contents: write
