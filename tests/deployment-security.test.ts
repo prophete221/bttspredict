@@ -67,7 +67,7 @@ describe('deployment safety gates', () => {
     expect(deploy.split("github.event_name == 'push' && !contains(github.event.head_commit.message, '[code-only]')").length - 1).toBe(15)
     expect(deploy).not.toContain("github.event_name == 'schedule' || github.event_name == 'push' ||")
     expect(workflow).toContain("paths-ignore:\n      - 'public/**'")
-    expect(workflow.split('\n  jobs:\n')[0]).not.toContain('concurrency:')
+    expect(workflow.split('\njobs:\n')[0]).not.toContain('concurrency:')
     expect(deploy).toContain('group: deploy-${{ github.ref }}')
     expect(deploy).toContain("cancel-in-progress: ${{ github.event_name == 'push'")
     expect(deploy).toContain("github.actor == github.repository_owner")
@@ -345,7 +345,8 @@ describe('deployment safety gates', () => {
   it('keeps manual VIP generation private and separate from public deployment', () => {
     const vipJob = jobSection('vip-candidates-only')
     expect(workflow).toContain('          - vip')
-    expect(workflow).toContain("group: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'vip' || (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '30 6 * * *' || github.event.schedule == '30 15 * * *'))) && 'vip-candidates-only' || format('deploy-{0}', github.ref) }}")
+    expect(vipJob).toContain('group: vip-candidates-only')
+    expect(deploy).toContain('group: deploy-${{ github.ref }}')
     expect(workflow).toContain("cron: '30 23 * * *'")
     expect(workflow).toContain("cron: '30 6 * * *'")
     expect(workflow).toContain("cron: '30 15 * * *'")
