@@ -1925,3 +1925,123 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .fi-nav-link { transition: none; }
 }
+
+
+/* ────────────────────────────────────────────────────────────────────────────
+   20. CROSS-PAGE SURFACES — BTTS, Over 2.5, score, match, results and stats
+   Shared visual language for the existing page families. No content or
+   component behavior is changed.
+   ──────────────────────────────────────────────────────────────────────────── */
+.page-design,
+.page-design--over25,
+.page-design--score-exact,
+.page-design--btts,
+.match-analysis-page,
+.bp-site-page,
+.promo-shell,
+#btts-today-dashboard {
+  color: var(--at-text-1);
+  background-color: var(--at-bg);
+}
+.page-design h1,
+.page-design h2,
+.page-design h3,
+.match-analysis-page h1,
+.match-analysis-page h2,
+.match-analysis-page h3,
+.bp-site-page h1,
+.bp-site-page h2,
+.bp-site-page h3 {
+  color: var(--at-text-1);
+}
+.page-design p,
+.match-analysis-page p,
+.bp-site-page p {
+  color: var(--at-text-2);
+}
+.page-design a:not(.fi-nav-link),
+.match-analysis-page a,
+.bp-site-page a {
+  color: var(--at-accent-bright);
+}
+.page-design a:not(.fi-nav-link):hover,
+.match-analysis-page a:hover,
+.bp-site-page a:hover {
+  color: var(--at-text-1);
+}
+.page-design :is(.btx-card,.btx-combo,.btx-stat,.btx-score,.btx-ai,
+  .hp-mc-card,.hp-empty,.hp-pillars article,.hp-perf__card,.hp-method__step,
+  .hp-league,.hp-partner,.prediction-match-card,.rv-card,.rv-section,
+  .result-card,.stats-card,.page-design__hero,.page-design__hero-wrap,
+  .bp-content-page__main,.bp-content-page__header,.bp-content-page__vip),
+.match-analysis-page :is(article,.match-analysis-card,.match-analysis-panel),
+.bp-site-page :is(.bp-feature,.bp-responsible,.bp-home-summary) {
+  color: var(--at-text-1);
+  border-color: var(--at-line) !important;
+  background-color: var(--at-surface-1) !important;
+  box-shadow: var(--at-shadow-1);
+}
+.page-design :is(.btx-card,.btx-combo,.btx-stat,.btx-score,.btx-ai,
+  .hp-mc-card,.prediction-match-card,.rv-card,.result-card,.stats-card):hover {
+  border-color: var(--at-line-strong) !important;
+  background-color: var(--at-surface-2) !important;
+}
+.page-design :is(.btx-meta,.btx-league,.btx-card__hint,.btx-ai__label,
+  .hp-mc-league,.hp-mc-note,.prediction-match-card__meta,
+  .result-card small,.stats-card small),
+.match-analysis-page :is(small,.muted,.text-muted),
+.bp-site-page :is(small,.muted) {
+  color: var(--at-text-3);
+}
+.page-design :is(.btx-team__name,.btx-card__team,.btx-section-title,
+  .hp-mc-team-name,.prediction-section-heading__title,
+  .result-card strong,.stats-card strong),
+.match-analysis-page strong,
+.bp-site-page strong {
+  color: var(--at-text-1);
+}
+.page-design :is(.btx-ai,.btx-score,.btx-combo-row,.btx-prob,
+  .btx-market-chip,.hp-mc-time-row,.prediction-match-card__analysis),
+.match-analysis-page :is(.analysis-block,.match-stat-row) {
+  background-color: var(--at-inset);
+  border-color: var(--at-line);
+}
+.page-design :is(.btx-filter,.hp-chip,[role="tab"]),
+.bottomnav-shell {
+  border-color: var(--at-line);
+  background-color: var(--at-surface-1);
+}
+.page-design :is(.btx-filter.is-active,.hp-chip.is-active,[role="tab"][aria-selected="true"]),
+.bottomnav-shell .bottomnav-tab.is-active {
+  color: var(--at-accent-bright);
+  border-color: var(--at-accent-line);
+  background-color: var(--at-accent-soft);
+}
+.bottomnav-shell .bottomnav-tab {
+  color: var(--at-text-2);
+}
+.bottomnav-shell .bottomnav-tab:hover {
+  color: var(--at-text-1);
+  background-color: var(--at-surface-2);
+}
+.page-design :is(.btx-actions a,.btx-link,.hp-mc-open),
+.match-analysis-page :is(button,a[role="button"]) {
+  border-radius: var(--at-r-sm);
+}
+.page-design :is(.btx-actions a:first-child,.btx-link--primary),
+.match-analysis-page .primary-action {
+  color: #0B1017;
+  background: var(--at-accent);
+  border-color: var(--at-accent);
+}
+[dir="rtl"] .page-design,
+[dir="rtl"] .match-analysis-page,
+[dir="rtl"] .bp-site-page {
+  text-align: start;
+}
+@media (max-width: 760px) {
+  .page-design :is(.btx-card,.btx-combo,.btx-ai,.hp-mc-card,
+    .prediction-match-card,.result-card,.stats-card) {
+    border-radius: var(--at-r-md);
+  }
+}
