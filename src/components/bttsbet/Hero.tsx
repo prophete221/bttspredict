@@ -8,7 +8,6 @@ import { generateMatchSlug } from '@/lib/match-slug'
 import AnimatedTitle from './HeroWordmark'
 import MovingGradientButton from './MovingGradientButton'
 import BookmakerCardLinks from './BookmakerCardLinks'
-import HeroHologram from './HeroHologram'
 import { getDakarDayDiff, hasDakarKickoffPassed } from '@/lib/dakar-date'
 
 /**
@@ -41,6 +40,8 @@ interface MarketPick {
   type: string
   prediction: string
   confidence?: number
+  odds?: number
+  coteProposee?: number
 }
 
 interface FeedItem {
@@ -89,6 +90,23 @@ function dataRichness(m: FeedItem): number {
   return publicPicks(m).length * 8 + (m.reliabilityScore !== undefined ? 1 : 0)
 }
 
+function isBttsMarket(type: string): boolean {
+  const market = type.toLowerCase().replace(/[^a-z0-9.]/g, '')
+  return market.includes('btts') || market.includes('bothteamstoscore')
+}
+
+function isOver25Market(type: string): boolean {
+  const market = type.toLowerCase().replace(/[^a-z0-9.]/g, '')
+  return market.includes('over2.5') || market.includes('over25') || market.includes('o2.5') || market.includes('o25')
+}
+
+function formatOdds(pick?: MarketPick): string | null {
+  const value = pick?.odds ?? pick?.coteProposee
+  return typeof value === 'number' && Number.isFinite(value) && value > 1
+    ? value.toFixed(2)
+    : null
+}
+
 function plainTitle(text: string) {
   return text.replace(/[\[\]]/g, '')
 }
@@ -134,6 +152,10 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
     : diff === 0 ? t.home2.mcToday : diff === 1 ? t.home2.mcTomorrow : formatDay(m.date, lang)
 
   const picks: MarketPick[] = m ? publicPicks(m) : []
+  const featuredMarkets = [
+    { key: 'btts', label: 'BTTS', pick: picks.find(p => isBttsMarket(p.type)) },
+    { key: 'over25', label: 'Over 2.5', pick: picks.find(p => isOver25Market(p.type)) },
+  ]
 
   const pickWord = (word: string) =>
     word === 'Oui' ? t.predictions.bttsYes : word === 'Non' ? t.predictions.bttsNo : word
@@ -244,11 +266,6 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
           <aside className="hp-live-zone" aria-label={t.home2.heroLiveEyebrow}>
             <div className="hp-live-halo" aria-hidden="true" />
             <article className="hp-live">
-              <div className="hp-live__lab-scene" aria-hidden="true">
-                {/* Hologramme football (brief refonte §6) : remplace les images
-                    statiques — SVG/CSS pur, reduced-motion + pause hors écran. */}
-                <HeroHologram />
-              </div>
               <header className="hp-live__head">
                 <p className="hp-live__eyebrow">
                   <span className="hp-live__pulse" aria-hidden="true" />
@@ -282,19 +299,28 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                     </div>
                   </div>
 
-                  {picks.length > 0 && (
-                    <div className="hp-live__markets">
-                      {picks.map(p => (
-                        <span key={p.type} className={`hp-live__pick${p.type === 'BTTS' ? ' is-btts' : p.type.includes('Over') ? ' is-over' : ''}`}>
-                          <b>{p.type}</b>
-                          <span>{pickWord(p.prediction)}</span>
-                          {p.confidence !== undefined && p.confidence > 0 && p.confidence <= 100 && <i>{p.confidence}%</i>}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  <div className="hp-live__markets" aria-label={lang === 'en' ? 'Featured markets' : lang === 'ar' ? 'الأسواق المعروضة' : 'Marchés présentés'}>
+                    {featuredMarkets.map(({ key, label, pick }) => {
+                      const odds = formatOdds(pick)
+                      return (
+                        <div key={key} className={`hp-live__market-card hp-live__market-card--${key}`}>
+                          <span className="hp-live__market-label">{label}</span>
+                          <strong>{pick ? pickWord(pick.prediction) : (lang === 'en' ? 'Not published' : lang === 'ar' ? 'غير منشور' : 'Non publié')}</strong>
+                          <small>{odds ? `${lang === 'en' ? 'Odds' : lang === 'ar' ? 'السعر' : 'Cote'} ${odds}` : (lang === 'en' ? 'Not supplied' : lang === 'ar' ? 'غير متاح' : 'Non fournie')}</small>
+                        </div>
+                      )
+                    })}
+                  </div>
 
-                  {(picks.length > 0) && (
+                  <div className="hp-live__vip-slot">
+                    <div>
+                      <span className="hp-live__vip-label">{lang === 'en' ? 'VIP selection' : lang === 'ar' ? 'اختيار VIP' : 'Sélection VIP'}</span>
+                      <strong>{lang === 'en' ? 'Members only' : lang === 'ar' ? 'للأعضاء فقط' : 'Réservée aux membres'}</strong>
+                    </div>
+                    <a href={localizedPath('/vip', lang === 'ar' ? 'en' : lang)} aria-label={lang === 'en' ? 'Access VIP membership' : lang === 'ar' ? 'الدخول إلى VIP' : 'Accéder à l’espace VIP'}>🔒 {lang === 'en' ? 'Access VIP' : lang === 'ar' ? 'دخول VIP' : 'Accéder au VIP'}</a>
+                  </div>
+
+                  {picks.length > 0 && (
                     <div className="hp-live__bookmakers">
                       <BookmakerCardLinks locale={lang} placement="hero-featured-match" />
                     </div>

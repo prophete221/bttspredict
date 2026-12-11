@@ -1,16 +1,17 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-> **ÉTAT ACTUEL — AUDIT PRODUCTION DU 11 DÉCEMBRE 2026, 08:13 UTC**
+> **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026**
 >
-> - Production / `main` : `3571e2d43c067e542f65ac167d7a80dfd65b0fea`.
-> - PR #181 (refonte globale), PR #184 (pages Score exact IA FR/EN) et PR #185 (correctif de transfert code-only des shells HTML/RSC Score exact) sont fusionnées.
-> - Déploiement code-only du correctif #185 : workflow `48737875162`, terminé avec succès à 07:47 UTC. Tests de régression, lint, TypeScript, build, préparation FTP, transfert FTP et vérification live réussis. Rafraîchissement des données et purge d'archives ignorés.
-> - Branche de travail de la présente tranche : `fix/visual-home-score-cards-2026-12-11`, créée depuis le SHA de production ci-dessus.
-> - **Aucun fichier applicatif, aucune donnée, aucune page SEO et aucune configuration de production n'ont été modifiés pendant cet audit.** Seule cette feuille de route est mise à jour sur la branche dédiée. Aucun merge ni déploiement pour la tranche visuelle.
-> - Priorité immédiate : uniformiser les cartes Score exact IA FR/EN, compacter le bloc d'actions du hero mobile et réduire/reconcevoir le visuel central de la carte « Signal en vedette ».
-> - Verrous permanents : conserver les URL, titres, H1, meta descriptions, canonicals, hreflang, données et liens stratégiques des pages SEO protégées ; conserver les pipelines et historiques ; aucune donnée/prédiction inventée ; FR/EN/AR et RTL ; tests et audit visuel avant toute livraison.
+> - Production / main : e2be4988c9287a04314aa9714d342c1776663aac (PR #186 fusionnée). Aucune modification de production pendant la session QA.
+> - Branche active : fix/visual-home-mobile-qa-2026-12-11, PR brouillon #188 vers main, toujours non fusionnée.
+> - CI du commit 43eb8057854a9260409d37502bfab7521a88b801 : tests, guards, lint, TypeScript et build statique réussis ; déploiement ignoré. Les nouveaux commits de correction VIP/test doivent encore recevoir leur propre CI.
+> - Correction responsive : grille CTA limitée à ≤640 px, bande confiance explicitement en grille, desktop en flex. Correctif supplémentaire : le badge VIP décoratif redondant est masqué sur mobile et l'espacement/padding du CTA VIP est réduit pour éviter la coupe du libellé.
+> - Audit navigateur post-hydratation : mesures obtenues en navigateur réel sur la production, puis simulation sans écriture de la CSS exacte de la PR #188. FR contrôlé à 320, 360, 375, 390, 430, 520, 768, 1024 et 1440 px ; EN contrôlé aux mêmes largeurs. Aucun débordement horizontal du document. Les CTA mobile passent en grille 2 rangées, les 3 cellules de confiance en grille, le desktop conserve flex. Après correction VIP, aucun overflow interne du CTA VIP de 320 à 520 px et hauteur tactile ≥44 px.
+> - Politique de routes confirmée dans main : locale-route-policy.ts n'autorise l'arabe que sur les cinq pages promotionnelles listées dans arabic-promo-routes.ts ; /ar et /ar/ai-correct-score-predictions sont donc volontairement non générées (404 attendu). Les pages arabes publiées testées répondent 200 avec lang=ar et dir=rtl. Étendre l'arabe à l'accueil ou à Score exact nécessitera une tâche séparée couvrant politique de routes, traductions et SEO ; aucun changement de ce type dans cette PR responsive.
+> - Carte Signal : compaction mobile ajoutée dans la branche. Simulation navigateur de la CSS exacte : 351 px à 360–520 px et 358 px à 320 px, contre environ 401 px à 390 px avant, sans débordement horizontal ; les quatre logos partenaires tiennent sur une seule rangée. L'empilement vertical des noms d'équipes est conservé pour éviter la troncature. À confirmer sur un build complet de la branche.
+> - Verrous permanents : préserver les cinq pages SEO protégées, les URL/métadonnées/contenus stratégiques, les données, les historiques et les pipelines ; FR/EN/AR et RTL ; aucune donnée/prédiction inventée. Aucun merge ni déploiement sans autorisation explicite.
 >
-> **Référence technique active** : le travail part exclusivement de `main` au SHA ci-dessus, sur la branche dédiée. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
+> **Référence technique active** : poursuivre exclusivement sur fix/visual-home-mobile-qa-2026-12-11. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
 
 ---
 
@@ -1488,3 +1489,96 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Commit correctif : `7fcb59b328ba1b9018936e085483469f910c6a42`.
 - Nouvelle exécution PR : workflow `48746656813`, observé en cours d'exécution. Aucun résultat final n'est encore confirmé.
 - Le déploiement reste sauté par le workflow PR ; aucune publication ni modification de production.
+
+
+## 34. Session du 11 décembre 2026 — Correction de portée CSS du hero et reprise QA
+
+### Vérifications réelles
+- PR #186 est fusionnée sur `main` au commit `e2be4988c9287a04314aa9714d342c1776663aac`.
+- Workflow PR #186 `48746656813` : job de contrôles terminé avec succès ; tests, lint, TypeScript et build statique verts. Le job `deploy` est ignoré. Cela ne constitue pas une validation visuelle ni une publication.
+- Lecture directe du CSS fusionné : les règles ajoutées sous le commentaire « HERO MOBILE » appliquaient `display:grid` aux CTA sans media query, donc aussi au desktop, alors que les règles desktop existantes définissent les CTA en flex. De plus, `grid-template-columns` était appliqué à `.hp-hero__trust` sans changer son `display:flex`, donc la grille de trois cellules n'était pas réellement activée.
+- Le HTML public de l'accueil répond en HTTP 200 et conserve les métadonnées SEO observées. Le scrape statique ne prouve pas le rendu après hydratation.
+- Tentative de mesure navigateur : le runner Firecrawl ne dispose pas du module Playwright, en Node comme en Python. Aucune capture post-hydratation ni mesure DOM n'est déclarée comme réalisée.
+
+### Correction appliquée sur branche dédiée
+- Branche : `fix/visual-home-mobile-qa-2026-12-11`, créée depuis le nouveau `main` (`e2be4988...`).
+- Fichier : `src/app/art-2026.css`.
+- Commit CSS : `252017b3718f3d3a3332f97a1ee85a5280848398`.
+- Les CTA compacts et la bande de confiance en grille sont maintenant limités à `max-width:640px`. `display:grid` est explicite pour la bande de confiance. Le desktop conserve le layout flex initial. Les styles du Signal Core et les animations reduced-motion sont conservés.
+- Test ajouté : `tests/home-hero-responsive-layout.test.ts` (commit `e33bd41b52e5fb0de5a1b0a1c3e0bed1127ec9b5`, puis assertion desktop/mobile affinée dans `8a1fbe8f105a21002a08a0540c213f91e172ed32`). Il verrouille le flex desktop, la grille CTA uniquement mobile, le minimum tactile 44 px et la vraie grille de confiance.
+- Aucun texte, lien, URL, metadata, donnée, historique, pipeline ou fichier de configuration de déploiement n'a été modifié.
+
+### Suite obligatoire
+1. PR brouillon #188 ouverte : https://github.com/prophete221/bttspredict/pull/188. Workflow PR #48799488833 en cours sur le commit initial de la PR ; job `deploy` ignoré. Le dernier commit de test `8a1fbe8` doit encore recevoir une exécution CI confirmée.
+2. Exécuter les tests complets, lint, TypeScript et build ; corriger tout échec.
+3. Obtenir un vrai navigateur avec Playwright ou équivalent et réaliser les captures/mesures après hydratation sur les viewports du §32, accueil FR/EN/AR et Score exact FR/EN/AR.
+4. Vérifier les hauteurs des cartes, le rendu des noms longs, le RTL, l'absence de débordement, la taille tactile des CTA, la hiérarchie desktop et mobile, le Signal Core et reduced-motion.
+5. Mettre à jour cette feuille après les résultats. Aucun merge ni déploiement sans autorisation explicite.
+
+
+## 35. Session du 11 décembre 2026 — Audit navigateur post-hydratation et correction du CTA VIP
+
+### Mesures navigateur réelles
+- Ouverture de la homepage publique dans le navigateur Firecrawl, puis exécution des mesures DOM après chargement du JavaScript. La largeur du viewport a été réglée explicitement par le navigateur, et non déduite du paramètre mobile du scraper.
+- À 390 px sur la production de référence : les trois CTA étaient empilés verticalement (display:flex, direction colonne), le bandeau de confiance était déjà rendu en grille par les styles actifs du site, et le document ne présentait pas de scroll horizontal.
+- La CSS exacte de la branche fix/visual-home-mobile-qa-2026-12-11 a ensuite été injectée temporairement dans les pages publiques en lecture seule, sans écrire sur le site. Cela permet de tester le delta CSS de la PR sur le DOM réellement hydraté ; ce n'est pas un déploiement ni un preview de build complet.
+- Résultats FR et EN aux largeurs 320, 360, 375, 390, 430, 520, 768, 1024 et 1440 px : aucun débordement horizontal du document ; CTA en grille deux rangées jusqu'à 640 px ; CTA en flex au-dessus de 640 px ; bande confiance en trois colonnes sur mobile.
+- Défaut complémentaire identifié : à 320 px, le CTA Historique VIP avait un scrollWidth de 146 px pour 120 px disponibles ; à 390 px, 164 px pour 155 px disponibles. Le badge décoratif VIP répétait le mot déjà présent dans le libellé et provoquait la coupe.
+- Correction ajoutée dans src/app/art-2026.css : sur mobile, gap 4 px, padding horizontal 6 px, texte 12 px et masquage du badge décoratif redondant. Re-test navigateur 320–520 px : scrollWidth === clientWidth pour le CTA VIP, hauteur 44 px minimum.
+- Test tests/home-hero-responsive-layout.test.ts étendu pour verrouiller ce comportement. Le test a aussi été corrigé pour repérer le véritable titre de section CSS (14. HERO MOBILE + SIGNAL CORE) plutôt qu'un commentaire inexistant ; cela évite que les assertions ciblent accidentellement une autre media query.
+
+### Limites constatées et suite
+- Vérification du code source : locale-route-policy.ts autorise explicitement l'arabe uniquement sur les cinq routes promotionnelles de arabic-promo-routes.ts. La homepage localisée n'accepte que en et la page Score exact localisée n'émet que en ; les 404 de /ar et /ar/ai-correct-score-predictions sont donc conformes à la politique actuelle, pas un défaut de déploiement. Les pages promo arabes testées sont bien servies avec lang=ar et dir=rtl. Une extension de l'arabe à l'accueil/Score exact reste une décision produit distincte, avec traductions et vérification SEO.
+- La carte .hp-live mesurait environ 401 px à 390 px sur la base. Après les règles compactes mobile ajoutées dans la branche, mesures DOM simulées : 351 px à 360–520 px et 358 px à 320 px ; les partenaires tiennent sur une ligne et aucun scroll horizontal n'est mesuré. Les équipes restent empilées et lisibles. Ce contrôle applique la CSS de branche au DOM public hydraté ; il ne remplace pas encore un preview de build complet.
+- Le rendu testé est une simulation CSS appliquée temporairement à la production publique ; il ne remplace pas les captures d'un build de la branche ni un audit des pages Score exact.
+- Commits de correction de cette session : CSS VIP e43dff42ac456ed7234926fda280aadfa475fb6b ; test VIP 95ebb2e1b6f899488e99d92f2da45943d6dfdd92 ; ancrage test 81329e7066636a09dd0834aff6ccd6b7ac7b3a64 ; compaction carte 6162da52eddb4f8a66bcde6bb156b133894ddb4b ; test carte a5be0aea78fc2c583f801a3d75874afbf6a465cc ; test de portée renforcé 5969397ce8c56de07a475d590798035457cbdbf8 ; test final réécrit 2376f3ead26467755f77f9da4920d0513a39aea5 ; correction de la note RTL 2c34856fa33af790b5aba797bd80c5b888887d0d.
+- PR #188 reste brouillon, non fusionnée ; main reste au SHA e2be4988c9287a04314aa9714d342c1776663aac. Aucun déploiement déclenché. Attendre une CI verte sur le dernier SHA et compléter les captures/contrôles manquants avant validation.
+
+## 36. Session du 11 décembre 2026 — Refonte structurelle validée de la carte vedette mobile
+
+### Décision produit
+Le propriétaire a validé la nouvelle hiérarchie proposée après rejet du rendu mobile précédent. Le périmètre est la carte « Signal en vedette » et son hero d'accueil ; la validation ne vaut ni fusion ni déploiement.
+
+### Modifications poussées sur la branche dédiée
+Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
+
+- `src/components/bttsbet/Hero.tsx` :
+  - retrait de la scène holographique du ballon qui occupait le centre de la carte ;
+  - deux tuiles de marché toujours présentes : BTTS et Over 2.5 ;
+  - lorsqu'un marché n'est pas présent dans les données, affichage explicite « Non publié » / « Not published » / traduction arabe, sans fabriquer de sélection ;
+  - prise en charge des champs de cote existants `odds` et `coteProposee`, uniquement si une valeur numérique valide supérieure à 1 est fournie ; sinon affichage « Non fournie » ;
+  - ajout d'un emplacement VIP verrouillé avec lien localisé réel vers la page VIP ;
+  - maintien des données de match, des liens partenaires et du bouton d'analyse.
+- `src/app/art-2026.css` :
+  - suppression visuelle de la scène décorative et de son halo ;
+  - deux tuiles de marché côte à côte avec accents distincts BTTS / Over 2.5 ;
+  - zone VIP discrète et accessible, logos partenaires réduits ;
+  - réduction supplémentaire des espaces verticaux du hero mobile.
+- `tests/home-hero-responsive-layout.test.ts` :
+  - tests de régression ajoutés pour l'absence de ballon décoratif, les deux marchés sans données inventées, la lecture des cotes et la destination VIP.
+
+### Commits
+- Carte et marchés : `c272b0c471806ef78fb4273530bcfa4da3193926`.
+- Nettoyage import / libellés : `0e92a75a946c16ff9ef834b9b38a3720b39303de`.
+- CSS de hiérarchie : `2cb2c07d42b999189bf89eb746543b7382075f33`.
+- Tests de régression : `f341c85a0d1ae308e870ce937aeebafd714de1d3`.
+- Simplification des fixtures : `48c0a6d0c55481bb9eae767dd803691b61a857db`.
+- Renforcement du layout mobile CTA en deux colonnes (historique public et VIP côte à côte) : `a2d6287b72c6e34e8e8efaf977b4bf174e0d5c7c`.
+- Test de non-régression des deux actions d'historique côte à côte : `19cde727fe6864b25a2d20c1b04d8402dff057b9`.
+
+### Validation restante
+- Dernier head confirmé après ajout du test CTA : `19cde727fe6864b25a2d20c1b04d8402dff057b9` (à reporter également dans le corps de PR après cette mise à jour documentaire). Aucun workflow CI n'est retourné pour le SHA précédent par les requêtes de runs disponibles ; la CI du dernier head reste non confirmée. Les tests, lint, TypeScript et build ne sont donc pas encore confirmés sur cette série.
+- Contrôle visuel sur build de branche encore requis, aux viewports mobile/tablette/desktop, et en FR/EN/AR lorsque les routes sont réellement disponibles.
+- Vérifier que les cotes réelles du flux sont bien transmises sous `odds` ou `coteProposee` ; en leur absence, l'interface indique clairement qu'elles ne sont pas fournies.
+- PR #188 reste brouillon, non fusionnée. `main` reste au SHA `e2be4988c9287a04314aa9714d342c1776663aac`. Aucun déploiement.
+
+
+
+## Correctifs CI — 11 décembre 2026 (après run 48808445022)
+
+- Diagnostic des 2 échecs Vitest : le test responsive agrégeait des règles issues d'anciens breakpoints mobiles (max-width: 600px) dans une variable présentée à tort comme globale/desktop ; l'assertion était donc mal cadrée. Elle vérifie désormais explicitement la grille CTA dans le breakpoint mobile de la section 14.
+- Le test de marché attendait une ancienne expression de rendu qui n'est plus utilisée. Il vérifie maintenant les fonctions de normalisation `isBttsMarket` / `isOver25Market` et la sélection par marché dans `featuredMarkets`, sans dépendre d'une ancienne implémentation.
+- Fichiers de test modifiés uniquement : `tests/home-hero-responsive-layout.test.ts` et `tests/homepage-structured-data-and-market-colors.test.ts`. Aucun code applicatif, aucune page SEO, aucun flux de données modifié.
+- Commits de correction : `5f04cef56337cf5f86275ee5a521c7a9bac1b2fc`, puis `acecbfb660ba2e2a020c11cac2edc085852aa116`.
+- À faire : attendre et examiner la CI du dernier SHA ; tests, guards, lint, TypeScript et build doivent tous réussir avant merge. Après réussite, déploiement uniquement en mode `[code-only]` confirmé par le workflow ; aucune purge/prune ni rafraîchissement de données.
+- État : PR #188 toujours non fusionnée ; production/main inchangée ; aucun déploiement déclenché.
