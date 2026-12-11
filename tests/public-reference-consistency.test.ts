@@ -141,7 +141,10 @@ describe('homepage and responsible-play page consistency', () => {
     expect(hero).not.toContain('BTTS · O2.5 · CS')
     expect(hero).not.toContain('ai_exact_score')
     expect(hero).not.toContain('Recent form + λ')
-    expect(correctScorePage).toContain('There is currently no validated correct-score pick')
+    expect(correctScorePage).toContain('CorrectScoreFeed')
+    expect(correctScorePage).toContain('Explore estimated exact scores for upcoming fixtures')
+    expect(correctScorePage).not.toContain('There is currently no validated correct-score pick')
+    expect(correctScorePage).not.toContain('Aucune sélection de score exact validée')
   })
 
   it('does not show internal payment setup or unsupported contact channels in current VIP pages', () => {

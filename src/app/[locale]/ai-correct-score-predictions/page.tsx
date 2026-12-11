@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = value as Locale
   const url = `https://bttspredict.com/${locale}/ai-correct-score-predictions`
   const title = 'AI Correct Score Predictions — Exact Scores'
-  const description = 'Correct-score picks appear only after passing the publication checks. No local calculation or Poisson model is used. 18+.'
+  const description = 'AI exact-score estimates for upcoming matches, based on recent team data and publication checks. Probabilities are indicative. 18+.'
   return {
     title, description,
     alternates: { canonical: url, languages: { fr: 'https://bttspredict.com/ai-correct-score-predictions', en: 'https://bttspredict.com/en/ai-correct-score-predictions', 'x-default': 'https://bttspredict.com/ai-correct-score-predictions' } },

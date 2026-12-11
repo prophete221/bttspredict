@@ -1359,3 +1359,31 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 ### Restant
 - Publication : PR #181 toujours en brouillon, aucun merge, aucun changement de `main`, aucun déploiement de production sans autorisation explicite du propriétaire.
 - Après publication : suivre l'évolution des impressions/clics des requêtes promo dans la Search Console ; l'année du title se mettra à jour automatiquement à chaque build (aucun entretien manuel).
+
+
+---
+
+## 11 décembre 2026 — Pages Score exact IA FR/EN
+
+**Branche** : `feat/ai-correct-score-navigation-2026-12-11`  
+**PR** : #184 (brouillon) — aucune fusion ni publication à ce stade.
+
+### Travail réalisé
+- Ajout du raccourci Score exact IA au menu latéral, au tiroir mobile et à la navigation desktop, avec libellés FR/EN/AR.
+- Remplacement du contenu d'indisponibilité sur les pages FR et EN par un flux de pronostics alimenté depuis `public/predictions.json`.
+- Réutilisation des objets `ai_extended_markets.exact_score` produits par le pipeline Gemini existant. Aucune prédiction ou probabilité n'est fabriquée par l'interface.
+- Filtrage : provenance Gemini versionnée, source de données ESPN, échantillon exact-score ≥ 5, au moins 4 matchs enregistrés par équipe, score au format valide, probabilité dans les bornes du générateur, exclusion des coups d'envoi passés et déduplication par match.
+- Affichage des sélections, probabilités indicatives, échantillons, compétition et heure Dakar/GMT en FR/EN/AR.
+- Descriptions SEO FR/EN actualisées ; URL, titres, canonicals et hreflang conservés.
+- Tests ajoutés pour le filtrage, les doublons, les horaires et la conservation des marchés exact-score dans l'export public.
+
+### État des données au contrôle
+- Le flux source du 11 décembre contenait 31 lignes avec un marché exact-score renseigné, correspondant à **16 matchs distincts à venir** à 06:58 GMT.
+- Les probabilités affichées sont des estimations du modèle Gemini et ne sont pas présentées comme des probabilités calibrées ou des garanties.
+- Le pipeline planifié existant régénère les données et les marchés complémentaires ; la page lit le flux public mis à jour.
+
+### Validation et livraison
+- CI PR et déploiement Preview en attente de validation complète au SHA courant.
+- Audit visuel mobile/desktop du Preview à effectuer après disponibilité du build.
+- Fusion puis publication autorisées uniquement si tests, Python, lint, TypeScript, build et vérifications visuelles sont tous verts.
+- Publication strictement **code-only** : aucun rafraîchissement des données, aucune modification d'archives et aucune purge non requise.
