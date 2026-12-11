@@ -145,17 +145,9 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
   }, [])
 
   const m = featuredMatches[0] ?? null
-  const diff = m ? dayDiff(m.date) : 999
-  const dayLabel = !m
-    ? ''
-    : diff === 0 ? t.home2.mcToday : diff === 1 ? t.home2.mcTomorrow : formatDay(m.date, lang)
 
   const pickWord = (word: string) =>
     word === 'Oui' ? t.predictions.bttsYes : word === 'Non' ? t.predictions.bttsNo : word
-
-  const liveHref = m && m.home && m.away && m.date
-    ? localizedPath(`/match/${generateMatchSlug(m.home, m.away, m.date)}`, lang)
-    : ''
 
 
 
