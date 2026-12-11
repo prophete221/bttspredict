@@ -8,7 +8,6 @@ import { generateMatchSlug } from '@/lib/match-slug'
 import AnimatedTitle from './HeroWordmark'
 import MovingGradientButton from './MovingGradientButton'
 import BookmakerCardLinks from './BookmakerCardLinks'
-import HeroHologram from './HeroHologram'
 import { getDakarDayDiff, hasDakarKickoffPassed } from '@/lib/dakar-date'
 
 /**
@@ -307,7 +306,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                         <div key={key} className={`hp-live__market-card hp-live__market-card--${key}`}>
                           <span className="hp-live__market-label">{label}</span>
                           <strong>{pick ? pickWord(pick.prediction) : (lang === 'en' ? 'Not published' : lang === 'ar' ? 'غير منشور' : 'Non publié')}</strong>
-                          <small>{odds ? `Cote ${odds}` : (lang === 'en' ? 'Odds unavailable' : lang === 'ar' ? 'السعر غير متاح' : 'Cote non fournie')}</small>
+                          <small>{odds ? `${lang === 'en' ? 'Odds' : lang === 'ar' ? 'السعر' : 'Cote'} ${odds}` : (lang === 'en' ? 'Not supplied' : lang === 'ar' ? 'غير متاح' : 'Non fournie')}</small>
                         </div>
                       )
                     })}
