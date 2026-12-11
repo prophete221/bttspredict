@@ -298,7 +298,6 @@ describe('ftp-diff forced paths', () => {
     expect(deployList).not.toContain('linebet-promo-code')
   })
 
-})
 
   it('forces only the two history JSON paths in targeted code-only mode', () => {
     const { root, outDir, script } = makeFixture()
