@@ -1,17 +1,17 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-> **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026**
+> **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026 (PR #193)**
 >
-> - Production / main : e2be4988c9287a04314aa9714d342c1776663aac (PR #186 fusionnée). Aucune modification de production pendant la session QA.
-> - Branche active : fix/visual-home-mobile-qa-2026-12-11, PR brouillon #188 vers main, toujours non fusionnée.
-> - CI du commit 43eb8057854a9260409d37502bfab7521a88b801 : tests, guards, lint, TypeScript et build statique réussis ; déploiement ignoré. Les nouveaux commits de correction VIP/test doivent encore recevoir leur propre CI.
-> - Correction responsive : grille CTA limitée à ≤640 px, bande confiance explicitement en grille, desktop en flex. Correctif supplémentaire : le badge VIP décoratif redondant est masqué sur mobile et l'espacement/padding du CTA VIP est réduit pour éviter la coupe du libellé.
-> - Audit navigateur post-hydratation : mesures obtenues en navigateur réel sur la production, puis simulation sans écriture de la CSS exacte de la PR #188. FR contrôlé à 320, 360, 375, 390, 430, 520, 768, 1024 et 1440 px ; EN contrôlé aux mêmes largeurs. Aucun débordement horizontal du document. Les CTA mobile passent en grille 2 rangées, les 3 cellules de confiance en grille, le desktop conserve flex. Après correction VIP, aucun overflow interne du CTA VIP de 320 à 520 px et hauteur tactile ≥44 px.
-> - Politique de routes confirmée dans main : locale-route-policy.ts n'autorise l'arabe que sur les cinq pages promotionnelles listées dans arabic-promo-routes.ts ; /ar et /ar/ai-correct-score-predictions sont donc volontairement non générées (404 attendu). Les pages arabes publiées testées répondent 200 avec lang=ar et dir=rtl. Étendre l'arabe à l'accueil ou à Score exact nécessitera une tâche séparée couvrant politique de routes, traductions et SEO ; aucun changement de ce type dans cette PR responsive.
-> - Carte Signal : compaction mobile ajoutée dans la branche. Simulation navigateur de la CSS exacte : 351 px à 360–520 px et 358 px à 320 px, contre environ 401 px à 390 px avant, sans débordement horizontal ; les quatre logos partenaires tiennent sur une seule rangée. L'empilement vertical des noms d'équipes est conservé pour éviter la troncature. À confirmer sur un build complet de la branche.
+> - Production / main : base de la PR #193 `598017a4521ddec1b744130f43c665d6f1c2dd87` ; aucune modification de `main` ou de la production dans cette session.
+> - Branche active : `fix/decouple-vip-candidates-from-public-refresh-2026-12-11` ; PR #193 ouverte en brouillon, non fusionnée. Dernier commit après revue et tests renforcés : `043af33693000f70d143f5d8aa8d56925bea1315`.
+> - CI : le commit de code antérieur `3dc6871523d4f5312306047957b126b4c69b465a` a une CI complète verte (#48883418688). Une correction supplémentaire de concurrence au niveau des jobs et ses tests sont maintenant poussés ; la nouvelle CI doit être confirmée avant toute conclusion.
+> - Revue workflow : le job public `deploy` n'a aucune dépendance envers le job VIP. La concurrence a été déplacée au niveau des jobs : `deploy` et `deploy-routing-config-only` partagent le verrou FTP ; `vip-candidates-only` a son propre verrou. Le traitement VIP ne conserve donc plus le verrou de publication publique après la fin du job FTP.
+> - Scénarios contrôlés statiquement : planification publique toutes les 3 h ; fenêtres VIP-only à 23:30, 06:30 et 15:30 UTC ; push `[code-only]` ; dispatch manuel `full`, `code` et `vip`. Détails et limites en section 41.
+> - Aucun refresh manuel, aucune génération de données publiques, aucun transfert FTP, aucun merge ni déploiement. Les données et le Worker restent intacts.
+> - L'audit visuel live n'a pas été exécuté dans cette tranche ; aucune capture ou mesure visuelle nouvelle n'est revendiquée.
 > - Verrous permanents : préserver les cinq pages SEO protégées, les URL/métadonnées/contenus stratégiques, les données, les historiques et les pipelines ; FR/EN/AR et RTL ; aucune donnée/prédiction inventée. Aucun merge ni déploiement sans autorisation explicite.
 >
-> **Référence technique active** : poursuivre exclusivement sur fix/visual-home-mobile-qa-2026-12-11. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
+> **Référence technique active** : poursuivre exclusivement sur `fix/decouple-vip-candidates-from-public-refresh-2026-12-11`. Les sections historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
 
 ---
 
@@ -1692,3 +1692,27 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Vérifications post-build visibles dans les logs : 181 pages HTML analysées ; titles 181/181 ; 180 pages avec JSON-LD, 453 blocs vérifiés, 0 invalide ; 1 652 images, 0 alt manquant ; contrôles BTTS FR/EN, liens promo arabes et liens internes de matchs réussis.
 - PR #193 toujours ouverte en brouillon, non fusionnée. Aucun déploiement de production, aucune modification de `main`, aucun changement des données.
 - Prochaine étape : revue fonctionnelle du diff et des conditions du workflow avant toute demande d'autorisation de fusion. Ne pas fusionner ni déployer sans feu vert explicite.
+
+## 41. Revue complète des déclencheurs, dépendances et verrous du workflow — 11 décembre 2026
+
+### Scénarios contrôlés sur `.github/workflows/deploy.yml`
+
+| Scénario | Job public `deploy` | Job privé `vip-candidates-only` | Conclusion |
+|---|---|---|---|
+| Schedule public `0 */3 * * *` | Exécuté : ESPN, validation Gemini, finalisation, historique, build et FTP | Démarre après la fin du job public via `needs: deploy` ; la condition `always()` + schedule l'autorise même si le job public échoue | Le VIP ne peut plus interrompre le job public déjà en cours ; il peut poursuivre indépendamment ensuite |
+| Fenêtres VIP-only `30 23`, `30 6`, `30 15` UTC | Ignoré explicitement par la condition du job | Exécuté grâce à `always()` et à l'événement schedule, même si `deploy` est ignoré | Pas de build ni de transfert FTP sur ces fenêtres |
+| Push `[code-only]` | Build et transfert code-only ; étapes de refresh public ignorées | Condition push exclut `[code-only]` | Pas de génération VIP ni de refresh public |
+| Push normal sur main | Déploiement public complet | Exécuté seulement si `needs.deploy.result == success` ; les marqueurs `[public-gemini-only]` et `[skip ci]` l'excluent | Un échec public ne déclenche pas le job VIP pour ce push |
+| Dispatch manuel `full` | Refresh public complet et FTP | Exécuté seulement après succès de `deploy` | Dépendance volontaire |
+| Dispatch manuel `code` | Build et FTP sans refresh | Non exécuté | Mode code-only respecté |
+| Dispatch manuel `vip` | Ignoré explicitement | Exécuté uniquement par le propriétaire ; `always()` permet de passer le job public ignoré | VIP seul, sans publication publique |
+
+### Défaut découvert et correction apportée
+
+- Le premier découplage avait déplacé le travail VIP dans un job distinct, mais la clé `concurrency` était encore au niveau workflow. Pour un schedule public, le verrou `deploy-main` restait donc détenu jusqu'à la fin du job VIP, même après la fin du FTP. Le job VIP pouvait ainsi retarder le prochain run public.
+- Correction sur la branche : suppression du verrou global ; verrou de job `deploy-${{ github.ref }}` partagé par `deploy` et `deploy-routing-config-only` pour protéger les opérations FTP concurrentes ; verrou indépendant `vip-candidates-only` pour la génération privée.
+- Le comportement de récupération de file bloquée (`[code-only]` + `[recover-stuck-queue]`, propriétaire uniquement) est conservé sur les deux jobs qui partagent le verrou FTP.
+- Tests renforcés dans `tests/deployment-security.test.ts` et `tests/workflow-public-vip-decoupling.test.ts` : absence de concurrence globale, verrou FTP commun, verrou VIP distinct, maintien de `needs: deploy` et de `always()`.
+- Commits de correction : workflow `703b5717b9e6f0f89090a426b62176572daa23c9`, tests de sécurité `2e35bdbccb4f1495a39cfdaf2f45001043342e84`, tests de découplage `30265744842cc2dfdd2db856700dae865ff2b2fe`, ajustement d'extraction des sections de job `043af33693000f70d143f5d8aa8d56925bea1315`.
+- Validation restante : CI de ce dernier état à attendre. Aucun déclenchement manuel de workflow planifié, aucune simulation avec secrets, aucun transfert FTP et aucune validation runtime de production dans cette revue statique.
+- Aucun merge ni déploiement sans autorisation explicite.
