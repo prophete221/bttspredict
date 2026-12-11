@@ -106,9 +106,10 @@ function isCodeOnlyRenderedPage(rel) {
   )
 }
 
-function isCodeOnlyDataPath(rel) {
+function isCodeOnlyDataPath(rel, historyJsonOnly = false) {
   const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
-  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel)) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
+  const isAllowedHomeShell = rel === 'index.html' && !historyJsonOnly
+  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel) && !isAllowedHomeShell) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
 }
 
 function walk(dir, base = dir, acc = []) {
@@ -351,7 +352,7 @@ function cmdPrepare() {
   }
 
   const codeOnlyExcludedPaths = codeOnly
-    ? [...new Set(changed.filter((rel) => isCodeOnlyDataPath(rel) && !(historyJsonOnly && HISTORY_JSON_ONLY_FILES.has(rel))))].sort()
+    ? [...new Set(changed.filter((rel) => isCodeOnlyDataPath(rel, historyJsonOnly) && !(historyJsonOnly && HISTORY_JSON_ONLY_FILES.has(rel))))].sort()
     : []
   const codeOnlyExcludedSet = new Set(codeOnlyExcludedPaths)
   const transferPaths = changed.filter((rel) => !codeOnlyExcludedSet.has(rel))
