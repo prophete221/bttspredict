@@ -62,3 +62,17 @@ Réutiliser uniquement les principes visuels observables de LiveScoresWebApp. BT
 - ChatGPT examine les preuves et rend une recommandation explicite **VALIDER** ou **REJETER / DEMANDER DES CORRECTIONS**. Tout manque ou échec bloque la livraison.
 - Une recommandation favorable ne constitue pas une autorisation de fusion ou de déploiement : le propriétaire doit donner une autorisation explicite pour la fusion dans `main`, puis une autorisation distincte pour le déploiement.
 - Sans ces autorisations, la PR reste non fusionnée et aucun déploiement n'est lancé.
+
+
+## Preuves visuelles obligatoires pour 100 % des pages
+
+Après la refonte, GLM doit remettre des captures réelles après hydratation pour **chaque page et chaque variante linguistique existante** de BTTSPredict, pas seulement les pages d'exemple.
+
+- Inventaire exhaustif des routes et langues avant/après.
+- Au minimum une capture pleine page mobile et une desktop par page/variante ; tablette et viewports supplémentaires pour les mises en page spécifiques.
+- Captures rapprochées des composants importants propres à chaque page.
+- Arabe en RTL ; toutes les captures doivent provenir du Preview correspondant au SHA soumis.
+- Manifeste indexé par route, langue, viewport et état, avec date, environnement et SHA.
+- Comparaison avant/après lorsque possible et liste explicite des pages/captures manquantes.
+
+**Blocage absolu :** une page ou variante sans preuve après refonte suffit à rendre le rapport incomplet. Rejet ou demande de correction ; aucun merge ni déploiement.
