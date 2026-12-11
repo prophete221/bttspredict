@@ -1666,3 +1666,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 4. Traiter séparément l'e-mail sur le parcours découverte en ajoutant un vrai support Worker de bout en bout, si validé.
 5. Définir une source et une politique de publication dédiées pour l'historique VIP avant toute modification du composant d'affichage.
 6. Aucun merge ni déploiement sans autorisation explicite ; aucun refresh de données manuel dans cette tranche.
+
+
+### Correctif du premier échec CI — 11 décembre 2026
+- Run initial #48881307489 : échec dans `pull-request-checks`, étape `Run tests`. Résultat : 142 fichiers de tests réussis, 1 en échec ; 1 006 tests réussis, 3 échoués.
+- Les trois échecs venaient d'assertions obsolètes dans `tests/deployment-security.test.ts` : compteur de conditions du job public (18 au lieu de 15 après déplacement des tâches VIP), recherche des étapes VIP privées dans le job public, et compteur d'URL Worker (3 au lieu de 2 après suppression de la référence publique privée).
+- Corrections apportées uniquement aux tests de sécurité : assertions adaptées à la séparation réelle des jobs, contrôle de l'absence des étapes privées dans `deploy`, contrôle de leur présence dans `vip-candidates-only`, et compteur d'URL mis à jour. Aucun changement du workflow dans cette correction, aucun changement de données ou de Worker.
+- Commit de correction : `ddfdc495292b9c7e3b75a869dbab8e1e0abc4980`.
+- Nouveau run CI #48882272830 sur le commit corrigé : démarré, job `pull-request-checks` en cours d'installation des dépendances au dernier contrôle ; les jobs de déploiement, routage et VIP sont ignorés comme attendu sur une PR. Résultat final CI non encore disponible.
