@@ -1,16 +1,16 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-> **ÉTAT ACTUEL — AUDIT PRODUCTION DU 11 DÉCEMBRE 2026, 08:13 UTC**
+> **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026**
 >
-> - Production / `main` : `3571e2d43c067e542f65ac167d7a80dfd65b0fea`.
-> - PR #181 (refonte globale), PR #184 (pages Score exact IA FR/EN) et PR #185 (correctif de transfert code-only des shells HTML/RSC Score exact) sont fusionnées.
-> - Déploiement code-only du correctif #185 : workflow `48737875162`, terminé avec succès à 07:47 UTC. Tests de régression, lint, TypeScript, build, préparation FTP, transfert FTP et vérification live réussis. Rafraîchissement des données et purge d'archives ignorés.
-> - Branche de travail de la présente tranche : `fix/visual-home-score-cards-2026-12-11`, créée depuis le SHA de production ci-dessus.
-> - **Aucun fichier applicatif, aucune donnée, aucune page SEO et aucune configuration de production n'ont été modifiés pendant cet audit.** Seule cette feuille de route est mise à jour sur la branche dédiée. Aucun merge ni déploiement pour la tranche visuelle.
-> - Priorité immédiate : uniformiser les cartes Score exact IA FR/EN, compacter le bloc d'actions du hero mobile et réduire/reconcevoir le visuel central de la carte « Signal en vedette ».
-> - Verrous permanents : conserver les URL, titres, H1, meta descriptions, canonicals, hreflang, données et liens stratégiques des pages SEO protégées ; conserver les pipelines et historiques ; aucune donnée/prédiction inventée ; FR/EN/AR et RTL ; tests et audit visuel avant toute livraison.
+> - Production / `main` : `e2be4988c9287a04314aa9714d342c1776663aac` (PR #186 fusionnée).
+> - PR #181 (refonte globale), PR #184 (pages Score exact IA FR/EN), PR #185 (transfert code-only des shells HTML/RSC Score exact) et PR #186 (première tranche visuelle Score exact / hero) sont fusionnées.
+> - Workflow PR #186 : `48746656813`, terminé avec succès ; tests, lint, TypeScript et build statique réussis. Le job `deploy` est **skipped** : aucune publication de cette tranche.
+> - Branche active de correction QA : `fix/visual-home-mobile-qa-2026-12-11`, créée depuis `e2be4988c9287a04314aa9714d342c1776663aac`.
+> - Correction CSS en cours : les règles de grille compacte des CTA et de la bande Marchés/Méthode/Fuseau sont désormais limitées au mobile (≤640 px) ; la bande de confiance reçoit explicitement `display:grid`. Le layout desktop conserve son comportement flex initial.
+> - Audit navigateur post-hydratation : **non validé**. Le scrape public confirme le HTML et les métadonnées, mais le runner navigateur disponible ne possède pas Playwright ; aucune mesure DOM ni capture après hydratation n'est donc déclarée comme obtenue.
+> - Verrous permanents : préserver les cinq pages SEO protégées, les URL/métadonnées/contenus stratégiques, les données, les historiques et les pipelines ; FR/EN/AR et RTL ; aucune donnée/prédiction inventée. Aucun merge ni déploiement sans autorisation explicite.
 >
-> **Référence technique active** : le travail part exclusivement de `main` au SHA ci-dessus, sur la branche dédiée. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
+> **Référence technique active** : poursuivre exclusivement sur `fix/visual-home-mobile-qa-2026-12-11`. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
 
 ---
 
@@ -1488,3 +1488,27 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Commit correctif : `7fcb59b328ba1b9018936e085483469f910c6a42`.
 - Nouvelle exécution PR : workflow `48746656813`, observé en cours d'exécution. Aucun résultat final n'est encore confirmé.
 - Le déploiement reste sauté par le workflow PR ; aucune publication ni modification de production.
+
+
+## 34. Session du 11 décembre 2026 — Correction de portée CSS du hero et reprise QA
+
+### Vérifications réelles
+- PR #186 est fusionnée sur `main` au commit `e2be4988c9287a04314aa9714d342c1776663aac`.
+- Workflow PR #186 `48746656813` : job de contrôles terminé avec succès ; tests, lint, TypeScript et build statique verts. Le job `deploy` est ignoré. Cela ne constitue pas une validation visuelle ni une publication.
+- Lecture directe du CSS fusionné : les règles ajoutées sous le commentaire « HERO MOBILE » appliquaient `display:grid` aux CTA sans media query, donc aussi au desktop, alors que les règles desktop existantes définissent les CTA en flex. De plus, `grid-template-columns` était appliqué à `.hp-hero__trust` sans changer son `display:flex`, donc la grille de trois cellules n'était pas réellement activée.
+- Le HTML public de l'accueil répond en HTTP 200 et conserve les métadonnées SEO observées. Le scrape statique ne prouve pas le rendu après hydratation.
+- Tentative de mesure navigateur : le runner Firecrawl ne dispose pas du module Playwright, en Node comme en Python. Aucune capture post-hydratation ni mesure DOM n'est déclarée comme réalisée.
+
+### Correction appliquée sur branche dédiée
+- Branche : `fix/visual-home-mobile-qa-2026-12-11`, créée depuis le nouveau `main` (`e2be4988...`).
+- Fichier : `src/app/art-2026.css`.
+- Commit : `252017b3718f3d3a3332f97a1ee85a5280848398`.
+- Les CTA compacts et la bande de confiance en grille sont maintenant limités à `max-width:640px`. `display:grid` est explicite pour la bande de confiance. Le desktop conserve le layout flex initial. Les styles du Signal Core et les animations reduced-motion sont conservés.
+- Aucun texte, lien, URL, metadata, donnée, historique, pipeline ou fichier de configuration de déploiement n'a été modifié.
+
+### Suite obligatoire
+1. Ouvrir une PR brouillon pour déclencher la CI sur le commit CSS et vérifier que le déploiement reste ignoré.
+2. Exécuter les tests complets, lint, TypeScript et build ; corriger tout échec.
+3. Obtenir un vrai navigateur avec Playwright ou équivalent et réaliser les captures/mesures après hydratation sur les viewports du §32, accueil FR/EN/AR et Score exact FR/EN/AR.
+4. Vérifier les hauteurs des cartes, le rendu des noms longs, le RTL, l'absence de débordement, la taille tactile des CTA, la hiérarchie desktop et mobile, le Signal Core et reduced-motion.
+5. Mettre à jour cette feuille après les résultats. Aucun merge ni déploiement sans autorisation explicite.
