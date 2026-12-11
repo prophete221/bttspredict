@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - refonte/promo-direction-artistique-2026-12-10
+      - refactor/unified-visual-system-2026-12-11
     paths:
       - .github/workflows/visual-preview.yml
       - scripts/**
