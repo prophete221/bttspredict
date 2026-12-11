@@ -126,7 +126,11 @@ describe('frontière publique des données VIP', () => {
     const serialized = publicPredictionPayload({ free: [row] }, { retireLegacyAiNumbers: true }).free[0]
     expect(serialized.ai_analysis).toBe('Analyse française validée par Gemini.')
     expect(serialized.ai_analysis_en).toBe('Gemini validated English analysis.')
-    expect(serialized.ai_extended_markets).toEqual(row.ai_extended_markets)
+    expect(serialized.ai_extended_markets).toMatchObject({
+      corners: row.ai_extended_markets.corners,
+      exact_score: { score: '2-1', probability: 0.52, reason: 'Recent observed goals', sample_size: 5 },
+    })
+    expect(serialized.ai_extended_markets.exact_score).not.toHaveProperty('confidence')
     expect(serialized.ai_extended_markets.exact_score).toMatchObject({ score: '2-1', probability: 0.52, sample_size: 5 })
     expect(serialized.ai_prompt_version).toBe('gemini-market-expansion-v2')
     expect(serialized.predictions[0].ai_analysis).toBe('Nested Gemini analysis.')
