@@ -1635,3 +1635,15 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le mode `history-json-only` continue d'exclure `index.html` et n'autorise que `win-history.json` et `history-exclusions.json`.
 - Branche de correction : `fix/code-only-home-shell-2026-12-11`, basée sur le dernier commit de production. Tests de diff et d'allowlist mis à jour pour prouver l'inclusion du shell racine et le maintien des exclusions.
 - Aucun nouveau déploiement avant CI verte. La production n'est pas encore conforme au nouveau hero.
+
+
+## 40. Cartes Score Exact — uniformisation stricte (11 décembre 2026)
+
+- Demande : les cartes des pages Score Exact avaient des hauteurs variables, certaines visiblement plus petites ou plus grandes.
+- Branche dédiée : `fix/score-exact-uniform-card-size-2026-12-11`, basée sur le `main` courant `598017a4521ddec1b744130f43c665d6f1c2dd87`.
+- Cause CSS identifiée : `grid-auto-rows:minmax(320px,1fr)` et une dernière rangée de carte extensible laissaient les lignes grandir selon leur contenu intrinsèque.
+- Correction : lignes de grille strictement fixées à 320px ; chaque carte utilise `height`, `min-height` et `max-height` de 320px avec une grille interne bornée. Les noms de ligue/équipes restent limités à deux lignes ; les métriques et le pied de carte gardent leurs emplacements.
+- Tests mis à jour pour vérifier la hauteur fixe et les rangées internes bornées.
+- Fichiers applicatifs/test modifiés : `src/app/art-2026.css`, `tests/correct-score-card-layout.test.ts`.
+- Validation restante : CI complète et contrôle visuel réel mobile/tablette/desktop sur les pages Score Exact, notamment contenu court/long et FR/EN/AR. Aucun merge ni déploiement avant résultats verts et contrôle visuel.
+- Capture récente des Sources du projet : non accessible via la recherche de fichiers disponible dans cette session ; aucun constat visuel ne lui est attribué. La correction ci-dessus est fondée sur le code CSS réel et le défaut de dimensions variable décrit par l'utilisateur.
