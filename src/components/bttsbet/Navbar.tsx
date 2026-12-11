@@ -125,6 +125,7 @@ function NavigationContent() {
         { id: 'home', label: { fr: 'Accueil', en: 'Home', ar: 'الرئيسية' }, href: paths.home, icon: 'home' },
         { id: 'matches', label: { fr: 'Matchs', en: 'Matches', ar: 'المباريات' }, href: `${paths.home}#matchs`, icon: 'btts' },
         { id: 'predictions', label: { fr: 'Pronostics', en: 'Predictions', ar: 'التوقعات' }, href: paths.btts, icon: 'over' },
+        { id: 'score', label: { fr: 'Score exact IA', en: 'AI Correct Score', ar: 'توقعات النتيجة الدقيقة' }, href: paths.score, icon: 'score' },
         { id: 'results', label: { fr: 'Résultats', en: 'Results', ar: 'النتائج' }, href: paths.results, icon: 'trophy' },
         { id: 'vip', label: { fr: 'VIP', en: 'VIP', ar: 'VIP' }, href: paths.vip, icon: 'vip' },
       ],
@@ -144,7 +145,7 @@ function NavigationContent() {
     ? groups.map(group => ({ ...group, links: group.links.filter(link => link.id !== 'vip') }))
     : groups, [groups, lang])
   const flatLinks = visibleGroups.flatMap(group => group.links)
-  const desktopLinks = flatLinks.filter(link => ['home', 'matches', 'predictions', 'results', 'history', 'method'].includes(link.id))
+  const desktopLinks = flatLinks.filter(link => ['home', 'matches', 'predictions', 'score', 'results', 'history', 'method'].includes(link.id))
   const activePage = flatLinks.find(link => isActive(link.href))
   const pageTitle = activePage?.label[lang] ?? (lang === 'ar' ? 'الرئيسية' : lang === 'en' ? 'Home' : 'Accueil')
 
