@@ -49,8 +49,8 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
       typeof row.matchCountHome !== 'number' || !Number.isInteger(row.matchCountHome) || row.matchCountHome < 4 ||
       typeof row.matchCountAway !== 'number' || !Number.isInteger(row.matchCountAway) || row.matchCountAway < 4 ||
       typeof row.home !== 'string' || !row.home || typeof row.away !== 'string' || !row.away || typeof row.league !== 'string' || !row.league ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(row.date || '') ||
-      !/^\d{2}:\d{2}$/.test(row.time || '')
+      typeof row.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+      typeof row.time !== 'string' || !/^\d{2}:\d{2}$/.test(row.time)
     ) continue
 
     if (typeof row.date !== 'string' || typeof row.time !== 'string') continue
