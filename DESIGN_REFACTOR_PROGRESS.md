@@ -1635,3 +1635,33 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le mode `history-json-only` continue d'exclure `index.html` et n'autorise que `win-history.json` et `history-exclusions.json`.
 - Branche de correction : `fix/code-only-home-shell-2026-12-11`, basée sur le dernier commit de production. Tests de diff et d'allowlist mis à jour pour prouver l'inclusion du shell racine et le maintien des exclusions.
 - Aucun nouveau déploiement avant CI verte. La production n'est pas encore conforme au nouveau hero.
+
+
+## 40. Session du 11 décembre 2026 — Découplage du pipeline VIP privé et de la publication publique
+
+### État de départ vérifié sur GitHub
+- La PR #188 a depuis été fusionnée par le propriétaire : merge commit `4679e31f6723de846d8ce392c45a44251be397de`. Le `main` courant au début de cette session était `598017a4521ddec1b744130f43c665d6f1c2dd87`. Le déploiement du commit `598017a` (run `48854208182`) est terminé avec succès en mode code-only ; les étapes ESPN/Gemini, mise à jour de l'historique et génération VIP ont été ignorées. Ce n'est donc pas une actualisation des données.
+- Le fichier `public/predictions.json` sur la branche de référence porte `lastUpdated = 2026-12-11T02:12:58.187Z`. Au contrôle de 21:36 UTC, cet horodatage avait environ 19 h 24 min.
+- Le run planifié `48851392796` du 11/12 à 18:48 UTC a bien terminé les étapes publiques ESPN, validation, enrichissement Gemini et garde anti-flux vide. Il a ensuite été annulé pendant `Analyze private VIP candidate variants`. Par conséquence, `Finalize enriched immutable publication`, vérification des résultats, mise à jour de `win-history.json`, build, commit des données et transfert FTP ont tous été ignorés. La génération privée VIP bloquait donc la publication publique alors que le flux public avait déjà été rafraîchi avec succès.
+- Le run planifié précédent à 12:14 UTC (`48780550642`) était également annulé ; le run public complet à 02:08 UTC (`48695750034`) avait terminé avec succès. Le run de 07:43 UTC était un run VIP-only, pas un refresh public.
+- Aucun refresh manuel, aucune nouvelle génération de pronostics, aucun transfert FTP et aucune modification des fichiers de données n'ont été déclenchés pendant cette session.
+
+### VIP — constats source
+- Le parcours découverte 72 h (`VipJourneyModal.tsx` et `workers/vip-api/src/index.js`) accepte uniquement Telegram et WhatsApp. Le checkout crypto Gold/Diamond+ accepte Telegram, WhatsApp et e-mail ; la migration `0012_vip_crypto_email_delivery.sql` concerne uniquement les commandes crypto. L'e-mail n'est donc pas disponible pour le parcours découverte, contrairement au checkout payant. Aucun ajout front-end seul ne serait sûr sans prise en charge serveur, stockage, notification et livraison.
+- Le composant `VipWinHistory.tsx` lit `/win-history.json` et `selectWonMainHistoryEntries` ; il affiche des victoires de l'historique principal public. Le test `vip-win-history.test.ts` documente explicitement ce comportement comme un « VIP teaser from principal history » et ne requiert aucun marqueur VIP. Aucun endpoint public d'historique VIP dédié n'a été identifié dans le Worker. Ne pas présenter ces lignes comme des résultats VIP privés vérifiés et ne pas exposer directement les snapshots/candidats privés. Une vraie histoire VIP nécessite une décision et un endpoint public explicitement filtré/sécurisé, avec résultats vérifiés.
+- La vérification visuelle live n'a pas pu être menée dans cette session : les crédits Firecrawl du compte connecté étaient épuisés. Aucune capture ou mesure DOM nouvelle n'est revendiquée.
+
+### Correctif préparé sur branche dédiée
+- Branche : `fix/decouple-vip-candidates-from-public-refresh-2026-12-11`, créée depuis le `main` `598017a4521ddec1b744130f43c665d6f1c2dd87`.
+- `.github/workflows/deploy.yml` : suppression des étapes de génération/synchronisation VIP privées du job public `deploy`. Le job séparé `vip-candidates-only` est maintenant autorisé à s'exécuter pour chaque événement planifié, après le job public (ou seul aux fenêtres VIP-only). Une annulation ou un échec de génération VIP ne doit donc plus interrompre la finalisation, la publication de l'historique ou le déploiement public.
+- Test ajouté : `tests/workflow-public-vip-decoupling.test.ts`, qui vérifie que les tâches privées sont absentes du job public et que le job VIP séparé reste planifié.
+- Commits de branche : workflow `77278c908aa4e56441b86cf8bb005d6a19a5a64a` ; test `8590a945302a367516560b875904ed47b43cdc9f`.
+- État : CI du nouveau head à exécuter et à examiner ; PR non créée ; aucun merge, aucun déploiement, aucun changement de `main` ou de production.
+
+### Suite obligatoire
+1. Vérifier le diff complet du workflow et les conditions GitHub Actions pour les quatre cas : planification publique 3 h, fenêtres VIP-only, push code-only et dispatch manuel full/vip.
+2. Exécuter tests, guards Python, lint, TypeScript et build sur la branche ; corriger les échecs sans toucher aux données.
+3. Vérifier le run planifié après fusion seulement lorsque le propriétaire autorisera la livraison ; confirmer que la publication publique aboutit même si le job VIP privé échoue ou est annulé.
+4. Traiter séparément l'e-mail sur le parcours découverte en ajoutant un vrai support Worker de bout en bout, si validé.
+5. Définir une source et une politique de publication dédiées pour l'historique VIP avant toute modification du composant d'affichage.
+6. Aucun merge ni déploiement sans autorisation explicite ; aucun refresh de données manuel dans cette tranche.
