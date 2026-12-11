@@ -1797,3 +1797,131 @@ html, body {
   .pcv2__odds-strip { margin-inline: 10px; }
   .pcv2__vip-slot { margin-inline: 10px; }
 }
+
+
+/* ────────────────────────────────────────────────────────────────────────────
+   19. NAVIGATION + DASHBOARDS — shared Glacier Data surfaces
+   Scope: presentation only. All hrefs, labels, states and interactions remain
+   owned by the existing components.
+   ──────────────────────────────────────────────────────────────────────────── */
+.fi-navigation {
+  color: var(--at-text-1);
+}
+.fi-sidebar,
+.fi-topbar,
+.fi-nav-drawer {
+  color: var(--at-text-1);
+  background: var(--at-surface-1);
+  border-color: var(--at-line);
+}
+.fi-sidebar {
+  box-shadow: 1px 0 0 var(--at-line), 12px 0 36px rgba(0,0,0,.16);
+}
+.fi-topbar {
+  border-bottom: 1px solid var(--at-line);
+  box-shadow: 0 8px 28px rgba(0,0,0,.14);
+}
+.fi-nav-group__label {
+  color: var(--at-text-3);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+.fi-nav-link {
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--at-text-2);
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.fi-nav-link:hover {
+  color: var(--at-text-1);
+  background: var(--at-surface-2);
+  border-color: var(--at-line);
+}
+.fi-nav-link[aria-current="page"] {
+  color: var(--at-accent-bright);
+  background: var(--at-accent-soft);
+  border-color: var(--at-accent-line);
+  box-shadow: inset 2px 0 0 var(--at-accent);
+}
+[dir="rtl"] .fi-nav-link[aria-current="page"] {
+  box-shadow: inset -2px 0 0 var(--at-accent);
+}
+.fi-nav-icon,
+.fi-nav-partner__logo {
+  color: inherit;
+}
+.fi-nav-backdrop {
+  background: rgba(0,0,0,.68);
+  backdrop-filter: blur(4px);
+}
+.fi-icon-button {
+  color: var(--at-text-2);
+  border-color: var(--at-line);
+  background: var(--at-surface-2);
+}
+.fi-icon-button:hover {
+  color: var(--at-text-1);
+  border-color: var(--at-line-strong);
+  background: var(--at-surface-3);
+}
+.fi-topbar__vip {
+  border-color: var(--at-lav-line);
+  background: var(--at-lav-soft);
+  color: var(--at-lav-bright);
+}
+.fi-topbar__promo {
+  border-color: var(--at-accent-line);
+  background: var(--at-accent-soft);
+  color: var(--at-accent-bright);
+}
+.fi-sidebar__foot,
+.fi-nav-drawer__foot {
+  border-color: var(--at-line);
+  color: var(--at-text-3);
+}
+.fi-today-dashboard .btx-hero,
+.fi-today-dashboard .btx-partner-rail,
+.fi-today-dashboard .btx-filters,
+.fi-today-dashboard .btx-empty,
+.fi-today-dashboard .btx-skel {
+  border-color: var(--at-line);
+  background-color: var(--at-surface-1);
+  box-shadow: var(--at-shadow-1);
+}
+.fi-today-dashboard .btx-title,
+.fi-today-dashboard .btx-section-title,
+.fi-today-dashboard .btx-empty__title {
+  color: var(--at-text-1);
+}
+.fi-today-dashboard .btx-sub,
+.fi-today-dashboard .btx-period-note,
+.fi-today-dashboard .btx-empty__sub,
+.fi-today-dashboard .btx-disclaimer {
+  color: var(--at-text-2);
+}
+.fi-today-dashboard .btx-filter {
+  min-height: 42px;
+  border-color: var(--at-line);
+  background: var(--at-surface-2);
+  color: var(--at-text-2);
+}
+.fi-today-dashboard .btx-filter.is-active {
+  border-color: var(--at-accent-line);
+  background: var(--at-accent-soft);
+  color: var(--at-accent-bright);
+}
+.fi-today-dashboard .btx-stat {
+  border-color: var(--at-line);
+  background: var(--at-inset);
+  color: var(--at-text-1);
+}
+@media (max-width: 760px) {
+  .fi-nav-link { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fi-nav-link { transition: none; }
+}
