@@ -1766,3 +1766,56 @@ Une étape ne peut être marquée TERMINÉE que si toutes les conditions applica
 - Statut global : **EN COURS / BLOQUÉ PAR OUTILLAGE**. Aucun rapport final, aucune correction déclarée terminée, aucune validation de design et aucune étape de refonte suivante ne sont autorisés à ce stade.
 - Pour lever les blocages : siège Figma avec droits d'édition, quota MagicPath rétabli, accès effectif au navigateur Product Design/Work, et capacité d'exécuter le workflow Playwright ainsi que axe-core et Stylelint dans un environnement de dépôt.
 - Continuer ensuite l'inventaire exhaustif et les captures Playwright sur toutes les routes/gabarits et viewports définis en section 40. Ne pas réutiliser les captures exploratoires comme preuve finale.
+
+
+## 42. Remplacement opérationnel des outils bloquants — plan de travail sans dépendance aux quotas (11 décembre 2026)
+
+### Décision
+
+Les outils Figma, MagicPath et Product Design ne sont plus des prérequis de la campagne. Leur accès actuel dépend d'un siège en lecture seule, d'un quota épuisé ou d'un navigateur Work indisponible. Il est inutile de suspendre toute la refonte en attendant ces accès. Ils sont remplacés par des moyens déjà accessibles et vérifiables. Les anciennes exigences de la section 40 sont remplacées pour les prochaines campagnes par la présente section ; la section 40 reste conservée comme historique de la règle initiale.
+
+### Nouvelle chaîne d'outils
+
+| Besoin | Outil retenu | Usage réel et limite |
+|---|---|---|
+| Inspection visuelle de la production | **Firecrawl Browser / Interact** | Navigateur distant déjà connecté et opérationnel : ouvrir les routes réelles, redimensionner le viewport, parcourir les pages, examiner le DOM, capturer les écrans et ouvrir les captures dans la conversation. Lecture seule ; pas de preuve Playwright. |
+| Inspection visuelle du build et régression | **GitHub Actions + Playwright** | Réutiliser le workflow existant `.github/workflows/visual-preview.yml`, qui installe Chromium/Playwright, construit le site, capture les pages générées et archive les captures. Le workflow actuel est limité à une branche précise et au déclenchement manuel ; avant de le considérer opérationnel pour une nouvelle branche, adapter son déclencheur à la branche d'audit et vérifier un vrai run. Aucun run n'est déclaré tant que GitHub ne retourne pas un identifiant et un résultat de workflow. |
+| Direction artistique, tokens et composants | **Canva connecté** | Créer un document de référence éditable : palette, typographie, espacements, rayons, composants, variantes mobiles/tablettes/desktop, cartes de match, VIP, promotions et règles RTL. Ce document remplace le duo Figma/MagicPath pour la référence visuelle. Canva est un support de design, pas un prototype web interactif ni une source de code. |
+| Prototype web testable | **Prototype HTML/CSS isolé dans une branche Git dédiée** | Construire les vues représentatives dans un répertoire de laboratoire non publié, à partir du design validé. Capturer et tester le prototype avec le workflow Playwright. Aucun fichier de laboratoire ne doit entrer dans le build de production ni modifier les pages publiques. |
+| Audit UX spécialisé | **Grille d'audit UX documentée et revue humaine par capture** | Remplace le plugin Product Design indisponible. Évaluer tâche par tâche : compréhension, hiérarchie, navigation, densité, retours d'état, formulaires, conversion, erreurs, mobile, RTL et accessibilité. Chaque constat renvoie à une route, un viewport, une capture et un élément précis. Ne pas présenter cette grille comme un audit exécuté par le plugin Product Design. |
+| Accessibilité automatisée | **axe-core installé à la volée dans le workflow GitHub Actions** | Ajouter une étape au workflow Playwright pour injecter axe-core dans les pages construites et exporter un JSON par route/viewport. Dépendance temporaire dans l'environnement CI, sans ajout obligatoire au runtime du site. Vérifier un vrai résultat de workflow avant de déclarer le contrôle exécuté. |
+| Qualité CSS | **Stylelint installé à la volée dans GitHub Actions** | Installer Stylelint et une configuration explicite dans le job CI, cibler toutes les feuilles CSS/SCSS du dépôt, produire un rapport JSON, corriger les problèmes pertinents puis relancer. Ne pas confondre ESLint avec Stylelint. Si le lint standard est incompatible avec des directives Tailwind ou le CSS historique, configurer des règles adaptées et documenter les exclusions au lieu de masquer les fichiers. |
+| Source, historique, tests et preuves | **GitHub** | Source de vérité pour branches, commits, PR, CI, rapports, captures et feuille de route. Utiliser le workflow existant ou ajouter un workflow dédié à la branche d'audit. Aucun merge ou déploiement sans autorisation explicite. |
+
+### Plan d'exécution par phases
+
+1. **Assainir la chaîne et figer le périmètre.** Lire cette feuille, vérifier le SHA de base, la branche, les PR ouvertes, les workflows et l'inventaire des routes depuis le dépôt. Comparer les routes du dépôt aux routes publiées. Ne toucher à aucun fichier applicatif.
+2. **Audit production mobile-first avec Firecrawl.** Capturer chaque route et chaque gabarit publié aux largeurs 390, 375, 320, 768 et 1440 px selon pertinence. Parcourir haut, milieu et bas ; vérifier les états interactifs sans soumettre de vrais paiements ni déclencher d'action irréversible. Ouvrir les captures et consigner les anomalies avec preuves. Firecrawl documente l'état de production ; il ne remplace pas les captures du build local.
+3. **Créer le référentiel Canva.** Attendre la fin réelle de la génération Canva, ouvrir le document, examiner les pages et vérifier la cohérence avec le site et les contraintes. Conserver l'URL et l'identifiant du design. Toute génération échouée est déclarée comme telle, sans faux livrable.
+4. **Créer un laboratoire HTML/CSS isolé.** Développer les vues de référence dans une branche dédiée et un répertoire explicitement exclu du build/export. Ne pas réutiliser les routes de production et ne pas toucher aux pages SEO protégées, aux données ou aux flux métier.
+5. **Rendre la CI réellement exécutable.** Adapter le workflow Playwright pour les branches de laboratoire/audit ; ajouter axe-core et Stylelint au workflow. Vérifier les permissions et déclencheurs. Le succès exige un vrai run GitHub Actions sur le SHA examiné, avec artefacts récupérables.
+6. **Comparer et corriger par familles.** Comparer production, référence Canva et prototype isolé. Corriger d'abord les composants/fondations partagés, puis chaque gabarit. Toute correction reste sur la branche dédiée.
+7. **Répéter les contrôles.** Rejouer Playwright, axe-core, Stylelint, tests, ESLint, TypeScript, build et guards SEO/données sur le SHA final. Ouvrir les nouvelles captures avant/après.
+8. **Clôturer uniquement avec preuves.** La feuille doit lister le SHA, les versions, commandes, identifiants des runs, résultats axe/Stylelint, captures consultées, routes couvertes, écarts non résolus et liens des artefacts. Sans preuve réelle, le point reste EN COURS ou BLOQUÉ.
+
+### Règles de fiabilité et de sécurité
+
+- Ne plus attendre le rétablissement du quota MagicPath, d'un siège Figma payant ou du navigateur Work.
+- Ne pas prétendre que Canva est un éditeur de code, que Firecrawl est Playwright, ou que notre grille UX est le plugin Product Design. Les rôles et limites sont explicités.
+- Aucun outil n'est « exécuté » parce qu'il figure dans un plan. Un outil n'est validé qu'après un résultat vérifiable et lié au SHA/à la route concernés.
+- Les scripts et outils temporaires doivent tourner dans CI ou dans le laboratoire, jamais en injectant du code dans le site de production.
+- Les pages SEO protégées, textes, titres, descriptions, canonical, liens affiliés, données, historiques, calculs, parcours VIP/paiement et configuration de déploiement restent gelés sans autorisation spécifique.
+- Pas de modification de `main`, pas de fusion, pas de déploiement. L'audit production reste en lecture seule.
+- Les captures Firecrawl de production et les captures Playwright du build sont deux preuves distinctes ; aucune ne remplace l'autre.
+
+### État réel au moment de cette décision
+
+- Firecrawl Browser : déjà utilisé en direct pour l'échantillon exploratoire de la section 41 ; couverture exhaustive à faire.
+- GitHub : déjà utilisé pour relire les fichiers et workflows. Le workflow Playwright existe, mais son déclenchement sur une nouvelle branche n'est pas encore validé.
+- Canva : génération d'un document de référence lancée dans cette session ; statut initial « pending ». Le design n'est pas encore déclaré prêt tant que Canva ne retourne pas son résultat final.
+- Figma : retiré de la chaîne obligatoire, accès lecture seule non bloquant.
+- MagicPath : retiré de la chaîne obligatoire, quota épuisé non bloquant.
+- Product Design : retiré de la chaîne obligatoire ; remplacé par la grille UX avec limites explicitement indiquées.
+- axe-core et Stylelint : pas encore exécutés ; leur intégration CI et leurs premiers résultats sont des tâches à accomplir.
+- Aucun code applicatif, CSS, donnée, page SEO, main ou production n'a été modifié par cette décision documentaire.
+- Statut global : **PLAN DE REMPLACEMENT DÉFINI / EXÉCUTION DE LA CAMPAGNE EN COURS**.
