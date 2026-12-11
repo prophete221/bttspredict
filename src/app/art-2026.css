@@ -1717,3 +1717,103 @@ summary:focus-visible {
   .hp-signal-core__mark,
   .hp-signal-core__scan { animation: none !important; }
 }
+
+/* 2026-12-11 — featured match card hierarchy: information before decoration. */
+.page-design--home .hp-live__lab-scene,
+.page-design--home .hp-live-halo { display: none !important; }
+.page-design--home .hp-hero { padding-block: 12px 16px !important; }
+.page-design--home .hp-hero__trust { margin-top: 10px !important; }
+.page-design--home .hp-live__markets {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 0 14px 10px !important;
+}
+.page-design--home .hp-live__market-card {
+  display: flex;
+  min-width: 0;
+  min-height: 82px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 10px 11px;
+  border: 1px solid var(--bp-line);
+  border-radius: 9px;
+  background: var(--bp-surface-raised);
+}
+.page-design--home .hp-live__market-card--btts { border-inline-start: 3px solid var(--bp-accent); }
+.page-design--home .hp-live__market-card--over25 { border-inline-start: 3px solid #9B9DEB; }
+.page-design--home .hp-live__market-label {
+  color: var(--bp-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.page-design--home .hp-live__market-card strong {
+  color: var(--bp-text);
+  font-size: 16px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.page-design--home .hp-live__market-card small {
+  color: var(--bp-dim);
+  font-size: 10px;
+}
+.page-design--home .hp-live__vip-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 14px 10px;
+  padding: 10px 11px;
+  border: 1px solid rgba(155,157,235,.28);
+  border-radius: 9px;
+  background: rgba(155,157,235,.07);
+}
+.page-design--home .hp-live__vip-slot > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.page-design--home .hp-live__vip-label {
+  color: var(--bp-muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.page-design--home .hp-live__vip-slot strong { color: var(--bp-text); font-size: 12px; }
+.page-design--home .hp-live__vip-slot a {
+  flex: 0 0 auto;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 1px solid rgba(155,157,235,.35);
+  border-radius: 7px;
+  color: #C4C5FA;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.page-design--home .hp-live__bookmakers { padding-block: 0 8px !important; }
+.page-design--home .fi-bookmaker-link { padding: 2px !important; }
+.page-design--home .fi-bookmaker-link img { max-height: 18px !important; object-fit: contain !important; }
+@media (max-width: 640px) {
+  .page-design--home .hp-hero { padding-block: 8px 12px !important; }
+  .page-design--home .hp-hero__grid { gap: 12px !important; }
+  .page-design--home .hp-hero__text { margin-top: 6px !important; }
+  .page-design--home .hp-hero__cta-zone { margin-top: 10px !important; gap: 6px !important; }
+  .page-design--home .hp-hero__trust { margin-top: 8px !important; padding-top: 6px !important; }
+  .page-design--home .hp-live__markets { gap: 6px !important; padding: 0 10px 8px !important; }
+  .page-design--home .hp-live__market-card { min-height: 72px; padding: 8px; }
+  .page-design--home .hp-live__market-card strong { font-size: 14px; }
+  .page-design--home .hp-live__vip-slot { margin: 0 10px 8px; padding: 8px; }
+  .page-design--home .hp-live__vip-slot a { min-height: 40px; padding-inline: 8px; font-size: 10px; }
+  .page-design--home .hp-live__bookmakers { padding: 0 10px 7px !important; }
+  .page-design--home .fi-bookmaker-links { justify-content: flex-start !important; gap: 4px !important; }
+  .page-design--home .fi-bookmaker-link img { max-height: 15px !important; }
+}
+
