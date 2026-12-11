@@ -121,7 +121,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
 
-  const [featured, setFeatured] = useState<FeedItem | null>(null)
+  const [featuredMatches, setFeaturedMatches] = useState<FeedItem[]>([])
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -138,23 +138,17 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
         const upcoming = raw
           .filter(m => !hasDakarKickoffPassed(m.date, m.time) && publicPicks(m).length > 0)
           .sort((a, b) => dataRichness(b) - dataRichness(a))
-        setFeatured(upcoming[0] || null)
+        setFeaturedMatches(upcoming.slice(0, 6))
         setReady(true)
       })
     return () => { cancelled = true }
   }, [])
 
-  const m = featured
+  const m = featuredMatches[0] ?? null
   const diff = m ? dayDiff(m.date) : 999
   const dayLabel = !m
     ? ''
     : diff === 0 ? t.home2.mcToday : diff === 1 ? t.home2.mcTomorrow : formatDay(m.date, lang)
-
-  const picks: MarketPick[] = m ? publicPicks(m) : []
-  const featuredMarkets = [
-    { key: 'btts', label: 'BTTS', pick: picks.find(p => isBttsMarket(p.type)) },
-    { key: 'over25', label: 'Over 2.5', pick: picks.find(p => isOver25Market(p.type)) },
-  ]
 
   const pickWord = (word: string) =>
     word === 'Oui' ? t.predictions.bttsYes : word === 'Non' ? t.predictions.bttsNo : word
@@ -258,18 +252,34 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
             <div className="hp-signal-ticker__viewport">
               <div className="hp-signal-ticker__track">
                 {[0, 1].map(copy => (
-                  <div className="hp-signal-ticker__item" key={copy} aria-hidden={copy === 1}>
-                    <span className="hp-signal-ticker__live"><i />SIGNAL</span>
-                    <span className="hp-signal-ticker__league">{m.league}</span>
-                    <span className="hp-signal-ticker__match">{m.home} <b>VS</b> {m.away}</span>
-                    <span className="hp-signal-ticker__time">{m.time} GMT · {dayLabel}</span>
-                    {featuredMarkets.map(({ key, label, pick }) => (
-                      <span className={`hp-signal-ticker__market hp-signal-ticker__market--${key}`} key={key}>
-                        <b>{label}</b>{pick ? pickWord(pick.prediction) : (lang === 'en' ? 'Not published' : lang === 'ar' ? 'غير منشور' : 'Non publié')}
-                        {formatOdds(pick) ? <small>{formatOdds(pick)}</small> : null}
-                      </span>
-                    ))}
-                    {liveHref && <a href={liveHref} tabIndex={copy === 1 ? -1 : undefined}>{lang === 'en' ? 'Analysis' : lang === 'ar' ? 'التحليل' : 'Analyse'}</a>}
+                  <div className="hp-signal-ticker__group" key={copy} aria-hidden={copy === 1}>
+                    {featuredMatches.map(signal => {
+                      const signalPicks = publicPicks(signal)
+                      const signalDiff = dayDiff(signal.date)
+                      const signalDayLabel = signalDiff === 0 ? t.home2.mcToday : signalDiff === 1 ? t.home2.mcTomorrow : formatDay(signal.date, lang)
+                      const signalHref = signal.home && signal.away && signal.date
+                        ? localizedPath(`/match/${generateMatchSlug(signal.home, signal.away, signal.date)}`, lang)
+                        : ''
+                      const markets = [
+                        { key: 'btts', label: 'BTTS', pick: signalPicks.find(p => isBttsMarket(p.type)) },
+                        { key: 'over25', label: 'Over 2.5', pick: signalPicks.find(p => isOver25Market(p.type)) },
+                      ]
+                      return (
+                        <div className="hp-signal-ticker__item" key={`${signal.date}-${signal.home}-${signal.away}`}>
+                          <span className="hp-signal-ticker__live"><i />SIGNAL</span>
+                          <span className="hp-signal-ticker__league">{signal.league}</span>
+                          <span className="hp-signal-ticker__match">{signal.home} <b>VS</b> {signal.away}</span>
+                          <span className="hp-signal-ticker__time">{signal.time} GMT · {signalDayLabel}</span>
+                          {markets.map(({ key, label, pick }) => (
+                            <span className={`hp-signal-ticker__market hp-signal-ticker__market--${key}`} key={key}>
+                              <b>{label}</b>{pick ? pickWord(pick.prediction) : (lang === 'en' ? 'Not published' : lang === 'ar' ? 'غير منشور' : 'Non publié')}
+                              {formatOdds(pick) ? <small>{formatOdds(pick)}</small> : null}
+                            </span>
+                          ))}
+                          {signalHref && <a href={signalHref} tabIndex={copy === 1 ? -1 : undefined}>{lang === 'en' ? 'Analysis' : lang === 'ar' ? 'التحليل' : 'Analyse'}</a>}
+                        </div>
+                      )
+                    })}
                   </div>
                 ))}
               </div>
