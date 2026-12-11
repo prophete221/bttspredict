@@ -11,7 +11,7 @@ export interface CorrectScorePick {
   reason?: string
 }
 
-type RawRow = Record<string, any>
+type RawRow = Record<string, unknown>
 
 function dakarDateTime(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -39,18 +39,19 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
       row?.dataSource !== 'ESPN_TEAM_SCHEDULE' ||
       !exact || typeof exact.score !== 'string' || !/^\d{1,2}-\d{1,2}$/.test(exact.score) ||
       typeof exact.probability !== 'number' || !Number.isFinite(exact.probability) ||
-      exact.probability < 0.4 || exact.probability > 0.6 ||
+      exact.probability < 0.4 || exact.probability > 0.9 ||
       !Number.isInteger(exact.sample_size) || exact.sample_size < 5 ||
-      !Number.isInteger(row.matchCountHome) || row.matchCountHome < 4 ||
-      !Number.isInteger(row.matchCountAway) || row.matchCountAway < 4 ||
-      !row.home || !row.away || !row.league ||
+      typeof row.matchCountHome !== 'number' || !Number.isInteger(row.matchCountHome) || row.matchCountHome < 4 ||
+      typeof row.matchCountAway !== 'number' || !Number.isInteger(row.matchCountAway) || row.matchCountAway < 4 ||
+      typeof row.home !== 'string' || !row.home || typeof row.away !== 'string' || !row.away || typeof row.league !== 'string' || !row.league ||
       !/^\d{4}-\d{2}-\d{2}$/.test(row.date || '') ||
       !/^\d{2}:\d{2}$/.test(row.time || '')
     ) continue
 
+    if (typeof row.date !== 'string' || typeof row.time !== 'string') continue
     if (row.date < clock.date || (row.date === clock.date && row.time <= clock.time)) continue
 
-    const id = String(row.id || `${row.home}-${row.away}-${row.date}`)
+    const id = typeof row.id === 'string' && row.id ? row.id : `${row.home}-${row.away}-${row.date}`
     if (unique.has(id)) continue
     unique.set(id, {
       id, home: row.home, away: row.away, league: row.league,
