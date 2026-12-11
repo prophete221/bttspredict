@@ -1473,8 +1473,8 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 
 ### Suite immédiate
 
-1. Ouvrir une PR de travail en brouillon pour déclencher les contrôles CI sans fusion ni déploiement.
-2. Corriger toute erreur révélée par TypeScript, lint, tests et build.
+1. PR brouillon #186 ouverte : https://github.com/prophete221/bttspredict/pull/186. Elle cible `main`, sans fusion ni déploiement.
+2. Comparaison GitHub : 5 commits d'avance, 0 en retard ; 4 fichiers modifiés (3 fichiers applicatifs + feuille de route). Aucun workflow `push` ni `pull_request` n'est retourné pour le SHA courant à ce stade ; les contrôles CI ne sont donc pas confirmés.
 3. Obtenir un rendu navigateur post-hydratation et capturer les pages Score Exact FR/EN ainsi que les trois variantes de la page d'accueil FR/EN/AR.
 4. Mesurer les hauteurs des cartes et les débordements aux viewports définis au §32 ; ajuster si nécessaire.
 5. Reprendre la feuille de route après les résultats réels, puis soumettre le rapport à validation. Aucun merge ou déploiement sans autorisation explicite.
