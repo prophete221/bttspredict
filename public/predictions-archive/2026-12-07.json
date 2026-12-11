@@ -22901,7 +22901,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-11T00:27:40.268Z"
     },
     {
       "id": "scfreibu-vs-panathin-2026-12-10",
@@ -23084,7 +23086,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-11T00:27:40.268Z"
     },
     {
       "id": "jagiello-vs-crystalp-2026-12-10",
@@ -23281,7 +23285,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-11T00:27:40.268Z"
     },
     {
       "id": "jagiello-vs-crystalp-2026-12-10",
@@ -23478,7 +23484,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-11T00:27:40.268Z"
     },
     {
       "id": "lyon-vs-unionstg-2026-12-10",
@@ -23674,7 +23682,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-11T00:27:20.923Z"
     },
     {
       "id": "lyon-vs-unionstg-2026-12-10",
@@ -23871,7 +23881,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-11T00:27:20.923Z"
     },
     {
       "id": "fcmagdeb-vs-fcnrnber-2026-12-11",
@@ -34110,7 +34122,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-11T00:27:27.059Z"
     },
     {
       "id": "rigafc-vs-atalanta-2026-12-10",
@@ -34293,7 +34307,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-6",
+      "verifiedAt": "2026-12-11T00:27:27.059Z"
     },
     {
       "id": "rigafc-vs-atalanta-2026-12-10",
@@ -34475,7 +34491,9 @@
       "prediction": "Non",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-6",
+      "verifiedAt": "2026-12-11T00:27:40.271Z"
     },
     {
       "id": "barcelon-vs-manchest-2026-12-08",
@@ -35459,7 +35477,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-11T00:27:20.924Z"
     },
     {
       "id": "realsoci-vs-torreens-2026-12-10",
@@ -35655,7 +35675,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-11T00:27:20.924Z"
     },
     {
       "id": "mlaga-vs-barcelon-2026-12-12",

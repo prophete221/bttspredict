@@ -32880,7 +32880,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-11T00:27:27.059Z"
     },
     {
       "id": "anderlec-vs-tsghoffe-2026-12-10",
@@ -33227,7 +33229,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-11T00:27:20.924Z"
     },
     {
       "id": "araratar-vs-necnijme-2026-12-10",
@@ -33574,7 +33578,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-11T00:27:20.924Z"
     },
     {
       "id": "araratar-vs-necnijme-2026-12-10",
@@ -33921,7 +33927,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-11T00:27:27.059Z"
     },
     {
       "id": "guingamp-vs-dijonfco-2026-12-11",
