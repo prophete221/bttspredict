@@ -1572,3 +1572,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Vérifier que les cotes réelles du flux sont bien transmises sous `odds` ou `coteProposee` ; en leur absence, l'interface indique clairement qu'elles ne sont pas fournies.
 - PR #188 reste brouillon, non fusionnée. `main` reste au SHA `e2be4988c9287a04314aa9714d342c1776663aac`. Aucun déploiement.
 
+
+
+## Correctifs CI — 11 décembre 2026 (après run 48808445022)
+
+- Diagnostic des 2 échecs Vitest : le test responsive agrégeait des règles issues d'anciens breakpoints mobiles (max-width: 600px) dans une variable présentée à tort comme globale/desktop ; l'assertion était donc mal cadrée. Elle vérifie désormais explicitement la grille CTA dans le breakpoint mobile de la section 14.
+- Le test de marché attendait une ancienne expression de rendu qui n'est plus utilisée. Il vérifie maintenant les fonctions de normalisation `isBttsMarket` / `isOver25Market` et la sélection par marché dans `featuredMarkets`, sans dépendre d'une ancienne implémentation.
+- Fichiers de test modifiés uniquement : `tests/home-hero-responsive-layout.test.ts` et `tests/homepage-structured-data-and-market-colors.test.ts`. Aucun code applicatif, aucune page SEO, aucun flux de données modifié.
+- Commits de correction : `5f04cef56337cf5f86275ee5a521c7a9bac1b2fc`, puis `acecbfb660ba2e2a020c11cac2edc085852aa116`.
+- À faire : attendre et examiner la CI du dernier SHA ; tests, guards, lint, TypeScript et build doivent tous réussir avant merge. Après réussite, déploiement uniquement en mode `[code-only]` confirmé par le workflow ; aucune purge/prune ni rafraîchissement de données.
+- État : PR #188 toujours non fusionnée ; production/main inchangée ; aucun déploiement déclenché.
