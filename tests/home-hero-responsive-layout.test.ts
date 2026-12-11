@@ -34,4 +34,14 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toMatch(/\.hp-btn-vip-history__tag\s*\{\s*display:\s*none !important/)
   })
 
+  it('compacts the featured match card while preserving teams, markets and partner links', () => {
+    expect(mobileRules).toContain('padding: 6px 14px !important')
+    expect(mobileRules).toContain('font-size: 11px !important')
+    expect(mobileRules).toContain('.page-design--home .hp-live__markets')
+    expect(mobileRules).toContain('.page-design--home .fi-bookmaker-links')
+    expect(mobileRules).toContain('max-height: 16px !important')
+    expect(mobileRules).toContain('min-height: 40px !important')
+    expect(mobileRules).not.toMatch(/hp-live__team span[^}]*display:\\s*none/)
+  })
+
 })
