@@ -1445,3 +1445,36 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Aucun changement au pipeline ESPN/Gemini, à `predictions.json`, aux historiques publics/VIP, aux archives, aux cotes ou aux liens partenaires dans cette tranche de design.
 - Ne pas modifier `main`. Pas de merge, publication ni déploiement tant que l'audit visuel n'est pas réellement terminé et que le propriétaire n'a pas autorisé la livraison. Si la livraison est autorisée, mode **code-only** strict, sans refresh de données, sans modification d'archives et sans prune.
 - **État de cette session :** audit production et plan consignés ; branche dédiée créée ; feuille de route mise à jour. Aucun code applicatif modifié, aucune PR ouverte, aucun déploiement déclenché.
+
+
+## 33. Session du 11 décembre 2026 — Première implémentation de la tranche visuelle
+
+### Changements réalisés sur la branche dédiée
+
+- Branche : `fix/visual-home-score-cards-2026-12-11`, issue de la production `3571e2d43c067e542f65ac167d7a80dfd65b0fea`.
+- `CorrectScoreFeed.tsx` : grille en lignes de hauteur uniforme, cartes en flex pleine hauteur, zone équipes dimensionnée et noms autorisés à revenir à la ligne, pied de carte ancré en bas. Les textes FR/EN/AR, les critères de sélection, les données, les probabilités et la logique de chargement restent inchangés.
+- `Hero.tsx` : aucune modification de contenu ou de logique. Les trois CTA existants sont conservés.
+- `HeroHologram.tsx` : remplacement du ballon par un emblème SVG original « BTTSPredict Signal Core » (monogramme, structure géométrique et ligne de signal). Le suivi hors écran et de visibilité de l'onglet est conservé.
+- `art-2026.css` : CTA du hero organisés en grille compacte (CTA principal pleine largeur, deux actions secondaires côte à côte), bande de confiance resserrée, scène centrale réduite et styles responsives ajoutés. Animations décoratives neutralisées avec `prefers-reduced-motion`.
+
+### Commits de cette tranche
+
+- Cartes Score Exact : `eb567ad6d2b5ee00ddefcb2c863939be9886d0ba`.
+- Emblème Signal Core : `9e82ad596aa43db9ac4d880582023a5ce3472e34`.
+- Ajustements hero : `dbe608a1e7311278e56d9d5da5b165932bec35e9`.
+
+### État des contrôles — à ne pas confondre avec une validation finale
+
+- Les trois fichiers modifiés ont été écrits uniquement sur la branche dédiée.
+- Aucun fichier de données, route, métadonnée SEO, contenu protégé, historique, pipeline ou configuration de déploiement n'a été modifié.
+- Aucun merge ni déploiement effectué.
+- **Tests automatisés non encore exécutés sur cette série.** Aucun workflow push n'a été retourné pour le dernier commit.
+- **Audit visuel réel non encore exécuté** : les captures post-hydratation aux largeurs mobile/tablette/desktop, les mesures DOM et le contrôle RTL restent obligatoires. Ne pas déclarer cette tranche validée avant ces contrôles.
+
+### Suite immédiate
+
+1. Ouvrir une PR de travail en brouillon pour déclencher les contrôles CI sans fusion ni déploiement.
+2. Corriger toute erreur révélée par TypeScript, lint, tests et build.
+3. Obtenir un rendu navigateur post-hydratation et capturer les pages Score Exact FR/EN ainsi que les trois variantes de la page d'accueil FR/EN/AR.
+4. Mesurer les hauteurs des cartes et les débordements aux viewports définis au §32 ; ajuster si nécessaire.
+5. Reprendre la feuille de route après les résultats réels, puis soumettre le rapport à validation. Aucun merge ou déploiement sans autorisation explicite.
