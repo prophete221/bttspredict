@@ -89,12 +89,13 @@ function isCodeOnlyRenderedPage(rel) {
   )
 }
 
-function isCodeOnlyDataPath(rel) {
-  // Aligné sur ftp-diff.mjs : les shells pré-rendus restent exclus par défaut.
-  // Seules les pages Score exact IA FR/EN sont publiées en code-only, car elles
-  // chargent le flux de données à l'exécution sans embarquer les pronostics.
+function isCodeOnlyDataPath(rel, { historyJsonMode = false } = {}) {
+  // En code-only normal, seul le shell racine index.html est publié en plus
+  // des chunks et des pages Score exact IA ; les autres HTML/RSC restent exclus.
+  // En history-json-only, index.html reste exclu : seuls les deux JSON autorisés passent.
   const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
-  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel)) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
+  const isAllowedHomeShell = rel === 'index.html' && !historyJsonMode
+  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel) && !isAllowedHomeShell) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
 }
 
 function getDifferentialPaths(diffStats, { codeOnly, historyJsonMode }) {
@@ -177,7 +178,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
   const excludedDataSet = new Set()
   for (const rawPath of statsExcludedDataPaths) {
     const rel = validateRelativePath(rawPath)
-    if (!fileMeta.has(rel) || !isCodeOnlyDataPath(rel)) throw new Error(`Le diff marque un chemin data exclu invalide: ${rel}`)
+    if (!fileMeta.has(rel) || !isCodeOnlyDataPath(rel, { historyJsonMode })) throw new Error(`Le diff marque un chemin data exclu invalide: ${rel}`)
     excludedDataSet.add(rel)
   }
 
@@ -197,7 +198,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
       excludedInternalPaths.push(rel)
       continue
     }
-    if (codeOnly && isCodeOnlyDataPath(rel) && !(historyJsonMode && HISTORY_JSON_ONLY_FILES.has(rel))) {
+    if (codeOnly && isCodeOnlyDataPath(rel, { historyJsonMode }) && !(historyJsonMode && HISTORY_JSON_ONLY_FILES.has(rel))) {
       excludedDataSet.add(rel)
       continue
     }
@@ -273,7 +274,7 @@ export function assertHistoryJsonOnlyPlan(plan, diffStats) {
     // Les racines explicites (robots.txt, sitemap.xml, clé IndexNow) sont des
     // uploads délibérés séparés, pas des données du diff; la clé IndexNow est
     // classée .txt par la définition alignée mais reste toujours autorisée.
-    if (!match || !isCodeOnlyDataPath(match[1]) || EXPLICIT_ROOT_UPLOADS.includes(match[1])) return []
+    if (!match || !isCodeOnlyDataPath(match[1], { historyJsonMode: true }) || EXPLICIT_ROOT_UPLOADS.includes(match[1])) return []
     return [{ source: match[1], destination: match[2] }]
   }).sort((a, b) => a.source.localeCompare(b.source))
   const expectedCommands = REQUIRED_HISTORY_JSON_PATHS.map(path => ({ source: path, destination: `./${path}` }))
