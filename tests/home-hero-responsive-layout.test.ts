@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
-const sectionStart = css.indexOf('/* 14. HERO MOBILE + SIGNAL CORE')
+const sectionStart = css.indexOf('14. HERO MOBILE + SIGNAL CORE')
 const mobileStart = css.indexOf('@media (max-width: 640px)', sectionStart)
 const reducedMotionStart = css.indexOf('@media (prefers-reduced-motion: reduce)', mobileStart)
 const mobileRules = css.slice(mobileStart, reducedMotionStart > -1 ? reducedMotionStart : undefined)
@@ -11,6 +11,7 @@ const sectionBeforeMobile = css.slice(sectionStart, mobileStart)
 
 describe('homepage hero responsive layout', () => {
   it('keeps the desktop CTA layout as flex instead of forcing the mobile grid globally', () => {
+    expect(sectionStart).toBeGreaterThan(-1)
     expect(css).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{\s*display:\s*flex/)
     expect(sectionBeforeMobile).not.toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{[^}]*display:\s*grid/)
   })
@@ -30,7 +31,7 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
     expect(mobileRules).toContain('gap: 4px !important')
     expect(mobileRules).toContain('padding-inline: 6px !important')
-    expect(mobileRules).toMatch(/\\.hp-btn-vip-history__tag\\s*\\{\\s*display:\\s*none !important/)
+    expect(mobileRules).toMatch(/\.hp-btn-vip-history__tag\s*\{\s*display:\s*none !important/)
   })
 
 })
