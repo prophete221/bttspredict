@@ -4,18 +4,18 @@
    ═══════════════════════════════════════════════════════════════ */
 
 .vipx {
-  --vipx-bg: #08070c;
-  --vipx-bg-2: #0d0b12;
-  --vipx-card: #12101a;
-  --vipx-card-2: #171423;
+  --vipx-bg: #0B1017;
+  --vipx-bg-2: #111A24;
+  --vipx-card: #111A24;
+  --vipx-card-2: #182433;
   --vipx-gold: #9B9DEB;
-  --vipx-gold-hi: #f4dfa6;
-  --vipx-gold-deep: #c9a24b;
+  --vipx-gold-hi: #B7B8F3;
+  --vipx-gold-deep: #7B7DD1;
   --vipx-gold-soft: rgba(155, 157, 235, 0.13);
   --vipx-line: rgba(155, 157, 235, 0.24);
   --vipx-line-faint: rgba(155, 157, 235, 0.12);
-  --vipx-text: #f4efe3;
-  --vipx-muted: #a89f8c;
+  --vipx-text: #EAF0F6;
+  --vipx-muted: #AAB7C5;
   --vipx-wa: #25d366;
   --vipx-wa-deep: #128c50;
   --vipx-radius: 18px;
