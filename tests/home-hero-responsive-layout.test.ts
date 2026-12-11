@@ -36,6 +36,12 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toMatch(/\.hp-btn-vip-history__tag\s*\{\s*display:\s*none !important/)
   })
 
+  it('replaces the oversized featured card with a compact scrolling signal ticker', () => {
+    expect(hero).toContain('hp-signal-ticker__track')
+    expect(hero).not.toContain('<article className="hp-live">')
+    expect(css).toContain('hp-signal-ticker-scroll')
+  })
+
   it('compacts the featured match card while preserving teams, markets and partner links', () => {
     expect(mobileRules).toContain('padding: 6px 14px !important')
     expect(mobileRules).toContain('font-size: 11px !important')
@@ -66,10 +72,12 @@ describe('homepage hero responsive layout', () => {
   })
 
 
-  it('keeps public and VIP history actions side by side on mobile', () => {
+  it('groups public and VIP history actions in a dedicated two-column row on mobile', () => {
     expect(css).toMatch(/\.page-design--home \.hp-hero__cta-zone\s*\{\s*display:\s*grid !important;\s*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\) !important;/)
     expect(css).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-ghost')
-    expect(css).toContain('.page-design--home .hp-hero__cta-zone > .hp-btn-vip-history')
+    expect(hero).toContain('hp-hero__history-actions')
+    expect(css).toContain('.page-design--home .hp-hero__history-actions')
+    expect(css).toContain('grid-template-columns:repeat(2,minmax(0,1fr))')
   })
 
 })
