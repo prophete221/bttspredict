@@ -272,8 +272,8 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                         </div>
                       )
                     })}
+                    <BookmakerCardLinks locale={lang} placement="hero-featured-match" />
                   </div>
-                  <BookmakerCardLinks locale={lang} placement="hero-featured-match" />
                 ))}
               </div>
             </div>
