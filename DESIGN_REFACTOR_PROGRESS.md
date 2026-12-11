@@ -1733,3 +1733,36 @@ Une étape ne peut être marquée TERMINÉE que si toutes les conditions applica
 - Cette règle est ajoutée à la feuille de route sur une branche documentaire dédiée.
 - Aucun code applicatif, CSS, donnée, route, SEO, main ou production n'est modifié par cette mise à jour.
 - Les outils Figma, MagicPath, Playwright, Product Design, axe-core et Stylelint ne sont **pas déclarés exécutés** par le seul fait de cette mise à jour. Leur exécution réelle constitue le travail restant de la campagne d'audit/refonte.
+
+
+## 41. Démarrage réel de la campagne d'audit visuel — 11 décembre 2026
+
+### Périmètre et preuves collectées dans cette session
+
+- Relecture effective de la section 40 sur la branche documentaire `docs/strict-visual-refactor-tool-gates-2026-12-11`. SHA du blob lu avant cette note : `82ff6fcfd689255407bb336779b80c24bf4b9553`.
+- Cartographie live du domaine public par Firecrawl : inventaire de routes FR/EN/AR, pages de matchs dynamiques, compétitions, promotions, VIP, méthode, historiques, pages légales et routes Aviator. Cette carte est une découverte d'URL, pas une preuve de rendu.
+- Captures live mobile 390×844 réellement ouvertes et examinées dans cette session : accueil FR, page VIP FR, hub Codes promo FR et page promotionnelle Melbet AR/RTL. Captures de cette session uniquement ; aucune ancienne capture n'a été réutilisée comme preuve.
+- Mesures DOM observées sur ces pages : largeur de document 380 px pour viewport 390 px ; aucun débordement horizontal global mesuré sur ces quatre rendus. Cela ne remplace pas les autres largeurs et viewports requis.
+- Observations visuelles initiales, à confirmer sur couverture exhaustive : le bandeau de consentement recouvre une grande partie du bas du viewport ; le hub promo mobile présente un long bloc introductif dense et des formulations d'avantages répétées entre partenaires ; l'accueil expose un ticker répétant plusieurs signaux avant les cartes de matchs. La page VIP expose bien les trois offres et l'historique VIP sous les plans. La page Melbet arabe a `lang=ar` et `dir=rtl`, et le rendu examiné conserve la direction RTL.
+- La cartographie live a également retourné des titres/extraits de pages à vérifier dans le rendu et le code, notamment un titre de compétition contenant « Gemini » et deux routes Aviator distinctes (`/aviator` et `/prediction-aviator`). Aucun changement ni jugement de suppression n'est autorisé sur cette seule base.
+
+### Statut réel des outils obligatoires
+
+| Outil | Résultat de cette session | Statut |
+|---|---|---|
+| GitHub | Dépôt, main, PR ouvertes, arborescence et workflows consultés en lecture seule ; roadmap relue. | UTILISÉ |
+| Firecrawl | Carte live du site et captures navigateur mobile examinées. Ce n'est pas Playwright. | UTILISÉ — preuve exploratoire |
+| Playwright | Le dépôt contient un workflow Playwright complet `.github/workflows/visual-preview.yml`, mais le connecteur GitHub disponible ici n'expose pas de déclenchement `workflow_dispatch`. Aucun run Playwright n'a été exécuté dans cette session. | BLOQUÉ |
+| Figma | `whoami` confirme un siège `View` sur le plan d'équipe. Lecture possible ; création/édition du design system non autorisée avec ce siège. Aucun fichier ni token modifié. | BLOQUÉ — accès écriture |
+| MagicPath | Appel live refusé : quota API externe épuisé, 50/50 utilisés. Aucun prototype créé. | BLOQUÉ — quota |
+| Product Design | Skills index, get-context, audit et framework lus. Le workflow audit exige une capture via le navigateur Work/Browser ; cet environnement ne fournit pas cette surface. Firecrawl n'est pas présenté comme un substitut conforme. | BLOQUÉ — capture requise indisponible |
+| axe-core | Absent des dépendances déclarées dans `package.json` ; aucun shell de dépôt disponible pour installer et exécuter l'outil. | NON EXÉCUTÉ |
+| Stylelint | Absent des dépendances déclarées dans `package.json` ; aucun shell de dépôt disponible pour l'exécuter sur l'ensemble du CSS. | NON EXÉCUTÉ |
+
+### État et prochaine action
+
+- Campagne strictement en lecture seule ; aucun fichier applicatif, CSS, route, contenu SEO, donnée, branche `main` ou production modifié.
+- Les quatre captures constituent un échantillon exploratoire et non un audit exhaustif. La couverture des routes, langues, états et viewports exigés par la section 40 reste incomplète.
+- Statut global : **EN COURS / BLOQUÉ PAR OUTILLAGE**. Aucun rapport final, aucune correction déclarée terminée, aucune validation de design et aucune étape de refonte suivante ne sont autorisés à ce stade.
+- Pour lever les blocages : siège Figma avec droits d'édition, quota MagicPath rétabli, accès effectif au navigateur Product Design/Work, et capacité d'exécuter le workflow Playwright ainsi que axe-core et Stylelint dans un environnement de dépôt.
+- Continuer ensuite l'inventaire exhaustif et les captures Playwright sur toutes les routes/gabarits et viewports définis en section 40. Ne pas réutiliser les captures exploratoires comme preuve finale.
