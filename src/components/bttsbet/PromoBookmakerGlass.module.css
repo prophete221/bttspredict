@@ -4,48 +4,48 @@
   max-width: 100%;
   box-sizing: border-box;
   overflow-x: clip;
-  --glass-accent: #8dbaff;
-  --glass-highlight: #a8ccff;
-  --glass-border: rgba(101, 160, 242, 0.3);
-  --glass-tint: rgba(46, 104, 185, 0.15);
-  --glass-cta: #205fc5;
-  --glass-cta-text: #ffffff;
+  --glass-accent: #65B9E8;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
+  --glass-cta-text: #0B1017;
 }
 
 .oneXbet {
-  --glass-accent: #4f94ff;
-  --glass-highlight: #a8ccff;
-  --glass-border: rgba(97, 158, 255, 0.32);
-  --glass-tint: rgba(43, 101, 181, 0.16);
-  --glass-cta: #205fc5;
-  --glass-cta-text: #ffffff;
+  --glass-accent: #65B9E8;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
+  --glass-cta-text: #0B1017;
 }
 
 .linebet {
-  --glass-accent: #68a6ff;
-  --glass-highlight: #b4d4ff;
-  --glass-border: rgba(110, 174, 255, 0.34);
-  --glass-tint: rgba(50, 111, 197, 0.16);
-  --glass-cta: #2468c9;
-  --glass-cta-text: #ffffff;
+  --glass-accent: #65B9E8;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
+  --glass-cta-text: #0B1017;
 }
 
 .melbet {
-  --glass-accent: #f2b846;
-  --glass-highlight: #ffd477;
-  --glass-border: rgba(242, 184, 70, 0.32);
-  --glass-tint: rgba(157, 107, 27, 0.16);
-  --glass-cta: #e6ad3d;
-  --glass-cta-text: #171208;
+  --glass-accent: #65B9E8;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
+  --glass-cta-text: #0B1017;
 }
 
 .star888 {
-  --glass-accent: #ff6686;
-  --glass-highlight: #ff9eb2;
-  --glass-border: rgba(112, 169, 228, 0.28);
-  --glass-tint: rgba(42, 85, 135, 0.2);
-  --glass-cta: #c91443;
-  --glass-cta-text: #ffffff;
+  --glass-accent: #65B9E8;
+  --glass-highlight: #8FCCEF;
+  --glass-border: rgba(101, 185, 232, 0.30);
+  --glass-tint: rgba(101, 185, 232, 0.11);
+  --glass-cta: #3F8FC2;
+  --glass-cta-text: #0B1017;
 }
 
 /* Shared-shell pages: deep blue atmosphere and glass layers, scoped to wrappers
@@ -57,10 +57,10 @@
   isolation: isolate;
   min-width: 0;
   color: #f2f7ff !important;
-  background-color: #071322 !important;
+  background-color: #0B1017 !important;
   background-image:
     radial-gradient(ellipse at 14% 3%, var(--glass-tint), transparent 38%),
-    linear-gradient(145deg, #0b1b30 0%, #071322 54%, #060d18 100%) !important;
+    linear-gradient(145deg, #182433 0%, #0B1017 54%, #0B1017 100%) !important;
 }
 
 .oneXbet :global(.promo-shell)::before,
@@ -349,7 +349,7 @@
   color: #f3f7ff !important;
   background:
     radial-gradient(ellipse at 86% 0%, rgba(71, 120, 183, 0.18), transparent 37%),
-    linear-gradient(150deg, #0a1c32 0%, #071424 58%, #060e1b 100%) !important;
+    linear-gradient(150deg, #182433 0%, #111A24 58%, #0B1017 100%) !important;
   overflow-x: clip;
 }
 
@@ -429,7 +429,7 @@
 }
 
 .star888 :global(main[data-888starz-promo] [data-promo-highlights] + div),
-.star888 :global(main[data-888starz-promo] [class*='rounded-xl'][class*='bg-[#0B2B36]']) {
+.star888 :global(main[data-888starz-promo] [class*='rounded-xl'][class*='bg-[#182433]']) {
   border-color: var(--glass-border) !important;
   background: rgba(8, 25, 45, 0.72) !important;
   box-shadow: inset 0 1px 0 rgba(231, 243, 255, 0.06);
@@ -450,8 +450,8 @@
 
 .star888 :global(main[data-888starz-promo] a[data-cta^='promo-signup-']) {
   color: #ffffff !important;
-  border-color: #c91443 !important;
-  background: linear-gradient(135deg, #d82050, #b80f3b) !important;
+  border-color: #3F8FC2 !important;
+  background: linear-gradient(135deg, #65B9E8, #3F8FC2) !important;
   box-shadow: 0 9px 26px rgba(201, 20, 67, 0.22) !important;
 }
 
