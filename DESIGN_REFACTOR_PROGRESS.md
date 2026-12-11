@@ -1593,3 +1593,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - `CorrectScoreFeed.tsx` et `art-2026.css` : structure de carte à rangées fixes, grille à hauteurs égales, textes longs limités sans déformer les cartes.
 - Tests ajoutés pour le ticker, les deux CTA et les dimensions Score Exact.
 - État : modifications sur branche de travail uniquement. CI et rendu navigateur réels à exécuter. Aucun merge ni déploiement.
+
+
+### Diagnostic CI — PR #189 (11 décembre 2026)
+
+- Run `48841586439`, commit `3bd77a5b16cfb7d2fad1a031b59b3b8d87bbe541` : échec de l'étape tests.
+- Résultat : 140 fichiers de tests passés, 2 fichiers échoués ; 998 tests passés, 3 échoués.
+- Causes confirmées dans les logs : assertions héritées de l'ancienne carte vedette (`liveHref`, sélection locale `picks.find`, et attente de suppression des liens BookmakerCardLinks) alors que le composant a été remplacé par un ticker multi-match utilisant `signalHref`, `signalPicks` et conservant les liens partenaires.
+- Correction : mise à jour des assertions pour refléter le comportement réel du ticker, sans désactiver ni supprimer les tests.
+- Commits correctifs : `63f90e03b99dc1a81c7fe98c43aa2fae5d36ee5b`, `0bfec40ed414a70480c10f499bee88d6ff708599`.
+- Suite : nouvelle CI à contrôler ; aucun merge/déploiement tant que tous les tests ne passent pas.
