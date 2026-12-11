@@ -1502,3 +1502,14 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - **Correction de statut Git vérifiée :** PR #186 est fermée et fusionnée le 11 décembre 2026 ; commit de merge `e2be4988c9287a04314aa9714d342c1776663aac`. Les changements antérieurs Score exact/hero sont déjà dans `main` et doivent être audités, pas décrits comme non fusionnés.
 - Branche documentaire : `docs/glm-livescores-art-direction-2026-12-11`. Aucun code applicatif modifié pendant la préparation ; aucun déploiement déclenché.
 - Aucun message direct n'a été envoyé à GLM depuis cette session. Le propriétaire doit lui transmettre le texte court de lancement et les liens du dossier.
+
+
+## 36. 11 décembre 2026 — Renforcement du contrôle de branche et de livraison GLM
+
+- Le propriétaire exige une **nouvelle branche dédiée d'implémentation**, créée depuis le `main` réellement vérifié. La branche documentaire `docs/glm-livescores-art-direction-2026-12-11` reste réservée au dossier de mission.
+- GLM doit travailler exclusivement sur sa branche dédiée. **Aucune modification de `main`** (commit, push, cherry-pick, rebase, écriture ou modification directe) sans autorisation explicite préalable.
+- Avant toute fusion ou tout déploiement, GLM doit remettre un rapport final complet avec SHA et base, diff exhaustif, fichiers touchés, captures avant/après post-hydratation, résultats/logs des tests, comparaison des contenus/titres/routes/liens/fonctions/données/API/SEO, contrôles FR/EN/AR/RTL et responsive, risques et contrôles NON VÉRIFIÉS.
+- ChatGPT doit examiner le rapport et les preuves, puis recommander explicitement **VALIDER** ou **REJETER / DEMANDER DES CORRECTIONS**. GLM doit attendre cette revue ; tout manque ou échec bloque la livraison.
+- Même après une recommandation favorable, aucune fusion dans `main` sans autorisation explicite du propriétaire. Le déploiement exige une autorisation distincte et explicite.
+- Les sections 11 de la mission et « Verrou de livraison » de la feuille de route détaillent la procédure obligatoire.
+- Mise à jour documentaire uniquement ; aucun code applicatif, merge ou déploiement effectué dans cette session.
