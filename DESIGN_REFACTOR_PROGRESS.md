@@ -1488,3 +1488,66 @@ Le propriétaire autorise les corrections éditoriales après inspection visuell
 - Commit correctif : `7fcb59b328ba1b9018936e085483469f910c6a42`.
 - Nouvelle exécution PR : workflow `48746656813`, observé en cours d'exécution. Aucun résultat final n'est encore confirmé.
 - Le déploiement reste sauté par le workflow PR ; aucune publication ni modification de production.
+
+
+## 34. 11 décembre 2026 — Nouvelle directive validée : direction artistique LiveScoresWebApp uniquement
+
+### Décision du propriétaire
+
+La prochaine refonte doit reprendre **uniquement la direction artistique et les choix de design de LiveScoresWebApp** : https://github.com/raul0073/LiveScoresWebApp.
+
+Il s'agit d'une référence visuelle, pas d'un modèle fonctionnel ni d'une base à copier. Ne pas importer leur architecture, leurs composants métier, leurs routes, leur contenu, leurs données ou leurs fonctionnalités.
+
+### Périmètre autorisé : apparence uniquement
+
+Étudier puis adapter à l'identité BTTSPredict :
+- langage visuel général et composition des écrans ;
+- hiérarchie visuelle et ordre de lecture des éléments déjà présents ;
+- principes de mise en page, grilles, alignements, espacements et densité ;
+- traitement du logo : conserver la marque BTTSPredict et créer/adopter un traitement graphique cohérent avec la référence, sans utiliser le logo LiveScoresWebApp ;
+- typographie : familles, tailles, graisses, interlignage et niveaux de titres visuels ;
+- palette et usages des couleurs : arrière-plans, surfaces, textes, textes secondaires, bordures, séparateurs, états actifs et survol ;
+- apparence des éléments existants : cartes, boutons, navigation, menus, filtres, badges et états ;
+- adaptations responsive desktop, tablette et mobile, y compris l'arabe RTL.
+
+### Périmètre interdit : aucune modification structurelle ou fonctionnelle
+
+Conserver strictement :
+- tous les titres, H1, textes, libellés, descriptions et contenus éditoriaux ;
+- toutes les routes, URLs, noms de pages, redirections et liens internes/externes ;
+- l'ordre fonctionnel et la présence des fonctionnalités, actions, formulaires et parcours ;
+- les API, schémas de données, pipelines, calculs, filtres, règles de pronostics et états métier ;
+- les cotes, marchés, données, historiques public/VIP, archives, comptes et mécanismes VIP ;
+- les liens affiliés, URL partenaires, codes promo, événements analytics et intégrations ;
+- les métadonnées SEO, canonicals, hreflang, JSON-LD, sitemap, robots et signaux de classement ;
+- les contenus et éléments spécifiques des cinq pages SEO protégées.
+
+Aucune réécriture, suppression, ajout de contenu, réorganisation éditoriale ou changement de comportement ne doit être glissé dans une tâche de design. La hiérarchie visuelle peut être améliorée par les tailles, poids, contrastes, espacements et styles, mais pas en changeant le contenu ni la structure fonctionnelle validée.
+
+### Plan d'exécution proposé
+
+1. **Étude de la référence** : inspecter les écrans et styles de LiveScoresWebApp ; documenter les choix visibles de logo, typographie, couleurs, fonds, surfaces, contrastes, hiérarchie, grilles et composants. Ne pas déduire les styles non observables.
+2. **Inventaire BTTSPredict** : relever les styles existants, composants partagés et pages couvertes ; établir une correspondance visuelle sans toucher aux routes, contenus ou logiques.
+3. **Système de design** : définir des tokens cohérents (couleurs, typographie, rayons, bordures, ombres, espacements, états et responsive) adaptés à BTTSPredict et inspirés de la référence.
+4. **Prototype visuel de validation** : produire des captures ou une prévisualisation représentative de l'accueil et d'une page de pronostics, sans modifier les contenus. Faire valider la direction avant généralisation.
+5. **Application progressive** : appliquer les seuls styles aux composants et pages existants, en commençant par les éléments partagés, puis accueil, pronostics/matchs, historiques, VIP, statistiques et promotions.
+6. **Contrôle de non-régression** : comparer avant/après les textes, titres, routes, liens, nombre et ordre des éléments fonctionnels, attributs SEO, données et interactions. Contrôler FR/EN/AR, RTL et les viewports mobile/tablette/desktop.
+7. **Rapport de livraison** : fournir les captures avant/après, liste exacte des fichiers touchés, tests exécutés, écarts éventuels et preuves que le périmètre interdit est resté intact.
+
+### Critères d'acceptation
+
+- Le rendu adopte clairement la direction artistique de LiveScoresWebApp, sans reprendre son identité de marque.
+- BTTSPredict reste immédiatement identifiable comme BTTSPredict.
+- La hiérarchie visuelle, la lisibilité, les fonds, les textes et les composants sont cohérents sur toutes les pages couvertes.
+- FR/EN/AR et RTL fonctionnent ; aucun débordement ni texte visuellement tronqué ; rendu adapté aux petits écrans.
+- Aucun titre, contenu, route, lien, fonctionnalité, API, donnée, calcul, intégration ou signal SEO n'a été modifié.
+- Les cinq pages SEO protégées sont vérifiées explicitement.
+- Les tests, le build et l'audit visuel sont exécutés ; tout contrôle non réalisé est signalé comme non vérifié.
+
+### Gouvernance et état
+
+- Continuer exclusivement sur la branche dédiée `fix/visual-home-score-cards-2026-12-11`, sauf décision ultérieure explicite.
+- La PR #186 reste non fusionnée ; aucun merge, publication ou déploiement sans autorisation explicite.
+- La mise à jour de cette feuille de route ne vaut pas autorisation de modifier les fichiers applicatifs.
+- Les changements de la session 33 (cartes Score exact, Signal Core, ajustements du hero) restent à auditer au regard de cette nouvelle directive. Ne pas les généraliser ni les considérer comme la direction artistique finale avant comparaison avec LiveScoresWebApp et validation du propriétaire.
+- **État au 11 décembre 2026 :** directive et plan consignés dans la feuille de route sur la branche dédiée ; aucun fichier applicatif modifié dans cette session ; aucun merge ni déploiement.
