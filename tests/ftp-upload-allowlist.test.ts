@@ -60,6 +60,7 @@ describe('validated FTP upload allowlist', () => {
       'history-exclusions.json', 'predictions-archive/2026-11-04.json', 'predictions.json',
       'team-context.json', 'transfers.json', 'vip-combos.json', 'win-history.json',
     ]
+    const excludedPaths = [...dataPaths, 'index.html', 'partners/partner-page.html', 'en/ai-correct-score-predictions-evil.html']
     const paths = [
       'index.html', '.htaccess', 'robots.txt', 'sitemap.xml',
       ...dataPaths, 'team-media/crest.jpg', 'partners/partner-page.html',
@@ -69,7 +70,7 @@ describe('validated FTP upload allowlist', () => {
       '_next/static/chunks/app/[locale]/predictions.json/route.js',
       'predeploy-backups/sitemap.xml', 'deploy-manifest.json', 'remote-inventory.tsv',
     ]
-    const plan = buildUploadPlan(input, { codeOnly: true, diffStats: diffStats(paths, { excluded: dataPaths }) })
+    const plan = buildUploadPlan(input, { codeOnly: true, diffStats: diffStats(paths, { excluded: excludedPaths }) })
     const script = plan.commands.join('\n')
     expect(plan.uploadPaths).toEqual(expect.arrayContaining([
       '_next/static/chunks/app/[locale]/predictions.json/route.js',
