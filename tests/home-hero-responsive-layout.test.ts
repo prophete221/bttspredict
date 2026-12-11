@@ -7,7 +7,7 @@ const sectionStart = css.indexOf('14. HERO MOBILE + SIGNAL CORE')
 const mobileStart = css.indexOf('@media (max-width: 640px)', sectionStart)
 const reducedMotionStart = css.indexOf('@media (prefers-reduced-motion: reduce)', mobileStart)
 const mobileRules = css.slice(mobileStart, reducedMotionStart > -1 ? reducedMotionStart : undefined)
-const sectionBeforeMobile = css.slice(sectionStart, mobileStart)
+const globalCtaRules = [...css.slice(0, mobileStart).matchAll(/\\.page-design--home \\.hp-hero__cta-zone\\s*\\{([^}]*)\\}/g)].map(match => match[1]).join('\\n')
 
 describe('homepage hero responsive layout', () => {
   it('keeps the desktop CTA layout as flex instead of forcing the mobile grid globally', () => {
