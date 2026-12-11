@@ -44,4 +44,30 @@ describe('homepage hero responsive layout', () => {
     expect(mobileRules).toContain('min-height: 40px !important')
     expect(mobileRules).not.toMatch(/hp-live__team span[^}]*display:\s*none/)
   })
+
+  it('removes the oversized decorative ball scene from the featured match card', () => {
+    expect(css).toMatch(/\.page-design--home \.hp-live__lab-scene,[\s\S]*?display:\s*none !important/)
+  })
+
+  it('always reserves distinct BTTS and Over 2.5 market tiles without fabricating selections', async () => {
+    const hero = await import('node:fs').then(({ readFileSync }) =>
+      readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Hero.tsx'), 'utf8'),
+    )
+    expect(hero).toContain("label: 'BTTS'")
+    expect(hero).toContain("label: 'Over 2.5'")
+    expect(hero).toContain('Not published')
+    expect(hero).toContain('Non publié')
+    expect(hero).toContain('formatOdds')
+    expect(hero).toContain('coteProposee')
+  })
+
+  it('includes a real VIP destination in the locked featured-card slot', async () => {
+    const hero = await import('node:fs').then(({ readFileSync }) =>
+      readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Hero.tsx'), 'utf8'),
+    )
+    expect(hero).toContain('hp-live__vip-slot')
+    expect(hero).toContain("localizedPath('/vip'")
+    expect(hero).toContain('Réservée aux membres')
+  })
+
 })
