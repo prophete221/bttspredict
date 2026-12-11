@@ -44,6 +44,8 @@ jobs:
       - name: Install isolated Stylelint and axe-core audit tools
         run: |
           npm install --prefix /tmp/btts-audit stylelint@16.26.1 stylelint-config-standard@39.0.1 axe-core@4.10.3
+          ln -s /tmp/btts-audit/node_modules/stylelint node_modules/stylelint
+          ln -s /tmp/btts-audit/node_modules/stylelint-config-standard node_modules/stylelint-config-standard
 
       - name: Run Stylelint on application styles
         run: /tmp/btts-audit/node_modules/.bin/stylelint 'src/**/*.css' --config .stylelintrc.json
