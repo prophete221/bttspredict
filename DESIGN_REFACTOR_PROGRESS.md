@@ -1798,3 +1798,17 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - À valider : tests ciblés, lint, TypeScript, build, captures Playwright hydratées en 390/768/1440 px, puis PR et déploiement code-only après succès. Aucun changement à `main` ou à la production dans cette étape.
 
 - Premier contrôle CI PR #199 : échec isolé d'un test de structure, car l'assertion cherchait la projection des logos dans la route JSON alors que la projection est réalisée dans `extractCorrectScorePicks` (`src/lib/correctScorePredictions.ts`). Le code applicatif n'était pas signalé en échec. Assertion corrigée pour tester le véritable module de projection. Nouvelle exécution CI requise avant toute fusion.
+
+
+## 53. Score Exact : retrait des pourcentages et hero compact — 12 décembre 2026
+
+- Demande utilisateur : plusieurs cartes Score Exact affichent des pourcentages identiques ou répétitifs ; retirer entièrement les pourcentages et ne garder que les scores prévus. Réduire le hero pour obtenir une présentation de plateforme, et relire les textes pour identifier le remplissage générique.
+- Audit complet du contenu visible de la page FR/EN/AR, du composant Score Exact, du rail partenaire et de la section codes promo.
+- Textes génériques identifiés et supprimés du hero/flux : explications vagues sur les « contrôles de qualité des données », « contrôles de publication », « traitement des prochaines affiches » et « sélections du modèle ». Remplacés par des libellés courts décrivant les scores prévus, ou supprimés lorsqu'ils n'apportaient aucune information.
+- Les pourcentages ne sont plus transmis au client dans le flux JSON : la probabilité et la taille d'échantillon restent uniquement des critères internes de validation/filtrage des picks, jamais des éléments de présentation. Les cartes conservent compétition, date/heure, logos, équipes et score prévu.
+- Suppression du bloc métrique et du pied de carte redondant (source et rappel du coup d'envoi déjà présent dans l'en-tête). Hauteur des cartes uniformisée à 216 px.
+- Hero compacté : marges verticales réduites, titre moins massif, description courte, CTA plus compacts. Titre principal et métadonnées SEO non modifiés.
+- Les liens BTTS/Over 2.5, les partenaires et les liens promo existants restent en place à ce stade pour ne pas casser le maillage et les destinations d'affiliation.
+- Branche : `refine/correct-score-compact-hero-copy-2026-12-12`, issue du commit main `c1799a5d4bef99d19c694af1028b4e8a2ec13528`.
+- À faire : tests, lint, TypeScript, build, audit Playwright hydraté 390/768/1440 pour les routes Score Exact réellement publiées, vérifier qu'aucun champ probability/sampleSize n'est livré au navigateur, vérifier logos et scores. Aucune fusion ni mise en production avant les preuves vertes.
+- Audit éditorial : la section codes promo contient une question d'ouverture générique (« Vous ouvrez un compte chez un opérateur partenaire ? ») et un paragraphe d'affiliation long, hors du flux Score Exact. À évaluer séparément avant retrait, car elle porte les liens d'affiliation et le maillage interne ; ne pas supprimer les destinations ni les codes partenaires sans décision produit.
