@@ -1677,3 +1677,18 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le marqueur doit être inclus dans le message du commit de fusion ; le corps de la PR seul ne déclenche pas cette condition.
 - Autorisation explicite de l'utilisateur : déploiement FULL après réussite des validations. Le mode code-only n'est pas adapté à cette livraison.
 - Au moment de cette mise à jour : PR #194 toujours ouverte/non fusionnée ; `main` et la production n'ont pas été modifiés ; aucun transfert FTP effectué.
+
+## 44. Session du 12 décembre 2026 — Hero BTTS du jour et nettoyage des libellés
+
+- Demande : refaire le hero de `/btts/predictions/today` dans les langues disponibles, retirer les formulations génériques du type « matchs avec pronostic » et supprimer les flèches décoratives ajoutées dans les boutons.
+- Branche dédiée : `refine/btts-today-hero-copy-arrows-2026-12-12`, issue de `main`.
+- `src/components/bttsbet/BttsTodayDashboard.tsx` :
+  - hero recomposé en tableau compact : identité/marchés, titre localisé, explication courte, compteur interactif et deux marchés clairement identifiés ;
+  - libellés FR/EN/AR remplacés par « Sélections publiées » / « Published picks » / « الاختيارات المنشورة » ;
+  - formulations « matchs avec pronostic » et « matches with predictions » retirées du compteur et de son aide ;
+  - flèche descendante décorative retirée du bouton d’expansion.
+- `src/app/art-2026.css` : nouvelle direction visuelle responsive graphite/bleu glacier, compteur compact latéral, marchés BTTS et Over 2.5 distincts, adaptation mobile et RTL.
+- Aucun changement des métadonnées, du H1 SEO caché, du flux de données, des calculs, des filtres, des liens partenaires ou des pages SEO protégées.
+- Limite de portée : la route arabe `/ar/btts/predictions/today` n'est pas activée par la politique de routes actuelle ; les chaînes AR sont prêtes dans le composant, mais l'activation de cette URL nécessiterait une décision distincte sur les routes et le sitemap.
+- Le retrait de la flèche du bouton « Voir toutes les affiches » est confirmé dans cette page. Le balayage exhaustif des flèches dans les boutons de toutes les pages reste à effectuer ; ne pas présenter ce nettoyage global comme terminé.
+- Validations build/tests et captures Playwright FR/EN (mobile/tablette/desktop) à exécuter avant toute fusion. Aucun merge ni déploiement.
