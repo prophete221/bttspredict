@@ -1746,3 +1746,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Fichiers modifiés : `src/components/bttsbet/CorrectScoreFeed.tsx`, `src/app/art-2026.css`, `tests/correct-score-card-layout.test.ts`.
 - À faire impérativement avant merge : tests, lint, TypeScript, build et captures Playwright post-correction avec données réellement hydratées aux largeurs 390, 768 et 1440 px ; mesurer les bounding boxes de toutes les cartes et vérifier que leurs hauteurs et alignements sont identiques. Capturer la route EN en priorité, puis FR/AR pour éviter une régression localisée.
 - Déploiement autorisé par l'utilisateur en mode `[code-only]` uniquement. Ne pas fusionner ni annoncer la production avant la réussite des contrôles et la vérification FTP + page live après déploiement.
+
+
+## 48. Réduction du délai d'affichage des pronostics Score Exact — 12 décembre 2026
+
+- Mesure réelle sur la page de production `/en/ai-correct-score-predictions` via navigateur : DOMContentLoaded 127 ms, chargement complet du document 1 448 ms, mais requête `predictions.json` démarrée à 1 456 ms et terminée à environ 7 557 ms.
+- Le fichier transféré pèse 404 933 octets (environ 405 Ko). Les 16 cartes ne sont présentes qu'après cette réponse, soit environ 6,1 s d'attente imputable au chargement du flux complet.
+- Correction ciblée sur la branche PR #198 : produire au build un endpoint statique `/correct-score-feed.json` contenant uniquement les champs nécessaires aux cartes Score Exact, en réutilisant le filtre public qui exclut les données VIP et la validation existante des picks.
+- Le composant doit demander ce petit flux dédié, puis retirer côté navigateur les rencontres dont le coup d'envoi est passé. Ne pas télécharger `/predictions.json` depuis cette page et ne pas désactiver le cache HTTP.
+- Ajouter un test qui protège le chargement compact et l'absence de l'ancien endpoint complet.
+- Mesurer après build et sur la production : taille transférée du nouveau flux, durée de la requête, heure d'apparition des cartes, nombre de sélections et égalité des dimensions des cartes.
+- Aucun changement aux critères, scores, probabilités, SEO, ni au contenu des autres pages. Déploiement autorisé en `[code-only]` uniquement après tests, captures et validation du nouveau flux.
