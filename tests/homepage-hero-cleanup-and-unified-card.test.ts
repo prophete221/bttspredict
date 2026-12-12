@@ -1,0 +1,37 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const hero = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/Hero.tsx'), 'utf8')
+const card = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/PredictionCardV2.tsx'), 'utf8')
+const art = readFileSync(resolve(__dirname, '..', 'src/app/art-2026.css'), 'utf8')
+
+describe('homepage hero cleanup and unified match card', () => {
+  it('removes the complete trust strip and featured-match ticker from the homepage hero', () => {
+    expect(hero).not.toContain('hp-hero__trust')
+    expect(hero).not.toContain('hp-signal-ticker')
+    expect(hero).not.toContain('featuredMatches')
+    expect(hero).not.toContain('predictions.json')
+    expect(hero).toContain('hero-history')
+    expect(hero).toContain('hero-vip-history')
+    expect(hero).toContain('hero-open-matchs')
+  })
+
+  it('keeps the real shared card content and native interactions', () => {
+    expect(card).toContain('TeamLogo')
+    expect(card).toContain('pcv2__odds-strip')
+    expect(card).toContain('VipMarketTeaser')
+    expect(card).toContain('<details className="pcv2__details">')
+    expect(card).toContain('pcv2__more')
+    expect(card).toContain('ShareAnalysisButton')
+  })
+
+  it('styles the production card for graphite, ice-blue, responsive and accessible interaction states', () => {
+    expect(art).toContain('.pcv2:hover')
+    expect(art).toContain('.pcv2:focus-within')
+    expect(art).toContain('@media (max-width: 420px)')
+    expect(art).toContain('@media (prefers-reduced-motion: reduce)')
+    expect(art).toContain('.pcv2__vip-slot')
+    expect(art).toContain('.pcv2__odds-value')
+  })
+})
