@@ -82,7 +82,7 @@ export default function FreePredictionsWidget() {
             {locale === 'fr' ? 'Pronostics du jour' : locale === 'en' ? "Today's predictions" : 'توقعات اليوم'}
           </h2>
           <a href={localizedPath('/btts/predictions/today', locale)} className="text-[11px] font-bold" style={{ color: 'var(--brand-indigo)' }}>
-            {locale === 'fr' ? 'Tous les pronostics →' : locale === 'en' ? 'All predictions →' : 'كل التوقعات ←'}
+            {locale === 'fr' ? 'Tous les pronostics' : locale === 'en' ? 'All predictions' : 'كل التوقعات'}
           </a>
         </div>
 
@@ -96,7 +96,7 @@ export default function FreePredictionsWidget() {
                   : 'تؤدي الروابط إلى المشغلين الشركاء. تحقق من الشروط والتوافر قبل التسجيل. 18+.'}
             </p>
             <a href={localizedPath('/code-promo-linebet', locale)} className="shrink-0 text-[11px] font-bold" style={{ color: 'var(--brand-indigo)' }}>
-              {locale === 'fr' ? 'Voir les guides →' : locale === 'en' ? 'Partner guides →' : 'أدلة الشركاء ←'}
+              {locale === 'fr' ? 'Voir les guides' : locale === 'en' ? 'Partner guides' : 'أدلة الشركاء'}
             </a>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function FreePredictionsWidget() {
               {locale === 'fr' ? 'Aucun pronostic du jour n’est disponible pour le moment.' : locale === 'en' ? 'No predictions are available today yet.' : 'لا توجد توقعات متاحة اليوم حالياً.'}
             </p>
             <a href={localizedPath('/btts/predictions/today', locale)} className="mt-2 inline-block text-xs font-bold" style={{ color: 'var(--brand-indigo)' }}>
-              {locale === 'fr' ? 'Ouvrir le tableau du jour →' : locale === 'en' ? 'Open today’s dashboard →' : 'افتح لوحة اليوم ←'}
+              {locale === 'fr' ? 'Ouvrir le tableau du jour' : locale === 'en' ? 'Open today’s dashboard' : 'افتح لوحة اليوم'}
             </a>
           </div>
         )}

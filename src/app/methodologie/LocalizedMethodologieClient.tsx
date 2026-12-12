@@ -16,7 +16,7 @@ const COPY = {
     limits: 'Le flux public validé ne contient actuellement que BTTS et Over 2.5. Aucun score exact ni combiné calculé localement n’est ajouté.',
     coverage: 'Le flux public ne représente pas le calendrier complet des championnats. Seules les rencontres avec un pick valide apparaissent; la couverture dépend des données publiées disponibles.',
     quality: 'Résultats et contrôles', qualityBody: 'Par défaut, les pages affichent tous les picks valides à venir, sans coupure fixe à J+7. Les filtres facultatifs peuvent réduire la liste mais ne créent ni ne modifient les picks. Les doublons, marchés contradictoires et coups d’envoi passés sont écartés.',
-    risk: 'Une estimation n’est pas une garantie. Les paris sportifs comportent un risque de perte. 18+.', cta: 'Voir les picks disponibles →', responsible: 'Jouer de manière responsable →',
+    risk: 'Une estimation n’est pas une garantie. Les paris sportifs comportent un risque de perte. 18+.', cta: 'Voir les picks disponibles', responsible: 'Jouer de manière responsable',
   },
   en: {
     badge: 'Methodology', title: 'How our predictions work',
@@ -27,7 +27,7 @@ const COPY = {
     limits: 'The validated public feed currently supports BTTS and Over 2.5. No exact-score pick or locally calculated combo is added.',
     coverage: 'The public feed is not a complete fixture schedule. Only matches with a validated pick appear; coverage depends on the published data available.',
     quality: 'Results and checks', qualityBody: 'By default, all valid upcoming picks are displayed, with no fixed J+7 cutoff. Optional filters can narrow the list but do not create or change picks. Duplicates, conflicting markets and kickoffs that have passed are excluded.',
-    risk: 'An estimate is not a guarantee. Sports betting carries a risk of loss. 18+.', cta: 'See available picks →', responsible: 'Play responsibly →',
+    risk: 'An estimate is not a guarantee. Sports betting carries a risk of loss. 18+.', cta: 'See available picks', responsible: 'Play responsibly',
   },
   ar: {
     badge: 'المنهجية', title: 'كيف تعمل توقعاتنا',
@@ -38,7 +38,7 @@ const COPY = {
     limits: 'تدعم البيانات العامة المعتمدة حالياً BTTS وOver 2.5 فقط. لا نضيف نتيجة دقيقة أو مجموعة محسوبة محلياً.',
     coverage: 'لا تمثل البيانات العامة جدولاً كاملاً للمباريات. تظهر فقط اللقاءات التي لديها اختيار موثّق؛ ويعتمد نطاق التغطية على البيانات المنشورة المتاحة.',
     quality: 'النتائج والتحقق', qualityBody: 'تُعرض افتراضياً جميع الاختيارات القادمة والمعتمدة دون حد زمني ثابت عند J+7. يمكن للمرشحات الاختيارية تقليص القائمة لكنها لا تنشئ الاختيارات ولا تغيّرها. تُستبعد التكرارات والأسواق المتعارضة والمباريات التي بدأ وقتها.',
-    risk: 'التقدير ليس ضماناً. تنطوي المراهنات على خطر الخسارة. +18.', cta: 'عرض الاختيارات المتاحة ←', responsible: 'العب بمسؤولية ←',
+    risk: 'التقدير ليس ضماناً. تنطوي المراهنات على خطر الخسارة. +18.', cta: 'عرض الاختيارات المتاحة', responsible: 'العب بمسؤولية',
   },
 } as const
 
