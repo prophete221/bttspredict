@@ -61,6 +61,7 @@ describe('exact score hero copy and compact layout', () => {
   it('keeps the page hero compact and removes generic model-processing copy', () => {
     expect(page).toContain('pt-2 pb-4')
     expect(page).toContain('text-2xl sm:text-3xl md:text-4xl')
+    expect(page).not.toContain('copy.intro')
     expect(page).not.toContain('contrôles de publication')
     expect(page).not.toContain('publication checks')
     expect(page).not.toContain('التحقق من جودة بيانات')
