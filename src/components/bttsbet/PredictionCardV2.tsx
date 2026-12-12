@@ -208,7 +208,7 @@ export default function PredictionCardV2({
     >
       {/* ── En-tête : compétition + statut + résultat vérifié ── */}
       <header className="pcv2__head">
-        <span className="pcv2__comp">{league}</span>
+        <span className="pcv2__comp"><span className="pcv2__comp-icon" aria-hidden="true">🏆</span><span>{league}</span></span>
         <span className="pcv2__head-chips">
           {resultChip && (
             <span className={resultChip.cls}>
@@ -218,6 +218,7 @@ export default function PredictionCardV2({
             </span>
           )}
           <span className={statusChip.cls}>
+            <span className="pcv2__status-icon" aria-hidden="true">{status === 'live' ? '🔴' : status === 'finished' ? '✓' : '🗓️'}</span>
             <span className="pcv2__status-dot" aria-hidden="true" />
             {statusChip.label}
           </span>
@@ -249,7 +250,9 @@ export default function PredictionCardV2({
         <p className="pcv2__kick-day" style={{ textAlign: 'center', margin: '0 0 6px' }} role="status">{countdown}</p>
       )}
 
-      {/* ── Point focal : marché + sélection + probabilité ── */}
+      {/* ── Deux marchés principaux présentés à égalité ── */}
+      <div className={heroPick && otherPick ? "pcv2__market-pair" : undefined}>
+      {/* ── Marché BTTS / Over 2.5 ── */}
       <div className="pcv2__focus">
         <div className="pcv2__focus-row">
           <span className="pcv2__market">
@@ -289,7 +292,7 @@ export default function PredictionCardV2({
         <div className="pcv2__tiles">
           <div className="pcv2__tile" data-market={otherPick.market}>
             <div className="pcv2__tile-k">
-              <span>{L.market(otherPick.market)}</span>
+              <span className="pcv2__tile-market-label"><span aria-hidden="true">{otherPick.market === 'BTTS' ? '⚽' : '🎯'}</span>{L.market(otherPick.market)}</span>
               <span data-prediction={otherPick.prediction === 'Oui' ? 'yes' : 'no'}>
                 {otherPick.prediction === 'Oui' ? (lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui') : (lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non')}
               </span>
@@ -307,11 +310,12 @@ export default function PredictionCardV2({
       ) : otherMissingMarket ? (
         <div className="pcv2__tiles">
           <div className="pcv2__tile" data-market={otherMissingMarket === 'BTTS' ? 'BTTS' : 'O2.5'}>
-            <div className="pcv2__tile-k"><span>{L.market(otherMissingMarket === 'BTTS' ? 'BTTS' : 'O2.5')}</span></div>
+            <div className="pcv2__tile-k"><span className="pcv2__tile-market-label"><span aria-hidden="true">{otherMissingMarket === 'BTTS' ? '⚽' : '🎯'}</span>{L.market(otherMissingMarket === 'BTTS' ? 'BTTS' : 'O2.5')}</span></div>
             <MissingMarketVipLink locale={lang} market={otherMissingMarket} />
           </div>
         </div>
       ) : null}
+      </div>
 
       {compactMarketRows.length > 0 && (
         <div className="pcv2__market-strip" aria-label={lang === 'en' ? 'Additional match markets' : lang === 'ar' ? 'أسواق إضافية للمباراة' : 'Marchés complémentaires du match'}>
@@ -327,7 +331,7 @@ export default function PredictionCardV2({
       {/* Verified market odds are visible in the card, only when a source publishes them. */}
       {hasOdds && odds && (
         <div className="pcv2__odds-strip" aria-label={L.odds} dir="ltr">
-          <span className="pcv2__odds-title">{L.odds}</span>
+          <span className="pcv2__odds-title"><span aria-hidden="true">📊</span> {L.odds}</span>
           {odds.home != null && <span className="pcv2__odds-value"><small>1</small><b>{odds.home}</b></span>}
           {odds.draw != null && <span className="pcv2__odds-value"><small>N</small><b>{odds.draw}</b></span>}
           {odds.away != null && <span className="pcv2__odds-value"><small>2</small><b>{odds.away}</b></span>}
@@ -368,12 +372,16 @@ export default function PredictionCardV2({
           )}
         </span>
         {matchPath && (
-          <Link href={matchPath} className="pcv2__more" aria-label={`${L.open} — ${home} ${lang === 'ar' ? 'ضد' : 'vs'} ${away}`}>
-            <span>{L.open}</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true" focusable="false">
-              <path d="M7 17L17 7" /><path d="M9 7h8v8" />
-            </svg>
-          </Link>
+          <div className="pcv2__actions">
+            <Link href={matchPath} className="pcv2__more pcv2__action pcv2__action--details" aria-label={`${L.open} — ${home} ${lang === 'ar' ? 'ضد' : 'vs'} ${away}`}>
+              <span aria-hidden="true">⚽</span>
+              <span>{L.open}</span>
+            </Link>
+            <Link href={lang === 'fr' ? '/vip' : `/${lang}/vip`} className="pcv2__action pcv2__action--vip">
+              <span aria-hidden="true">👑</span>
+              <span>VIP</span>
+            </Link>
+          </div>
         )}
       </footer>
     </article>
