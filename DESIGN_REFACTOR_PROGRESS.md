@@ -1939,3 +1939,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajustement responsive spécifique aux petits écrans : libellés autorisés à revenir à la ligne, valeurs et probabilités restent lisibles, marges compactes.
 - Les états avec un seul marché ou un marché VIP manquant gardent leur rendu existant.
 - Capture réelle et contrôles CI requis sur le dernier commit avant validation visuelle. Branche dédiée uniquement ; aucun merge ni déploiement.
+
+
+## 64. Règle permanente de validation visuelle avant déploiement — 12 décembre 2026
+
+- Après chaque correction, mettre à jour immédiatement cette feuille de route : fichiers touchés, objectif, état, contrôles exécutés et éventuels points restant à corriger.
+- Avant toute demande de déploiement, fournir au propriétaire une capture d'écran MOBILE réelle de chaque page modifiée destinée à être déployée.
+- La capture doit provenir de la version compilée du commit exact proposé au déploiement, et non d'une maquette, d'une image générée, d'une ancienne capture ou de la page de production non modifiée.
+- Vérifier la largeur mobile, les débordements horizontaux, la lisibilité, les alignements, les états des composants et les erreurs console. Fournir un lien direct vers l'image/capture vérifiée et vers l'audit.
+- Attendre l'approbation explicite du propriétaire sur les captures avant tout merge ou déploiement. Aucun déploiement implicite.
+- Si la capture ou l'audit échoue / manque, arrêter le processus et corriger avant de présenter la modification comme prête.
