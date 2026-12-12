@@ -81,7 +81,7 @@ function makeCopy(lang: 'fr' | 'en' | 'ar') {
       markets: 'By market', tiers: 'Verified results by selection tier', leagues: 'Verified results by competition',
       tableLeague: 'Competition', tableWin: 'Wins', tableLost: 'Losses', tableRate: 'Rate', tableSample: 'Sample',
       won: 'Wins', lost: 'Losses',
-      verifiedOn: 'Verified match results only.', updated: 'Last data update', method: 'Methodology', results: 'Verified results →', today: 'Today’s predictions →',
+      verifiedOn: 'Verified match results only.', updated: 'Last data update', method: 'Methodology', results: 'Verified results', today: 'Today’s predictions',
       loading: 'Loading statistics…', error: 'Unable to load statistics data.', retry: 'Retry',
       disclaimer: '18+ · Sports betting carries a risk of loss. No future result is guaranteed. BTTSPredict does not take bets or hold funds.',
     }
@@ -97,7 +97,7 @@ function makeCopy(lang: 'fr' | 'en' | 'ar') {
       markets: 'حسب السوق', tiers: 'حسب مستوى الاختيار', leagues: 'حسب المسابقة',
       tableLeague: 'المسابقة', tableWin: 'فوز', tableLost: 'خسارة', tableRate: 'المعدل', tableSample: 'العينة',
       won: 'فوز', lost: 'خسارة',
-      verifiedOn: 'النتائج الموثقة فقط.', updated: 'آخر تحديث للبيانات', method: 'المنهجية', results: 'النتائج الموثقة ←', today: 'توقعات اليوم ←',
+      verifiedOn: 'النتائج الموثقة فقط.', updated: 'آخر تحديث للبيانات', method: 'المنهجية', results: 'النتائج الموثقة', today: 'توقعات اليوم',
       loading: 'جار تحميل الإحصائيات…', error: 'تعذر تحميل بيانات الإحصائيات.', retry: 'إعادة المحاولة',
       disclaimer: '18+ · المراهنات الرياضية تنطوي على خطر الخسارة. لا توجد ضمانات لأي نتيجة مستقبلية. BTTSPredict لا يقبل الرهانات ولا يحتفظ بالأموال.',
     }
@@ -112,7 +112,7 @@ function makeCopy(lang: 'fr' | 'en' | 'ar') {
     markets: 'Par marché', tiers: 'Résultats vérifiés par niveau de sélection', leagues: 'Résultats vérifiés par compétition',
     tableLeague: 'Compétition', tableWin: 'Gagnés', tableLost: 'Perdus', tableRate: 'Taux', tableSample: 'Échantillon',
     won: 'Gagnés', lost: 'Perdus',
-    verifiedOn: 'Résultats de matchs vérifiés.', updated: 'Dernière mise à jour des données', method: 'Méthodologie', results: 'Résultats vérifiés →', today: 'Pronostics du jour →',
+    verifiedOn: 'Résultats de matchs vérifiés.', updated: 'Dernière mise à jour des données', method: 'Méthodologie', results: 'Résultats vérifiés', today: 'Pronostics du jour',
     loading: 'Chargement des statistiques…', error: 'Impossible de charger les données de statistiques.', retry: 'Réessayer',
     disclaimer: '18+ · Les paris sportifs comportent un risque de perte. Aucun résultat futur n\'est garanti. BTTSPredict ne prend pas de paris et ne reçoit pas de dépôts destinés aux bookmakers. Le paiement VIP se fait en crypto ; l’accès est activé après vérification du paiement.',
   }
@@ -274,7 +274,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
         <Link href={lang === 'fr' ? '/methodologie' : `/${lang}/methodologie`} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[rgba(47,125,255,0.6)] transition-colors">
-          <div className="text-sm font-bold text-[var(--text-primary)]">{copy.method} →</div>
+          <div className="text-sm font-bold text-[var(--text-primary)]">{copy.method}</div>
         </Link>
         <Link href={lang === 'fr' ? '/resultats-verifies' : `/${lang}/resultats-verifies`} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[rgba(47,125,255,0.6)] transition-colors">
           <div className="text-sm font-bold text-[var(--text-primary)]">{copy.results}</div>
