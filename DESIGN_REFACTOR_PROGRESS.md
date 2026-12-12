@@ -1692,3 +1692,20 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Limite de portée : la route arabe `/ar/btts/predictions/today` n'est pas activée par la politique de routes actuelle ; les chaînes AR sont prêtes dans le composant, mais l'activation de cette URL nécessiterait une décision distincte sur les routes et le sitemap.
 - Le retrait de la flèche du bouton « Voir toutes les affiches » est confirmé dans cette page. Le balayage exhaustif des flèches dans les boutons de toutes les pages reste à effectuer ; ne pas présenter ce nettoyage global comme terminé.
 - Validations build/tests et captures Playwright FR/EN (mobile/tablette/desktop) à exécuter avant toute fusion. Aucun merge ni déploiement.
+
+
+## 45. Nettoyage des flèches décoratives sur les CTA et pages de match — 12 décembre 2026
+
+- Demande : retirer les flèches décoratives des boutons/liens d'action dans l'ensemble du site, avec une attention particulière aux CTA des pages individuelles de match.
+- Branche dédiée : `cleanup/site-button-arrows-match-pages-2026-12-12`, issue du `main` après le commit de fusion `0c68c619ea4d30cb3d81f366050995f9ac181312`.
+- Nettoyage effectué sur les libellés de CTA localisés :
+  - `src/app/match/[slug]/page.tsx` : boutons/cartes « Voir les pronostics du jour » et « Pronostics premium » en FR/EN/AR, sans glyphes directionnels.
+  - `src/components/bttsbet/FreePredictionsWidget.tsx` : liens d'accès aux pronostics, guides partenaires et tableau du jour FR/EN/AR.
+  - `src/app/historique/HistoriqueClient.tsx` : liens vers la méthodologie et les pronostics du jour FR/EN/AR.
+  - `src/app/methodologie/LocalizedMethodologieClient.tsx` : CTA vers les sélections et lien de jeu responsable FR/EN/AR.
+  - `src/app/statistiques/StatistiquesClient.tsx` : liens résultats, pronostics du jour et lien méthodologie.
+  - `src/app/over-2-5/statistics/page.tsx` et `src/app/btts-and-over-2-5-predictions-today/page.tsx` : cartes de navigation vers les pages de pronostics, score exact et résultats.
+- Aucun changement des destinations des liens, de la logique métier, des données, des filtres, des routes ou des métadonnées SEO.
+- Les flèches de clavier du carrousel, les contrôles fonctionnels de menus/accordéons et les chevrons de composants UI ne sont pas des décorations de CTA : ils restent intacts.
+- Contrôle ciblé des sources : les libellés CTA listés ci-dessus ont été débarrassés des flèches. La validation automatisée (tests, lint, TypeScript, build) et les captures visuelles doivent encore être exécutées sur cette branche.
+- État : modifications poussées sur la branche dédiée ; aucune fusion ni mise en production effectuée. Ne pas présenter le nettoyage comme livré en production avant CI, revue des captures et autorisation de fusion/déploiement.
