@@ -464,42 +464,37 @@ export default function BttsTodayDashboard({
   const countAriaLabel = lang === 'fr'
     ? quickFilter === 'today'
       ? `${animCount} matchs du jour affichés. Touchez pour revenir à tous les matchs avec pronostic.`
-      : `${animCount} sélections affichées. Touchez pour voir les rencontres du jour.`
+      : `${animCount} matchs avec pronostic. Touchez pour filtrer les matchs du jour.`
     : lang === 'en'
       ? quickFilter === 'today'
         ? `${animCount} matches today. Activate to show all prediction matches.`
-        : `${animCount} published picks shown. Activate to view today’s fixtures.`
+        : `${animCount} matches with predictions. Activate to filter today’s matches.`
       : quickFilter === 'today'
         ? `${animCount} مباراة اليوم. اضغط لعرض جميع المباريات ذات التوقعات.`
-        : `${animCount} اختيار معروض. اضغط لعرض مباريات اليوم.`
+        : `${animCount} مباراة لها توقعات. اضغط لعرض مباريات اليوم فقط.`
 
   // ─── Render ───────────────────────────────────────────────────────────
   return (
-    <section id="btts-today-dashboard" ref={sectionRef} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className="fi-today-dashboard max-w-[1200px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
+    <section id="btts-today-dashboard" ref={sectionRef} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className="fi-today-dashboard max-w-[1200px] mx-auto px-3 sm:px-4 py-3 sm:py-4">
 
       {/* ─── HERO : tableau de sélection, sans jargon générique ─── */}
       <header className="btx-hero btx-hero--editorial btx-rev mb-4" style={{ ['--d' as string]: '0ms' }}>
         <div className="btx-hero__topline">
-          <span className="btx-eyebrow"><span className="btx-eyebrow-dot" aria-hidden="true" />BTTSPredict · {lang === 'fr' ? 'Marchés suivis' : lang === 'en' ? 'Tracked markets' : 'الأسواق المتابعة'}</span>
-          <span className="btx-hero__live"><i aria-hidden="true" />{lang === 'fr' ? 'Flux public' : lang === 'en' ? 'Public feed' : 'البيانات العامة'}</span>
+          <span className="btx-eyebrow"><span className="btx-eyebrow-dot" aria-hidden="true" />BTTSPredict</span>
         </div>
         <div className="btx-hero__body">
           <div className="btx-hero__heading">
-            <p className="btx-hero__kicker">FOOTBALL · BTTS · OVER 2.5</p>
-            <h2 className="btx-title">{lang === 'fr' ? <>Les sélections <em>du jour</em></> : lang === 'en' ? <>Today’s <em>selections</em></> : <>اختيارات <em>اليوم</em></>}</h2>
-            <p className="btx-sub">{lang === 'fr' ? 'Les choix publiés apparaissent après validation. Chaque marché est présenté séparément.' : lang === 'en' ? 'Published picks appear after validation. Each market is shown separately.' : 'تظهر الاختيارات المنشورة بعد التحقق، مع عرض كل سوق على حدة.'}</p>
+            <h2 className="btx-title">{lang === 'fr' ? <>Pronostics <em>du jour</em></> : lang === 'en' ? <>Today’s <em>predictions</em></> : <>توقعات <em>اليوم</em></>}</h2>
           </div>
-          <button type="button" className={`btx-stat btx-hero__count${quickFilter === 'today' ? ' is-selected' : ''}`} aria-pressed={quickFilter === 'today'} aria-controls="btx-dashboard-grid" aria-describedby="btx-metric-help" aria-label={countAriaLabel} onClick={() => selectMetric('today')}>
+          <button type="button" className={`btx-stat btx-hero__count${quickFilter === 'today' ? ' is-selected' : ''}`} aria-pressed={quickFilter === 'today'} aria-controls="btx-dashboard-grid" aria-label={countAriaLabel} onClick={() => selectMetric('today')}>
             <span className="btx-stat__label">{countLabel}</span>
             <strong className="btx-stat__value">{animCount}</strong>
-            <span className="btx-hero__count-foot">{lang === 'fr' ? 'Rencontres du jour' : lang === 'en' ? 'Today’s fixtures' : 'مباريات اليوم'}</span>
           </button>
         </div>
         <div className="btx-hero__markets" aria-label={lang === 'fr' ? 'Marchés couverts' : lang === 'en' ? 'Markets covered' : 'الأسواق المتاحة'}>
           <span className="btx-hero__market btx-hero__market--btts">BTTS <small>{lang === 'fr' ? 'Les deux équipes marquent' : lang === 'en' ? 'Both teams to score' : 'يسجل الفريقان'}</small></span>
           <span className="btx-hero__market btx-hero__market--over">Over 2.5 <small>{lang === 'fr' ? 'Au moins 3 buts' : lang === 'en' ? 'At least 3 goals' : '3 أهداف على الأقل'}</small></span>
         </div>
-        <p id="btx-metric-help" className="btx-period-note">{lang === 'fr' ? 'Touchez le compteur pour afficher uniquement les rencontres du jour.' : lang === 'en' ? 'Tap the counter to show today’s fixtures only.' : 'اضغط على العداد لعرض مباريات اليوم فقط.'}</p>
       </header>
 
       <div id="btx-dashboard-grid" className="btx-dashboard-grid">
