@@ -5,6 +5,7 @@ const feed = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Correct
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
 const feedRoute = readFileSync(resolve(process.cwd(), 'src/app/correct-score-feed.json/route.ts'), 'utf8')
 const feedData = readFileSync(resolve(process.cwd(), 'src/lib/correctScorePredictions.ts'), 'utf8')
+const page = readFileSync(resolve(process.cwd(), 'src/app/ai-correct-score-predictions/page.tsx'), 'utf8')
 describe('exact score card data loading', () => {
   it('uses a compact static feed instead of downloading the full predictions payload', () => {
     expect(feed).toContain("fetch('/correct-score-feed.json')")
@@ -52,5 +53,17 @@ describe('exact score card dimensions', () => {
     expect(css).toContain('-webkit-line-clamp:2')
     expect(css).toContain('overflow-wrap:anywhere')
     expect(css).toContain('.correct-score-card__score')
+  })
+})
+
+
+describe('exact score hero copy and compact layout', () => {
+  it('keeps the page hero compact and removes generic model-processing copy', () => {
+    expect(page).toContain('pt-2 pb-4')
+    expect(page).toContain('text-2xl sm:text-3xl md:text-4xl')
+    expect(page).not.toContain('contrôles de publication')
+    expect(page).not.toContain('publication checks')
+    expect(page).not.toContain('التحقق من جودة بيانات')
+    expect(page).not.toContain('copy.warning')
   })
 })
