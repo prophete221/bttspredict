@@ -1778,3 +1778,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajout de `tests/performance-dashboard-history-cta.test.ts` pour vérifier l'absence du bouton, de sa destination et de la clé de traduction.
 - Portée volontairement limitée au bouton « Explore the full history » du tableau de performance. Les autres accès à la page Historique et le fonctionnement de l'historique public ne sont pas modifiés.
 - Cette modification est incluse dans la PR #198 et doit passer à nouveau par tests, lint, TypeScript, build et audit visuel ciblé avant le déploiement code-only déjà autorisé.
+
+
+## 51. Correction du périmètre réel de l'audit visuel PR #198 — 12 décembre 2026
+
+- Échec constaté sur le run visuel 48967466834, commit `de0ae62f6c6a6358c1f15ff1831cd19350fd8d17` : les tests applicatifs, tests Python, lint, TypeScript et build ont réussi ; l'étape Playwright a échoué avant capture car trois routes demandées n'existent pas dans l'export statique.
+- Le manifeste de build Next.js confirme les routes réellement générées : accueil FR `/`, accueil EN `/en`, Score Exact FR `/ai-correct-score-predictions`, Score Exact EN `/en/ai-correct-score-predictions`. Aucun accueil arabe ni page Score Exact arabe n'est généré par la politique de routes actuelle. Ne pas créer ou activer ces routes pour contourner l'audit.
+- Correction du workflow visuel sur la branche PR #198 : périmètre limité aux quatre routes effectivement publiées et directement impactées : `/`, `/en`, `/ai-correct-score-predictions`, `/en/ai-correct-score-predictions`. Chaque route doit produire trois captures complètes (390, 768, 1440 px), soit 12 captures attendues.
+- Commit workflow : `e745163c642076e8398cef26068354306be876ce`. Le prochain run doit être contrôlé sur ce commit ou son descendant. La correction de configuration n'est pas une preuve de réussite : attendre l'audit Playwright, vérifier l'artefact et les captures, puis seulement envisager la fusion code-only déjà autorisée.
+- Aucun changement de route applicative, contenu SEO, production ou main. Aucun merge/déploiement à ce stade.
