@@ -1709,3 +1709,22 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Les flèches de clavier du carrousel, les contrôles fonctionnels de menus/accordéons et les chevrons de composants UI ne sont pas des décorations de CTA : ils restent intacts.
 - Contrôle ciblé des sources : les libellés CTA listés ci-dessus ont été débarrassés des flèches. La validation automatisée (tests, lint, TypeScript, build) et les captures visuelles doivent encore être exécutées sur cette branche.
 - État : modifications poussées sur la branche dédiée ; aucune fusion ni mise en production effectuée. Ne pas présenter le nettoyage comme livré en production avant CI, revue des captures et autorisation de fusion/déploiement.
+
+
+## 46. Rectification vérifiée des cartes Score Exact et audit honnête — 12 décembre 2026
+
+- L'utilisateur a signalé que les cartes de `/ai-correct-score-predictions` restaient mal dimensionnées malgré un précédent compte rendu les déclarant corrigées. Le compte rendu précédent était prématuré : une règle CSS de 320 px existait, mais le rendu de production n'avait pas été validé visuellement. Ne plus assimiler présence d'une règle CSS ou réussite CI à une correction visuelle confirmée.
+- Inspection visuelle Playwright réelle sur la branche dédiée, captures intégrales aux largeurs 390, 768 et 1440 px, routes FR et EN. Audit global : 184 routes, 552 captures, 0 échec, 0 débordement horizontal, 0 erreur console. Artefact GitHub : `bttspredict-complete-visual-audit`, ID `16604719738`, run `48945233724`.
+- Diagnostic visuel de la page Score Exact avant correction :
+  - cartes trop hautes (320 px), avec densité verticale excessive sur mobile ;
+  - grille en deux colonnes dès 768 px, comprimant inutilement les cartes sur tablette ;
+  - zones métriques avec padding excessif par rapport au contenu.
+- Correction ajoutée sur la même branche que le nettoyage des flèches :
+  - cartes ramenées de 320 à 280 px ;
+  - rangées internes resserrées (44/96/80 px + pied de carte) ;
+  - cartes métriques compactées avec padding 8 px ;
+  - grille à une colonne jusqu'à 899 px, deux colonnes à partir de 900 px.
+- Test `tests/correct-score-card-layout.test.ts` adapté aux nouvelles dimensions et au breakpoint tablette.
+- Aucun changement aux prédictions, probabilités, sources, calculs, données, textes SEO, destinations de liens ou pages SEO protégées.
+- Captures post-correction, tests, lint, TypeScript et build encore requis. Aucun merge/déploiement tant que les preuves post-correction ne sont pas vertes.
+- Déploiement demandé par l'utilisateur : mode `code-only` obligatoire pour les corrections de code afin d'éviter le refresh ESPN/Gemini et la purge FTP. Utiliser le marqueur `[code-only]` dans le message de commit de fusion ; le workflow confirme qu'il saute le refresh public et la purge/prune. Vérifier l'allowlist différentielle et le succès FTP avant d'annoncer la mise en production.
