@@ -1919,3 +1919,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun changement aux données, calculs, probabilités, cotes, flux, sélections, contenus SEO, métadonnées, canonicals, pages protégées ou intégrations.
 - Branche dédiée : `design/card-mobile-polish-2026-12-12`, issue du commit de production `ff2b00d8c6bc077c8c7fe4409e170d6b884c822f`. Aucun merge ni déploiement autorisé.
 - Validation à effectuer : CI complète, lint, TypeScript, build statique et captures Playwright réelles à 390/768/1440 px sur accueil FR/EN, BTTS FR/EN et Match Center ; vérifier aussi une page arabe réellement publiée pour le RTL.
+
+
+## 62. Iconographie complète de la carte compacte — 12 décembre 2026
+
+- Ajout d'une iconographie cohérente dans la carte partagée : 🏆 compétition, 🗓️ à venir / 🔴 direct / ✓ terminé, ⚽ BTTS, 🎯 Over 2.5, 📊 cotes, 👑 espace VIP et 🔒 marchés VIP verrouillés.
+- Les logos officiels des équipes restent gérés par TeamLogo ; aucune fausse identité de club n'est ajoutée. Les icônes décoratives sont masquées aux lecteurs d'écran lorsque le libellé textuel porte déjà l'information.
+- Conservation de la carte compacte approuvée, des deux CTA côte à côte, des couleurs graphite/bleu glacier et de l'or réservé au VIP.
+- Compatibilité restaurée pour les intégrations/tests historiques : le lien « Fiche du match / Match details » conserve la classe CSS historique `pcv2__more` en plus de ses nouvelles classes ; son URL réelle reste `matchPath`.
+- Les derniers workflows PR #202 ont révélé 4 échecs de tests sur 1 022 : trois assertions dépendaient de `pcv2__more` (dont deux sélecteurs DOM), et un échec de capture visuelle était la conséquence de l'arrêt précoce des tests. Le correctif doit être revalidé par une nouvelle CI et un nouvel audit Playwright complet avant toute fusion.
+- Aucun changement aux prédictions, probabilités, cotes, flux, règles métier, SEO, métadonnées, pages protégées, intégrations ou production. Toujours aucune fusion ni aucun déploiement autorisé.
