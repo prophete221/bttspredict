@@ -368,12 +368,16 @@ export default function PredictionCardV2({
           )}
         </span>
         {matchPath && (
-          <Link href={matchPath} className="pcv2__more" aria-label={`${L.open} — ${home} ${lang === 'ar' ? 'ضد' : 'vs'} ${away}`}>
-            <span>{L.open}</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true" focusable="false">
-              <path d="M7 17L17 7" /><path d="M9 7h8v8" />
-            </svg>
-          </Link>
+          <div className="pcv2__actions">
+            <Link href={matchPath} className="pcv2__action pcv2__action--details" aria-label={`${L.open} — ${home} ${lang === 'ar' ? 'ضد' : 'vs'} ${away}`}>
+              <span aria-hidden="true">⚽</span>
+              <span>{L.open}</span>
+            </Link>
+            <Link href={lang === 'fr' ? '/vip' : `/${lang}/vip`} className="pcv2__action pcv2__action--vip">
+              <span aria-hidden="true">👑</span>
+              <span>VIP</span>
+            </Link>
+          </div>
         )}
       </footer>
     </article>
