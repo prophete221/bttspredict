@@ -34,7 +34,6 @@ describe('homepage hero cleanup and unified match card', () => {
     expect(i18n).toContain('Des résultats consultables, pas des promesses.')
     expect(i18n).toContain('Checkable results, not promises.')
     expect(i18n).toContain('نتائج قابلة للتحقق، لا وعود.')
-    expect(i18n).not.toContain('Des résultats consultables, pas des promesses.')
     expect(i18n).toContain('Aucun match ne dispose d’un pronostic publié pour le moment.')
     expect(i18n).toContain('No match has a published pick at the moment.')
   })
