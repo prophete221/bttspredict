@@ -1728,3 +1728,21 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun changement aux prédictions, probabilités, sources, calculs, données, textes SEO, destinations de liens ou pages SEO protégées.
 - Captures post-correction, tests, lint, TypeScript et build encore requis. Aucun merge/déploiement tant que les preuves post-correction ne sont pas vertes.
 - Déploiement demandé par l'utilisateur : mode `code-only` obligatoire pour les corrections de code afin d'éviter le refresh ESPN/Gemini et la purge FTP. Utiliser le marqueur `[code-only]` dans le message de commit de fusion ; le workflow confirme qu'il saute le refresh public et la purge/prune. Vérifier l'allowlist différentielle et le succès FTP avant d'annoncer la mise en production.
+
+
+## 47. Correction réelle des cartes Score Exact EN — 12 décembre 2026
+
+- Signalement utilisateur : sur `/en/ai-correct-score-predictions`, les cartes restent de hauteurs différentes et leurs contenus ne sont pas alignés ; retrait demandé de « Recent matches analysed ».
+- Inspection de la page publique : HTTP 200. Le HTML serveur ne contient que le shell de chargement avant hydratation ; il ne permet pas à lui seul de valider la géométrie des cartes remplies.
+- Cause identifiée dans `CorrectScoreFeed.tsx` : les styles de grille précédents imposaient une hauteur, mais la structure interne mélangeait des contraintes min-height, padding et flex-wrap ; le libellé et la valeur « Recent matches analysed » restaient également rendus dans chaque carte. Le sélecteur d'équipe n'était pas appliqué symétriquement aux deux équipes.
+- Correction de structure :
+  - cartes à hauteur fixe identique de 300 px, grille avec rangées implicites de 300 px et alignement stretch ;
+  - quatre rangées internes explicites (44 px / espace flexible / 72 px / 44 px), avec box-sizing border-box et overflow contrôlé ;
+  - en-tête, affiche, score, métrique et pied de carte ont des classes dédiées, sans dépendre de mélanges Tailwind flex/grid contradictoires ;
+  - classe d'équipe commune appliquée aux deux équipes, noms longs limités à deux lignes ;
+  - retrait complet de la métrique « Recent matches analysed » et de ses traductions FR/AR ; seule l'estimation du modèle reste affichée.
+- Test de régression mis à jour pour vérifier la hauteur uniforme, la structure des équipes et l'absence du bloc échantillon dans les trois langues.
+- Branche dédiée : `fix/score-card-uniform-en-remove-sample-2026-12-12`, issue du main après commit `ebdccf03422053a2f3b26391b69d899d80bce7d3`.
+- Fichiers modifiés : `src/components/bttsbet/CorrectScoreFeed.tsx`, `src/app/art-2026.css`, `tests/correct-score-card-layout.test.ts`.
+- À faire impérativement avant merge : tests, lint, TypeScript, build et captures Playwright post-correction avec données réellement hydratées aux largeurs 390, 768 et 1440 px ; mesurer les bounding boxes de toutes les cartes et vérifier que leurs hauteurs et alignements sont identiques. Capturer la route EN en priorité, puis FR/AR pour éviter une régression localisée.
+- Déploiement autorisé par l'utilisateur en mode `[code-only]` uniquement. Ne pas fusionner ni annoncer la production avant la réussite des contrôles et la vérification FTP + page live après déploiement.
