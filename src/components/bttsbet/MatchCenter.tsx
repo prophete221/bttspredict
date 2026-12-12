@@ -219,9 +219,6 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
         <div className="hp-sect-head">
           <div>
             <p className="hp-eyebrow">{t.home2.mcEyebrow}</p>
-            <p className="hp-brand-line" aria-label="Brand">
-              {lang === 'en' ? 'PUBLIC PICKS · VERIFIED RESULTS' : lang === 'ar' ? 'اختيارات عامة · نتائج قابلة للتحقق' : 'SÉLECTIONS PUBLIQUES · RÉSULTATS VÉRIFIÉS'}
-            </p>
             <h2 className="hp-sect-title">
               {lang === 'en' ? 'Today’s picks and upcoming matches' : lang === 'ar' ? 'توقعات اليوم والمباريات القادمة' : 'Pronostics du jour et matchs à venir'}
             </h2>
@@ -235,14 +232,6 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
             )}
           </div>
         </div>
-
-        <p className="hp-mc-note">
-          {lang === 'en'
-            ? 'Pick percentages come from validated selections; recent form and odds are context data, not guarantees.'
-            : lang === 'ar'
-              ? 'نسب الاختيارات مصدرها الاختيارات المعتمدة؛ الأداء الحديث والأسعار بيانات سياقية وليست ضماناً.'
-              : 'Les pourcentages proviennent des picks validés ; la forme récente et les cotes sont des indicateurs de contexte, pas des garanties.'}
-        </p>
 
         {/* Contenu */}
         {loading ? (
