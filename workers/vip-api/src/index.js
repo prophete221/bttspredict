@@ -673,24 +673,52 @@ async function cryptoRateLimit(env, request) {
   if (Number(row?.hits || 0) > 5) fail(429, 'rate_limited')
 }
 
+async function fetchUsdQuote(url, readPrice, timeoutMs = 4000) {
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    })
+    if (!response.ok) return null
+    const data = await response.json()
+    const price = Number(readPrice(data))
+    return Number.isFinite(price) && price > 0 ? price : null
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
 async function cryptoUsdPrice(asset) {
   if (asset === 'USDT_TRC20') return 1
-  const coin = asset === 'TRX' ? 'tron' : asset === 'BTC' ? 'bitcoin' : asset === 'SOL' ? 'solana' : 'dogecoin'
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 7000)
-  try {
-    const response = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coin}&vs_currencies=usd`, {
-      headers: { Accept: 'application/json' }, signal: controller.signal,
-    })
-    if (!response.ok) fail(503, 'price_quote_unavailable')
-    const data = await response.json()
-    const price = Number(data?.[coin]?.usd)
-    if (!Number.isFinite(price) || price <= 0) fail(503, 'price_quote_unavailable')
-    return price
-  } catch (error) {
-    if (error instanceof ApiError) throw error
-    fail(503, 'price_quote_unavailable')
-  } finally { clearTimeout(timeout) }
+
+  const coinIds = { TRX: 'tron', BTC: 'bitcoin', SOL: 'solana', DOGE: 'dogecoin' }
+  const symbols = { TRX: 'TRX', BTC: 'BTC', SOL: 'SOL', DOGE: 'DOGE' }
+  const coin = coinIds[asset]
+  const symbol = symbols[asset]
+  if (!coin || !symbol) fail(503, 'price_quote_unavailable')
+
+  // CoinGecko's public tier is globally rate-limited. Keep it as primary,
+  // but do not let a transient 429/5xx or timeout block every VIP checkout.
+  const primary = await fetchUsdQuote(
+    `https://api.coingecko.com/api/v3/simple/price?ids=${coin}&vs_currencies=usd`,
+    data => data?.[coin]?.usd,
+  )
+  if (primary !== null) return primary
+
+  // Binance's public spot ticker is the independent fallback. The USDT
+  // market is used as a USD-equivalent quote for these liquid assets.
+  const fallback = await fetchUsdQuote(
+    `https://api.binance.com/api/v3/ticker/price?symbol=${symbol}USDT`,
+    data => data?.price,
+    5000,
+  )
+  if (fallback !== null) return fallback
+
+  fail(503, 'price_quote_unavailable')
 }
 
 async function createCryptoOrder(request, env, headers) {
