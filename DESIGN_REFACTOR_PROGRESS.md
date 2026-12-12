@@ -1939,3 +1939,17 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun fichier applicatif, aucune donnée, aucun workflow et aucune configuration de production modifiés dans cette étape.
 - Prochaine action : poursuivre la conception des variantes visuelles dans le projet Lovable isolé, puis faire valider chaque prototype avant toute implémentation dans BTTSPredict.
 - Statut : **méthode validée ; prototype de carte existant validé comme référence ; implémentation réelle non commencée ; aucun déploiement autorisé**.
+
+
+## 62. Prototypes Lovable : explorations compacte et premium — 12 décembre 2026
+
+- Travail effectué dans le projet Lovable isolé **BTTS Matchday Studio**, sans import du dépôt, sans Git Sync et sans connexion au site de production.
+- La carte de référence déjà validée reste intacte. Une zone distincte « Explorations de cartes » a été ajoutée sous celle-ci avec deux variantes comparables : compacte mobile-first et premium.
+- Les deux variantes utilisent les six mêmes matchs de démonstration et les contrôles Pre-match/Live et VIP du prototype. Elles affichent BTTS et Over 2.5 dans deux panneaux de même taille ; les cotes manquantes ne sont pas inventées. La zone indique « Données de prototype ».
+- Contrôles automatisés exécutés à 390, 768 et 1440 px, en états Pre-match/Live et VIP verrouillé/déverrouillé : aucun débordement horizontal, aucun élément hors de sa carte, dimensions des deux panneaux de marché identiques dans chaque variante. Les interactions « Match details » et déverrouillage VIP ont également été exercées.
+- Mesure rapportée par le navigateur du prototype : carte compacte d'environ 224 px contre environ 488 px pour la carte de référence ; ces mesures concernent le prototype, pas le site réel.
+- Limites visuelles connues : la variante compacte omet le niveau de confiance et l'évolution live pour gagner de la hauteur ; la variante premium conserve un tiret lorsque les cotes live sont indisponibles ; les écussons sont des initiales de démonstration.
+- Captures enregistrées dans la collection Lovable « BTTSPredict match card screenshots » : compacte 390 px, premium 390 px, compacte 1440 px, premium 1440 px (pré-match et live).
+- Commit interne Lovable : `58cf646480dd59e955955460842e4e35cf7c0a34`. Preview non publiée : https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
+- Aucun fichier applicatif BTTSPredict, aucune donnée, aucun workflow, aucun paramètre de production ou contenu SEO modifié. Aucun déploiement.
+- **Décision en attente du propriétaire :** choisir/valider une variante ou demander des ajustements. Aucune de ces deux nouvelles variantes ne devient référence d'implémentation avant validation explicite.
