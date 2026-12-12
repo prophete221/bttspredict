@@ -2391,3 +2391,111 @@ html, body {
   box-shadow: 0 14px 34px rgba(0,0,0,.28), 0 0 0 1px rgba(105,183,229,.08) !important;
   transform: translateY(-2px);
 }
+
+
+/* 2026-12-12 — Premium match-card transposition: balanced BTTS / Over 2.5 panels. */
+.pcv2__markets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 14px 10px;
+}
+.pcv2__markets > .pcv2__focus {
+  display: flex;
+  min-width: 0;
+  min-height: 180px;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 12px;
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(47,125,255,.09), transparent 58%), #111d2a;
+}
+.pcv2__markets .pcv2__focus-row {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 9px;
+}
+.pcv2__markets .pcv2__market {
+  max-width: 100%;
+  white-space: normal;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.pcv2__markets .pcv2__selection {
+  font-size: 18px;
+}
+.pcv2__markets .pcv2__prob {
+  width: 100%;
+  margin-top: 12px;
+}
+.pcv2__markets .pcv2__prob-head {
+  align-items: flex-end;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.pcv2__markets .pcv2__prob-label {
+  font-size: 10px;
+}
+.pcv2__markets .pcv2__probval {
+  color: #f0f6fc;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.pcv2__markets .pcv2__prob-missing {
+  margin-top: 12px;
+  font-size: 10px;
+}
+.pcv2__markets .pcv2__tiles {
+  display: contents;
+}
+.pcv2__markets .pcv2__tile {
+  display: flex;
+  min-width: 0;
+  min-height: 180px;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 12px;
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(151,133,255,.09), transparent 58%), #111d2a;
+}
+.pcv2__markets .pcv2__tile-k {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.pcv2__markets .pcv2__tile-k > span:last-child {
+  color: #f0f5fa;
+  font-size: 18px;
+  font-weight: 800;
+}
+.pcv2__markets .pcv2__tile-v {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.pcv2__markets .pcv2__tilebar {
+  height: 5px;
+  margin-top: 10px;
+}
+.pcv2__markets:not(:has(.pcv2__tiles)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 420px) {
+  .pcv2__markets { gap: 7px; margin-inline: 10px; }
+  .pcv2__markets > .pcv2__focus,
+  .pcv2__markets .pcv2__tile { min-height: 174px; padding: 10px 9px; }
+  .pcv2__markets .pcv2__market { padding: 3px 6px; font-size: 9px; }
+  .pcv2__markets .pcv2__selection,
+  .pcv2__markets .pcv2__tile-k > span:last-child { font-size: 16px; }
+  .pcv2__markets .pcv2__probval,
+  .pcv2__markets .pcv2__tile-v { font-size: 29px; }
+}
