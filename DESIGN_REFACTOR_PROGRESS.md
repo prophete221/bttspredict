@@ -1879,3 +1879,8 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 
 - Contrôle supplémentaire de la cascade CSS : l'ancien sélecteur .page-design--home .pcv2 avait priorité sur le nouveau style global. Il est désormais explicitement aligné sur le même rendu graphite/bleu glacier de la carte partagée, sans variation visuelle involontaire sur l'accueil.
 - La matrice de capture Playwright couvre également l'accueil arabe (/ar) afin de contrôler le RTL, en plus des accueils FR/EN et des pages BTTS/Score Exact concernées.
+
+
+- Revue du bas de page : le bloc de transparence répétait les liens Historique et Méthode déjà présents dans la navigation. Il est masqué sur les accueils FR/EN, mais conservé sur les pages internes où il garde une utilité de repère.
+- Revue du bilan d'archives : suppression de la phrase générique « détails vérifiés présentés séparément » sous le titre, car elle n'apportait aucune information supplémentaire. Les chiffres et leurs libellés restent inchangés.
+- La route /ar n'est pas publiée comme page d'accueil dans la configuration actuelle (la route localisée accepte uniquement EN). La capture RTL de l'accueil est donc exclue plutôt que de faire passer une 404 pour un audit visuel. Les traductions AR des composants restent cohérentes pour les pages arabes réellement publiées.
