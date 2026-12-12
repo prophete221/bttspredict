@@ -46,7 +46,7 @@ export default function VipMarketTeaser({ locale }: { locale: Locale }) {
             <rect x="3" y="11" width="18" height="11" rx="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          <strong className="text-[10px] leading-tight font-semibold text-[#B7B8F3]">{copy.title}</strong>
+          <strong className="text-[10px] leading-tight font-semibold text-[#E2C77E]"><span aria-hidden="true">👑 </span>{copy.title}</strong>
         </div>
         <div className="flex min-w-0 flex-wrap gap-1" aria-label={copy.marketsAria}>
           {copy.markets.map((market) => (
