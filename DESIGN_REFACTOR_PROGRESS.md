@@ -1953,3 +1953,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commit interne Lovable : `58cf646480dd59e955955460842e4e35cf7c0a34`. Preview non publiée : https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
 - Aucun fichier applicatif BTTSPredict, aucune donnée, aucun workflow, aucun paramètre de production ou contenu SEO modifié. Aucun déploiement.
 - **Décision en attente du propriétaire :** choisir/valider une variante ou demander des ajustements. Aucune de ces deux nouvelles variantes ne devient référence d'implémentation avant validation explicite.
+
+
+## 63. Validation de la direction premium — 12 décembre 2026
+
+- Le propriétaire valide le choix recommandé : la variante **Premium** devient la direction visuelle de référence pour les futures cartes de match.
+- La variante compacte reste une piste secondaire d'optimisation mobile, pas le modèle principal.
+- Étape suivante autorisée : affiner la carte premium dans le prototype Lovable uniquement, en réduisant légèrement sa hauteur sans sacrifier la lisibilité des cotes, l'égalité des panneaux BTTS/Over 2.5 ni la visibilité du slot VIP.
+- Conserver les contenus/libellés existants et les données de démonstration ; ne pas inventer de valeurs.
+- Après ajustement, refaire les contrôles responsive 390/768/1440 px, les dimensions des panneaux et les interactions.
+- L'approbation de la direction visuelle n'autorise toujours pas l'implémentation dans le dépôt, le merge ou le déploiement. La transposition dans BTTSPredict nécessitera une étape distincte et restera sur la branche dédiée.
+- Statut : **direction premium validée ; raffinement du prototype en cours ; aucune modification applicative BTTSPredict**.
