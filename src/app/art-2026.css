@@ -2499,3 +2499,16 @@ html, body {
   .pcv2__markets .pcv2__probval,
   .pcv2__markets .pcv2__tile-v { font-size: 29px; }
 }
+
+.pcv2__markets > .pcv2__focus[data-market="O2.5"] .pcv2__market,
+.pcv2__markets .pcv2__tile[data-market="O2.5"] .pcv2__tile-k > span:first-child {
+  color: #c1baff;
+  background: rgba(151,133,255,.10);
+  border-color: rgba(151,133,255,.30);
+}
+.pcv2__markets > .pcv2__focus[data-market="BTTS"] .pcv2__market,
+.pcv2__markets .pcv2__tile[data-market="BTTS"] .pcv2__tile-k > span:first-child {
+  color: #8bd0f4;
+  background: rgba(47,125,255,.10);
+  border-color: rgba(104,183,229,.30);
+}
