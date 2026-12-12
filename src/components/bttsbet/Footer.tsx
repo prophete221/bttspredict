@@ -20,6 +20,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
   const pathname = usePathname()
   const t = translationsFor(lang)
   const home = localizedPath('/', linkLocale)
+  const isCorrectScorePage = pathname?.endsWith('/ai-correct-score-predictions') ?? false
   const visibleFaqItems = lang === 'fr'
     ? pathname === '/' ? HOME_FAQ_ITEMS : FAQ_ITEMS.slice(0, 4)
     : t.faqItems
@@ -96,7 +97,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
             </div>
           </div>
 
-          {/* FAQ */}
+          {!isCorrectScorePage && (
           <div className="hp-footer-block">
             <div className="text-center mb-4">
               <h3 className="text-base font-bold text-papier">{t.common.faq}</h3>
@@ -114,6 +115,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
               ))}
             </div>
           </div>
+          )}
 
           {/* Liens légaux — grille mobile-friendly */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
