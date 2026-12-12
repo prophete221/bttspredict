@@ -2391,3 +2391,62 @@ html, body {
   box-shadow: 0 14px 34px rgba(0,0,0,.28), 0 0 0 1px rgba(105,183,229,.08) !important;
   transform: translateY(-2px);
 }
+
+
+/* ── Finition compacte mobile : lisibilité renforcée, sans changer l'identité ── */
+.pcv2__team-name { font-size: 14px; font-weight: 750; }
+.pcv2__probval { font-size: 14px; font-weight: 800; color: var(--at-text-1); }
+.pcv2__tile-v { font-size: 14px; font-weight: 800; }
+.pcv2__odds-value b { font-size: 13px; font-weight: 800; }
+.pcv2__meta { flex-wrap: wrap; padding-bottom: 11px; }
+.pcv2__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, 0.62fr);
+  gap: 8px;
+  width: 100%;
+}
+.pcv2__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--at-accent-line);
+  border-radius: var(--at-r-sm);
+  background: var(--at-accent-soft);
+  color: var(--at-accent-bright);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .025em;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pcv2__action:hover { background: var(--at-accent-line); color: var(--at-text-1); text-decoration: none; }
+.pcv2__action--vip {
+  border-color: rgba(217, 165, 72, .34);
+  background: rgba(217, 165, 72, .10);
+  color: #E2C77E;
+}
+.pcv2__action--vip:hover { border-color: rgba(217, 165, 72, .55); background: rgba(217, 165, 72, .16); color: #F1D99A; }
+@media (max-width: 420px) {
+  .pcv2__head { padding: 8px 11px; min-height: 40px; gap: 7px; }
+  .pcv2__fixture { gap: 5px; padding: 11px 11px 8px; }
+  .pcv2__team { gap: 5px; }
+  .pcv2__team-name { font-size: 13px; line-height: 1.2; }
+  .pcv2__kick { min-width: 66px; padding: 0 3px; }
+  .pcv2__focus { margin: 2px 11px 9px; padding: 9px 11px; }
+  .pcv2__selection { font-size: 19px; }
+  .pcv2__prob { margin-top: 8px; }
+  .pcv2__tiles { margin: 0 11px 9px; gap: 6px; }
+  .pcv2__tile { padding: 8px 9px; }
+  .pcv2__odds-strip { padding: 7px; gap: 4px; }
+  .pcv2__odds-value { min-height: 26px; padding: 3px 6px; }
+  .pcv2__vip-slot { margin: 0 11px 9px; }
+  .pcv2__meta { padding: 0 11px 10px; }
+  .pcv2__actions { gap: 6px; }
+  .pcv2__action { min-height: 40px; padding: 7px 6px; font-size: 10px; }
+}
