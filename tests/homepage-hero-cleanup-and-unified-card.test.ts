@@ -30,6 +30,10 @@ describe('homepage hero cleanup and unified match card', () => {
     expect(i18n).toContain('Pronostics BTTS et Over 2,5, surbets et analyses de football fondées sur les données disponibles.')
     expect(i18n).toContain('BTTS and Over 2.5 predictions, surebets and football analysis based on available match data.')
     expect(i18n).toContain('توقعات BTTS وOver 2.5 والسيربيت، مع تحليل للمباريات يستند إلى البيانات المتاحة.')
+    expect(i18n).not.toContain('No signal currently meets our criteria.')
+    expect(i18n).not.toContain('Des résultats consultables, pas des promesses.')
+    expect(i18n).toContain('Aucun match ne dispose d’un pronostic publié pour le moment.')
+    expect(i18n).toContain('No match has a published pick at the moment.')
   })
 
   it('keeps the real shared card content and native interactions', () => {
