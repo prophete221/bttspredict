@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { extractCorrectScorePicks, type CorrectScorePick } from '@/lib/correctScorePredictions'
+import { filterUpcomingCorrectScorePicks, type CorrectScorePick } from '@/lib/correctScorePredictions'
 
 type Locale = 'fr' | 'en' | 'ar'
 const COPY = {
@@ -18,13 +18,13 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     let active = true
-    fetch('/predictions.json', { cache: 'no-store' })
+    fetch('/correct-score-feed.json')
       .then(response => {
         if (!response.ok) throw new Error('Prediction feed unavailable')
         return response.json()
       })
       .then(payload => {
-        if (active) setPicks(extractCorrectScorePicks(payload))
+        if (active) setPicks(filterUpcomingCorrectScorePicks(payload?.picks))
       })
       .catch(() => { if (active) setFailed(true) })
       .finally(() => { if (active) setLoading(false) })
