@@ -9,8 +9,13 @@ export default defineConfig({
   css: { postcss: { plugins: [] } },
   test: {
     environment: 'jsdom',
+    environmentOptions: {
+      jsdom: {
+        url: 'http://localhost/',
+      },
+    },
     globals: true,
-    setupFiles: [],
+    setupFiles: ['./tests/setup-vitest.ts'],
     include: ['tests/**/*.{test,spec}.{ts,tsx}'],
     coverage: {
       provider: 'v8',

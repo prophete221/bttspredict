@@ -1,0 +1,116 @@
+test_429_honors_retry_after_with_bounded_jitter (enrich_predictions_test.EnrichmentImmutabilityTests.test_429_honors_retry_after_with_bounded_jitter) ... ok
+test_ambiguous_both_market_response_is_rejected_as_abstention (enrich_predictions_test.EnrichmentImmutabilityTests.test_ambiguous_both_market_response_is_rejected_as_abstention) ... ok
+test_apply_analysis_keeps_validated_extended_markets_separate_from_core_pick (enrich_predictions_test.EnrichmentImmutabilityTests.test_apply_analysis_keeps_validated_extended_markets_separate_from_core_pick) ... ok
+test_batch_carries_one_extended_analysis_to_both_core_market_decisions (enrich_predictions_test.EnrichmentImmutabilityTests.test_batch_carries_one_extended_analysis_to_both_core_market_decisions) ... ok
+test_batch_rejects_chunk_local_ids_instead_of_remapping_them (enrich_predictions_test.EnrichmentImmutabilityTests.test_batch_rejects_chunk_local_ids_instead_of_remapping_them) ... ok
+test_chunk_exception_keeps_prior_decisions_and_continues (enrich_predictions_test.EnrichmentImmutabilityTests.test_chunk_exception_keeps_prior_decisions_and_continues) ... ok
+test_default_batch_size_reduces_serial_requests_without_remapping_ids (enrich_predictions_test.EnrichmentImmutabilityTests.test_default_batch_size_reduces_serial_requests_without_remapping_ids) ... ok
+test_explicit_abstention_is_a_complete_response_without_a_pick (enrich_predictions_test.EnrichmentImmutabilityTests.test_explicit_abstention_is_a_complete_response_without_a_pick) ... ok
+test_extended_markets_are_withheld_when_the_matching_stats_are_missing (enrich_predictions_test.EnrichmentImmutabilityTests.test_extended_markets_are_withheld_when_the_matching_stats_are_missing) ... ok
+test_extended_markets_require_matching_source_evidence (enrich_predictions_test.EnrichmentImmutabilityTests.test_extended_markets_require_matching_source_evidence) ... ok
+test_gemini_abstention_is_not_replaced_by_local_fallback (enrich_predictions_test.EnrichmentImmutabilityTests.test_gemini_abstention_is_not_replaced_by_local_fallback) ... ok
+test_gemini_can_only_write_allowlisted_narrative_fields (enrich_predictions_test.EnrichmentImmutabilityTests.test_gemini_can_only_write_allowlisted_narrative_fields)
+Un item Gemini hostile ne peut écrire que les champs narratifs ... ok
+test_gemini_pick_requires_at_least_four_observed_matches_per_team (enrich_predictions_test.EnrichmentImmutabilityTests.test_gemini_pick_requires_at_least_four_observed_matches_per_team) ... ok
+test_gemini_publishes_btts_and_over25_as_independent_market_rows (enrich_predictions_test.EnrichmentImmutabilityTests.test_gemini_publishes_btts_and_over25_as_independent_market_rows) ... ok
+test_invalid_json_response_is_not_retried (enrich_predictions_test.EnrichmentImmutabilityTests.test_invalid_json_response_is_not_retried) ... ok
+test_missing_provider_response_warns_and_keeps_no_pick_abstentions (enrich_predictions_test.EnrichmentImmutabilityTests.test_missing_provider_response_warns_and_keeps_no_pick_abstentions) ... ok
+test_model_404_stops_all_remaining_chunks_without_retry (enrich_predictions_test.EnrichmentImmutabilityTests.test_model_404_stops_all_remaining_chunks_without_retry) ... ok
+test_no_local_decision_or_fallback_functions_exist (enrich_predictions_test.EnrichmentImmutabilityTests.test_no_local_decision_or_fallback_functions_exist) ... ok
+test_no_selection_probability_uses_the_complement_of_the_empirical_rate (enrich_predictions_test.EnrichmentImmutabilityTests.test_no_selection_probability_uses_the_complement_of_the_empirical_rate) ... ok
+test_permanent_4xx_is_not_retried (enrich_predictions_test.EnrichmentImmutabilityTests.test_permanent_4xx_is_not_retried) ... ok
+test_probability_outside_allowed_band_is_rejected_without_clipping (enrich_predictions_test.EnrichmentImmutabilityTests.test_probability_outside_allowed_band_is_rejected_without_clipping)
+Une valeur hors politique est refusée, jamais silencieusement ramenée dans la plage. ... ok
+test_prompt_bounds_gemini_decision_fields (enrich_predictions_test.EnrichmentImmutabilityTests.test_prompt_bounds_gemini_decision_fields) ... ok
+test_retry_after_is_capped_by_the_backoff_limit (enrich_predictions_test.EnrichmentImmutabilityTests.test_retry_after_is_capped_by_the_backoff_limit) ... ok
+test_sdk_retry_layer_is_single_attempt_with_bounded_timeout (enrich_predictions_test.EnrichmentImmutabilityTests.test_sdk_retry_layer_is_single_attempt_with_bounded_timeout) ... ok
+test_status_text_without_structured_code_is_not_retried (enrich_predictions_test.EnrichmentImmutabilityTests.test_status_text_without_structured_code_is_not_retried) ... ok
+test_successful_gemini_enrichment_does_not_raise (enrich_predictions_test.EnrichmentImmutabilityTests.test_successful_gemini_enrichment_does_not_raise) ... ok
+test_three_transient_503_attempts_do_not_sleep_after_the_final_try (enrich_predictions_test.EnrichmentImmutabilityTests.test_three_transient_503_attempts_do_not_sleep_after_the_final_try) ... ok
+test_transient_503_retries_the_same_gemini_model (enrich_predictions_test.EnrichmentImmutabilityTests.test_transient_503_retries_the_same_gemini_model) ... ok
+test_uses_only_the_proven_gemini_model (enrich_predictions_test.EnrichmentImmutabilityTests.test_uses_only_the_proven_gemini_model) ... ok
+test_all_markets_and_outcomes_with_real_empirical_data_are_sent_to_gemini (enrich_vip_candidates_test.VipEligibilityTests.test_all_markets_and_outcomes_with_real_empirical_data_are_sent_to_gemini) ... ok
+test_any_open_gemini_probability_keeps_its_original_confidence_label (enrich_vip_candidates_test.VipEligibilityTests.test_any_open_gemini_probability_keeps_its_original_confidence_label) ... ok
+test_clean_candidate_propagates_authoritative_espn_identity (enrich_vip_candidates_test.VipEligibilityTests.test_clean_candidate_propagates_authoritative_espn_identity) ... ok
+test_equal_and_past_kickoffs_are_not_future (enrich_vip_candidates_test.VipEligibilityTests.test_equal_and_past_kickoffs_are_not_future) ... ok
+test_exact_source_kickoff_is_used_when_seconds_differ_from_display_time (enrich_vip_candidates_test.VipEligibilityTests.test_exact_source_kickoff_is_used_when_seconds_differ_from_display_time) ... ok
+test_explicit_source_statuses_are_conjunctive_and_exclude_started_or_cancelled (enrich_vip_candidates_test.VipEligibilityTests.test_explicit_source_statuses_are_conjunctive_and_exclude_started_or_cancelled) ... ok
+test_gemini_probability_is_open_unit_interval_and_confidence_is_not_upgraded (enrich_vip_candidates_test.VipEligibilityTests.test_gemini_probability_is_open_unit_interval_and_confidence_is_not_upgraded) ... ok
+test_inconsistent_aggregate_and_team_rates_are_rejected (enrich_vip_candidates_test.VipEligibilityTests.test_inconsistent_aggregate_and_team_rates_are_rejected) ... ok
+test_missing_status_is_allowed_only_for_strictly_future_valid_kickoff (enrich_vip_candidates_test.VipEligibilityTests.test_missing_status_is_allowed_only_for_strictly_future_valid_kickoff) ... ok
+test_mocked_candidate_analysis_never_mutates_public_rows (enrich_vip_candidates_test.VipEligibilityTests.test_mocked_candidate_analysis_never_mutates_public_rows) ... ok
+test_model_estimate_confidence_and_explanation_are_revalidated (enrich_vip_candidates_test.VipEligibilityTests.test_model_estimate_confidence_and_explanation_are_revalidated) ... ok
+test_multi_day_rows_are_distinct_and_duplicate_array_rows_keep_contradictions (enrich_vip_candidates_test.VipEligibilityTests.test_multi_day_rows_are_distinct_and_duplicate_array_rows_keep_contradictions) ... ok
+test_no_eligible_market_makes_no_provider_call_and_returns_no_fake_pick (enrich_vip_candidates_test.VipEligibilityTests.test_no_eligible_market_makes_no_provider_call_and_returns_no_fake_pick) ... ok
+test_private_input_rows_are_separate_from_public_rows_and_exact_score_is_always_null (enrich_vip_candidates_test.VipEligibilityTests.test_private_input_rows_are_separate_from_public_rows_and_exact_score_is_always_null) ... ok
+test_sample_quality_status_and_future_kickoff_are_mandatory (enrich_vip_candidates_test.VipEligibilityTests.test_sample_quality_status_and_future_kickoff_are_mandatory) ... ok
+test_twenty_percent_btts_yes_supports_eighty_percent_no_and_gemini_75_is_no (enrich_vip_candidates_test.VipEligibilityTests.test_twenty_percent_btts_yes_supports_eighty_percent_no_and_gemini_75_is_no) ... ok
+test_explicit_tls_is_verified_before_any_login (ftp_tls_test.FtpTlsProbeTests.test_explicit_tls_is_verified_before_any_login) ... ok
+test_only_ftp_endpoints_without_credentials_are_accepted (ftp_tls_test.FtpTlsProbeTests.test_only_ftp_endpoints_without_credentials_are_accepted) ... ok
+test_report_never_discloses_endpoint_and_strict_mode_blocks_failure (ftp_tls_test.FtpTlsProbeTests.test_report_never_discloses_endpoint_and_strict_mode_blocks_failure) ... ok
+test_untrusted_certificate_is_not_bypassed (ftp_tls_test.FtpTlsProbeTests.test_untrusted_certificate_is_not_bypassed) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.231s
+
+OK
+[analyze] google-genai not installed — no Gemini picks will be published
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: HTTP 429
+[analyze] rate limit/quota response (429); check project quota and Retry-After
+[analyze] retrying transient HTTP 429 in 7.00s (attempt 2/4)
+[analyze] ✅ 1 decisions from gemini-3.5-flash-lite
+[analyze] out-of-chunk Gemini id=0; expected [2, 3]; skip
+[analyze] out-of-chunk Gemini id=1; expected [2, 3]; skip
+[analyze] chunk 3-4 failed locally (RuntimeError); keep earlier responses
+[analyze] chunk empty — cooldown 12s before next lot
+[analyze] BTTSPredict gemini-market-expansion-v2 (no local Poisson or fallback picks)
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] ✅ 1 decisions from gemini-3.5-flash-lite
+  [1] Home FC vs Away FC → 2 verified market pick(s)
+[analyze] Gemini responses=1/2
+[analyze] Gemini picks=2; explicit abstentions=0; guardrail rejections=0; no valid response=0
+[analyze] saved /tmp/tmpzjxhhd1j/predictions.json
+::warning::Gemini coverage incomplete: 1/2 candidates have a structured Gemini response; fixtures without a verified pick or explicit abstention will be excluded from the current public feed. Continuing with verified responses only.
+[analyze] done.
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] invalid JSON response from gemini-3.5-flash-lite; no retry
+[analyze] model=gemini-3.5-flash-lite chunk 1-2
+[analyze] error attempt 1: HTTP 404
+[analyze] model/endpoint not found (404); verify exact model ID gemini-3.5-flash-lite; no retry
+[analyze] permanent API/model error; stop remaining chunks without retrying them
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: HTTP 400
+[analyze] non-retryable HTTP 400; fixture remains a no-pick abstention
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: HTTP 401
+[analyze] non-retryable HTTP 401; fixture remains a no-pick abstention
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: HTTP 403
+[analyze] non-retryable HTTP 403; fixture remains a no-pick abstention
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: HTTP 404
+[analyze] model/endpoint not found (404); verify exact model ID gemini-3.5-flash-lite; no retry
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: TextOnlyError
+[analyze] non-retryable error; fixture remains a no-pick abstention
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: HTTP 503
+[analyze] service overloaded (503); bounded retry only
+[analyze] retrying transient HTTP 503 in 4.00s (attempt 2/4)
+[analyze] error attempt 2: HTTP 503
+[analyze] service overloaded (503); bounded retry only
+[analyze] retrying transient HTTP 503 in 8.00s (attempt 3/4)
+[analyze] error attempt 3: HTTP 503
+[analyze] service overloaded (503); bounded retry only
+[analyze] retrying transient HTTP 503 in 16.00s (attempt 4/4)
+[analyze] error attempt 4: HTTP 503
+[analyze] service overloaded (503); bounded retry only
+[analyze] transient HTTP 503; retries exhausted after 4 attempts
+[analyze] model=gemini-3.5-flash-lite chunk 1-1
+[analyze] error attempt 1: HTTP 503
+[analyze] service overloaded (503); bounded retry only
+[analyze] retrying transient HTTP 503 in 4.10s (attempt 2/4)
+[analyze] ✅ 1 decisions from gemini-3.5-flash-lite
+
+[exit 0]

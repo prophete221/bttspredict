@@ -1,17 +1,16 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-> **ÉTAT ACTUEL — 11 DÉCEMBRE 2026 — INTÉGRATION GLOBALE EN COURS**
+> **ÉTAT COURANT — 12 DÉCEMBRE 2026 — CORRECTION RTL ET VALIDATION ÉLARGIE**
 >
-> - Production / `main` de référence : `598017a4521ddec1b744130f43c665d6f1c2dd87`. La branche d'intégration `refonte/complete-global-2026-12-11` est issue exactement de ce SHA ; aucun changement direct sur `main`.
-> - Intégration sur branche dédiée : système visuel Glacier Data de la PR #187, cartes Score Exact de la PR #192, isolation du pipeline VIP privé de la PR #193, plus un correctif de vérité d'affichage de l'historique VIP.
-> - Direction visuelle : fond graphite/noir, surfaces bleu-gris, accent bleu froid commun, accent or réservé à VIP. Les valeurs mauves de l'ancienne PR #187 ont été remplacées par un vrai accent or pour respecter le brief.
-> - Audit Playwright de référence sur l'ancienne branche #187 : 180 routes, 540 captures (mobile 390 px, tablette 768 px, desktop 1440 px), 0 échec de capture, 0 débordement horizontal et 0 erreur console. Cet audit est un point de départ, pas la validation finale de la nouvelle branche ; le nouveau workflow doit refaire les captures après intégration.
-> - Défaut découvert pendant l'inspection : le composant intitulé « Historique VIP » consommait `/win-history.json`, donc l'historique public principal. Correction sur la branche : aucune victoire publique n'est présentée comme VIP ; le panneau annonce clairement, en FR/EN/AR, que les résultats privés vérifiés ne sont pas encore publiés. Aucun snapshot privé n'est exposé.
-> - Le workflow public et le workflow VIP possèdent des verrous de concurrence distincts ; `deploy` et `deploy-routing-config-only` partagent le verrou FTP. Les tests de sécurité et de découplage sont intégrés.
-> - Aucune modification des données publiques, de l'historique principal, des pages SEO protégées, des textes/meta/canonicals, du Worker, des paiements ou des tarifs. Aucune publication ni transfert FTP dans cette étape.
-> - Validation de la branche intégrée : CI applicative et audit visuel Playwright terminés avec succès sur le SHA `86551b8e716a86b16ce0bfa92e98c3cef546c817` (runs `48892032859` et `48892032767`). Le manifeste final confirme 180 routes × 3 viewports = 540 captures, toutes terminées, sans échec, sans réponse HTTP autre que 200, sans erreur console, sans H1 anormal, sans mismatch de langue et sans débordement horizontal. Les 1 227 erreurs réseau recensées sont exclusivement `net::ERR_ABORTED`, des requêtes annulées par les navigations/captures Playwright. Les captures mobiles accueil, VIP, Score Exact et promo arabe MelBet ont été ouvertes et inspectées. L'artefact complet est `bttspredict-complete-visual-audit.zip` (artifact `16580051372`).
+> - Dépôt : `prophete221/bttspredict`. Branche de travail exclusive : `visual/refonte-finale-2026-12-12`. Base de cette tranche : commit publié `0cb63a4171bf1228eb6dfcd26527072bc3e99561`; le SHA distant de `main` vérifié avant les corrections était `710ab07dff31da3f9b8264a7d349109946fe38f2`.
+> - Défaut HTML confirmé : avant correction, les exports `/en` et `/ar/...` déclaraient `<html lang="fr">`; la page arabe n'avait pas de `dir="rtl"` sur `<html>`, même si son conteneur localisé portait déjà `lang="ar" dir="rtl"`. Le correctif existant `scripts/fix-html-lang.mjs` est maintenant exécuté par le `postbuild` standard. Le build a corrigé 83 fichiers EN et 5 fichiers AR; l'export racine FR reste inchangé.
+> - La sortie HTML réellement vérifiée déclare désormais `<html lang="en">` pour `/en` et `<html lang="ar" dir="rtl">` pour les pages arabes. Le script ne réécrit que `lang` et `dir`; textes, traductions, canonical, métadonnées et JSON-LD restent inchangés.
+> - L'audit Playwright a visité 35 routes importantes × 3 viewports (390×844, 768×1024, 1440×900), soit 105 captures. HTTP : 105/105 en 200; débordement horizontal : 0; langue attendue et RTL arabe : 0 mismatch; exceptions JavaScript : 0. Les clics depuis l'accueil vers l'ancre d'historique VIP et depuis les cartes BTTS vers les détails de match ont été exercés.
+> - **Limite Playwright à conserver visible** : le processus s'est terminé avec le code 1, car 392 chargements de logos et 392 requêtes échouent tous avec `net::ERR_NAME_NOT_RESOLVED` sur `a.espncdn.com`. Les URL proviennent des champs de logos de données publiques; la console fournit l'URL de l'image et une ligne 0, sans fichier JavaScript. Un `curl` indépendant confirme que ce conteneur ne résout pas ce domaine. Les mêmes erreurs étaient déjà présentes dans l'audit baseline avant les corrections; elles ne sont ni filtrées ni attribuées à la refonte.
+> - Sorties complètes conservées dans `visual-audit/` et `captures/verification-2026-12-12/`. La couverture arabe réellement exportée et testée se limite aux 5 pages promotionnelles présentes dans `out/`; aucune page match AR n'est générée dans cet export. La liste exacte des routes et les erreurs par viewport figurent dans `visual-audit/manifest.json`.
+> - Les contrôles Vitest, ESLint, TypeScript, Python et postbuild ont réussi. Le build de production Next.js a été lancé directement avec `next build --webpack`, puis le `postbuild` a été exécuté séparément afin d'éviter le `prebuild` qui aurait modifié la date générée des pages promotionnelles.
 >
-> **Référence active** : travailler exclusivement sur `refonte/complete-global-2026-12-11`. Préserver les cinq pages SEO protégées et toutes les contraintes historiques consignées ci-dessous.
+> **Référence de reprise courante** : continuer exclusivement sur `visual/refonte-finale-2026-12-12`. Le bloc ci-dessous est l'historique des sessions précédentes; ses mentions de branche active ou d'absence de publication décrivent leur date, pas l'état courant. Aucun merge ni déploiement n'est autorisé.
 ---
 
 ## 0. Contenu existant repris (préservé)
@@ -1991,3 +1990,113 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commits de branche : composant `c7251c72`, styles `b49f880f`, test `29b1a643`. (Les mises à jour de fichier ont été commitées séquentiellement sur la même branche.)
 - Validation restante : exécuter réellement Vitest, lint, TypeScript, build et captures Playwright 390/768/1440 px, y compris pré-match/live et VIP verrouillé/déverrouillé. Les workflows GitHub existants ne ciblent pas cette branche ; aucun résultat de CI n'est donc disponible à ce stade.
 - Statut : **transposition initiale commise sur la branche ; tests et revue visuelle réels encore à effectuer ; aucun merge ni déploiement**.
+
+
+## 66. Reprise finale sur la branche dédiée — 12 décembre 2026
+
+- Vérifications de reprise effectuées : dépôt officiel cloné depuis `main`, état réel propre, dernier SHA applicatif `710ab07d2eacb050360e41737fa7a1e7f449b24b`, historique récent inspecté et branches existantes auditées.
+- Branche dédiée créée : `visual/refonte-finale-2026-12-12`. Aucun changement direct sur `main`.
+- Baseline locale réelle capturée sur les trois viewports demandés : accueil FR à 390 px, 768 px et 1440 px. Les captures sont conservées dans `captures/before-home-fr-{390,768,1440}.png`.
+- Périmètre des travaux : finalisation exclusive du système visuel partagé dans `src/app/art-2026.css` ; aucune modification du contenu, des textes FR/EN/AR, des URLs, codes partenaires, métadonnées, SEO, données, cotes, probabilités, règles métier ou workflows.
+- Ajustements réalisés : profondeur et bordures homogènes des cartes, bande de cotes structurée, hauteur uniforme des cartes partagées, séparation premium des surfaces promo/VIP, cibles tactiles conservées à 44 px sur mobile, adaptation 390/768/1440 px et inversion visuelle sécurisée du RTL.
+- Les composants `PredictionCardV2`, leurs variantes BTTS/Over 2.5, le slot VIP, les liens de match, les marchés supplémentaires et les règles d'affichage existants sont conservés.
+- Captures après modification : à produire après redémarrage du serveur local avec la feuille de style finale.
+- Validation obligatoire restante : Vitest complet, ESLint, TypeScript, build de production, Playwright aux viewports FR/EN/AR, contrôle des débordements et préparation du rapport.
+- Aucun test désactivé, aucune suppression de fichier, aucun merge, aucun déploiement ni aucune publication effectués.
+
+
+## 67. Rapport final de la reprise — 12 décembre 2026
+
+### Branche et portée
+
+- Branche dédiée : `visual/refonte-finale-2026-12-12`, issue de `main`.
+- Aucun changement direct sur `main`, aucune fusion, aucun déploiement, aucun push ni publication.
+- Fichiers applicatifs modifiés : `src/app/art-2026.css`.
+- Infrastructure de test ajustée : `vitest.config.ts` et `tests/setup-vitest.ts` rétablissent un stockage navigateur cohérent pour les tests jsdom.
+- Aucun texte, titre, traduction, lien, URL, code partenaire, métadonnée, SEO, donnée, calcul, cote, historique, paiement ou règle métier modifié.
+
+### Travail visuel réalisé
+
+- Finalisation des surfaces communes premium en noir/graphite avec lignes discrètes et accents froids.
+- Harmonisation des cartes, panneaux promo/VIP, bandes de cotes, états tactiles mobiles et adaptations desktop/tablette.
+- Conservation du modèle partagé `PredictionCardV2`, des marchés BTTS/Over 2.5, du slot VIP, des liens de match et des marchés supplémentaires.
+- Captures comparatives FR avant/après conservées pour les largeurs 390, 768 et 1440 px.
+- Captures complémentaires FR/EN/AR et captures finales des routes prioritaires conservées dans `captures/`.
+
+### Contrôles techniques
+
+- ESLint : réussi.
+- TypeScript : `npx tsc --noEmit` réussi.
+- Vitest complet séquentiel : 147 fichiers réussis, 1023 tests réussis.
+- Test VIP isolé ayant expiré dans une exécution parallèle : 24 tests réussis isolément.
+- Build de production Next.js webpack : réussi, 190 pages statiques générées.
+- Contrôles post-build : SEO, JSON-LD, alt des images, contenu statique BTTS, liens promos arabes et liens internes de matchs réussis.
+
+### Contrôles navigateur réels
+
+- 21 contrôles ciblés exécutés sur l’export final : accueil FR/EN, promo arabe MelBet, Score Exact FR/EN, VIP FR/EN.
+- Viewports : 390×844, 768×1024 et 1440×900.
+- HTTP : 21 réponses 200.
+- Débordement horizontal document : aucun pour les 21 contrôles.
+- Capture complète des routes prioritaires conservée dans `captures/final/`, avec manifeste `captures/final/report.json`.
+- Limite déclarée : l’audit Chrome a mesuré les routes exportées sur le serveur statique local ; il n’inclut pas une inspection exhaustive du comportement distant/production.
+
+### État final
+
+- La branche dédiée contient la refonte finale non publiée.
+- Aucun test n’a été désactivé ou supprimé pour obtenir un résultat vert.
+- Aucun fichier supprimé.
+- Aucun merge, déploiement ou changement de production effectué.
+- Préparation uniquement ; toute fusion ou publication reste à autorisation explicite.
+
+
+## 68. Vérification RTL, audit responsive élargi et corrections ciblées — 12 décembre 2026
+
+### Défaut de langue et direction
+
+- L'export statique initial a été inspecté avant toute correction : `out/en.html` et `out/ar/code-promo-melbet.html` portaient tous deux `<html lang="fr">`. Les wrappers localisés avaient déjà `lang="en" dir="ltr"` et `lang="ar" dir="rtl"` respectivement.
+- Le rapport antérieur indiquant `lang=en` et `dir` vide sur la page Melbet arabe n'a pas été reproduit dans le navigateur statique : le script inline du layout corrigeait déjà le DOM après exécution. Le défaut confirmé était l'identification erronée dans le HTML brut, avant JavaScript.
+- `package.json` relie maintenant `scripts/fix-html-lang.mjs out` au `postbuild`, après le pruning des pages arabes non promotionnelles et avant les validations SEO. Sur ce build : 83 documents EN et 5 documents AR corrigés; vérification stricte `lang`/`dir` réussie. Le HTML FR à la racine est inchangé.
+- Les tests existants de `fix-html-lang` vérifient l'idempotence, le RTL, la préservation des metas/canonical et l'absence de modification des autres locales. Un garde de régression vérifie aussi le branchement du script dans le `postbuild`.
+
+### Revue CSS et audit Playwright
+
+- `src/app/art-2026.css` ne masque plus les dépassements horizontaux avec `overflow-x: clip` sur `html`/`body`; l'audit mesure maintenant les dimensions réelles du document. La taille globale `body { font-size: 14px }` sur mobile a aussi été retirée pour ne pas réduire sans distinction les textes hérités de toutes les pages. Les styles propres aux cartes et leurs données n'ont pas été changés.
+- `vitest.config.ts` et `tests/setup-vitest.ts` ont été examinés : configuration jsdom avec URL locale et stockage simulé uniquement côté tests; aucune modification de ces fichiers ni du runtime navigateur n'était nécessaire.
+- Le runner Playwright enregistre désormais les attributs `lang`/`dir` et directions calculées du root et du wrapper localisé, dimensions, cartes, liens internes/externes, contrôles interactifs, erreurs console complètes avec URL/ligne, et vérifie les clics d'historique VIP et de détails de match.
+- Routes visitées (toutes effectivement présentes dans l'export) : accueil FR/EN; BTTS du jour FR/EN; Over 2.5 FR/EN; marché combiné FR/EN; Exact Score FR/EN; détail de match FR/EN; VIP FR/EN; historique et résultats vérifiés FR/EN; six promotions FR; six promotions EN; cinq promotions AR. Détail exhaustif par route et viewport : `visual-audit/manifest.json`.
+- Résultat des 105 captures : HTTP 200 partout; 0 débordement; 0 erreur d'attribut langue; 0 erreur RTL; 0 exception JavaScript. Les cartes ont été rendues sur 18 captures; liens de navigation présents; les six clics d'ancre VIP et les six clics de lien de détail match ont atteint leur destination attendue.
+- Le runner n'est **pas entièrement vert** : 84 échecs de rapport (42 groupes réseau + 42 console), correspondant à 392 chargements de logos et 392 événements console avec `Failed to load resource: net::ERR_NAME_NOT_RESOLVED`. Les URLs fautives sont les images `https://a.espncdn.com/i/teamlogos/soccer/500/{111,272,274,361,373,390,397,1929,2994,4007}.png` utilisées via les données de logos (`public/predictions.json`, champs `homeLogo`/`awayLogo`, par ex. lignes 5255, 6688–6689, 7016–7017, 7628–7629, 8270–8271, 9230–9231 et 9281). Le rendu des logos passe par `PredictionCardV2.tsx:230,243`; la console indique l'URL de l'image avec ligne 0, sans pile JavaScript. Le `curl` de preuve échoue avec `Could not resolve host: a.espncdn.com`; les mêmes erreurs existaient au baseline. Aucun filtre ou exclusion ne les masque.
+- Limite de couverture : l'export courant comprend cinq pages AR promotionnelles, mais aucune route AR de match; ces pages absentes n'ont pas été déclarées comme testées. La couverture Playwright est ciblée à 35 des 188 routes exportées, pas exhaustive du site.
+
+### Tests réellement exécutés
+
+- Vitest : 147 fichiers, 1024/1024 tests réussis. Une première tentative a révélé une incompatibilité de l'URL `import.meta.url` dans le test ajouté; le test a été corrigé pour lire `package.json` depuis la racine du projet, puis toute la suite a réussi. Le warning de configuration Vite relatif à `__dirname` reste informatif et n'a pas été masqué.
+- ESLint `npm run lint` : exit 0.
+- TypeScript `npx tsc --noEmit` : exit 0.
+- Régressions Python : 49 tests réussis.
+- Build de production `./node_modules/.bin/next build --webpack` : exit 0; 190 pages statiques générées. Le `prebuild` n'a pas été lancé, car il aurait mis à jour `src/lib/promo-build-date.generated.ts` et donc modifié une date de contenu; `npm run postbuild` a été exécuté séparément, exit 0.
+- Postbuild : metadata 189 pages analysées; JSON-LD 476 blocs valides; 1640 images avec `alt`; BTTS FR/EN validés; liens des cinq promotions AR et liens de détails des matchs validés.
+- Journaux complets, baseline pré-correction, HTML brut avant/après et captures : `captures/verification-2026-12-12/`. Les 105 captures de route, 3 captures de consentement et 12 planches de contact finales : `visual-audit/`.
+
+### Modifications de cette tranche
+
+- `package.json`
+- `scripts/visual-audit-all-pages.mjs`
+- `src/app/art-2026.css`
+- `tests/html-lang-fix.test.ts`
+- `DESIGN_REFACTOR_PROGRESS.md`
+- Nouveaux rapports, journaux et captures dans `captures/verification-2026-12-12/` et `visual-audit/`.
+
+- Aucun texte de page, traduction, lien partenaire, URL, métadonnée SEO, donnée, cote, probabilité ou règle métier n'a été modifié. Aucun fichier supprimé. `main` n'a pas été modifiée; aucun merge ni déploiement n'a été effectué.
+
+---
+
+## 16. Contrôle final avant fusion — 12 décembre 2026
+
+- PR de validation : [#204 — Refonte visuelle premium BTTSPredict](https://github.com/prophete221/bttspredict/pull/204). Branche isolée : `visual/refonte-finale-2026-12-12`. Aucun merge ni déploiement effectué.
+- Pages protégées vérifiées par comparaison des blobs GitHub entre `main` et la branche : les cinq fichiers de page ont des SHA identiques (`src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/btts-and-over-2-5-predictions-today/page.tsx`, `src/app/[locale]/over-2-5/predictions/today/page.tsx`, `src/app/[locale]/ai-correct-score-predictions/page.tsx`). Les deux layouts, `src/lib/i18n.ts`, `src/lib/seoSchemas.ts` et `src/app/sitemap.ts` sont également identiques à `main`. Le CSS partagé est la seule couche de présentation concernée.
+- Le script `fix-html-lang.mjs` est appelé dans le `postbuild`; son rôle documenté est limité à `lang` et `dir`.
+- CI GitHub PR lancée sur le SHA `2da851397d7bcabddfd3a2bcae0043a6a978f902` ; résultat encore en cours lors du contrôle. Aucun feu vert CI final ne peut être déclaré.
+- **Blocage code-only identifié avant publication** : `scripts/prepare-ftp-upload-allowlist.mjs` exclut en mode code-only les documents HTML/RSC, à l'exception de `index.html` et des deux pages Score exact IA. Or `art-2026.css` est importé dans `src/app/layout.tsx` et son contenu a changé, ce qui modifie le bundle CSS compilé. Les pages HTML existantes des autres routes risquent donc de continuer à référencer l'ancien bundle. Le déploiement code-only actuel ne garantit pas que la nouvelle direction artistique soit chargée sur toutes les pages.
+- **Décision de sécurité** : ne pas fusionner et ne pas déployer tant qu'une stratégie de publication CSS compatible avec le mode code-only n'a pas été implémentée et validée, sans rafraîchir ni écraser `predictions.json`, les historiques ou les archives. Reprendre à ce point précis.

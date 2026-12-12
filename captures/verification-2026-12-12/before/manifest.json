@@ -1,0 +1,3067 @@
+{
+  "generatedAt": "2026-12-12T20:35:54.392Z",
+  "source": "built branch static export",
+  "routeCount": 3,
+  "viewportCount": 3,
+  "captureCount": 9,
+  "languageCounts": {
+    "fr": 1,
+    "en": 1,
+    "ar": 1
+  },
+  "benignAbortCount": 0,
+  "completed": 3,
+  "failures": [
+    {
+      "route": "/",
+      "viewport": "mobile",
+      "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+      "networkErrors": [
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "mobile",
+      "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+    },
+    {
+      "route": "/",
+      "viewport": "tablet",
+      "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+      "networkErrors": [
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "tablet",
+      "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+    },
+    {
+      "route": "/",
+      "viewport": "desktop",
+      "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+      "networkErrors": [
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "desktop",
+      "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0"
+    },
+    {
+      "route": "/en",
+      "viewport": "mobile",
+      "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+      "networkErrors": [
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "route": "/en",
+      "viewport": "mobile",
+      "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+    },
+    {
+      "route": "/en",
+      "viewport": "tablet",
+      "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+      "networkErrors": [
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "route": "/en",
+      "viewport": "tablet",
+      "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+    },
+    {
+      "route": "/en",
+      "viewport": "desktop",
+      "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+      "networkErrors": [
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "kind": "requestfailed",
+          "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+          "resourceType": "image",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "route": "/en",
+      "viewport": "desktop",
+      "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "slug": "home",
+      "expectedLanguage": "fr",
+      "captures": {
+        "mobile": {
+          "file": "home-mobile-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/",
+          "title": "BTTSPredict — Pronostics BTTS du jour et Over 2,5",
+          "h1": "Plateforme N°1 Mondiale\nPlateforme N°1 Mondiale\nBTTS & Over 2.5 Master\nBTTS & Over 2.5 Master",
+          "h1Count": 1,
+          "lang": "fr",
+          "dir": "",
+          "direction": "ltr",
+          "locale": "",
+          "localeDir": "",
+          "localeDirection": "",
+          "cardCount": 4,
+          "cardDetailLinks": 4,
+          "navigationLinks": 35,
+          "internalLinks": 59,
+          "externalLinks": 9,
+          "interactiveControls": 9,
+          "width": 390,
+          "viewportWidth": 390,
+          "horizontalOverflow": false,
+          "height": 6308,
+          "consoleErrors": [
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            }
+          ],
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ],
+          "interactionChecks": {
+            "vipHistoryLink": {
+              "href": "/vip#historique-vip",
+              "finalUrl": "http://127.0.0.1:3000/vip#historique-vip",
+              "targetPresent": true,
+              "targetVisible": true
+            }
+          }
+        },
+        "tablet": {
+          "file": "home-tablet-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/",
+          "title": "BTTSPredict — Pronostics BTTS du jour et Over 2,5",
+          "h1": "Plateforme N°1 Mondiale\nPlateforme N°1 Mondiale\nBTTS & Over 2.5 Master\nBTTS & Over 2.5 Master",
+          "h1Count": 1,
+          "lang": "fr",
+          "dir": "",
+          "direction": "ltr",
+          "locale": "",
+          "localeDir": "",
+          "localeDirection": "",
+          "cardCount": 4,
+          "cardDetailLinks": 4,
+          "navigationLinks": 35,
+          "internalLinks": 59,
+          "externalLinks": 9,
+          "interactiveControls": 9,
+          "width": 768,
+          "viewportWidth": 768,
+          "horizontalOverflow": false,
+          "height": 5368,
+          "consoleErrors": [
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            }
+          ],
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ],
+          "interactionChecks": {
+            "vipHistoryLink": {
+              "href": "/vip#historique-vip",
+              "finalUrl": "http://127.0.0.1:3000/vip#historique-vip",
+              "targetPresent": true,
+              "targetVisible": true
+            }
+          }
+        },
+        "desktop": {
+          "file": "home-desktop-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/",
+          "title": "BTTSPredict — Pronostics BTTS du jour et Over 2,5",
+          "h1": "Plateforme N°1 Mondiale\nPlateforme N°1 Mondiale\nBTTS & Over 2.5 Master\nBTTS & Over 2.5 Master",
+          "h1Count": 1,
+          "lang": "fr",
+          "dir": "",
+          "direction": "ltr",
+          "locale": "",
+          "localeDir": "",
+          "localeDirection": "",
+          "cardCount": 4,
+          "cardDetailLinks": 4,
+          "navigationLinks": 35,
+          "internalLinks": 59,
+          "externalLinks": 9,
+          "interactiveControls": 9,
+          "width": 1440,
+          "viewportWidth": 1440,
+          "horizontalOverflow": false,
+          "height": 4310,
+          "consoleErrors": [
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            }
+          ],
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ],
+          "interactionChecks": {
+            "vipHistoryLink": {
+              "href": "/vip#historique-vip",
+              "finalUrl": "http://127.0.0.1:3000/vip#historique-vip",
+              "targetPresent": true,
+              "targetVisible": true
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "viewport": "mobile",
+          "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ]
+        },
+        {
+          "viewport": "mobile",
+          "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+        },
+        {
+          "viewport": "tablet",
+          "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+        },
+        {
+          "viewport": "desktop",
+          "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0"
+        }
+      ]
+    },
+    {
+      "route": "/en",
+      "slug": "en",
+      "expectedLanguage": "en",
+      "captures": {
+        "mobile": {
+          "file": "en-mobile-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/en",
+          "title": "BTTS Predictions Today & Over 2.5 | BTTSPredict",
+          "h1": "The World’s No.1\nThe World’s No.1\nBTTS & Over 2.5 Master Platform\nBTTS & Over 2.5 Master Platform",
+          "h1Count": 1,
+          "lang": "en",
+          "dir": "ltr",
+          "direction": "ltr",
+          "locale": "en",
+          "localeDir": "ltr",
+          "localeDirection": "ltr",
+          "cardCount": 4,
+          "cardDetailLinks": 4,
+          "navigationLinks": 35,
+          "internalLinks": 56,
+          "externalLinks": 9,
+          "interactiveControls": 9,
+          "width": 390,
+          "viewportWidth": 390,
+          "horizontalOverflow": false,
+          "height": 6114,
+          "consoleErrors": [
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            }
+          ],
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ],
+          "interactionChecks": {
+            "vipHistoryLink": {
+              "href": "/en/vip#historique-vip",
+              "finalUrl": "http://127.0.0.1:3000/en/vip#historique-vip",
+              "targetPresent": true,
+              "targetVisible": true
+            }
+          }
+        },
+        "tablet": {
+          "file": "en-tablet-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/en",
+          "title": "BTTS Predictions Today & Over 2.5 | BTTSPredict",
+          "h1": "The World’s No.1\nThe World’s No.1\nBTTS & Over 2.5 Master Platform\nBTTS & Over 2.5 Master Platform",
+          "h1Count": 1,
+          "lang": "en",
+          "dir": "ltr",
+          "direction": "ltr",
+          "locale": "en",
+          "localeDir": "ltr",
+          "localeDirection": "ltr",
+          "cardCount": 4,
+          "cardDetailLinks": 4,
+          "navigationLinks": 35,
+          "internalLinks": 56,
+          "externalLinks": 9,
+          "interactiveControls": 9,
+          "width": 768,
+          "viewportWidth": 768,
+          "horizontalOverflow": false,
+          "height": 5270,
+          "consoleErrors": [
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            }
+          ],
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ],
+          "interactionChecks": {
+            "vipHistoryLink": {
+              "href": "/en/vip#historique-vip",
+              "finalUrl": "http://127.0.0.1:3000/en/vip#historique-vip",
+              "targetPresent": true,
+              "targetVisible": true
+            }
+          }
+        },
+        "desktop": {
+          "file": "en-desktop-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/en",
+          "title": "BTTS Predictions Today & Over 2.5 | BTTSPredict",
+          "h1": "The World’s No.1\nThe World’s No.1\nBTTS & Over 2.5 Master Platform\nBTTS & Over 2.5 Master Platform",
+          "h1Count": 1,
+          "lang": "en",
+          "dir": "ltr",
+          "direction": "ltr",
+          "locale": "en",
+          "localeDir": "ltr",
+          "localeDirection": "ltr",
+          "cardCount": 4,
+          "cardDetailLinks": 4,
+          "navigationLinks": 35,
+          "internalLinks": 56,
+          "externalLinks": 9,
+          "interactiveControls": 9,
+          "width": 1440,
+          "viewportWidth": 1440,
+          "horizontalOverflow": false,
+          "height": 4275,
+          "consoleErrors": [
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            },
+            {
+              "type": "console",
+              "message": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+              "location": {
+                "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+                "lineNumber": 0,
+                "columnNumber": 0
+              }
+            }
+          ],
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ],
+          "interactionChecks": {
+            "vipHistoryLink": {
+              "href": "/en/vip#historique-vip",
+              "finalUrl": "http://127.0.0.1:3000/en/vip#historique-vip",
+              "targetPresent": true,
+              "targetVisible": true
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "viewport": "mobile",
+          "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ]
+        },
+        {
+          "viewport": "mobile",
+          "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+        },
+        {
+          "viewport": "tablet",
+          "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0"
+        },
+        {
+          "viewport": "desktop",
+          "message": "Network errors: 16 — requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/111.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/2994.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/1929.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/390.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/397.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/272.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/274.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/500/4007.png net::ERR_NAME_NOT_RESOLVED | requestfailed  image https://a.espncdn.com/i/teamlogos/soccer/5",
+          "networkErrors": [
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            },
+            {
+              "kind": "requestfailed",
+              "url": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+              "resourceType": "image",
+              "error": "net::ERR_NAME_NOT_RESOLVED"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "message": "Console/page errors: 16 — console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/272.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/274.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/4007.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/111.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/2994.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/1929.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/397.png:0:0 | console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED at https://a.espncdn.com/i/teamlogos/soccer/500/390.png:0:0"
+        }
+      ]
+    },
+    {
+      "route": "/ar/code-promo-melbet",
+      "slug": "ar__code-promo-melbet",
+      "expectedLanguage": "ar",
+      "captures": {
+        "mobile": {
+          "file": "ar__code-promo-melbet-mobile-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/ar/code-promo-melbet",
+          "title": "برومو كود Melbet 2026: Bttswin — بونص 300% | BTTSPredict",
+          "h1": "برومو كود Melbet 2026: Bttswin",
+          "h1Count": 1,
+          "lang": "ar",
+          "dir": "rtl",
+          "direction": "rtl",
+          "locale": "ar",
+          "localeDir": "rtl",
+          "localeDirection": "rtl",
+          "cardCount": 0,
+          "cardDetailLinks": 0,
+          "navigationLinks": 28,
+          "internalLinks": 29,
+          "externalLinks": 3,
+          "interactiveControls": 11,
+          "width": 390,
+          "viewportWidth": 390,
+          "horizontalOverflow": false,
+          "height": 3609,
+          "consoleErrors": [],
+          "networkErrors": []
+        },
+        "tablet": {
+          "file": "ar__code-promo-melbet-tablet-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/ar/code-promo-melbet",
+          "title": "برومو كود Melbet 2026: Bttswin — بونص 300% | BTTSPredict",
+          "h1": "برومو كود Melbet 2026: Bttswin",
+          "h1Count": 1,
+          "lang": "ar",
+          "dir": "rtl",
+          "direction": "rtl",
+          "locale": "ar",
+          "localeDir": "rtl",
+          "localeDirection": "rtl",
+          "cardCount": 0,
+          "cardDetailLinks": 0,
+          "navigationLinks": 28,
+          "internalLinks": 29,
+          "externalLinks": 3,
+          "interactiveControls": 11,
+          "width": 768,
+          "viewportWidth": 768,
+          "horizontalOverflow": false,
+          "height": 2510,
+          "consoleErrors": [],
+          "networkErrors": []
+        },
+        "desktop": {
+          "file": "ar__code-promo-melbet-desktop-full.png",
+          "status": 200,
+          "url": "http://127.0.0.1:3000/ar/code-promo-melbet",
+          "title": "برومو كود Melbet 2026: Bttswin — بونص 300% | BTTSPredict",
+          "h1": "برومو كود Melbet 2026: Bttswin",
+          "h1Count": 1,
+          "lang": "ar",
+          "dir": "rtl",
+          "direction": "rtl",
+          "locale": "ar",
+          "localeDir": "rtl",
+          "localeDirection": "rtl",
+          "cardCount": 0,
+          "cardDetailLinks": 0,
+          "navigationLinks": 28,
+          "internalLinks": 29,
+          "externalLinks": 3,
+          "interactiveControls": 11,
+          "width": 1440,
+          "viewportWidth": 1440,
+          "horizontalOverflow": false,
+          "height": 2402,
+          "consoleErrors": [],
+          "networkErrors": []
+        }
+      },
+      "errors": []
+    }
+  ],
+  "consentCaptures": {
+    "mobile": "consent-mobile.png",
+    "tablet": "consent-tablet.png",
+    "desktop": "consent-desktop.png"
+  }
+}
