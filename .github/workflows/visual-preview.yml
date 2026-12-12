@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - refonte/promo-direction-artistique-2026-12-10
+      - refactor/unified-visual-system-2026-12-11
     paths:
       - .github/workflows/visual-preview.yml
       - scripts/**
@@ -12,6 +13,9 @@ on:
       - tests/**
       - package.json
       - package-lock.json
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:

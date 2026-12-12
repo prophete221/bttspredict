@@ -1,18 +1,17 @@
 # Progression de la refonte professionnelle globale — BTTSPredict
 
-> **ÉTAT ACTUEL — MISE À JOUR DU 11 DÉCEMBRE 2026**
+> **ÉTAT ACTUEL — 11 DÉCEMBRE 2026 — INTÉGRATION GLOBALE EN COURS**
 >
-> - Production / main : e2be4988c9287a04314aa9714d342c1776663aac (PR #186 fusionnée). Aucune modification de production pendant la session QA.
-> - Branche active : fix/visual-home-mobile-qa-2026-12-11, PR brouillon #188 vers main, toujours non fusionnée.
-> - CI du commit 43eb8057854a9260409d37502bfab7521a88b801 : tests, guards, lint, TypeScript et build statique réussis ; déploiement ignoré. Les nouveaux commits de correction VIP/test doivent encore recevoir leur propre CI.
-> - Correction responsive : grille CTA limitée à ≤640 px, bande confiance explicitement en grille, desktop en flex. Correctif supplémentaire : le badge VIP décoratif redondant est masqué sur mobile et l'espacement/padding du CTA VIP est réduit pour éviter la coupe du libellé.
-> - Audit navigateur post-hydratation : mesures obtenues en navigateur réel sur la production, puis simulation sans écriture de la CSS exacte de la PR #188. FR contrôlé à 320, 360, 375, 390, 430, 520, 768, 1024 et 1440 px ; EN contrôlé aux mêmes largeurs. Aucun débordement horizontal du document. Les CTA mobile passent en grille 2 rangées, les 3 cellules de confiance en grille, le desktop conserve flex. Après correction VIP, aucun overflow interne du CTA VIP de 320 à 520 px et hauteur tactile ≥44 px.
-> - Politique de routes confirmée dans main : locale-route-policy.ts n'autorise l'arabe que sur les cinq pages promotionnelles listées dans arabic-promo-routes.ts ; /ar et /ar/ai-correct-score-predictions sont donc volontairement non générées (404 attendu). Les pages arabes publiées testées répondent 200 avec lang=ar et dir=rtl. Étendre l'arabe à l'accueil ou à Score exact nécessitera une tâche séparée couvrant politique de routes, traductions et SEO ; aucun changement de ce type dans cette PR responsive.
-> - Carte Signal : compaction mobile ajoutée dans la branche. Simulation navigateur de la CSS exacte : 351 px à 360–520 px et 358 px à 320 px, contre environ 401 px à 390 px avant, sans débordement horizontal ; les quatre logos partenaires tiennent sur une seule rangée. L'empilement vertical des noms d'équipes est conservé pour éviter la troncature. À confirmer sur un build complet de la branche.
-> - Verrous permanents : préserver les cinq pages SEO protégées, les URL/métadonnées/contenus stratégiques, les données, les historiques et les pipelines ; FR/EN/AR et RTL ; aucune donnée/prédiction inventée. Aucun merge ni déploiement sans autorisation explicite.
+> - Production / `main` de référence : `598017a4521ddec1b744130f43c665d6f1c2dd87`. La branche d'intégration `refonte/complete-global-2026-12-11` est issue exactement de ce SHA ; aucun changement direct sur `main`.
+> - Intégration sur branche dédiée : système visuel Glacier Data de la PR #187, cartes Score Exact de la PR #192, isolation du pipeline VIP privé de la PR #193, plus un correctif de vérité d'affichage de l'historique VIP.
+> - Direction visuelle : fond graphite/noir, surfaces bleu-gris, accent bleu froid commun, accent or réservé à VIP. Les valeurs mauves de l'ancienne PR #187 ont été remplacées par un vrai accent or pour respecter le brief.
+> - Audit Playwright de référence sur l'ancienne branche #187 : 180 routes, 540 captures (mobile 390 px, tablette 768 px, desktop 1440 px), 0 échec de capture, 0 débordement horizontal et 0 erreur console. Cet audit est un point de départ, pas la validation finale de la nouvelle branche ; le nouveau workflow doit refaire les captures après intégration.
+> - Défaut découvert pendant l'inspection : le composant intitulé « Historique VIP » consommait `/win-history.json`, donc l'historique public principal. Correction sur la branche : aucune victoire publique n'est présentée comme VIP ; le panneau annonce clairement, en FR/EN/AR, que les résultats privés vérifiés ne sont pas encore publiés. Aucun snapshot privé n'est exposé.
+> - Le workflow public et le workflow VIP possèdent des verrous de concurrence distincts ; `deploy` et `deploy-routing-config-only` partagent le verrou FTP. Les tests de sécurité et de découplage sont intégrés.
+> - Aucune modification des données publiques, de l'historique principal, des pages SEO protégées, des textes/meta/canonicals, du Worker, des paiements ou des tarifs. Aucune publication ni transfert FTP dans cette étape.
+> - Validation de la branche intégrée : CI applicative et audit visuel Playwright terminés avec succès sur le SHA `86551b8e716a86b16ce0bfa92e98c3cef546c817` (runs `48892032859` et `48892032767`). Le manifeste final confirme 180 routes × 3 viewports = 540 captures, toutes terminées, sans échec, sans réponse HTTP autre que 200, sans erreur console, sans H1 anormal, sans mismatch de langue et sans débordement horizontal. Les 1 227 erreurs réseau recensées sont exclusivement `net::ERR_ABORTED`, des requêtes annulées par les navigations/captures Playwright. Les captures mobiles accueil, VIP, Score Exact et promo arabe MelBet ont été ouvertes et inspectées. L'artefact complet est `bttspredict-complete-visual-audit.zip` (artifact `16580051372`).
 >
-> **Référence technique active** : poursuivre exclusivement sur fix/visual-home-mobile-qa-2026-12-11. Les anciens statuts historiques ci-dessous décrivent les sessions de leur date et ne remplacent pas cet état actuel.
-
+> **Référence active** : travailler exclusivement sur `refonte/complete-global-2026-12-11`. Préserver les cinq pages SEO protégées et toutes les contraintes historiques consignées ci-dessous.
 ---
 
 ## 0. Contenu existant repris (préservé)
@@ -1635,3 +1634,46 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le mode `history-json-only` continue d'exclure `index.html` et n'autorise que `win-history.json` et `history-exclusions.json`.
 - Branche de correction : `fix/code-only-home-shell-2026-12-11`, basée sur le dernier commit de production. Tests de diff et d'allowlist mis à jour pour prouver l'inclusion du shell racine et le maintien des exclusions.
 - Aucun nouveau déploiement avant CI verte. La production n'est pas encore conforme au nouveau hero.
+
+## 42. Intégration globale consolidée — 11 décembre 2026
+
+### Sources intégrées
+
+- PR #187 `Refonte visuelle globale : système Glacier Data unifié` : diff final appliqué sur la base `main` actuelle, et non fusion de sa branche ancienne qui était divergente de 4 commits. Les modifications concernent `art-2026.css`, la couleur navigateur, les surfaces VIP et les styles des pages promotionnelles, ainsi que l'activation du workflow d'audit visuel sur les PR.
+- PR #192 `Fixer les dimensions des cartes Score Exact` : lignes de grille et cartes de 320 px, avec test CSS correspondant. Cette hypothèse doit être confirmée par les nouvelles captures visuelles intégrées ; la CI seule ne valide pas la qualité visuelle.
+- PR #193 `Découpler la génération VIP privée du refresh public` : étapes VIP privées séparées du job public, verrou VIP indépendant, verrou FTP commun aux deux jobs qui publient le site, assertions de sécurité et test de non-régression.
+- Correctif supplémentaire VIP : suppression de la lecture de l'historique public dans `src/app/vip/VipWinHistory.tsx`. Le panneau conserve son ancre `#historique-vip` et son CTA, mais affiche désormais un état vide explicite tant qu'une source publique dédiée et vérifiée n'existe pas. Les données privées du Worker restent privées.
+
+### Audit visuel de référence existant
+
+- Artefact GitHub Actions `bttspredict-complete-visual-audit.zip`, run #48801006606, branche source `refactor/unified-visual-system-2026-12-11`, commit `326c912f7c3ad0989336cba1aa0ed8c4560e6432`.
+- Manifeste : 180 routes, 3 viewports, 540 captures, 0 échec, 0 erreur console, 0 débordement horizontal. Les 1 248 requêtes échouées comptabilisées étaient des annulations `ERR_ABORTED` provoquées par la navigation/capture ; elles sont marquées comme annulations bénignes par le manifeste.
+- Inspection des planches mobiles : la direction Glacier Data est cohérente et lisible. Deux points ont été corrigés avant le nouvel audit : accent VIP violet remplacé par or, et fausse présentation de l'historique public sous le titre VIP remplacée par un message honnête.
+- Cette capture est antérieure à la consolidation et ne vaut pas audit final de la branche d'intégration. Le workflow visuel doit refaire 180 routes en mobile, tablette et desktop sur la branche intégrée.
+
+### État de la branche intégrée
+
+- Branche : `refonte/complete-global-2026-12-11`, créée depuis `598017a4521ddec1b744130f43c665d6f1c2dd87`.
+- 13 commits de branche au dernier relevé, 0 commit derrière `main`, 13 fichiers modifiés/ajoutés au total. Aucun commit n'a été poussé sur `main`.
+- Tests ajoutés/actualisés : `tests/correct-score-card-layout.test.ts`, `tests/deployment-security.test.ts`, `tests/workflow-public-vip-decoupling.test.ts`, `tests/vip-history-truthfulness.test.ts`.
+- Vérification statique immédiate : aucun verrou global de workflow ; deux jobs partagent `deploy-${{ github.ref }}` ; le job VIP possède `vip-candidates-only` ; aucune référence à `/win-history.json` ne subsiste dans le composant d'historique VIP ; les variables mauves `#9B9DEB`, `#B7B8F3`, `#7B7DD1` ont été remplacées dans les deux fichiers de style VIP.
+- CI et audit visuel de cette branche intégrée : à déclencher et attendre avant toute fusion. Aucun merge ni déploiement n'a été effectué à ce stade.
+
+
+## 43. Audit intégré final et préparation du déploiement FULL — 12 décembre 2026
+
+### Résultats CI et audit visuel
+- Branche auditée : `refonte/complete-global-2026-12-11`, SHA `86551b8e716a86b16ce0bfa92e98c3cef546c817`.
+- Workflow applicatif `48892032859` : tests Vitest, guards Python, lint, TypeScript et build statique tous réussis.
+- Workflow visuel `48892032767` : réussi. Artefact `bttspredict-complete-visual-audit.zip`, ID `16580051372`, taille 246 600 290 octets.
+- Manifeste audité : 180 routes, 3 viewports (390 / 768 / 1440 px), 540 captures, 180 routes terminées, 0 échec. Toutes les réponses capturées sont HTTP 200 ; 0 débordement horizontal ; 0 erreur console ; 0 page avec un nombre de H1 différent de 1 ; 0 mismatch de langue.
+- 1 227 requêtes réseau annulées, toutes avec `net::ERR_ABORTED`, cohérentes avec les navigations/captures Playwright ; aucune autre catégorie d'erreur réseau recensée.
+- Inspection visuelle manuelle des captures mobiles accueil, VIP, Score Exact et promo arabe MelBet : palette graphite/bleu froid cohérente, accent VIP or, contenu RTL aligné à droite, cartes Score Exact homogènes, historique VIP affiché honnêtement comme non publié tant qu'aucune donnée privée vérifiée n'existe. Aucune anomalie bloquante observée sur ces pages inspectées.
+- Limite de la revue visuelle : toutes les 540 captures sont générées et couvertes par les assertions automatisées ; l'inspection visuelle humaine a porté sur les pages représentatives citées, pas individuellement sur chaque fichier image.
+
+### Politique de déploiement vérifiée
+- Le workflow `.github/workflows/deploy.yml` confirme qu'un push sur `main` avec le marqueur `[skip-prune-once]` exécute le pipeline complet de refresh public et saute uniquement l'étape de purge FTP.
+- Le job VIP privé est indépendant, avec son propre verrou de concurrence, et s'exécute après le succès du déploiement public sur un push normal.
+- Le marqueur doit être inclus dans le message du commit de fusion ; le corps de la PR seul ne déclenche pas cette condition.
+- Autorisation explicite de l'utilisateur : déploiement FULL après réussite des validations. Le mode code-only n'est pas adapté à cette livraison.
+- Au moment de cette mise à jour : PR #194 toujours ouverte/non fusionnée ; `main` et la production n'ont pas été modifiés ; aucun transfert FTP effectué.

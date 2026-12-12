@@ -120,11 +120,12 @@ describe('disposition des boutons d\'achat (logos à côté du texte)', () => {
     expect(vipCss).not.toContain('vip-crypto-mark--')
   })
 
-  it('le checkout est passé à la palette premium lavande (fini l\'or)', () => {
+  it('le checkout utilise l’accent or réservé à VIP, sans ancienne palette jackpot', () => {
     expect(vipCss).not.toContain('#d7b75a')
     expect(vipCss).not.toContain('#282316')
     expect(vipCss).not.toContain('#3a2b16')
-    expect(vipCss).toContain('rgba(155,157,235,.12)')
-    expect(vipCss).toContain('background:linear-gradient(115deg,#B7B8F3,#7B7DD1)')
+    expect(vipCss).toContain('border-color:#D6B56C;background:rgba(214, 181, 108,.12)')
+    expect(vipCss).toContain('background:linear-gradient(115deg,#F3DFA6,#A98232)')
+    expect(vipCss).toContain('color:#F3DFA6')
   })
 })
