@@ -21,6 +21,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
   const t = translationsFor(lang)
   const home = localizedPath('/', linkLocale)
   const isCorrectScorePage = pathname?.endsWith('/ai-correct-score-predictions') ?? false
+  const isHomepage = pathname === '/' || pathname === '/en'
   const visibleFaqItems = lang === 'fr'
     ? pathname === '/' ? HOME_FAQ_ITEMS : FAQ_ITEMS.slice(0, 4)
     : t.faqItems
@@ -77,8 +78,10 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
             </nav>
           </div>
 
-          <p className="hp-footer-disclaimer">{t.home2.ftDisclaimer}</p>
+          {!isHomepage && <p className="hp-footer-disclaimer">{t.home2.ftDisclaimer}</p>}
 
+          {!isHomepage && (
+          <>
           {/* Note de transparence (remplace les témoignages non vérifiables) */}
           <div className="hp-footer-block">
             <div className="text-center mb-3">
@@ -96,6 +99,8 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
               </p>
             </div>
           </div>
+          </>
+          )}
 
           {!isCorrectScorePage && (
           <div className="hp-footer-block">

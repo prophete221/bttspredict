@@ -19,8 +19,8 @@ describe('partner panel placement', () => {
     expect(localizedHome).not.toContain('PartnerSignupBand')
   })
 
-  it('keeps official affiliate links within match cards', () => {
+  it('keeps official affiliate links in the Match Center, not in the homepage hero', () => {
     expect(matchCenter).toContain('<BookmakerCardLinks')
-    expect(hero).toContain('<BookmakerCardLinks')
+    expect(hero).not.toContain('<BookmakerCardLinks')
   })
 })

@@ -135,9 +135,14 @@ describe('homepage and responsible-play page consistency', () => {
   const vipPage = read('src/app/vip/page.tsx')
   const historyPage = read('src/app/historique/page.tsx')
   const correctScorePage = read('src/app/ai-correct-score-predictions/page.tsx')
+  const matchCenter = read('src/components/bttsbet/MatchCenter.tsx')
+  const matchCard = read('src/components/bttsbet/PredictionCardV2.tsx')
 
-  it('keeps the homepage focused on the two markets in the verified archive', () => {
-    expect(hero).toContain('BTTS · O2.5')
+  it('keeps the homepage focused on the two markets in the verified archive without the removed hero strip', () => {
+    expect(hero).not.toContain('BTTS · O2.5')
+    expect(matchCenter).toContain('PredictionCardV2')
+    expect(matchCard).toContain("market: 'BTTS' | 'O2.5'")
+    expect(matchCard).toContain('pcv2__market-strip')
     expect(hero).not.toContain('BTTS · O2.5 · CS')
     expect(hero).not.toContain('ai_exact_score')
     expect(hero).not.toContain('Recent form + λ')

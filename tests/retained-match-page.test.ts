@@ -234,7 +234,7 @@ describe('five protected SEO routes', () => {
     for (const [file, snippets] of files) sourceContains(file, snippets)
   })
 
-  it('keeps the exact localized home title and description text used by metadata and H1', () => {
+  it('preserves localized home titles and metadata descriptions with natural visible hero copy', () => {
     const english = translationsFor('en')
     expect(english.home2.heroTitle1).toBe('The [World’s No.1]')
     expect(english.home2.heroTitle2).toBe('BTTS & Over\u00A02.5 Master Platform')

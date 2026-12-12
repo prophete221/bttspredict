@@ -1855,3 +1855,56 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ne pas ajouter de configuration, commande, secret, workflow ou étape de déploiement Vercel. Ne pas déclencher de preview Vercel pour les PR.
 - Le dépôt ne contient pas de `vercel.json` ni de workflow Vercel identifié dans la branche contrôlée. Le statut « Vercel » observé sur les commits est émis par une intégration GitHub externe. Sa désinstallation/déconnexion nécessite les droits d'administration de l'application GitHub ou du projet Vercel ; les outils GitHub disponibles ici ne donnent pas accès à cette opération d'administration. Ne pas prétendre que l'intégration externe est déjà supprimée.
 - La suppression de l'intégration Vercel ne doit modifier ni les workflows FTP, ni les secrets LWS, ni les règles de transfert, ni les fichiers du site.
+
+## 59. Nettoyage du hero d'accueil et prototype réel de carte match unifiée — 12 décembre 2026
+
+- Captures sources confirmées : Screenshot_20261212-142438.jpg (bloc encadré en rouge) et Screenshot_20261212-142537.jpg (carte actuelle).
+- Suppression demandée sur le hero d'accueil : retirer entièrement la rangée « Marchés / Méthode / Fuseau », le ticker/rail du match vedette (ex. Cardiff City–Southampton) et son conteneur vide. Les deux CTA « Historique public » et « Historique VIP », le titre/texte de marque, les CTA principaux et le Match Center restent intacts.
+- Le nettoyage est fait dans src/components/bttsbet/Hero.tsx ; les chargements de predictions.json, le choix de match vedette, les utilitaires de date, liens et composants devenus inutiles sont également retirés du hero pour éviter du travail réseau et du code mort.
+- Le nouveau modèle de carte n'est pas une illustration statique : il est construit sur le composant React partagé PredictionCardV2, déjà utilisé par le dashboard BTTS et le Match Center. Le HTML réel conserve logos, compétition, statut, heure, picks BTTS/Over 2.5, probabilités disponibles, cotes sourcées, teaser VIP, analyse repliable, partage et lien vers la fiche du match.
+- La couche visuelle art-2026.css applique un système cohérent graphite/bleu glacier avec contraste, état hover/focus, grille mobile, cotes lisibles et traitement VIP or discret. Aucune donnée, règle de sélection, destination de lien, contenu SEO ou page protégée n'est modifié.
+- Cette branche est un prototype de code pour capture et validation visuelle ; aucune fusion ni mise en production n'est autorisée à cette étape. Contrôles requis : tests, lint, TypeScript, build et captures réelles 390/768/1440 sur accueil FR/EN, BTTS FR/EN et Match Center, avec vérification du RTL si une route AR correspondante est publiée.
+
+
+## 60. Inspection éditoriale et correction des espacements de l'accueil — 12 décembre 2026
+
+- Inspection du vrai contenu source des accueils FR/EN/AR, du hero, du Match Center, des cartes, de la navigation, des blocs de bas de page et des styles réellement chargés.
+- Texte hero remplacé dans les trois langues : suppression du slogan télégraphique/SEO artificiel « meilleurs… | analyses fiables » au profit d'une phrase naturelle décrivant les marchés et les données disponibles. Les expressions SEO protégées et l'identité « Plateforme N°1 Mondiale » / « BTTS & Over 2.5 Master » restent préservées.
+- Suppression dans le Match Center de la ligne décorative répétant « PUBLIC PICKS · VERIFIED RESULTS » et du paragraphe générique qui répétait les avertissements déjà présents dans les cartes et les mentions responsables. Le titre, le compteur, la date des données, les cartes et le rail partenaires restent.
+- Correction d'un défaut d'espacement structurel découvert dans le code : la grille du hero conservait deux colonnes alors que la colonne de droite et son rail avaient été supprimés. Elle est ramenée à une seule colonne, avec une largeur de lecture maîtrisée.
+- Harmonisation des marges du hero, de la zone de CTA, du titre Match Center et de la grille des cartes sur mobile et desktop. Les changements sont ciblés sur la page d'accueil.
+- Tests dédiés ajoutés pour empêcher le retour du texte boilerplate et de l'ancien rail. Captures visuelles Playwright attendues pour accueil FR/EN, BTTS FR/EN et Score Exact, aux largeurs 390/768/1440.
+- Déploiement regroupé en un seul lot code-only après réussite complète des tests et revue visuelle. Aucun déploiement intermédiaire, aucune actualisation de données, aucun prune/purge FTP. Pages SEO protégées inchangées.
+
+
+- Contrôle supplémentaire de la cascade CSS : l'ancien sélecteur .page-design--home .pcv2 avait priorité sur le nouveau style global. Il est désormais explicitement aligné sur le même rendu graphite/bleu glacier de la carte partagée, sans variation visuelle involontaire sur l'accueil.
+- La matrice de capture Playwright couvre également l'accueil arabe (/ar) afin de contrôler le RTL, en plus des accueils FR/EN et des pages BTTS/Score Exact concernées.
+
+
+- Revue du bas de page : le bloc de transparence répétait les liens Historique et Méthode déjà présents dans la navigation. Il est masqué sur les accueils FR/EN, mais conservé sur les pages internes où il garde une utilité de repère.
+- Revue du bilan d'archives : suppression de la phrase générique « détails vérifiés présentés séparément » sous le titre, car elle n'apportait aucune information supplémentaire. Les chiffres et leurs libellés restent inchangés.
+- La route /ar n'est pas publiée comme page d'accueil dans la configuration actuelle (la route localisée accepte uniquement EN). La capture RTL de l'accueil est donc exclue plutôt que de faire passer une 404 pour un audit visuel. Les traductions AR des composants restent cohérentes pour les pages arabes réellement publiées.
+
+- Le disclaimer de bas de page répétait sur l'accueil la mention « pas une garantie » déjà visible dans le bloc légal 18+. Il reste sur les pages internes et est masqué uniquement sur les accueils FR/EN pour éviter le doublon.
+
+- Dernière passe sur les états vides et les titres de performance : retrait du vocabulaire artificiel « signal / critères » et des slogans « pas des promesses ». Les libellés indiquent maintenant simplement qu'aucun pronostic n'est publié et nomment les résultats enregistrés. Aucune statistique ni donnée d'archive n'a été modifiée.
+
+- Les contrôles CI ont aussi révélé deux assertions historiques qui exigeaient encore l'ancien rail « BTTS · O2.5 » dans le hero et l'ancien slogan anglais du hero. Elles ont été corrigées pour vérifier les deux marchés dans la vraie carte partagée et préserver séparément les titres et descriptions SEO de la page. Les contenus des pages SEO protégées ne sont pas modifiés.
+
+
+## Correctif éditorial SEO — 12 décembre 2026
+
+- Instruction du propriétaire : conserver à l'identique le slogan SEO du hero et les formulations de positionnement déjà présentes ; ne pas les neutraliser lors d'un nettoyage stylistique.
+- Restauration exacte en FR : `Meilleurs pronostics BTTS, Over 2.5 et surbets | Analyses foot fiables`.
+- Restauration exacte en EN : `Best BTTS, Over 2.5 and surebets picks | Reliable football analysis`.
+- Restauration exacte en AR : `أفضل توقعات BTTS و Over 2.5 والسيربيت | تحليلات كرة قدم موثوقة`.
+- Restauration des slogans de résultats antérieurs en FR/EN/AR. Les textes courts réellement redondants peuvent être nettoyés, mais aucune expression SEO, affirmation de marque ou formulation de positionnement existante ne doit être supprimée ou reformulée sans validation explicite.
+- Les titres SEO, descriptions, canonicals, URLs et pages protégées restent inchangés. Modifications limitées à la branche #201 ; aucun merge ni déploiement à ce stade.
+
+
+## Échec CI #201 — diagnostic et correctifs — 12 décembre 2026
+
+- Première exécution sur la version contenant les slogans SEO restaurés : 1 018 tests réussis, 7 échoués (5 fichiers). Aucun build ni contrôle visuel n'a été atteint.
+- Causes confirmées : assertions obsolètes qui exigeaient l'ancien ticker et son rail bookmaker supprimés du hero; assertions qui exigeaient le sous-titre d'archive retiré; assertions de texte qui contredisaient la restauration SEO demandée; erreur JSX réelle dans le footer, due à un commentaire placé directement dans une expression conditionnelle.
+- Correctifs appliqués sur la branche uniquement : wrapper fragment JSX dans le footer; tests d'archive alignés sur les cartes compactes; tests SEO mis à jour pour protéger exactement les slogans FR/EN/AR d'origine; tests de responsive réécrits pour vérifier l'absence du ticker et la présence des marchés dans les cartes réelles; suppression de l'assertion contradictoire sur le slogan restauré.
+- La PR reste non fusionnée. Les workflows doivent être relancés sur le dernier SHA; aucun déploiement n'a été lancé.
