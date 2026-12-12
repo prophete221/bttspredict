@@ -17,6 +17,16 @@ describe('homepage hero cleanup and unified match card', () => {
     expect(hero).toContain('hero-open-matchs')
   })
 
+  it('removes duplicate boilerplate and uses concise homepage copy in all locales', () => {
+    const matchCenter = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/MatchCenter.tsx'), 'utf8')
+    const i18n = readFileSync(resolve(__dirname, '..', 'src/lib/i18n.ts'), 'utf8')
+    expect(matchCenter).not.toContain('PUBLIC PICKS · VERIFIED RESULTS')
+    expect(matchCenter).not.toContain('Pick percentages come from validated selections')
+    expect(i18n).toContain('Pronostics BTTS et Over 2,5, surbets et analyses de football fondées sur les données disponibles.')
+    expect(i18n).toContain('BTTS and Over 2.5 predictions, surebets and football analysis based on available match data.')
+    expect(i18n).toContain('توقعات BTTS وOver 2.5 والسيربيت، مع تحليل للمباريات يستند إلى البيانات المتاحة.')
+  })
+
   it('keeps the real shared card content and native interactions', () => {
     expect(card).toContain('TeamLogo')
     expect(card).toContain('pcv2__odds-strip')
