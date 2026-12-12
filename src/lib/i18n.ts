@@ -330,7 +330,6 @@ export const TRANSLATIONS = {
       perfMktBtts: 'BTTS', perfMktO25: 'Over 2.5', perfMktExact: 'النتيجة الدقيقة',
       perfBuilding: 'لم تُوثّق أي نتائج للنتيجة الدقيقة حتى الآن',
       perfCurve: 'التطور الأسبوعي — النسبة',
-      perfExplore: 'استكشاف السجل الكامل',
       perfWarning: 'الأداء السابق لا يضمن النتائج المستقبلية.',
       perfInsufficient: 'بيانات غير كافية لهذه الفترة.',
       metTitle: 'منهجية مفهومة وقابلة للتوثيق.',
