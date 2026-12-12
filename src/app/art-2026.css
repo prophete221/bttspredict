@@ -2247,15 +2247,11 @@ html, body {
   background: radial-gradient(ellipse, rgba(101,185,232,.14), transparent 68%); pointer-events: none;
 }
 .btx-hero__topline { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-.btx-hero__live { display:inline-flex; align-items:center; gap:7px; color:var(--at-accent-bright); font-size:11px; font-weight:700; }
-.btx-hero__live i { width:7px; height:7px; border-radius:50%; background:var(--at-win); box-shadow:0 0 0 4px rgba(76,195,138,.12); }
 .btx-hero__body { display:grid; grid-template-columns:minmax(0,1fr) 132px; align-items:center; gap:14px; margin-top:8px; }
-.btx-hero__kicker { margin:0 0 8px; color:var(--at-accent-bright); font-size:10px; font-weight:800; letter-spacing:.13em; }
 .fi-today-dashboard .btx-hero__heading .btx-title { font-size:clamp(24px,3vw,32px); line-height:1.05; letter-spacing:-.035em; }
 
 .fi-today-dashboard .btx-hero__count { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; width:100%; min-height:86px; padding:10px 12px; text-align:left; border-radius:14px; background:rgba(6,13,21,.52); }
 .fi-today-dashboard .btx-hero__count .btx-stat__value { font-size:clamp(28px,3.4vw,34px); line-height:1.05; }
-.btx-hero__count-foot { margin-top:6px; color:var(--at-accent-bright); font-size:10px; font-weight:650; }
 .btx-hero__markets { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 .btx-hero__market { display:inline-flex; align-items:center; gap:7px; min-height:30px; padding:5px 9px; border:1px solid var(--at-line); border-radius:9px; background:rgba(5,11,18,.38); color:var(--at-text-1); font-size:10px; font-weight:800; }
 .btx-hero__market small { color:var(--at-text-3); font-size:9px; font-weight:500; }
