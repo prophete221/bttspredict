@@ -202,4 +202,73 @@ describe('VIP paid crypto checkout', () => {
     expect(inserted[0][9]).toBe('whatsapp')
     expect(inserted[0][10]).toBe('+221771234567')
   })
+  it('falls back to the independent Binance USDT market when CoinGecko is rate-limited', async () => {
+    const inserted: unknown[][] = []
+    const DB = {
+      prepare(sql: string) {
+        return { bind(...values: unknown[]) {
+          return {
+            async first() {
+              if (sql.includes('INSERT INTO vip_crypto_rate_limits')) return { hits: 1 }
+              throw new Error(`Unexpected first query: ${sql}`)
+            },
+            async run() {
+              if (!sql.includes('INSERT INTO vip_crypto_orders')) throw new Error(`Unexpected run query: ${sql}`)
+              inserted.push(values)
+              return { meta: { changes: 1 } }
+            },
+          }
+        } }
+      },
+    }
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response('rate limited', { status: 429 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ symbol: 'TRXUSDT', price: '0.25' }), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const response = await worker.fetch(orderRequest({
+      plan: 'gold', asset: 'TRX', contactChannel: 'telegram', telegramUsername: 'vip_test_user',
+    }), { DB, UI_ORIGIN, VIP_WALLET_TRX: ADDRESS } as never)
+    const result = await response.json()
+
+    expect(response.status).toBe(201)
+    expect(result.order).toMatchObject({ asset: 'TRX', amount: '40.000000', walletAddress: ADDRESS })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(String(fetchMock.mock.calls[1][0])).toContain('/api/v3/ticker/price?symbol=TRXUSDT')
+    expect(inserted).toHaveLength(1)
+  })
+
+  it('keeps checkout safe and creates no invoice when both independent price sources fail', async () => {
+    let inserted = false
+    const DB = {
+      prepare(sql: string) {
+        return { bind() {
+          return {
+            async first() {
+              if (sql.includes('INSERT INTO vip_crypto_rate_limits')) return { hits: 1 }
+              throw new Error(`Unexpected first query: ${sql}`)
+            },
+            async run() {
+              if (sql.includes('INSERT INTO vip_crypto_orders')) inserted = true
+              return { meta: { changes: 1 } }
+            },
+          }
+        } }
+      },
+    }
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response('rate limited', { status: 429 }))
+      .mockResolvedValueOnce(new Response('unavailable', { status: 503 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const response = await worker.fetch(orderRequest({
+      plan: 'gold', asset: 'BTC', contactChannel: 'telegram', telegramUsername: 'vip_test_user',
+    }), { DB, UI_ORIGIN, VIP_WALLET_BTC: 'bc1q' + 'a'.repeat(38) } as never)
+
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ ok: false, error: 'price_quote_unavailable' })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(inserted).toBe(false)
+  })
+
 })
