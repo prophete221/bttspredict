@@ -99,7 +99,8 @@ describe('no invented data — fallbacks interdits', () => {
     const translations = readSource('src/lib/i18n.ts')
 
     expect(dashboard).toContain('<ArchiveSummaryCards summary={archiveSummary} lang={lang} />')
-    expect(dashboard).toContain("localizedPath('/historique', lang)")
+    expect(dashboard).not.toContain('perf-explore-history')
+    expect(dashboard).toContain('<ArchiveSummaryCards summary={archiveSummary} lang={lang} />')
     expect(translations).toContain('perfProof:')
     expect(translations).toContain('Aucun résultat Score exact vérifié à ce jour')
     expect(translations).toContain('No exact-score results verified yet')
