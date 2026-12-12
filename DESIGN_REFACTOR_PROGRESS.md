@@ -1884,3 +1884,5 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Revue du bas de page : le bloc de transparence répétait les liens Historique et Méthode déjà présents dans la navigation. Il est masqué sur les accueils FR/EN, mais conservé sur les pages internes où il garde une utilité de repère.
 - Revue du bilan d'archives : suppression de la phrase générique « détails vérifiés présentés séparément » sous le titre, car elle n'apportait aucune information supplémentaire. Les chiffres et leurs libellés restent inchangés.
 - La route /ar n'est pas publiée comme page d'accueil dans la configuration actuelle (la route localisée accepte uniquement EN). La capture RTL de l'accueil est donc exclue plutôt que de faire passer une 404 pour un audit visuel. Les traductions AR des composants restent cohérentes pour les pages arabes réellement publiées.
+
+- Le disclaimer de bas de page répétait sur l'accueil la mention « pas une garantie » déjà visible dans le bloc légal 18+. Il reste sur les pages internes et est masqué uniquement sur les accueils FR/EN pour éviter le doublon.
