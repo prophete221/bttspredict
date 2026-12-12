@@ -1900,3 +1900,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Restauration exacte en AR : `أفضل توقعات BTTS و Over 2.5 والسيربيت | تحليلات كرة قدم موثوقة`.
 - Restauration des slogans de résultats antérieurs en FR/EN/AR. Les textes courts réellement redondants peuvent être nettoyés, mais aucune expression SEO, affirmation de marque ou formulation de positionnement existante ne doit être supprimée ou reformulée sans validation explicite.
 - Les titres SEO, descriptions, canonicals, URLs et pages protégées restent inchangés. Modifications limitées à la branche #201 ; aucun merge ni déploiement à ce stade.
+
+
+## Échec CI #201 — diagnostic et correctifs — 12 décembre 2026
+
+- Première exécution sur la version contenant les slogans SEO restaurés : 1 018 tests réussis, 7 échoués (5 fichiers). Aucun build ni contrôle visuel n'a été atteint.
+- Causes confirmées : assertions obsolètes qui exigeaient l'ancien ticker et son rail bookmaker supprimés du hero; assertions qui exigeaient le sous-titre d'archive retiré; assertions de texte qui contredisaient la restauration SEO demandée; erreur JSX réelle dans le footer, due à un commentaire placé directement dans une expression conditionnelle.
+- Correctifs appliqués sur la branche uniquement : wrapper fragment JSX dans le footer; tests d'archive alignés sur les cartes compactes; tests SEO mis à jour pour protéger exactement les slogans FR/EN/AR d'origine; tests de responsive réécrits pour vérifier l'absence du ticker et la présence des marchés dans les cartes réelles; suppression de l'assertion contradictoire sur le slogan restauré.
+- La PR reste non fusionnée. Les workflows doivent être relancés sur le dernier SHA; aucun déploiement n'a été lancé.
