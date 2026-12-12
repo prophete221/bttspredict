@@ -81,6 +81,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
           {!isHomepage && <p className="hp-footer-disclaimer">{t.home2.ftDisclaimer}</p>}
 
           {!isHomepage && (
+          <>
           {/* Note de transparence (remplace les témoignages non vérifiables) */}
           <div className="hp-footer-block">
             <div className="text-center mb-3">
@@ -98,6 +99,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
               </p>
             </div>
           </div>
+          </>
           )}
 
           {!isCorrectScorePage && (
