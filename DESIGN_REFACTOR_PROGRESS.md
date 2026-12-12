@@ -1991,3 +1991,61 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commits de branche : composant `c7251c72`, styles `b49f880f`, test `29b1a643`. (Les mises à jour de fichier ont été commitées séquentiellement sur la même branche.)
 - Validation restante : exécuter réellement Vitest, lint, TypeScript, build et captures Playwright 390/768/1440 px, y compris pré-match/live et VIP verrouillé/déverrouillé. Les workflows GitHub existants ne ciblent pas cette branche ; aucun résultat de CI n'est donc disponible à ce stade.
 - Statut : **transposition initiale commise sur la branche ; tests et revue visuelle réels encore à effectuer ; aucun merge ni déploiement**.
+
+
+## 66. Reprise finale sur la branche dédiée — 12 décembre 2026
+
+- Vérifications de reprise effectuées : dépôt officiel cloné depuis `main`, état réel propre, dernier SHA applicatif `710ab07d2eacb050360e41737fa7a1e7f449b24b`, historique récent inspecté et branches existantes auditées.
+- Branche dédiée créée : `visual/refonte-finale-2026-12-12`. Aucun changement direct sur `main`.
+- Baseline locale réelle capturée sur les trois viewports demandés : accueil FR à 390 px, 768 px et 1440 px. Les captures sont conservées dans `captures/before-home-fr-{390,768,1440}.png`.
+- Périmètre des travaux : finalisation exclusive du système visuel partagé dans `src/app/art-2026.css` ; aucune modification du contenu, des textes FR/EN/AR, des URLs, codes partenaires, métadonnées, SEO, données, cotes, probabilités, règles métier ou workflows.
+- Ajustements réalisés : profondeur et bordures homogènes des cartes, bande de cotes structurée, hauteur uniforme des cartes partagées, séparation premium des surfaces promo/VIP, cibles tactiles conservées à 44 px sur mobile, adaptation 390/768/1440 px et inversion visuelle sécurisée du RTL.
+- Les composants `PredictionCardV2`, leurs variantes BTTS/Over 2.5, le slot VIP, les liens de match, les marchés supplémentaires et les règles d'affichage existants sont conservés.
+- Captures après modification : à produire après redémarrage du serveur local avec la feuille de style finale.
+- Validation obligatoire restante : Vitest complet, ESLint, TypeScript, build de production, Playwright aux viewports FR/EN/AR, contrôle des débordements et préparation du rapport.
+- Aucun test désactivé, aucune suppression de fichier, aucun merge, aucun déploiement ni aucune publication effectués.
+
+
+## 67. Rapport final de la reprise — 12 décembre 2026
+
+### Branche et portée
+
+- Branche dédiée : `visual/refonte-finale-2026-12-12`, issue de `main`.
+- Aucun changement direct sur `main`, aucune fusion, aucun déploiement, aucun push ni publication.
+- Fichiers applicatifs modifiés : `src/app/art-2026.css`.
+- Infrastructure de test ajustée : `vitest.config.ts` et `tests/setup-vitest.ts` rétablissent un stockage navigateur cohérent pour les tests jsdom.
+- Aucun texte, titre, traduction, lien, URL, code partenaire, métadonnée, SEO, donnée, calcul, cote, historique, paiement ou règle métier modifié.
+
+### Travail visuel réalisé
+
+- Finalisation des surfaces communes premium en noir/graphite avec lignes discrètes et accents froids.
+- Harmonisation des cartes, panneaux promo/VIP, bandes de cotes, états tactiles mobiles et adaptations desktop/tablette.
+- Conservation du modèle partagé `PredictionCardV2`, des marchés BTTS/Over 2.5, du slot VIP, des liens de match et des marchés supplémentaires.
+- Captures comparatives FR avant/après conservées pour les largeurs 390, 768 et 1440 px.
+- Captures complémentaires FR/EN/AR et captures finales des routes prioritaires conservées dans `captures/`.
+
+### Contrôles techniques
+
+- ESLint : réussi.
+- TypeScript : `npx tsc --noEmit` réussi.
+- Vitest complet séquentiel : 147 fichiers réussis, 1023 tests réussis.
+- Test VIP isolé ayant expiré dans une exécution parallèle : 24 tests réussis isolément.
+- Build de production Next.js webpack : réussi, 190 pages statiques générées.
+- Contrôles post-build : SEO, JSON-LD, alt des images, contenu statique BTTS, liens promos arabes et liens internes de matchs réussis.
+
+### Contrôles navigateur réels
+
+- 21 contrôles ciblés exécutés sur l’export final : accueil FR/EN, promo arabe MelBet, Score Exact FR/EN, VIP FR/EN.
+- Viewports : 390×844, 768×1024 et 1440×900.
+- HTTP : 21 réponses 200.
+- Débordement horizontal document : aucun pour les 21 contrôles.
+- Capture complète des routes prioritaires conservée dans `captures/final/`, avec manifeste `captures/final/report.json`.
+- Limite déclarée : l’audit Chrome a mesuré les routes exportées sur le serveur statique local ; il n’inclut pas une inspection exhaustive du comportement distant/production.
+
+### État final
+
+- La branche dédiée contient la refonte finale non publiée.
+- Aucun test n’a été désactivé ou supprimé pour obtenir un résultat vert.
+- Aucun fichier supprimé.
+- Aucun merge, déploiement ou changement de production effectué.
+- Préparation uniquement ; toute fusion ou publication reste à autorisation explicite.

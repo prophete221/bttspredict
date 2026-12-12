@@ -2512,3 +2512,184 @@ html, body {
   background: rgba(47,125,255,.10);
   border-color: rgba(104,183,229,.30);
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   15. Finalisation responsive globale — identité commune BTTS / promos / VIP
+   Règles visuelles uniquement : aucun texte, lien, données ou SEO modifié.
+   ════════════════════════════════════════════════════════════════════════════ */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* Navigation, panneaux et cartes utilisent la même profondeur sans effets lourds. */
+.application-shell,
+main,
+#main-content {
+  min-width: 0;
+}
+.application-shell,
+#main-content {
+  background: var(--at-bg);
+}
+.application-shell .navigation-shell,
+.application-shell header,
+.application-shell nav {
+  border-color: var(--at-line);
+}
+
+.pcv2,
+.btp-match-card,
+.hp-mc-card,
+.fi-match-card,
+.correct-score-card,
+.vip-card {
+  min-width: 0;
+  border-color: var(--at-line);
+  background: var(--at-surface-1);
+  box-shadow: var(--at-shadow-1);
+}
+.pcv2 { height: 100%; }
+
+.pcv2__head,
+.pcv2__fixture,
+.pcv2__markets,
+.pcv2__market-strip,
+.pcv2__odds-strip,
+.pcv2__details,
+.pcv2__meta {
+  min-width: 0;
+}
+.pcv2__odds-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 14px 10px;
+  padding: 8px;
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-md);
+  background: var(--at-inset);
+}
+.pcv2__odds-title,
+.pcv2__odds-source {
+  color: var(--at-text-3);
+  font-size: 10px;
+  font-weight: 700;
+}
+.pcv2__odds-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 30px;
+  padding: 6px 8px;
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-r-sm);
+  background: var(--at-surface-2);
+  color: var(--at-text-1);
+  font-size: 11px;
+}
+.pcv2__odds-value small { color: var(--at-text-3); font-size: 9px; }
+.pcv2__odds-value--over { border-color: var(--at-lav-line); }
+
+/* Pages promotionnelles : même surface premium, aucune couleur bookmaker agressive. */
+.promo-page,
+.promo-hero,
+.promo-content,
+.promo-card,
+.promo-panel,
+.bttsbet-promo,
+.vip-page,
+.vip-shell {
+  min-width: 0;
+}
+.promo-card,
+.promo-panel,
+.promo-table,
+.vip-card,
+.vip-section,
+.vip-panel {
+  border-color: var(--at-line) !important;
+  background: var(--at-surface-1) !important;
+  box-shadow: var(--at-shadow-1) !important;
+}
+.promo-card a,
+.promo-panel a,
+.vip-card a,
+.vip-section a,
+.vip-panel a {
+  min-height: 44px;
+}
+
+/* Mobile : surfaces compactes, libellés lisibles, cibles tactiles conservées. */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .pcv2 { border-radius: 14px; }
+  .pcv2__head { padding: 8px 10px; min-height: 42px; }
+  .pcv2__comp { font-size: 11.5px; }
+  .pcv2__status { min-height: 26px; padding-inline: 7px; font-size: 10.5px; }
+  .pcv2__fixture { padding: 11px 10px 8px; gap: 5px; }
+  .pcv2__team { gap: 5px; }
+  .pcv2__team-name { font-size: 12.5px; }
+  .pcv2__kick { min-width: 62px; padding-inline: 2px; }
+  .pcv2__kick-time { font-size: 14px; }
+  .pcv2__more { min-height: 44px; }
+  .pcv2__meta { padding-inline: 10px; }
+  .pcv2__details > summary { min-height: 44px; }
+  .pcv2__odds-strip { margin-inline: 10px; }
+  .pcv2__odds-source { flex-basis: 100%; }
+
+  .promo-page,
+  .bttsbet-promo,
+  .vip-page,
+  .vip-shell {
+    width: 100%;
+    max-width: 100%;
+  }
+  .promo-card,
+  .promo-panel,
+  .vip-card,
+  .vip-section,
+  .vip-panel {
+    border-radius: 12px !important;
+  }
+}
+
+/* Tablette : deux colonnes où elles apportent de la lisibilité, sans casse. */
+@media (min-width: 641px) and (max-width: 768px) {
+  .pcv2__fixture { padding-inline: 18px; }
+  .pcv2__markets { margin-inline: 18px; }
+  .pcv2__meta { padding-inline: 18px; }
+  .pcv2__odds-strip { margin-inline: 18px; }
+  .promo-page,
+  .bttsbet-promo,
+  .vip-page,
+  .vip-shell {
+    max-width: 720px;
+  }
+}
+
+/* Desktop : densité premium, largeurs maîtrisées, pas de cartes surhaussées. */
+@media (min-width: 769px) {
+  .pcv2__markets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promo-page,
+  .bttsbet-promo,
+  .vip-page,
+  .vip-shell {
+    max-width: 1280px;
+  }
+}
+
+/* RTL : conserver la hiérarchie sans inverser les équipes ou les chiffres. */
+[dir="rtl"] .pcv2__head-chips,
+[dir="rtl"] .pcv2__focus-row,
+[dir="rtl"] .pcv2__tile-k,
+[dir="rtl"] .pcv2__meta {
+  direction: rtl;
+}
+[dir="rtl"] .pcv2__odds-strip {
+  direction: ltr;
+}
+[dir="rtl"] .pcv2__kick,
+[dir="rtl"] .pcv2__team,
+[dir="rtl"] .pcv2__status-score {
+  direction: ltr;
+}
