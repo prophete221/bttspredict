@@ -1875,3 +1875,7 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Harmonisation des marges du hero, de la zone de CTA, du titre Match Center et de la grille des cartes sur mobile et desktop. Les changements sont ciblés sur la page d'accueil.
 - Tests dédiés ajoutés pour empêcher le retour du texte boilerplate et de l'ancien rail. Captures visuelles Playwright attendues pour accueil FR/EN, BTTS FR/EN et Score Exact, aux largeurs 390/768/1440.
 - Déploiement regroupé en un seul lot code-only après réussite complète des tests et revue visuelle. Aucun déploiement intermédiaire, aucune actualisation de données, aucun prune/purge FTP. Pages SEO protégées inchangées.
+
+
+- Contrôle supplémentaire de la cascade CSS : l'ancien sélecteur .page-design--home .pcv2 avait priorité sur le nouveau style global. Il est désormais explicitement aligné sur le même rendu graphite/bleu glacier de la carte partagée, sans variation visuelle involontaire sur l'accueil.
+- La matrice de capture Playwright couvre également l'accueil arabe (/ar) afin de contrôler le RTL, en plus des accueils FR/EN et des pages BTTS/Score Exact concernées.
