@@ -1798,3 +1798,60 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - À valider : tests ciblés, lint, TypeScript, build, captures Playwright hydratées en 390/768/1440 px, puis PR et déploiement code-only après succès. Aucun changement à `main` ou à la production dans cette étape.
 
 - Premier contrôle CI PR #199 : échec isolé d'un test de structure, car l'assertion cherchait la projection des logos dans la route JSON alors que la projection est réalisée dans `extractCorrectScorePicks` (`src/lib/correctScorePredictions.ts`). Le code applicatif n'était pas signalé en échec. Assertion corrigée pour tester le véritable module de projection. Nouvelle exécution CI requise avant toute fusion.
+
+
+## 53. Score Exact : retrait des pourcentages et hero compact — 12 décembre 2026
+
+- Demande utilisateur : plusieurs cartes Score Exact affichent des pourcentages identiques ou répétitifs ; retirer entièrement les pourcentages et ne garder que les scores prévus. Réduire le hero pour obtenir une présentation de plateforme, et relire les textes pour identifier le remplissage générique.
+- Audit complet du contenu visible de la page FR/EN/AR, du composant Score Exact, du rail partenaire et de la section codes promo.
+- Textes génériques identifiés et supprimés du hero/flux : explications vagues sur les « contrôles de qualité des données », « contrôles de publication », « traitement des prochaines affiches » et « sélections du modèle ». Remplacés par des libellés courts décrivant les scores prévus, ou supprimés lorsqu'ils n'apportaient aucune information.
+- Les pourcentages ne sont plus transmis au client dans le flux JSON : la probabilité et la taille d'échantillon restent uniquement des critères internes de validation/filtrage des picks, jamais des éléments de présentation. Les cartes conservent compétition, date/heure, logos, équipes et score prévu.
+- Suppression du bloc métrique et du pied de carte redondant (source et rappel du coup d'envoi déjà présent dans l'en-tête). Hauteur des cartes uniformisée à 216 px.
+- Hero compacté : marges verticales réduites, titre moins massif, description courte, CTA plus compacts. Titre principal et métadonnées SEO non modifiés.
+- Les liens BTTS/Over 2.5, les partenaires et les liens promo existants restent en place à ce stade pour ne pas casser le maillage et les destinations d'affiliation.
+- Branche : `refine/correct-score-compact-hero-copy-2026-12-12`, issue du commit main `c1799a5d4bef99d19c694af1028b4e8a2ec13528`.
+- À faire : tests, lint, TypeScript, build, audit Playwright hydraté 390/768/1440 pour les routes Score Exact réellement publiées, vérifier qu'aucun champ probability/sampleSize n'est livré au navigateur, vérifier logos et scores. Aucune fusion ni mise en production avant les preuves vertes.
+- Audit éditorial étendu au footer réellement rendu sur la page : le bloc promo ouvre sur « Vous ouvrez un compte chez un opérateur partenaire ? » puis un long paragraphe d'affiliation, sans lien direct avec la lecture des scores ; le conserver uniquement sur les pages partenaires/promo ou le déplacer vers une zone secondaire, sans supprimer les URLs ni codes affiliés. La FAQ FR affichée sur cette page (les quatre premiers items) contient notamment « Qu'est-ce que le BTTS ? », « Comment fonctionne l'analyse… », « Où consulter les informations promotionnelles… » et une question sur les garanties : elles sont hors sujet pour Score Exact. Les FAQ EN/AR sont également générales (BTTS, garanties, suivi des résultats, activité du site) et ne répondent pas aux questions sur les scores exacts. Un cinquième item FR des constantes affirme que la page Score Exact ne publie aucune sélection, mais il n'est pas rendu dans les quatre items visibles de cette route ; le conserver hors de l'audit du contenu visible. Recommandation : FAQ dédiée Score Exact ou masquage de la FAQ générique sur cette route. Garder les mentions légales, 18+, l'avertissement de risque, les liens de confidentialité et la transparence d'affiliation.
+
+
+## 54. Hero BTTS du tableau du jour : réduction et nettoyage éditorial — 12 décembre 2026
+
+- La capture utilisateur correspond au vrai tableau `/btts/predictions/today` : le hero BTTS, pas seulement l'en-tête de la page Score Exact. Le périmètre PR #200 a donc été étendu à ce composant partagé pour traiter le visuel montré.
+- Hero compacté en FR/EN/AR : marque BTTSPredict, titre « Pronostics du jour », compteur court, deux marchés BTTS/Over 2.5 en pastilles compactes. Padding, marges, taille du titre et compteur réduits sur desktop et mobile.
+- Suppression du statut technique « Flux public », du kicker redondant « FOOTBALL · BTTS · OVER 2.5 », de la phrase générique « Les choix publiés apparaissent après validation. Chaque marché est présenté séparément. », et du pied de compteur qui répétait l'information.
+- Libellés du compteur rendus concrets : « Matchs avec pronostic », « Matchs du jour », « Matchs affichés » (traductions EN/AR).
+- Le compteur reste un bouton fonctionnel qui filtre les matchs du jour ; son aria-label conserve l'explication d'accessibilité.
+- Aucun changement des prédictions, probabilités BTTS/Over, filtres, CTA, destinations, données, SEO ou pages protégées.
+- Captures post-correction obligatoires sur les routes BTTS réellement publiées FR/EN et viewports 390/768/1440, avec contrôle RTL si une route arabe BTTS est publiée.
+
+## 55. Correction CI PR #200 : préserver le texte SEO protégé — 12 décembre 2026
+
+- Les workflows CI et visuel sur le SHA `3f787d5aa7f297eb96ef6d2d1b02767bd7b0ede4` ont échoué avant lint, typecheck, build et captures : 2 fichiers de tests en échec, 1 021 tests réussis sur 1 023.
+- Cause commune confirmée dans les journaux : le nettoyage éditorial avait supprimé deux phrases de la page Score Exact que les tests de préservation SEO protègent explicitement en français et en anglais. C'était une régression de périmètre : ces textes protégés doivent rester intacts même si d'autres phrases génériques peuvent être retirées.
+- Correctif poussé sur la même branche : rétablissement des formulations FR/EN attendues et maintien d'une traduction AR concise dans un paragraphe secondaire compact sous le titre. Aucun titre, metadata, canonical, URL ou contenu des autres pages protégées n'est modifié.
+- Commit correctif : `c5cc362706ce18430cbc53a31024080dfdd6377f`.
+- À refaire obligatoirement sur ce SHA : suite complète de tests, lint, TypeScript, build statique, puis Playwright sur toutes les routes réellement publiées concernées et viewports 390/768/1440. Ne pas considérer l'échec initial comme une validation ; ne pas fusionner ni déployer PR #200 avant preuves vertes et autorisation explicite.
+
+## 56. Nettoyage éditorial final de la page Score Exact — 12 décembre 2026
+
+- Suite à l'audit du contenu réellement rendu, le bloc « Vous ouvrez un compte chez un opérateur partenaire ? » et son long texte promotionnel ont été retirés de la page Score Exact. Les liens et codes partenaires restent disponibles dans les espaces partenaires dédiés et les autres pages ; les destinations d'affiliation ne sont pas modifiées.
+- La FAQ générique du footer (BTTS, analyse générale, promotions, garanties) est masquée uniquement sur les routes FR/EN Score Exact. Le footer conserve transparence, liens légaux, avertissement 18+, affiliation et contact. La FAQ reste disponible sur les autres pages.
+- Le paragraphe SEO Score Exact FR/EN supprimé à tort a été restauré sous le titre en format compact ; une version AR est également fournie. Les métadonnées, titres SEO, canonicals et URLs protégés restent intacts.
+- Changements enregistrés sur la branche PR #200. Validation CI complète et captures Playwright toujours requises avant toute fusion ; aucun déploiement autorisé pour PR #200.
+
+## 57. Correction du test de copie protégée — 12 décembre 2026
+
+- La validation sur le commit `4a07ab482f3ccb88bd848f3c0e6b76ac57e04f5a` a atteint 1 022 tests réussis sur 1 023 ; un seul test échouait dans `tests/correct-score-card-layout.test.ts`.
+- Cause exacte : l'assertion demandait l'absence des expressions « contrôles de publication » / « publication checks », alors que ces expressions font partie du paragraphe descriptif SEO protégé restauré à l'étape 55. Ce n'est pas une erreur d'exécution de la page, mais un test devenu contradictoire avec la règle de préservation du contenu.
+- Assertion corrigée : vérifier la présence des descriptions FR/EN/AR approuvées et l'absence des anciens messages génériques de traitement des matchs. Aucun contenu applicatif supplémentaire n'a été retiré.
+- Commit du test : `a60fd3e`. Une nouvelle exécution complète CI et une nouvelle capture visuelle sont obligatoires sur le dernier SHA ; lint, typecheck, build et vérification Playwright restent non validés jusqu'à preuve.
+
+
+## 58. Déploiement FTP LWS uniquement — retrait de la dépendance Vercel — 12 décembre 2026
+
+- Cible de production unique : `bttspredict.com`, hébergé chez LWS et publié par transfert FTP via les workflows GitHub Actions du dépôt.
+- Vercel n'est ni l'hébergeur, ni la cible de production, ni une dépendance requise pour tester, valider, fusionner ou publier le site.
+- Les échecs de statut externe Vercel (quota de previews, limites de déploiement ou absence de preview) ne doivent plus être considérés comme des échecs du pipeline BTTSPredict. Les validations officielles sont les tests, lint, TypeScript, build, contrôles post-build et audits Playwright exécutés par GitHub Actions.
+- Ne pas ajouter de configuration, commande, secret, workflow ou étape de déploiement Vercel. Ne pas déclencher de preview Vercel pour les PR.
+- Le dépôt ne contient pas de `vercel.json` ni de workflow Vercel identifié dans la branche contrôlée. Le statut « Vercel » observé sur les commits est émis par une intégration GitHub externe. Sa désinstallation/déconnexion nécessite les droits d'administration de l'application GitHub ou du projet Vercel ; les outils GitHub disponibles ici ne donnent pas accès à cette opération d'administration. Ne pas prétendre que l'intégration externe est déjà supprimée.
+- La suppression de l'intégration Vercel ne doit modifier ni les workflows FTP, ni les secrets LWS, ni les règles de transfert, ni les fichiers du site.

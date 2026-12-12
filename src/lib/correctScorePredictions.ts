@@ -8,8 +8,6 @@ export interface CorrectScorePick {
   date: string
   time: string
   score: string
-  probability: number
-  sampleSize: number
   reason?: string
 }
 
@@ -74,7 +72,6 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
       awayLogo: typeof row.awayLogo === 'string' && /^https:\/\//.test(row.awayLogo) ? row.awayLogo : undefined,
       league: row.league,
       date: row.date, time: row.time, score: exact.score,
-      probability: exact.probability, sampleSize: exact.sample_size,
     })
   }
 

@@ -17,7 +17,7 @@ describe('extractCorrectScorePicks', () => {
   it('publishes upcoming picks from the current Gemini feed', () => {
     expect(extractCorrectScorePicks({ free: [base] }, now)).toEqual([{
       id: 'fixture-1', home: 'Home FC', away: 'Away FC', homeLogo: 'https://example.com/home.png', awayLogo: 'https://example.com/away.png', league: 'Test League',
-      date: '2026-12-12', time: '15:00', score: '2-1', probability: 0.52, sampleSize: 5,
+      date: '2026-12-12', time: '15:00', score: '2-1',
     }])
   })
 
