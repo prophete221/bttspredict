@@ -2475,6 +2475,14 @@ html, body {
   min-height: 100%;
   margin: 0;
 }
+.pcv2__market-pair > .pcv2__focus,
+.pcv2__market-pair > .pcv2__tiles {
+  width: 100%;
+  box-sizing: border-box;
+}
+.pcv2__market-pair > .pcv2__tiles {
+  grid-template-columns: minmax(0, 1fr);
+}
 .pcv2__market-pair .pcv2__focus {
   padding: 10px 11px;
   display: flex;
