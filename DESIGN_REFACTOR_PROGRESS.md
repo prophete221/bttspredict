@@ -1977,3 +1977,17 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commit interne Lovable : `2d8d2ba2be3443443ac000b46f2cbfbe11282d0c`. Preview non publiée : https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
 - Aucun fichier applicatif BTTSPredict, aucune donnée, aucun texte SEO, aucun workflow ni paramètre de production modifié. Aucun import, merge ou déploiement.
 - Statut : **direction premium validée et prototype affiné ; en attente d'une validation du rendu final avant toute transposition dans le vrai dépôt**.
+
+
+## 65. Transposition de la carte Premium dans BTTSPredict — 12 décembre 2026
+
+- Validation explicite du propriétaire reçue pour poursuivre la transposition de la carte Premium depuis le prototype isolé vers le composant réel.
+- Branche de travail : `lovable/full-repo-staging-2026-12-12`. Aucun changement sur `main`.
+- Composant réel modifié : `src/components/bttsbet/PredictionCardV2.tsx`. Les deux marchés existants (sélection principale et marché complémentaire) sont désormais regroupés dans une zone à deux panneaux équilibrés, sans remplacer les valeurs ni changer les contrats de données.
+- Styles ajoutés à `src/app/art-2026.css` : grille BTTS/Over 2.5 à deux colonnes, panneaux de hauteur minimale identique (180 px desktop, 174 px sur mobile), pourcentages plus lisibles, adaptation mobile ciblée. Les couleurs Glacier Data et la distinction discrète du marché Over sont conservées.
+- Les cotes sourcées restent dans leur bande dédiée sous les marchés. Le slot VIP existant, le lien de marché VIP manquant, le détail du match, l'analyse repliable, les traductions FR/EN/AR et les attributs de suivi sont conservés.
+- Aucun changement des probabilités, cotes, sources, API, données, filtres, règles VIP/paiement, URLs, métadonnées ou contenus SEO.
+- Test de régression ajouté dans `tests/prediction-card-localization.test.tsx` : vérifie les deux marchés, la zone de cotes et le slot VIP dans le rendu.
+- Commits de branche : composant `c7251c72`, styles `b49f880f`, test `29b1a643`. (Les mises à jour de fichier ont été commitées séquentiellement sur la même branche.)
+- Validation restante : exécuter réellement Vitest, lint, TypeScript, build et captures Playwright 390/768/1440 px, y compris pré-match/live et VIP verrouillé/déverrouillé. Les workflows GitHub existants ne ciblent pas cette branche ; aucun résultat de CI n'est donc disponible à ce stade.
+- Statut : **transposition initiale commise sur la branche ; tests et revue visuelle réels encore à effectuer ; aucun merge ni déploiement**.
