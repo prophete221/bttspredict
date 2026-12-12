@@ -1864,3 +1864,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le nouveau modèle de carte n'est pas une illustration statique : il est construit sur le composant React partagé PredictionCardV2, déjà utilisé par le dashboard BTTS et le Match Center. Le HTML réel conserve logos, compétition, statut, heure, picks BTTS/Over 2.5, probabilités disponibles, cotes sourcées, teaser VIP, analyse repliable, partage et lien vers la fiche du match.
 - La couche visuelle art-2026.css applique un système cohérent graphite/bleu glacier avec contraste, état hover/focus, grille mobile, cotes lisibles et traitement VIP or discret. Aucune donnée, règle de sélection, destination de lien, contenu SEO ou page protégée n'est modifié.
 - Cette branche est un prototype de code pour capture et validation visuelle ; aucune fusion ni mise en production n'est autorisée à cette étape. Contrôles requis : tests, lint, TypeScript, build et captures réelles 390/768/1440 sur accueil FR/EN, BTTS FR/EN et Match Center, avec vérification du RTL si une route AR correspondante est publiée.
+
+
+## 60. Inspection éditoriale et correction des espacements de l'accueil — 12 décembre 2026
+
+- Inspection du vrai contenu source des accueils FR/EN/AR, du hero, du Match Center, des cartes, de la navigation, des blocs de bas de page et des styles réellement chargés.
+- Texte hero remplacé dans les trois langues : suppression du slogan télégraphique/SEO artificiel « meilleurs… | analyses fiables » au profit d'une phrase naturelle décrivant les marchés et les données disponibles. Les expressions SEO protégées et l'identité « Plateforme N°1 Mondiale » / « BTTS & Over 2.5 Master » restent préservées.
+- Suppression dans le Match Center de la ligne décorative répétant « PUBLIC PICKS · VERIFIED RESULTS » et du paragraphe générique qui répétait les avertissements déjà présents dans les cartes et les mentions responsables. Le titre, le compteur, la date des données, les cartes et le rail partenaires restent.
+- Correction d'un défaut d'espacement structurel découvert dans le code : la grille du hero conservait deux colonnes alors que la colonne de droite et son rail avaient été supprimés. Elle est ramenée à une seule colonne, avec une largeur de lecture maîtrisée.
+- Harmonisation des marges du hero, de la zone de CTA, du titre Match Center et de la grille des cartes sur mobile et desktop. Les changements sont ciblés sur la page d'accueil.
+- Tests dédiés ajoutés pour empêcher le retour du texte boilerplate et de l'ancien rail. Captures visuelles Playwright attendues pour accueil FR/EN, BTTS FR/EN et Score Exact, aux largeurs 390/768/1440.
+- Déploiement regroupé en un seul lot code-only après réussite complète des tests et revue visuelle. Aucun déploiement intermédiaire, aucune actualisation de données, aucun prune/purge FTP. Pages SEO protégées inchangées.
