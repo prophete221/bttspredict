@@ -1838,3 +1838,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - La FAQ générique du footer (BTTS, analyse générale, promotions, garanties) est masquée uniquement sur les routes FR/EN Score Exact. Le footer conserve transparence, liens légaux, avertissement 18+, affiliation et contact. La FAQ reste disponible sur les autres pages.
 - Le paragraphe SEO Score Exact FR/EN supprimé à tort a été restauré sous le titre en format compact ; une version AR est également fournie. Les métadonnées, titres SEO, canonicals et URLs protégés restent intacts.
 - Changements enregistrés sur la branche PR #200. Validation CI complète et captures Playwright toujours requises avant toute fusion ; aucun déploiement autorisé pour PR #200.
+
+## 57. Correction du test de copie protégée — 12 décembre 2026
+
+- La validation sur le commit `4a07ab482f3ccb88bd848f3c0e6b76ac57e04f5a` a atteint 1 022 tests réussis sur 1 023 ; un seul test échouait dans `tests/correct-score-card-layout.test.ts`.
+- Cause exacte : l'assertion demandait l'absence des expressions « contrôles de publication » / « publication checks », alors que ces expressions font partie du paragraphe descriptif SEO protégé restauré à l'étape 55. Ce n'est pas une erreur d'exécution de la page, mais un test devenu contradictoire avec la règle de préservation du contenu.
+- Assertion corrigée : vérifier la présence des descriptions FR/EN/AR approuvées et l'absence des anciens messages génériques de traitement des matchs. Aucun contenu applicatif supplémentaire n'a été retiré.
+- Commit du test : `a60fd3e`. Une nouvelle exécution complète CI et une nouvelle capture visuelle sont obligatoires sur le dernier SHA ; lint, typecheck, build et vérification Playwright restent non validés jusqu'à preuve.
