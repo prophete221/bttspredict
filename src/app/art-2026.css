@@ -2450,3 +2450,12 @@ html, body {
   .pcv2__actions { gap: 6px; }
   .pcv2__action { min-height: 40px; padding: 7px 6px; font-size: 10px; }
 }
+
+
+/* Iconography approved for the compact prediction card. */
+.pcv2__comp { display: inline-flex; align-items: center; gap: 6px; }
+.pcv2__comp-icon { color: #e2c77e; font-size: 13px; line-height: 1; }
+.pcv2__status-icon { display: inline-flex; align-items: center; margin-right: 4px; font-size: 10px; line-height: 1; }
+.pcv2__tile-market-label { display: inline-flex; align-items: center; gap: 5px; }
+.pcv2__odds-title { display: inline-flex; align-items: center; gap: 5px; }
+.pcv2__odds-title [aria-hidden="true"] { font-size: 12px; }
