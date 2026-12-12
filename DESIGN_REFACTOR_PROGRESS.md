@@ -1890,3 +1890,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Dernière passe sur les états vides et les titres de performance : retrait du vocabulaire artificiel « signal / critères » et des slogans « pas des promesses ». Les libellés indiquent maintenant simplement qu'aucun pronostic n'est publié et nomment les résultats enregistrés. Aucune statistique ni donnée d'archive n'a été modifiée.
 
 - Les contrôles CI ont aussi révélé deux assertions historiques qui exigeaient encore l'ancien rail « BTTS · O2.5 » dans le hero et l'ancien slogan anglais du hero. Elles ont été corrigées pour vérifier les deux marchés dans la vraie carte partagée et préserver séparément les titres et descriptions SEO de la page. Les contenus des pages SEO protégées ne sont pas modifiés.
+
+
+## Correctif éditorial SEO — 12 décembre 2026
+
+- Instruction du propriétaire : conserver à l'identique le slogan SEO du hero et les formulations de positionnement déjà présentes ; ne pas les neutraliser lors d'un nettoyage stylistique.
+- Restauration exacte en FR : `Meilleurs pronostics BTTS, Over 2.5 et surbets | Analyses foot fiables`.
+- Restauration exacte en EN : `Best BTTS, Over 2.5 and surebets picks | Reliable football analysis`.
+- Restauration exacte en AR : `أفضل توقعات BTTS و Over 2.5 والسيربيت | تحليلات كرة قدم موثوقة`.
+- Restauration des slogans de résultats antérieurs en FR/EN/AR. Les textes courts réellement redondants peuvent être nettoyés, mais aucune expression SEO, affirmation de marque ou formulation de positionnement existante ne doit être supprimée ou reformulée sans validation explicite.
+- Les titres SEO, descriptions, canonicals, URLs et pages protégées restent inchangés. Modifications limitées à la branche #201 ; aucun merge ni déploiement à ce stade.
