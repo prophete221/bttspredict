@@ -29,6 +29,24 @@ describe('PredictionCardV2 market labels', () => {
     expect(fr).not.toContain('Cartons · Match total')
   })
 
+  it('renders BTTS and Over 2.5 as two distinct market panels', () => {
+    const html = renderToStaticMarkup(createElement(PredictionCardV2, {
+      ...props,
+      lang: 'fr',
+      heroPick: { market: 'BTTS', prediction: 'Oui', proba: 0.71 },
+      otherPick: { market: 'O2.5', prediction: 'Oui', proba: 0.64 },
+      odds: { home: 1.9, draw: 3.2, away: 4.1, over25: 1.8, provider: 'Verified source' },
+      showVipTeaser: true,
+    }))
+    expect(html).toContain('pcv2__markets')
+    expect(html).toContain('pcv2__focus')
+    expect(html).toContain('data-market="O2.5"')
+    expect(html).toContain('BTTS — Les deux équipes marquent')
+    expect(html).toContain('Over 2.5 buts')
+    expect(html).toContain('pcv2__odds-strip')
+    expect(html).toContain('pcv2__vip-slot')
+  })
+
   it('keeps the shared Glacier Data card structure', () => {
     const fr = renderToStaticMarkup(createElement(PredictionCardV2, { ...props, lang: 'fr' }))
     expect(fr).toContain('pcv2__head')

@@ -249,8 +249,10 @@ export default function PredictionCardV2({
         <p className="pcv2__kick-day" style={{ textAlign: 'center', margin: '0 0 6px' }} role="status">{countdown}</p>
       )}
 
-      {/* ── Point focal : marché + sélection + probabilité ── */}
-      <div className="pcv2__focus">
+      {/* Two balanced market panels: BTTS and Over 2.5. */}
+      <div className="pcv2__markets">
+      {/* ── Marché principal ── */}
+      <div className="pcv2__focus" data-market={heroPick?.market ?? undefined}>
         <div className="pcv2__focus-row">
           <span className="pcv2__market">
             <svg className="pcv2__market-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
@@ -312,6 +314,7 @@ export default function PredictionCardV2({
           </div>
         </div>
       ) : null}
+      </div>
 
       {compactMarketRows.length > 0 && (
         <div className="pcv2__market-strip" aria-label={lang === 'en' ? 'Additional match markets' : lang === 'ar' ? 'أسواق إضافية للمباراة' : 'Marchés complémentaires du match'}>

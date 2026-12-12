@@ -1908,3 +1908,86 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Causes confirmées : assertions obsolètes qui exigeaient l'ancien ticker et son rail bookmaker supprimés du hero; assertions qui exigeaient le sous-titre d'archive retiré; assertions de texte qui contredisaient la restauration SEO demandée; erreur JSX réelle dans le footer, due à un commentaire placé directement dans une expression conditionnelle.
 - Correctifs appliqués sur la branche uniquement : wrapper fragment JSX dans le footer; tests d'archive alignés sur les cartes compactes; tests SEO mis à jour pour protéger exactement les slogans FR/EN/AR d'origine; tests de responsive réécrits pour vérifier l'absence du ticker et la présence des marchés dans les cartes réelles; suppression de l'assertion contradictoire sur le slogan restauré.
 - La PR reste non fusionnée. Les workflows doivent être relancés sur le dernier SHA; aucun déploiement n'a été lancé.
+
+
+## 61. Nouvelle méthode de conception : prototypes Lovable isolés — 12 décembre 2026
+
+### Décision et règle de travail
+- Lovable sert à construire des prototypes visuels indépendants. Il n'est pas utilisé pour importer, cloner, migrer ou remplacer le dépôt BTTSPredict.
+- Un prototype est présenté au propriétaire ; seule sa validation explicite autorise son adoption comme référence visuelle.
+- Après validation, l'implémentation est faite séparément dans le vrai dépôt, en modifiant uniquement les composants et styles strictement nécessaires. Le prototype n'est jamais considéré comme une source de données ni comme une application de production.
+- Cette séparation évite de risquer les données, les calculs, les API, les intégrations, l'authentification, les paiements et les règles métier en tentant de reproduire toute l'application dans un outil de prototypage.
+
+### Référence déjà validée
+- Prototype Lovable : **BTTS Matchday Studio** — https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
+- Le propriétaire a validé le principe visuel de la carte de match comme référence, pas une migration complète du site.
+- Le prototype doit rester isolé et non publié. Il sert à préciser la composition des cartes, la hiérarchie visuelle, les marchés BTTS et Over 2.5 de dimensions égales, les cotes et les états VIP.
+
+### Garde-fous obligatoires
+- Ne pas importer le dépôt complet dans Lovable et ne pas lancer de migration ZIP/Git Sync.
+- Ne pas modifier les titres, textes, traductions, contenus SEO protégés, URLs, canonicals, métadonnées ou données métier pour les besoins du prototype.
+- Ne pas changer les sources de données, les schémas JSON, les probabilités, les cotes, les filtres, les liens, les événements analytics, les règles VIP ou les paiements lors d'une passe purement visuelle.
+- Travailler sur la branche dédiée `lovable/full-repo-staging-2026-12-12`, jamais directement sur `main`.
+- Aucun merge, publication Lovable ou déploiement LWS sans autorisation explicite.
+- Avant toute implémentation, inspecter le composant réel et ses dépendances ; isoler le diff aux styles et au balisage de présentation autant que possible.
+- Après implémentation : tests ciblés, lint, TypeScript, build, contrôles de préservation SEO/données, puis captures réelles 390/768/1440 px et vérification RTL uniquement pour les routes AR effectivement publiées.
+- Toute anomalie fonctionnelle ou divergence de données bloque la validation, même si le rendu visuel est réussi.
+
+### État de cette étape
+- Feuille de route mise à jour sur `lovable/full-repo-staging-2026-12-12`.
+- Branche créée depuis `main` au SHA `ff2b00d8c6bc077c8c7fe4409e170d6b884c822f` ; aucun changement sur `main`.
+- Aucun fichier applicatif, aucune donnée, aucun workflow et aucune configuration de production modifiés dans cette étape.
+- Prochaine action : poursuivre la conception des variantes visuelles dans le projet Lovable isolé, puis faire valider chaque prototype avant toute implémentation dans BTTSPredict.
+- Statut : **méthode validée ; prototype de carte existant validé comme référence ; implémentation réelle non commencée ; aucun déploiement autorisé**.
+
+
+## 62. Prototypes Lovable : explorations compacte et premium — 12 décembre 2026
+
+- Travail effectué dans le projet Lovable isolé **BTTS Matchday Studio**, sans import du dépôt, sans Git Sync et sans connexion au site de production.
+- La carte de référence déjà validée reste intacte. Une zone distincte « Explorations de cartes » a été ajoutée sous celle-ci avec deux variantes comparables : compacte mobile-first et premium.
+- Les deux variantes utilisent les six mêmes matchs de démonstration et les contrôles Pre-match/Live et VIP du prototype. Elles affichent BTTS et Over 2.5 dans deux panneaux de même taille ; les cotes manquantes ne sont pas inventées. La zone indique « Données de prototype ».
+- Contrôles automatisés exécutés à 390, 768 et 1440 px, en états Pre-match/Live et VIP verrouillé/déverrouillé : aucun débordement horizontal, aucun élément hors de sa carte, dimensions des deux panneaux de marché identiques dans chaque variante. Les interactions « Match details » et déverrouillage VIP ont également été exercées.
+- Mesure rapportée par le navigateur du prototype : carte compacte d'environ 224 px contre environ 488 px pour la carte de référence ; ces mesures concernent le prototype, pas le site réel.
+- Limites visuelles connues : la variante compacte omet le niveau de confiance et l'évolution live pour gagner de la hauteur ; la variante premium conserve un tiret lorsque les cotes live sont indisponibles ; les écussons sont des initiales de démonstration.
+- Captures enregistrées dans la collection Lovable « BTTSPredict match card screenshots » : compacte 390 px, premium 390 px, compacte 1440 px, premium 1440 px (pré-match et live).
+- Commit interne Lovable : `58cf646480dd59e955955460842e4e35cf7c0a34`. Preview non publiée : https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
+- Aucun fichier applicatif BTTSPredict, aucune donnée, aucun workflow, aucun paramètre de production ou contenu SEO modifié. Aucun déploiement.
+- **Décision en attente du propriétaire :** choisir/valider une variante ou demander des ajustements. Aucune de ces deux nouvelles variantes ne devient référence d'implémentation avant validation explicite.
+
+
+## 63. Validation de la direction premium — 12 décembre 2026
+
+- Le propriétaire valide le choix recommandé : la variante **Premium** devient la direction visuelle de référence pour les futures cartes de match.
+- La variante compacte reste une piste secondaire d'optimisation mobile, pas le modèle principal.
+- Étape suivante autorisée : affiner la carte premium dans le prototype Lovable uniquement, en réduisant légèrement sa hauteur sans sacrifier la lisibilité des cotes, l'égalité des panneaux BTTS/Over 2.5 ni la visibilité du slot VIP.
+- Conserver les contenus/libellés existants et les données de démonstration ; ne pas inventer de valeurs.
+- Après ajustement, refaire les contrôles responsive 390/768/1440 px, les dimensions des panneaux et les interactions.
+- L'approbation de la direction visuelle n'autorise toujours pas l'implémentation dans le dépôt, le merge ou le déploiement. La transposition dans BTTSPredict nécessitera une étape distincte et restera sur la branche dédiée.
+- Statut : **direction premium validée ; raffinement du prototype en cours ; aucune modification applicative BTTSPredict**.
+
+
+## 64. Raffinement de la variante premium — 12 décembre 2026
+
+- Prototype Lovable premium affiné après validation de la direction par le propriétaire. Carte de référence originale et variante compacte laissées intactes.
+- Hauteur premium mesurée : 448 px dans les états pré-match et live, contre 481 px pré-match et 492 px live avant ajustement.
+- Panneaux marché : 179,5 px ; mêmes dimensions et alignement BTTS/Over 2.5. Leur part de la carte est passée de 39,5 % à 40,1 % en pré-match et de 38,6 % à 40,1 % en live.
+- Slot VIP conservé à 58,5 px ; taille des cotes 14 px et pourcentage 36 px préservées. Écussons de démonstration réduits de 44 à 40 px.
+- Contrôles navigateur exécutés à 390, 768 et 1440 px dans les quatre combinaisons pré-match/live et VIP verrouillé/déverrouillé : aucun débordement horizontal, rien hors carte, marchés égaux et interactions VIP/détails fonctionnelles.
+- Captures ajoutées à la collection Lovable « BTTSPredict match card screenshots » pour 390, 768 et 1440 px et différents états.
+- Commit interne Lovable : `2d8d2ba2be3443443ac000b46f2cbfbe11282d0c`. Preview non publiée : https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
+- Aucun fichier applicatif BTTSPredict, aucune donnée, aucun texte SEO, aucun workflow ni paramètre de production modifié. Aucun import, merge ou déploiement.
+- Statut : **direction premium validée et prototype affiné ; en attente d'une validation du rendu final avant toute transposition dans le vrai dépôt**.
+
+
+## 65. Transposition de la carte Premium dans BTTSPredict — 12 décembre 2026
+
+- Validation explicite du propriétaire reçue pour poursuivre la transposition de la carte Premium depuis le prototype isolé vers le composant réel.
+- Branche de travail : `lovable/full-repo-staging-2026-12-12`. Aucun changement sur `main`.
+- Composant réel modifié : `src/components/bttsbet/PredictionCardV2.tsx`. Les deux marchés existants (sélection principale et marché complémentaire) sont désormais regroupés dans une zone à deux panneaux équilibrés, sans remplacer les valeurs ni changer les contrats de données.
+- Styles ajoutés à `src/app/art-2026.css` : grille BTTS/Over 2.5 à deux colonnes, panneaux de hauteur minimale identique (180 px desktop, 174 px sur mobile), pourcentages plus lisibles, adaptation mobile ciblée. Les couleurs Glacier Data et la distinction discrète du marché Over sont conservées.
+- Les cotes sourcées restent dans leur bande dédiée sous les marchés. Le slot VIP existant, le lien de marché VIP manquant, le détail du match, l'analyse repliable, les traductions FR/EN/AR et les attributs de suivi sont conservés.
+- Aucun changement des probabilités, cotes, sources, API, données, filtres, règles VIP/paiement, URLs, métadonnées ou contenus SEO.
+- Test de régression ajouté dans `tests/prediction-card-localization.test.tsx` : vérifie les deux marchés, la zone de cotes et le slot VIP dans le rendu.
+- Commits de branche : composant `c7251c72`, styles `b49f880f`, test `29b1a643`. (Les mises à jour de fichier ont été commitées séquentiellement sur la même branche.)
+- Validation restante : exécuter réellement Vitest, lint, TypeScript, build et captures Playwright 390/768/1440 px, y compris pré-match/live et VIP verrouillé/déverrouillé. Les workflows GitHub existants ne ciblent pas cette branche ; aucun résultat de CI n'est donc disponible à ce stade.
+- Statut : **transposition initiale commise sur la branche ; tests et revue visuelle réels encore à effectuer ; aucun merge ni déploiement**.
