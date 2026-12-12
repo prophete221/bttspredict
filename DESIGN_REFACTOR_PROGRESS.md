@@ -1929,3 +1929,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Compatibilité restaurée pour les intégrations/tests historiques : le lien « Fiche du match / Match details » conserve la classe CSS historique `pcv2__more` en plus de ses nouvelles classes ; son URL réelle reste `matchPath`.
 - Les derniers workflows PR #202 ont révélé 4 échecs de tests sur 1 022 : trois assertions dépendaient de `pcv2__more` (dont deux sélecteurs DOM), et un échec de capture visuelle était la conséquence de l'arrêt précoce des tests. Le correctif doit être revalidé par une nouvelle CI et un nouvel audit Playwright complet avant toute fusion.
 - Aucun changement aux prédictions, probabilités, cotes, flux, règles métier, SEO, métadonnées, pages protégées, intégrations ou production. Toujours aucune fusion ni aucun déploiement autorisé.
+
+
+## 63. Marchés BTTS / Over 2.5 équilibrés avant capture — 12 décembre 2026
+
+- Retour du propriétaire : la capture précédente ne correspondait pas à l'intention de la carte approuvée, car BTTS et Over 2.5 n'avaient pas le même poids visuel.
+- Correction du composant partagé PredictionCardV2 : le marché principal et le marché complémentaire sont désormais regroupés dans une grille commune à deux colonnes lorsqu'ils sont tous deux disponibles.
+- Les deux blocs conservent leurs probabilités publiées, barres, sélections, icônes et couleurs de marché distinctes ; aucune donnée manquante n'est inventée.
+- Ajustement responsive spécifique aux petits écrans : libellés autorisés à revenir à la ligne, valeurs et probabilités restent lisibles, marges compactes.
+- Les états avec un seul marché ou un marché VIP manquant gardent leur rendu existant.
+- Capture réelle et contrôles CI requis sur le dernier commit avant validation visuelle. Branche dédiée uniquement ; aucun merge ni déploiement.
