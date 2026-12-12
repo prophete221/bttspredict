@@ -1759,13 +1759,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun changement aux critères, scores, probabilités, SEO, ni au contenu des autres pages. Déploiement autorisé en `[code-only]` uniquement après tests, captures et validation du nouveau flux.
 
 
-## 49. Périmètre des captures visuelles — règle permanente — 12 décembre 2026
+## 49. Périmètre des captures visuelles — règle permanente — mise à jour du 12 décembre 2026
 
-- Règle utilisateur confirmée : ne capturer que les pages réellement concernées par les fichiers/composants corrigés. Si la correction touche l'ensemble du site (tokens globaux, CSS global, layout/navigation partagés ou refonte transversale), lancer l'audit complet de toutes les pages.
-- Le workflow de capture accepte désormais `VISUAL_AUDIT_ROUTES` : liste explicite des routes à auditer ; si la variable est absente, le script conserve le mode audit complet. Toute route demandée absente du build fait échouer l'audit au lieu de produire un rapport incomplet silencieux.
-- Pour cette PR Score Exact, seules les routes localisées FR, EN et AR de `ai-correct-score-predictions` sont capturées, chacune en mobile (390 px), tablette (768 px) et desktop (1440 px). Les tests unitaires, lint, TypeScript et build restent complets.
-- Pour les prochaines PR, définir les routes à partir du périmètre réel des fichiers touchés ; composants partagés : toutes les pages qui les utilisent ; CSS/tokens/layout globaux : audit complet.
-- Aucun déploiement ou changement du site en production causé par cette règle d'audit.
+- Règle utilisateur la plus récente : chaque audit visuel doit capturer toutes les pages du site au complet, sans restriction aux seules routes concernées par une correction.
+- Le workflow appelle `scripts/visual-audit-all-pages.mjs` sans `VISUAL_AUDIT_ROUTES` afin de conserver l'inventaire complet des routes générées et de capturer chaque page en mobile (390 px), tablette (768 px) et desktop (1440 px).
+- Toute route demandée par le script mais absente du build doit faire échouer l'audit plutôt que produire un rapport silencieux incomplet.
+- Cette règle remplace l'ancienne consigne de captures ciblées. Elle s'applique à toutes les prochaines PR et à la PR #198 en cours.
+- L'audit complet n'autorise pas à modifier toutes les pages : le périmètre du code reste limité aux corrections explicitement demandées et aux régressions démontrées.
+- Aucun déploiement ou changement de production n'est déclenché par la seule règle de capture.
 
 
 ## 50. Retrait du CTA d'accès à l'historique complet depuis le tableau de performance — 12 décembre 2026
