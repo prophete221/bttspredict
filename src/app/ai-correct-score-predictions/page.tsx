@@ -20,7 +20,6 @@ export default function AICorrectScorePage() {
     ? {
         title: 'Prédictions de score exact par IA',
         badge: 'Scores exacts · Prochains matchs',
-        intro: 'Les scores prévus pour les prochaines rencontres.',
         btts: 'Pronostics BTTS',
         over: 'Pronostics Plus de 2,5 buts',
       }
@@ -28,14 +27,12 @@ export default function AICorrectScorePage() {
       ? {
           title: 'AI Correct Score Predictions',
           badge: 'Exact scores · Upcoming matches',
-          intro: 'Predicted scores for upcoming matches.',
           btts: 'BTTS predictions',
           over: 'Over 2.5 predictions',
         }
       : {
           title: 'توقعات النتيجة الدقيقة بالذكاء الاصطناعي',
           badge: 'النتائج الدقيقة · المباريات القادمة',
-          intro: 'النتائج المتوقعة للمباريات القادمة.',
           btts: 'توقعات BTTS',
           over: 'توقعات أكثر من 2.5',
         }
@@ -55,7 +52,6 @@ export default function AICorrectScorePage() {
             {copy.badge}
           </span>
           <AnimatedTitle as="h1" text={copy.title} className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: 'Poppins, sans-serif' }} />
-          <p className="text-sm sm:text-base text-cendre leading-relaxed max-w-2xl">{copy.intro}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link href={localizedPath('/btts/predictions/today', lang)} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-edge px-3 py-2 text-sm font-semibold text-papier hover:border-primary">{copy.btts}</Link>
             <Link href={localizedPath('/over-2-5/predictions/today', lang)} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-edge px-4 py-2 text-sm font-semibold text-papier hover:border-primary">{copy.over}</Link>
