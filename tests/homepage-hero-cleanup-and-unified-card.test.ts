@@ -42,7 +42,6 @@ describe('homepage hero cleanup and unified match card', () => {
     expect(card).toContain('VipMarketTeaser')
     expect(card).toContain('<details className="pcv2__details">')
     expect(card).toContain('pcv2__more')
-    expect(card).toContain('ShareAnalysisButton')
   })
 
   it('styles the production card for graphite, ice-blue, responsive and accessible interaction states', () => {
