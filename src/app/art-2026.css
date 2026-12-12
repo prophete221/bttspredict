@@ -2459,3 +2459,91 @@ html, body {
 .pcv2__tile-market-label { display: inline-flex; align-items: center; gap: 5px; }
 .pcv2__odds-title { display: inline-flex; align-items: center; gap: 5px; }
 .pcv2__odds-title [aria-hidden="true"] { font-size: 12px; }
+
+
+/* Paired primary markets: BTTS and Over 2.5 share one visual hierarchy. */
+.pcv2__market-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 14px 12px;
+  align-items: stretch;
+}
+.pcv2__market-pair .pcv2__focus,
+.pcv2__market-pair .pcv2__tiles {
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+}
+.pcv2__market-pair .pcv2__focus {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pcv2__market-pair .pcv2__focus-row {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+}
+.pcv2__market-pair .pcv2__market {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+  padding: 4px 8px;
+  font-size: 10.5px;
+}
+.pcv2__market-pair .pcv2__selection {
+  font-size: 18px;
+}
+.pcv2__market-pair .pcv2__prob {
+  margin-top: 9px;
+  width: 100%;
+}
+.pcv2__market-pair .pcv2__prob-label {
+  font-size: 10px;
+}
+.pcv2__market-pair .pcv2__probval {
+  font-size: 13px;
+}
+.pcv2__market-pair .pcv2__tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 11px;
+}
+.pcv2__market-pair .pcv2__tile-k {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 10.5px;
+}
+.pcv2__market-pair .pcv2__tile-market-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 1.25;
+}
+.pcv2__market-pair .pcv2__tile-v {
+  font-size: 18px;
+}
+.pcv2__market-pair .pcv2__tilebar {
+  margin-top: 9px;
+}
+@media (max-width: 420px) {
+  .pcv2__market-pair {
+    gap: 7px;
+    margin: 2px 11px 9px;
+  }
+  .pcv2__market-pair .pcv2__focus,
+  .pcv2__market-pair .pcv2__tile {
+    padding: 8px;
+  }
+  .pcv2__market-pair .pcv2__market {
+    font-size: 9.5px;
+  }
+  .pcv2__market-pair .pcv2__selection,
+  .pcv2__market-pair .pcv2__tile-v {
+    font-size: 16px;
+  }
+}
