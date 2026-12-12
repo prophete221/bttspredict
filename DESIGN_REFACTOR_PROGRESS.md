@@ -1949,3 +1949,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Vérifier la largeur mobile, les débordements horizontaux, la lisibilité, les alignements, les états des composants et les erreurs console. Fournir un lien direct vers l'image/capture vérifiée et vers l'audit.
 - Attendre l'approbation explicite du propriétaire sur les captures avant tout merge ou déploiement. Aucun déploiement implicite.
 - Si la capture ou l'audit échoue / manque, arrêter le processus et corriger avant de présenter la modification comme prête.
+
+
+## 65. Vérification obligatoire des liens et fichiers avant livraison — 12 décembre 2026
+
+- Aucun lien de capture, d'audit, d'artefact, de fichier ou de téléchargement ne doit être transmis sur la seule base de son nom ou de son URL supposée.
+- Avant chaque livraison, ouvrir réellement chaque lien avec l'outil disponible et confirmer qu'il répond correctement, qu'il mène au bon commit / à la bonne exécution / au bon fichier et qu'il n'aboutit ni à une 404, ni à une page d'accès refusé, ni à un artefact expiré.
+- Pour chaque fichier annoncé, vérifier qu'il existe réellement, que son téléchargement ou son ouverture fonctionne et que son contenu est lisible. Pour une capture, ouvrir l'image elle-même et contrôler qu'elle correspond à la page, au viewport mobile et au SHA annoncés.
+- Contrôler également les liens présents dans les pages modifiées lorsqu'ils font partie du périmètre : destination finale, réponse HTTP et absence de redirection cassée. Ne pas confondre présence d'un lien dans le code et fonctionnement réel.
+- Fournir uniquement les liens qui ont passé ces vérifications. Si un lien ou fichier ne peut pas être ouvert, le signaler clairement et ne pas le présenter comme livré.
+- Cette vérification s'ajoute à la règle §64 : capture mobile réelle du commit exact, audit, approbation explicite, puis seulement éventuelle fusion/déploiement. Aucun merge ni déploiement n'est autorisé par cette règle seule.
