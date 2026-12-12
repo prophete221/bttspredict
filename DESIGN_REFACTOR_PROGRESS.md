@@ -1757,3 +1757,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajouter des tests qui protègent le chargement compact, l'absence de l'ancien endpoint complet et l'expiration côté navigateur des matchs déjà commencés.
 - Mesurer après build et sur la production : taille transférée du nouveau flux, durée de la requête, heure d'apparition des cartes, nombre de sélections et égalité des dimensions des cartes.
 - Aucun changement aux critères, scores, probabilités, SEO, ni au contenu des autres pages. Déploiement autorisé en `[code-only]` uniquement après tests, captures et validation du nouveau flux.
+
+
+## 49. Périmètre des captures visuelles — règle permanente — 12 décembre 2026
+
+- Règle utilisateur confirmée : ne capturer que les pages réellement concernées par les fichiers/composants corrigés. Si la correction touche l'ensemble du site (tokens globaux, CSS global, layout/navigation partagés ou refonte transversale), lancer l'audit complet de toutes les pages.
+- Le workflow de capture accepte désormais `VISUAL_AUDIT_ROUTES` : liste explicite des routes à auditer ; si la variable est absente, le script conserve le mode audit complet. Toute route demandée absente du build fait échouer l'audit au lieu de produire un rapport incomplet silencieux.
+- Pour cette PR Score Exact, seules les routes localisées FR, EN et AR de `ai-correct-score-predictions` sont capturées, chacune en mobile (390 px), tablette (768 px) et desktop (1440 px). Les tests unitaires, lint, TypeScript et build restent complets.
+- Pour les prochaines PR, définir les routes à partir du périmètre réel des fichiers touchés ; composants partagés : toutes les pages qui les utilisent ; CSS/tokens/layout globaux : audit complet.
+- Aucun déploiement ou changement du site en production causé par cette règle d'audit.
