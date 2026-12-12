@@ -1908,3 +1908,34 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Causes confirmées : assertions obsolètes qui exigeaient l'ancien ticker et son rail bookmaker supprimés du hero; assertions qui exigeaient le sous-titre d'archive retiré; assertions de texte qui contredisaient la restauration SEO demandée; erreur JSX réelle dans le footer, due à un commentaire placé directement dans une expression conditionnelle.
 - Correctifs appliqués sur la branche uniquement : wrapper fragment JSX dans le footer; tests d'archive alignés sur les cartes compactes; tests SEO mis à jour pour protéger exactement les slogans FR/EN/AR d'origine; tests de responsive réécrits pour vérifier l'absence du ticker et la présence des marchés dans les cartes réelles; suppression de l'assertion contradictoire sur le slogan restauré.
 - La PR reste non fusionnée. Les workflows doivent être relancés sur le dernier SHA; aucun déploiement n'a été lancé.
+
+
+## 61. Nouvelle méthode de conception : prototypes Lovable isolés — 12 décembre 2026
+
+### Décision et règle de travail
+- Lovable sert à construire des prototypes visuels indépendants. Il n'est pas utilisé pour importer, cloner, migrer ou remplacer le dépôt BTTSPredict.
+- Un prototype est présenté au propriétaire ; seule sa validation explicite autorise son adoption comme référence visuelle.
+- Après validation, l'implémentation est faite séparément dans le vrai dépôt, en modifiant uniquement les composants et styles strictement nécessaires. Le prototype n'est jamais considéré comme une source de données ni comme une application de production.
+- Cette séparation évite de risquer les données, les calculs, les API, les intégrations, l'authentification, les paiements et les règles métier en tentant de reproduire toute l'application dans un outil de prototypage.
+
+### Référence déjà validée
+- Prototype Lovable : **BTTS Matchday Studio** — https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
+- Le propriétaire a validé le principe visuel de la carte de match comme référence, pas une migration complète du site.
+- Le prototype doit rester isolé et non publié. Il sert à préciser la composition des cartes, la hiérarchie visuelle, les marchés BTTS et Over 2.5 de dimensions égales, les cotes et les états VIP.
+
+### Garde-fous obligatoires
+- Ne pas importer le dépôt complet dans Lovable et ne pas lancer de migration ZIP/Git Sync.
+- Ne pas modifier les titres, textes, traductions, contenus SEO protégés, URLs, canonicals, métadonnées ou données métier pour les besoins du prototype.
+- Ne pas changer les sources de données, les schémas JSON, les probabilités, les cotes, les filtres, les liens, les événements analytics, les règles VIP ou les paiements lors d'une passe purement visuelle.
+- Travailler sur la branche dédiée `lovable/full-repo-staging-2026-12-12`, jamais directement sur `main`.
+- Aucun merge, publication Lovable ou déploiement LWS sans autorisation explicite.
+- Avant toute implémentation, inspecter le composant réel et ses dépendances ; isoler le diff aux styles et au balisage de présentation autant que possible.
+- Après implémentation : tests ciblés, lint, TypeScript, build, contrôles de préservation SEO/données, puis captures réelles 390/768/1440 px et vérification RTL uniquement pour les routes AR effectivement publiées.
+- Toute anomalie fonctionnelle ou divergence de données bloque la validation, même si le rendu visuel est réussi.
+
+### État de cette étape
+- Feuille de route mise à jour sur `lovable/full-repo-staging-2026-12-12`.
+- Branche créée depuis `main` au SHA `ff2b00d8c6bc077c8c7fe4409e170d6b884c822f` ; aucun changement sur `main`.
+- Aucun fichier applicatif, aucune donnée, aucun workflow et aucune configuration de production modifiés dans cette étape.
+- Prochaine action : poursuivre la conception des variantes visuelles dans le projet Lovable isolé, puis faire valider chaque prototype avant toute implémentation dans BTTSPredict.
+- Statut : **méthode validée ; prototype de carte existant validé comme référence ; implémentation réelle non commencée ; aucun déploiement autorisé**.
