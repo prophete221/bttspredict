@@ -25,6 +25,7 @@ describe('homepage hero cleanup and unified match card', () => {
     const footer = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/Footer.tsx'), 'utf8')
     const archive = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/ArchiveSummaryCards.tsx'), 'utf8')
     expect(footer).toContain('const isHomepage = pathname === \'/\' || pathname === \'/en\'')
+    expect(footer).toContain('{!isHomepage && <p className="hp-footer-disclaimer">')
     expect(archive).not.toContain('details are shown separately')
     expect(i18n).toContain('Pronostics BTTS et Over 2,5, surbets et analyses de football fondées sur les données disponibles.')
     expect(i18n).toContain('BTTS and Over 2.5 predictions, surebets and football analysis based on available match data.')
