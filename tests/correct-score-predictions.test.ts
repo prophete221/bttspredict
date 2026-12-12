@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { extractCorrectScorePicks, filterUpcomingCorrectScorePicks } from '@/lib/correctScorePredictions'
 
 const base = {
-  id: 'fixture-1', home: 'Home FC', away: 'Away FC', league: 'Test League',
+  id: 'fixture-1', home: 'Home FC', away: 'Away FC', homeLogo: 'https://example.com/home.png', awayLogo: 'https://example.com/away.png', league: 'Test League',
   date: '2026-12-12', time: '15:00', dataSource: 'ESPN_TEAM_SCHEDULE',
   matchCountHome: 8, matchCountAway: 7,
   ai_source: 'gemini-stats-v1', ai_model: 'gemini-3.5-flash-lite',
@@ -16,7 +16,7 @@ describe('extractCorrectScorePicks', () => {
 
   it('publishes upcoming picks from the current Gemini feed', () => {
     expect(extractCorrectScorePicks({ free: [base] }, now)).toEqual([{
-      id: 'fixture-1', home: 'Home FC', away: 'Away FC', league: 'Test League',
+      id: 'fixture-1', home: 'Home FC', away: 'Away FC', homeLogo: 'https://example.com/home.png', awayLogo: 'https://example.com/away.png', league: 'Test League',
       date: '2026-12-12', time: '15:00', score: '2-1', probability: 0.52, sampleSize: 5,
     }])
   })

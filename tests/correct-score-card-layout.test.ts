@@ -4,12 +4,15 @@ import { describe, expect, it } from 'vitest'
 const feed = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/CorrectScoreFeed.tsx'), 'utf8')
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
 const feedRoute = readFileSync(resolve(process.cwd(), 'src/app/correct-score-feed.json/route.ts'), 'utf8')
+const feedData = readFileSync(resolve(process.cwd(), 'src/lib/correctScorePredictions.ts'), 'utf8')
 describe('exact score card data loading', () => {
   it('uses a compact static feed instead of downloading the full predictions payload', () => {
     expect(feed).toContain("fetch('/correct-score-feed.json')")
     expect(feed).not.toContain("fetch('/predictions.json'")
     expect(feed).not.toContain("cache: 'no-store'")
     expect(feed).toContain('filterUpcomingCorrectScorePicks(payload?.picks)')
+    expect(feedData).toContain('homeLogo: typeof row.homeLogo')
+    expect(feedData).toContain('awayLogo: typeof row.awayLogo')
     expect(feedRoute).toContain('extractCorrectScorePicks')
     expect(feedRoute).toContain('publicPredictionPayload')
     expect(feedRoute).toContain('picks')
@@ -20,6 +23,9 @@ describe('exact score card data loading', () => {
 
 describe('exact score card dimensions', () => {
   it('uses one fixed card height and equal implicit grid rows', () => {
+    expect(feed).toContain("import TeamLogo from './TeamLogo'")
+    expect(feed).toContain('src={pick.homeLogo}')
+    expect(feed).toContain('src={pick.awayLogo}')
     expect(feed).toContain('correct-score-feed__grid')
     expect(feed).toContain('correct-score-card__score')
     expect(css).toContain('grid-auto-rows:300px !important')

@@ -2,6 +2,8 @@ export interface CorrectScorePick {
   id: string
   home: string
   away: string
+  homeLogo?: string
+  awayLogo?: string
   league: string
   date: string
   time: string
@@ -12,7 +14,7 @@ export interface CorrectScorePick {
 }
 
 type RawRow = {
-  id?: unknown; home?: unknown; away?: unknown; league?: unknown; date?: unknown; time?: unknown
+  id?: unknown; home?: unknown; away?: unknown; homeLogo?: unknown; awayLogo?: unknown; league?: unknown; date?: unknown; time?: unknown
   matchCountHome?: unknown; matchCountAway?: unknown; dataSource?: unknown
   ai_source?: unknown; ai_model?: unknown; ai_prompt_version?: unknown; ai_response_status?: unknown; ai_abstain?: unknown
   ai_extended_markets?: { exact_score?: { score?: unknown; probability?: unknown; sample_size?: unknown } }
@@ -67,7 +69,10 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
     const id = typeof row.id === 'string' && row.id ? row.id : `${row.home}-${row.away}-${row.date}`
     if (unique.has(id)) continue
     unique.set(id, {
-      id, home: row.home, away: row.away, league: row.league,
+      id, home: row.home, away: row.away,
+      homeLogo: typeof row.homeLogo === 'string' && /^https:\/\//.test(row.homeLogo) ? row.homeLogo : undefined,
+      awayLogo: typeof row.awayLogo === 'string' && /^https:\/\//.test(row.awayLogo) ? row.awayLogo : undefined,
+      league: row.league,
       date: row.date, time: row.time, score: exact.score,
       probability: exact.probability, sampleSize: exact.sample_size,
     })

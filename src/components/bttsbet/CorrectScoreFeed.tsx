@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { filterUpcomingCorrectScorePicks, type CorrectScorePick } from '@/lib/correctScorePredictions'
+import TeamLogo from './TeamLogo'
 
 type Locale = 'fr' | 'en' | 'ar'
 const COPY = {
@@ -60,9 +61,9 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
                 <span className="correct-score-card__date">{dateLabel(pick.date, pick.time)} · {pick.time} GMT</span>
               </div>
               <div className="correct-score-card__match">
-                <span className="correct-score-card__team">{pick.home}</span>
+                <div className="correct-score-card__team"><TeamLogo src={pick.homeLogo} name={pick.home} /><span>{pick.home}</span></div>
                 <div className="correct-score-card__score" aria-label={`Exact score ${pick.score}`}>{pick.score}</div>
-                <span className="correct-score-card__team">{pick.away}</span>
+                <div className="correct-score-card__team"><TeamLogo src={pick.awayLogo} name={pick.away} /><span>{pick.away}</span></div>
               </div>
               <div className="correct-score-card__metrics">
                 <div className="correct-score-card__metric">
