@@ -1812,3 +1812,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Branche : `refine/correct-score-compact-hero-copy-2026-12-12`, issue du commit main `c1799a5d4bef99d19c694af1028b4e8a2ec13528`.
 - À faire : tests, lint, TypeScript, build, audit Playwright hydraté 390/768/1440 pour les routes Score Exact réellement publiées, vérifier qu'aucun champ probability/sampleSize n'est livré au navigateur, vérifier logos et scores. Aucune fusion ni mise en production avant les preuves vertes.
 - Audit éditorial étendu au footer réellement rendu sur la page : le bloc promo ouvre sur « Vous ouvrez un compte chez un opérateur partenaire ? » puis un long paragraphe d'affiliation, sans lien direct avec la lecture des scores ; le conserver uniquement sur les pages partenaires/promo ou le déplacer vers une zone secondaire, sans supprimer les URLs ni codes affiliés. La FAQ FR affichée sur cette page contient notamment « Qu'est-ce que le BTTS ? », « Où consulter les informations promotionnelles… » et une réponse qui affirme que la page Score Exact ne publie aucune sélection : cette dernière affirmation est à corriger car elle contredit le flux de picks dès qu'il est rempli. Les FAQ EN/AR sont générales et ne répondent pas aux questions sur les scores exacts. Recommandation : FAQ dédiée Score Exact ou masquage de la FAQ générique sur cette route. Garder les mentions légales, 18+, l'avertissement de risque, les liens de confidentialité et la transparence d'affiliation.
+
+
+## 54. Hero BTTS du tableau du jour : réduction et nettoyage éditorial — 12 décembre 2026
+
+- La capture utilisateur correspond au vrai tableau `/btts/predictions/today` : le hero BTTS, pas seulement l'en-tête de la page Score Exact. Le périmètre PR #200 a donc été étendu à ce composant partagé pour traiter le visuel montré.
+- Hero compacté en FR/EN/AR : marque BTTSPredict, titre « Pronostics du jour », compteur court, deux marchés BTTS/Over 2.5 en pastilles compactes. Padding, marges, taille du titre et compteur réduits sur desktop et mobile.
+- Suppression du statut technique « Flux public », du kicker redondant « FOOTBALL · BTTS · OVER 2.5 », de la phrase générique « Les choix publiés apparaissent après validation. Chaque marché est présenté séparément. », et du pied de compteur qui répétait l'information.
+- Libellés du compteur rendus concrets : « Matchs avec pronostic », « Matchs du jour », « Matchs affichés » (traductions EN/AR).
+- Le compteur reste un bouton fonctionnel qui filtre les matchs du jour ; son aria-label conserve l'explication d'accessibilité.
+- Aucun changement des prédictions, probabilités BTTS/Over, filtres, CTA, destinations, données, SEO ou pages protégées.
+- Captures post-correction obligatoires sur les routes BTTS réellement publiées FR/EN et viewports 390/768/1440, avec contrôle RTL si une route arabe BTTS est publiée.
