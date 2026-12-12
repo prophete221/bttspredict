@@ -1787,3 +1787,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Correction du workflow visuel sur la branche PR #198 : périmètre limité aux quatre routes effectivement publiées et directement impactées : `/`, `/en`, `/ai-correct-score-predictions`, `/en/ai-correct-score-predictions`. Chaque route doit produire trois captures complètes (390, 768, 1440 px), soit 12 captures attendues.
 - Commit workflow : `e745163c642076e8398cef26068354306be876ce`. Le prochain run doit être contrôlé sur ce commit ou son descendant. La correction de configuration n'est pas une preuve de réussite : attendre l'audit Playwright, vérifier l'artefact et les captures, puis seulement envisager la fusion code-only déjà autorisée.
 - Aucun changement de route applicative, contenu SEO, production ou main. Aucun merge/déploiement à ce stade.
+
+
+## 52. Restauration des logos des équipes sur les cartes Score Exact — 12 décembre 2026
+
+- Signalement après mise en production de PR #198 : les cartes sont désormais alignées, mais les logos des équipes ne s'affichent plus.
+- Cause confirmée dans le code : le flux compact `/correct-score-feed.json` projetait uniquement les noms et données de pronostic ; les champs `homeLogo` et `awayLogo` présents dans `public/predictions.json` étaient omis. Le composant Score Exact n'affichait de toute façon que les noms.
+- Correctif ciblé sur la branche `fix/correct-score-team-logos-2026-12-12` : transmettre les deux URLs de logo valides depuis les données publiques, puis réutiliser le composant partagé `TeamLogo` (avec ses contrôles de chargement, fallback et corrections d'URL ESPN déjà existantes). Les images sont limitées dans le CSS pour conserver la hauteur et l'alignement identiques des cartes.
+- Les critères de sélection, scores, probabilités, sources, données VIP et textes SEO restent inchangés. Les URLs ne sont pas construites : elles proviennent directement des champs ESPN existants.
+- À valider : tests ciblés, lint, TypeScript, build, captures Playwright hydratées en 390/768/1440 px, puis PR et déploiement code-only après succès. Aucun changement à `main` ou à la production dans cette étape.
