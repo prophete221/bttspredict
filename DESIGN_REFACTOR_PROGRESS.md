@@ -2089,3 +2089,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Nouveaux rapports, journaux et captures dans `captures/verification-2026-12-12/` et `visual-audit/`.
 
 - Aucun texte de page, traduction, lien partenaire, URL, métadonnée SEO, donnée, cote, probabilité ou règle métier n'a été modifié. Aucun fichier supprimé. `main` n'a pas été modifiée; aucun merge ni déploiement n'a été effectué.
+
+---
+
+## 16. Contrôle final avant fusion — 12 décembre 2026
+
+- PR de validation : [#204 — Refonte visuelle premium BTTSPredict](https://github.com/prophete221/bttspredict/pull/204). Branche isolée : `visual/refonte-finale-2026-12-12`. Aucun merge ni déploiement effectué.
+- Pages protégées vérifiées par comparaison des blobs GitHub entre `main` et la branche : les cinq fichiers de page ont des SHA identiques (`src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/btts-and-over-2-5-predictions-today/page.tsx`, `src/app/[locale]/over-2-5/predictions/today/page.tsx`, `src/app/[locale]/ai-correct-score-predictions/page.tsx`). Les deux layouts, `src/lib/i18n.ts`, `src/lib/seoSchemas.ts` et `src/app/sitemap.ts` sont également identiques à `main`. Le CSS partagé est la seule couche de présentation concernée.
+- Le script `fix-html-lang.mjs` est appelé dans le `postbuild`; son rôle documenté est limité à `lang` et `dir`.
+- CI GitHub PR lancée sur le SHA `2da851397d7bcabddfd3a2bcae0043a6a978f902` ; résultat encore en cours lors du contrôle. Aucun feu vert CI final ne peut être déclaré.
+- **Blocage code-only identifié avant publication** : `scripts/prepare-ftp-upload-allowlist.mjs` exclut en mode code-only les documents HTML/RSC, à l'exception de `index.html` et des deux pages Score exact IA. Or `art-2026.css` est importé dans `src/app/layout.tsx` et son contenu a changé, ce qui modifie le bundle CSS compilé. Les pages HTML existantes des autres routes risquent donc de continuer à référencer l'ancien bundle. Le déploiement code-only actuel ne garantit pas que la nouvelle direction artistique soit chargée sur toutes les pages.
+- **Décision de sécurité** : ne pas fusionner et ne pas déployer tant qu'une stratégie de publication CSS compatible avec le mode code-only n'a pas été implémentée et validée, sans rafraîchir ni écraser `predictions.json`, les historiques ou les archives. Reprendre à ce point précis.
