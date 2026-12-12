@@ -1888,3 +1888,5 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le disclaimer de bas de page répétait sur l'accueil la mention « pas une garantie » déjà visible dans le bloc légal 18+. Il reste sur les pages internes et est masqué uniquement sur les accueils FR/EN pour éviter le doublon.
 
 - Dernière passe sur les états vides et les titres de performance : retrait du vocabulaire artificiel « signal / critères » et des slogans « pas des promesses ». Les libellés indiquent maintenant simplement qu'aucun pronostic n'est publié et nomment les résultats enregistrés. Aucune statistique ni donnée d'archive n'a été modifiée.
+
+- Les contrôles CI ont aussi révélé deux assertions historiques qui exigeaient encore l'ancien rail « BTTS · O2.5 » dans le hero et l'ancien slogan anglais du hero. Elles ont été corrigées pour vérifier les deux marchés dans la vraie carte partagée et préserver séparément les titres et descriptions SEO de la page. Les contenus des pages SEO protégées ne sont pas modifiés.
