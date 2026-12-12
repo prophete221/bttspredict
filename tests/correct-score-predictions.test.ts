@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractCorrectScorePicks } from '@/lib/correctScorePredictions'
+import { extractCorrectScorePicks, filterUpcomingCorrectScorePicks } from '@/lib/correctScorePredictions'
 
 const base = {
   id: 'fixture-1', home: 'Home FC', away: 'Away FC', league: 'Test League',
@@ -39,5 +39,23 @@ describe('extractCorrectScorePicks', () => {
   it('does not show fixtures whose kick-off has passed in Dakar time', () => {
     const started = { ...base, date: '2026-12-11', time: '07:30' }
     expect(extractCorrectScorePicks({ free: [started] }, now)).toEqual([])
+  })
+})
+
+
+describe('filterUpcomingCorrectScorePicks', () => {
+  it('removes fixtures that have kicked off since the static feed was generated', () => {
+    const now = new Date('2026-12-12T16:00:00.000Z')
+    const picks = [
+      { id: 'past', date: '2026-12-12', time: '15:00' },
+      { id: 'future', date: '2026-12-12', time: '18:00' },
+      { id: 'tomorrow', date: '2026-12-13', time: '09:00' },
+    ]
+    expect(filterUpcomingCorrectScorePicks(picks, now).map(pick => pick.id)).toEqual(['future', 'tomorrow'])
+  })
+
+  it('returns an empty list for a malformed feed', () => {
+    expect(filterUpcomingCorrectScorePicks(null)).toEqual([])
+    expect(filterUpcomingCorrectScorePicks({ picks: [] })).toEqual([])
   })
 })

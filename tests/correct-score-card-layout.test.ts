@@ -3,26 +3,42 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 const feed = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/CorrectScoreFeed.tsx'), 'utf8')
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
+const feedRoute = readFileSync(resolve(process.cwd(), 'src/app/correct-score-feed.json/route.ts'), 'utf8')
+describe('exact score card data loading', () => {
+  it('uses a compact static feed instead of downloading the full predictions payload', () => {
+    expect(feed).toContain("fetch('/correct-score-feed.json')")
+    expect(feed).not.toContain("fetch('/predictions.json'")
+    expect(feed).not.toContain("cache: 'no-store'")
+    expect(feed).toContain('filterUpcomingCorrectScorePicks(payload?.picks)')
+    expect(feedRoute).toContain('extractCorrectScorePicks')
+    expect(feedRoute).toContain('publicPredictionPayload')
+    expect(feedRoute).toContain('picks')
+    expect(feedRoute).not.toContain('fixtures:')
+    expect(feedRoute).not.toContain('stats:')
+  })
+})
+
 describe('exact score card dimensions', () => {
-  it('uses compact equal-height cards and a tablet-friendly grid', () => {
+  it('uses one fixed card height and equal implicit grid rows', () => {
     expect(feed).toContain('correct-score-feed__grid')
-    expect(feed).toContain('correct-score-card')
-    expect(css).toContain('grid-auto-rows:280px')
-    expect(css).toContain('height:280px; max-height:280px')
-    expect(css).toContain('grid-template-rows:44px 96px 80px minmax(48px,1fr)')
+    expect(feed).toContain('correct-score-card__score')
+    expect(css).toContain('grid-auto-rows:300px !important')
+    expect(css).toContain('height:300px !important')
+    expect(css).toContain('grid-template-rows:44px minmax(0,1fr) 72px 44px !important')
     expect(css).toContain('@media (min-width:900px)')
   })
-  it('bounds long league and team names without changing the card geometry', () => {
-    expect(feed).toContain('correct-score-card__league')
-    expect(feed).toContain('correct-score-card__team')
+  it('removes the recent matches analysed metric from every locale and card', () => {
+    expect(feed).not.toContain('Recent matches analysed')
+    expect(feed).not.toContain('Matchs récents analysés')
+    expect(feed).not.toContain('المباريات الأخيرة التي تم تحليلها')
+    expect(feed).not.toContain('copy.sample')
+    expect(feed).not.toContain('pick.sampleSize')
+  })
+  it('uses the same bounded team-name and score structure on both sides', () => {
+    expect(feed.match(/className="correct-score-card__team"/g)).toHaveLength(2)
+    expect(css).toContain('.correct-score-card__team')
     expect(css).toContain('-webkit-line-clamp:2')
     expect(css).toContain('overflow-wrap:anywhere')
-  })
-  it('keeps metric panels compact and the footer readable', () => {
-    expect(feed).toContain('correct-score-card__metrics')
-    expect(feed).toContain('correct-score-card__footer')
-    expect(css).toContain('correct-score-card__metrics { min-height:80px !important; max-height:80px; }')
-    expect(css).toContain('padding:8px !important')
-    expect(css).toContain('.correct-score-card__footer { min-height:48px; overflow:hidden; }')
+    expect(css).toContain('.correct-score-card__score')
   })
 })

@@ -1728,3 +1728,62 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun changement aux prédictions, probabilités, sources, calculs, données, textes SEO, destinations de liens ou pages SEO protégées.
 - Captures post-correction, tests, lint, TypeScript et build encore requis. Aucun merge/déploiement tant que les preuves post-correction ne sont pas vertes.
 - Déploiement demandé par l'utilisateur : mode `code-only` obligatoire pour les corrections de code afin d'éviter le refresh ESPN/Gemini et la purge FTP. Utiliser le marqueur `[code-only]` dans le message de commit de fusion ; le workflow confirme qu'il saute le refresh public et la purge/prune. Vérifier l'allowlist différentielle et le succès FTP avant d'annoncer la mise en production.
+
+
+## 47. Correction réelle des cartes Score Exact EN — 12 décembre 2026
+
+- Signalement utilisateur : sur `/en/ai-correct-score-predictions`, les cartes restent de hauteurs différentes et leurs contenus ne sont pas alignés ; retrait demandé de « Recent matches analysed ».
+- Inspection de la page publique : HTTP 200. Le HTML serveur ne contient que le shell de chargement avant hydratation ; il ne permet pas à lui seul de valider la géométrie des cartes remplies.
+- Cause identifiée dans `CorrectScoreFeed.tsx` : les styles de grille précédents imposaient une hauteur, mais la structure interne mélangeait des contraintes min-height, padding et flex-wrap ; le libellé et la valeur « Recent matches analysed » restaient également rendus dans chaque carte. Le sélecteur d'équipe n'était pas appliqué symétriquement aux deux équipes.
+- Correction de structure :
+  - cartes à hauteur fixe identique de 300 px, grille avec rangées implicites de 300 px et alignement stretch ;
+  - quatre rangées internes explicites (44 px / espace flexible / 72 px / 44 px), avec box-sizing border-box et overflow contrôlé ;
+  - en-tête, affiche, score, métrique et pied de carte ont des classes dédiées, sans dépendre de mélanges Tailwind flex/grid contradictoires ;
+  - classe d'équipe commune appliquée aux deux équipes, noms longs limités à deux lignes ;
+  - retrait complet de la métrique « Recent matches analysed » et de ses traductions FR/AR ; seule l'estimation du modèle reste affichée.
+- Test de régression mis à jour pour vérifier la hauteur uniforme, la structure des équipes et l'absence du bloc échantillon dans les trois langues.
+- Branche dédiée : `fix/score-card-uniform-en-remove-sample-2026-12-12`, issue du main après commit `ebdccf03422053a2f3b26391b69d899d80bce7d3`.
+- Fichiers modifiés : `src/components/bttsbet/CorrectScoreFeed.tsx`, `src/app/art-2026.css`, `tests/correct-score-card-layout.test.ts`.
+- À faire impérativement avant merge : tests, lint, TypeScript, build et captures Playwright post-correction avec données réellement hydratées aux largeurs 390, 768 et 1440 px ; mesurer les bounding boxes de toutes les cartes et vérifier que leurs hauteurs et alignements sont identiques. Capturer la route EN en priorité, puis FR/AR pour éviter une régression localisée.
+- Déploiement autorisé par l'utilisateur en mode `[code-only]` uniquement. Ne pas fusionner ni annoncer la production avant la réussite des contrôles et la vérification FTP + page live après déploiement.
+
+
+## 48. Réduction du délai d'affichage des pronostics Score Exact — 12 décembre 2026
+
+- Mesure réelle sur la page de production `/en/ai-correct-score-predictions` via navigateur : DOMContentLoaded 127 ms, chargement complet du document 1 448 ms, mais requête `predictions.json` démarrée à 1 456 ms et terminée à environ 7 557 ms.
+- Le fichier transféré pèse 404 933 octets (environ 405 Ko). Les 16 cartes ne sont présentes qu'après cette réponse, soit environ 6,1 s d'attente imputable au chargement du flux complet. Une projection du schéma réel actuel donne 3 119 octets pour 16 picks compacts (réduction estimée de 99,2 %, à confirmer sur le build final).
+- Correction ciblée sur la branche PR #198 : produire au build un endpoint statique `/correct-score-feed.json` contenant uniquement les champs nécessaires aux cartes Score Exact, en réutilisant le filtre public qui exclut les données VIP et la validation existante des picks.
+- Le composant doit demander ce petit flux dédié, puis retirer côté navigateur les rencontres dont le coup d'envoi est passé. Ne pas télécharger `/predictions.json` depuis cette page et ne pas désactiver le cache HTTP.
+- Ajouter des tests qui protègent le chargement compact, l'absence de l'ancien endpoint complet et l'expiration côté navigateur des matchs déjà commencés.
+- Mesurer après build et sur la production : taille transférée du nouveau flux, durée de la requête, heure d'apparition des cartes, nombre de sélections et égalité des dimensions des cartes.
+- Aucun changement aux critères, scores, probabilités, SEO, ni au contenu des autres pages. Déploiement autorisé en `[code-only]` uniquement après tests, captures et validation du nouveau flux.
+
+
+## 49. Périmètre des captures visuelles — règle permanente — mise à jour du 12 décembre 2026
+
+- Règle utilisateur confirmée : l'audit visuel capture uniquement les pages modifiées ou directement impactées par les composants/fichiers changés, jamais toutes les pages du site par défaut.
+- Chaque page concernée est capturée intégralement en mobile (390 px), tablette (768 px) et desktop (1440 px), avec vérification des erreurs et du rendu après hydratation lorsque la page dépend de données client.
+- Si un composant modifié est partagé, inclure toutes les pages qui le rendent ; ne pas inclure les pages qui ne sont pas concernées.
+- Pour PR #198 : les cartes Score Exact concernent les routes FR/EN/AR `/ai-correct-score-predictions` ; le `PerformanceDashboard` est rendu sur les pages d'accueil FR/EN/AR (`/`, `/en/`, `/ar/`). L'audit doit donc capturer ces six routes, pas le site entier.
+- Toute route demandée mais absente du build doit faire échouer l'audit plutôt que produire un rapport incomplet silencieux.
+- Cette règle remplace la tentative précédente d'audit global et s'applique à toutes les prochaines PR.
+- Aucun déploiement ou changement de production n'est déclenché par la seule règle de capture.
+
+
+## 50. Retrait du CTA d'accès à l'historique complet depuis le tableau de performance — 12 décembre 2026
+
+- Demande utilisateur : retirer « Explore the full history », bouton du tableau de performance qui redirigeait les visiteurs vers l'historique public téléchargeable.
+- Suppression du CTA dans `src/components/bttsbet/PerformanceDashboard.tsx`, ainsi que de l'import devenu inutile de `localizedPath`.
+- Suppression des traductions inutilisées `perfExplore` dans `src/lib/i18n.ts` (FR/EN/AR) afin de ne laisser aucun libellé orphelin.
+- Ajout de `tests/performance-dashboard-history-cta.test.ts` pour vérifier l'absence du bouton, de sa destination et de la clé de traduction.
+- Portée volontairement limitée au bouton « Explore the full history » du tableau de performance. Les autres accès à la page Historique et le fonctionnement de l'historique public ne sont pas modifiés.
+- Cette modification est incluse dans la PR #198 et doit passer à nouveau par tests, lint, TypeScript, build et audit visuel ciblé avant le déploiement code-only déjà autorisé.
+
+
+## 51. Correction du périmètre réel de l'audit visuel PR #198 — 12 décembre 2026
+
+- Échec constaté sur le run visuel 48967466834, commit `de0ae62f6c6a6358c1f15ff1831cd19350fd8d17` : les tests applicatifs, tests Python, lint, TypeScript et build ont réussi ; l'étape Playwright a échoué avant capture car trois routes demandées n'existent pas dans l'export statique.
+- Le manifeste de build Next.js confirme les routes réellement générées : accueil FR `/`, accueil EN `/en`, Score Exact FR `/ai-correct-score-predictions`, Score Exact EN `/en/ai-correct-score-predictions`. Aucun accueil arabe ni page Score Exact arabe n'est généré par la politique de routes actuelle. Ne pas créer ou activer ces routes pour contourner l'audit.
+- Correction du workflow visuel sur la branche PR #198 : périmètre limité aux quatre routes effectivement publiées et directement impactées : `/`, `/en`, `/ai-correct-score-predictions`, `/en/ai-correct-score-predictions`. Chaque route doit produire trois captures complètes (390, 768, 1440 px), soit 12 captures attendues.
+- Commit workflow : `e745163c642076e8398cef26068354306be876ce`. Le prochain run doit être contrôlé sur ce commit ou son descendant. La correction de configuration n'est pas une preuve de réussite : attendre l'audit Playwright, vérifier l'artefact et les captures, puis seulement envisager la fusion code-only déjà autorisée.
+- Aucun changement de route applicative, contenu SEO, production ou main. Aucun merge/déploiement à ce stade.
