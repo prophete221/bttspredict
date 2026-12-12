@@ -6,9 +6,9 @@ import TeamLogo from './TeamLogo'
 
 type Locale = 'fr' | 'en' | 'ar'
 const COPY = {
-  fr: { heading: 'Scores exacts à venir', sub: 'Sélections issues du modèle et filtrées sur la qualité des données disponibles.', loading: 'Chargement des pronostics…', empty: 'Les prochaines affiches sont en cours de traitement. Les sélections apparaîtront après les contrôles des données.', error: 'Les données des matchs sont momentanément indisponibles.', estimate: 'Estimation du modèle', kickoff: 'Coup d’envoi', source: 'Données match : ESPN', disclaimer: 'Les probabilités sont des estimations du modèle, pas des garanties. Les scores exacts restent des événements à faible fréquence. 18+.' },
-  en: { heading: 'Upcoming exact scores', sub: 'Model selections filtered against the quality of available match data.', loading: 'Loading predictions…', empty: 'Upcoming fixtures are being processed. Selections will appear after the data checks are complete.', error: 'Match data is temporarily unavailable.', estimate: 'Model estimate', kickoff: 'Kick-off', source: 'Match data: ESPN', disclaimer: 'Probabilities are model estimates, not guarantees. Exact scores remain low-frequency outcomes. 18+.' },
-  ar: { heading: 'توقعات النتائج الدقيقة القادمة', sub: 'اختيارات النموذج بعد التحقق من جودة بيانات المباريات المتاحة.', loading: 'جارٍ تحميل التوقعات…', empty: 'تتم معالجة المباريات القادمة. ستظهر الاختيارات بعد اكتمال فحوصات البيانات.', error: 'بيانات المباريات غير متاحة مؤقتاً.', estimate: 'تقدير النموذج', kickoff: 'موعد البداية', source: 'بيانات المباراة: ESPN', disclaimer: 'الاحتمالات تقديرات للنموذج وليست ضمانات. النتائج الدقيقة أحداث منخفضة التكرار. 18+.' },
+  fr: { heading: 'Scores exacts à venir', loading: 'Chargement des scores prévus…', empty: 'Aucun score prévisionnel n’est publié pour le moment.', error: 'Impossible de charger les scores prévisionnels pour le moment.', disclaimer: 'Ces scores sont des pronostics, pas des résultats confirmés. 18+.' },
+  en: { heading: 'Upcoming exact scores', loading: 'Loading predicted scores…', empty: 'No exact-score predictions are currently published.', error: 'Exact-score predictions are temporarily unavailable.', disclaimer: 'These are predictions, not confirmed results. 18+.' },
+  ar: { heading: 'توقعات النتائج الدقيقة القادمة', loading: 'جارٍ تحميل النتائج المتوقعة…', empty: 'لا توجد حالياً توقعات منشورة للنتائج الدقيقة.', error: 'توقعات النتائج الدقيقة غير متاحة مؤقتاً.', disclaimer: 'هذه توقعات وليست نتائج مؤكدة. +18.' },
 } as const
 
 export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
@@ -41,7 +41,6 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold tracking-tight text-papier sm:text-3xl">{copy.heading}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-cendre">{copy.sub}</p>
         </div>
         <span className="rounded-full border border-edge bg-panel px-3 py-1.5 text-xs font-semibold text-primary">{picks.length} {locale === 'en' ? 'selections' : locale === 'ar' ? 'اختيارات' : 'sélections'}</span>
       </div>
@@ -64,16 +63,6 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
                 <div className="correct-score-card__team"><TeamLogo src={pick.homeLogo} name={pick.home} /><span>{pick.home}</span></div>
                 <div className="correct-score-card__score" aria-label={`Exact score ${pick.score}`}>{pick.score}</div>
                 <div className="correct-score-card__team"><TeamLogo src={pick.awayLogo} name={pick.away} /><span>{pick.away}</span></div>
-              </div>
-              <div className="correct-score-card__metrics">
-                <div className="correct-score-card__metric">
-                  <p className="correct-score-card__metric-label">{copy.estimate}</p>
-                  <p className="correct-score-card__metric-value">{Math.round(pick.probability * 100)}%</p>
-                </div>
-              </div>
-              <div className="correct-score-card__footer">
-                <span>{copy.source}</span>
-                <span>{copy.kickoff}: {pick.time} GMT</span>
               </div>
             </article>
           ))}
