@@ -1823,3 +1823,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Le compteur reste un bouton fonctionnel qui filtre les matchs du jour ; son aria-label conserve l'explication d'accessibilité.
 - Aucun changement des prédictions, probabilités BTTS/Over, filtres, CTA, destinations, données, SEO ou pages protégées.
 - Captures post-correction obligatoires sur les routes BTTS réellement publiées FR/EN et viewports 390/768/1440, avec contrôle RTL si une route arabe BTTS est publiée.
+
+## 55. Correction CI PR #200 : préserver le texte SEO protégé — 12 décembre 2026
+
+- Les workflows CI et visuel sur le SHA `3f787d5aa7f297eb96ef6d2d1b02767bd7b0ede4` ont échoué avant lint, typecheck, build et captures : 2 fichiers de tests en échec, 1 021 tests réussis sur 1 023.
+- Cause commune confirmée dans les journaux : le nettoyage éditorial avait supprimé deux phrases de la page Score Exact que les tests de préservation SEO protègent explicitement en français et en anglais. C'était une régression de périmètre : ces textes protégés doivent rester intacts même si d'autres phrases génériques peuvent être retirées.
+- Correctif poussé sur la même branche : rétablissement des formulations FR/EN attendues et maintien d'une traduction AR concise dans un paragraphe secondaire compact sous le titre. Aucun titre, metadata, canonical, URL ou contenu des autres pages protégées n'est modifié.
+- Commit correctif : `c5cc362706ce18430cbc53a31024080dfdd6377f`.
+- À refaire obligatoirement sur ce SHA : suite complète de tests, lint, TypeScript, build statique, puis Playwright sur toutes les routes réellement publiées concernées et viewports 390/768/1440. Ne pas considérer l'échec initial comme une validation ; ne pas fusionner ni déployer PR #200 avant preuves vertes et autorisation explicite.
