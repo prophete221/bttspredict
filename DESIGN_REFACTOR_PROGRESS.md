@@ -24,3 +24,13 @@
 - Direction conservée : fond graphite/noir, accents bleu glacier, or VIP discret ; carte compacte mobile-first ; compétition, équipes/logos, heure, deux marchés BTTS et Over 2.5 de poids égal, probabilités/indicateurs, cotes lisibles, emplacement VIP verrouillé, accès aux détails et actions nettes. Prévoir des états visuels distincts (pré-match, live, VIP verrouillé/débloqué) et une adaptation mobile/desktop.
 - Prochaine étape bloquante : le propriétaire doit rétablir l'accès d'édition Figma (quota/forfait MCP) ou reconnecter un espace/compte Figma disposant d'un accès MCP disponible ; MagicPath nécessite un quota rétabli. tldraw peut servir de tableau de conception, mais ne remplace pas à lui seul la validation d'un prototype interactif.
 - Ne pas reprendre les modifications CSS de la carte ni modifier le site tant qu'une proposition de carte éditable n'a pas été construite, inspectée et approuvée. La correction CSS existante sur la branche demeure non validée visuellement.
+
+
+## 68. Remplacement gratuit des outils de design à quota limité — 12 décembre 2026
+
+- Règle confirmée par le propriétaire : lorsqu'un outil atteint son quota ou impose une limite bloquante, basculer vers une alternative gratuite disponible/connectée au lieu d'arrêter le travail ou de demander systématiquement une mise à niveau.
+- Vérification effective : profil tldraw connecté ; aucun tableau préexistant. Création du tableau **BTTSPredict — Cartes premium interactives** : https://www.tldraw.com/f/1Hbqs2p9J_1i_5QVNSFRb.
+- Tableau ouvert dans le panneau tldraw. Recherche de l'API de dessin effectuée, puis création effective de 27 formes éditables pour une première ébauche de carte mobile (en-tête, équipes, deux marchés, cotes, zone VIP et actions).
+- Capture réelle du tableau générée et inspectée. Cette première ébauche n'est PAS validée : le rendu présente un chevauchement/élément noir parasite et des libellés trop larges ou coupés. Il faut corriger la composition et reprendre une capture propre avant toute approbation.
+- Aucun code applicatif BTTSPredict modifié ; aucun merge ni déploiement.
+- Politique d'outillage : utiliser tldraw comme tableau gratuit de conception lorsque Figma/MagicPath sont bloqués ; utiliser le code réel du dépôt, un navigateur/Playwright et des captures locales pour le prototype interactif et sa validation fonctionnelle lorsque les outils de design sont limités. Ne jamais prétendre qu'un tableau statique équivaut à un composant interactif final.
