@@ -99,22 +99,22 @@ export default function BttsAndOver25Page() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link href="/btts/predictions/today" className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7DFF]"
               style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
-              <div className="text-sm font-bold text-[#F2F6FA]">Pronostics BTTS du jour →</div>
+              <div className="text-sm font-bold text-[#F2F6FA]">Pronostics BTTS du jour</div>
               <div className="text-xs text-[#9DABBB] mt-1">Les deux équipes marquent</div>
             </Link>
             <Link href="/over-2-5/predictions/today" className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7DFF]"
               style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
-              <div className="text-sm font-bold text-[#F2F6FA]">Pronostics Over 2,5 du jour →</div>
+              <div className="text-sm font-bold text-[#F2F6FA]">Pronostics Over 2,5 du jour</div>
               <div className="text-xs text-[#9DABBB] mt-1">Total de buts ≥ 3</div>
             </Link>
             <Link href="/ai-correct-score-predictions" className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7DFF]"
               style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
-              <div className="text-sm font-bold text-[#F2F6FA]">Score exact IA →</div>
+              <div className="text-sm font-bold text-[#F2F6FA]">Score exact IA</div>
               <div className="text-xs text-[#9DABBB] mt-1">Affiché après validation</div>
             </Link>
             <Link href="/resultats-verifies" className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7DFF]"
               style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
-              <div className="text-sm font-bold text-[#F2F6FA]">Résultats vérifiés →</div>
+              <div className="text-sm font-bold text-[#F2F6FA]">Résultats vérifiés</div>
               <div className="text-xs text-[#9DABBB] mt-1">Historique gagnés et perdus</div>
             </Link>
           </div>
