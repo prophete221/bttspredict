@@ -1845,3 +1845,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Cause exacte : l'assertion demandait l'absence des expressions « contrôles de publication » / « publication checks », alors que ces expressions font partie du paragraphe descriptif SEO protégé restauré à l'étape 55. Ce n'est pas une erreur d'exécution de la page, mais un test devenu contradictoire avec la règle de préservation du contenu.
 - Assertion corrigée : vérifier la présence des descriptions FR/EN/AR approuvées et l'absence des anciens messages génériques de traitement des matchs. Aucun contenu applicatif supplémentaire n'a été retiré.
 - Commit du test : `a60fd3e`. Une nouvelle exécution complète CI et une nouvelle capture visuelle sont obligatoires sur le dernier SHA ; lint, typecheck, build et vérification Playwright restent non validés jusqu'à preuve.
+
+
+## 58. Déploiement FTP LWS uniquement — retrait de la dépendance Vercel — 12 décembre 2026
+
+- Cible de production unique : `bttspredict.com`, hébergé chez LWS et publié par transfert FTP via les workflows GitHub Actions du dépôt.
+- Vercel n'est ni l'hébergeur, ni la cible de production, ni une dépendance requise pour tester, valider, fusionner ou publier le site.
+- Les échecs de statut externe Vercel (quota de previews, limites de déploiement ou absence de preview) ne doivent plus être considérés comme des échecs du pipeline BTTSPredict. Les validations officielles sont les tests, lint, TypeScript, build, contrôles post-build et audits Playwright exécutés par GitHub Actions.
+- Ne pas ajouter de configuration, commande, secret, workflow ou étape de déploiement Vercel. Ne pas déclencher de preview Vercel pour les PR.
+- Le dépôt ne contient pas de `vercel.json` ni de workflow Vercel identifié dans la branche contrôlée. Le statut « Vercel » observé sur les commits est émis par une intégration GitHub externe. Sa désinstallation/déconnexion nécessite les droits d'administration de l'application GitHub ou du projet Vercel ; les outils GitHub disponibles ici ne donnent pas accès à cette opération d'administration. Ne pas prétendre que l'intégration externe est déjà supprimée.
+- La suppression de l'intégration Vercel ne doit modifier ni les workflows FTP, ni les secrets LWS, ni les règles de transfert, ni les fichiers du site.
