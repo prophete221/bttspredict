@@ -10,3 +10,17 @@
 - Après chaque session, inscrire dans cette feuille les outils réellement utilisés, les fichiers et composants touchés, les commits concernés, les preuves obtenues, les échecs/limites et les tâches restantes. Ne consigner que des opérations effectivement réalisées.
 - Conserver les règles de sécurité existantes : branche dédiée uniquement ; aucune modification directe de `main` ; aucune fusion ni publication en production sans autorisation explicite ; aucun déploiement implicite.
 - Cette règle est permanente et s'applique à toutes les tâches du projet, y compris les audits, corrections, refontes visuelles, contrôles SEO, tests, vérifications de liens et déploiements.
+
+
+## 67. Reprise du design des cartes premium — 12 décembre 2026
+
+- Demande : reprendre la conception des cartes de pronostics pour atteindre une qualité premium de plateforme sportive internationale, avec une hiérarchie claire et des états interactifs. La conception doit précéder toute correction CSS improvisée.
+- Outils réellement sollicités :
+  - Figma MCP : compte connecté, forfait Starter, limite d'appels MCP atteinte. L'outil a néanmoins permis de créer le fichier dédié **BTTSPredict — Premium Interactive Match Cards** : https://www.figma.com/design/vdlwWJvsxomERgOuDpAywQ. La création du fichier est confirmée ; aucune carte n'a encore été construite ni validée dans ce fichier, car les appels de lecture/édition suivants ont été bloqués par la limite.
+  - MagicPath : connecté, mais quota d'appels externes épuisé (50/50). Aucun prototype n'a été créé avec MagicPath.
+  - Recherche de connecteurs : Figma, MagicPath, Canva et Product Design sont déjà présents ; tldraw a été proposé comme outil additionnel. Product Design signale que son workflow complet nécessite ChatGPT Work, non disponible dans cette conversation standard.
+- Aucun fichier applicatif du site n'a été modifié pendant cette tentative. Aucun merge ni déploiement.
+- Source visuelle de vérité à reprendre : capture fournie par le propriétaire, où BTTS est surdimensionné et Over 2.5 sous-dimensionné, avec un espace vide injustifié. Les deux marchés doivent avoir une importance visuelle égale, une grille cohérente et des proportions maîtrisées.
+- Direction conservée : fond graphite/noir, accents bleu glacier, or VIP discret ; carte compacte mobile-first ; compétition, équipes/logos, heure, deux marchés BTTS et Over 2.5 de poids égal, probabilités/indicateurs, cotes lisibles, emplacement VIP verrouillé, accès aux détails et actions nettes. Prévoir des états visuels distincts (pré-match, live, VIP verrouillé/débloqué) et une adaptation mobile/desktop.
+- Prochaine étape bloquante : le propriétaire doit rétablir l'accès d'édition Figma (quota/forfait MCP) ou reconnecter un espace/compte Figma disposant d'un accès MCP disponible ; MagicPath nécessite un quota rétabli. tldraw peut servir de tableau de conception, mais ne remplace pas à lui seul la validation d'un prototype interactif.
+- Ne pas reprendre les modifications CSS de la carte ni modifier le site tant qu'une proposition de carte éditable n'a pas été construite, inspectée et approuvée. La correction CSS existante sur la branche demeure non validée visuellement.
