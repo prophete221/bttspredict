@@ -457,10 +457,10 @@ export default function BttsTodayDashboard({
   // ─── Compteurs animés du header ────────────────────────────────────────
   const animCount = useCountUp(stats.total, !loading)
   const countLabel = quickFilter === 'today'
-    ? lang === 'fr' ? 'Rencontres du jour' : lang === 'en' ? 'Today’s fixtures' : 'مباريات اليوم'
+    ? lang === 'fr' ? 'Matchs du jour' : lang === 'en' ? 'Today’s matches' : 'مباريات اليوم'
     : quickFilter === 'all' && activeFilter === 'all'
-      ? lang === 'fr' ? 'Sélections publiées' : lang === 'en' ? 'Published picks' : 'الاختيارات المنشورة'
-      : lang === 'fr' ? 'Sélections affichées' : lang === 'en' ? 'Picks shown' : 'الاختيارات المعروضة'
+      ? lang === 'fr' ? 'Matchs avec pronostic' : lang === 'en' ? 'Matches with predictions' : 'مباريات لها توقعات'
+      : lang === 'fr' ? 'Matchs affichés' : lang === 'en' ? 'Matches shown' : 'المباريات المعروضة'
   const countAriaLabel = lang === 'fr'
     ? quickFilter === 'today'
       ? `${animCount} matchs du jour affichés. Touchez pour revenir à tous les matchs avec pronostic.`
