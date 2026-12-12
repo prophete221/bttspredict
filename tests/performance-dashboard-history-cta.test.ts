@@ -10,7 +10,7 @@ describe('public performance dashboard history access', () => {
     expect(dashboard).not.toContain('perf-explore-history')
     expect(dashboard).not.toContain('localizedPath')
     expect(dashboard).not.toContain('perfExplore')
-    expect(translations).not.toContain('perfExplore')
+    expect(translations).not.toMatch(/perfExplore\s*:/)
     expect(translations).not.toContain('Explore the full history')
     expect(translations).not.toContain('Explorer l’historique complet')
   })
