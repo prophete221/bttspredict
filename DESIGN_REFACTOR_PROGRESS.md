@@ -1964,3 +1964,16 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Après ajustement, refaire les contrôles responsive 390/768/1440 px, les dimensions des panneaux et les interactions.
 - L'approbation de la direction visuelle n'autorise toujours pas l'implémentation dans le dépôt, le merge ou le déploiement. La transposition dans BTTSPredict nécessitera une étape distincte et restera sur la branche dédiée.
 - Statut : **direction premium validée ; raffinement du prototype en cours ; aucune modification applicative BTTSPredict**.
+
+
+## 64. Raffinement de la variante premium — 12 décembre 2026
+
+- Prototype Lovable premium affiné après validation de la direction par le propriétaire. Carte de référence originale et variante compacte laissées intactes.
+- Hauteur premium mesurée : 448 px dans les états pré-match et live, contre 481 px pré-match et 492 px live avant ajustement.
+- Panneaux marché : 179,5 px ; mêmes dimensions et alignement BTTS/Over 2.5. Leur part de la carte est passée de 39,5 % à 40,1 % en pré-match et de 38,6 % à 40,1 % en live.
+- Slot VIP conservé à 58,5 px ; taille des cotes 14 px et pourcentage 36 px préservées. Écussons de démonstration réduits de 44 à 40 px.
+- Contrôles navigateur exécutés à 390, 768 et 1440 px dans les quatre combinaisons pré-match/live et VIP verrouillé/déverrouillé : aucun débordement horizontal, rien hors carte, marchés égaux et interactions VIP/détails fonctionnelles.
+- Captures ajoutées à la collection Lovable « BTTSPredict match card screenshots » pour 390, 768 et 1440 px et différents états.
+- Commit interne Lovable : `2d8d2ba2be3443443ac000b46f2cbfbe11282d0c`. Preview non publiée : https://id-preview--c66f53f5-8784-4d70-95c4-7694133888d7.lovable.app
+- Aucun fichier applicatif BTTSPredict, aucune donnée, aucun texte SEO, aucun workflow ni paramètre de production modifié. Aucun import, merge ou déploiement.
+- Statut : **direction premium validée et prototype affiné ; en attente d'une validation du rendu final avant toute transposition dans le vrai dépôt**.
