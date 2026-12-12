@@ -27,6 +27,15 @@ function dakarDateTime(now = new Date()) {
   return { date: `${value('year')}-${value('month')}-${value('day')}`, time: `${value('hour')}:${value('minute')}` }
 }
 
+export function filterUpcomingCorrectScorePicks(picks: unknown, now = new Date()): CorrectScorePick[] {
+  if (!Array.isArray(picks)) return []
+  const clock = dakarDateTime(now)
+  return (picks as CorrectScorePick[]).filter(pick =>
+    typeof pick?.date === 'string' && typeof pick?.time === 'string' &&
+    (pick.date > clock.date || (pick.date === clock.date && pick.time > clock.time))
+  )
+}
+
 export function extractCorrectScorePicks(payload: unknown, now = new Date()): CorrectScorePick[] {
   const root = payload as { free?: RawRow[]; predictions?: RawRow[] } | RawRow[] | null
   const rows = Array.isArray(root) ? root : Array.isArray(root?.free) ? root.free : Array.isArray(root?.predictions) ? root.predictions : []
