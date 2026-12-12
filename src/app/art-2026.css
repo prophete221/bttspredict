@@ -2351,3 +2351,27 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .pcv2, .pcv2:hover, .pcv2:focus-within { transition: none; transform: none; }
 }
+
+
+/* Homepage editorial/spacing pass — one-column hero after removal of the
+   former featured-match rail; remove the unused second grid track. */
+.page-design--home .hp-hero { padding: clamp(22px, 3.2vw, 44px) 0 clamp(26px, 3.5vw, 46px); }
+.page-design--home .hp-hero__inner { max-width: 1120px; }
+.page-design--home .hp-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.page-design--home .hp-hero__copy { max-width: 980px; }
+.page-design--home .hp-clubs { margin-bottom: clamp(14px, 2vw, 24px); }
+.page-design--home .hp-hero__text { margin-top: 16px; line-height: 1.58 !important; }
+.page-design--home .hp-hero__cta-zone { margin-top: 20px; }
+.page-design--home .hp-section { padding: clamp(28px, 4vw, 48px) 0; }
+.page-design--home .hp-sect-head { padding-bottom: 14px; }
+.page-design--home .hp-mc-grid { gap: 14px !important; }
+@media (max-width: 640px) {
+  .page-design--home .hp-hero { padding: 22px 0 28px; }
+  .page-design--home .hp-hero__title { font-size: clamp(32px, 9vw, 42px) !important; }
+  .page-design--home .hp-hero__text { max-width: 42rem; margin-top: 13px; font-size: 14px !important; }
+  .page-design--home .hp-hero__cta-zone { margin-top: 17px; gap: 9px; }
+  .page-design--home .hp-section { padding: 28px 0; }
+  .page-design--home .hp-sect-head { align-items: flex-start; gap: 10px; }
+  .page-design--home .hp-sect-meta { align-self: flex-start; }
+  .page-design--home .hp-mc-grid { gap: 11px !important; }
+}
