@@ -1761,11 +1761,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 
 ## 49. Périmètre des captures visuelles — règle permanente — mise à jour du 12 décembre 2026
 
-- Règle utilisateur la plus récente : chaque audit visuel doit capturer toutes les pages du site au complet, sans restriction aux seules routes concernées par une correction.
-- Le workflow appelle `scripts/visual-audit-all-pages.mjs` sans `VISUAL_AUDIT_ROUTES` afin de conserver l'inventaire complet des routes générées et de capturer chaque page en mobile (390 px), tablette (768 px) et desktop (1440 px).
-- Toute route demandée par le script mais absente du build doit faire échouer l'audit plutôt que produire un rapport silencieux incomplet.
-- Cette règle remplace l'ancienne consigne de captures ciblées. Elle s'applique à toutes les prochaines PR et à la PR #198 en cours.
-- L'audit complet n'autorise pas à modifier toutes les pages : le périmètre du code reste limité aux corrections explicitement demandées et aux régressions démontrées.
+- Règle utilisateur confirmée : l'audit visuel capture uniquement les pages modifiées ou directement impactées par les composants/fichiers changés, jamais toutes les pages du site par défaut.
+- Chaque page concernée est capturée intégralement en mobile (390 px), tablette (768 px) et desktop (1440 px), avec vérification des erreurs et du rendu après hydratation lorsque la page dépend de données client.
+- Si un composant modifié est partagé, inclure toutes les pages qui le rendent ; ne pas inclure les pages qui ne sont pas concernées.
+- Pour PR #198 : les cartes Score Exact concernent les routes FR/EN/AR `/ai-correct-score-predictions` ; le `PerformanceDashboard` est rendu sur les pages d'accueil FR/EN/AR (`/`, `/en/`, `/ar/`). L'audit doit donc capturer ces six routes, pas le site entier.
+- Toute route demandée mais absente du build doit faire échouer l'audit plutôt que produire un rapport incomplet silencieux.
+- Cette règle remplace la tentative précédente d'audit global et s'applique à toutes les prochaines PR.
 - Aucun déploiement ou changement de production n'est déclenché par la seule règle de capture.
 
 
