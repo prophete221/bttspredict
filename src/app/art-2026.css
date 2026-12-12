@@ -2375,3 +2375,19 @@ html, body {
   .page-design--home .hp-sect-meta { align-self: flex-start; }
   .page-design--home .hp-mc-grid { gap: 11px !important; }
 }
+
+
+/* Homepage uses the same shared card finish as every other PredictionCardV2 route. */
+.page-design--home .pcv2 {
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, rgba(37,67,94,.16), transparent 42%), #0d141d !important;
+  border: 1px solid #263648 !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.20), inset 0 1px 0 rgba(226,239,251,.035) !important;
+}
+.page-design--home .pcv2:hover,
+.page-design--home .pcv2:focus-within {
+  border-color: rgba(105,183,229,.58) !important;
+  background: linear-gradient(145deg, rgba(37,92,132,.20), transparent 46%), #101a26 !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.28), 0 0 0 1px rgba(105,183,229,.08) !important;
+  transform: translateY(-2px);
+}
