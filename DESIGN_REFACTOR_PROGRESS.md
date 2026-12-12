@@ -1831,3 +1831,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Correctif poussé sur la même branche : rétablissement des formulations FR/EN attendues et maintien d'une traduction AR concise dans un paragraphe secondaire compact sous le titre. Aucun titre, metadata, canonical, URL ou contenu des autres pages protégées n'est modifié.
 - Commit correctif : `c5cc362706ce18430cbc53a31024080dfdd6377f`.
 - À refaire obligatoirement sur ce SHA : suite complète de tests, lint, TypeScript, build statique, puis Playwright sur toutes les routes réellement publiées concernées et viewports 390/768/1440. Ne pas considérer l'échec initial comme une validation ; ne pas fusionner ni déployer PR #200 avant preuves vertes et autorisation explicite.
+
+## 56. Nettoyage éditorial final de la page Score Exact — 12 décembre 2026
+
+- Suite à l'audit du contenu réellement rendu, le bloc « Vous ouvrez un compte chez un opérateur partenaire ? » et son long texte promotionnel ont été retirés de la page Score Exact. Les liens et codes partenaires restent disponibles dans les espaces partenaires dédiés et les autres pages ; les destinations d'affiliation ne sont pas modifiées.
+- La FAQ générique du footer (BTTS, analyse générale, promotions, garanties) est masquée uniquement sur les routes FR/EN Score Exact. Le footer conserve transparence, liens légaux, avertissement 18+, affiliation et contact. La FAQ reste disponible sur les autres pages.
+- Le paragraphe SEO Score Exact FR/EN supprimé à tort a été restauré sous le titre en format compact ; une version AR est également fournie. Les métadonnées, titres SEO, canonicals et URLs protégés restent intacts.
+- Changements enregistrés sur la branche PR #200. Validation CI complète et captures Playwright toujours requises avant toute fusion ; aucun déploiement autorisé pour PR #200.
