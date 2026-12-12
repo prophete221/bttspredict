@@ -2,7 +2,7 @@
 
 import ArchiveSummaryCards from './ArchiveSummaryCards'
 import { useLanguage } from './LanguageSwitcher'
-import { localizedPath, translationsFor, type Locale } from '@/lib/i18n'
+import { translationsFor, type Locale } from '@/lib/i18n'
 import type { ArchiveSummary } from '@/lib/archive-summary'
 
 export default function PerformanceDashboard({ initialLocale, archiveSummary }: {
@@ -19,7 +19,6 @@ export default function PerformanceDashboard({ initialLocale, archiveSummary }: 
           <h2 className="hp-sect-title">{t.home2.perfTitle}</h2>
         </div>
         <ArchiveSummaryCards summary={archiveSummary} lang={lang} />
-        <a href={localizedPath('/historique', lang)} className="hp-btn-primary hp-btn-primary--sm" data-cta="perf-explore-history">{t.home2.perfExplore}</a>
         <p className="hp-perf__warning" role="note">{t.home2.perfWarning}</p>
       </div>
     </section>
