@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build-and-capture:
-    name: Build branch and capture every site page
+    name: Build branch and capture modified pages
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -84,14 +84,16 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture complete screenshots of every page
+      - name: Capture complete screenshots of modified pages
         run: node scripts/visual-audit-all-pages.mjs
+        env:
+          VISUAL_AUDIT_ROUTES: /,/en/,/ar/,/ai-correct-score-predictions,/en/ai-correct-score-predictions,/ar/ai-correct-score-predictions
 
-      - name: Upload full-site visual audit
+      - name: Upload modified-pages visual audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bttspredict-full-site-visual-audit
+          name: bttspredict-modified-pages-visual-audit
           path: visual-audit/
           if-no-files-found: error
           retention-days: 14
