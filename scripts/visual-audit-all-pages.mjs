@@ -94,7 +94,17 @@ function expectedLanguage(route) {
 }
 
 await walk(ROOT);
-const routes = [...new Map(files.map(file => [routeFor(file), file]).filter(([route]) => route !== null)).keys()].sort();
+const allRoutes = [...new Map(files.map(file => [routeFor(file), file]).filter(([route]) => route !== null)).keys()].sort();
+const requestedRoutes = (process.env.VISUAL_AUDIT_ROUTES || "")
+  .split(",").map(route => route.trim()).filter(Boolean);
+const missingRoutes = requestedRoutes.filter(route => !allRoutes.includes(route));
+if (missingRoutes.length) {
+  throw new Error(`Requested visual-audit routes are missing from the build: ${missingRoutes.join(", ")}`);
+}
+const routes = requestedRoutes.length ? requestedRoutes : allRoutes;
+console.log(requestedRoutes.length
+  ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes: ${routes.join(", ")}`
+  : `VISUAL_AUDIT_SCOPE full site: ${allRoutes.length} routes`);
 await fs.mkdir(DEST, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const manifest = [];
