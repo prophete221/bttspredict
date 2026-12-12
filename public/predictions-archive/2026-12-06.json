@@ -44020,7 +44020,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-5",
+      "verifiedAt": "2026-12-12T02:36:18.430Z"
     },
     {
       "id": "austrial-vs-tsvhartb-2026-12-11",
@@ -44210,7 +44212,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-5",
+      "verifiedAt": "2026-12-12T02:36:18.430Z"
     },
     {
       "id": "boulogne-vs-rodezave-2026-12-11",
@@ -44399,7 +44403,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-12T02:36:14.623Z"
     },
     {
       "id": "racingge-vs-ohleuven-2026-12-11",
@@ -44588,7 +44594,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-12T02:36:18.430Z"
     },
     {
       "id": "parisfc-vs-marseill-2026-12-11",
@@ -50881,7 +50889,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-12T02:36:14.624Z"
     },
     {
       "id": "fcmagdeb-vs-fcnrnber-2026-12-11",
@@ -51070,7 +51080,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-12T02:36:14.624Z"
     },
     {
       "id": "alittiha-vs-alahli-2026-12-11",
@@ -51637,7 +51649,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "boltonwa-vs-wrexham-2026-12-11",
@@ -51826,7 +51840,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "alkholoo-vs-alhilal-2026-12-11",
@@ -52392,7 +52408,9 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-12T02:36:14.623Z"
     },
     {
       "id": "racingge-vs-ohleuven-2026-12-11",
@@ -52580,7 +52598,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-12T02:36:18.429Z"
     },
     {
       "id": "parisfc-vs-marseill-2026-12-11",

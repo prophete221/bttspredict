@@ -34242,7 +34242,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-12T02:36:14.624Z"
     },
     {
       "id": "fulham-vs-brentfor-2026-12-12",

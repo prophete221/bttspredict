@@ -15300,7 +15300,7 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING",
+      "status": "LOST",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -15399,7 +15399,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "boltonwa-vs-wrexham-2026-12-11",
@@ -15587,7 +15589,7 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING",
+      "status": "WON",
       "ai_extended_markets": {
         "team_goals": {
           "home": {
@@ -15686,7 +15688,9 @@
         }
       },
       "ai_extended_markets_version": "gemini-market-expansion-v2",
-      "ai_prompt_version": "gemini-market-expansion-v2"
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "elche-vs-sevilla-2026-12-11",
@@ -16034,7 +16038,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "elche-vs-sevilla-2026-12-11",
@@ -16382,7 +16388,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "almera-vs-albacete-2026-12-11",
@@ -16729,7 +16737,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "almera-vs-albacete-2026-12-11",
@@ -17076,7 +17086,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "udinese-vs-frosinon-2026-12-11",
@@ -17418,7 +17430,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "udinese-vs-frosinon-2026-12-11",
@@ -17758,7 +17772,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-12T02:36:22.328Z"
     },
     {
       "id": "afcbourn-vs-viktoria-2026-12-10",
