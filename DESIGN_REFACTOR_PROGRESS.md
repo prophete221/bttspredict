@@ -1908,3 +1908,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Causes confirmées : assertions obsolètes qui exigeaient l'ancien ticker et son rail bookmaker supprimés du hero; assertions qui exigeaient le sous-titre d'archive retiré; assertions de texte qui contredisaient la restauration SEO demandée; erreur JSX réelle dans le footer, due à un commentaire placé directement dans une expression conditionnelle.
 - Correctifs appliqués sur la branche uniquement : wrapper fragment JSX dans le footer; tests d'archive alignés sur les cartes compactes; tests SEO mis à jour pour protéger exactement les slogans FR/EN/AR d'origine; tests de responsive réécrits pour vérifier l'absence du ticker et la présence des marchés dans les cartes réelles; suppression de l'assertion contradictoire sur le slogan restauré.
 - La PR reste non fusionnée. Les workflows doivent être relancés sur le dernier SHA; aucun déploiement n'a été lancé.
+
+
+## 61. Finition ciblée de la carte match mobile — 12 décembre 2026
+
+- Direction approuvée conservée : fond graphite, bleu froid pour les actions/données, or discret réservé au VIP. Aucune refonte de palette ni de structure.
+- Ajustements de lisibilité : noms d'équipes, probabilités et cotes légèrement renforcés ; hiérarchie des marchés conservée.
+- Densité mobile réduite par de petits ajustements de padding, d'espacement et de hauteur, avec règles spécifiques jusqu'à 420 px ; pas de réduction des cibles tactiles sous 40 px.
+- Ajout en bas de carte de deux actions côte à côte : « ⚽ Fiche du match / Match details » et « 👑 VIP », avec routes localisées FR/EN/AR.
+- Aucun changement aux données, calculs, probabilités, cotes, flux, sélections, contenus SEO, métadonnées, canonicals, pages protégées ou intégrations.
+- Branche dédiée : `design/card-mobile-polish-2026-12-12`, issue du commit de production `ff2b00d8c6bc077c8c7fe4409e170d6b884c822f`. Aucun merge ni déploiement autorisé.
+- Validation à effectuer : CI complète, lint, TypeScript, build statique et captures Playwright réelles à 390/768/1440 px sur accueil FR/EN, BTTS FR/EN et Match Center ; vérifier aussi une page arabe réellement publiée pour le RTL.
