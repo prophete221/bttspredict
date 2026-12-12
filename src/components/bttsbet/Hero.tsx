@@ -10,12 +10,8 @@ import MovingGradientButton from './MovingGradientButton'
  * Hero v4 — « signal terminal » premium.
  *
  * Colonne gauche : eyebrow, H1 (accents dégradés), texte, 2 CTA internes,
- * puis bandeau défilant des grands clubs européens suivis (décoratif,
- * logos locaux, défilement infini, pause au survol, désactivable via
- * prefers-reduced-motion).
- * Sous le hero : un ticker compact des matchs à venir du flux predictions.json,
- * avec uniquement les marchés publics suivis (BTTS et Over 2.5).
- * Aucune sélection ni cote n'est inventée.
+ * puis les accès à l'historique public et VIP. Le Match Center présente
+ * ensuite les rencontres et sélections publiées.
  * La carte « Centre de transparence » est supprimée (décision produit).
  * Aucun pourcentage de réussite affiché ici.
  */
@@ -45,8 +41,6 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
-
-
 
   return (
     <section ref={sectionRef} className="hp-hero hp-hero--refonte relative overflow-hidden">
@@ -111,11 +105,7 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                 </a>
               </div>
             </div>
-
-
           </div>
-
-
         </div>
       </div>
     </section>
