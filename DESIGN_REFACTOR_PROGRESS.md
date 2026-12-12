@@ -1766,3 +1766,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Pour cette PR Score Exact, seules les routes localisées FR, EN et AR de `ai-correct-score-predictions` sont capturées, chacune en mobile (390 px), tablette (768 px) et desktop (1440 px). Les tests unitaires, lint, TypeScript et build restent complets.
 - Pour les prochaines PR, définir les routes à partir du périmètre réel des fichiers touchés ; composants partagés : toutes les pages qui les utilisent ; CSS/tokens/layout globaux : audit complet.
 - Aucun déploiement ou changement du site en production causé par cette règle d'audit.
+
+
+## 50. Retrait du CTA d'accès à l'historique complet depuis le tableau de performance — 12 décembre 2026
+
+- Demande utilisateur : retirer « Explore the full history », bouton du tableau de performance qui redirigeait les visiteurs vers l'historique public téléchargeable.
+- Suppression du CTA dans `src/components/bttsbet/PerformanceDashboard.tsx`, ainsi que de l'import devenu inutile de `localizedPath`.
+- Suppression des traductions inutilisées `perfExplore` dans `src/lib/i18n.ts` (FR/EN/AR) afin de ne laisser aucun libellé orphelin.
+- Ajout de `tests/performance-dashboard-history-cta.test.ts` pour vérifier l'absence du bouton, de sa destination et de la clé de traduction.
+- Portée volontairement limitée au bouton « Explore the full history » du tableau de performance. Les autres accès à la page Historique et le fonctionnement de l'historique public ne sont pas modifiés.
+- Cette modification est incluse dans la PR #198 et doit passer à nouveau par tests, lint, TypeScript, build et audit visuel ciblé avant le déploiement code-only déjà autorisé.
