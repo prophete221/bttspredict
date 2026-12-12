@@ -78,7 +78,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
             </nav>
           </div>
 
-          <p className="hp-footer-disclaimer">{t.home2.ftDisclaimer}</p>
+          {!isHomepage && <p className="hp-footer-disclaimer">{t.home2.ftDisclaimer}</p>}
 
           {!isHomepage && (
           {/* Note de transparence (remplace les témoignages non vérifiables) */}
