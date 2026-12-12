@@ -2517,9 +2517,6 @@ html, body {
    15. Finalisation responsive globale — identité commune BTTS / promos / VIP
    Règles visuelles uniquement : aucun texte, lien, données ou SEO modifié.
    ════════════════════════════════════════════════════════════════════════════ */
-html { overflow-x: clip; }
-body { overflow-x: clip; }
-
 /* Navigation, panneaux et cartes utilisent la même profondeur sans effets lourds. */
 .application-shell,
 main,
@@ -2621,7 +2618,6 @@ main,
 
 /* Mobile : surfaces compactes, libellés lisibles, cibles tactiles conservées. */
 @media (max-width: 640px) {
-  body { font-size: 14px; }
   .pcv2 { border-radius: 14px; }
   .pcv2__head { padding: 8px 10px; min-height: 42px; }
   .pcv2__comp { font-size: 11.5px; }

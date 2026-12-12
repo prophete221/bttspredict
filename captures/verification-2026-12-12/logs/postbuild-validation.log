@@ -1,0 +1,24 @@
+
+> nextjs_tailwind_shadcn_ts@10.0.0 postbuild
+> node scripts/sanitize-public-data.mjs out && node scripts/prune-arabic-nonpromo.mjs out && node scripts/fix-html-lang.mjs out && node scripts/verify-seo.mjs && node scripts/verify-jsonld.mjs && node scripts/verify-image-alt.mjs && node scripts/verify-btts-static-content.mjs && node scripts/verify-arabic-promo-internal-links.mjs && node scripts/verify-internal-match-links.mjs
+
+[update-win-history] Nouveau suivi depuis 2026-08-08
+Protection publique : 0 fichier(s) nettoyé(s) dans /root/bttspredict/out
+Export arabe : 0 route(s) non promo retirée(s), 0 fichier(s) hreflang nettoyé(s).
+[fix-html-lang] en: 83 corrigés, 0 déjà OK — ar: 5 corrigés, 0 déjà OK
+[fix-html-lang] Vérification OK: lang et dir corrects sur en/ et ar/.
+🔎 Audit metadata : 189 pages HTML analysées.
+   Titles présents : 189/189
+   Meta descriptions présentes : 186/189
+   Aucune limite fixe de caractères appliquée aux titles ou descriptions.
+   Alias consolidés (même canonical, volontaire) : 404.html, _not-found.html
+   Alias consolidés (même canonical, volontaire) : btts/predictions/today.html, pronostics.html
+✅ Audit metadata terminé.
+[jsonld] 188 pages HTML; 186 pages avec JSON-LD; 476 blocs vérifiés; 0 invalides; 0 sans graphe Organization/WebSite.
+[image-alt] 189 pages HTML; 1640 images; 0 sans attribut alt.
+[btts-static] fr OK — 14 strict upcoming source rows; 4 ItemList matches; out/btts/predictions/today.html
+[btts-static] en OK — 14 strict upcoming source rows; 4 ItemList matches; out/en/btts/predictions/today.html
+[ar-links] OK — all five Arabic promo pages exist and link only to published Arabic routes.
+[match-links] OK — all internal match-detail links resolve to exported pages.
+
+[exit 0]

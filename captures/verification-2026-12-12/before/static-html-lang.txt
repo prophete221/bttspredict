@@ -1,0 +1,11 @@
+out/index.html
+  <html lang="fr">
+  (no data-locale wrapper)
+
+out/en.html
+  <html lang="fr">
+  <div lang="en" dir="ltr" data-locale="en" class="min-h-screen">
+
+out/ar/code-promo-melbet.html
+  <html lang="fr">
+  <div lang="ar" dir="rtl" data-locale="ar" class="min-h-screen">

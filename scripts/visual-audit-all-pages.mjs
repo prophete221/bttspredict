@@ -92,6 +92,13 @@ function expectedLanguage(route) {
   if (route === "/en" || route.startsWith("/en/") || route === "/linebet-promo-code") return "en";
   return "fr";
 }
+function formatConsoleError(error) {
+  const { location } = error;
+  const source = location?.url
+    ? ` at ${location.url}:${location.lineNumber || 0}:${location.columnNumber || 0}`
+    : "";
+  return `${error.type}: ${error.message}${source}${error.stack ? `\n${error.stack}` : ""}`;
+}
 
 await walk(ROOT);
 const allRoutes = [...new Map(files.map(file => [routeFor(file), file]).filter(([route]) => route !== null)).keys()].sort();
@@ -106,7 +113,10 @@ console.log(requestedRoutes.length
   ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes: ${routes.join(", ")}`
   : `VISUAL_AUDIT_SCOPE full site: ${allRoutes.length} routes`);
 await fs.mkdir(DEST, { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined
+});
 const manifest = [];
 const failures = [];
 const viewports = [
@@ -136,13 +146,21 @@ try {
       page.setDefaultTimeout(12000);
       const consoleErrors = [];
       const networkErrors = [];
-      page.on("pageerror", error => consoleErrors.push(error.message.slice(0, 300)));
+      page.on("pageerror", error => consoleErrors.push({
+        type: "pageerror",
+        message: error.message,
+        stack: error.stack || ""
+      }));
       page.on("requestfailed", request => networkErrors.push({ kind: "requestfailed", url: request.url(), resourceType: request.resourceType(), error: request.failure()?.errorText || "request failed" }));
       page.on("response", response => {
         if (response.status() >= 400) networkErrors.push({ kind: "http", status: response.status(), url: response.url(), resourceType: response.request().resourceType() });
       });
       page.on("console", message => {
-        if (message.type() === "error") consoleErrors.push(message.text().slice(0, 300));
+        if (message.type() === "error") consoleErrors.push({
+          type: "console",
+          message: message.text(),
+          location: message.location()
+        });
       });
 
       try {
@@ -162,12 +180,28 @@ try {
         const details = await page.evaluate(() => {
           const viewportWidth = window.innerWidth;
           const documentWidth = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+          const localeRoot = document.querySelector("[data-locale]");
+          const matchCards = document.querySelectorAll(
+            ".pcv2, .btp-match-card, .hp-mc-card, .fi-match-card, .correct-score-card"
+          );
+          const links = [...document.querySelectorAll("a[href]")];
           return {
+            url: window.location.href,
             title: document.title,
             h1: document.querySelector("h1")?.innerText?.trim().slice(0, 240) || "",
             h1Count: document.querySelectorAll("h1").length,
-            lang: document.documentElement.lang || "",
-            direction: document.documentElement.dir || getComputedStyle(document.documentElement).direction,
+            lang: document.documentElement.getAttribute("lang") || "",
+            dir: document.documentElement.getAttribute("dir") || "",
+            direction: getComputedStyle(document.documentElement).direction,
+            locale: localeRoot?.getAttribute("data-locale") || "",
+            localeDir: localeRoot?.getAttribute("dir") || "",
+            localeDirection: localeRoot ? getComputedStyle(localeRoot).direction : "",
+            cardCount: matchCards.length,
+            cardDetailLinks: document.querySelectorAll(".pcv2__more, .btp-match-card a[href], .hp-mc-card a[href]").length,
+            navigationLinks: document.querySelectorAll("header a[href], nav a[href]").length,
+            internalLinks: links.filter(link => new URL(link.href).origin === location.origin).length,
+            externalLinks: links.filter(link => new URL(link.href).origin !== location.origin).length,
+            interactiveControls: document.querySelectorAll("button, input, select, summary").length,
             width: documentWidth,
             viewportWidth,
             horizontalOverflow: documentWidth > viewportWidth + 1,
@@ -183,6 +217,48 @@ try {
           networkErrors
         };
         record.captures[viewport.name] = capture;
+
+        if (route === "/" || route === "/en") {
+          const historyLink = page.locator('a[data-cta="hero-vip-history"]').first();
+          const href = await historyLink.getAttribute("href");
+          if (!href) throw new Error("VIP history navigation link is missing its href");
+          const destination = new URL(href, page.url());
+          await Promise.all([
+            page.waitForURL(url => url.pathname === destination.pathname && url.hash === "#historique-vip"),
+            historyLink.click()
+          ]);
+          const historyTarget = page.locator("#historique-vip");
+          await historyTarget.waitFor({ state: "attached" });
+          capture.interactionChecks = {
+            vipHistoryLink: {
+              href,
+              finalUrl: page.url(),
+              targetPresent: await historyTarget.count() === 1,
+              targetVisible: await historyTarget.isVisible()
+            }
+          };
+          if (!capture.interactionChecks.vipHistoryLink.targetVisible) {
+            throw new Error(`VIP history anchor did not reach a visible target: ${href}`);
+          }
+        } else if (route === "/btts/predictions/today" || route === "/en/btts/predictions/today") {
+          const detailLink = page.locator(".pcv2__more, .btp-match-card a[href], .hp-mc-card a[href]").first();
+          if (await detailLink.count()) {
+            const href = await detailLink.getAttribute("href");
+            if (!href) throw new Error("Prediction card detail link is missing its href");
+            const destination = new URL(href, page.url());
+            await Promise.all([
+              page.waitForURL(url => url.pathname === destination.pathname),
+              detailLink.click()
+            ]);
+            capture.interactionChecks = {
+              matchDetailsLink: { href, finalUrl: page.url() }
+            };
+          } else {
+            capture.interactionChecks = {
+              matchDetailsLink: { skipped: "No prediction-card detail link was rendered" }
+            };
+          }
+        }
 
         const { realErrors, confirmedAborts } = await splitNetworkErrors(networkErrors);
         if (confirmedAborts.length) {
@@ -202,13 +278,13 @@ try {
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
         }
-        if (capture.lang && capture.lang !== record.expectedLanguage) {
+        if (capture.lang !== record.expectedLanguage) {
           const message = `Unexpected html lang: ${capture.lang}, expected ${record.expectedLanguage}`;
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
         }
-        if (record.expectedLanguage === "ar" && capture.direction !== "rtl") {
-          const message = `Arabic route is not RTL: dir=${capture.direction}`;
+        if (record.expectedLanguage === "ar" && (capture.dir !== "rtl" || capture.direction !== "rtl")) {
+          const message = `Arabic route is not RTL: html dir=${capture.dir}, computed direction=${capture.direction}`;
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
         }
@@ -218,7 +294,7 @@ try {
           failures.push({ route, viewport: viewport.name, message, networkErrors: realErrors });
         }
         if (consoleErrors.length) {
-          const message = `Console/page errors: ${consoleErrors.length} — ${consoleErrors.join(" | ").slice(0, 900)}`;
+          const message = `Console/page errors: ${consoleErrors.length} — ${consoleErrors.map(formatConsoleError).join(" | ")}`;
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
         }
@@ -310,7 +386,10 @@ for (const viewportName of viewports.map(item => item.name)) {
   }
 }
 // Capture the consent panel separately, with a clean browser storage state.
-const consentBrowser = await chromium.launch({ headless: true });
+const consentBrowser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined
+});
 const consentCaptures = {};
 for (const viewport of viewports) {
   const context = await consentBrowser.newContext({

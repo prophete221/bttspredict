@@ -1,0 +1,132 @@
+▲ Next.js 16.1.3 (webpack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 14.6s
+  Running TypeScript ...
+  Collecting page data using 1 worker ...
+[update-win-history] Nouveau suivi depuis 2026-08-08
+  Generating static pages using 1 worker (0/190) ...
+[update-win-history] 609 exclusion(s) historique chargée(s)
+[update-win-history] --dry-run : schéma v4 valide, AUCUNE écriture effectuée (./public/win-history.json)
+  Generating static pages using 1 worker (47/190)
+  Generating static pages using 1 worker (94/190)
+  Generating static pages using 1 worker (142/190)
+✓ Generating static pages using 1 worker (190/190) in 35.1s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ● /[locale]
+│ └ /en
+├ ● /[locale]/ai-correct-score-predictions
+│ └ /en/ai-correct-score-predictions
+├ ● /[locale]/aviator
+│ └ /en/aviator
+├ ● /[locale]/bonus-888starz
+│ ├ /en/bonus-888starz
+│ └ /ar/bonus-888starz
+├ ● /[locale]/bonus-888starz-btts221
+│ ├ /en/bonus-888starz-btts221
+│ └ /ar/bonus-888starz-btts221
+├ ● /[locale]/btts-and-over-2-5-predictions-today
+│ └ /en/btts-and-over-2-5-predictions-today
+├ ● /[locale]/btts-c-est-quoi
+│ └ /en/btts-c-est-quoi
+├ ● /[locale]/btts/predictions/today
+│ └ /en/btts/predictions/today
+├ ● /[locale]/cgu
+│ └ /en/cgu
+├ ● /[locale]/code-promo-1xbet
+│ ├ /en/code-promo-1xbet
+│ └ /ar/code-promo-1xbet
+├ ● /[locale]/code-promo-linebet
+│ ├ /en/code-promo-linebet
+│ └ /ar/code-promo-linebet
+├ ● /[locale]/code-promo-linebet-senegal
+│ └ /en/code-promo-linebet-senegal
+├ ● /[locale]/code-promo-melbet
+│ ├ /en/code-promo-melbet
+│ └ /ar/code-promo-melbet
+├ ● /[locale]/competitions
+│ └ /en/competitions
+├ ● /[locale]/competitions/[slug]
+│ ├ /en/competitions/serie-a
+│ ├ /en/competitions/bundesliga
+│ ├ /en/competitions/eredivisie
+│ └ [+8 more paths]
+├ ● /[locale]/historique
+│ └ /en/historique
+├ ● /[locale]/jouer-responsable
+│ └ /en/jouer-responsable
+├ ● /[locale]/match/[slug]
+│ ├ /en/match/málaga-vs-barcelona-2026-12-12
+│ ├ /en/match/falkirk-vs-aberdeen-2026-12-12
+│ ├ /en/match/doncaster-rovers-vs-bromley-2026-12-12
+│ └ [+45 more paths]
+├ ● /[locale]/mentions-legales
+│ └ /en/mentions-legales
+├ ● /[locale]/methodologie
+│ └ /en/methodologie
+├ ● /[locale]/over-2-5/predictions/today
+│ └ /en/over-2-5/predictions/today
+├ ● /[locale]/politique-confidentialite
+│ └ /en/politique-confidentialite
+├ ● /[locale]/resultats-verifies
+│ └ /en/resultats-verifies
+├ ● /[locale]/statistiques
+│ └ /en/statistiques
+├ ● /[locale]/vip
+│ └ /en/vip
+├ ○ /ai-correct-score-predictions
+├ ○ /aviator
+├ ○ /bonus-888starz
+├ ○ /bonus-888starz-btts221
+├ ○ /btts-and-over-2-5-predictions-today
+├ ○ /btts-c-est-quoi
+├ ○ /btts/predictions/today
+├ ○ /btts/predictions/tomorrow
+├ ○ /btts/statistics
+├ ○ /cgu
+├ ○ /code-promo-1xbet
+├ ○ /code-promo-linebet
+├ ○ /code-promo-linebet-senegal
+├ ○ /code-promo-melbet
+├ ○ /codes-promo
+├ ○ /competitions
+├ ● /competitions/[slug]
+│ ├ /competitions/serie-a
+│ ├ /competitions/bundesliga
+│ ├ /competitions/eredivisie
+│ └ [+8 more paths]
+├ ○ /correct-score-feed.json
+├ ○ /en/promo-codes
+├ ○ /guide-que-signifie-btts
+├ ○ /historique
+├ ○ /jouer-responsable
+├ ○ /linebet-promo-code
+├ ● /match/[slug]
+│ ├ /match/málaga-vs-barcelona-2026-12-12
+│ ├ /match/falkirk-vs-aberdeen-2026-12-12
+│ ├ /match/doncaster-rovers-vs-bromley-2026-12-12
+│ └ [+52 more paths]
+├ ○ /mentions-legales
+├ ○ /methodologie
+├ ○ /over-2-5/predictions/today
+├ ○ /over-2-5/statistics
+├ ○ /politique-confidentialite
+├ ○ /predictions.json
+├ ○ /pronostics
+├ ○ /resultats-verifies
+├ ○ /sitemap.xml
+├ ○ /statistiques
+├ ○ /vip
+└ ○ /win-history.json
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+[exit 0]

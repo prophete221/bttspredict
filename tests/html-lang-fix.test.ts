@@ -32,6 +32,11 @@ function makeTmpOut() {
 }
 
 describe('fix-html-lang', () => {
+  it('runs the language correction in the standard static-export postbuild', () => {
+    const packageJson = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'))
+    expect(packageJson.scripts.postbuild).toContain('node scripts/fix-html-lang.mjs out')
+  })
+
   it('rewrites only the html tag lang for en/ and adds dir=rtl for ar/', () => {
     const fixedEn = rewriteHtmlTag(FR_PAGE, 'en')
     expect(fixedEn).toContain('<html lang="en"')
