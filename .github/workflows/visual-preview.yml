@@ -84,14 +84,16 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture every generated page on mobile, tablet and desktop
+      - name: Capture complete screenshots of affected Score Exact pages
         run: node scripts/visual-audit-all-pages.mjs
+        env:
+          VISUAL_AUDIT_ROUTES: /ai-correct-score-predictions,/en/ai-correct-score-predictions,/ar/ai-correct-score-predictions
 
-      - name: Upload complete visual audit
+      - name: Upload targeted visual audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bttspredict-targeted-visual-audit
+          name: bttspredict-score-exact-visual-audit
           path: visual-audit/
           if-no-files-found: error
           retention-days: 14
