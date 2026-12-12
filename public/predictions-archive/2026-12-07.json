@@ -26934,7 +26934,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-12T21:38:48.498Z"
     },
     {
       "id": "falkirk-vs-aberdeen-2026-12-12",
@@ -27131,7 +27133,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-12T21:38:48.499Z"
     },
     {
       "id": "falkirk-vs-aberdeen-2026-12-12",
@@ -27328,7 +27332,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-12T21:38:48.499Z"
     },
     {
       "id": "doncaste-vs-bromley-2026-12-12",
@@ -27911,7 +27917,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-12T21:38:14.272Z"
     },
     {
       "id": "charlton-vs-swanseac-2026-12-12",
@@ -28100,7 +28108,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-12T21:38:14.272Z"
     },
     {
       "id": "sheffiel-vs-burnley-2026-12-12",
@@ -28289,7 +28299,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-12T21:38:14.273Z"
     },
     {
       "id": "sheffiel-vs-burnley-2026-12-12",
@@ -28478,7 +28490,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-12T21:38:14.273Z"
     },
     {
       "id": "lutontow-vs-wiganath-2026-12-12",
@@ -35893,7 +35907,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-12T21:38:48.502Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

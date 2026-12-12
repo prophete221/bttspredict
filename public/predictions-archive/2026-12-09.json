@@ -34591,7 +34591,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-12T21:38:31.298Z"
     },
     {
       "id": "ipswicht-vs-newcastl-2026-12-12",
@@ -34929,7 +34931,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-12T21:38:39.840Z"
     },
     {
       "id": "sunderla-vs-nottingh-2026-12-13",

@@ -28459,7 +28459,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-12T21:38:31.298Z"
     },
     {
       "id": "queenspa-vs-watford-2026-12-12",
@@ -28832,7 +28834,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-12T21:38:31.298Z"
     },
     {
       "id": "queenspa-vs-watford-2026-12-12",
@@ -29205,7 +29209,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-12T21:38:14.259Z"
     },
     {
       "id": "stokecit-vs-westbrom-2026-12-12",
@@ -29572,7 +29578,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-12T21:38:31.298Z"
     },
     {
       "id": "stokecit-vs-westbrom-2026-12-12",
@@ -29939,7 +29947,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-12T21:38:14.259Z"
     },
     {
       "id": "blackbur-vs-derbycou-2026-12-12",
@@ -30321,7 +30331,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-12T21:38:31.298Z"
     },
     {
       "id": "blackbur-vs-derbycou-2026-12-12",
@@ -30703,7 +30715,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-12T21:38:14.260Z"
     },
     {
       "id": "arsenal-vs-afcbourn-2026-12-13",
