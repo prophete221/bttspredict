@@ -76,3 +76,14 @@ describe('VIP plan component visual tokens', () => {
     expect(read('src/app/vip/vip.css')).toContain('margin-inline-start:auto')
   })
 })
+
+describe('VIP stylesheet palette contract', () => {
+  const vipCss = read('src/app/vip/vip.css')
+  it('uses the graphite/lavender palette and preserves the blue/WhatsApp semantic accents', () => {
+    expect(vipCss).toMatch(/--vipx-gold:\s*var\(--at-lav-bright\)\s*!important/)
+    expect(vipCss).toMatch(/--vipx-gold-deep:\s*var\(--at-lav\)\s*!important/)
+    expect(vipCss).toMatch(/--vipx-red:\s*var\(--at-accent\)\s*!important/)
+    expect(vipCss).toContain('--vipx-wa: #25D366 !important')
+    expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C/i)
+  })
+})
