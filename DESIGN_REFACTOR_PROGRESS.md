@@ -2243,3 +2243,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Livraison exigée : PR brouillon vers `main`, sans merge ni déploiement. Toute cause nécessitant une modification de texte, SEO, logique ou parcours doit être rapportée, jamais corrigée dans cette mission.
 - Délégation Copilot : issue #208 créée. L'API de connexion GitHub utilisée ici a refusé l'assignation automatique à l'identifiant `copilot` (assignee invalide) ; la mission n'est donc pas présentée comme assignée ni commencée par Copilot. L'assignation à Copilot doit être faite depuis l'interface GitHub si l'option Coding Agent est disponible.
 - État : mission cadrée et branche isolée créée ; audit et implémentation non commencés. Aucun déploiement de cette nouvelle refonte.
+
+## 80. Harmonisation VIP et portail crypto — 13 décembre 2026
+
+- Branche de travail : `design/full-site-visual-consistency-2026-12-13`, issue #208. Le travail reste strictement isolé de `main`.
+- L'audit du CSS VIP a confirmé plusieurs anciennes règles champagne/or encore présentes après le contrat Glacier Data, ainsi qu'un checkout crypto rendu dans `document.body` et donc hors du scope visuel `.vipx`. Cela expliquait une rupture de palette entre l'espace VIP et le reste de la plateforme.
+- Correctif CSS uniquement dans `src/app/vip/vip.css` : accents VIP et CTA harmonisés avec les tokens lavande/graphite existants ; panneaux et champs du checkout reliés aux surfaces et bordures Glacier Data ; sélection de monnaie/canal harmonisée ; états d'avertissement conservés en ambre sémantique ; survol WhatsApp conservé en vert de service.
+- Aucun texte, prix, offre, callback, hook, événement, lien, destination, moyen de paiement, règle d'accès ou parcours VIP n'a été modifié.
+- Tests de contrat ajoutés dans `tests/site-card-system.test.ts` pour verrouiller la palette VIP, le portail crypto, WhatsApp et les états d'avertissement.
+- Validation locale non exécutée depuis cette session faute d'environnement de build connecté ; le verdict sera basé sur les workflows GitHub déclenchés par la PR, sans prétendre que les tests sont déjà verts.
+- Aucun merge, aucune modification de `main`, aucun déploiement ni transfert FTP.
