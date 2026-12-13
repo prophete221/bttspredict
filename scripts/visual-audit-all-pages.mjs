@@ -100,20 +100,24 @@ function formatConsoleError(error) {
   return `${error.type}: ${error.message}${source}${error.stack ? `\n${error.stack}` : ""}`;
 }
 
+await fs.rm(DEST, { recursive: true, force: true });
+await fs.mkdir(DEST, { recursive: true });
 await walk(ROOT);
 const allRoutes = [...new Map(files.map(file => [routeFor(file), file]).filter(([route]) => route !== null)).keys()].sort();
 const requestedRoutes = (process.env.VISUAL_AUDIT_ROUTES || "")
   .split(",").map(route => route.trim()).filter(Boolean);
 const missingRoutes = requestedRoutes.filter(route => !allRoutes.includes(route));
+const generatedMatchRoutes = [
+  allRoutes.find(route => /^\\/match\\/[^/]+$/.test(route)),
+  allRoutes.find(route => /^\\/en\\/match\\/[^/]+$/.test(route))
+].filter(Boolean);
 if (missingRoutes.length) {
   throw new Error(`Requested visual-audit routes are missing from the build: ${missingRoutes.join(", ")}`);
 }
-const routes = requestedRoutes.length ? requestedRoutes : allRoutes;
+const routes = requestedRoutes.length ? [...new Set([...requestedRoutes, ...generatedMatchRoutes])] : allRoutes;
 console.log(requestedRoutes.length
-  ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes: ${routes.join(", ")}`
+  ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes (${requestedRoutes.length} requested + ${generatedMatchRoutes.length} generated match pages): ${routes.join(", ")}`
   : `VISUAL_AUDIT_SCOPE full site: ${allRoutes.length} routes`);
-await fs.rm(DEST, { recursive: true, force: true });
-await fs.mkdir(DEST, { recursive: true });
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined
