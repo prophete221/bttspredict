@@ -38,3 +38,23 @@ describe('Concept C global card system', () => {
     expect(planner).toContain("diffArgs.push('--include-rendered-pages')")
   })
 })
+
+describe('VIP visual consistency — Glacier Data', () => {
+  const vipCss = read('src/app/vip/vip.css')
+  it('aligns VIP accents and surfaces with the shared lavender/graphite tokens', () => {
+    const finalContract = vipCss.slice(vipCss.lastIndexOf('FINAL VIP VISUAL CONTRACT'))
+    expect(finalContract).toContain('--vipx-gold: var(--at-lav) !important')
+    expect(finalContract).toContain('--vipx-gold-hi: var(--at-lav-bright) !important')
+    expect(finalContract).toContain('background: linear-gradient(135deg,var(--at-lav-bright),var(--at-lav))')
+    expect(finalContract).toContain('var(--at-surface-1)')
+  })
+  it('styles the crypto checkout portal with shared tokens and keeps WhatsApp green', () => {
+    const finalContract = vipCss.slice(vipCss.lastIndexOf('FINAL VIP VISUAL CONTRACT'))
+    expect(finalContract).toContain('.vip-crypto-dialog')
+    expect(finalContract).toContain('.vip-crypto-channels button.selected')
+    expect(finalContract).toContain('var(--at-lav-soft)')
+    expect(finalContract).toContain('.vipx .vipx-btn--wa:hover')
+    expect(finalContract).toContain('background: var(--vipx-wa)')
+    expect(finalContract).toContain('var(--at-pending)')
+  })
+})
