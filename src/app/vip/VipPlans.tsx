@@ -232,10 +232,10 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__card--trial{border-color:color-mix(in srgb,var(--at-lav) 24%,transparent)}
         .vip-plans__card--gold{border-color:var(--at-lav-line);background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--at-lav) 14%,transparent),transparent 42%),linear-gradient(160deg,var(--at-surface-2),var(--at-surface-1) 78%)}
         .vip-plans__card--diamond{border-color:var(--at-lav-line);background:radial-gradient(ellipse at 90% 0%,rgba(151,126,215,.16),transparent 42%),linear-gradient(160deg,var(--at-surface-2),var(--at-surface-1) 78%)}
-        .vip-plans__card{background:linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))!important;border-radius:14px!important;box-shadow:var(--at-shadow-1)!important}
+        .vip-plans__card{background:var(--site-card-surface)!important;border-radius:var(--site-card-radius)!important;box-shadow:var(--site-card-shadow)!important}
         .vip-plans__card--trial{border-color:var(--at-line)!important}
         .vip-plans__card--gold,.vip-plans__card--diamond{border-color:var(--at-lav-line)!important}
-        .vip-plans__how,.vip-plans__disclaimer{background:linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))!important;border:1px solid var(--at-line)!important;border-radius:14px!important;box-shadow:var(--at-shadow-1)!important}
+        .vip-plans__how,.vip-plans__disclaimer{background:var(--site-card-surface)!important;border:1px solid var(--at-line)!important;border-radius:var(--site-card-radius)!important;box-shadow:var(--site-card-shadow)!important}
         .vip-plans__popular{position:absolute;top:0;inset-inline-end:0;padding:7px 13px;border-radius:0 0 0 12px;background:linear-gradient(110deg,var(--at-lav-bright),var(--at-lav));color:var(--at-bg);font-size:.58rem;font-weight:900;letter-spacing:.1em}
         .vip-plans__card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
         .vip-plans__tag{font-size:.62rem;font-weight:850;letter-spacing:.16em;color:var(--at-lav-bright)}
