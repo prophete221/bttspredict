@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C — maquette PredictionCardCompact (données fictives)</title>
+<style>/* ════════════════════════════════════════════════════════════════════════════
+   Concept C — "Minimaliste Data Terminal" · cartes de match compactes premium
+   Feuille de style scoped (préfixe .cc3-) · aucune dépendance externe.
+   Palette = design system du site (src/app/globals.css, bloc :root final
+   lignes 10773–10899, vérifié commit par commit — voir docs README) :
+     fond      #0a111a · carte #111c26/#101a25 · bordures rgba(219,230,234,.13/.24)
+     textes    #f1efe8 / #aeb7bb / #7f8d96
+     accent    cyan analytique #63c6d7 (clair #9adbe3)
+     VIP       lavande #8B8DD6 (l'or est réservé à l'espace VIP)
+     WIN       vert #4CC38A (réservé aux résultats gagnés)
+     LIVE      ambre #FFB86B · LOST #F87171
+     CTA       ivoire #f1efe8 sur texte #101820 (identique aux CTA du site)
+   Les variables du site sont utilisées avec fallback dont la valeur littérale
+   est identique à celle réellement résolue par globals.css — la carte suit
+   donc automatiquement toute évolution des tokens, sans régression possible.
+   RTL : propriétés logiques (inline-start/end) → l'arabe s'inverse sans
+   surcharge [dir=rtl] (miroir du dégradé des barres uniquement).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.cc3-scope,
+.cc3-card{
+  /* Tokens portés par la carte elle-même : le composant est autonome
+     (aucune classe wrapper exigée). .cc3-scope reste disponible pour un
+     conteneur global (compat). */
+  --cc3-bg:var(--color-bg-main,#0a111a);
+  --cc3-card:var(--color-card,#111c26);
+  --cc3-card2:var(--color-bg-secondary,#101a25);
+  --cc3-line:var(--color-border,rgba(219,230,234,.13));
+  --cc3-line-soft:rgba(219,230,234,.09);
+  --cc3-line-strong:var(--color-border-strong,rgba(219,230,234,.24));
+  --cc3-txt:var(--color-text-primary,#f1efe8);
+  --cc3-txt2:var(--color-text-secondary,#aeb7bb);
+  --cc3-txt3:var(--color-text-tertiary,#7f8d96);
+  --cc3-accent:var(--color-market-btts,#63c6d7);
+  --cc3-accent-hi:var(--color-market-over,#9adbe3);
+  --cc3-accent-lo:#3fa5b8;
+  --cc3-vip:var(--color-vip-accent,#8B8DD6);
+  --cc3-ok:#4CC38A;               /* WIN — vert réservé (règle site) */
+  --cc3-live:#FFB86B;             /* LIVE — ambre (hp-mc-when.is-live) */
+  --cc3-warn:#F87171;             /* LOST */
+  --cc3-cta:var(--color-action-primary,#f1efe8);
+  --cc3-cta-txt:var(--color-action-primary-text,#101820);
+  color:var(--cc3-txt);
+}
+
+/* ── Carte ── */
+.cc3-card{
+  background:linear-gradient(180deg,var(--cc3-card),var(--cc3-card2));
+  border:1px solid var(--cc3-line); border-radius:14px;
+  margin-bottom:12px; overflow:hidden; position:relative;
+  transition:border-color .2s ease, box-shadow .3s ease;
+}
+.cc3-card:hover{border-color:var(--cc3-line-strong)}
+.cc3-card--vip{border-color:rgba(139,141,214,.42); box-shadow:0 0 0 1px rgba(139,141,214,.12), 0 8px 30px rgba(0,0,0,.35)}
+.cc3-card--hot{border-color:rgba(99,198,215,.38); box-shadow:0 0 0 1px rgba(99,198,215,.10), 0 8px 30px rgba(0,0,0,.35)}
+
+/* ── Bandeau supérieur : ligue · horodatage · chips · badges ── */
+.cc3-top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--cc3-line-soft);font-size:12px;color:var(--cc3-txt2);font-weight:500;flex-wrap:wrap;row-gap:4px}
+.cc3-league{color:var(--cc3-accent);font-weight:600}
+.cc3-sep{color:var(--cc3-txt3)}
+.cc3-grow{flex:1}
+.cc3-chips{display:flex;gap:6px;flex-wrap:wrap}
+.cc3-chips i{font-style:normal;font-size:10.5px;font-weight:500;color:#8b9aa6;background:rgba(219,230,234,.05);border:1px solid rgba(219,230,234,.09);border-radius:6px;padding:2.5px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cc3-badge{font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3.5px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.cc3-badge--soon{background:rgba(219,230,234,.06);color:#aeb7bb;border:1px solid rgba(219,230,234,.16)}
+.cc3-badge--live{background:rgba(255,184,107,.12);color:var(--cc3-live);border:1px solid rgba(255,184,107,.35)}
+.cc3-badge--done{background:rgba(219,230,234,.05);color:#96a1a8;border:1px solid rgba(219,230,234,.12)}
+.cc3-badge--vip{background:rgba(139,141,214,.13);color:var(--cc3-vip);border:1px solid rgba(139,141,214,.42)}
+.cc3-badge--fire{background:rgba(255,184,107,.13);color:var(--cc3-live);border:1px solid rgba(255,184,107,.42)}
+.cc3-mnum{font-variant-numeric:tabular-nums;color:var(--cc3-txt3);font-size:11px;font-weight:600;letter-spacing:.5px}
+
+/* ── Corps : 3 colonnes ── */
+.cc3-main{display:grid;grid-template-columns:340px 1fr 296px;align-items:center;padding:13px 16px;gap:0;min-height:86px}
+
+/* Équipes */
+.cc3-teams{display:flex;align-items:center;gap:10px;padding-inline-end:16px}
+.cc3-team{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.cc3-team--away{justify-content:flex-end}
+.cc3-tname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc3-logo{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--cc3-la,var(--cc3-accent)),var(--cc3-lb,var(--cc3-accent-lo)));letter-spacing:.4px;flex:none;box-shadow:inset 0 0 0 1px rgba(219,230,234,.14)}
+.cc3-logo--lt{color:#1F2937}
+.cc3-score{font-size:16px;font-weight:800;color:var(--cc3-accent);font-variant-numeric:tabular-nums;min-width:16px;text-align:center}
+.cc3-vs{font-size:9.5px;font-weight:700;color:var(--cc3-txt3);letter-spacing:1px;flex:none}
+
+/* Marchés */
+.cc3-markets{border-inline-start:1px solid var(--cc3-line-soft);padding:2px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cc3-mkt{display:grid;grid-template-columns:96px 62px 1fr 44px 74px;align-items:center;gap:10px}
+.cc3-mname{font-size:12px;font-weight:600;color:var(--cc3-txt2);white-space:nowrap}
+.cc3-side{font-size:11.5px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;text-align:end}
+.cc3-side--on{color:var(--cc3-txt);font-weight:700}
+.cc3-bar{height:4px;border-radius:2px;background:rgba(219,230,234,.12);overflow:hidden}
+.cc3-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cc3-accent),var(--cc3-accent-hi));border-radius:2px}
+.cc3-pct{font-size:12.5px;font-weight:800;color:var(--cc3-accent);font-variant-numeric:tabular-nums;text-align:end}
+.cc3-empty{font-size:12px;font-weight:500;color:var(--cc3-txt3);padding:4px 0}
+
+/* Colonne actions */
+.cc3-act{border-inline-start:1px solid var(--cc3-line-soft);padding-inline-start:16px;display:flex;flex-direction:column;gap:7px}
+.cc3-oddsline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--cc3-txt3);font-weight:500}
+.cc3-oddsline b{color:var(--cc3-txt2);font-weight:600}
+.cc3-otiles{display:flex;gap:8px}
+.cc3-otile{flex:1;background:rgba(219,230,234,.045);border:1px solid var(--cc3-line);border-radius:9px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.cc3-otile .cc3-olabel{font-size:10px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc3-otile b{font-size:13px;font-weight:800;color:var(--cc3-txt);font-variant-numeric:tabular-nums}
+.cc3-otile--hot{background:rgba(99,198,215,.09);border-color:rgba(99,198,215,.32)}
+.cc3-otile--hot b{color:var(--cc3-accent)}
+.cc3-arow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* Boutons — CTA ivoire du site pour l'action primaire */
+.cc3-btn{border:0;border-radius:8px;font-family:inherit;font-size:11.5px;font-weight:700;padding:6.5px 12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;text-decoration:none;transition:background-color .15s ease, border-color .15s ease, filter .15s ease}
+.cc3-btn--ghost{background:rgba(219,230,234,.06);color:#c9d2d7;border:1px solid rgba(219,230,234,.14)}
+.cc3-btn--ghost:hover{background:rgba(99,198,215,.08);border-color:rgba(99,198,215,.3);color:var(--cc3-txt)}
+.cc3-btn--solid{background:var(--cc3-cta);color:var(--cc3-cta-txt)}
+.cc3-btn--solid:hover{filter:brightness(1.05)}
+.cc3-btn--vip{background:var(--cc3-vip);color:var(--cc3-bg)}
+.cc3-btn--vip:hover{filter:brightness(1.08)}
+
+/* Action sans URL configurée : explicitement indisponible (aria-disabled +
+   title côté composant) — pas décorative, pas de faux affordance.
+   (Une action reliée à un handler client via PredictionCardCompactInteractive
+   reçoit liveActions et rend un bouton actif — jamais cet état.) */
+.cc3-btn--na,
+.cc3-btn--na:hover{cursor:not-allowed;opacity:.55;filter:none;background:rgba(219,230,234,.05);color:var(--cc3-txt2);border:1px dashed rgba(219,230,234,.18)}
+
+/* Cover VIP (cotes verrouillées) */
+.cc3-otiles--viplock{position:relative;min-height:40px}
+.cc3-vipcover{position:absolute;inset:-2px;border-radius:10px;background:rgba(10,17,26,.6);backdrop-filter:blur(7px);border:1px solid rgba(139,141,214,.38);display:flex;align-items:center;justify-content:space-between;padding:4px 12px;gap:10px;flex-wrap:wrap}
+.cc3-vipcover span{font-size:12px;font-weight:700;color:var(--cc3-vip)}
+
+/* Résultats (carte terminée) */
+.cc3-result{display:flex;flex-direction:column;gap:8px}
+.cc3-rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;color:var(--cc3-txt2)}
+.cc3-res{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.cc3-res--ok{color:var(--cc3-ok);background:rgba(76,195,138,.12);border:1px solid rgba(76,195,138,.34)}
+.cc3-res--no{color:var(--cc3-warn);background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3)}
+.cc3-verdict{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;font-weight:700;color:var(--cc3-ok)}
+.cc3-verdict small{display:block;font-size:10.5px;font-weight:500;color:var(--cc3-txt3);line-height:1.4}
+
+/* Chips stats (variante top pick) */
+.cc3-statrow{display:flex;gap:6px;flex-wrap:wrap}
+.cc3-statrow i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--cc3-txt2);background:rgba(219,230,234,.05);border:1px solid var(--cc3-line);border-radius:6px;padding:3px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Comparateur multi-sources */
+.cc3-srcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cc3-src{background:rgba(219,230,234,.045);border:1px solid var(--cc3-line);border-radius:9px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.cc3-src b{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--cc3-txt)}
+.cc3-src .cc3-slabel{font-size:10px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc3-src--best{background:rgba(99,198,215,.09);border-color:rgba(99,198,215,.35)}
+.cc3-src--best b{color:var(--cc3-accent)}
+.cc3-src-note{font-size:10.5px;font-weight:500;color:var(--cc3-txt3)}
+
+/* ── Responsive : empilement mobile (format validé 390 px) ──
+   Le côté adverse (dernier .cc3-side) est masqué : pas de colonne 0px
+   fantôme → aucun débordement interne. */
+@media (max-width:1023px){
+  .cc3-main{grid-template-columns:1fr;gap:10px;min-height:0;padding:12px}
+  .cc3-teams{padding-inline-end:0;justify-content:center;gap:14px}
+  .cc3-markets{border-inline-start:0;border-top:1px solid var(--cc3-line-soft);padding:10px 2px 2px}
+  .cc3-mkt{grid-template-columns:104px 56px 1fr 42px}
+  .cc3-mkt .cc3-side:last-child{display:none}
+  .cc3-act{border-inline-start:0;border-top:1px solid var(--cc3-line-soft);padding-inline-start:0;padding-top:10px}
+  .cc3-tname{font-size:12.5px}
+  .cc3-score{font-size:18px}
+  .cc3-act .cc3-btn{flex:1;justify-content:center}
+  .cc3-vipcover span{font-size:11.5px}
+}
+
+/* ── Responsive : mobiles étroits (390 px et moins) ── */
+@media (max-width:380px){
+  .cc3-top{gap:8px}
+  .cc3-mkt{grid-template-columns:92px 54px 1fr 40px;gap:8px}
+  .cc3-tname{font-size:12px}
+  .cc3-btn{font-size:11px;padding:6px 10px}
+  .cc3-rrow{flex-wrap:wrap}
+  .cc3-vipcover{padding:4px 8px}
+}
+
+/* ── Responsive : très étroit (320 px) ── */
+@media (max-width:340px){
+  .cc3-main{padding:10px}
+  .cc3-mkt{grid-template-columns:84px 50px 1fr 38px;gap:6px}
+  .cc3-mname,.cc3-side{font-size:11px}
+  .cc3-teams{gap:8px}
+  .cc3-logo{width:26px;height:26px;font-size:8.5px}
+}
+
+/* ── RTL (arabe) : les propriétés logiques (inline-start/end, flex-end,
+   grid direction) s'inversent automatiquement avec dir="rtl". Seul le
+   dégradé de remplissage des barres est mis en miroir. ── */
+[dir="rtl"] .cc3-bar i{background:linear-gradient(270deg,var(--cc3-accent),var(--cc3-accent-hi))}
+
+/* ── Accessibilité ── */
+.cc3-card :focus-visible{outline:2px solid var(--cc3-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .cc3-card,.cc3-btn{transition:none}
+}
+
+html,body{margin:0;padding:0;background:#0a111a;color:#f1efe8;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",Arial,sans-serif}
+.demo-wrap{max-width:1240px;margin:0 auto;padding:28px 20px 48px}
+.demo-banner{display:flex;align-items:center;gap:10px;background:rgba(255,184,107,.1);border:1px dashed rgba(255,184,107,.5);color:#ffb86b;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;margin-bottom:22px}
+.demo-h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 12px;color:#f1efe8}
+.demo-note{font-size:12px;color:#aeb7bb;margin:0 0 16px}
+.demo-section-rtl{border-top:1px solid rgba(219,230,234,.13);margin-top:40px;padding-top:8px}
+</style>
+</head>
+<body><div class="demo-wrap"><div class="demo-banner">⚠️ PROTOTYPE DESIGN — toutes les données affichées (équipes, probabilités, cotes) sont FICTIVES.</div><section><h1 class="demo-h1">Concept C — PredictionCardCompact · variantes (FR)</h1><p class="demo-note">1 · standard à venir — 2 · VIP verrouillé — 3 · LIVE — 4 · terminé — 5 · top pick + comparateur — 6 · VIP débloqué — 7 · actions sans URL (indisponibles).</p><article class="cc3-card" data-match-id="014" data-status="upcoming" aria-label="Arsenal vs Chelsea · Premier League"><div class="cc3-top"><span class="cc3-league">🏆 Premier League</span><span class="cc3-sep">·</span><span>⏰ Sam 14.12 · 18:30</span><span class="cc3-grow"></span><span class="cc3-chips"><i>+1.5 buts</i><i>Corners 9.5</i><i>Cartons 4.5</i><i>Score exact</i></span><span class="cc3-badge cc3-badge--soon">À venir</span><span class="cc3-mnum">#014</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#E0313A;--cc3-lb:#8C1F27" aria-label="Arsenal" role="img">ARS</span><span class="cc3-tname">Arsenal</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">Chelsea</span><span class="cc3-logo" style="--cc3-la:#2563EB;--cc3-lb:#1E40AF" aria-label="Chelsea" role="img">CHE</span></div></div><div class="cc3-markets"><div class="cc3-mkt"><span class="cc3-mname">🎯 BTTS</span><span class="cc3-side cc3-side--on">✅ Oui</span><div class="cc3-bar" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 BTTS 68%"><i style="width:68%"></i></div><span class="cc3-pct">68%</span><span class="cc3-side">Non 32%</span></div><div class="cc3-mkt"><span class="cc3-mname">🎯 Over 2.5</span><span class="cc3-side cc3-side--on">✅ Oui</span><div class="cc3-bar" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 Over 2.5 71%"><i style="width:71%"></i></div><span class="cc3-pct">71%</span><span class="cc3-side">Non 29%</span></div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 Cotes · Pinnacle</b><span>MAJ 18:02</span></div><div class="cc3-otiles"><div class="cc3-otile"><span class="cc3-olabel">BTTS Oui</span><b>1.85</b></div><div class="cc3-otile cc3-otile--hot"><span class="cc3-olabel">Over 2.5 Oui</span><b>2.10</b></div></div><div class="cc3-arow"><a class="cc3-btn cc3-btn--ghost" href="/match/demo-arsenal-chelsea#analyse" data-cc3-action="analyse">🧠 Analyse</a><a class="cc3-btn cc3-btn--solid" href="/match/demo-arsenal-chelsea" data-cc3-action="match">📋 Fiche du match</a></div></div></div></article><article class="cc3-card cc3-card--vip" data-match-id="015" data-status="upcoming" aria-label="Barcelone vs Séville · Liga"><div class="cc3-top"><span class="cc3-league">🏆 Liga</span><span class="cc3-sep">·</span><span>⏰ Sam 14.12 · 21:00</span><span class="cc3-grow"></span><span class="cc3-chips"><i>2e leg Cubo</i><i>Sans faute</i></span><span class="cc3-badge cc3-badge--vip">💎 VIP 🔒</span><span class="cc3-badge cc3-badge--soon">À venir</span><span class="cc3-mnum">#015</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#A50044;--cc3-lb:#004D98" aria-label="Barcelone" role="img">BAR</span><span class="cc3-tname">Barcelone</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">Séville</span><span class="cc3-logo" style="--cc3-la:#D81920;--cc3-lb:#7A1015" aria-label="Séville" role="img">SEV</span></div></div><div class="cc3-markets"><div class="cc3-mkt"><span class="cc3-mname">🎯 BTTS</span><span class="cc3-side cc3-side--on">✅ Oui</span><div class="cc3-bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 BTTS 62%"><i style="width:62%"></i></div><span class="cc3-pct">62%</span><span class="cc3-side">Non 38%</span></div><div class="cc3-mkt"><span class="cc3-mname">🎯 Over 2.5</span><span class="cc3-side cc3-side--on">✅ Oui</span><div class="cc3-bar" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 Over 2.5 66%"><i style="width:66%"></i></div><span class="cc3-pct">66%</span><span class="cc3-side">Non 34%</span></div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 Cotes · Bet365</b><span>MAJ 17:45</span></div><div class="cc3-otiles cc3-otiles--viplock"><div class="cc3-otile"><span class="cc3-olabel">BTTS Oui</span><b>1.90</b></div><div class="cc3-otile"><span class="cc3-olabel">Over 2.5 Oui</span><b>1.75</b></div><div class="cc3-vipcover"><span>💎 Cotes réservées VIP 🔒</span><a class="cc3-btn cc3-btn--vip" href="/vip" data-cc3-action="unlock">Débloquer</a></div></div><div class="cc3-arow"><button type="button" class="cc3-btn cc3-btn--ghost cc3-btn--na" data-cc3-action="analyse" aria-disabled="true" title="Action indisponible — lien non configuré">🧠 Analyse</button><button type="button" class="cc3-btn cc3-btn--solid cc3-btn--na" data-cc3-action="match" aria-disabled="true" title="Action indisponible — lien non configuré">📋 Fiche du match</button></div></div></div></article><article class="cc3-card" data-match-id="016" data-status="live" aria-label="Bayern vs Dortmund · Bundesliga"><div class="cc3-top"><span class="cc3-league">🏆 Bundesliga</span><span class="cc3-sep">·</span><span>⏰ Sam 14.12 · 15:30</span><span class="cc3-grow"></span><span class="cc3-chips"><i>Der Klassiker</i><i>3 buts</i></span><span class="cc3-badge cc3-badge--live">⚡ LIVE · 67&#x27;</span><span class="cc3-mnum">#016</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#DC052D;--cc3-lb:#A30F22" aria-label="Bayern" role="img">FCB</span><span class="cc3-score">2</span><span class="cc3-tname">Bayern</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">Dortmund</span><span class="cc3-score">1</span><span class="cc3-logo cc3-logo--lt" style="--cc3-la:#FDE100;--cc3-lb:#C9B800" aria-label="Dortmund" role="img">BVB</span></div></div><div class="cc3-markets"><div class="cc3-mkt"><span class="cc3-mname">🎯 BTTS</span><span class="cc3-side cc3-side--on">✅ Oui</span><div class="cc3-bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 BTTS 78%"><i style="width:78%"></i></div><span class="cc3-pct">78%</span><span class="cc3-side">Non 22%</span></div><div class="cc3-mkt"><span class="cc3-mname">🎯 Over 3.5</span><span class="cc3-side cc3-side--on">✅ Oui</span><div class="cc3-bar" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 Over 3.5 74%"><i style="width:74%"></i></div><span class="cc3-pct">74%</span><span class="cc3-side">Non 26%</span></div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 Cotes · Live</b><span>MAJ 67&#x27;</span></div><div class="cc3-otiles"><div class="cc3-otile"><span class="cc3-olabel">BTTS Oui</span><b>1.45</b></div><div class="cc3-otile cc3-otile--hot"><span class="cc3-olabel">Over 3.5 Oui</span><b>1.62</b></div></div><div class="cc3-arow"><button type="button" class="cc3-btn cc3-btn--ghost cc3-btn--na" data-cc3-action="analyse" aria-disabled="true" title="Action indisponible — lien non configuré">🧠 Analyse</button><button type="button" class="cc3-btn cc3-btn--solid cc3-btn--na" data-cc3-action="match" aria-disabled="true" title="Action indisponible — lien non configuré">📋 Fiche du match</button></div></div></div></article><article class="cc3-card" data-match-id="017" data-status="finished" aria-label="Marseille vs Lyon · Ligue 1"><div class="cc3-top"><span class="cc3-league">🏆 Ligue 1</span><span class="cc3-sep">·</span><span>⏰ Dim 15.12 · 20:45</span><span class="cc3-grow"></span><span class="cc3-badge cc3-badge--done">🏁 Terminé</span><span class="cc3-mnum">#017</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#2FAEE0;--cc3-lb:#1D7FA8" aria-label="Marseille" role="img">OM</span><span class="cc3-score">2</span><span class="cc3-tname">Marseille</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">Lyon</span><span class="cc3-score">1</span><span class="cc3-logo" style="--cc3-la:#1B1F45;--cc3-lb:#DA001A" aria-label="Lyon" role="img">OL</span></div></div><div class="cc3-markets"><div class="cc3-result"><div class="cc3-rrow">🎯 BTTS<span class="cc3-res cc3-res--ok">✅ Oui · 2 équipes ont marqué</span></div><div class="cc3-rrow">🎯 Over 2.5<span class="cc3-res cc3-res--ok">✅ Oui · 3 buts</span></div><div class="cc3-rrow">🎯 1X2 Marseille<span class="cc3-res cc3-res--no">❌ Non · match nul prévu</span></div></div></div><div class="cc3-act"><div class="cc3-verdict">✅ 2 gagnés sur 3<small>Bilan du modèle sur ce match (données fictives)</small></div><div class="cc3-arow"><button type="button" class="cc3-btn cc3-btn--ghost cc3-btn--na" data-cc3-action="analyse" aria-disabled="true" title="Action indisponible — lien non configuré">🧠 Analyse</button><button type="button" class="cc3-btn cc3-btn--solid cc3-btn--na" data-cc3-action="match" aria-disabled="true" title="Action indisponible — lien non configuré">📋 Fiche du match</button></div></div></div></article><article class="cc3-card cc3-card--hot" data-match-id="018" data-status="upcoming" aria-label="Inter vs Milan · Serie A"><div class="cc3-top"><span class="cc3-league">🏆 Serie A</span><span class="cc3-sep">·</span><span>⏰ Dim 15.12 · 17:00</span><span class="cc3-grow"></span><span class="cc3-statrow"><i>xG 2.1 · 1.4</i><i>Poss. 58%</i></span><span class="cc3-badge cc3-badge--fire">🔥 Top pick</span><span class="cc3-badge cc3-badge--soon">À venir</span><span class="cc3-mnum">#018</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#0B1560;--cc3-lb:#060D33" aria-label="Inter" role="img">INT</span><span class="cc3-tname">Inter</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">Milan</span><span class="cc3-logo" style="--cc3-la:#FB090B;--cc3-lb:#B00505" aria-label="Milan" role="img">MIL</span></div></div><div class="cc3-markets"><div class="cc3-srcgrid"><div class="cc3-src cc3-src--best"><span class="cc3-slabel">Pinnacle ⭐</span><b>1.92</b></div><div class="cc3-src"><span class="cc3-slabel">Bet365</span><b>1.88</b></div><div class="cc3-src"><span class="cc3-slabel">1xBet</span><b>1.86</b></div></div><div class="cc3-src-note">Comparées il y a 12 min · marges incluses</div><div class="cc3-mkt"><span class="cc3-mname">🎯 BTTS</span><span class="cc3-side cc3-side--on">✖️ Non</span><div class="cc3-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 BTTS 55%"><i style="width:55%"></i></div><span class="cc3-pct">55%</span><span class="cc3-side">Non 45%</span></div><div class="cc3-mkt"><span class="cc3-mname">🎯 Over 2.5</span><span class="cc3-side cc3-side--on">✅ Oui</span><div class="cc3-bar" role="progressbar" aria-valuenow="61" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 Over 2.5 61%"><i style="width:61%"></i></div><span class="cc3-pct">61%</span><span class="cc3-side">Non 39%</span></div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 Cotes · Pinnacle</b><span>MAJ 16:20</span></div><div class="cc3-oddsline"><b>Meilleure cote ⭐</b></div><div class="cc3-otiles"><div class="cc3-otile"><span class="cc3-olabel">BTTS Non</span><b>1.92</b></div></div><div class="cc3-oddsline"><span>📈 Confiance modèle</span><b>84%</b></div><div class="cc3-arow"><a class="cc3-btn cc3-btn--ghost" href="/match/demo-inter-milan#analyse" data-cc3-action="analyse">🧠 Analyse</a><a class="cc3-btn cc3-btn--solid" href="/match/demo-inter-milan" data-cc3-action="match">📋 Fiche du match</a></div></div></div></article><article class="cc3-card cc3-card--vip" data-match-id="019" data-status="upcoming" aria-label="Liverpool vs Everton · Premier League"><div class="cc3-top"><span class="cc3-league">🏆 Premier League</span><span class="cc3-sep">·</span><span>⏰ Dim 15.12 · 14:00</span><span class="cc3-grow"></span><span class="cc3-chips"><i>Derby</i><i>Forme 4/5</i></span><span class="cc3-badge cc3-badge--vip">💎 VIP · Débloqué</span><span class="cc3-badge cc3-badge--soon">À venir</span><span class="cc3-mnum">#019</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#C8102E;--cc3-lb:#8A0B20" aria-label="Liverpool" role="img">LFC</span><span class="cc3-tname">Liverpool</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">Everton</span><span class="cc3-logo" style="--cc3-la:#003399;--cc3-lb:#00215E" aria-label="Everton" role="img">EVE</span></div></div><div class="cc3-markets"><div class="cc3-empty">Marchés en préparation — aucune donnée disponible</div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 Cotes · VIP</b><span>MAJ 15:58</span></div><div class="cc3-otiles"><div class="cc3-otile"><span class="cc3-olabel">BTTS Oui</span><b>1.70</b></div><div class="cc3-otile cc3-otile--hot"><span class="cc3-olabel">Over 2.5 Oui</span><b>1.66</b></div></div><div class="cc3-arow"><a class="cc3-btn cc3-btn--vip" href="/match/demo-liverpool-everton#analyse-vip" data-cc3-action="analyse">🧠 Analyse VIP détaillée</a><a class="cc3-btn cc3-btn--solid" href="/match/demo-liverpool-everton" data-cc3-action="match">📋 Fiche du match</a></div></div></div></article><article class="cc3-card" data-match-id="020" data-status="upcoming" aria-label="Ajax vs PSV · Eredivisie"><div class="cc3-top"><span class="cc3-league">🏆 Eredivisie</span><span class="cc3-sep">·</span><span>⏰ Dim 15.12 · 12:15</span><span class="cc3-grow"></span><span class="cc3-badge cc3-badge--soon">À venir</span><span class="cc3-mnum">#020</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-tname">Ajax</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">PSV</span></div></div><div class="cc3-markets"><div class="cc3-empty">Marchés en préparation — aucune donnée disponible</div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 Cotes</b></div><div class="cc3-arow"><button type="button" class="cc3-btn cc3-btn--ghost cc3-btn--na" data-cc3-action="analyse" aria-disabled="true" title="Action indisponible — lien non configuré">🧠 Analyse</button><button type="button" class="cc3-btn cc3-btn--solid cc3-btn--na" data-cc3-action="match" aria-disabled="true" title="Action indisponible — lien non configuré">📋 Fiche du match</button></div></div></div></article></section><section class="demo-section-rtl" dir="rtl" lang="ar"><h1 class="demo-h1">المفهوم C — عرض RTL بالعربية (données fictives)</h1><p class="demo-note">نفس البطاقات مع dir=&quot;rtl&quot; — الخصائص المنطقية تعكس الحدود والمحاذاة تلقائيًا.</p><article class="cc3-card" data-match-id="014" data-status="upcoming" aria-label="أرسنال vs تشيلسي · الدوري الإنجليزي"><div class="cc3-top"><span class="cc3-league">🏆 الدوري الإنجليزي</span><span class="cc3-sep">·</span><span>⏰ السبت 14.12 · 18:30</span><span class="cc3-grow"></span><span class="cc3-chips"><i>+1.5 أهداف</i><i>ركنيات 9.5</i></span><span class="cc3-badge cc3-badge--soon">قادمة</span><span class="cc3-mnum">#014</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#E0313A;--cc3-lb:#8C1F27" aria-label="أرسنال" role="img">ARS</span><span class="cc3-tname">أرسنال</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">تشيلسي</span><span class="cc3-logo" style="--cc3-la:#2563EB;--cc3-lb:#1E40AF" aria-label="تشيلسي" role="img">CHE</span></div></div><div class="cc3-markets"><div class="cc3-mkt"><span class="cc3-mname">🎯 BTTS</span><span class="cc3-side cc3-side--on">✅ نعم</span><div class="cc3-bar" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 BTTS 68%"><i style="width:68%"></i></div><span class="cc3-pct">68%</span><span class="cc3-side">لا 32%</span></div><div class="cc3-mkt"><span class="cc3-mname">🎯 Over 2.5</span><span class="cc3-side cc3-side--on">✅ نعم</span><div class="cc3-bar" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 Over 2.5 71%"><i style="width:71%"></i></div><span class="cc3-pct">71%</span><span class="cc3-side">لا 29%</span></div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 النسب · Pinnacle</b><span>تحديث 18:02</span></div><div class="cc3-otiles"><div class="cc3-otile"><span class="cc3-olabel">BTTS نعم</span><b>1.85</b></div><div class="cc3-otile cc3-otile--hot"><span class="cc3-olabel">Over 2.5 نعم</span><b>2.10</b></div></div><div class="cc3-arow"><a class="cc3-btn cc3-btn--ghost" href="/match/demo-arsenal-chelsea#analyse" data-cc3-action="analyse">🧠 التحليل</a><a class="cc3-btn cc3-btn--solid" href="/match/demo-arsenal-chelsea" data-cc3-action="match">📋 بطاقة المباراة</a></div></div></div></article><article class="cc3-card cc3-card--vip" data-match-id="015" data-status="upcoming" aria-label="برشلونة vs إشبيلية · الدوري الإسباني"><div class="cc3-top"><span class="cc3-league">🏆 الدوري الإسباني</span><span class="cc3-sep">·</span><span>⏰ السبت 14.12 · 21:00</span><span class="cc3-grow"></span><span class="cc3-chips"><i>دوري الأبطال</i></span><span class="cc3-badge cc3-badge--vip">💎 VIP 🔒</span><span class="cc3-badge cc3-badge--soon">قادمة</span><span class="cc3-mnum">#015</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#A50044;--cc3-lb:#004D98" aria-label="برشلونة" role="img">BAR</span><span class="cc3-tname">برشلونة</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">إشبيلية</span><span class="cc3-logo" style="--cc3-la:#D81920;--cc3-lb:#7A1015" aria-label="إشبيلية" role="img">SEV</span></div></div><div class="cc3-markets"><div class="cc3-mkt"><span class="cc3-mname">🎯 BTTS</span><span class="cc3-side cc3-side--on">✅ نعم</span><div class="cc3-bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="🎯 BTTS 62%"><i style="width:62%"></i></div><span class="cc3-pct">62%</span><span class="cc3-side">لا 38%</span></div></div><div class="cc3-act"><div class="cc3-oddsline"><b>💰 النسب · Bet365</b><span>تحديث 17:45</span></div><div class="cc3-otiles cc3-otiles--viplock"><div class="cc3-otile"><span class="cc3-olabel">BTTS نعم</span><b>1.90</b></div><div class="cc3-otile"><span class="cc3-olabel">Over 2.5 نعم</span><b>1.75</b></div><div class="cc3-vipcover"><span>💎 نسب محفوظة لأعضاء VIP 🔒</span><a class="cc3-btn cc3-btn--vip" href="/vip" data-cc3-action="unlock">فتح</a></div></div><div class="cc3-arow"><button type="button" class="cc3-btn cc3-btn--ghost cc3-btn--na" data-cc3-action="analyse" aria-disabled="true" title="الإجراء غير متوفر — لم يتم تكوين الرابط">🧠 التحليل</button><button type="button" class="cc3-btn cc3-btn--solid cc3-btn--na" data-cc3-action="match" aria-disabled="true" title="الإجراء غير متوفر — لم يتم تكوين الرابط">📋 بطاقة المباراة</button></div></div></div></article><article class="cc3-card" data-match-id="017" data-status="finished" aria-label="مارسيليا vs ليون · الدوري الفرنسي"><div class="cc3-top"><span class="cc3-league">🏆 الدوري الفرنسي</span><span class="cc3-sep">·</span><span>⏰ الأحد 15.12 · 20:45</span><span class="cc3-grow"></span><span class="cc3-badge cc3-badge--done">🏁 انتهت</span><span class="cc3-mnum">#017</span></div><div class="cc3-main"><div class="cc3-teams"><div class="cc3-team"><span class="cc3-logo" style="--cc3-la:#2FAEE0;--cc3-lb:#1D7FA8" aria-label="مارسيليا" role="img">OM</span><span class="cc3-score">2</span><span class="cc3-tname">مارسيليا</span></div><span class="cc3-vs">VS</span><div class="cc3-team cc3-team--away"><span class="cc3-tname">ليون</span><span class="cc3-score">1</span><span class="cc3-logo" style="--cc3-la:#1B1F45;--cc3-lb:#DA001A" aria-label="ليون" role="img">OL</span></div></div><div class="cc3-markets"><div class="cc3-result"><div class="cc3-rrow">🎯 BTTS<span class="cc3-res cc3-res--ok">✅ نعم · سجلت كل الفريقين</span></div><div class="cc3-rrow">🎯 Over 2.5<span class="cc3-res cc3-res--ok">✅ نعم · 3 أهداف</span></div></div></div><div class="cc3-act"><div class="cc3-verdict">✅ 2 من 3 ربحت<small>حصيلة النموذج (بيانات وهمية)</small></div><div class="cc3-arow"><button type="button" class="cc3-btn cc3-btn--ghost cc3-btn--na" data-cc3-action="analyse" aria-disabled="true" title="الإجراء غير متوفر — لم يتم تكوين الرابط">🧠 التحليل</button><button type="button" class="cc3-btn cc3-btn--solid cc3-btn--na" data-cc3-action="match" aria-disabled="true" title="الإجراء غير متوفر — لم يتم تكوين الرابط">📋 بطاقة المباراة</button></div></div></div></article></section></div></body>
+</html>

@@ -1,0 +1,77 @@
+name: Concept C previews (CI render)
+
+# Régénère les captures JPEG du dossier previews/ À PARTIR DU CODE DE LA
+# BRANCHE (composant réel + concept-c.css), pour garantir que les captures
+# publiées sur GitHub correspondent toujours exactement au code pushé.
+# Aucun déploiement : le workflow ne fait que rendre le composant isolé,
+# prendre les captures et les commiter sur cette branche uniquement.
+# ⚠️ Les données de démonstration sont 100 % fictives (voir ci/render.tsx).
+
+on:
+  push:
+    branches:
+      - design/concept-c-cards-2026-12-13
+    paths:
+      - ".github/workflows/concept-c-previews.yml"
+      - "docs/design-proposals/concept-c/ci/**"
+      - "src/components/design/ConceptC/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: concept-c-previews
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Polices (arabe + emoji)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji
+          fc-cache -f
+
+      - name: Dépendances
+        run: |
+          npm ci --no-audit --no-fund
+          npx --no-install esbuild --version 2>/dev/null || npm i --no-save --legacy-peer-deps esbuild
+
+      - name: Rendu HTML du composant réel
+        run: |
+          node_modules/.bin/esbuild docs/design-proposals/concept-c/ci/render.tsx \
+            --bundle --platform=node --format=cjs \
+            --external:react --external:react-dom \
+            --outfile=docs/design-proposals/concept-c/ci/.out/render.cjs
+          node docs/design-proposals/concept-c/ci/.out/render.cjs
+
+      - name: Captures + contrôles (overflow 320/390/768/1440, RTL, console)
+        run: |
+          npm i --no-save --legacy-peer-deps playwright
+          node docs/design-proposals/concept-c/ci/shoot.mjs
+
+      - name: Commit des captures sur cette branche
+        run: |
+          git config user.name "Concept C CI Bot"
+          git config user.email "88623801+prophete221@users.noreply.github.com"
+          git add docs/design-proposals/concept-c/previews/
+          git rm --quiet docs/design-proposals/concept-c/previews/.bin-test.txt 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Captures inchangées — rien à commiter."
+          else
+            git commit -m "docs(design): Concept C — captures régénérées en CI depuis le code de la branche"
+            git push origin HEAD:design/concept-c-cards-2026-12-13
+          fi
