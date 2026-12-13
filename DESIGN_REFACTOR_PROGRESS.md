@@ -2111,3 +2111,17 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun texte, traduction, donnée, cote, probabilité, source, lien, règle métier, règle VIP, URL, métadonnée ou page SEO protégée modifié.
 - Test de garde ajouté dans `tests/prediction-card-localization.test.tsx` pour verrouiller la géométrie compacte, les hauteurs automatiques et le breakpoint étroit.
 - Validation technique et visuelle à exécuter sur la branche via CI et captures navigateur 390/768/1440, en FR/EN/AR et avec états VIP/cotes. Aucun merge ni déploiement de cette correction à ce stade.
+
+
+## 70. Reprise de l’intégration Concept C après validation — 13 décembre 2026
+
+- Validation explicite du propriétaire reçue pour poursuivre jusqu’à la mise en production, sous réserve des contrôles de régression et SEO.
+- Branche d’intégration dédiée créée depuis le `main` actuellement publié : `integration/concept-c-production-2026-12-13`, base `715af6b5bb6eca01292f102d6ad8041ce9dcdbf3`. Aucun changement sur `main`.
+- La branche prototype `design/concept-c-cards-2026-12-13` est à 11 commits d’avance et 0 en retard sur cette base. Son diff contient 17 fichiers ajoutés, 2 336 insertions et aucune suppression. Elle ne modifie pas les composants de production ni les pages applicatives.
+- Contrôle GitHub du commit prototype `bc501ff206ecdd8239019764818c2a3547c9504b` : aucun workflow push associé et aucun statut CI déclaré par l’API GitHub au moment du contrôle. Les résultats de tests annoncés dans son rapport externe ne sont donc pas considérés comme une preuve CI vérifiable.
+- Revue d’architecture : `PredictionCardCompactInteractive.tsx` porte `"use client"` et importe directement `PredictionCardCompact.tsx`. La carte est donc incluse dans le graphe client lorsqu’elle est utilisée par ce wrapper ; la documentation qui la qualifie de Server Component dans ce parcours est trompeuse. Le point doit être corrigé avant intégration ou documenté exactement.
+- Revue du modèle de données : le prototype utilise un schéma `ConceptCPrediction` autonome, tandis que la production consomme `BttsTodayMatchData` et `aiPicks` via `BttsTodayDashboard`. Le mapping doit reprendre exclusivement les sélections, probabilités, cotes et URLs déjà présentes dans les données de production. Les valeurs fictives du test de maquette ne doivent jamais être reprises.
+- Écart fonctionnel à traiter : la carte de production actuelle porte aussi l’analyse repliable, le partage, les marchés étendus, la provenance, les états de résultat et le teaser VIP. Le prototype ne couvre pas à lui seul tous ces comportements. L’intégration doit les conserver, ou les réintroduire explicitement, sans perte fonctionnelle.
+- Périmètre SEO protégé inchangé : aucune modification autorisée aux textes, titres, descriptions, canonical, hreflang, sitemap, robots, données structurées ou liens stratégiques des pages protégées.
+- Limite d’exécution actuelle : l’environnement de travail ne résout pas `github.com` pour cloner le dépôt ; les tests locaux, le build et les captures navigateur ne peuvent donc pas être déclarés exécutés ici. Ils devront être lancés par des workflows CI réels sur la branche d’intégration, puis recoupés avec les résultats de déploiement et les pages en production.
+- État : branche d’intégration créée et audit préparatoire effectué. Aucune intégration applicative, PR, fusion ou publication n’a encore été effectuée. Ne pas déclarer Concept C en production tant que la carte n’est pas intégrée, testée, visible sur les pages réelles et contrôlée en production.
