@@ -991,6 +991,6 @@ jobs:
           retention-days: 15
 
       - name: Notify Bing via IndexNow
-        if: success()
+        if: ${{ success() && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]') && contains(github.event.head_commit.message, '[site-wide-cards]')) }}
         run: node scripts/submit-indexnow.mjs
         continue-on-error: true
