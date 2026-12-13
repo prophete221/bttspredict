@@ -2143,3 +2143,58 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Artefact dev connu (préexistant) : conflit public/route `/predictions.json` en `next dev` — sans effet en production statique (le fichier public sert la donnée) ; filtré des contrôles console avec justification.
 - Protégés intacts : `PredictionCardV2.tsx`, `MatchCenter.tsx`, pages SEO (titres/textes/canonical/hreflang), `globals.css`, sitemap/robots — diff = composants Concept C + adaptateur + dashboard (délégation) + tests. Les pages protégées ne rendent pas ce dashboard.
 - CI/PR/fusion/déploiement : à compléter après création de la PR et exécution du workflow de production (§71-bis).
+
+
+## 72. Audit indépendant après fusion de Concept C et correctifs requis — 13 décembre 2026
+
+### État vérifié du dépôt
+
+- PR #206 fusionnée dans `main` ; commit de fusion : `ec71c7dc855eb3e7650998181a818139a85f6921`.
+- La tête de `main` au moment de cette mise à jour est `503f3b5b7a449ff8a4cb4a6b09044e58c1bad9b4` (commit automatique de données dont le parent est le commit de fusion).
+- Audit du code réellement fusionné, notamment `src/components/design/ConceptC/PredictionCardCompact.tsx` et `src/components/bttsbet/ConceptCMatchCard.tsx`.
+- Aucun changement interdit repéré dans le périmètre du PR #206 : pages SEO protégées et leurs textes/métadonnées, sitemap, robots, `PredictionCardV2.tsx`, `MatchCenter.tsx`, feuilles CSS globales protégées et parcours de paiement VIP n'ont pas été modifiés par ce PR. Les changements restent concentrés sur les composants Concept C, l'adaptateur du dashboard, le dashboard et les tests/documents associés.
+
+### Défauts fonctionnels identifiés, à corriger avant validation définitive
+
+1. **Libellé opposé incorrect pour le marché BTTS négatif**
+   - Fichier : `src/components/design/ConceptC/PredictionCardCompact.tsx`, fonction `MarketRow` (autour de la ligne 289).
+   - Le libellé opposé reprend actuellement `market.otherLabel ?? labels.no` sans tenir compte de la sélection.
+   - Pour une sélection `non`, les deux côtés peuvent donc afficher « Non » au lieu d'afficher « Non » comme sélection et « Oui » comme opposition.
+   - Correction : calculer le libellé opposé selon la sélection ; vérifier explicitement les paires Oui/Non en FR, Yes/No en EN et leurs équivalents AR. Ne pas changer les probabilités ni le sens des sélections.
+
+2. **Source de cotes affichée sans aucune cote exploitable**
+   - Fichier : `src/components/bttsbet/ConceptCMatchCard.tsx`, mapping de `oddsLabel` et `odds` (autour des lignes 366–367).
+   - La présence de l'objet `match.odds` suffit actuellement à afficher la source, même si `buildOddsTiles()` retourne une liste vide.
+   - Correction : construire les tuiles une seule fois et transmettre la source ainsi que la ligne de cotes uniquement si au moins une cote réelle est disponible. Aucun chiffre ou fournisseur ne doit être inventé.
+
+3. **Tirets présentés comme score des matchs terminés**
+   - Fichier : `src/components/design/ConceptC/PredictionCardCompact.tsx`, affichage du score (autour des lignes 425–426).
+   - Les valeurs de remplacement « – » sont injectées lorsque le match est terminé et que les scores réels sont absents. Cela peut donner l'apparence d'un scoreline alors qu'aucun score n'est fourni par l'adaptateur de production.
+   - Correction : ne rendre les emplacements de score que lorsque les deux scores réels sont disponibles et valides. Sinon afficher uniquement le statut « Terminé » localisé, sans score fictif ni tiret de remplacement.
+
+4. **Point secondaire : calcul du jour**
+   - Fichier : `src/components/bttsbet/ConceptCMatchCard.tsx`, calcul de `getDakarDayDiff` (autour de la ligne 93).
+   - Le code utilise `new Date()` au lieu de l'horodatage `now` déjà fourni par le dashboard.
+   - Correction : propager et utiliser la même référence temporelle `now` pour éviter une divergence de date autour de minuit à Dakar et les incohérences d'hydratation.
+
+### Procédure obligatoire pour la correction
+
+- Créer une branche de correction dédiée depuis le `main` courant ; ne jamais modifier `main` directement.
+- Limiter le diff aux quatre points ci-dessus, aux tests de régression nécessaires et à la mise à jour de cette feuille de route. Aucun nettoyage opportuniste ni refactor non demandé.
+- Ajouter des tests qui reproduisent chaque défaut avant correction et valident le comportement corrigé :
+  - marché BTTS « Oui » et « Non » dans les trois langues ;
+  - objet de cotes présent mais toutes les valeurs nulles/absentes, puis cas avec au moins une cote réelle ;
+  - match terminé avec scores réels, puis match terminé sans scores ;
+  - calcul de jour avec un `now` injecté, y compris autour du changement de jour à Dakar.
+- Exécuter réellement la suite Vitest complète, TypeScript, ESLint et build de production. Fournir les commandes, statuts et liens/logs CI vérifiables ; ne pas annoncer un test comme réussi s'il n'a pas été exécuté.
+- Effectuer un contrôle navigateur réel des cartes en FR/EN/AR, états positif/négatif, cotes présentes/absentes et match terminé avec/sans score ; viewports mobile et desktop. Vérifier l'absence de débordement et d'erreurs console.
+- Réauditer le diff complet contre la base : aucune modification des pages SEO protégées, titres/textes/métadonnées, canonical/hreflang, sitemap, robots, données de prédiction, probabilités, cotes, liens affiliés, historique, logique VIP ou paiement.
+- Ouvrir une PR de correction et joindre le rapport de tests. Ne pas fusionner ni déployer sans autorisation explicite du propriétaire.
+
+### Statut
+
+- Audit source du PR #206 : effectué.
+- Modifications interdites détectées dans le périmètre audité : aucune.
+- Défauts fonctionnels ci-dessus : ouverts, non corrigés à la date de cette entrée.
+- Branche documentaire créée pour cette mise à jour : `docs/audit-concept-c-followup-2026-12-13`.
+- Aucune correction applicative, fusion ou publication n'a été effectuée par cette mise à jour documentaire.
