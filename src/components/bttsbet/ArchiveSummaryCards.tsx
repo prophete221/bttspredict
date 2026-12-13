@@ -25,7 +25,7 @@ export default function ArchiveSummaryCards({ summary, lang }: { summary: Archiv
       <h2 className="text-xl font-bold mb-2">{copy.title}</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {cards.map(({ label, value }) => (
-          <div key={label} className="p-5 rounded-2xl" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
+          <div key={label} data-site-card className="p-5 rounded-2xl" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
             <div className="text-xs uppercase tracking-wider text-[#9DABBB] font-bold mb-2">{label}</div>
             <div className="text-3xl font-bold text-[#F2F6FA]">{new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value.rate)} %</div>
             <div className="text-xs text-[#9DABBB] mt-1"><span className="tracking-win-text">{value.won} {copy.won}</span> · {value.lost} {copy.lost} · {value.total} {copy.results}</div>

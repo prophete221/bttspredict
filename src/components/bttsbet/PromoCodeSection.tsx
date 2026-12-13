@@ -77,7 +77,7 @@ export default function PromoCodeSection({ lang }: { lang: Lang }) {
       data-promo-section={lang}
       className="max-w-5xl mx-auto px-4 pb-10"
     >
-      <div className="rounded-xl p-5" style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
+      <div data-site-card className="rounded-xl p-5" style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
         <h2 className="text-lg font-bold text-[#F2F6FA]" style={{ fontFamily: 'Poppins, sans-serif' }}>{copy.heading}</h2>
         <p className="mt-2 text-sm text-[#9DABBB] leading-relaxed max-w-3xl">{copy.intro}</p>
         <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0 m-0">
@@ -85,7 +85,7 @@ export default function PromoCodeSection({ lang }: { lang: Lang }) {
             <li key={link.href}>
               <Link
                 href={`${prefix}${link.href}`}
-                className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7DFF]"
+                data-site-card="sub" className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7DFF]"
                 style={{ backgroundColor: '#0B0F14', border: '1px solid #6B7A8C' }}
               >
                 <div className="text-sm font-bold text-[#F2F6FA]">{link.label[lang]} →</div>

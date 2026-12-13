@@ -48,6 +48,7 @@ describe('archive summary cards', () => {
     const frRate = (value: number) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(value)} %`
     const enRate = (value: number) => `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value)} %`
     expect(fr).toContain(frRate(summary.rate)); expect(fr).toContain(frRate(summary.byType.btts.rate)); expect(fr).toContain(frRate(summary.byType.over25.rate))
+    expect(fr).toContain('data-site-card')
     expect(fr).toContain('résultats enregistrés')
     expect(en).toContain(enRate(summary.rate)); expect(en).toContain(enRate(summary.byType.btts.rate)); expect(en).toContain(enRate(summary.byType.over25.rate))
     expect(en).toContain('recorded results')

@@ -4,7 +4,7 @@ type VipCardGlassProps = { level?: string; username?: string; levelId?: string; 
 
 export default function VipCardGlass({ level = 'VIP', username }: VipCardGlassProps) {
   return (
-    <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+    <article data-site-card="vip" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
       <span className="text-xs uppercase tracking-widest text-[#D7B75A]">BTTSPredict VIP</span>
       <h3 className="text-lg font-bold mt-2">{level}</h3>
       {username && <p className="text-xs text-cendre mt-1">{username}</p>}

@@ -87,5 +87,5 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
-  return <div className="p-4 rounded-xl mb-3" style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}><h3 className="text-base font-bold mb-2 text-[#F2F6FA]">{title}</h3><p className="text-xs text-[#9DABBB] leading-relaxed">{children}</p></div>
+  return <div data-site-card className="p-4 rounded-xl mb-3" style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}><h3 className="text-base font-bold mb-2 text-[#F2F6FA]">{title}</h3><p className="text-xs text-[#9DABBB] leading-relaxed">{children}</p></div>
 }

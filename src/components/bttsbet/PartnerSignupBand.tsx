@@ -25,7 +25,7 @@ export default function PartnerSignupBand({ locale = 'en' }: { locale?: Locale }
 
   return (
     <section className="mx-auto w-full max-w-[760px] px-4 py-4" aria-label={title}>
-      <div className="rounded-2xl p-4 sm:p-5" style={{ background: 'linear-gradient(145deg, rgba(16,24,29,0.96), rgba(8,12,16,0.98))', border: '1px solid rgba(197,243,106,0.18)' }}>
+      <div data-site-card className="rounded-2xl p-4 sm:p-5" style={{ background: 'linear-gradient(145deg, rgba(16,24,29,0.96), rgba(8,12,16,0.98))', border: '1px solid rgba(197,243,106,0.18)' }}>
         <p className="text-center text-[11px] font-bold uppercase tracking-[0.14em] text-[#C5F36A]">{title}</p>
         <p className="mt-1 text-center text-xs leading-relaxed text-[#AAB5B2]">{sub}</p>
 

@@ -146,7 +146,7 @@ export default function PromoRelatedLinks({ bookmaker, lang }: { bookmaker: stri
   if (!links.length) return null
   return (
     <nav aria-label={HEADING[lang]} className="mx-auto w-full max-w-4xl px-4 py-8">
-      <div className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-5 sm:p-6">
+      <div data-site-card className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-5 sm:p-6">
         <h2 className="text-lg font-bold text-[var(--at-text-1)]">{HEADING[lang]}</h2>
         <ul className="mt-4 space-y-3">
           {links.map((link) => (
