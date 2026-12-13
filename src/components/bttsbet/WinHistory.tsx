@@ -155,7 +155,7 @@ export default function WinHistory() {
 
         {/* History table */}
         {verifiedHistory.length > 0 && (
-          <div data-site-card="true" className="rounded-[16px] bg-[#141C25] border border-[#6B7A8C] p-4>
+          <div data-site-card="true" className="rounded-[16px] bg-[#141C25] border border-[#6B7A8C] p-4">
             <h3 className="text-sm font-bold text-[#F2F6FA] mb-3">Derniers résultats vérifiés</h3>
             <div className="space-y-1 max-h-96 overflow-y-auto">
               {verifiedHistory.slice(0, 30).map((h: any, i: number) => {
