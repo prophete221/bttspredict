@@ -77,7 +77,7 @@ export default function LocalizedCombinedPredictionsClient() {
             <p className="mt-2 max-w-3xl text-[11px] leading-5 text-[#91A2B5] sm:text-xs">{copy.qualification}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href={path('/historique')} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10">{copy.publicHistory}</Link>
-              <Link href={`${path('/vip')}#historique-vip`} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#D7B875]/50 bg-[#D7B875]/10 px-4 py-3 text-sm font-bold text-[#F2D49A] transition hover:bg-[#D7B875]/20">{copy.vipHistory}</Link>
+              <Link href={`${path('/vip')}#historique-vip`} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--at-lav-line)] bg-[var(--at-lav-soft)] px-4 py-3 text-sm font-bold text-[var(--at-lav-bright)] transition hover:bg-[var(--at-lav-line)]">{copy.vipHistory}</Link>
             </div>
           </div>
         </header>
@@ -89,15 +89,15 @@ export default function LocalizedCombinedPredictionsClient() {
         <section className="mx-auto max-w-[1120px] px-4 pb-7 sm:px-6"><p className="rounded-xl border border-white/10 bg-white/[0.025] p-4 text-xs leading-6 text-[#9EADBE]">{copy.definition}</p></section>
 
         <section className="mx-auto max-w-[1120px] px-4 pb-8 sm:px-6">
-          <div className="grid gap-4 rounded-2xl border border-[#D7B875]/25 bg-[linear-gradient(135deg,rgba(215,184,117,0.10),rgba(16,26,41,0.75))] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
+          <div className="grid gap-4 rounded-2xl border border-[var(--at-lav-line)] bg-[var(--site-card-surface)] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
             <div>
-              <p className="text-[10px] font-black tracking-[0.2em] text-[#D7B875]">BTTSPREDICT VIP</p>
+              <p className="text-[10px] font-black tracking-[0.2em] text-[var(--at-lav-bright)]">BTTSPREDICT VIP</p>
               <h2 className="mt-2 text-xl font-black sm:text-2xl">{copy.vipTitle}</h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-[#B6C3D2]">{copy.vipText}</p>
             </div>
             <div className="flex flex-col gap-2">
               <VipButtons locale={lang} />
-              <Link href={`${path('/vip')}#historique-vip`} className="text-center text-xs font-semibold text-[#F2D49A] underline underline-offset-4">{copy.vipHistory}</Link>
+              <Link href={`${path('/vip')}#historique-vip`} className="text-center text-xs font-semibold text-[var(--at-lav-bright)] underline underline-offset-4">{copy.vipHistory}</Link>
             </div>
           </div>
           <p className="mt-4 text-center text-[11px] leading-5 text-[#8291A3]">{copy.scoreNote} {copy.responsible}</p>
