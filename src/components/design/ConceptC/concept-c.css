@@ -1,0 +1,161 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Concept C — "Minimaliste Data Terminal" · cartes de match compactes premium
+   Feuille de style scoped (préfixe .cc3-) · aucune dépendance externe.
+   Palette = design system du site (src/app/globals.css — Phase 6 approuvée) :
+     fond      #0a111a · carte #111c26/#101a25 · bordures rgba(219,230,234,.13/.24)
+     textes    #f1efe8 / #aeb7bb / #7f8d96
+     accent    cyan analytique #63c6d7 (clair #9adbe3)
+     VIP       lavande #8B8DD6 (l'or est réservé à l'espace VIP)
+     WIN       vert #4CC38A (réservé aux résultats gagnés)
+     LIVE      ambre #FFB86B · LOST #F87171
+     CTA       ivoire #f1efe8 sur texte #101820 (identique aux CTA du site)
+   Les variables du site sont utilisées avec fallback : si globals.css évolue,
+   la carte suit automatiquement.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.cc3-scope{
+  --cc3-bg:var(--color-bg-main,#0a111a);
+  --cc3-card:var(--color-card,#111c26);
+  --cc3-card2:#101a25;
+  --cc3-line:var(--color-border,rgba(219,230,234,.13));
+  --cc3-line-soft:rgba(219,230,234,.09);
+  --cc3-line-strong:var(--color-border-strong,rgba(219,230,234,.24));
+  --cc3-txt:var(--color-text-primary,#f1efe8);
+  --cc3-txt2:var(--color-text-secondary,#aeb7bb);
+  --cc3-txt3:var(--color-text-tertiary,#7f8d96);
+  --cc3-accent:var(--color-market-btts,#63c6d7);
+  --cc3-accent-hi:var(--color-market-over,#9adbe3);
+  --cc3-accent-lo:#3fa5b8;
+  --cc3-vip:var(--color-vip-accent,#8B8DD6);
+  --cc3-ok:#4CC38A;               /* WIN — vert réservé (règle site) */
+  --cc3-live:#FFB86B;             /* LIVE — ambre (hp-mc-when.is-live) */
+  --cc3-warn:#F87171;             /* LOST */
+  --cc3-cta:var(--color-action-primary,#f1efe8);
+  --cc3-cta-txt:var(--color-action-primary-text,#101820);
+  color:var(--cc3-txt);
+}
+
+/* ── Carte ── */
+.cc3-card{
+  background:linear-gradient(180deg,var(--cc3-card),var(--cc3-card2));
+  border:1px solid var(--cc3-line); border-radius:14px;
+  margin-bottom:12px; overflow:hidden; position:relative;
+  transition:border-color .2s ease, box-shadow .3s ease;
+}
+.cc3-card:hover{border-color:var(--cc3-line-strong)}
+.cc3-card--vip{border-color:rgba(139,141,214,.42); box-shadow:0 0 0 1px rgba(139,141,214,.12), 0 8px 30px rgba(0,0,0,.35)}
+.cc3-card--hot{border-color:rgba(99,198,215,.38); box-shadow:0 0 0 1px rgba(99,198,215,.10), 0 8px 30px rgba(0,0,0,.35)}
+
+/* ── Bandeau supérieur : ligue · horodatage · chips · badges ── */
+.cc3-top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--cc3-line-soft);font-size:12px;color:var(--cc3-txt2);font-weight:500}
+.cc3-league{color:var(--cc3-accent);font-weight:600}
+.cc3-sep{color:var(--cc3-txt3)}
+.cc3-grow{flex:1}
+.cc3-chips{display:flex;gap:6px;flex-wrap:nowrap}
+.cc3-chips i{font-style:normal;font-size:10.5px;font-weight:500;color:#8b9aa6;background:rgba(219,230,234,.05);border:1px solid rgba(219,230,234,.09);border-radius:6px;padding:2.5px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cc3-badge{font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3.5px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.cc3-badge--soon{background:rgba(219,230,234,.06);color:#aeb7bb;border:1px solid rgba(219,230,234,.16)}
+.cc3-badge--live{background:rgba(255,184,107,.12);color:var(--cc3-live);border:1px solid rgba(255,184,107,.35)}
+.cc3-badge--done{background:rgba(219,230,234,.05);color:#96a1a8;border:1px solid rgba(219,230,234,.12)}
+.cc3-badge--vip{background:rgba(139,141,214,.13);color:var(--cc3-vip);border:1px solid rgba(139,141,214,.42)}
+.cc3-badge--fire{background:rgba(255,184,107,.13);color:var(--cc3-live);border:1px solid rgba(255,184,107,.42)}
+.cc3-mnum{font-variant-numeric:tabular-nums;color:var(--cc3-txt3);font-size:11px;font-weight:600;letter-spacing:.5px}
+
+/* ── Corps : 3 colonnes ── */
+.cc3-main{display:grid;grid-template-columns:340px 1fr 296px;align-items:center;padding:13px 16px;gap:0;min-height:86px}
+
+/* Équipes */
+.cc3-teams{display:flex;align-items:center;gap:10px;padding-right:16px}
+.cc3-team{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.cc3-team--away{justify-content:flex-end}
+.cc3-tname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc3-logo{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--cc3-la,var(--cc3-accent)),var(--cc3-lb,var(--cc3-accent-lo)));letter-spacing:.4px;flex:none;box-shadow:inset 0 0 0 1px rgba(219,230,234,.14)}
+.cc3-logo--lt{color:#1F2937}
+.cc3-score{font-size:16px;font-weight:800;color:var(--cc3-accent);font-variant-numeric:tabular-nums;min-width:16px;text-align:center}
+.cc3-vs{font-size:9.5px;font-weight:700;color:var(--cc3-txt3);letter-spacing:1px;flex:none}
+
+/* Marchés */
+.cc3-markets{border-left:1px solid var(--cc3-line-soft);padding:2px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cc3-mkt{display:grid;grid-template-columns:96px 62px 1fr 44px 74px;align-items:center;gap:10px}
+.cc3-mname{font-size:12px;font-weight:600;color:var(--cc3-txt2);white-space:nowrap}
+.cc3-side{font-size:11.5px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;text-align:right}
+.cc3-side--on{color:var(--cc3-txt);font-weight:700}
+.cc3-bar{height:4px;border-radius:2px;background:rgba(219,230,234,.12);overflow:hidden}
+.cc3-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cc3-accent),var(--cc3-accent-hi));border-radius:2px}
+.cc3-pct{font-size:12.5px;font-weight:800;color:var(--cc3-accent);font-variant-numeric:tabular-nums;text-align:right}
+
+/* Colonne actions */
+.cc3-act{border-left:1px solid var(--cc3-line-soft);padding-left:16px;display:flex;flex-direction:column;gap:7px}
+.cc3-oddsline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--cc3-txt3);font-weight:500}
+.cc3-oddsline b{color:var(--cc3-txt2);font-weight:600}
+.cc3-otiles{display:flex;gap:8px}
+.cc3-otile{flex:1;background:rgba(219,230,234,.045);border:1px solid var(--cc3-line);border-radius:9px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cc3-otile label{font-size:10px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap}
+.cc3-otile b{font-size:13px;font-weight:800;color:var(--cc3-txt);font-variant-numeric:tabular-nums}
+.cc3-otile--hot{background:rgba(99,198,215,.09);border-color:rgba(99,198,215,.32)}
+.cc3-otile--hot b{color:var(--cc3-accent)}
+.cc3-arow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* Boutons — CTA ivoire du site pour l'action primaire */
+.cc3-btn{border:0;border-radius:8px;font-family:inherit;font-size:11.5px;font-weight:700;padding:6.5px 12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;text-decoration:none;transition:background-color .15s ease, border-color .15s ease, filter .15s ease}
+.cc3-btn--ghost{background:rgba(219,230,234,.06);color:#c9d2d7;border:1px solid rgba(219,230,234,.14)}
+.cc3-btn--ghost:hover{background:rgba(99,198,215,.08);border-color:rgba(99,198,215,.3);color:var(--cc3-txt)}
+.cc3-btn--solid{background:var(--cc3-cta);color:var(--cc3-cta-txt)}
+.cc3-btn--solid:hover{filter:brightness(1.05)}
+.cc3-btn--vip{background:var(--cc3-vip);color:var(--cc3-bg)}
+.cc3-btn--vip:hover{filter:brightness(1.08)}
+
+/* Cover VIP (cotes verrouillées) */
+.cc3-otiles--viplock{position:relative}
+.cc3-vipcover{position:absolute;inset:-2px;border-radius:10px;background:rgba(10,17,26,.6);backdrop-filter:blur(7px);border:1px solid rgba(139,141,214,.38);display:flex;align-items:center;justify-content:space-between;padding:4px 12px;gap:10px}
+.cc3-vipcover span{font-size:12px;font-weight:700;color:var(--cc3-vip)}
+
+/* Résultats (carte terminée) */
+.cc3-result{display:flex;flex-direction:column;gap:8px}
+.cc3-rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;color:var(--cc3-txt2)}
+.cc3-res{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.cc3-res--ok{color:var(--cc3-ok);background:rgba(76,195,138,.12);border:1px solid rgba(76,195,138,.34)}
+.cc3-res--no{color:var(--cc3-warn);background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3)}
+.cc3-verdict{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;font-weight:700;color:var(--cc3-ok)}
+.cc3-verdict small{display:block;font-size:10.5px;font-weight:500;color:var(--cc3-txt3);white-space:nowrap}
+
+/* Chips stats (variante top pick) */
+.cc3-statrow{display:flex;gap:6px;flex-wrap:nowrap}
+.cc3-statrow i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--cc3-txt2);background:rgba(219,230,234,.05);border:1px solid var(--cc3-line);border-radius:6px;padding:3px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Comparateur multi-sources */
+.cc3-srcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cc3-src{background:rgba(219,230,234,.045);border:1px solid var(--cc3-line);border-radius:9px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between}
+.cc3-src b{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--cc3-txt)}
+.cc3-src label{font-size:10px;font-weight:600;color:var(--cc3-txt3)}
+.cc3-src--best{background:rgba(99,198,215,.09);border-color:rgba(99,198,215,.35)}
+.cc3-src--best b{color:var(--cc3-accent)}
+
+/* ── Responsive : empilement mobile (format validé 390 px) ── */
+@media (max-width:1023px){
+  .cc3-main{grid-template-columns:1fr;gap:10px;min-height:0;padding:12px}
+  .cc3-teams{padding-right:0;justify-content:center;gap:14px}
+  .cc3-markets{border-left:0;border-top:1px solid var(--cc3-line-soft);padding:10px 2px 2px}
+  .cc3-mkt{grid-template-columns:104px 56px 1fr 42px 0px}
+  .cc3-act{border-left:0;border-top:1px solid var(--cc3-line-soft);padding-left:0;padding-top:10px}
+  .cc3-tname{font-size:12.5px}
+  .cc3-score{font-size:18px}
+  .cc3-act .cc3-btn{flex:1;justify-content:center}
+}
+
+/* ── RTL (arabe) ── */
+[dir="rtl"] .cc3-card{direction:rtl}
+[dir="rtl"] .cc3-teams{padding-right:0;padding-left:16px}
+[dir="rtl"] .cc3-markets{border-left:0;border-right:1px solid var(--cc3-line-soft);padding:2px 18px}
+[dir="rtl"] .cc3-act{border-left:0;border-right:1px solid var(--cc3-line-soft);padding-left:0;padding-right:16px}
+[dir="rtl"] .cc3-side{text-align:left}
+@media (max-width:1023px){
+  [dir="rtl"] .cc3-teams{padding-left:0}
+  [dir="rtl"] .cc3-markets,[dir="rtl"] .cc3-act{border-right:0}
+}
+
+/* ── Accessibilité ── */
+.cc3-card :focus-visible{outline:2px solid var(--cc3-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .cc3-card,.cc3-btn{transition:none}
+}
