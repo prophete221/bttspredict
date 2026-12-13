@@ -25,16 +25,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, Children, isValidElement, cloneElement } from 'react'
 import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import Link from 'next/link'
-import { generateMatchSlug } from '@/lib/match-slug'
 import { useLanguage } from './LanguageSwitcher'
-import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
-import { getDakarDateString, getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
+import { translationsFor, type Locale } from '@/lib/i18n'
+import { getDakarDateString, getDakarMatchStatus, getDakarDayDiff } from '@/lib/dakar-date'
 import { buildBttsTodayDashboardData, type BttsTodayDashboardData, type BttsTodayMatchData as MatchData, type BttsTodayScheduleFixture as ScheduleFixture } from '@/lib/btts-today-dashboard-data'
 import { summarizeVisibleBttsPredictions } from '@/lib/btts-today-dashboard-stats'
-import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
 import BookmakerCardLinks from './BookmakerCardLinks'
-import ShareAnalysisButton from './ShareAnalysisButton'
-import PredictionCardV2 from './PredictionCardV2'
+import ConceptCMatchCard from './ConceptCMatchCard'
 
 // ─── FixturesCollapsible — page légère : n'affiche que les premières affiches ──
 // Présentation uniquement : les données, textes, liens et le compteur restent inchangés.
@@ -84,13 +81,6 @@ const C = {
 }
 
 // ─── Types ──────────────────────────────────────────────────────────────
-interface DashboardLabels {
-  source: string
-  matches: string
-  aiAnalysis: string
-  openMatch: string
-}
-
 type FilterType = 'all' | 'BTTS' | 'O2.5'
 
 type QuickFilter = 'all' | 'today'
@@ -98,15 +88,6 @@ type QuickFilter = 'all' | 'today'
 type CardStatus = 'live' | 'scheduled' | 'finished'
 
 // ─── Helpers ────────────────────────────────────────────────────────────
-function fmtPct(p: number | undefined, locale: Locale = 'fr'): string {
-  if (p == null || !Number.isFinite(p)) return '—'
-  return new Intl.NumberFormat(locale === 'en' ? 'en-GB' : locale === 'ar' ? 'ar' : 'fr-FR', {
-    style: 'percent',
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  }).format(p)
-}
-
 function fmtInt(n?: number): string {
   if (n == null || !Number.isFinite(n)) return '—'
   return String(Math.round(n))
@@ -128,37 +109,10 @@ function passesFilter(match: MatchData, activeFilter: FilterType): boolean {
   return true
 }
 
-function normalizeDataSource(s: string | undefined, locale: Locale): string {
-  if (!s) return '—'
-  if (s === 'ESPN_TEAM_SCHEDULE') return 'ESPN'
-  if (s === 'LEAGUE_FALLBACK') return locale === 'en' ? 'League data' : locale === 'ar' ? 'بيانات البطولة' : 'Données de la ligue'
-  return s
-}
+// Compte à rebours avant le coup d'envoi (fuseau Dakar = GMT) : géré par
+// ConceptCMatchCard — voir src/components/bttsbet/ConceptCMatchCard.tsx.
 
-// Compte à rebours avant le coup d'envoi (fuseau Dakar = GMT).
-function countdownValue(date: string, time: string, now: number): { days: number; hours: number; minutes: number } | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time || '')) return null
-  try {
-    const kickoff = parseDakarDateTime(date, time)
-    if (!kickoff) return null
-    const diffMs = kickoff.getTime() - now
-    if (diffMs <= 0) return null
-    const totalMin = Math.floor(diffMs / 60000)
-    return {
-      days: Math.floor(totalMin / 1440),
-      hours: Math.floor((totalMin % 1440) / 60),
-      minutes: totalMin % 60,
-    }
-  } catch { return null }
-}
-
-function formatCountdown({ days, hours, minutes }: { days: number; hours: number; minutes: number }, lang: Locale): string {
-  if (days > 0) return lang === 'en' ? `${days}d ${hours}h` : `${days} j ${hours} h`
-  if (hours > 0) return lang === 'en' ? `${hours}h ${minutes}min` : `${hours} h ${minutes} min`
-  return lang === 'en' ? `${minutes}min` : `${minutes} min`
-}
-
-// ─── useCountUp — compteur animé (reduced-motion aware) ─────────────────
+// ─── useCountUp — compteur animé (reduced-motion aware) ─────────────
 function useCountUp(target: number, active: boolean, duration = 900): number {
   const [value, setValue] = useState(() => Number.isFinite(target) ? target : 0)
   const skippedInitialAnimation = useRef(false)
@@ -195,130 +149,21 @@ function useCountUp(target: number, active: boolean, duration = 900): number {
   return Number.isFinite(target) ? value : 0
 }
 
-// ─── MatchCard V2 — nouveau langage de cartes (cahier des charges §5) ────────
-// Composition : en-tête compétition/statut → affiche → point focal (marché,
-// sélection, probabilité numérotée) → marché complémentaire → détails
-// maîtrisés (analyse, forme, cotes réelles) → méta fraîcheur → accès détail.
-// Données, liens, SEO et honnêteté éditoriale inchangés — zéro donnée inventée.
-function MatchCard({ match, index, status, lang, labels, now }: {
+// ─── MatchCard — carte Concept C (design "Minimaliste Data Terminal") ───────
+// La carte est rendue par ConceptCMatchCard (src/components/bttsbet/),
+// adaptateur des MÊMES données de production que l'ancienne carte
+// PredictionCardV2 : sélections/probabilités aiPicks, cotes réelles, marchés
+// étendus aiExtendedMarkets, analyse localisée repliable + partage,
+// provenance, états live/terminé, compte à rebours, VIP teaser, lien match.
+// Fonctionnalités conservées à l'identique — zéro donnée inventée.
+function MatchCard({ match, index, status, lang, now }: {
   match: MatchData
   index: number
   status: CardStatus
   lang: Locale
-  labels: DashboardLabels
   now: number
 }) {
-  // N’afficher que les textes disponibles dans la langue de l’interface.
-  const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
-  const vKeyFact = localized(match.aiKeyFact, match.aiKeyFactEn)
-  const vAnalysis = localized(match.aiAnalysis, match.aiAnalysisEn)
-  const vFormSummary = localized(match.aiFormSummary, match.aiFormSummaryEn)
-  const vAbsences = localized(match.aiAbsences, match.aiAbsencesEn)
-  const vOddsInsight = localized(match.aiOddsInsight, match.aiOddsInsightEn)
-
-  // Statut fin pour les cartes « programmées » d'aujourd'hui : un match dont
-  // l'heure est passée bascule en live/terminé via getDakarMatchStatus.
-  const fine: CardStatus = useMemo(() => {
-    if (status === 'finished') return 'finished'
-    const s = getDakarMatchStatus(match.date, match.time, new Date(now))
-    if (s === 'live') return 'live'
-    if (s === 'finished') return 'finished'
-    return 'scheduled'
-  }, [status, match.date, match.time, now])
-
-  const dataSourceLabel = normalizeDataSource(match.dataSource, lang)
-  const bttsPick = match.aiPicks.find(pick => pick.market === 'BTTS')
-  const over25Pick = match.aiPicks.find(pick => pick.market === 'O2.5')
-  // Pronostic principal : le pick publié ; si les deux marchés sont publiés,
-  // le plus probable est mis en avant (présentation uniquement — le second
-  // marché reste affiché en tuile complémentaire).
-  const heroPick = bttsPick && over25Pick
-    ? (over25Pick.proba >= bttsPick.proba ? over25Pick : bttsPick)
-    : bttsPick ?? over25Pick ?? null
-  const otherPick = heroPick
-    ? (heroPick.market === 'BTTS' ? over25Pick : bttsPick)
-    : null
-  // Marché complémentaire absent → fallback VIP explicite (aucune donnée inventée).
-  const otherMissingMarket: 'BTTS' | 'Over 2.5' | undefined = heroPick
-    ? (heroPick.market === 'BTTS'
-        ? (!over25Pick ? 'Over 2.5' : undefined)
-        : (!bttsPick ? 'BTTS' : undefined))
-    : undefined
-
-  const matchPath = localizedPath(`/match/${generateMatchSlug(match.home, match.away, match.date)}`, lang)
-
-  // Ligne de provenance — véridique : bookmaker des cotes, source des
-  // données et échantillon observés tels qu'ils sortent du pipeline public.
-  // (Aucune mention de fournisseur d'analyse IA n'est affichée — décision produit.)
-  const observedCount = typeof match.matchCountHome === 'number' && typeof match.matchCountAway === 'number'
-    ? match.matchCountHome + match.matchCountAway
-    : null
-  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, now) : null
-  const countdownLabel = fine === 'live'
-    ? (lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية')
-    : countdown
-      ? (lang === 'fr'
-          ? `Commence dans ${formatCountdown(countdown, lang)}`
-          : lang === 'en'
-            ? `Starts in ${formatCountdown(countdown, lang)}`
-            : `يبدأ بعد ${formatCountdown(countdown, lang)}`)
-      : null
-
-  // Analyse longue → panneau repliable de la carte (hors zone scannable).
-  const analysisBits: ReactNode[] = []
-  if (vAnalysis) analysisBits.push(<span key="a">{vAnalysis}</span>)
-  if (vOddsInsight) analysisBits.push(<span key="o">{vOddsInsight}</span>)
-  if (vAbsences) analysisBits.push(<span key="ab">{vAbsences}</span>)
-
-  const detailsExtra = (
-    <>
-      <div className="pcv2__details-actions">
-        <ShareAnalysisButton
-          home={match.home}
-          away={match.away}
-          league={match.league}
-          date={match.date}
-          time={match.time}
-          bttsProbability={fmtPct(match.bttsProb, lang)}
-          over25Probability={fmtPct(match.over25Prob, lang)}
-          path={matchPath}
-          locale={lang}
-        />
-      </div>
-    </>
-  )
-
-  return (
-    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms` }}>
-      <PredictionCardV2
-        home={match.home}
-        away={match.away}
-        homeLogo={match.homeLogo}
-        awayLogo={match.awayLogo}
-        league={match.league}
-        date={match.date}
-        time={match.time}
-        status={fine}
-        heroPick={heroPick ? { market: heroPick.market, prediction: heroPick.prediction, proba: heroPick.proba } : null}
-        otherPick={otherPick ? { market: otherPick.market, prediction: otherPick.prediction, proba: otherPick.proba } : null}
-        otherMissingMarket={otherMissingMarket}
-        extendedMarkets={match.aiExtendedMarkets}
-        showVipTeaser
-        odds={match.odds ?? null}
-        sourceLabel={match.odds?.provider ?? (match.dataSource ? dataSourceLabel : undefined)}
-        observedMatches={observedCount}
-        countdown={countdownLabel}
-        keyFact={vKeyFact}
-        formSummary={vFormSummary}
-        analysis={analysisBits.length > 0 ? <>{analysisBits.reduce<ReactNode[]>((acc, node, i) => (i === 0 ? [node] : [...acc, ' ', node]), [])}</> : null}
-        detailsExtra={detailsExtra}
-        matchPath={matchPath}
-        lang={lang}
-        ariaLabel={`${match.home} vs ${match.away} — ${match.league}`}
-        dimmed={fine === 'finished'}
-      />
-    </div>
-  )
+  return <ConceptCMatchCard match={match} index={index} status={status} lang={lang} now={now} />
 }
 
 // ─── Main Component ──────────────────────────────────────────────────────
@@ -412,12 +257,6 @@ export default function BttsTodayDashboard({
   const hasVisibleContent = hasVisibleMatches || visibleFixtures.length > 0
 
   const filteredMatches = useMemo(() => matches.filter(m => passesFilter(m, activeFilter)), [matches, activeFilter])
-
-  const labels: DashboardLabels = lang === 'fr'
-    ? { source: 'Source', matches: 'matchs récents', aiAnalysis: 'Analyse du match', openMatch: 'Ouvrir la page du match' }
-    : lang === 'en'
-      ? { source: 'Source', matches: 'recent matches', aiAnalysis: 'Match analysis', openMatch: 'Open match page' }
-      : { source: 'المصدر', matches: 'مباريات حديثة', aiAnalysis: 'تحليل المباراة', openMatch: 'فتح صفحة المباراة' }
 
   // ─── Révélation au scroll (IntersectionObserver) ─────────────────────
   // Sans JS : cartes toujours visibles (progressive enhancement).
@@ -567,7 +406,6 @@ export default function BttsTodayDashboard({
                       index={i}
                       status="scheduled"
                       lang={lang}
-                      labels={labels}
                       now={now}
                     />
                 ))}
@@ -590,7 +428,6 @@ export default function BttsTodayDashboard({
                     index={i}
                     status="finished"
                     lang={lang}
-                    labels={labels}
                     now={now}
                   />
                 ))}
@@ -615,7 +452,6 @@ export default function BttsTodayDashboard({
                         index={i}
                         status="scheduled"
                         lang={lang}
-                        labels={labels}
                         now={now}
                       />
                   ))}

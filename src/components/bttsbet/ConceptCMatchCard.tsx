@@ -1,0 +1,395 @@
+'use client'
+
+/**
+ * ConceptCMatchCard — carte Concept C du tableau de bord BTTSPredict.
+ *
+ * ADAPTATEUR DE DONNÉES RÉELLES (aucune valeur inventée) :
+ *   reprend exactement les mêmes champs de production que l'ancienne carte
+ *   PredictionCardV2 consommée par BttsTodayDashboard :
+ *   - sélections et probabilités : match.aiPicks (Gemini validés, 0..1)
+ *     via bttsProb / over25Prob — jamais de probabilité locale ou empirique ;
+ *   - cotes : match.odds (provider réel, valeurs réelles, tuiles masquées
+ *     si absentes) ;
+ *   - marchés étendus : match.aiExtendedMarkets (buts par équipe, corners,
+ *     cartons, score exact, buteur — probabilités réelles publiées) ;
+ *   - provenance : provider des cotes ou dataSource + nombre de matchs
+ *     observés (matchCountHome + matchCountAway), tels quels ;
+ *   - lien match : generateMatchSlug + localizedPath (routes réelles) ;
+ *   - analyse : textes Gemini localisés (key fact, forme, analyse, absences,
+ *     insight cotes) dans un panneau repliable natif + bouton de partage.
+ *
+ * Parité fonctionnelle avec PredictionCardV2 (§ mission) : BTTS et Over 2.5,
+ * cotes et probabilités réelles, marchés supplémentaires, analyse repliable,
+ * partage, provenance, états (live/terminé), accès détail match, emplacement
+ * VIP, marché manquant → lien VIP explicite, compte à rebours, i18n FR/EN/AR.
+ *
+ * La carte pure (PredictionCardCompact) reste sans état ni handler : tout
+ * l'interactif (partage, logos réels, teaser VIP) arrive en ReactNode slots.
+ */
+
+import { useMemo } from 'react'
+import { generateMatchSlug } from '@/lib/match-slug'
+import { localizedPath, type Locale } from '@/lib/i18n'
+import { getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
+import type { BttsTodayMatchData as MatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
+import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
+import ShareAnalysisButton from './ShareAnalysisButton'
+import TeamLogo from './TeamLogo'
+import VipMarketTeaser from './VipMarketTeaser'
+import MissingMarketVipLink, { type MissingMarket } from './MissingMarketVipLink'
+import {
+  PredictionCardCompact,
+  type ConceptCExtraMarketRow,
+  type ConceptCLabels,
+  type ConceptCOddsTile,
+  type ConceptCPrediction,
+} from '@/components/design/ConceptC'
+import '@/components/design/ConceptC/concept-c.css'
+
+type CardStatus = 'live' | 'scheduled' | 'finished'
+
+/* ── Helpers de présentation (identiques à ceux du dashboard) ───────────── */
+
+function fmtPct(p: number | undefined, locale: Locale = 'fr'): string {
+  if (p == null || !Number.isFinite(p)) return '—'
+  return new Intl.NumberFormat(locale === 'en' ? 'en-GB' : locale === 'ar' ? 'ar' : 'fr-FR', {
+    style: 'percent',
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(p)
+}
+
+function normalizeDataSource(s: string | undefined, locale: Locale): string {
+  if (!s) return '—'
+  if (s === 'ESPN_TEAM_SCHEDULE') return 'ESPN'
+  if (s === 'LEAGUE_FALLBACK') return locale === 'en' ? 'League data' : locale === 'ar' ? 'بيانات البطولة' : 'Données de la ligue'
+  return s
+}
+
+function countdownValue(date: string, time: string, now: number): { days: number; hours: number; minutes: number } | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time || '')) return null
+  try {
+    const kickoff = parseDakarDateTime(date, time)
+    if (!kickoff) return null
+    const diffMs = kickoff.getTime() - now
+    if (diffMs <= 0) return null
+    const totalMin = Math.floor(diffMs / 60000)
+    return {
+      days: Math.floor(totalMin / 1440),
+      hours: Math.floor((totalMin % 1440) / 60),
+      minutes: totalMin % 60,
+    }
+  } catch { return null }
+}
+
+function formatCountdown({ days, hours, minutes }: { days: number; hours: number; minutes: number }, lang: Locale): string {
+  if (days > 0) return lang === 'en' ? `${days}d ${hours}h` : `${days} j ${hours} h`
+  if (hours > 0) return lang === 'en' ? `${hours}h ${minutes}min` : `${hours} h ${minutes} min`
+  return lang === 'en' ? `${minutes}min` : `${minutes} min`
+}
+
+function dayLabelFor(date: string, lang: Locale): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
+  const diff = getDakarDayDiff(date, new Date())
+  if (diff === 0) return lang === 'en' ? 'Today' : lang === 'ar' ? 'اليوم' : 'Aujourd’hui'
+  if (diff === 1) return lang === 'en' ? 'Tomorrow' : lang === 'ar' ? 'غداً' : 'Demain'
+  return null
+}
+
+/* ── Libellés de la carte Concept C (FR par défaut, EN / AR) ────────────── */
+
+const MARKET_BTTS = 'BTTS'
+const MARKET_O25 = 'O2.5'
+
+const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
+  fr: {
+    matchSheet: '📋 Fiche du match',
+    analyse: '🧠 Analyse et données',
+    noMarkets: 'Marchés en préparation — aucune donnée disponible',
+    unavailable: 'Action indisponible — lien non configuré',
+    extraMarketsAria: 'Marchés complémentaires du match',
+  },
+  en: {
+    matchSheet: '📋 Match sheet',
+    analyse: '🧠 Analysis & data',
+    soon: 'Upcoming',
+    live: '⚡ LIVE',
+    done: '🏁 Finished',
+    yes: 'Yes',
+    no: 'No',
+    noMarkets: 'Markets in preparation — no data available',
+    unavailable: 'Action unavailable — link not configured',
+    extraMarketsAria: 'Additional match markets',
+  },
+  ar: {
+    matchSheet: '📋 بطاقة المباراة',
+    analyse: '🧠 التحليل والبيانات',
+    soon: 'قادمة',
+    live: '⚡ مباشر',
+    done: '🏁 انتهت',
+    yes: 'نعم',
+    no: 'لا',
+    noMarkets: 'الأسواق قيد الإعداد — لا توجد بيانات متاحة',
+    unavailable: 'الإجراء غير متوفر — لم يتم تكوين الرابط',
+    extraMarketsAria: 'أسواق إضافية للمباراة',
+  },
+}
+
+function marketVisualName(market: 'BTTS' | 'O2.5', lang: Locale): string {
+  if (market === MARKET_BTTS) return `🎯 ${MARKET_BTTS}`
+  return lang === 'ar' ? '🎯 أكثر من 2.5' : '🎯 Over 2.5'
+}
+
+function marketAriaName(market: 'BTTS' | 'O2.5', lang: Locale): string {
+  if (market === MARKET_BTTS) {
+    return lang === 'en'
+      ? 'BTTS — Both teams to score'
+      : lang === 'ar'
+        ? 'كلا الفريقين يسجلان'
+        : 'BTTS — Les deux équipes marquent'
+  }
+  return lang === 'en'
+    ? 'Over 2.5 goals'
+    : lang === 'ar'
+      ? 'أكثر من 2.5 هدف'
+      : 'Over 2.5 buts'
+}
+
+const MISSING_MARKET_LABEL: Record<MissingMarket, Record<Locale, string>> = {
+  BTTS: { fr: 'BTTS', en: 'BTTS', ar: 'BTTS' },
+  'Over 2.5': { fr: 'Over 2.5', en: 'Over 2.5', ar: 'أكثر من 2.5' },
+}
+
+/* ── Marchés étendus réels → rangées Concept C (miroir de PredictionCardV2) */
+
+function validProbability(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1
+}
+
+function buildExtraMarketRows(
+  xm: BttsTodayExtendedMarkets | undefined,
+  home: string,
+  away: string,
+  lang: Locale,
+): ConceptCExtraMarketRow[] {
+  const rows: ConceptCExtraMarketRow[] = []
+  if (!xm) return rows
+  const pct = (p: number) => Math.round(p * 100)
+
+  for (const [side, team] of [['home', home], ['away', away]] as const) {
+    const picks = xm.team_goals?.[side]
+    if (!picks) continue
+    for (const [key, pick] of Object.entries(picks)) {
+      if (pick && validProbability(pick.probability)) {
+        const line = pick.line ?? key.replace(/^over_/, '').replace('_', '.')
+        rows.push({ id: `goals-${side}-${key}`, label: team, selection: `${pick.selection} ${line}`, prob: pct(pick.probability) })
+      }
+    }
+  }
+
+  const secondaryLabels = {
+    corners: lang === 'en' ? 'Corners' : lang === 'ar' ? 'الركنيات' : 'Corners',
+    cards: lang === 'en' ? 'Cards' : lang === 'ar' ? 'البطاقات' : 'Cartons',
+    total: lang === 'en' ? 'Match total' : lang === 'ar' ? 'إجمالي المباراة' : 'Total du match',
+  }
+  for (const market of ['corners', 'cards'] as const) {
+    const icon = market === 'corners' ? '🚩' : '🟨'
+    for (const side of ['home', 'away', 'total'] as const) {
+      const pick = xm[market]?.[side]
+      if (pick && validProbability(pick.probability)) {
+        const team = side === 'home' ? home : side === 'away' ? away : secondaryLabels.total
+        rows.push({
+          id: `${market}-${side}`,
+          label: `${icon} ${secondaryLabels[market]} · ${team}`,
+          selection: `${pick.selection} ${pick.line ?? ''}`.trim(),
+          prob: pct(pick.probability),
+        })
+      }
+    }
+  }
+
+  const exact = xm.exact_score
+  if (exact?.score && validProbability(exact.probability)) {
+    rows.push({
+      id: 'exact-score',
+      label: lang === 'en' ? '🎯 Exact score' : lang === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact',
+      selection: exact.score,
+      prob: pct(exact.probability),
+    })
+  }
+
+  const scorer = (xm.possible_scorers || []).find(player => player?.name && player?.team && validProbability(player.probability))
+  if (scorer) {
+    rows.push({
+      id: 'scorer',
+      label: lang === 'en' ? '🥅 Possible scorer' : lang === 'ar' ? '🥅 الهداف المحتمل' : '🥅 Buteur possible',
+      selection: scorer.name,
+      prob: pct(scorer.probability),
+    })
+  }
+
+  return rows
+}
+
+/* ── Cotes réelles → tuiles (aucune tuile sans valeur publiée) ──────────── */
+
+function buildOddsTiles(odds: NonNullable<MatchData['odds']>): ConceptCOddsTile[] {
+  const tiles: ConceptCOddsTile[] = []
+  if (odds.home != null) tiles.push({ label: '1', value: String(odds.home) })
+  if (odds.draw != null) tiles.push({ label: 'N', value: String(odds.draw) })
+  if (odds.away != null) tiles.push({ label: '2', value: String(odds.away) })
+  if (odds.over25 != null) tiles.push({ label: 'O2.5', value: String(odds.over25), hot: odds.over25 >= 2.0 })
+  return tiles
+}
+
+/* ── Composant ──────────────────────────────────────────────────────────── */
+
+export default function ConceptCMatchCard({ match, index, status, lang, now }: {
+  match: MatchData
+  index: number
+  status: CardStatus
+  lang: Locale
+  now: number
+}) {
+  const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
+  const vKeyFact = localized(match.aiKeyFact, match.aiKeyFactEn)
+  const vAnalysis = localized(match.aiAnalysis, match.aiAnalysisEn)
+  const vFormSummary = localized(match.aiFormSummary, match.aiFormSummaryEn)
+  const vAbsences = localized(match.aiAbsences, match.aiAbsencesEn)
+  const vOddsInsight = localized(match.aiOddsInsight, match.aiOddsInsightEn)
+
+  /* Statut fin : un match « programmé » d'aujourd'hui bascule en live/terminé
+     via getDakarMatchStatus — exactement comme l'ancienne carte. */
+  const fine: CardStatus = useMemo(() => {
+    if (status === 'finished') return 'finished'
+    const s = getDakarMatchStatus(match.date, match.time, new Date(now))
+    if (s === 'live') return 'live'
+    if (s === 'finished') return 'finished'
+    return 'scheduled'
+  }, [status, match.date, match.time, now])
+
+  const bttsPick = match.aiPicks.find(pick => pick.market === 'BTTS')
+  const over25Pick = match.aiPicks.find(pick => pick.market === 'O2.5')
+  const otherMissingMarket: MissingMarket | undefined = bttsPick
+    ? (!over25Pick ? 'Over 2.5' : undefined)
+    : (!bttsPick && over25Pick ? 'BTTS' : undefined)
+
+  const matchPath = localizedPath(`/match/${generateMatchSlug(match.home, match.away, match.date)}`, lang)
+
+  /* Provenance véridique — bookmaker des cotes ou source des données, plus
+     l'échantillon observé, tels qu'ils sortent du pipeline public. */
+  const observedCount = typeof match.matchCountHome === 'number' && typeof match.matchCountAway === 'number'
+    ? match.matchCountHome + match.matchCountAway
+    : null
+  const sourceLabel = match.odds?.provider ?? (match.dataSource ? normalizeDataSource(match.dataSource, lang) : undefined)
+  const provenanceLabel = [
+    sourceLabel ? `${lang === 'en' ? 'Source' : lang === 'ar' ? 'المصدر' : 'Source'} ${sourceLabel}` : null,
+    observedCount != null ? `${observedCount} ${lang === 'en' ? 'recent matches' : lang === 'ar' ? 'مباريات حديثة' : 'matchs récents'}` : null,
+  ].filter(Boolean).join(' · ') || undefined
+
+  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, now) : null
+  const countdownLabel = fine === 'live'
+    ? (lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية')
+    : countdown
+      ? (lang === 'fr'
+          ? `Commence dans ${formatCountdown(countdown, lang)}`
+          : lang === 'en'
+            ? `Starts in ${formatCountdown(countdown, lang)}`
+            : `يبدأ بعد ${formatCountdown(countdown, lang)}`)
+      : undefined
+
+  /* Panneau d'analyse repliable — mêmes contenus que PredictionCardV2,
+     dans le même ordre (fait clé, forme, analyse, partage). */
+  const analysisBits: string[] = []
+  if (vAnalysis) analysisBits.push(vAnalysis)
+  if (vOddsInsight) analysisBits.push(vOddsInsight)
+  if (vAbsences) analysisBits.push(vAbsences)
+  const hasDetails = !!(vKeyFact || vFormSummary || analysisBits.length > 0)
+
+  const analysisPanel = hasDetails
+    ? {
+        summary: CC3_LABELS[lang].analyse ?? '🧠 Analyse et données',
+        content: (
+          <>
+            {vKeyFact && <p><strong>{vKeyFact}</strong></p>}
+            {vFormSummary && <p>{vFormSummary}</p>}
+            {analysisBits.length > 0 && (
+              <p>{analysisBits.reduce<string[]>((acc, bit, i) => (i === 0 ? [bit] : [...acc, ' ', bit]), [])}</p>
+            )}
+            <div className="pcv2__details-actions">
+              <ShareAnalysisButton
+                home={match.home}
+                away={match.away}
+                league={match.league}
+                date={match.date}
+                time={match.time}
+                bttsProbability={fmtPct(match.bttsProb, lang)}
+                over25Probability={fmtPct(match.over25Prob, lang)}
+                path={matchPath}
+                locale={lang}
+              />
+            </div>
+          </>
+        ),
+      }
+    : undefined
+
+  /* Données de la carte — exclusivement des champs de production réels. */
+  const cc3Data: ConceptCPrediction = {
+    id: match.key,
+    league: match.league,
+    kickoff: match.time || '--:--',
+    dayLabel: dayLabelFor(match.date, lang) ?? undefined,
+    status: fine === 'live' ? 'live' : fine === 'finished' ? 'finished' : 'upcoming',
+    home: match.home,
+    away: match.away,
+    markets: [
+      ...(bttsPick ? [{
+        id: 'btts',
+        name: marketVisualName('BTTS', lang),
+        ariaName: marketAriaName('BTTS', lang),
+        pick: bttsPick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
+        prob: Math.max(0, Math.min(100, bttsPick.proba * 100)),
+        probOther: Math.max(0, Math.min(100, (1 - bttsPick.proba) * 100)),
+        otherLabel: CC3_LABELS[lang].no ?? 'Non',
+      }] : []),
+      ...(over25Pick ? [{
+        id: 'over',
+        name: marketVisualName('O2.5', lang),
+        ariaName: marketAriaName('O2.5', lang),
+        pick: over25Pick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
+        prob: Math.max(0, Math.min(100, over25Pick.proba * 100)),
+        probOther: Math.max(0, Math.min(100, (1 - over25Pick.proba) * 100)),
+        otherLabel: CC3_LABELS[lang].no ?? 'Non',
+      }] : []),
+    ],
+    oddsLabel: match.odds ? (sourceLabel ? `💰 ${sourceLabel}` : undefined) : undefined,
+    odds: match.odds ? buildOddsTiles(match.odds) : undefined,
+    matchUrl: matchPath,
+  }
+
+  return (
+    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms` }}>
+      <PredictionCardCompact
+        data={cc3Data}
+        labels={CC3_LABELS[lang]}
+        homeLogoSlot={match.homeLogo ? <span className="cc3-logoslot"><TeamLogo src={match.homeLogo} name={match.home} /></span> : undefined}
+        awayLogoSlot={match.awayLogo ? <span className="cc3-logoslot"><TeamLogo src={match.awayLogo} name={match.away} /></span> : undefined}
+        countdownLabel={countdownLabel}
+        provenanceLabel={provenanceLabel}
+        vipTeaserSlot={<VipMarketTeaser locale={lang} />}
+        missingMarketSlot={otherMissingMarket
+          ? (
+            <div className="cc3-mmtile">
+              <span className="cc3-mmtile-label">{MISSING_MARKET_LABEL[otherMissingMarket][lang]}</span>
+              <MissingMarketVipLink locale={lang} market={otherMissingMarket} />
+            </div>
+          )
+          : undefined}
+        analysisPanel={analysisPanel}
+        extraMarkets={buildExtraMarketRows(match.aiExtendedMarkets, match.home, match.away, lang)}
+        showIdBadge={false}
+      />
+    </div>
+  )
+}
