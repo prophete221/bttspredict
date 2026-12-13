@@ -2261,3 +2261,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun libellé, nom de plan, prix, texte, callback, accès, méthode de paiement ou parcours n'a été modifié.
 - Tests ajoutés pour interdire le retour des trois anciennes couleurs et vérifier les tokens partagés ainsi que le miroir RTL.
 - La prochaine capture Playwright doit confirmer le rendu corrigé avant de considérer la partie VIP comme terminée.
+
+### 80.2. Suppression du dernier accent champagne VIP
+
+- La capture Playwright du 13 décembre a confirmé que les cartes et CTA de formules étaient passés en lavande, mais un ancien jeton global `--vipx-gold` colorait encore le libellé « Les formules ».
+- La feuille `vip.css` a été harmonisée sur les tokens graphite/lavande. L'accent principal secondaire reste bleu, WhatsApp conserve son vert de marque et les avertissements restent ambre.
+- Les surfaces de paiement crypto, les sélections de réseau/actif et les boutons restent visuellement cohérents ; aucun montant, adresse, méthode, parcours ou texte n'a été modifié.
+- Un test interdit le retour des anciennes couleurs champagne dans la feuille VIP.
