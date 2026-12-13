@@ -114,6 +114,7 @@ jobs:
           # (Settings > Secrets and variables > Actions > Variables).
           # Si absente, le build reste fonctionnel, sans tracking.
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          BTTSP_CODE_ONLY_BUILD: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
 
   vip-candidates-only:
     name: Private VIP candidate generation and approval sync
@@ -509,6 +510,7 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           CODE_ONLY_MODE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
+          SITE_WIDE_CODE_ONLY_MODE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]') && contains(github.event.head_commit.message, '[site-wide-cards]') }}
           HISTORY_JSON_MODE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[history-json]') }}
         run: |
           set -euo pipefail
@@ -555,11 +557,15 @@ jobs:
           const stats = JSON.parse(fs.readFileSync('out/deploy-diff-stats.json', 'utf8'))
           const expectedCodeOnly = process.env.CODE_ONLY_MODE === 'true'
           const expectedHistoryJson = process.env.HISTORY_JSON_MODE === 'true'
+          const expectedSiteWideCodeOnly = process.env.SITE_WIDE_CODE_ONLY_MODE === 'true'
           if (plan.codeOnly !== expectedCodeOnly || stats.codeOnlyMode !== expectedCodeOnly || plan.diffFileCount !== stats.changedCount || plan.remoteManifestUpdated !== !expectedCodeOnly || stats.remoteManifestMustNotBePublished !== expectedCodeOnly) {
             throw new Error('Le plan allowlist ne correspond pas au diff validé ou au mode code-only')
           }
           if (plan.historyJsonMode !== expectedHistoryJson || stats.historyJsonMode !== expectedHistoryJson) {
             throw new Error('Le plan allowlist ne correspond pas au mode history-json demandé')
+          }
+          if (plan.includeRenderedPages !== expectedSiteWideCodeOnly || stats.includeRenderedPages !== expectedSiteWideCodeOnly || (expectedSiteWideCodeOnly && (!expectedCodeOnly || expectedHistoryJson))) {
+            throw new Error('Le plan allowlist ne correspond pas au mode site-wide-cards demandé')
           }
           if (expectedHistoryJson) {
             if (!expectedCodeOnly) throw new Error('Le mode history-json exige code-only')
@@ -572,7 +578,7 @@ jobs:
             throw new Error('Une donnée/archive est présente dans le transfert code-only')
           }
           if (expectedHistoryJson) console.log('[ftp-allowlist] JSON data autorisés exactement: history-exclusions.json, win-history.json; toutes les autres données restent exclues.')
-          console.log(`[ftp-allowlist] diff=${plan.diffFileCount}; upload=${plan.uploadFileCount}; bytes=${plan.uploadBytes}; codeOnly=${plan.codeOnly}; historyJsonMode=${plan.historyJsonMode}`)
+          console.log(`[ftp-allowlist] diff=${plan.diffFileCount}; upload=${plan.uploadFileCount}; bytes=${plan.uploadBytes}; codeOnly=${plan.codeOnly}; historyJsonMode=${plan.historyJsonMode}; renderedPages=${plan.includeRenderedPages}`)
           const commitMessage = process.env.DEPLOY_COMMIT_MESSAGE || ''
           if (commitMessage.includes('[ar-popup-deploy]')) {
             const count = commitMessage.match(/\[lws-files=(\d+)\]/)

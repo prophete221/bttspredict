@@ -32,5 +32,8 @@ describe('Concept C global card system', () => {
     expect(deploy).toContain("inputs.mode == 'code'")
     expect(deploy).toContain('[code-only]')
     expect(deploy).toContain('CODE_ONLY_MODE')
+    expect(deploy).toContain('SITE_WIDE_CODE_ONLY_MODE')
+    expect(deploy).toContain('[site-wide-cards]')
+    expect(deploy).toContain('--include-rendered-pages')
   })
 })

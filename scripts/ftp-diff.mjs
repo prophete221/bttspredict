@@ -5,7 +5,7 @@
  * Manifeste v2 :
  *   { version: 2, generatedAt, fileCount, totalBytes, files: { path: { hash, size } } }
  *
- * prepare [--require-prev] [--allow-legacy-v1] [--live-inventory=<tsv>] [--force-path=<path> ...] [--code-only --history-json-only]
+ * prepare [--require-prev] [--allow-legacy-v1] [--live-inventory=<tsv>] [--force-path=<path> ...] [--code-only --history-json-only --include-rendered-pages]
  *   - génère out/deploy-manifest.json (v2)
  *   - compare au manifeste précédent out/deploy-manifest.prev.json
  *   - avec --require-prev : refuse si prev absent, version/schéma invalides
@@ -80,7 +80,9 @@ const EXCLUDED_FILES = new Set([
 // Dossiers internes du déploiement exclus du manifeste et du transfert.
 const EXCLUDED_DIRS = new Set(['predeploy-backups', 'ftp-diag'])
 
-// En code-only, les données et les documents pré-rendus restent distants par défaut.
+// En code-only, les données et documents pré-rendus restent distants par défaut.
+// Exception [site-wide-cards] : publier les shells HTML/RSC différentiels avec leurs assets,
+// sans jamais autoriser les JSON ni les archives.
 // Exception ciblée : les deux pages Score exact IA sont client-driven et lisent
 // /predictions.json à l'exécution; leurs shells HTML/RSC doivent être publiés
 // avec les chunks pour que le navigateur charge la nouvelle page.
@@ -106,10 +108,11 @@ function isCodeOnlyRenderedPage(rel) {
   )
 }
 
-function isCodeOnlyDataPath(rel, historyJsonOnly = false) {
+function isCodeOnlyDataPath(rel, { historyJsonOnly = false, includeRenderedPages = false } = {}) {
   const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
   const isAllowedHomeShell = rel === 'index.html' && !historyJsonOnly
-  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel) && !isAllowedHomeShell) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
+  const excludeRenderedDocument = isRenderedDocument && !includeRenderedPages && !isCodeOnlyRenderedPage(rel) && !isAllowedHomeShell
+  return excludeRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
 }
 
 function walk(dir, base = dir, acc = []) {
@@ -251,6 +254,11 @@ function cmdPrepare() {
   const allowLegacyV1 = process.argv.includes('--allow-legacy-v1')
   const codeOnly = process.argv.includes('--code-only')
   const historyJsonOnly = process.argv.includes('--history-json-only')
+  const includeRenderedPages = process.argv.includes('--include-rendered-pages')
+  if (includeRenderedPages && (!codeOnly || historyJsonOnly)) {
+    console.error('[ftp-diff] --include-rendered-pages exige --code-only et est incompatible avec --history-json-only.')
+    process.exit(1)
+  }
   if (historyJsonOnly && !codeOnly) {
     console.error('[ftp-diff] --history-json-only exige aussi --code-only.')
     process.exit(1)
@@ -352,7 +360,7 @@ function cmdPrepare() {
   }
 
   const codeOnlyExcludedPaths = codeOnly
-    ? [...new Set(changed.filter((rel) => isCodeOnlyDataPath(rel, historyJsonOnly) && !(historyJsonOnly && HISTORY_JSON_ONLY_FILES.has(rel))))].sort()
+    ? [...new Set(changed.filter((rel) => isCodeOnlyDataPath(rel, { historyJsonOnly, includeRenderedPages }) && !(historyJsonOnly && HISTORY_JSON_ONLY_FILES.has(rel))))].sort()
     : []
   const codeOnlyExcludedSet = new Set(codeOnlyExcludedPaths)
   const transferPaths = changed.filter((rel) => !codeOnlyExcludedSet.has(rel))
@@ -382,6 +390,7 @@ function cmdPrepare() {
     changedPaths: transferChangedPaths,
     codeOnlyMode: codeOnly,
     historyJsonMode: historyJsonOnly,
+    includeRenderedPages,
     codeOnlyExcludedPaths,
     codeOnlyExcludedBytes,
     remoteManifestMustNotBePublished: codeOnly,
@@ -393,7 +402,7 @@ function cmdPrepare() {
       `(new=${transferNewPaths.length}, changed=${transferChangedPaths.length}, bytesToAdd=${transferBytesToAdd}) → ${LIST}`,
   )
   if (codeOnly) {
-    console.log(`[ftp-diff] code-only: ${codeOnlyExcludedPaths.length} fichiers de données exclus (${codeOnlyExcludedBytes} octets); manifeste distant à conserver inchangé.`)
+    console.log(`[ftp-diff] code-only: ${codeOnlyExcludedPaths.length} fichiers data exclus (${codeOnlyExcludedBytes} octets); renderedPages=${includeRenderedPages}; manifeste distant inchangé.`)
   }
   if (historyJsonOnly) {
     console.log('[ftp-diff] history-json-only: seuls win-history.json et history-exclusions.json sont autorisés en données; ils doivent être forcés par l’appelant.')
@@ -415,6 +424,6 @@ if (cmd === 'prepare') cmdPrepare()
 else if (cmd === 'finish') cmdFinish()
 else if (cmd === 'manifest') cmdManifest()
 else {
-  console.error('Usage: node scripts/ftp-diff.mjs [prepare|finish|manifest] [--require-prev] [--code-only] [--history-json-only] [--force-path=<path> ...]')
+  console.error('Usage: node scripts/ftp-diff.mjs [prepare|finish|manifest] [--require-prev] [--code-only] [--history-json-only] [--include-rendered-pages] [--force-path=<path> ...]')
   process.exit(1)
 }
