@@ -2143,3 +2143,89 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Artefact dev connu (préexistant) : conflit public/route `/predictions.json` en `next dev` — sans effet en production statique (le fichier public sert la donnée) ; filtré des contrôles console avec justification.
 - Protégés intacts : `PredictionCardV2.tsx`, `MatchCenter.tsx`, pages SEO (titres/textes/canonical/hreflang), `globals.css`, sitemap/robots — diff = composants Concept C + adaptateur + dashboard (délégation) + tests. Les pages protégées ne rendent pas ce dashboard.
 - CI/PR/fusion/déploiement : à compléter après création de la PR et exécution du workflow de production (§71-bis).
+
+
+## 72. Audit technique approfondi et correctifs d’intégrité Concept C — 13 décembre 2026
+
+- Branche de correction dédiée : `fix/concept-c-data-integrity-2026-12-13`, créée depuis le commit `503f3b5b7a449ff8a4cb4a6b09044e58c1bad9b4`. Aucun changement direct sur `main`.
+- Audit source approfondi des composants Concept C, de l’adaptateur, du modèle `BttsTodayMatchData`, du validateur `getGeminiPicks`, du dashboard et des tests existants.
+- Défauts confirmés :
+  1. Le côté opposé d’un marché était toujours libellé « Non », y compris lorsque la sélection était elle-même « Non ».
+  2. Un objet `odds` présent mais entièrement vide pouvait afficher le nom du bookmaker sans aucune cote exploitable.
+  3. Les matchs terminés sans score transmis affichaient deux tirets dans les emplacements de score, ce qui pouvait être interprété comme une valeur de résultat.
+  4. Le libellé « Aujourd’hui / Demain » utilisait `new Date()` au lieu de l’instant `now` partagé par le dashboard, créant un risque de divergence à minuit Dakar.
+  5. Les champs de résultat déjà validés par `getGeminiPicks` (`status`, `finalScore`) n’étaient pas transmis à Concept C.
+- Correctifs appliqués sur la branche : inversion du libellé adverse selon la sélection ; validation des cotes décimales (nombre fini strictement supérieur à 1) et masquage du fournisseur si aucune cote n’est exploitable ; suppression des scores de substitution ; propagation d’un score uniquement si les picks réglés portent un statut `WON/LOST`, un score au format valide et un score identique entre les marchés réglés ; calcul des libellés relatifs à partir du même instant Dakar ; rejet des probabilités non finies ou hors intervalle au point d’adaptation.
+- Tests de régression ajoutés ou ajustés dans `tests/concept-c-card.test.tsx` et `tests/concept-c-integration.test.tsx` : sélection Non, score absent, score réel, résultats contradictoires, bookmaker sans cote, trois langues et minuit Dakar.
+- Périmètre protégé : aucune page SEO protégée, métadonnée, URL, sitemap, robots, donnée publique, historique, logique VIP/paiement ou déploiement modifié.
+- **Validation à ce stade** : modifications préparées sur la branche. Les tests locaux, ESLint, TypeScript, build et captures navigateur ne sont pas déclarés exécutés ici ; attendre les workflows réels de la PR avant tout verdict.
+- Suite de l’audit : vérifier les statuts de résultats réels dans le JSON public, les cartes en états planifié/live/terminé, les trois langues, les breakpoints 320/390/768/1440, les régressions SEO/VIP et le workflow FTP sans exécuter de déploiement.
+
+
+### Complément de l’audit des données publiques — 13 décembre 2026
+
+- Lecture du snapshot réel `public/predictions.json` sur `main` : 42 lignes Gemini dans `free` + `predictions`; 10 lignes portent `PENDING`, 32 n'ont pas de statut de règlement, et aucune ligne de ce snapshot ne porte simultanément `WON/LOST` et un score final. Les lignes dupliquées par fixture sont regroupées par le constructeur du dashboard.
+- Conséquence : aucun score final ne doit apparaître sur les cartes actuelles de ce snapshot. Le nouvel adaptateur n'affichera un résultat que si un pick réglé possède un score valide, que les marchés concernés partagent le même score et que le statut WON/LOST concorde avec le résultat mathématique du marché (BTTS ou Over 2.5).
+- Couverture supplémentaire : test du rejet d'un statut incohérent avec score/sélection, des probabilités NaN/hors intervalle et des cotes non finies ou ≤ 1.
+
+
+## 73. Généralisation du style Concept C à toutes les cartes du site — 13 décembre 2026
+
+- Nouvelle demande du propriétaire : appliquer la direction visuelle de la carte Concept C à toutes les familles de cartes du site, puis publier en code-only.
+- Audit du dépôt (2 078 fichiers suivis) : les surfaces étaient réparties entre plusieurs couches historiques (bttspredict-design-system.css, refonte-2026.css, identity-2026.css, art-2026.css, vip.css), des classes sémantiques (.prediction-match-card, .hp-mc-card, .btx-card, .correct-score-card, .competition-match-card, .match-dashboard-panel, .vipx-*) et de nombreuses cartes JSX à fonds/bordures codés en dur.
+- Direction commune retenue : surface graphite en dégradé vertical discret --at-surface-1 vers --at-surface-2, bordure hairline --at-line, rayon 14 px, ombre --at-shadow-1, survol neutre sans perspective ni zoom. Les sous-cartes restent plus creusées (--at-inset) et compactes. Les couleurs fonctionnelles (BTTS bleu glacier, Over/VIP lavande, WIN/LOST/PENDING) restent sémantiques et ne sont pas recolorées.
+- Familles couvertes par le système global : cartes de pronostics et Match Center, scores exacts, compétitions, cartes statistiques et historiques, panneaux d'analyse/fiche match, cartes VIP et historique VIP, méthodologie, contenus promo/partenaires, cartes génériques UI et tuiles d'information explicitement marquées.
+- Les cartes VIP conservent les parcours existants : essai 72 h, Gold 10 $, Diamond+ 30 $, CTA, destinations, paiement crypto et historique. Seule la surface visuelle est harmonisée ; aucun flux ni montant n'est modifié.
+- Pages SEO protégées : aucune copie, aucun titre/H1, aucune description, canonical, hreflang, donnée structurée, URL, sitemap ou robots n'est réécrit. Le style global peut s'appliquer visuellement aux cartes qui y existent.
+- Prévisualisation CI élargie aux routes accueil, pronostics, score exact, VIP, historique, résultats vérifiés, compétitions, statistiques Over 2.5 et méthodologie afin de contrôler les familles de cartes réelles.
+- Déploiement demandé : code-only via le workflow de production existant (build + transfert FTP allowlist), sans rafraîchissement de public/predictions.json, sans génération VIP, sans mise à jour d'historique, sans purge/prune FTP. Le commit de fusion devra porter explicitement le marqueur [code-only] ; le job de déploiement sera vérifié avant/après. Aucun déploiement ne doit partir depuis une branche ou un événement PR.
+- État : couche de style et marqueurs en cours d'implémentation sur la branche de PR #207 ; tests CI et captures multi-pages à exécuter sur le commit final avant fusion. main et la production restent inchangés à ce stade.
+
+- Mode site-wide code-only : les copies FTP live de robots.txt et sitemap.xml sont restaurées à l'identique avant le manifeste, leurs empreintes restent dans l'état safe, elles ne sont pas uploadées et aucune notification IndexNow n'est envoyée. La date de revue promotionnelle déjà publiée est conservée pendant le build.
+
+---
+
+## 74. Reprise validée — réparations CI et verrouillage SEO — 13 décembre 2026
+
+- Référence de travail active pour cette tâche : branche `fix/concept-c-data-integrity-2026-12-13`, PR #207. Les anciennes références historiques à `visual/refonte-finale-2026-12-12` dans les sections précédentes ne remplacent pas cette référence active.
+- Validation du propriétaire : poursuivre la généralisation du système de cartes Concept C, avec protection SEO stricte.
+- Verrou SEO renforcé : les cinq pages protégées conservent octet pour octet leurs textes éditoriaux, titres, H1 protégés, descriptions, métadonnées, canonicals, hreflang, données structurées, URL et signaux de classement. Aucun changement de sitemap, robots, redirection ou contenu indexable sans autorisation explicite. Les tests `seo-preservation` doivent passer sans réinitialiser ni recalculer les empreintes de référence.
+- Les changements visuels restent limités aux surfaces, bordures, rayons, ombres, espacements et états visuels des cartes. Aucun flux de données, lien affilié, fonctionnalité, paiement VIP ou libellé protégé ne doit être altéré.
+- Réparation CI #1 : suppression des trois fermetures parasites après le test « deploys refreshed localized promo shells… » dans `tests/ftp-diff-force.test.ts`; les tests suivants restent dans le même bloc `describe`.
+- Réparation CI #2 : `tests/art-system.test.ts` vérifie désormais que `site-card-system.css` est chargé après `art-2026.css`, lequel reste après `hologram-2026.css`. L'ordre CSS voulu n'est pas affaibli pour satisfaire l'ancien test.
+- Commits de réparation : `b051137830a8f68ab015455af34371ddee382458` (FTP test) puis `efeb7f495eda500ee400a2a86994f8ce5d39693c` (test d'ordre CSS).
+- État de validation après ces commits : attendre et inspecter les nouveaux workflows PR #207. Les anciens runs `49127888033` et `49127888043` sont les exécutions échouées antérieures aux réparations, pas une preuve du nouvel état.
+- Aucun merge, aucune modification de `main`, aucun déploiement ou transfert FTP n'est autorisé par cette validation. Le déploiement code-only ne pourra être envisagé qu'après tous les tests, captures multi-pages et contrôles SEO, puis autorisation distincte.
+
+
+## 75. Correction du lint JSX — 13 décembre 2026
+
+- Contrôle du workflow PR #207, run `49136907531` : Vitest complet vert (150 fichiers, 1 084 tests) et tests Python verts (49/49). L'étape ESLint échouait sur deux erreurs de parsing, dans `VipCardWidget.tsx:8` et `WinHistory.tsx:80`. Le typecheck et le build étaient donc ignorés par le workflow.
+- Cause confirmée : guillemet fermant manquant dans deux attributs `className` juste avant les objets `style` sur les cartes VIP et historique. Correction syntaxique minimale, sans modification de texte, données, calculs, URL, parcours VIP, SEO ou métadonnées.
+- Fichiers corrigés sur la branche active `fix/concept-c-data-integrity-2026-12-13` uniquement. Aucun changement sur `main`, aucun merge et aucun déploiement.
+- Validation requise sur le nouveau SHA : Vitest, Python, ESLint, TypeScript, build, captures visuelles et contrôle SEO complet. Ne pas considérer le lint corrigé comme vert avant le retour du workflow.
+
+
+## 76. Deuxième correction ESLint — tendance 14 jours — 13 décembre 2026
+
+- Les workflows du commit `d04845e` confirment que les tests applicatifs et Python passent, mais ESLint échoue encore sur `WinHistory.tsx:136`.
+- Inspection de la ligne fautive : un autre attribut `className` du bloc « Tendance 14 jours » avait également son guillemet fermant manquant (`p-4>`). Correction limitée à l'ajout du guillemet, sans changement de contenu ni de comportement.
+- Le premier correctif syntaxique n'avait donc pas couvert toutes les occurrences du fichier. Revalidation complète exigée sur le nouveau commit. Aucun changement SEO, aucune modification de `main`, aucun merge/déploiement.
+
+
+## 77. Troisième correction ESLint — tableau d'historique — 13 décembre 2026
+
+- Les workflows `49138244087` et `49138244113` sur le commit `00e05c5` confirment : tests applicatifs et Python verts, mais ESLint échoue dans `WinHistory.tsx:159` (colonne 50). Le workflow visuel s'arrête aussi avant TypeScript/build/captures navigateur ; seul l'artefact de contrôle a été téléversé.
+- Inspection de la source exacte : le conteneur du tableau « Derniers résultats vérifiés » (ligne 158) avait encore un guillemet fermant manquant dans son attribut `className` après `p-4`. Correction syntaxique minimale effectuée sur la branche active uniquement.
+- Les jobs de déploiement de la PR sont restés ignorés. Aucun merge, aucune modification de `main` et aucun transfert de production.
+- Relancer la suite complète et corriger uniquement sur preuve de nouveaux logs. TypeScript, build, captures multi-pages et audit de préservation SEO restent à valider.
+
+
+## 78. Validation CI et audit visuel — 13 décembre 2026
+
+- Nouveau head PR #207 : commit de documentation `51b9f6b43063f0b1cfffeb6629d02eabc450fdfd` (inclut le correctif source précédent `a1e358d24c4478bae8b9b54572d3e2a74da0b1aa`).
+- Workflow `49138696725` : succès. Vitest 150 fichiers / 1 084 tests ; Python 49/49 ; ESLint réussi ; `tsc --noEmit` réussi ; build Next.js/export statique réussi (200 pages générées). Les vérifications post-build SEO, JSON-LD, attributs alt, contenu BTTS statique, liens promo arabes et liens internes match sont passées. Le dry-run de génération d'historique a explicitement confirmé aucune écriture.
+- Workflow visuel `49138696740` : succès. Audit Playwright ciblé sur 15 routes, 45 captures, 0 échec ; 6 contact sheets et 3 captures de consentement. Artefact réel `bttspredict-modified-pages-visual-audit` (130 fichiers, ID `16686213249`, rétention 14 jours) : https://github.com/prophete221/bttspredict/actions/runs/49138696740/artifacts/16686213249.
+- Limite de couverture : l'audit visuel couvre les 15 routes explicitement listées dans les logs, pas les 198 routes du site. L'aperçu de cette tâche n'est pas une validation exhaustive de chaque page/langue/breakpoint.
+- Les étapes de collecte/enrichissement des pronostics publics ont été ignorées dans le workflow PR ; aucune donnée publique n'a été rafraîchie. Les jobs `deploy`, configuration de routage et génération VIP sont restés `skipped` : aucun transfert ni publication de production.
+- Résultat : suite CI de la PR verte et aperçu visuel ciblé vert. L'audit différentiel complet des cinq pages SEO protégées et le dry-run détaillé de l'allowlist FTP restent des contrôles distincts avant toute fusion/publication. Aucun merge, aucune modification de `main` et aucun déploiement.

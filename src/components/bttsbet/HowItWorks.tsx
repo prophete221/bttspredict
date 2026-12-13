@@ -69,7 +69,7 @@ export default function HowItWorks() {
         </div>
         <motion.div initial="hidden" className="grid md:grid-cols-3 gap-5">
           {CARDS.map((card) => (
-            <div key={card.step} className="squircle-lg p-6 relative group hover:border-success/30 transition-all">
+            <div key={card.step} data-site-card="true" className="squircle-lg p-6 relative group hover:border-success/30 transition-all">
               <div className="absolute top-4 right-4 text-[10px] font-mono text-cendre tabular-nums">{card.step}</div>
               <div className="w-12 h-12 rounded-xl bg-success/10 border border-success/20 flex items-center justify-center text-success mb-4 group-hover:scale-110 transition-transform">
                 {card.icon}

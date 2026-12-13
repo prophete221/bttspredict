@@ -77,24 +77,24 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
     <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={`promo-status-${bookmaker}-${lang}`}
       data-promo-value={`${bookmaker}-${lang}`}
       className="mx-auto my-5 w-full min-w-0 max-w-4xl overflow-x-clip px-4 sm:px-6">
-      <div className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-6">
+      <div data-site-card="true" className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-6">
         <h2 id={`promo-status-${bookmaker}-${lang}`} className="text-lg font-bold text-[var(--at-text-1)] sm:text-xl">{copy.title}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--at-text-2)]">{copy.intro}</p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
+          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
             <dt className="text-xs font-semibold text-[var(--at-text-3)]">{copy.code}</dt>
             <dd className="mt-1 font-mono text-lg font-bold text-[var(--at-accent-bright)]"><bdi dir="ltr">{info.code}</bdi></dd>
           </div>
-          <div className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
+          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
             <dt className="text-sm font-semibold text-[var(--at-text-1)]">{copy.activation}</dt>
             <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.activationText}</dd>
           </div>
-          <div className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
+          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
             <dt className="text-sm font-semibold text-[var(--at-text-1)]">{copy.offer}</dt>
             <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.offerText}</dd>
           </div>
         </dl>
-        <div className="mt-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3" data-promo-worldwide>
+        <div data-site-card="sub" className="mt-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3" data-promo-worldwide>
           <p className="text-sm font-semibold text-[var(--at-text-1)]">{copy.worldwide}</p>
           <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.worldwideText}</p>
         </div>

@@ -98,7 +98,7 @@ function validateRelativePath(value, label) {
   return normalized
 }
 
-export function buildSafeStateSeed(baseState, manifest, forceUploadPaths = [...FORCE_UPLOAD]) {
+export function buildSafeStateSeed(baseState, manifest, forceUploadPaths = [...FORCE_UPLOAD], { preserveSeoRoots = false } = {}) {
   if (!manifest || typeof manifest.files !== 'object' || !manifest.files) throw new Error('Manifeste local invalide')
   const localFiles = new Set(Object.keys(manifest.files).map(name => validateRelativePath(name, 'Chemin du manifeste')))
   if (!localFiles.has('robots.txt') || !localFiles.has('sitemap.xml') || !localFiles.has('.htaccess')) {
@@ -132,7 +132,7 @@ export function buildSafeStateSeed(baseState, manifest, forceUploadPaths = [...F
   }
   const state = { ...baseState, version: '1.0.0', data: retained }
   const retainedPaths = retained.map(entry => `${entry.type}:${normalizeStatePath(entry.name)}`)
-  if (retainedPaths.some(key => key.endsWith(':robots.txt') || key.endsWith(':sitemap.xml'))) {
+  if (!preserveSeoRoots && retainedPaths.some(key => key.endsWith(':robots.txt') || key.endsWith(':sitemap.xml'))) {
     throw new Error('robots.txt ou sitemap.xml serait resté dans l’état, upload forcé non garanti')
   }
   return {
@@ -144,7 +144,9 @@ export function buildSafeStateSeed(baseState, manifest, forceUploadPaths = [...F
       forcedUploadStateRecordCount: droppedForceUpload,
       forcedUploadPaths: [...forced].sort(),
       currentExportFileCount: localFiles.size,
-      policy: 'L’état remis à FTP-Deploy ne contient que les chemins encore présents dans l’export; aucun fichier distant absent du build ne peut être supprimé par l’action. robots.txt et sitemap.xml sont forcés à l’upload. Les suppressions Match sont séparées et ciblées par LFTP.',
+      policy: preserveSeoRoots
+        ? 'L’état remis à FTP-Deploy ne contient que les chemins encore présents dans l’export; robots.txt et sitemap.xml gardent leurs empreintes distantes en mode site-wide code-only; aucun fichier distant absent du build ne peut être supprimé par l’action.'
+        : 'L’état remis à FTP-Deploy ne contient que les chemins encore présents dans l’export; aucun fichier distant absent du build ne peut être supprimé par l’action. robots.txt et sitemap.xml sont forcés à l’upload. Les suppressions Match sont séparées et ciblées par LFTP.',
     },
   }
 }
@@ -204,6 +206,11 @@ function main() {
   const previousSitemapPath = path.join(predeployDir, 'sitemap.xml')
   const now = args.now || new Date().toISOString()
   if (Number.isNaN(new Date(now).getTime())) throw new Error('--now invalide')
+  const codeOnlyMode = process.env.CODE_ONLY_MODE === 'true'
+  const historyJsonMode = process.env.HISTORY_JSON_MODE === 'true'
+  const includeRenderedPages = process.env.SITE_WIDE_CODE_ONLY_MODE === 'true'
+  if (historyJsonMode && !codeOnlyMode) throw new Error('HISTORY_JSON_MODE exige CODE_ONLY_MODE=true')
+  if (includeRenderedPages && (!codeOnlyMode || historyJsonMode)) throw new Error('SITE_WIDE_CODE_ONLY_MODE exige code-only normal')
 
   for (const file of [
     path.join(predeployDir, 'robots.txt'),
@@ -270,21 +277,33 @@ function main() {
     `--now=${now}`,
   ])
 
+  if (includeRenderedPages) {
+    // La refonte ne modifie aucun signal SEO : restaurer les fichiers live exacts
+    // avant de recalculer le manifeste et ne pas les inclure dans l'allowlist.
+    const preservedRoots = [
+      ['robots.txt', path.join(predeployDir, 'robots.txt')],
+      ['sitemap.xml', previousSitemapPath],
+    ]
+    for (const [name, source] of preservedRoots) {
+      if (!fs.existsSync(source) || fs.statSync(source).size === 0) throw new Error(`Racine SEO distante absente en code-only : ${name}`)
+      fs.copyFileSync(source, path.join(outDir, name))
+    }
+  }
+
   // Le sitemap filtré doit refléter l'empreinte réellement publiée. .htaccess
   // reste celui du build et est exclu de l'action FTPS; il est remplacé ensuite
   // par l'ancienne méthode LFTP temporaire + rename, après réussite de l'upload.
   runNode(['scripts/ftp-diff.mjs', 'manifest'])
-  const codeOnlyMode = process.env.CODE_ONLY_MODE === 'true'
-  const historyJsonMode = process.env.HISTORY_JSON_MODE === 'true'
-  if (historyJsonMode && !codeOnlyMode) throw new Error('HISTORY_JSON_MODE exige CODE_ONLY_MODE=true')
   const diffArgs = ['scripts/ftp-diff.mjs', 'prepare', '--require-prev', '--allow-legacy-v1']
   if (codeOnlyMode) diffArgs.push('--code-only')
+  if (includeRenderedPages) diffArgs.push('--include-rendered-pages')
   if (historyJsonMode) diffArgs.push('--history-json-only', '--force-path=win-history.json', '--force-path=history-exclusions.json')
   runNode(diffArgs)
   const diffStatsPath = path.join(outDir, 'deploy-diff-stats.json')
   const diffStats = JSON.parse(fs.readFileSync(diffStatsPath, 'utf8'))
   if (diffStats.codeOnlyMode !== codeOnlyMode) throw new Error('Le mode du diff ne correspond pas au mode de déploiement')
   if (diffStats.historyJsonMode !== historyJsonMode) throw new Error('Le mode history-json du diff ne correspond pas au mode de déploiement')
+  if (diffStats.includeRenderedPages !== includeRenderedPages) throw new Error('Le mode de shells HTML du diff ne correspond pas au mode site-wide-cards')
   runNode([
     'scripts/prepare-ftp-upload-allowlist.mjs', 'plan',
     `--manifest=${currentManifestPath}`,
@@ -293,9 +312,10 @@ function main() {
     `--plan=${path.join(outDir, 'deploy-upload-plan.json')}`,
     `--code-only=${codeOnlyMode}`,
     `--history-json-only=${historyJsonMode}`,
+    `--include-rendered-pages=${includeRenderedPages}`,
   ])
   const manifest = JSON.parse(fs.readFileSync(currentManifestPath, 'utf8'))
-  const { state: seedState, report: stateReport } = buildSafeStateSeed(baseState, manifest)
+  const { state: seedState, report: stateReport } = buildSafeStateSeed(baseState, manifest, includeRenderedPages ? [] : [...FORCE_UPLOAD], { preserveSeoRoots: includeRenderedPages })
 
   fs.mkdirSync(path.dirname(stateSeedPath), { recursive: true })
   fs.writeFileSync(stateSeedPath, `${JSON.stringify(seedState)}\n`)
@@ -313,6 +333,7 @@ function main() {
   stateReport.differentialTransfer = {
     codeOnlyMode,
     historyJsonMode,
+    includeRenderedPages,
     explicitlyAllowedHistoryJsonPaths: historyJsonMode ? ['history-exclusions.json', 'win-history.json'] : [],
     changedPathCount: diffStats.changedCount,
     bytesToAdd: diffStats.bytesToAdd,
@@ -322,12 +343,12 @@ function main() {
     matchOnlyInventoryUsedForDiff: false,
   }
   stateReport.htaccessSource = 'build/.htaccess; excluded from FTP-Deploy and published after success through the historical temporary-upload + rename method'
-  stateReport.robotsSource = 'build/public/robots.txt; its state entry is omitted so the new content is uploaded'
-  stateReport.sitemapSource = 'build sitemap merged with the previous remote sitemap; Match routes and Arabic routes outside the five-page promo allowlist are removed, while current build URLs replace their previous entries; its state entry is omitted so the filtered sitemap is uploaded'
+  stateReport.robotsSource = includeRenderedPages ? 'site-wide code-only: live robots.txt preserved; no SEO root file upload' : 'build/public/robots.txt; its state entry is omitted so the new content is uploaded'
+  stateReport.sitemapSource = includeRenderedPages ? 'site-wide code-only: live sitemap.xml preserved; no sitemap or canonical/URL signal update' : 'build sitemap merged with the previous remote sitemap; Match routes and Arabic routes outside the five-page promo allowlist are removed, while current build URLs replace their previous entries; its state entry is omitted so the filtered sitemap is uploaded'
   fs.writeFileSync(path.join(outDir, 'ftp-action-state-report.json'), `${JSON.stringify(stateReport, null, 2)}\n`)
 
   console.log(`[ftp-plan] state=${baseStateSource}; local=${stateReport.currentExportFileCount} published paths; ${stateReport.retainedRecordCount}/${stateReport.baseRecordCount} state records retained; ${stateReport.droppedRemoteOnlyRecordCount} remote-only records excluded from action; force uploads=${[...FORCE_UPLOAD].join(', ')}`)
-  console.log(`[ftp-plan] differential: ${diffStats.changedCount} paths, ${diffStats.bytesToAdd} bytes; codeOnly=${codeOnlyMode}; historyJsonMode=${historyJsonMode}; Match-only inventory is not used as a complete server inventory`)
+  console.log(`[ftp-plan] differential: ${diffStats.changedCount} paths, ${diffStats.bytesToAdd} bytes; codeOnly=${codeOnlyMode}; historyJsonMode=${historyJsonMode}; includeRenderedPages=${includeRenderedPages}; Match-only inventory is not used as a complete server inventory`)
   console.log(`[ftp-plan] AR popup cleanup: ${arCleanupPlan.candidateCount} exact candidates from ${arCleanupPlan.routeCount} known slugs and the local reference manifest; zero deletions until the popup is live and each FTP SIZE is confirmed`)
 }
 

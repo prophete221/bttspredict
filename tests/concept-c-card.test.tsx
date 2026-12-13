@@ -113,7 +113,7 @@ describe("PredictionCardCompact (Server Component pur)", () => {
     expect(container.querySelector(".cc3-empty")!.textContent).toMatch(/march/i);
   });
 
-  it("match terminé sans score transmis → tiret explicite « – »", () => {
+  it("match terminé sans score transmis → aucun score fictif n'est rendu", () => {
     const { container } = render(
       <PredictionCardCompact
         data={{
@@ -121,15 +121,33 @@ describe("PredictionCardCompact (Server Component pur)", () => {
           status: "finished",
           homeScore: undefined,
           awayScore: undefined,
-          results: [{ name: "🎯 BTTS", ok: true, note: "✅ Oui · 2 buts marqués" }],
-          verdict: { label: "BTTS gagné", note: "Confiance 84%" },
+          results: [{ name: "🎯 BTTS", ok: true, note: "Gagné · 2-1" }],
+          verdict: { label: "BTTS gagné", note: "Résultat vérifié" },
         }}
       />
     );
-    const scores = Array.from(container.querySelectorAll(".cc3-score"));
-    expect(scores).toHaveLength(2);
-    scores.forEach((s) => expect(s.textContent).toBe("–"));
+    expect(container.querySelectorAll(".cc3-score")).toHaveLength(0);
     expect(container.querySelector(".cc3-verdict")).not.toBeNull();
+  });
+
+  it("affiche les scores uniquement lorsqu'ils sont explicitement transmis", () => {
+    const { container } = render(
+      <PredictionCardCompact data={{ ...baseData, status: "finished", homeScore: 2, awayScore: 1 }} />
+    );
+    expect(Array.from(container.querySelectorAll(".cc3-score")).map(node => node.textContent)).toEqual(["2", "1"]);
+  });
+
+  it("inverse le libellé du côté adverse lorsque la sélection est Non", () => {
+    const { container } = render(
+      <PredictionCardCompact
+        data={{
+          ...baseData,
+          markets: [{ id: "btts", name: "🎯 BTTS", pick: "non", prob: 62, probOther: 38 }],
+        }}
+      />
+    );
+    expect(container.querySelector(".cc3-side--on")?.textContent).toContain("Non");
+    expect(container.querySelector(".cc3-mkt .cc3-side:last-child")?.textContent).toContain("Oui");
   });
 
   it("libellés surchargeables (EN) sans toucher au reste", () => {

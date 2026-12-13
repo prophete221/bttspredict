@@ -169,7 +169,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
       </div>
 
       <div className="vip-plans__grid">
-        <article className="vip-plans__card vip-plans__card--trial">
+        <article data-site-card="vip" className="vip-plans__card vip-plans__card--trial">
           <div className="vip-plans__card-top"><span className="vip-plans__tag">{t.trial}</span><span className="vip-plans__plan-mark">01</span></div>
           <h3>{t.trialName}</h3>
           <div className="vip-plans__price">{t.trialPrice}<small>{t.trialDuration}</small></div>
@@ -178,7 +178,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <button type="button" className="vip-plans__button vip-plans__button--outline" onClick={onStartTrial}>{t.startTrial}</button>
         </article>
 
-        <article className="vip-plans__card vip-plans__card--gold">
+        <article data-site-card="vip" className="vip-plans__card vip-plans__card--gold">
           <div className="vip-plans__card-top"><span className="vip-plans__tag">GOLD ACCESS</span><span className="vip-plans__plan-mark">02</span></div>
           <h3>{t.gold}</h3>
           <div className="vip-plans__price">$10<small>{t.month}</small></div>
@@ -188,7 +188,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <button type="button" className="vip-plans__button" onClick={() => onStartPaid('gold')}><span>{t.chooseGold}</span><CryptoPaymentMarks /></button>
         </article>
 
-        <article className="vip-plans__card vip-plans__card--diamond">
+        <article data-site-card="vip" className="vip-plans__card vip-plans__card--diamond">
           <div className="vip-plans__popular">{t.popular}</div>
           <div className="vip-plans__card-top"><span className="vip-plans__tag">DIAMOND ACCESS</span><span className="vip-plans__plan-mark">03</span></div>
           <h3>{t.diamond}</h3>
@@ -200,14 +200,14 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         </article>
       </div>
 
-      <section className="vip-plans__how" aria-labelledby="vip-plans-how">
+      <section data-site-card="true" className="vip-plans__how" aria-labelledby="vip-plans-how">
         <div className="vip-plans__how-heading"><span className="vipx-eyebrow"><i />{lang === 'fr' ? 'COMMENT ÇA MARCHE' : lang === 'ar' ? 'كيف يعمل' : 'HOW IT WORKS'}</span><h2 id="vip-plans-how">{t.howTitle}</h2></div>
         <div className="vip-plans__steps">
           {[{n:'01',title:t.how1Title,body:t.how1Body},{n:'02',title:t.how2Title,body:t.how2Body},{n:'03',title:t.how3Title,body:t.how3Body}].map(step => <article key={step.n}><span>{step.n}</span><div><strong>{step.title}</strong><p>{step.body}</p></div></article>)}
         </div>
       </section>
 
-      <div className="vip-plans__disclaimer"><span aria-hidden="true">ⓘ</span><p>{t.note}<br /><strong>{t.risk}</strong></p></div>
+      <div data-site-card="sub" className="vip-plans__disclaimer"><span aria-hidden="true">ⓘ</span><p>{t.note}<br /><strong>{t.risk}</strong></p></div>
 
       <style jsx>{`
         .vip-plans{padding-top:30px;padding-bottom:34px;color:#EAF0F6}
@@ -232,6 +232,10 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__card--trial{border-color:rgba(214, 181, 108,.24)}
         .vip-plans__card--gold{border-color:rgba(214, 181, 108,.42);background:radial-gradient(ellipse at 90% 0%,rgba(214, 181, 108,.14),transparent 42%),linear-gradient(160deg,#182433,#111A24 78%)}
         .vip-plans__card--diamond{border-color:rgba(196,177,244,.3);background:radial-gradient(ellipse at 90% 0%,rgba(151,126,215,.16),transparent 42%),linear-gradient(160deg,#182433,#111A24 78%)}
+        .vip-plans__card{background:linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))!important;border-radius:14px!important;box-shadow:var(--at-shadow-1)!important}
+        .vip-plans__card--trial{border-color:var(--at-line)!important}
+        .vip-plans__card--gold,.vip-plans__card--diamond{border-color:var(--at-lav-line)!important}
+        .vip-plans__how,.vip-plans__disclaimer{background:linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))!important;border:1px solid var(--at-line)!important;border-radius:14px!important;box-shadow:var(--at-shadow-1)!important}
         .vip-plans__popular{position:absolute;top:0;right:0;padding:7px 13px;border-radius:0 0 0 12px;background:linear-gradient(110deg,#F3DFA6,#A98232);color:#0B1017;font-size:.58rem;font-weight:900;letter-spacing:.1em}
         .vip-plans__card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
         .vip-plans__tag{font-size:.62rem;font-weight:850;letter-spacing:.16em;color:#D6B56C}

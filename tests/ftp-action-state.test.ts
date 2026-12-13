@@ -35,6 +35,15 @@ describe('FTP-Deploy safe state', () => {
     },
   }
 
+  it('preserves the live SEO root hashes for a site-wide card-only deployment', () => {
+    const { state, report } = buildSafeStateSeed(baseState, manifest, [], { preserveSeoRoots: true })
+    const retained = new Map(state.data.map((entry: { name: string; hash?: string }) => [normalizeStatePath(entry.name), entry]))
+    expect(retained.get('robots.txt')).toMatchObject({ hash: 'old-robots' })
+    expect(retained.get('sitemap.xml')).toMatchObject({ hash: 'old-sitemap' })
+    expect(report.forcedUploadPaths).toEqual([])
+    expect(report.forcedUploadStateRecordCount).toBe(0)
+  })
+
   it('keeps only paths still in the build and forces robots/sitemap to upload', () => {
     const { state, report } = buildSafeStateSeed(baseState, manifest)
     const names = state.data.map((entry: { name: string }) => normalizeStatePath(entry.name))

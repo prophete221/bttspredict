@@ -87,7 +87,7 @@ jobs:
       - name: Capture complete screenshots of modified pages
         run: node scripts/visual-audit-all-pages.mjs
         env:
-          VISUAL_AUDIT_ROUTES: /,/en,/btts/predictions/today,/en/btts/predictions/today,/ai-correct-score-predictions,/en/ai-correct-score-predictions
+          VISUAL_AUDIT_ROUTES: /,/en,/btts/predictions/today,/en/btts/predictions/today,/btts-and-over-2-5-predictions-today,/en/btts-and-over-2-5-predictions-today,/en/over-2-5/predictions/today,/ai-correct-score-predictions,/en/ai-correct-score-predictions,/vip,/historique,/resultats-verifies,/competitions,/over-2-5/statistics,/methodologie
 
       - name: Upload modified-pages visual audit
         if: always()

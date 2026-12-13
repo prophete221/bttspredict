@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+const read = (path: string) => readFileSync(path, 'utf8')
+const css = read('src/app/site-card-system.css')
+const layout = read('src/app/layout.tsx')
+describe('Concept C global card system', () => {
+  it('loads after the canonical art system', () => {
+    expect(layout.indexOf('import "./art-2026.css"')).toBeGreaterThan(-1)
+    expect(layout.indexOf('import "./site-card-system.css"')).toBeGreaterThan(layout.indexOf('import "./art-2026.css"'))
+  })
+  it('uses the graphite surface, hairline, 14px radius and restrained depth', () => {
+    expect(css).toContain('linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))')
+    expect(css).toContain('--at-line')
+    expect(css).toContain('--site-card-radius:14px')
+    expect(css).toContain('--at-shadow-1')
+    expect(css).toContain('transform:none!important')
+  })
+  it('covers the production card families', () => {
+    for (const selector of ['.cc3-card','.prediction-match-card','.hp-mc-card','.btx-card','.correct-score-card','.competition-match-card','.match-dashboard-panel','.stats-card','.result-card','.vipx .vipx-history-card','.vip-plans__card','[data-slot="card"]','[data-site-card]']) expect(css).toContain(selector)
+  })
+  it('keeps VIP accents and inset tiles distinct', () => {
+    expect(css).toContain('[data-site-card="vip"]')
+    expect(css).toContain('var(--at-lav-line)')
+    expect(css).toContain('[data-site-card="sub"]')
+    expect(css).toContain('var(--at-inset)')
+  })
+  it('marks shared archive, history, promo and methodology cards', () => {
+    for (const [path, marker] of [['src/components/bttsbet/ArchiveSummaryCards.tsx','data-site-card'],['src/components/bttsbet/WinHistory.tsx','data-site-card'],['src/components/bttsbet/PromoCodeSection.tsx','data-site-card'],['src/components/bttsbet/PromoValueContent.tsx','data-site-card'],['src/app/methodologie/LocalizedMethodologieClient.tsx','data-site-card'],['src/app/vip/VipPlans.tsx','data-site-card="vip"']] as const) expect(read(path)).toContain(marker)
+  })
+  it('retains explicit code-only deployment controls', () => {
+    const deploy = read('.github/workflows/deploy.yml')
+    expect(deploy).toContain("inputs.mode == 'code'")
+    expect(deploy).toContain('[code-only]')
+    expect(deploy).toContain('CODE_ONLY_MODE')
+    expect(deploy).toContain('SITE_WIDE_CODE_ONLY_MODE')
+    expect(deploy).toContain('[site-wide-cards]')
+    const planner = read('scripts/prepare-ftp-deploy-plan.mjs')
+    expect(planner).toContain("diffArgs.push('--include-rendered-pages')")
+  })
+})

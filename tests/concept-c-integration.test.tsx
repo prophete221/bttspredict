@@ -70,6 +70,22 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     expect(container.querySelector('.cc3-oddsline')!.textContent).toContain('Pinnacle')
   })
 
+  it('sans valeur de cote exploitable : aucun libellé de bookmaker ni tuile vide', () => {
+    const { container } = render(
+      <ConceptCMatchCard
+        match={{ ...baseMatch, odds: { provider: 'Pinnacle', home: null, draw: null, away: null, over25: null } }}
+        index={0}
+        status="scheduled"
+        lang="fr"
+        now={NOW}
+      />,
+    )
+    expect(container.querySelectorAll('.cc3-otile')).toHaveLength(0)
+    expect(container.querySelector('.cc3-oddsline')).toBeNull()
+    expect(container.querySelector('.cc3-prov')?.textContent).not.toContain('Pinnacle')
+    expect(container.querySelector('.cc3-prov')?.textContent).toContain('ESPN')
+  })
+
   it('sans cotes publiées : aucune tuile, aucune cote inventée', () => {
     const { container } = render(
       <ConceptCMatchCard match={{ ...baseMatch, odds: null }} index={0} status="scheduled" lang="fr" now={NOW} />,
@@ -102,6 +118,104 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     expect(chips[0]).toContain('64%')
     expect(chips[1]).toContain('2-1')
     expect(chips[1]).toContain('11%')
+  })
+
+  it('une sélection Non affiche Oui comme côté opposé, dans les trois langues', () => {
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      const { container } = render(
+        <ConceptCMatchCard
+          match={{
+            ...baseMatch,
+            aiPicks: [{ type: 'BTTS', market: 'BTTS', prediction: 'Non', proba: 0.61 }],
+          }}
+          index={0}
+          status="scheduled"
+          lang={lang}
+          now={NOW}
+        />,
+      )
+      expect(container.querySelector('.cc3-side--on')?.textContent).toMatch(/Non|No|لا/)
+      expect(container.querySelector('.cc3-mkt .cc3-side:last-child')?.textContent).toMatch(/Oui|Yes|نعم/)
+    }
+  })
+
+  it('transmet le score final seulement si les picks ont un statut WON/LOST et un score cohérent', () => {
+    const settled = {
+      ...baseMatch,
+      aiPicks: [
+        { type: 'BTTS' as const, market: 'BTTS' as const, prediction: 'Oui' as const, proba: 0.68, status: 'WON', isWon: true, finalScore: '2-1' },
+        { type: 'Over 2.5' as const, market: 'O2.5' as const, prediction: 'Oui' as const, proba: 0.71, status: 'WON', isWon: true, finalScore: '2-1' },
+      ],
+    }
+    const { container } = render(
+      <ConceptCMatchCard match={settled} index={0} status="scheduled" lang="fr" now={NOW} />,
+    )
+    expect(container.querySelector('.cc3-badge--done')).not.toBeNull()
+    expect(Array.from(container.querySelectorAll('.cc3-score')).map(node => node.textContent)).toEqual(['2', '1'])
+    expect(container.querySelectorAll('.cc3-rrow')).toHaveLength(2)
+    expect(container.querySelector('.cc3-result')?.textContent).toContain('Gagné · 2-1')
+  })
+
+  it('rejette un statut WON/LOST incompatible avec le score et la sélection', () => {
+    const inconsistent = {
+      ...baseMatch,
+      aiPicks: [
+        { type: 'BTTS' as const, market: 'BTTS' as const, prediction: 'Oui' as const, proba: 0.68, status: 'WON', finalScore: '1-0' },
+      ],
+    }
+    const { container } = render(
+      <ConceptCMatchCard match={inconsistent} index={0} status="scheduled" lang="fr" now={NOW} />,
+    )
+    expect(container.querySelectorAll('.cc3-score')).toHaveLength(0)
+    expect(container.querySelector('.cc3-result')).toBeNull()
+  })
+
+  it('rejette le score si les marchés réglés se contredisent', () => {
+    const inconsistent = {
+      ...baseMatch,
+      aiPicks: [
+        { type: 'BTTS' as const, market: 'BTTS' as const, prediction: 'Oui' as const, proba: 0.68, status: 'WON', finalScore: '2-1' },
+        { type: 'Over 2.5' as const, market: 'O2.5' as const, prediction: 'Oui' as const, proba: 0.71, status: 'LOST', finalScore: '1-0' },
+      ],
+    }
+    const { container } = render(
+      <ConceptCMatchCard match={inconsistent} index={0} status="scheduled" lang="fr" now={NOW} />,
+    )
+    expect(container.querySelectorAll('.cc3-score')).toHaveLength(0)
+    expect(container.querySelector('.cc3-result')).toBeNull()
+  })
+
+  it('rejette les probabilités non finies ou hors intervalle', () => {
+    const { container } = render(
+      <ConceptCMatchCard
+        match={{
+          ...baseMatch,
+          aiPicks: [
+            { type: 'BTTS', market: 'BTTS', prediction: 'Oui', proba: Number.NaN },
+            { type: 'Over 2.5', market: 'O2.5', prediction: 'Oui', proba: 1.2 },
+          ],
+        }}
+        index={0}
+        status="scheduled"
+        lang="fr"
+        now={NOW}
+      />,
+    )
+    expect(container.querySelectorAll('.cc3-mkt')).toHaveLength(0)
+  })
+
+  it('ne rend que les cotes décimales finies supérieures à 1', () => {
+    const { container } = render(
+      <ConceptCMatchCard
+        match={{ ...baseMatch, odds: { provider: 'Pinnacle', home: 0, draw: Number.POSITIVE_INFINITY, away: 2.2, over25: 1 } }}
+        index={0}
+        status="scheduled"
+        lang="fr"
+        now={NOW}
+      />,
+    )
+    expect(Array.from(container.querySelectorAll('.cc3-otile')).map(node => node.textContent)).toEqual(['22.2'])
+    expect(container.querySelector('.cc3-oddsline')?.textContent).toContain('Pinnacle')
   })
 
   it('provenance véridique : source réelle + échantillon observé', () => {
@@ -188,6 +302,20 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     expect(cd).not.toBeNull()
     expect(cd!.textContent).toContain('Commence dans')
     expect(cd!.getAttribute('role')).toBe('status')
+  })
+
+  it('jour relatif calculé avec le même instant Dakar que le dashboard', () => {
+    const justBeforeDakarMidnight = Date.parse('2099-12-13T23:59:00Z')
+    const { container } = render(
+      <ConceptCMatchCard
+        match={{ ...baseMatch, date: '2099-12-14' }}
+        index={0}
+        status="scheduled"
+        lang="fr"
+        now={justBeforeDakarMidnight}
+      />,
+    )
+    expect(container.querySelector('.cc3-day')?.textContent).toBe('Demain')
   })
 
   it('i18n EN : libellés de la carte en anglais', () => {

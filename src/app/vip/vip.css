@@ -2629,3 +2629,10 @@
 .vipx :focus-visible {
   outline-color: var(--at-accent) !important;
 }
+
+
+/* Concept C shared card surface — VIP keeps its lavender accent and payment/actions unchanged. */
+.vipx .vipx-member,.vipx .vipx-card,.vipx .vipx-history-card,.vipx .vipx-step,.vipx .vipx-stat,.vipx .vipx-faq-item,.vipx .vipx-lock-card,.vipx .vipx-partner{background:linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))!important;border-radius:14px!important;box-shadow:var(--at-shadow-1)!important}
+.vipx .vipx-member,.vipx .vipx-card{border-color:var(--at-lav-line)!important}
+.vipx .vipx-history-card,.vipx .vipx-step,.vipx .vipx-stat,.vipx .vipx-faq-item,.vipx .vipx-lock-card,.vipx .vipx-partner{border-color:var(--at-line)!important}
+.vipx .vipx-card__matches,.vipx .vipx-history-empty{background:var(--at-inset)!important;border-color:var(--at-line)!important;border-radius:10px!important;box-shadow:none!important}

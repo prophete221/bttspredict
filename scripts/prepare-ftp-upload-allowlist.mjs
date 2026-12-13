@@ -89,16 +89,16 @@ function isCodeOnlyRenderedPage(rel) {
   )
 }
 
-function isCodeOnlyDataPath(rel, { historyJsonMode = false } = {}) {
-  // En code-only normal, seul le shell racine index.html est publié en plus
-  // des chunks et des pages Score exact IA ; les autres HTML/RSC restent exclus.
-  // En history-json-only, index.html reste exclu : seuls les deux JSON autorisés passent.
+function isCodeOnlyDataPath(rel, { historyJsonMode = false, includeRenderedPages = false } = {}) {
+  // Exception site-wide CSS: publier les shells HTML/RSC différentiels, mais
+  // continuer d'exclure toutes les données JSON et les archives.
   const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
   const isAllowedHomeShell = rel === 'index.html' && !historyJsonMode
-  return (isRenderedDocument && !isCodeOnlyRenderedPage(rel) && !isAllowedHomeShell) || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
+  const excludeRenderedDocument = isRenderedDocument && !includeRenderedPages && !isCodeOnlyRenderedPage(rel) && !isAllowedHomeShell
+  return excludeRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some(prefix => rel.startsWith(prefix))
 }
 
-function getDifferentialPaths(diffStats, { codeOnly, historyJsonMode }) {
+function getDifferentialPaths(diffStats, { codeOnly, historyJsonMode, includeRenderedPages }) {
   if (!diffStats || typeof diffStats !== 'object' || diffStats.schemaVersion !== 2) {
     throw new Error('Diff absent/invalide: un deploy-diff-stats.json v2 obligatoire est requis; transfert intégral refusé')
   }
@@ -107,6 +107,9 @@ function getDifferentialPaths(diffStats, { codeOnly, historyJsonMode }) {
   }
   if ((diffStats.historyJsonMode ?? false) !== historyJsonMode || (historyJsonMode && !codeOnly)) {
     throw new Error('Mode history-json incompatible avec le mode code-only demandé')
+  }
+  if (diffStats.includeRenderedPages !== includeRenderedPages || (includeRenderedPages && (!codeOnly || historyJsonMode))) {
+    throw new Error('Mode de publication des shells HTML incompatible avec le mode code-only demandé')
   }
   for (const field of ['newPaths', 'changedPaths', 'missingOnRemote', 'codeOnlyExcludedPaths']) {
     if (!Array.isArray(diffStats[field])) throw new Error(`Diff v2 invalide: ${field} doit être un tableau`)
@@ -151,15 +154,16 @@ function buildLftpCommands(uploadPaths, { explicitRootFiles, codeOnly }) {
 
 /**
  * @param {object} manifest
- * @param {{ codeOnly?: boolean, historyJsonMode?: boolean, diffStats?: any }} options
+ * @param {{ codeOnly?: boolean, historyJsonMode?: boolean, includeRenderedPages?: boolean, diffStats?: any }} options
  */
-export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = false, diffStats } = {}) {
+export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = false, includeRenderedPages = false, diffStats } = {}) {
+  if (includeRenderedPages && (!codeOnly || historyJsonMode)) throw new Error('includeRenderedPages exige code-only normal et ne peut pas être combiné avec history-json-only')
   if (!manifest || typeof manifest !== 'object' || !manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files)) {
     throw new Error('Manifeste local invalide: files doit être un objet')
   }
   const entries = Object.entries(manifest.files)
   if (!entries.length) throw new Error('Manifeste local vide: refus de créer une allowlist de transfert')
-  const { paths: differentialPaths, codeOnlyExcludedPaths: statsExcludedDataPaths } = getDifferentialPaths(diffStats, { codeOnly, historyJsonMode })
+  const { paths: differentialPaths, codeOnlyExcludedPaths: statsExcludedDataPaths } = getDifferentialPaths(diffStats, { codeOnly, historyJsonMode, includeRenderedPages })
 
   const fileMeta = new Map()
   for (const [rawPath, meta] of entries) {
@@ -178,7 +182,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
   const excludedDataSet = new Set()
   for (const rawPath of statsExcludedDataPaths) {
     const rel = validateRelativePath(rawPath)
-    if (!fileMeta.has(rel) || !isCodeOnlyDataPath(rel, { historyJsonMode })) throw new Error(`Le diff marque un chemin data exclu invalide: ${rel}`)
+    if (!fileMeta.has(rel) || !isCodeOnlyDataPath(rel, { historyJsonMode, includeRenderedPages })) throw new Error(`Le diff marque un chemin data exclu invalide: ${rel}`)
     excludedDataSet.add(rel)
   }
 
@@ -198,7 +202,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
       excludedInternalPaths.push(rel)
       continue
     }
-    if (codeOnly && isCodeOnlyDataPath(rel, { historyJsonMode }) && !(historyJsonMode && HISTORY_JSON_ONLY_FILES.has(rel))) {
+    if (codeOnly && isCodeOnlyDataPath(rel, { historyJsonMode, includeRenderedPages }) && !(historyJsonMode && HISTORY_JSON_ONLY_FILES.has(rel))) {
       excludedDataSet.add(rel)
       continue
     }
@@ -224,7 +228,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
   excludedDataPaths.sort()
 
   const uploadBytes = uniqueUploadPaths.reduce((sum, rel) => sum + fileMeta.get(rel).size, 0)
-  const explicitRootFiles = EXPLICIT_ROOT_UPLOADS.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
+  const explicitRootFiles = includeRenderedPages ? [] : EXPLICIT_ROOT_UPLOADS.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
   const protectedRootFiles = REQUIRED_ROOT_FILES.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
   const commands = buildLftpCommands(uniqueUploadPaths, { explicitRootFiles, codeOnly })
 
@@ -233,6 +237,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
     generatedAt: new Date().toISOString(),
     codeOnly,
     historyJsonMode,
+    includeRenderedPages,
     manifestFileCount: fileMeta.size,
     diffFileCount: differentialPaths.length,
     uploadFileCount: uniqueUploadPaths.length,
@@ -246,17 +251,17 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
     explicitRootFiles,
     protectedRootFiles,
     remoteManifestUpdated: !codeOnly,
-    policy: 'Transfert strictement différentiel par commandes LFTP put exactes issues du diff v2 validé contre le manifeste distant complet, une commande par fichier. Les dépendances non-HTML (chunks, médias, données) sont envoyées avant les shells HTML; robots.txt et sitemap.xml suivent, puis .htaccess est publié séparément après succès. Aucun mirror/delete. En code-only, les données et archives sont exclues; le mode history-json n’autorise que win-history.json et history-exclusions.json, et le manifeste distant n’est pas remplacé.',
+    policy: 'Transfert strictement différentiel par commandes LFTP put exactes issues du diff v2 validé contre le manifeste distant complet, une commande par fichier. Les dépendances non-HTML (chunks, médias, données) sont envoyées avant les shells HTML; robots.txt et sitemap.xml suivent, puis .htaccess est publié séparément après succès. Aucun mirror/delete. En code-only, les données et archives sont exclues; le mode site-wide-cards autorise les shells HTML/RSC différentiels avec leurs assets, jamais les JSON/archives; le manifeste distant n’est pas remplacé.',
   }
   if (historyJsonMode) assertHistoryJsonOnlyPlan(plan, diffStats)
   return plan
 }
 
 export function assertHistoryJsonOnlyPlan(plan, diffStats) {
-  if (!plan || plan.codeOnly !== true || plan.historyJsonMode !== true || plan.remoteManifestUpdated !== false) {
+  if (!plan || plan.codeOnly !== true || plan.historyJsonMode !== true || plan.includeRenderedPages !== false || plan.remoteManifestUpdated !== false) {
     throw new Error('Plan history-json invalide: il doit rester code-only et ne pas publier le manifeste distant')
   }
-  if (!diffStats || diffStats.codeOnlyMode !== true || diffStats.historyJsonMode !== true || diffStats.remoteManifestMustNotBePublished !== true || plan.diffFileCount !== diffStats.changedCount) {
+  if (!diffStats || diffStats.codeOnlyMode !== true || diffStats.historyJsonMode !== true || diffStats.includeRenderedPages !== false || diffStats.remoteManifestMustNotBePublished !== true || plan.diffFileCount !== diffStats.changedCount) {
     throw new Error('Plan history-json invalide: modes ou compteurs diff incohérents')
   }
   if (!Array.isArray(plan.uploadPaths) || !Array.isArray(plan.commands) || new Set(plan.uploadPaths).size !== plan.uploadPaths.length || plan.uploadFileCount !== plan.uploadPaths.length || plan.commandCount !== plan.commands.length) {
@@ -335,20 +340,21 @@ function runCli() {
   const args = readArgs(rawArgs)
   if (command === 'plan') {
     if (!args.manifest || !args['diff-stats'] || !args['script-file'] || !args.plan) {
-      throw new Error('Usage: plan --manifest=... --diff-stats=... --script-file=... --plan=... [--code-only=true] [--history-json-only=true]')
+      throw new Error('Usage: plan --manifest=... --diff-stats=... --script-file=... --plan=... [--code-only=true] [--history-json-only=true] [--include-rendered-pages=true]')
     }
     const manifest = JSON.parse(fs.readFileSync(args.manifest, 'utf8'))
     const diffStats = JSON.parse(fs.readFileSync(args['diff-stats'], 'utf8'))
     const plan = buildUploadPlan(manifest, {
       codeOnly: args['code-only'] === 'true',
       historyJsonMode: args['history-json-only'] === 'true',
+      includeRenderedPages: args['include-rendered-pages'] === 'true',
       diffStats,
     })
     fs.mkdirSync(path.dirname(path.resolve(args['script-file'])), { recursive: true })
     fs.mkdirSync(path.dirname(path.resolve(args.plan)), { recursive: true })
     fs.writeFileSync(args['script-file'], `${plan.commands.join('\n')}\n`)
     fs.writeFileSync(args.plan, `${JSON.stringify(plan, null, 2)}\n`)
-    console.log(`[ftp-allowlist] codeOnly=${plan.codeOnly}; historyJsonMode=${plan.historyJsonMode}; diff=${plan.diffFileCount}; files=${plan.uploadFileCount}; commands=${plan.commandCount}; bytes=${plan.uploadBytes}; dataExcluded=${plan.excludedDataPaths.length}; roots=${EXPLICIT_ROOT_UPLOADS.join(',')}`)
+    console.log(`[ftp-allowlist] codeOnly=${plan.codeOnly}; historyJsonMode=${plan.historyJsonMode}; renderedPages=${plan.includeRenderedPages}; diff=${plan.diffFileCount}; files=${plan.uploadFileCount}; commands=${plan.commandCount}; bytes=${plan.uploadBytes}; dataExcluded=${plan.excludedDataPaths.length}; roots=${EXPLICIT_ROOT_UPLOADS.join(',')}`)
     return
   }
   if (command === 'report') {
