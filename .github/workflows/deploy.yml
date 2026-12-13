@@ -115,6 +115,7 @@ jobs:
           # Si absente, le build reste fonctionnel, sans tracking.
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
           BTTSP_CODE_ONLY_BUILD: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
+          BTTSP_CODE_ONLY_BUILD: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
 
   vip-candidates-only:
     name: Private VIP candidate generation and approval sync
