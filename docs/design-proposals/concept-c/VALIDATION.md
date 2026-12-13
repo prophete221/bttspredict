@@ -13,6 +13,31 @@ branche (dépôt cloné à jour). Aucun résultat n'est extrapolé.
 > compilation : `Property 'onMatchClick' does not exist on type
 > 'IntrinsicAttributes & PredictionCardCompactProps'` (exit 1).
 
+> **Ré-validation finale du 2026-12-13 (après push, clone frais)** : clone
+> propre de la branche, `npm ci` équivalent, puis ré-exécution intégrale —
+> `tsc --noEmit` 0 erreur (exit 0) ; ESLint composant + test 0/0 et sources
+> `ci/*.tsx|*.mjs` 0/0 ; Vitest Concept C **14/14** puis suite complète
+> **148 fichiers / 1039 tests / 0 échec** ; build du site complet `npm run
+> build` **exit 0** (JSON-LD, alt, liens arabes, match-links vérifiés par les
+> scripts post-build) ; harnais Next.js 16.1.3 reconstruit à zéro : build exit
+> 0 (`/server-pure`, `/server-interactive`, `/client-interactive` statiques,
+> HTTP 200), contre-preuve ré-exécutée → `Type error: … Property 'onUnlock'
+> does not exist on type 'IntrinsicAttributes & PredictionCardCompactProps'.`
+> (exit 1), preuve runtime rejouée → clic « Débloquer » = handler appelé +
+> URL inchangée + log `CC3_UNLOCK_CLICKED 015`, clavier Enter = `CC3_MATCH_CLICKED 015`,
+> `/server-interactive` conserve `aria-disabled="true"`, 0 erreur console ;
+> pipeline previews rejoué localement (esbuild → render → shoot) : 0
+> débordement 320/390/768/1440 (page + cartes), RTL correct
+> (`border-inline-start` → droite, `awayJustify` `flow-end`), 0 erreur
+> console ; `concept-c-maquette.html` régénéré **byte-identique** au commit
+> (preuve que le code poussé produit exactement le DOM/CSS publié) ; les 4
+> JPEG régénérés ne diffèrent que par le bruit d'encodage du rasteriseur
+> (chromium local ≠ CI) et sont re-commités depuis cette exécution ;
+> vérification pixel des JPEG : fond `#0a111a` 23–56 %, cartes `#111c26`
+> 37–59 %, cyan présent, aucune image blanche ; `git diff --check` propre ;
+> build site sans modification de fichier suivi (fichier généré
+> `promo-build-date.generated.ts` réverté).
+
 ## 1. TypeScript
 
 | Commande | Résultat |
