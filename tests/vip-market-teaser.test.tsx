@@ -38,15 +38,18 @@ describe('CTA VIP pour un marché sans décision Gemini', () => {
 
   it('est utilisé comme fallback uniquement pour les marchés absents dans les deux cartes de pronostics', () => {
     const freePredictionsSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/FreePredictions.tsx'), 'utf8')
-    const dashboardSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/BttsTodayDashboard.tsx'), 'utf8')
+    // Le fallback VIP est désormais porté par l'adaptateur Concept C du
+    // dashboard (même contrat d'honnêteté — jamais de donnée inventée à la
+    // place d'un marché absent).
+    const cardSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
 
     expect(freePredictionsSource).toContain('<MissingMarketVipLink locale={lang} market="BTTS" />')
     expect(freePredictionsSource).toContain('<MissingMarketVipLink locale={lang} market="Over 2.5" />')
-    // Carte V2 : le fallback VIP est transmis au marché complémentaire absent
-    // (même contrat d'honnêteté — jamais de donnée inventée à la place).
-    expect(dashboardSource).toMatch(/!over25Pick \? 'Over 2\.5' : undefined/)
-    expect(dashboardSource).toMatch(/!bttsPick \? 'BTTS' : undefined/)
-    expect(dashboardSource).toContain('otherMissingMarket={otherMissingMarket}')
+    // Carte Concept C : le fallback VIP est transmis au marché principal
+    // absent (même contrat d'honnêteté — jamais de donnée inventée à la place).
+    expect(cardSource).toMatch(/!over25Pick \? 'Over 2\.5' : undefined\)/)
+    expect(cardSource).toMatch(/!bttsPick && over25Pick \? 'BTTS' : undefined\)/)
+    expect(cardSource).toContain('market={otherMissingMarket}')
   })
 })
 
@@ -87,8 +90,10 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
   })
 
   it('préserve le teaser historique dans les variantes de cartes gratuites', () => {
-    const dashboardSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/BttsTodayDashboard.tsx'), 'utf8')
-    expect(dashboardSource).toContain('showVipTeaser')
+    // Le dashboard délègue sa carte à ConceptCMatchCard, qui rend le teaser
+    // VIP sur chaque carte de pronostic (même comportement que showVipTeaser).
+    const cardSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
+    expect(cardSource).toContain('<VipMarketTeaser locale={lang} />')
     for (const file of ['src/components/bttsbet/FreePredictions.tsx', 'src/components/bttsbet/FreePredictionsWidget.tsx']) {
       const source = readFileSync(resolve(__dirname, '..', file), 'utf8')
       expect(source, file).toContain("import VipMarketTeaser from './VipMarketTeaser'")
