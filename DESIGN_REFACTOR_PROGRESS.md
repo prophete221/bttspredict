@@ -2182,3 +2182,17 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - État : couche de style et marqueurs en cours d'implémentation sur la branche de PR #207 ; tests CI et captures multi-pages à exécuter sur le commit final avant fusion. main et la production restent inchangés à ce stade.
 
 - Mode site-wide code-only : les copies FTP live de robots.txt et sitemap.xml sont restaurées à l'identique avant le manifeste, leurs empreintes restent dans l'état safe, elles ne sont pas uploadées et aucune notification IndexNow n'est envoyée. La date de revue promotionnelle déjà publiée est conservée pendant le build.
+
+---
+
+## 74. Reprise validée — réparations CI et verrouillage SEO — 13 décembre 2026
+
+- Référence de travail active pour cette tâche : branche `fix/concept-c-data-integrity-2026-12-13`, PR #207. Les anciennes références historiques à `visual/refonte-finale-2026-12-12` dans les sections précédentes ne remplacent pas cette référence active.
+- Validation du propriétaire : poursuivre la généralisation du système de cartes Concept C, avec protection SEO stricte.
+- Verrou SEO renforcé : les cinq pages protégées conservent octet pour octet leurs textes éditoriaux, titres, H1 protégés, descriptions, métadonnées, canonicals, hreflang, données structurées, URL et signaux de classement. Aucun changement de sitemap, robots, redirection ou contenu indexable sans autorisation explicite. Les tests `seo-preservation` doivent passer sans réinitialiser ni recalculer les empreintes de référence.
+- Les changements visuels restent limités aux surfaces, bordures, rayons, ombres, espacements et états visuels des cartes. Aucun flux de données, lien affilié, fonctionnalité, paiement VIP ou libellé protégé ne doit être altéré.
+- Réparation CI #1 : suppression des trois fermetures parasites après le test « deploys refreshed localized promo shells… » dans `tests/ftp-diff-force.test.ts`; les tests suivants restent dans le même bloc `describe`.
+- Réparation CI #2 : `tests/art-system.test.ts` vérifie désormais que `site-card-system.css` est chargé après `art-2026.css`, lequel reste après `hologram-2026.css`. L'ordre CSS voulu n'est pas affaibli pour satisfaire l'ancien test.
+- Commits de réparation : `b051137830a8f68ab015455af34371ddee382458` (FTP test) puis `efeb7f495eda500ee400a2a86994f8ce5d39693c` (test d'ordre CSS).
+- État de validation après ces commits : attendre et inspecter les nouveaux workflows PR #207. Les anciens runs `49127888033` et `49127888043` sont les exécutions échouées antérieures aux réparations, pas une preuve du nouvel état.
+- Aucun merge, aucune modification de `main`, aucun déploiement ou transfert FTP n'est autorisé par cette validation. Le déploiement code-only ne pourra être envisagé qu'après tous les tests, captures multi-pages et contrôles SEO, puis autorisation distincte.
