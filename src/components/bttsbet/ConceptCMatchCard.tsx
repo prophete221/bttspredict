@@ -254,12 +254,12 @@ function parseFinalScore(value: unknown): { home: number; away: number; label: s
   return { home, away, label: `${home}-${away}` }
 }
 
-function buildVerifiedResult(match: MatchData, lang: Locale): {
+function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
   homeScore: number
   awayScore: number
   results: NonNullable<ConceptCPrediction['results']>
 } | null {
-  const settled = match.aiPicks.flatMap(pick => {
+  const settled = aiPicks.flatMap(pick => {
     const status = String(pick.status ?? '').toUpperCase()
     const score = parseFinalScore(pick.finalScore)
     return (status === 'WON' || status === 'LOST') && score
@@ -314,7 +314,8 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
      via getDakarMatchStatus — exactement comme l'ancienne carte. */
   const bttsPick = match.aiPicks.find(pick => pick.market === 'BTTS' && validProbability(pick.proba))
   const over25Pick = match.aiPicks.find(pick => pick.market === 'O2.5' && validProbability(pick.proba))
-  const verifiedResult = useMemo(() => buildVerifiedResult(match, lang), [match.aiPicks, lang])
+  const aiPicks = match.aiPicks
+  const verifiedResult = useMemo(() => buildVerifiedResult(aiPicks, lang), [aiPicks, lang])
 
   /* Statut fin : un résultat publié cohérent prime sur l'horloge ; sinon le
      classement temporel existant du dashboard reste inchangé. */
