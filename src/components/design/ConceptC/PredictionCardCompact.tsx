@@ -292,7 +292,7 @@ function MarketRow({
     <div className="cc3-mkt">
       <span className="cc3-mname">{market.name}</span>
       <span className="cc3-side cc3-side--on">
-        {market.pick === "oui" ? `✅ ${labels.yes}` : `✖️ ${other}`}
+        {market.pick === "oui" ? `✅ ${labels.yes}` : `✖️ ${labels.no}`}
       </span>
       <div
         className="cc3-bar"
