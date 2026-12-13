@@ -87,3 +87,28 @@ describe('VIP stylesheet palette contract', () => {
     expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C/i)
   })
 })
+
+
+describe('Cross-site card family and visual audit coverage', () => {
+  const audit = read('scripts/visual-audit-all-pages.mjs')
+  const free = read('src/components/bttsbet/FreePredictions.tsx')
+  const combined = read('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')
+  const plans = read('src/app/vip/VipPlans.tsx')
+  it('audits all six required responsive widths and the current card families', () => {
+    for (const width of [320, 360, 390, 768, 1024, 1440]) expect(audit).toContain(`width: ${width}`)
+    for (const selector of ['.cc3-card', '.prediction-match-card', '.pcv2', '.vip-plans__card']) expect(audit).toContain(selector)
+  })
+  it('clears stale screenshots and identifies the exact commit/run in each audit artifact', () => {
+    expect(audit).toContain('fs.rm(DEST, { recursive: true, force: true })')
+    expect(audit).toContain('headSha: process.env.GITHUB_SHA || null')
+    expect(audit).toContain('workflowRunId: process.env.GITHUB_RUN_ID || null')
+  })
+  it('removes the legacy champagne accent from the remaining prediction card families', () => {
+    expect(free).not.toMatch(/#D7B875|#E9D3A5|#F2D49A/i)
+    expect(free).toContain('text-[var(--at-pending)]')
+    expect(free).toContain('text-[var(--at-lav-bright)]')
+    expect(combined).not.toMatch(/#D7B875|#F2D49A|rgba\(215,184,117/i)
+    expect(combined).toContain('text-[var(--at-lav-bright)]')
+    expect(plans).toContain('box-shadow:var(--site-card-shadow)!important')
+  })
+})
