@@ -12,7 +12,8 @@ describe('Concept C global card system', () => {
     expect(css).toContain('linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))')
     expect(css).toContain('--at-line')
     expect(css).toContain('--site-card-radius:14px')
-    expect(css).toContain('--at-shadow-1')
+    expect(css).toContain('--site-card-shadow:var(--id-shadow-card)')
+    expect(css).toContain('--site-card-shadow-hover:0 1px 0 rgba(255,255,255,.05) inset,var(--id-shadow-pop)')
     expect(css).toContain('transform:none!important')
   })
   it('covers the production card families', () => {
@@ -80,11 +81,11 @@ describe('VIP plan component visual tokens', () => {
 describe('VIP stylesheet palette contract', () => {
   const vipCss = read('src/app/vip/vip.css')
   it('uses the graphite/lavender palette and preserves the blue/WhatsApp semantic accents', () => {
-    expect(vipCss).toMatch(/--vipx-gold:\s*var\(--at-lav-bright\)\s*!important/)
+    expect(vipCss).toMatch(/--vipx-gold:\s*var\(--at-lav\)\s*!important/)
     expect(vipCss).toMatch(/--vipx-gold-deep:\s*var\(--at-lav\)\s*!important/)
     expect(vipCss).toMatch(/--vipx-red:\s*var\(--at-accent\)\s*!important/)
-    expect(vipCss).toContain('--vipx-wa: #25D366 !important')
-    expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C/i)
+    expect(vipCss).toMatch(/--vipx-wa:\s*#25d366/i)
+    expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C|rgba\(\s*214\s*,\s*181\s*,\s*108|rgba\(\s*214\s*,\s*182\s*,\s*111/i)
   })
 })
 
@@ -109,6 +110,7 @@ describe('Cross-site card family and visual audit coverage', () => {
     expect(free).toContain('text-[var(--at-lav-bright)]')
     expect(combined).not.toMatch(/#D7B875|#F2D49A|rgba\(215,184,117/i)
     expect(combined).toContain('text-[var(--at-lav-bright)]')
+    expect(combined).not.toContain('bg-[var(--site-card-surface)]')
     expect(plans).toContain('box-shadow:var(--site-card-shadow)!important')
   })
 })
