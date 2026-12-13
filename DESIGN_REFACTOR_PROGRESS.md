@@ -2287,3 +2287,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 
 
 - Le test historique du checkout crypto contenait encore trois assertions champagne. Il vérifie maintenant les tokens lavande et l'avertissement ambre réels, sans relâcher les contrôles sur les logos.
+
+
+### 81.2. Routes de match dynamiques et artefacts frais
+
+- L'audit avait échoué uniquement parce que deux slugs de matchs historiques n'existent plus dans l'export du 13 décembre. Ils ne sont pas réintroduits ni redirigés.
+- Les pages match disponibles sont maintenant découvertes directement dans l'export courant, une route FR et une EN au maximum. Les 36 routes fixes restantes couvrent les pages réellement publiées.
+- Le dossier des captures est vidé avant toute validation des routes : même si un contrôle échoue, aucun screenshot périmé ne peut être envoyé comme preuve du run actuel.
