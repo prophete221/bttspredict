@@ -2284,3 +2284,6 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 
 - Le premier passage CI a signalé deux attentes de tests devenues obsolètes après la normalisation : l'ancien token d'ombre `--at-shadow-1` et une forme majuscule/forcée de la variable WhatsApp. Les assertions sont alignées sur les nouveaux tokens réels ; aucun retour au style précédent.
 - Le fond Tailwind de la carte VIP combinée utilise maintenant une couleur valide, le fond dégradé final restant géré par le système global de cartes.
+
+
+- Le test historique du checkout crypto contenait encore trois assertions champagne. Il vérifie maintenant les tokens lavande et l'avertissement ambre réels, sans relâcher les contrôles sur les logos.
