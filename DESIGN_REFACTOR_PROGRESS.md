@@ -2211,3 +2211,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Les workflows du commit `d04845e` confirment que les tests applicatifs et Python passent, mais ESLint échoue encore sur `WinHistory.tsx:136`.
 - Inspection de la ligne fautive : un autre attribut `className` du bloc « Tendance 14 jours » avait également son guillemet fermant manquant (`p-4>`). Correction limitée à l'ajout du guillemet, sans changement de contenu ni de comportement.
 - Le premier correctif syntaxique n'avait donc pas couvert toutes les occurrences du fichier. Revalidation complète exigée sur le nouveau commit. Aucun changement SEO, aucune modification de `main`, aucun merge/déploiement.
+
+
+## 77. Troisième correction ESLint — tableau d'historique — 13 décembre 2026
+
+- Les workflows `49138244087` et `49138244113` sur le commit `00e05c5` confirment : tests applicatifs et Python verts, mais ESLint échoue dans `WinHistory.tsx:159` (colonne 50). Le workflow visuel s'arrête aussi avant TypeScript/build/captures navigateur ; seul l'artefact de contrôle a été téléversé.
+- Inspection de la source exacte : le conteneur du tableau « Derniers résultats vérifiés » (ligne 158) avait encore un guillemet fermant manquant dans son attribut `className` après `p-4`. Correction syntaxique minimale effectuée sur la branche active uniquement.
+- Les jobs de déploiement de la PR sont restés ignorés. Aucun merge, aucune modification de `main` et aucun transfert de production.
+- Relancer la suite complète et corriger uniquement sur preuve de nouveaux logs. TypeScript, build, captures multi-pages et audit de préservation SEO restent à valider.
