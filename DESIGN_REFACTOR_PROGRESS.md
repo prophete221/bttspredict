@@ -2268,3 +2268,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - La feuille `vip.css` a été harmonisée sur les tokens graphite/lavande. L'accent principal secondaire reste bleu, WhatsApp conserve son vert de marque et les avertissements restent ambre.
 - Les surfaces de paiement crypto, les sélections de réseau/actif et les boutons restent visuellement cohérents ; aucun montant, adresse, méthode, parcours ou texte n'a été modifié.
 - Un test interdit le retour des anciennes couleurs champagne dans la feuille VIP.
+
+
+## 81. Harmonisation des cartes, de la palette et de l'audit responsive — 13 décembre 2026
+
+- Les captures fraîches du 13 décembre ont confirmé le passage des formules VIP au graphite/lavande. Le dernier jeton global champagne a ensuite été remplacé ; WhatsApp reste vert, les alertes restent ambre et l'accent secondaire reste bleu.
+- Harmonisation des accents champagne résiduels dans `FreePredictions` et la page combinée protégée, uniquement au niveau des couleurs et classes visuelles. Les textes, titres, données, probabilités, callbacks, routes, métadonnées et logique de sélection restent inchangés.
+- Le système de cartes réutilise désormais l'ombre de profondeur `--id-shadow-card` avec un léger reflet intérieur, sans inclinaison ni zoom ; les cartes VIP reprennent exactement les mêmes tokens de surface, rayon et ombre.
+- L'audit Playwright couvre maintenant 320, 360, 390, 768, 1024 et 1440 px, compte les vraies familles Concept C, V2, FreePredictions et VIP, efface les anciennes captures avant chaque exécution et inscrit SHA/run ID dans le manifeste pour empêcher les faux résultats périmés.
+- Le parcours visuel élargi inclut les pages principales, les pages match, VIP/historique, résultats, compétitions/statistiques/méthodologie et les pages promo FR/EN/AR existantes. Les routes arabes non générées ne sont pas inventées.
+- Aucun texte SEO protégé, titre, description, canonical, hreflang, URL, offre, prix, méthode de paiement ou règle métier n'a été modifié. Aucun merge ni déploiement.
