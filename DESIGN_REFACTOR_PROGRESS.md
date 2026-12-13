@@ -2253,3 +2253,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Tests de contrat ajoutés dans `tests/site-card-system.test.ts` pour verrouiller la palette VIP, le portail crypto, WhatsApp et les états d'avertissement.
 - Validation locale non exécutée depuis cette session faute d'environnement de build connecté ; le verdict sera basé sur les workflows GitHub déclenchés par la PR, sans prétendre que les tests sont déjà verts.
 - Aucun merge, aucune modification de `main`, aucun déploiement ni transfert FTP.
+
+### 80.1. Correction après contrôle visuel Playwright
+
+- Les 45 captures initiales (15 routes × 3 formats) ont montré que `VipPlans.tsx` conservait des couleurs champagne dans son bloc `styled-jsx`, hors du premier contrat CSS. Le correctif initial était donc incomplet malgré des tests et un build verts.
+- Correction directe du bloc de présentation : suppression des accents champagne et des halos dorés, surfaces graphite communes, accents lavande, ombres sobres, CTA cohérents, avertissement conservé en ambre sémantique ; badge premium et espacement crypto adaptés au RTL.
+- Aucun libellé, nom de plan, prix, texte, callback, accès, méthode de paiement ou parcours n'a été modifié.
+- Tests ajoutés pour interdire le retour des trois anciennes couleurs et vérifier les tokens partagés ainsi que le miroir RTL.
+- La prochaine capture Playwright doit confirmer le rendu corrigé avant de considérer la partie VIP comme terminée.
