@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T03:42:42.186Z",
+  "generatedAt": "2026-12-13T14:00:00.641Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,16 +15,16 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1052,
-    "won": 776,
+    "total": 1054,
+    "won": 778,
     "lost": 276,
-    "pending": 110,
-    "unverifiable": 426,
-    "archivedTotal": 1588,
+    "pending": 122,
+    "unverifiable": 428,
+    "archivedTotal": 1604,
     "rate": 73.8,
     "gold": {
-      "total": 847,
-      "won": 629,
+      "total": 849,
+      "won": 631,
       "lost": 218,
       "rate": 74.3
     },
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 735,
-        "won": 553,
+        "total": 736,
+        "won": 554,
         "lost": 182,
-        "rate": 75.2
+        "rate": 75.3
       },
       "over25": {
-        "total": 317,
-        "won": 223,
+        "total": 318,
+        "won": 224,
         "lost": 94,
-        "rate": 70.3
+        "rate": 70.4
       }
     },
     "trend14": [
-      {
-        "date": "2026-11-29",
-        "total": 27,
-        "won": 18,
-        "lost": 9,
-        "rate": 66.7
-      },
       {
         "date": "2026-11-30",
         "total": 11,
@@ -146,6 +139,13 @@
         "won": 11,
         "lost": 15,
         "rate": 42.3
+      },
+      {
+        "date": "2026-12-13",
+        "total": 2,
+        "won": 2,
+        "lost": 0,
+        "rate": 100
       }
     ],
     "period": {
@@ -155,6 +155,32 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-13",
+      "match": "Lazio vs AS Roma",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-13T13:56:46.583Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Lazio vs AS Roma",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-13T13:56:46.582Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-12",
       "match": "Real Betis vs Racing Santander",
