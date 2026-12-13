@@ -2196,3 +2196,11 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commits de réparation : `b051137830a8f68ab015455af34371ddee382458` (FTP test) puis `efeb7f495eda500ee400a2a86994f8ce5d39693c` (test d'ordre CSS).
 - État de validation après ces commits : attendre et inspecter les nouveaux workflows PR #207. Les anciens runs `49127888033` et `49127888043` sont les exécutions échouées antérieures aux réparations, pas une preuve du nouvel état.
 - Aucun merge, aucune modification de `main`, aucun déploiement ou transfert FTP n'est autorisé par cette validation. Le déploiement code-only ne pourra être envisagé qu'après tous les tests, captures multi-pages et contrôles SEO, puis autorisation distincte.
+
+
+## 75. Correction du lint JSX — 13 décembre 2026
+
+- Contrôle du workflow PR #207, run `49136907531` : Vitest complet vert (150 fichiers, 1 084 tests) et tests Python verts (49/49). L'étape ESLint échouait sur deux erreurs de parsing, dans `VipCardWidget.tsx:8` et `WinHistory.tsx:80`. Le typecheck et le build étaient donc ignorés par le workflow.
+- Cause confirmée : guillemet fermant manquant dans deux attributs `className` juste avant les objets `style` sur les cartes VIP et historique. Correction syntaxique minimale, sans modification de texte, données, calculs, URL, parcours VIP, SEO ou métadonnées.
+- Fichiers corrigés sur la branche active `fix/concept-c-data-integrity-2026-12-13` uniquement. Aucun changement sur `main`, aucun merge et aucun déploiement.
+- Validation requise sur le nouveau SHA : Vitest, Python, ESLint, TypeScript, build, captures visuelles et contrôle SEO complet. Ne pas considérer le lint corrigé comme vert avant le retour du workflow.
