@@ -34,6 +34,7 @@ describe('Concept C global card system', () => {
     expect(deploy).toContain('CODE_ONLY_MODE')
     expect(deploy).toContain('SITE_WIDE_CODE_ONLY_MODE')
     expect(deploy).toContain('[site-wide-cards]')
-    expect(deploy).toContain('--include-rendered-pages')
+    const planner = read('scripts/prepare-ftp-deploy-plan.mjs')
+    expect(planner).toContain("diffArgs.push('--include-rendered-pages')")
   })
 })
