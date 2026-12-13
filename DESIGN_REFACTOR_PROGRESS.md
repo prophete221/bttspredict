@@ -2204,3 +2204,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Cause confirmée : guillemet fermant manquant dans deux attributs `className` juste avant les objets `style` sur les cartes VIP et historique. Correction syntaxique minimale, sans modification de texte, données, calculs, URL, parcours VIP, SEO ou métadonnées.
 - Fichiers corrigés sur la branche active `fix/concept-c-data-integrity-2026-12-13` uniquement. Aucun changement sur `main`, aucun merge et aucun déploiement.
 - Validation requise sur le nouveau SHA : Vitest, Python, ESLint, TypeScript, build, captures visuelles et contrôle SEO complet. Ne pas considérer le lint corrigé comme vert avant le retour du workflow.
+
+
+## 76. Deuxième correction ESLint — tendance 14 jours — 13 décembre 2026
+
+- Les workflows du commit `d04845e` confirment que les tests applicatifs et Python passent, mais ESLint échoue encore sur `WinHistory.tsx:136`.
+- Inspection de la ligne fautive : un autre attribut `className` du bloc « Tendance 14 jours » avait également son guillemet fermant manquant (`p-4>`). Correction limitée à l'ajout du guillemet, sans changement de contenu ni de comportement.
+- Le premier correctif syntaxique n'avait donc pas couvert toutes les occurrences du fichier. Revalidation complète exigée sur le nouveau commit. Aucun changement SEO, aucune modification de `main`, aucun merge/déploiement.
