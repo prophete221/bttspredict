@@ -76,7 +76,7 @@ export default function WinHistory() {
         {/* KPI Cards: All vs Gold */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {/* Carte 1 — All Picks */}
-          <div data-site-card="true" className="rounded-[16px] bg-[#141C25] border border-[#6B7A8C] p-5 style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.22)' }}>
+          <div data-site-card="true" className="rounded-[16px] bg-[#141C25] border border-[#6B7A8C] p-5" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.22)' }}>
             <div className="text-[10px] text-[#9DABBB] uppercase tracking-widest">Tous les pronos</div>
             <div className="mt-1 flex items-baseline gap-2">
               <div className="text-3xl font-bold text-white font-mono">{stats.rate}%</div>
@@ -92,7 +92,7 @@ export default function WinHistory() {
 
           {/* Carte 2 — Gold Picks */}
           {hasGold && goldReady && (
-            <div data-site-card="vip" className="rounded-[16px] bg-[#1A242F] border border-[#2F7DFF]/42 p-5 style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.22)' }}>
+            <div data-site-card="vip" className="rounded-[16px] bg-[#1A242F] border border-[#2F7DFF]/42 p-5" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.22)' }}>
               <div className="text-[10px] text-[#9B9DEB] uppercase tracking-widest font-bold">Gold Picks</div>
               <div className="mt-1 flex items-baseline gap-2">
                 <div className="text-3xl font-bold text-[#F2F6FA] font-mono">{gold.rate}%</div>
