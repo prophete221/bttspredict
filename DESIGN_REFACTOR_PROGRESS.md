@@ -2278,3 +2278,9 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - L'audit Playwright couvre maintenant 320, 360, 390, 768, 1024 et 1440 px, compte les vraies familles Concept C, V2, FreePredictions et VIP, efface les anciennes captures avant chaque exécution et inscrit SHA/run ID dans le manifeste pour empêcher les faux résultats périmés.
 - Le parcours visuel élargi inclut les pages principales, les pages match, VIP/historique, résultats, compétitions/statistiques/méthodologie et les pages promo FR/EN/AR existantes. Les routes arabes non générées ne sont pas inventées.
 - Aucun texte SEO protégé, titre, description, canonical, hreflang, URL, offre, prix, méthode de paiement ou règle métier n'a été modifié. Aucun merge ni déploiement.
+
+
+### 81.1. Correction des assertions de validation
+
+- Le premier passage CI a signalé deux attentes de tests devenues obsolètes après la normalisation : l'ancien token d'ombre `--at-shadow-1` et une forme majuscule/forcée de la variable WhatsApp. Les assertions sont alignées sur les nouveaux tokens réels ; aucun retour au style précédent.
+- Le fond Tailwind de la carte VIP combinée utilise maintenant une couleur valide, le fond dégradé final restant géré par le système global de cartes.
