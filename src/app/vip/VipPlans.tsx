@@ -200,7 +200,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         </article>
       </div>
 
-      <section data-site-card className="vip-plans__how" aria-labelledby="vip-plans-how">
+      <section data-site-card="true" className="vip-plans__how" aria-labelledby="vip-plans-how">
         <div className="vip-plans__how-heading"><span className="vipx-eyebrow"><i />{lang === 'fr' ? 'COMMENT ÇA MARCHE' : lang === 'ar' ? 'كيف يعمل' : 'HOW IT WORKS'}</span><h2 id="vip-plans-how">{t.howTitle}</h2></div>
         <div className="vip-plans__steps">
           {[{n:'01',title:t.how1Title,body:t.how1Body},{n:'02',title:t.how2Title,body:t.how2Body},{n:'03',title:t.how3Title,body:t.how3Body}].map(step => <article key={step.n}><span>{step.n}</span><div><strong>{step.title}</strong><p>{step.body}</p></div></article>)}

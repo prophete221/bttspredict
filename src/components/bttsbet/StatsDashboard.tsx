@@ -217,7 +217,7 @@ export default function StatsDashboard() {
       </div>
 
       {/* ── TIME SERIES CHART — Dual Line (BTTS violet + Over 2.5 cyan) ─── */}
-      <section data-site-card className="squircle-xl p-5 sm:p-6">
+      <section data-site-card="true" className="squircle-xl p-5 sm:p-6">
         <header className="flex items-center justify-between mb-5">
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-papier">Évolution du taux vérifié</h2>
@@ -289,7 +289,7 @@ export default function StatsDashboard() {
       {/* ── TWO-COLUMN: TYPE + CONFIDENCE ─────────────────────── */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* By Type */}
-        <section data-site-card className="squircle-xl p-5 sm:p-6">
+        <section data-site-card="true" className="squircle-xl p-5 sm:p-6">
           <header className="mb-5">
             <h2 className="text-lg font-bold text-papier">Réussite par type de pari</h2>
             <p className="text-xs text-cendre mt-1">BTTS vs Over 2.5 — quel marché l'IA maîtrise-t-elle le mieux ?</p>
@@ -321,7 +321,7 @@ export default function StatsDashboard() {
         </section>
 
         {/* Confidence buckets */}
-        <section data-site-card className="squircle-xl p-5 sm:p-6">
+        <section data-site-card="true" className="squircle-xl p-5 sm:p-6">
           <header className="mb-5">
             <h2 className="text-lg font-bold text-papier">Réussite par niveau de confiance</h2>
             <p className="text-xs text-cendre mt-1">Plus l'IA est confiante, plus le taux VIP est élevé ?</p>
@@ -354,7 +354,7 @@ export default function StatsDashboard() {
       </div>
 
       {/* ── LEAGUE DISTRIBUTION ─────────────────────────────── */}
-      <section data-site-card className="squircle-xl p-5 sm:p-6">
+      <section data-site-card="true" className="squircle-xl p-5 sm:p-6">
         <header className="mb-5">
           <h2 className="text-lg font-bold text-papier">Répartition par championnat</h2>
           <p className="text-xs text-cendre mt-1">Top 8 ligues par nombre de pronostics récents</p>
