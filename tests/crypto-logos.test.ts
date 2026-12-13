@@ -103,10 +103,10 @@ describe('disposition des boutons d\'achat (logos à côté du texte)', () => {
   it('les logos s\'alignent horizontalement après le texte, avec repli propre à 320 px', () => {
     // Règles GLOBALES (vip.css) : le scoping styled-jsx ne s'applique pas aux
     // éléments rendus par le composant enfant CryptoLogo — c'est la cause du
-    // défaut « logos empilés verticalement » d'avant.
+    // Alignement logique inline-end : droite en LTR, gauche en RTL.
     expect(vipCss).toContain('.vip-plans__button{display:flex;flex-wrap:wrap')
     expect(vipCss).toContain('.vip-plans__button>span:first-child{flex:1 1 auto;min-width:0')
-    expect(vipCss).toContain('.vip-plans__crypto-marks{display:inline-flex;align-items:center;gap:5px;margin-left:auto')
+    expect(vipCss).toContain('.vip-plans__crypto-marks{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto')
     expect(vipCss).toContain('.vip-plans__crypto-logo{display:block;width:22px;height:22px;flex:0 0 22px')
     // Le min-width forcé qui déséquilibrait les boutons a disparu.
     expect(plansSrc).not.toContain('min-width:131px')
