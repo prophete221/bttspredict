@@ -2652,7 +2652,7 @@
 }
 .vipx :is(.vipx-eyebrow,.vipx-flow__num,.vipx-benefits__icon,
   .vipx-page-topline__label,.vipx-hero__art-tag,.vipx-gold,.vipx-text-gold,
-  .vipx-flow__priority,.vipx-faq__list summary::after,.vipx-faq__list summary > span,
+  .vipx-flow__priority,.vipx-faq__list summary > span,
   .vipx-flow__status svg,.vipx-content-grid__aside .vipx-flow__delivery svg,
   .vipx-content-grid__aside .vipx-flow__status svg) {
   color: var(--at-lav-bright) !important;
