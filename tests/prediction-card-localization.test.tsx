@@ -1,4 +1,5 @@
 import { createElement } from 'react'
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import PredictionCardV2 from '@/components/bttsbet/PredictionCardV2'
@@ -15,6 +16,15 @@ const props = {
 }
 
 describe('PredictionCardV2 market labels', () => {
+  it('uses the shared compact two-column market geometry', () => {
+    const css = readFileSync('src/app/art-2026.css', 'utf8')
+    const canonical = css.slice(css.lastIndexOf('Canonical compact match-card layout'))
+    expect(canonical).toContain('grid-template-columns: repeat(2, minmax(0, 1fr)) !important')
+    expect(canonical).toContain('min-height: 0 !important')
+    expect(canonical).toContain('height: auto !important')
+    expect(canonical).toContain('@media (max-width: 359px)')
+  })
+
   it('localizes corners and cards in French, English and Arabic', () => {
     const fr = renderToStaticMarkup(createElement(PredictionCardV2, { ...props, lang: 'fr' }))
     const en = renderToStaticMarkup(createElement(PredictionCardV2, { ...props, lang: 'en' }))
