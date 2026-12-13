@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-12T21:41:17.270Z",
+  "generatedAt": "2026-12-13T03:42:42.186Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,17 +15,17 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1050,
-    "won": 775,
-    "lost": 275,
-    "pending": 94,
+    "total": 1052,
+    "won": 776,
+    "lost": 276,
+    "pending": 110,
     "unverifiable": 426,
-    "archivedTotal": 1570,
+    "archivedTotal": 1588,
     "rate": 73.8,
     "gold": {
-      "total": 845,
-      "won": 628,
-      "lost": 217,
+      "total": 847,
+      "won": 629,
+      "lost": 218,
       "rate": 74.3
     },
     "standard": {
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 734,
-        "won": 552,
+        "total": 735,
+        "won": 553,
         "lost": 182,
         "rate": 75.2
       },
       "over25": {
-        "total": 316,
+        "total": 317,
         "won": 223,
-        "lost": 93,
-        "rate": 70.6
+        "lost": 94,
+        "rate": 70.3
       }
     },
     "trend14": [
@@ -142,19 +142,45 @@
       },
       {
         "date": "2026-12-12",
-        "total": 24,
-        "won": 10,
-        "lost": 14,
-        "rate": 41.7
+        "total": 26,
+        "won": 11,
+        "lost": 15,
+        "rate": 42.3
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-12",
-      "days": 114
+      "to": "2026-12-13",
+      "days": 115
     }
   },
   "history": [
+    {
+      "date": "2026-12-12",
+      "match": "Real Betis vs Racing Santander",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-13T03:38:32.333Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Real Betis vs Racing Santander",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-13T03:38:32.333Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-12",
       "match": "Málaga vs Barcelona",
