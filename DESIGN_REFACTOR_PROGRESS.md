@@ -2219,3 +2219,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Inspection de la source exacte : le conteneur du tableau « Derniers résultats vérifiés » (ligne 158) avait encore un guillemet fermant manquant dans son attribut `className` après `p-4`. Correction syntaxique minimale effectuée sur la branche active uniquement.
 - Les jobs de déploiement de la PR sont restés ignorés. Aucun merge, aucune modification de `main` et aucun transfert de production.
 - Relancer la suite complète et corriger uniquement sur preuve de nouveaux logs. TypeScript, build, captures multi-pages et audit de préservation SEO restent à valider.
+
+
+## 78. Validation CI et audit visuel — 13 décembre 2026
+
+- Nouveau head PR #207 : commit de documentation `51b9f6b43063f0b1cfffeb6629d02eabc450fdfd` (inclut le correctif source précédent `a1e358d24c4478bae8b9b54572d3e2a74da0b1aa`).
+- Workflow `49138696725` : succès. Vitest 150 fichiers / 1 084 tests ; Python 49/49 ; ESLint réussi ; `tsc --noEmit` réussi ; build Next.js/export statique réussi (200 pages générées). Les vérifications post-build SEO, JSON-LD, attributs alt, contenu BTTS statique, liens promo arabes et liens internes match sont passées. Le dry-run de génération d'historique a explicitement confirmé aucune écriture.
+- Workflow visuel `49138696740` : succès. Audit Playwright ciblé sur 15 routes, 45 captures, 0 échec ; 6 contact sheets et 3 captures de consentement. Artefact réel `bttspredict-modified-pages-visual-audit` (130 fichiers, ID `16686213249`, rétention 14 jours) : https://github.com/prophete221/bttspredict/actions/runs/49138696740/artifacts/16686213249.
+- Limite de couverture : l'audit visuel couvre les 15 routes explicitement listées dans les logs, pas les 198 routes du site. L'aperçu de cette tâche n'est pas une validation exhaustive de chaque page/langue/breakpoint.
+- Les étapes de collecte/enrichissement des pronostics publics ont été ignorées dans le workflow PR ; aucune donnée publique n'a été rafraîchie. Les jobs `deploy`, configuration de routage et génération VIP sont restés `skipped` : aucun transfert ni publication de production.
+- Résultat : suite CI de la PR verte et aperçu visuel ciblé vert. L'audit différentiel complet des cinq pages SEO protégées et le dry-run détaillé de l'allowlist FTP restent des contrôles distincts avant toute fusion/publication. Aucun merge, aucune modification de `main` et aucun déploiement.
