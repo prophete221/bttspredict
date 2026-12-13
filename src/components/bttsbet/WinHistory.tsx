@@ -132,7 +132,7 @@ export default function WinHistory() {
 
         {/* Trend 14j */}
         {stats.trend14 && stats.trend14.length > 0 && (
-          <div data-site-card="true" className="rounded-[16px] bg-[#141C25] border border-[#6B7A8C] p-4>
+          <div data-site-card="true" className="rounded-[16px] bg-[#141C25] border border-[#6B7A8C] p-4">
             <h3 className="text-sm font-bold text-[#F2F6FA] mb-3">Tendance 14 jours</h3>
             <div className="flex items-end gap-1 h-24">
               {stats.trend14.map((d: any, i: number) => (
