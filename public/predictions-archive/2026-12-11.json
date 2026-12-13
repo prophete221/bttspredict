@@ -31051,7 +31051,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-13T20:42:40.637Z"
     },
     {
       "id": "arsenal-vs-afcbourn-2026-12-13",
@@ -31417,7 +31419,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-1",
+      "verifiedAt": "2026-12-13T20:42:40.637Z"
     },
     {
       "id": "lincolnc-vs-norwichc-2026-12-13",
@@ -31752,7 +31756,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-13T20:42:55.866Z"
     },
     {
       "id": "lincolnc-vs-norwichc-2026-12-13",
@@ -32087,7 +32093,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-13T20:42:55.866Z"
     },
     {
       "id": "atlticom-vs-valencia-2026-12-13",
@@ -32443,7 +32451,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-13T20:42:55.866Z"
     },
     {
       "id": "atlticom-vs-valencia-2026-12-13",
@@ -32799,7 +32809,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-13T20:42:55.866Z"
     },
     {
       "id": "deportiv-vs-athletic-2026-12-13",
@@ -33147,7 +33159,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-13T20:42:55.867Z"
     },
     {
       "id": "deportiv-vs-athletic-2026-12-13",
@@ -33495,7 +33509,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-13T20:42:55.867Z"
     },
     {
       "id": "hullcity-vs-tottenha-2026-12-14",
