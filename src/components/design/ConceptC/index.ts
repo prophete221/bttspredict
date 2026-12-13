@@ -10,10 +10,12 @@ export type {
   ConceptCMarketRow,
   ConceptCOddsTile,
   ConceptCOddsSource,
-  ConceptOddsSourceAlias,
   ConceptCResultRow,
   ConceptCVerdict,
   ConceptCPrediction,
   ConceptCLabels,
+  ConceptCAction,
   PredictionCardCompactProps,
 } from "./PredictionCardCompact";
+export { PredictionCardCompactInteractive, default as PredictionCardCompactInteractiveDefault } from "./PredictionCardCompactInteractive";
+export type { PredictionCardCompactInteractiveProps } from "./PredictionCardCompactInteractive";
