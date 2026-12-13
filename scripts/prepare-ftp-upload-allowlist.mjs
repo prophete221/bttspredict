@@ -202,7 +202,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
       excludedInternalPaths.push(rel)
       continue
     }
-    if (codeOnly && isCodeOnlyDataPath(rel, { historyJsonMode }) && !(historyJsonMode && HISTORY_JSON_ONLY_FILES.has(rel))) {
+    if (codeOnly && isCodeOnlyDataPath(rel, { historyJsonMode, includeRenderedPages }) && !(historyJsonMode && HISTORY_JSON_ONLY_FILES.has(rel))) {
       excludedDataSet.add(rel)
       continue
     }
@@ -228,7 +228,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
   excludedDataPaths.sort()
 
   const uploadBytes = uniqueUploadPaths.reduce((sum, rel) => sum + fileMeta.get(rel).size, 0)
-  const explicitRootFiles = EXPLICIT_ROOT_UPLOADS.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
+  const explicitRootFiles = includeRenderedPages ? [] : EXPLICIT_ROOT_UPLOADS.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
   const protectedRootFiles = REQUIRED_ROOT_FILES.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
   const commands = buildLftpCommands(uniqueUploadPaths, { explicitRootFiles, codeOnly })
 

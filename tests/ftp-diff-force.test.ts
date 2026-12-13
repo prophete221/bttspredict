@@ -104,7 +104,10 @@ describe('ftp-diff forced paths', () => {
     expect(stats.changedPaths).toEqual(expect.arrayContaining(['index.html','en/index.html','ar/index.html','en/btts-and-over-2-5-predictions-today.html','en/btts-and-over-2-5-predictions-today.txt','_next/static/css/site-card-system.css']))
     expect(stats.codeOnlyExcludedPaths).toEqual(['predictions-archive/old.json','predictions.json','win-history.json'])
     expect(list).toContain('en/btts-and-over-2-5-predictions-today\\.html')
-    expect(list).not.toContain('^predictions\\.json
+    expect(list).not.toContain('^predictions\\.json$')
+  })
+
+  it('forces only the two history JSON paths in targeted code-only mode', () => {
     const { root, outDir, script } = makeFixture()
     const files = {
       'index.html': 'current code page\n',

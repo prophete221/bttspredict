@@ -542,6 +542,7 @@ jobs:
         id: ftp-allowlist
         env:
           CODE_ONLY_MODE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'code') }}
+          SITE_WIDE_CODE_ONLY_MODE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[code-only]') && contains(github.event.head_commit.message, '[site-wide-cards]') }}
           HISTORY_JSON_MODE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[history-json]') }}
           DEPLOY_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |

@@ -16,7 +16,7 @@ const diffStats = (paths: string[], {
   historyJsonMode = false,
   includeRenderedPages = false,
   excluded = [],
-}: { codeOnly?: boolean; historyJsonMode?: boolean; excluded?: string[] } = {}) => ({
+}: { codeOnly?: boolean; historyJsonMode?: boolean; includeRenderedPages?: boolean; excluded?: string[] } = {}) => ({
   schemaVersion: 2,
   changedCount: paths.length,
   codeOnlyMode: codeOnly,
@@ -139,9 +139,12 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.includeRenderedPages).toBe(true)
     expect(plan.uploadPaths).toEqual(expect.arrayContaining(['index.html','en/index.html','ar/index.html','en/btts-and-over-2-5-predictions-today.html','en/btts-and-over-2-5-predictions-today.txt','_next/static/css/site-card-system.css']))
     expect(plan.excludedDataPaths).toEqual(excluded)
-    expect(plan.uploadPaths.some(p=>/^(?:predictions|win-history|vip-combos)\\.json$/.test(p)||p.startsWith('predictions-archive/'))).toBe(false)
+    expect(plan.uploadPaths.some(p=>/^(?:predictions|win-history|vip-combos)\.json$/.test(p)||p.startsWith('predictions-archive/'))).toBe(false)
     expect(plan.remoteManifestUpdated).toBe(false)
-    expect(plan.commands.join('\\n')).not.toContain("rm -f ")
+    expect(plan.explicitRootFiles).toEqual([])
+    expect(plan.commands.join('\n')).not.toContain("rm -f ")
+    expect(plan.commands.join('\n')).not.toContain("put 'robots.txt'")
+    expect(plan.commands.join('\n')).not.toContain("put 'sitemap.xml'")
   })
 
   it('uploads every non-HTML dependency before any HTML shell in full mode', () => {
