@@ -329,17 +329,17 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
 
   return (
     <section className="mt-3 rounded-xl border border-white/10 bg-[#0B1420] p-3 sm:p-4" aria-label={labels.title}>
-      <h4 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-[#D7B875]">{labels.title}</h4>
+      <h4 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--at-lav-bright)]">{labels.title}</h4>
       {exact?.score && (
-        <div className="mb-2 flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#D7B875]/25 bg-[#D7B875]/[0.06] p-3">
-          <div className="min-w-0"><p className="text-xs font-bold text-[#E9D3A5]">🎯 {labels.score}</p>{exact.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#91A2B5]">{exact.reason}</p>}</div>
-          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[#F2D49A]">{exact.score}</strong><p className="text-[10px] text-[#AAB7C6]">{Math.round(exact.probability * 100)}%</p></div>
+        <div className="mb-2 flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[var(--at-lav-line)] bg-[var(--at-lav-soft)] p-3">
+          <div className="min-w-0"><p className="text-xs font-bold text-[var(--at-lav-bright)]">🎯 {labels.score}</p>{exact.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#91A2B5]">{exact.reason}</p>}</div>
+          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]">{exact.score}</strong><p className="text-[10px] text-[#AAB7C6]">{Math.round(exact.probability * 100)}%</p></div>
         </div>
       )}
       {rows.length > 0 && <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{rows.map(row => (
         <div key={row.key} className="min-w-0 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
           <p className="truncate text-[10px] font-semibold text-[#93A4B7]">{row.icon} {row.label}</p>
-          <div className="mt-1 flex items-center justify-between gap-2"><strong className="text-sm text-[#F1F5F9]">{row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}</strong><span className="shrink-0 text-xs font-bold tabular-nums text-[#D7B875]">{Math.round(row.pick.probability * 100)}%</span></div>
+          <div className="mt-1 flex items-center justify-between gap-2"><strong className="text-sm text-[#F1F5F9]">{row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}</strong><span className="shrink-0 text-xs font-bold tabular-nums text-[var(--at-lav-bright)]">{Math.round(row.pick.probability * 100)}%</span></div>
           {row.pick.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
         </div>
       ))}</div>}
@@ -348,7 +348,7 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
           <p className="truncate text-[10px] font-semibold text-[#93A4B7]">🎯 {labels.scorer} · {player.team}</p>
           <div className="mt-1 flex items-center justify-between gap-2"><strong className="truncate text-sm text-white">{player.name}</strong><span className="shrink-0 text-xs font-bold text-[#9FC3FF]">{Math.round(player.probability * 100)}%</span></div>
           <p className="mt-1 text-[10px] text-[#8192A6]">{player.goals_recent} {labels.goalsRecent}</p>
-          {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[#D7B875]">{labels.lineup}</p>}
+          {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[var(--at-pending)]">{labels.lineup}</p>}
         </div>
       ))}</div>}
     </section>
@@ -569,7 +569,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
                       <div className="rounded-lg border border-white/5 bg-white/[0.025] p-3">
                         <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-cendre">{lang === 'en' ? 'Why this pick?' : lang === 'ar' ? 'لماذا هذا الاختيار؟' : 'Pourquoi cette sélection ?'}</h4>
                         <ul className="space-y-2">
-                          {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.map((reason, reasonIndex) => <li key={reasonIndex} className="flex gap-2 text-xs leading-relaxed text-[#C8D2DC]"><span className="text-[#D7B875]">•</span><span>{reason}</span></li>)}
+                          {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.map((reason, reasonIndex) => <li key={reasonIndex} className="flex gap-2 text-xs leading-relaxed text-[#C8D2DC]"><span className="text-[var(--at-lav-bright)]">•</span><span>{reason}</span></li>)}
                         </ul>
                       </div>
                     ) : null}
