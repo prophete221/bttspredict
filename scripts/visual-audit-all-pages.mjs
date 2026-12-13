@@ -108,8 +108,8 @@ const requestedRoutes = (process.env.VISUAL_AUDIT_ROUTES || "")
   .split(",").map(route => route.trim()).filter(Boolean);
 const missingRoutes = requestedRoutes.filter(route => !allRoutes.includes(route));
 const generatedMatchRoutes = [
-  allRoutes.find(route => /^\\/match\\/[^/]+$/.test(route)),
-  allRoutes.find(route => /^\\/en\\/match\\/[^/]+$/.test(route))
+  allRoutes.find(route => route.startsWith("/match/") && route.split("/").length === 3),
+  allRoutes.find(route => route.startsWith("/en/match/") && route.split("/").length === 4)
 ].filter(Boolean);
 if (missingRoutes.length) {
   throw new Error(`Requested visual-audit routes are missing from the build: ${missingRoutes.join(", ")}`);
