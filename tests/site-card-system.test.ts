@@ -58,3 +58,21 @@ describe('VIP visual consistency — Glacier Data', () => {
     expect(finalContract).toContain('var(--at-pending)')
   })
 })
+
+describe('VIP plan component visual tokens', () => {
+  const plans = read('src/app/vip/VipPlans.tsx')
+  const styleBlock = plans.split('<style jsx>{`')[1]?.split('`}</style>')[0] ?? ''
+  it('uses the shared lavender/graphite palette instead of legacy champagne gold', () => {
+    expect(styleBlock).toContain('var(--at-lav-bright)')
+    expect(styleBlock).toContain('var(--at-lav-line)')
+    expect(styleBlock).toContain('var(--site-card-surface)')
+    expect(styleBlock).not.toContain('#D6B56C')
+    expect(styleBlock).not.toContain('#F3DFA6')
+    expect(styleBlock).not.toContain('#A98232')
+  })
+  it('keeps warning semantics and mirrors the premium badge in RTL', () => {
+    expect(styleBlock).toContain('var(--at-pending)')
+    expect(styleBlock).toContain('.vip-plans[dir="rtl"] .vip-plans__popular')
+    expect(read('src/app/vip/vip.css')).toContain('margin-inline-start:auto')
+  })
+})
