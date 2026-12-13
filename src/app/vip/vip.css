@@ -2568,7 +2568,7 @@
    alignés à droite — aucun débordement, aucun chevauchement. */
 .vip-plans__button{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .vip-plans__button>span:first-child{flex:1 1 auto;min-width:0;text-align:start}
-.vip-plans__crypto-marks{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto}
+.vip-plans__crypto-marks{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;flex:0 0 auto}
 .vip-plans__crypto-logo{display:block;width:22px;height:22px;flex:0 0 22px;border-radius:50%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
 @media(max-width:620px){
   .vip-plans__button{row-gap:7px}
