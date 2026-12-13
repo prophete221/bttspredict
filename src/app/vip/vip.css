@@ -2636,3 +2636,103 @@
 .vipx .vipx-member,.vipx .vipx-card{border-color:var(--at-lav-line)!important}
 .vipx .vipx-history-card,.vipx .vipx-step,.vipx .vipx-stat,.vipx .vipx-faq-item,.vipx .vipx-lock-card,.vipx .vipx-partner{border-color:var(--at-line)!important}
 .vipx .vipx-card__matches,.vipx .vipx-history-empty{background:var(--at-inset)!important;border-color:var(--at-line)!important;border-radius:10px!important;box-shadow:none!important}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   FINAL VIP VISUAL CONTRACT — Glacier Data
+   The checkout is portaled to document.body, so it needs explicit global
+   tokens in addition to the scoped .vipx page rules. Visual-only overrides.
+   ──────────────────────────────────────────────────────────────────────────── */
+.vipx {
+  --vipx-gold: var(--at-lav) !important;
+  --vipx-gold-hi: var(--at-lav-bright) !important;
+  --vipx-gold-deep: var(--at-lav) !important;
+  --vipx-gold-soft: var(--at-lav-soft) !important;
+  --vipx-line: var(--at-lav-line) !important;
+  --vipx-shadow-gold: 0 14px 44px color-mix(in srgb, var(--at-lav) 22%, transparent) !important;
+}
+.vipx :is(.vipx-eyebrow,.vipx-flow__num,.vipx-benefits__icon,
+  .vipx-page-topline__label,.vipx-hero__art-tag,.vipx-gold,.vipx-text-gold,
+  .vipx-flow__priority,.vipx-faq__list summary::after,.vipx-faq__list summary > span,
+  .vipx-flow__status svg,.vipx-content-grid__aside .vipx-flow__delivery svg,
+  .vipx-content-grid__aside .vipx-flow__status svg) {
+  color: var(--at-lav-bright) !important;
+}
+.vipx .vipx-flow__note--warn { color: var(--at-pending) !important; }
+.vipx .vipx-btn--gold,
+.vipx .vipx-code__copy,
+.vipx .vipx-modal__ok {
+  color: var(--at-bg) !important;
+  background: linear-gradient(135deg,var(--at-lav-bright),var(--at-lav)) !important;
+  border-color: var(--at-lav-line) !important;
+  box-shadow: none !important;
+}
+.vipx .vipx-btn--wa:hover {
+  color: #071A10 !important;
+  background: var(--vipx-wa) !important;
+  border-color: var(--vipx-wa) !important;
+}
+.vipx .vipx-benefits__icon,
+.vipx .vipx-faq__list summary::after {
+  color: var(--at-lav-bright) !important;
+  background: var(--at-lav-soft) !important;
+  border-color: var(--at-lav-line) !important;
+}
+.vipx .vipx-page-topline__label i,
+.vipx .vipx-hero__art-tag i { background: var(--at-lav) !important; }
+.vipx .vipx-hero__art-tag i { box-shadow: 0 0 0 4px var(--at-lav-soft) !important; }
+.vipx .vipx-flow__guide:hover { border-color: var(--at-lav-line) !important; }
+.vipx .vipx-content-grid__aside .vipx-flow__num {
+  color: var(--at-bg) !important;
+  background: var(--at-lav) !important;
+}
+.vipx :focus-visible { outline-color: var(--at-accent) !important; }
+
+/* Crypto checkout portal: shared Glacier Data palette, with service identity
+   preserved for WhatsApp and semantic amber retained for warning states. */
+.vip-crypto-dialog {
+  color: var(--at-text-1) !important;
+  background: var(--at-surface-1) !important;
+  border-color: var(--at-line) !important;
+  box-shadow: var(--at-shadow-2) !important;
+}
+.vip-crypto-dialog p { color: var(--at-text-2) !important; }
+.vip-crypto-close { color: var(--at-text-1) !important; }
+.vip-crypto-form input {
+  color: var(--at-text-1) !important;
+  background: var(--at-inset) !important;
+  border-color: var(--at-line-strong) !important;
+}
+.vip-crypto-channels button,
+.vip-crypto-asset,
+.vip-crypto-address {
+  color: var(--at-text-1) !important;
+  background: var(--at-inset) !important;
+  border-color: var(--at-line-strong) !important;
+}
+.vip-crypto-channels button.selected,
+.vip-crypto-asset.selected {
+  border-color: var(--at-lav) !important;
+  background: var(--at-lav-soft) !important;
+  box-shadow: 0 0 0 1px var(--at-lav) !important;
+}
+.vip-crypto-form > button,
+.vip-crypto-order > button {
+  color: var(--at-bg) !important;
+  background: linear-gradient(115deg,var(--at-lav-bright),var(--at-lav)) !important;
+}
+.vip-crypto-warning {
+  color: var(--at-pending) !important;
+  background: color-mix(in srgb,var(--at-pending) 8%,transparent) !important;
+  border-color: color-mix(in srgb,var(--at-pending) 30%,transparent) !important;
+}
+.vip-crypto-address button,
+.vip-crypto-invite {
+  color: var(--at-text-1) !important;
+  background: var(--at-surface-2) !important;
+  border-color: var(--at-line-strong) !important;
+}
+.vip-crypto-status {
+  color: var(--at-text-1) !important;
+  background: var(--at-surface-2) !important;
+}
+.vip-contact-mark--email { color: var(--at-lav-bright) !important; }
