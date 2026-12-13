@@ -268,6 +268,8 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         @media(prefers-reduced-motion:reduce){.vip-plans__button{transition:none}.vip-plans__button:hover{transform:none}}
       
         .vip-plans[dir="rtl"] .vip-plans__popular{right:auto;left:0;border-radius:0 0 12px 0}
+
+        .vip-plans[dir="rtl"] .vip-plans__popular{right:auto;left:0;border-radius:0 0 12px 0}
 `}</style>
     </section>
   )
