@@ -2100,3 +2100,14 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - CI GitHub PR lancée sur le SHA `2da851397d7bcabddfd3a2bcae0043a6a978f902` ; résultat encore en cours lors du contrôle. Aucun feu vert CI final ne peut être déclaré.
 - **Blocage code-only identifié avant publication** : `scripts/prepare-ftp-upload-allowlist.mjs` exclut en mode code-only les documents HTML/RSC, à l'exception de `index.html` et des deux pages Score exact IA. Or `art-2026.css` est importé dans `src/app/layout.tsx` et son contenu a changé, ce qui modifie le bundle CSS compilé. Les pages HTML existantes des autres routes risquent donc de continuer à référencer l'ancien bundle. Le déploiement code-only actuel ne garantit pas que la nouvelle direction artistique soit chargée sur toutes les pages.
 - **Décision de sécurité** : ne pas fusionner et ne pas déployer tant qu'une stratégie de publication CSS compatible avec le mode code-only n'a pas été implémentée et validée, sans rafraîchir ni écraser `predictions.json`, les historiques ou les archives. Reprendre à ce point précis.
+
+
+## 69. Correction structurelle des cartes de match — 13 décembre 2026
+
+- Reprise depuis le vrai `main` courant (`f01e3e2442c688eaf1066513f25d76e81d951916`), après vérification de l'implémentation de `PredictionCardV2` et de la feuille `art-2026.css`.
+- La capture utilisateur met en évidence une hiérarchie verticale disproportionnée : marché principal pleine largeur, marché secondaire séparé, panneaux de marchés surhaussés et empilement excessif avec les cotes et le slot VIP.
+- Branche dédiée : `fix/compact-match-cards-2026-12-13`. Aucun changement direct sur `main`.
+- Correctif partagé ajouté en fin de `src/app/art-2026.css` : deux marchés principaux sur une même rangée à partir de 360 px, hauteurs automatiques sans minimum forcé de 174/180 px, probabilité et sélection regroupées de façon compacte, affiche/entête/méta resserrées, cotes et blocs secondaires moins espacés. Sous 360 px, les marchés repassent en une colonne pour préserver la lisibilité. Le style s'applique au composant partagé et donc aux pages FR/EN/AR qui l'utilisent.
+- Aucun texte, traduction, donnée, cote, probabilité, source, lien, règle métier, règle VIP, URL, métadonnée ou page SEO protégée modifié.
+- Test de garde ajouté dans `tests/prediction-card-localization.test.tsx` pour verrouiller la géométrie compacte, les hauteurs automatiques et le breakpoint étroit.
+- Validation technique et visuelle à exécuter sur la branche via CI et captures navigateur 390/768/1440, en FR/EN/AR et avec états VIP/cotes. Aucun merge ni déploiement de cette correction à ce stade.
