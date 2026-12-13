@@ -2689,3 +2689,122 @@ main,
 [dir="rtl"] .pcv2__status-score {
   direction: ltr;
 }
+
+
+/* 2026-12-13 — Canonical compact match-card layout.
+   One shared geometry for FR/EN/AR and every PredictionCardV2 surface.
+   Keep both core markets on one row; no fixed-height market panels. */
+.pcv2 {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start;
+}
+.pcv2__head {
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+}
+.pcv2__fixture {
+  padding: 11px 12px 9px !important;
+  gap: 7px !important;
+}
+.pcv2__team { gap: 5px !important; }
+.pcv2__kick {
+  min-width: 68px !important;
+  padding-inline: 5px !important;
+}
+.pcv2__kick-time { font-size: 17px !important; }
+.pcv2__markets {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  margin: 0 12px 9px !important;
+}
+.pcv2__markets > .pcv2__focus,
+.pcv2__markets .pcv2__tile {
+  display: flex !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 10px !important;
+  border-radius: 11px !important;
+}
+.pcv2__markets .pcv2__focus-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+}
+.pcv2__markets .pcv2__market {
+  max-width: 100% !important;
+  padding: 3px 6px !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+}
+.pcv2__markets .pcv2__selection,
+.pcv2__markets .pcv2__tile-k > span:last-child {
+  font-size: 15px !important;
+  line-height: 1.15 !important;
+}
+.pcv2__markets .pcv2__prob,
+.pcv2__markets .pcv2__prob--missing { width: 100% !important; margin-top: 2px !important; }
+.pcv2__markets .pcv2__prob-head {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  margin-bottom: 5px !important;
+}
+.pcv2__markets .pcv2__prob-label { font-size: 10px !important; }
+.pcv2__markets .pcv2__probval,
+.pcv2__markets .pcv2__tile-v {
+  font-size: 20px !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.02em !important;
+}
+.pcv2__markets .pcv2__probbar,
+.pcv2__markets .pcv2__tilebar { height: 4px !important; margin-top: 5px !important; }
+.pcv2__markets .pcv2__tiles { display: contents !important; }
+.pcv2__markets .pcv2__tile-k {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  margin: 0 !important;
+}
+.pcv2__markets:not(:has(.pcv2__tiles)) { grid-template-columns: minmax(0, 1fr) !important; }
+.pcv2__market-strip,
+.pcv2__odds-strip,
+.pcv2__vip-slot { margin-inline: 12px !important; }
+.pcv2__market-strip { gap: 6px !important; margin-bottom: 8px !important; }
+.pcv2__market-chip { padding: 6px 8px !important; }
+.pcv2__odds-strip {
+  gap: 5px !important;
+  padding: 7px 8px !important;
+  margin-bottom: 8px !important;
+}
+.pcv2__odds-value { min-height: 28px !important; padding: 4px 7px !important; }
+.pcv2__vip-slot { margin-bottom: 8px !important; }
+.pcv2__meta { padding: 8px 12px 9px !important; }
+.pcv2__more { min-height: 38px !important; padding: 7px 11px !important; }
+.pcv2__details > summary { min-height: 40px !important; padding-block: 7px !important; }
+@media (max-width: 359px) {
+  .pcv2__markets { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 420px) {
+  .pcv2__fixture { padding: 10px 9px 8px !important; }
+  .pcv2__markets { margin-inline: 9px !important; gap: 7px !important; }
+  .pcv2__markets > .pcv2__focus,
+  .pcv2__markets .pcv2__tile { padding: 9px 8px !important; }
+  .pcv2__markets .pcv2__probval,
+  .pcv2__markets .pcv2__tile-v { font-size: 19px !important; }
+  .pcv2__market-strip,
+  .pcv2__odds-strip,
+  .pcv2__vip-slot { margin-inline: 9px !important; }
+}
