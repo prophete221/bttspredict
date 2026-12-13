@@ -2143,3 +2143,27 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Artefact dev connu (préexistant) : conflit public/route `/predictions.json` en `next dev` — sans effet en production statique (le fichier public sert la donnée) ; filtré des contrôles console avec justification.
 - Protégés intacts : `PredictionCardV2.tsx`, `MatchCenter.tsx`, pages SEO (titres/textes/canonical/hreflang), `globals.css`, sitemap/robots — diff = composants Concept C + adaptateur + dashboard (délégation) + tests. Les pages protégées ne rendent pas ce dashboard.
 - CI/PR/fusion/déploiement : à compléter après création de la PR et exécution du workflow de production (§71-bis).
+
+
+## 72. Audit technique approfondi et correctifs d’intégrité Concept C — 13 décembre 2026
+
+- Branche de correction dédiée : `fix/concept-c-data-integrity-2026-12-13`, créée depuis le commit `503f3b5b7a449ff8a4cb4a6b09044e58c1bad9b4`. Aucun changement direct sur `main`.
+- Audit source approfondi des composants Concept C, de l’adaptateur, du modèle `BttsTodayMatchData`, du validateur `getGeminiPicks`, du dashboard et des tests existants.
+- Défauts confirmés :
+  1. Le côté opposé d’un marché était toujours libellé « Non », y compris lorsque la sélection était elle-même « Non ».
+  2. Un objet `odds` présent mais entièrement vide pouvait afficher le nom du bookmaker sans aucune cote exploitable.
+  3. Les matchs terminés sans score transmis affichaient deux tirets dans les emplacements de score, ce qui pouvait être interprété comme une valeur de résultat.
+  4. Le libellé « Aujourd’hui / Demain » utilisait `new Date()` au lieu de l’instant `now` partagé par le dashboard, créant un risque de divergence à minuit Dakar.
+  5. Les champs de résultat déjà validés par `getGeminiPicks` (`status`, `finalScore`) n’étaient pas transmis à Concept C.
+- Correctifs appliqués sur la branche : inversion du libellé adverse selon la sélection ; validation des cotes décimales (nombre fini strictement supérieur à 1) et masquage du fournisseur si aucune cote n’est exploitable ; suppression des scores de substitution ; propagation d’un score uniquement si les picks réglés portent un statut `WON/LOST`, un score au format valide et un score identique entre les marchés réglés ; calcul des libellés relatifs à partir du même instant Dakar ; rejet des probabilités non finies ou hors intervalle au point d’adaptation.
+- Tests de régression ajoutés ou ajustés dans `tests/concept-c-card.test.tsx` et `tests/concept-c-integration.test.tsx` : sélection Non, score absent, score réel, résultats contradictoires, bookmaker sans cote, trois langues et minuit Dakar.
+- Périmètre protégé : aucune page SEO protégée, métadonnée, URL, sitemap, robots, donnée publique, historique, logique VIP/paiement ou déploiement modifié.
+- **Validation à ce stade** : modifications préparées sur la branche. Les tests locaux, ESLint, TypeScript, build et captures navigateur ne sont pas déclarés exécutés ici ; attendre les workflows réels de la PR avant tout verdict.
+- Suite de l’audit : vérifier les statuts de résultats réels dans le JSON public, les cartes en états planifié/live/terminé, les trois langues, les breakpoints 320/390/768/1440, les régressions SEO/VIP et le workflow FTP sans exécuter de déploiement.
+
+
+### Complément de l’audit des données publiques — 13 décembre 2026
+
+- Lecture du snapshot réel `public/predictions.json` sur `main` : 42 lignes Gemini dans `free` + `predictions`; 10 lignes portent `PENDING`, 32 n'ont pas de statut de règlement, et aucune ligne de ce snapshot ne porte simultanément `WON/LOST` et un score final. Les lignes dupliquées par fixture sont regroupées par le constructeur du dashboard.
+- Conséquence : aucun score final ne doit apparaître sur les cartes actuelles de ce snapshot. Le nouvel adaptateur n'affichera un résultat que si un pick réglé possède un score valide, que les marchés concernés partagent le même score et que le statut WON/LOST concorde avec le résultat mathématique du marché (BTTS ou Over 2.5).
+- Couverture supplémentaire : test du rejet d'un statut incohérent avec score/sélection, des probabilités NaN/hors intervalle et des cotes non finies ou ≤ 1.

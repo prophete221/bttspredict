@@ -88,9 +88,9 @@ function formatCountdown({ days, hours, minutes }: { days: number; hours: number
   return lang === 'en' ? `${minutes}min` : `${minutes} min`
 }
 
-function dayLabelFor(date: string, lang: Locale): string | null {
+function dayLabelFor(date: string, lang: Locale, now: number): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
-  const diff = getDakarDayDiff(date, new Date())
+  const diff = getDakarDayDiff(date, new Date(now))
   if (diff === 0) return lang === 'en' ? 'Today' : lang === 'ar' ? 'اليوم' : 'Aujourd’hui'
   if (diff === 1) return lang === 'en' ? 'Tomorrow' : lang === 'ar' ? 'غداً' : 'Demain'
   return null
@@ -235,11 +235,63 @@ function buildExtraMarketRows(
 
 function buildOddsTiles(odds: NonNullable<MatchData['odds']>): ConceptCOddsTile[] {
   const tiles: ConceptCOddsTile[] = []
-  if (odds.home != null) tiles.push({ label: '1', value: String(odds.home) })
-  if (odds.draw != null) tiles.push({ label: 'N', value: String(odds.draw) })
-  if (odds.away != null) tiles.push({ label: '2', value: String(odds.away) })
-  if (odds.over25 != null) tiles.push({ label: 'O2.5', value: String(odds.over25), hot: odds.over25 >= 2.0 })
+  const validOdds = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isFinite(value) && value > 1
+  if (validOdds(odds.home)) tiles.push({ label: '1', value: String(odds.home) })
+  if (validOdds(odds.draw)) tiles.push({ label: 'N', value: String(odds.draw) })
+  if (validOdds(odds.away)) tiles.push({ label: '2', value: String(odds.away) })
+  if (validOdds(odds.over25)) tiles.push({ label: 'O2.5', value: String(odds.over25), hot: odds.over25 >= 2.0 })
   return tiles
+}
+
+function parseFinalScore(value: unknown): { home: number; away: number; label: string } | null {
+  if (typeof value !== 'string') return null
+  const match = /^(\d{1,2})\s*-\s*(\d{1,2})$/.exec(value.trim())
+  if (!match) return null
+  const home = Number(match[1])
+  const away = Number(match[2])
+  if (!Number.isInteger(home) || !Number.isInteger(away)) return null
+  return { home, away, label: `${home}-${away}` }
+}
+
+function buildVerifiedResult(match: MatchData, lang: Locale): {
+  homeScore: number
+  awayScore: number
+  results: NonNullable<ConceptCPrediction['results']>
+} | null {
+  const settled = match.aiPicks.flatMap(pick => {
+    const status = String(pick.status ?? '').toUpperCase()
+    const score = parseFinalScore(pick.finalScore)
+    return (status === 'WON' || status === 'LOST') && score
+      ? [{ pick, status, score }]
+      : []
+  })
+  if (settled.length === 0) return null
+
+  const scoreLabels = new Set(settled.map(item => item.score.label))
+  if (scoreLabels.size !== 1) return null
+
+  const score = settled[0].score
+  const hasConsistentOutcome = settled.every(({ pick, status, score: finalScore }) => {
+    const actualYes = pick.market === 'BTTS'
+      ? finalScore.home > 0 && finalScore.away > 0
+      : finalScore.home + finalScore.away >= 3
+    const selectedYes = pick.prediction === 'Oui'
+    return (status === 'WON') === (actualYes === selectedYes)
+  })
+  if (!hasConsistentOutcome) return null
+
+  const wonLabel = lang === 'en' ? 'Won' : lang === 'ar' ? 'فاز' : 'Gagné'
+  const lostLabel = lang === 'en' ? 'Lost' : lang === 'ar' ? 'خسر' : 'Perdu'
+  return {
+    homeScore: score.home,
+    awayScore: score.away,
+    results: settled.map(({ pick, status }) => ({
+      name: pick.market === 'BTTS' ? '🎯 BTTS' : (lang === 'ar' ? '🎯 أكثر من 2.5' : '🎯 Over 2.5'),
+      ok: status === 'WON',
+      note: `${status === 'WON' ? wonLabel : lostLabel} · ${score.label}`,
+    })),
+  }
 }
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
@@ -260,16 +312,19 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
 
   /* Statut fin : un match « programmé » d'aujourd'hui bascule en live/terminé
      via getDakarMatchStatus — exactement comme l'ancienne carte. */
+  const bttsPick = match.aiPicks.find(pick => pick.market === 'BTTS' && validProbability(pick.proba))
+  const over25Pick = match.aiPicks.find(pick => pick.market === 'O2.5' && validProbability(pick.proba))
+  const verifiedResult = useMemo(() => buildVerifiedResult(match, lang), [match.aiPicks, lang])
+
+  /* Statut fin : un résultat publié cohérent prime sur l'horloge ; sinon le
+     classement temporel existant du dashboard reste inchangé. */
   const fine: CardStatus = useMemo(() => {
-    if (status === 'finished') return 'finished'
+    if (verifiedResult || status === 'finished') return 'finished'
     const s = getDakarMatchStatus(match.date, match.time, new Date(now))
     if (s === 'live') return 'live'
     if (s === 'finished') return 'finished'
     return 'scheduled'
-  }, [status, match.date, match.time, now])
-
-  const bttsPick = match.aiPicks.find(pick => pick.market === 'BTTS')
-  const over25Pick = match.aiPicks.find(pick => pick.market === 'O2.5')
+  }, [status, match.date, match.time, now, verifiedResult])
   const otherMissingMarket: MissingMarket | undefined = bttsPick
     ? (!over25Pick ? 'Over 2.5' : undefined)
     : (!bttsPick && over25Pick ? 'BTTS' : undefined)
@@ -281,7 +336,9 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
   const observedCount = typeof match.matchCountHome === 'number' && typeof match.matchCountAway === 'number'
     ? match.matchCountHome + match.matchCountAway
     : null
-  const sourceLabel = match.odds?.provider ?? (match.dataSource ? normalizeDataSource(match.dataSource, lang) : undefined)
+  const oddsTiles = match.odds ? buildOddsTiles(match.odds) : []
+  const oddsProvider = oddsTiles.length > 0 ? match.odds?.provider : undefined
+  const sourceLabel = oddsProvider ?? (match.dataSource ? normalizeDataSource(match.dataSource, lang) : undefined)
   const provenanceLabel = [
     sourceLabel ? `${lang === 'en' ? 'Source' : lang === 'ar' ? 'المصدر' : 'Source'} ${sourceLabel}` : null,
     observedCount != null ? `${observedCount} ${lang === 'en' ? 'recent matches' : lang === 'ar' ? 'مباريات حديثة' : 'matchs récents'}` : null,
@@ -339,7 +396,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
     id: match.key,
     league: match.league,
     kickoff: match.time || '--:--',
-    dayLabel: dayLabelFor(match.date, lang) ?? undefined,
+    dayLabel: dayLabelFor(match.date, lang, now) ?? undefined,
     status: fine === 'live' ? 'live' : fine === 'finished' ? 'finished' : 'upcoming',
     home: match.home,
     away: match.away,
@@ -351,7 +408,9 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
         pick: bttsPick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
         prob: Math.max(0, Math.min(100, bttsPick.proba * 100)),
         probOther: Math.max(0, Math.min(100, (1 - bttsPick.proba) * 100)),
-        otherLabel: CC3_LABELS[lang].no ?? 'Non',
+        otherLabel: bttsPick.prediction === 'Oui'
+          ? (CC3_LABELS[lang].no ?? 'Non')
+          : (CC3_LABELS[lang].yes ?? 'Oui'),
       }] : []),
       ...(over25Pick ? [{
         id: 'over',
@@ -360,11 +419,16 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
         pick: over25Pick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
         prob: Math.max(0, Math.min(100, over25Pick.proba * 100)),
         probOther: Math.max(0, Math.min(100, (1 - over25Pick.proba) * 100)),
-        otherLabel: CC3_LABELS[lang].no ?? 'Non',
+        otherLabel: over25Pick.prediction === 'Oui'
+          ? (CC3_LABELS[lang].no ?? 'Non')
+          : (CC3_LABELS[lang].yes ?? 'Oui'),
       }] : []),
     ],
-    oddsLabel: match.odds ? (sourceLabel ? `💰 ${sourceLabel}` : undefined) : undefined,
-    odds: match.odds ? buildOddsTiles(match.odds) : undefined,
+    oddsLabel: oddsTiles.length > 0 && oddsProvider ? `💰 ${oddsProvider}` : undefined,
+    odds: oddsTiles.length > 0 ? oddsTiles : undefined,
+    homeScore: verifiedResult?.homeScore,
+    awayScore: verifiedResult?.awayScore,
+    results: verifiedResult?.results,
     matchUrl: matchPath,
   }
 

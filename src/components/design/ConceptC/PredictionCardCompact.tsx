@@ -286,7 +286,7 @@ function MarketRow({
   market: ConceptCMarketRow;
   labels: ConceptCLabels;
 }) {
-  const other = market.otherLabel ?? labels.no;
+  const other = market.otherLabel ?? (market.pick === "oui" ? labels.no : labels.yes);
   const probClamped = Math.max(0, Math.min(100, market.prob));
   return (
     <div className="cc3-mkt">
@@ -421,9 +421,10 @@ export function PredictionCardCompact({
   const hasSources = !!oddsSources && oddsSources.length > 0;
   const hasResults = isFinished && !!results && results.length > 0;
   const hasExtraMarkets = !!extraMarkets && extraMarkets.length > 0;
-  /* Match terminé sans score transmis → tiret explicite, jamais un vide. */
-  const homeScore = data.homeScore ?? (isFinished ? "–" : undefined);
-  const awayScore = data.awayScore ?? (isFinished ? "–" : undefined);
+  /* N'afficher que les scores réellement transmis : un tiret ne doit jamais
+     être pris pour une valeur de score publiée. */
+  const homeScore = data.homeScore;
+  const awayScore = data.awayScore;
   /* Le bouton « Analyse » autonome n'existe que si une destination réelle
      existe (ancre ou handler client). Un panneau d'analyse repliable le
      remplace : une seule affordance, jamais deux contrôles pour la même
