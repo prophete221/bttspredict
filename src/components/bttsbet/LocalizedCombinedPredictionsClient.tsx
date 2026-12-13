@@ -89,7 +89,7 @@ export default function LocalizedCombinedPredictionsClient() {
         <section className="mx-auto max-w-[1120px] px-4 pb-7 sm:px-6"><p className="rounded-xl border border-white/10 bg-white/[0.025] p-4 text-xs leading-6 text-[#9EADBE]">{copy.definition}</p></section>
 
         <section className="mx-auto max-w-[1120px] px-4 pb-8 sm:px-6">
-          <div className="grid gap-4 rounded-2xl border border-[var(--at-lav-line)] bg-[var(--site-card-surface)] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
+          <div className="grid gap-4 rounded-2xl border border-[var(--at-lav-line)] bg-[var(--at-surface-1)] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
             <div>
               <p className="text-[10px] font-black tracking-[0.2em] text-[var(--at-lav-bright)]">BTTSPREDICT VIP</p>
               <h2 className="mt-2 text-xl font-black sm:text-2xl">{copy.vipTitle}</h2>
