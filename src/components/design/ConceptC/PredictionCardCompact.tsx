@@ -3,14 +3,21 @@
  * Concept C — PredictionCardCompact
  * Carte de match compacte premium (≈120 px desktop), design "Minimaliste
  * Data Terminal", couleurs 100 % alignées sur le design system du site
- * (src/app/globals.css — Phase 6 approuvée : fond #0a111a, cyan analytique
- * #63c6d7, VIP lavande #8B8DD6, WIN vert #4CC38A, LIVE ambre #FFB86B,
- * CTA ivoire #f1efe8).
+ * (src/app/globals.css — bloc :root final lignes 10773–10899 : fond #0a111a,
+ * carte #111c26, cyan analytique #63c6d7, VIP lavande #8B8DD6, WIN vert
+ * #4CC38A, LIVE ambre #FFB86B, CTA ivoire #f1efe8 sur texte #101820).
  *
- * Composant 100 % présentationnel : aucune donnée n'est calculée ici, aucune
- * route ni métadonnée n'est modifiée. Sans état ni effet → utilisable tel quel
- * dans un Server Component ; les handlers optionnels (onUnlock) activent
- * l'interactivité côté client du parent.
+ * ARCHITECTURE SERVER / CLIENT (Next.js 16 · React 19) :
+ *   Ce fichier est volontairement SANS "use client" et SANS props fonction.
+ *   - Aucun event handler, aucun état, aucun effet → le composant est un
+ *     Server Component pur : il peut recevoir `data` directement d'un
+ *     Server Component sans aucune erreur de sérialisation.
+ *   - Les actions portent un attribut `data-cc3-action` ("match" | "analyse"
+ *     | "unlock"). L'interactivité JavaScript est assurée par
+ *     PredictionCardCompactInteractive.tsx ("use client"), qui délègue les
+ *     clics vers les handlers du parent client. Voir README.md.
+ *   - Sans URL fournie, l'action rend un bouton aria-disabled explicitement
+ *     titré « indisponible » — jamais un bouton décoratif silencieux.
  *
  * Variantes couvertes (props) :
  *   status "upcoming" | "live" | "finished"
@@ -98,9 +105,9 @@ export interface ConceptCPrediction {
   oddsUpdatedAt?: string;
   odds?: ConceptCOddsTile[];
   /** comparateur multi-sources (variante cotes) */
-  oddsSources?: ConceptOddsSourceAlias[];
+  oddsSources?: ConceptCOddsSource[];
   oddsSourcesNote?: string;
-  /** libellé "Meilleure cote ⭐" dans la colonne actions */
+  /** libellé "Meilleure cote ⭐" au-dessus des tuiles best */
   oddsBestLabel?: string;
   oddsBestTiles?: ConceptCOddsTile[];
   vipLocked?: boolean;
@@ -121,13 +128,16 @@ export interface ConceptCPrediction {
   unlockUrl?: string;
 }
 
-/** Alias de compatibilité */
-export type ConceptOddsSourceAlias = ConceptCOddsSource;
-
 export interface ConceptCLabels {
   analyse: string;
+  /** bouton analyse d'une carte VIP débloquée */
+  analyseVip: string;
   matchSheet: string;
   unlock: string;
+  /** titre explicite d'une action sans URL configurée */
+  unavailable: string;
+  /** placeholder d'une colonne marchés vide */
+  noMarkets: string;
   vipLockedOdds: string;
   vipBadge: string;
   vipUnlockedBadge: string;
@@ -141,8 +151,11 @@ export interface ConceptCLabels {
 
 const DEFAULT_LABELS: ConceptCLabels = {
   analyse: "🧠 Analyse",
+  analyseVip: "🧠 Analyse VIP détaillée",
   matchSheet: "📋 Fiche du match",
   unlock: "Débloquer",
+  unavailable: "Action indisponible — lien non configuré",
+  noMarkets: "Marchés en préparation — aucune donnée disponible",
   vipLockedOdds: "💎 Cotes réservées VIP 🔒",
   vipBadge: "💎 VIP 🔒",
   vipUnlockedBadge: "💎 VIP · Débloqué",
@@ -158,10 +171,10 @@ export interface PredictionCardCompactProps {
   data: ConceptCPrediction;
   /** Override des libellés FR pour EN / AR (voir README) */
   labels?: Partial<ConceptCLabels>;
-  /** Handlers facultatifs — rend le composant interactif côté client */
-  onAnalyse?: () => void;
-  onMatchSheet?: () => void;
-  onUnlock?: () => void;
+  /** Actions déjà actives côté client via PredictionCardCompactInteractive
+   *  (liste sérialisable — jamais des fonctions). Une action listée sans URL
+   *  rend un bouton réellement actif, délégué au handler client. */
+  liveActions?: ConceptCAction[];
   className?: string;
 }
 
@@ -209,18 +222,26 @@ function MarketRow({
   labels: ConceptCLabels;
 }) {
   const other = market.otherLabel ?? labels.no;
+  const probClamped = Math.max(0, Math.min(100, market.prob));
   return (
     <div className="cc3-mkt">
       <span className="cc3-mname">{market.name}</span>
       <span className="cc3-side cc3-side--on">
         {market.pick === "oui" ? `✅ ${labels.yes}` : `✖️ ${other}`}
       </span>
-      <div className="cc3-bar">
-        <i style={{ width: `${Math.max(0, Math.min(100, market.prob))}%` }} />
+      <div
+        className="cc3-bar"
+        role="progressbar"
+        aria-valuenow={Math.round(probClamped)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`${market.name} ${Math.round(probClamped)}%`}
+      >
+        <i style={{ width: `${probClamped}%` }} />
       </div>
-      <span className="cc3-pct">{Math.round(market.prob)}%</span>
+      <span className="cc3-pct">{Math.round(probClamped)}%</span>
       <span className="cc3-side">
-        {other} {Math.round(market.probOther)}%
+        {other} {Math.round(Math.max(0, Math.min(100, market.probOther)))}%
       </span>
     </div>
   );
@@ -229,33 +250,70 @@ function MarketRow({
 function OddsTile({ tile }: { tile: ConceptCOddsTile }) {
   return (
     <div className={`cc3-otile${tile.hot ? " cc3-otile--hot" : ""}`}>
-      <label>{tile.label}</label>
+      <span className="cc3-olabel">{tile.label}</span>
       <b>{tile.value}</b>
     </div>
   );
 }
 
+function OddsSource({ source }: { source: ConceptCOddsSource }) {
+  return (
+    <div className={`cc3-src${source.best ? " cc3-src--best" : ""}`}>
+      <span className="cc3-slabel">
+        {source.book}
+        {source.best ? " ⭐" : ""}
+      </span>
+      <b>{source.value}</b>
+    </div>
+  );
+}
+
+export type ConceptCAction = "match" | "analyse" | "unlock";
+
 function ActionButton({
   variant,
   label,
   href,
-  onClick,
+  action,
+  liveActions,
+  unavailableTitle,
 }: {
   variant: "ghost" | "solid" | "vip";
   label: string;
   href?: string;
-  onClick?: () => void;
+  /** Identifiant pour la délégation client (PredictionCardCompactInteractive) */
+  action: ConceptCAction;
+  liveActions?: ConceptCAction[];
+  unavailableTitle: string;
 }) {
   const cls = `cc3-btn cc3-btn--${variant}`;
   if (href) {
     return (
-      <a className={cls} href={href}>
+      <a className={cls} href={href} data-cc3-action={action}>
         {label}
       </a>
     );
   }
+  if (liveActions?.includes(action)) {
+    /* Un handler client est branché pour cette action (wrapper) : bouton
+       réellement actif, sans aria-disabled, clic délégué au parent client. */
+    return (
+      <button type="button" className={cls} data-cc3-action={action}>
+        {label}
+      </button>
+    );
+  }
+  /* Pas d'URL ni de handler client : action explicitement indisponible.
+     Le bouton reste focusable (annonce "indisponible" aux lecteurs d'écran
+     via aria-disabled + title) mais aucune navigation ni handler fantôme. */
   return (
-    <button type="button" className={cls} onClick={onClick}>
+    <button
+      type="button"
+      className={`${cls} cc3-btn--na`}
+      data-cc3-action={action}
+      aria-disabled="true"
+      title={unavailableTitle}
+    >
       {label}
     </button>
   );
@@ -264,9 +322,7 @@ function ActionButton({
 export function PredictionCardCompact({
   data,
   labels: labelsOverride,
-  onAnalyse,
-  onMatchSheet,
-  onUnlock,
+  liveActions,
   className,
 }: PredictionCardCompactProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsOverride };
@@ -279,18 +335,27 @@ export function PredictionCardCompact({
     results,
     verdict,
     oddsSources,
+    oddsSourcesNote,
+    oddsBestLabel,
     oddsBestTiles,
   } = data;
 
   const badgeLive = minute ? `${labels.live} · ${minute}` : labels.live;
   const cardVariant = vipLocked || vipUnlocked ? "cc3-card--vip" : topPick ? "cc3-card--hot" : "";
   const isFinished = status === "finished";
+  const hasMarkets = data.markets.length > 0;
+  const hasSources = !!oddsSources && oddsSources.length > 0;
+  const hasResults = isFinished && !!results && results.length > 0;
+  /* Match terminé sans score transmis → tiret explicite, jamais un vide. */
+  const homeScore = data.homeScore ?? (isFinished ? "–" : undefined);
+  const awayScore = data.awayScore ?? (isFinished ? "–" : undefined);
 
   return (
     <article
       className={`cc3-card${cardVariant ? ` ${cardVariant}` : ""}${className ? ` ${className}` : ""}`}
       data-match-id={data.id}
       data-status={status}
+      aria-label={`${data.home} vs ${data.away} · ${data.league}`}
     >
       {/* Bandeau : ligue · horodatage · chips · badges */}
       <div className="cc3-top">
@@ -300,16 +365,16 @@ export function PredictionCardCompact({
         <span className="cc3-grow" />
         {data.stats && data.stats.length > 0 ? (
           <span className="cc3-statrow">
-            {data.stats.map((s) => (
-              <i key={s}>{s}</i>
+            {data.stats.map((s, i) => (
+              <i key={`${i}-${s}`}>{s}</i>
             ))}
           </span>
         ) : (
           data.chips &&
           data.chips.length > 0 && (
             <span className="cc3-chips">
-              {data.chips.map((c) => (
-                <i key={c}>{c}</i>
+              {data.chips.map((c, i) => (
+                <i key={`${i}-${c}`}>{c}</i>
               ))}
             </span>
           )
@@ -327,17 +392,17 @@ export function PredictionCardCompact({
       <div className="cc3-main">
         {/* Équipes */}
         <div className="cc3-teams">
-          <Team name={data.home} logo={data.homeLogo} score={data.homeScore} />
+          <Team name={data.home} logo={data.homeLogo} score={homeScore} />
           <span className="cc3-vs">VS</span>
-          <Team name={data.away} logo={data.awayLogo} score={data.awayScore} away />
+          <Team name={data.away} logo={data.awayLogo} score={awayScore} away />
         </div>
 
         {/* Marchés / résultats / comparateur */}
         <div className="cc3-markets">
-          {isFinished && results ? (
+          {hasResults ? (
             <div className="cc3-result">
-              {results.map((r) => (
-                <div className="cc3-rrow" key={r.name}>
+              {results!.map((r, i) => (
+                <div className="cc3-rrow" key={`${i}-${r.name}`}>
                   {r.name}
                   <span className={`cc3-res ${r.ok ? "cc3-res--ok" : "cc3-res--no"}`}>{r.note}</span>
                 </div>
@@ -345,22 +410,23 @@ export function PredictionCardCompact({
             </div>
           ) : (
             <>
-              {oddsSources && oddsSources.length > 0 && (
-                <div className="cc3-srcgrid">
-                  {oddsSources.map((s) => (
-                    <div className={`cc3-src${s.best ? " cc3-src--best" : ""}`} key={s.book}>
-                      <label>
-                        {s.book}
-                        {s.best ? " ⭐" : ""}
-                      </label>
-                      <b>{s.value}</b>
-                    </div>
-                  ))}
-                </div>
+              {hasSources && (
+                <>
+                  <div className="cc3-srcgrid">
+                    {oddsSources!.map((s, i) => (
+                      <OddsSource key={`${i}-${s.book}`} source={s} />
+                    ))}
+                  </div>
+                  {oddsSourcesNote && <div className="cc3-src-note">{oddsSourcesNote}</div>}
+                </>
               )}
-              {data.markets.map((m) => (
-                <MarketRow market={m} labels={labels} key={m.id} />
-              ))}
+              {hasMarkets &&
+                data.markets.map((m) => (
+                  <MarketRow key={`${m.id}-${m.name}`} market={m} labels={labels} />
+                ))}
+              {!hasMarkets && !hasSources && (
+                <div className="cc3-empty">{labels.noMarkets}</div>
+              )}
             </>
           )}
         </div>
@@ -380,30 +446,42 @@ export function PredictionCardCompact({
               </div>
               {vipLocked ? (
                 <div className="cc3-otiles cc3-otiles--viplock">
-                  {(data.odds ?? []).map((t) => (
-                    <OddsTile tile={t} key={t.label} />
+                  {(data.odds ?? []).map((t, i) => (
+                    <OddsTile key={`${i}-${t.label}`} tile={t} />
                   ))}
                   <div className="cc3-vipcover">
                     <span>{labels.vipLockedOdds}</span>
-                    <ActionButton variant="vip" label={labels.unlock} href={data.unlockUrl} onClick={onUnlock} />
+                    <ActionButton
+                      variant="vip"
+                      label={labels.unlock}
+                      href={data.unlockUrl}
+                      action="unlock"
+                      liveActions={liveActions}
+                      unavailableTitle={labels.unavailable}
+                    />
                   </div>
                 </div>
               ) : (
                 data.odds &&
                 data.odds.length > 0 && (
                   <div className="cc3-otiles">
-                    {data.odds.map((t) => (
-                      <OddsTile tile={t} key={t.label} />
+                    {data.odds.map((t, i) => (
+                      <OddsTile key={`${i}-${t.label}`} tile={t} />
                     ))}
                   </div>
                 )
               )}
-              {oddsBestTiles && oddsBestTiles.length > 0 && (
-                <div className="cc3-otiles">
-                  {oddsBestTiles.map((t) => (
-                    <OddsTile tile={t} key={t.label} />
-                  ))}
-                </div>
+              {oddsBestLabel && oddsBestTiles && oddsBestTiles.length > 0 && (
+                <>
+                  <div className="cc3-oddsline">
+                    <b>{oddsBestLabel}</b>
+                  </div>
+                  <div className="cc3-otiles">
+                    {oddsBestTiles.map((t, i) => (
+                      <OddsTile key={`${i}-${t.label}`} tile={t} />
+                    ))}
+                  </div>
+                </>
               )}
               {data.confidenceLabel && (
                 <div className="cc3-oddsline">
@@ -416,11 +494,20 @@ export function PredictionCardCompact({
           <div className="cc3-arow">
             <ActionButton
               variant={vipUnlocked ? "vip" : "ghost"}
-              label={vipUnlocked ? "🧠 Analyse VIP détaillée" : labels.analyse}
+              label={vipUnlocked ? labels.analyseVip : labels.analyse}
               href={data.analysisUrl}
-              onClick={onAnalyse}
+              action="analyse"
+              liveActions={liveActions}
+              unavailableTitle={labels.unavailable}
             />
-            <ActionButton variant="solid" label={labels.matchSheet} href={data.matchUrl} onClick={onMatchSheet} />
+            <ActionButton
+              variant="solid"
+              label={labels.matchSheet}
+              href={data.matchUrl}
+              action="match"
+              liveActions={liveActions}
+              unavailableTitle={labels.unavailable}
+            />
           </div>
         </div>
       </div>
