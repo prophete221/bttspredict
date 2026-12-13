@@ -101,6 +101,8 @@ describe('Cross-site card family and visual audit coverage', () => {
   })
   it('clears stale screenshots and identifies the exact commit/run in each audit artifact', () => {
     expect(audit).toContain('fs.rm(DEST, { recursive: true, force: true })')
+    expect(audit.indexOf('await fs.rm(DEST')).toBeLessThan(audit.indexOf('await walk(ROOT)'))
+    expect(audit).toContain('generatedMatchRoutes')
     expect(audit).toContain('headSha: process.env.GITHUB_SHA || null')
     expect(audit).toContain('workflowRunId: process.env.GITHUB_RUN_ID || null')
   })
