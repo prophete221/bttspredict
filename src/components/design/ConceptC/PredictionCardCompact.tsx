@@ -184,7 +184,9 @@ export interface ConceptCLabels {
   probabilityLabel?: string;
 }
 
-const stripCardEmoji = (value: string) => value.replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D]/gu, "").replace(/\\s{2,}/g, " ").trim();\n\nconst DEFAULT_LABELS: ConceptCLabels = {
+const stripCardEmoji = (value: string) => value.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim();
+
+const DEFAULT_LABELS: ConceptCLabels = {
   analyse: "Analyse",
   analyseVip: "Analyse VIP détaillée",
   matchSheet: "Fiche du match",
@@ -360,7 +362,8 @@ function ActionButton({
   liveActions?: ConceptCAction[];
   unavailableTitle: string;
 }) {
-  const cls = `cc3-btn cc3-btn--${variant}`;\n  const ActionIcon = action === "match" ? ClipboardList : action === "analyse" ? BrainCircuit : LockKeyhole;
+  const cls = `cc3-btn cc3-btn--${variant}`;
+  const ActionIcon = action === "match" ? ClipboardList : action === "analyse" ? BrainCircuit : LockKeyhole;
   if (href) {
     return (
       <a className={cls} href={href} data-cc3-action={action}>
