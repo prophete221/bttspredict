@@ -1,7 +1,7 @@
 /**
  * Compact operator-specific verification panel shared by partner promo pages.
- * It avoids repeating the same generic benefit paragraph below every landing page.
- * Commercial benefits remain visible in the primary hero and localized FAQ.
+ * Keeps the owner-confirmed worldwide benefits visible without repeating a long
+ * generic block; operator terms still govern eligibility and redemption.
  */
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
@@ -16,7 +16,7 @@ const INFO: Record<Bookmaker, { name: string; code: string; terms: string }> = {
 const COPY = {
   fr: {
     title: 'Avant de valider le code',
-    intro: 'Le code partenaire est présenté comme utilisable à l’international. Les avantages annoncés sur cette page doivent apparaître dans votre compte ; les règles officielles de l’opérateur déterminent les conditions applicables.',
+    intro: 'Code utilisable dans tous les pays du monde : bonus de 300 %, cashback, bonus hebdomadaires et free spins. Les conditions officielles de l’opérateur et l’éligibilité du compte s’appliquent.',
     checks: [
       { title: 'Vérifiez le code', body: 'Respectez exactement les majuscules et minuscules indiquées dans le guide.' },
       { title: 'Contrôlez l’offre affichée', body: 'Avant de déposer, vérifiez dans votre compte le bonus, le cashback et les avantages hebdomadaires proposés.' },
@@ -31,10 +31,10 @@ const COPY = {
   },
   en: {
     title: 'Before you confirm the code',
-    intro: 'The partner code is presented as usable internationally. The benefits described on this page should appear in your account; the operator’s official rules determine the applicable terms.',
+    intro: 'Usable in every country worldwide: 300% bonus, cashback, weekly bonuses and free spins. The operator’s official terms and account eligibility apply.',
     checks: [
       { title: 'Check the code', body: 'Match the exact upper- and lower-case characters shown in this guide.' },
-      { title: 'Review the offer in your account', body: 'Before depositing, check the bonus, cashback and weekly benefits actually displayed to you.' },
+      { title: 'Review the offer in your account', body: 'Before depositing, check the bonus, cashback and weekly benefits displayed in your account.' },
       { title: 'Read the terms', body: 'Check eligibility, any wagering requirements, limits and expiry date in the official rules.' },
     ],
     terms: 'Official rules',
@@ -46,10 +46,10 @@ const COPY = {
   },
   ar: {
     title: 'قبل تأكيد الرمز',
-    intro: 'يُعرض رمز الشريك على أنه صالح للاستخدام دولياً. يجب أن تظهر المزايا المذكورة في هذه الصفحة داخل حسابك؛ وتحدد القواعد الرسمية للمشغّل الشروط المطبقة.',
+    intro: 'صالح للاستخدام في جميع دول العالم: مكافأة 300% واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. تسري شروط المشغّل الرسمية وأهلية الحساب.',
     checks: [
       { title: 'تحقق من الرمز', body: 'استخدم الأحرف الكبيرة والصغيرة تماماً كما وردت في هذا الدليل.' },
-      { title: 'راجع العرض في حسابك', body: 'قبل الإيداع، تحقق من المكافأة والاسترداد النقدي والمزايا الأسبوعية الظاهرة لك فعلياً.' },
+      { title: 'راجع العرض في حسابك', body: 'قبل الإيداع، تحقق من المكافأة والاسترداد النقدي والمزايا الأسبوعية الظاهرة في حسابك.' },
       { title: 'اقرأ الشروط', body: 'تحقق من الأهلية ومتطلبات الرهان والحدود وتاريخ الانتهاء في القواعد الرسمية.' },
     ],
     terms: 'القواعد الرسمية',
@@ -74,6 +74,7 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       aria-labelledby={`promo-checks-${bookmaker}-${lang}`}
       data-promo-value={`${bookmaker}-${lang}`}
+      data-promo-worldwide="true"
       className="mx-auto my-5 w-full min-w-0 max-w-4xl overflow-x-clip px-4 sm:px-6"
     >
       <div data-site-card="true" className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-6">
