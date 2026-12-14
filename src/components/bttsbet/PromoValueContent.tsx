@@ -1,7 +1,7 @@
 /**
  * Compact status panel shared by partner promo pages.
- * Owner-confirmed commercial claims (2026-12-10): 300 % bonus, cashback,
- * weekly bonuses, free spins every week, codes usable in every country.
+ * Owner-supplied promotional details: 300% bonus, cashback, weekly bonuses
+ * and free spins. Availability and eligibility remain operator-dependent.
  */
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
@@ -15,15 +15,15 @@ const INFO: Record<Bookmaker, { name: string; code: string; terms: string }> = {
 
 const COPY = {
   fr: {
-    title: 'Avantages partenaires confirmés',
-    intro: 'BTTSPredict présente le code partenaire ci-dessus. Les avantages suivants sont confirmés pour tous les partenaires bookmakers du site, et le code est utilisable dans tous les pays du monde.',
+    title: 'Avantages partenaires annoncés',
+    intro: 'BTTSPredict présente le code partenaire ci-dessus. Les informations partenaires annoncent un bonus de 300 %, du cashback et des avantages hebdomadaires. Le code est communiqué pour un usage international ; l’éligibilité dépend des règles locales et du compte.',
     code: 'Code présenté',
     activation: 'Activation',
-    activationText: 'Saisissez le code dans le champ promotionnel proposé par l’opérateur lors de l’inscription ou du dépôt, puis contrôlez l’offre affichée dans votre compte.',
-    offer: 'Avantages confirmés',
-    offerText: 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine : quatre avantages confirmés par BTTSPredict pour tous ses partenaires.',
+    activationText: 'Si l’opérateur propose un champ promotionnel lors de l’inscription ou du dépôt, saisissez-y le code. Vérifiez ensuite si l’offre apparaît dans votre compte et lisez ses conditions.',
+    offer: 'Avantages annoncés',
+    offerText: 'Les informations partenaires mentionnent un bonus de 300 %, du cashback, des bonus hebdomadaires et des free spins chaque semaine. Les conditions varient selon l’offre et le compte.',
     worldwide: 'Portée mondiale',
-    worldwideText: 'Le code partenaire est utilisable dans tous les pays du monde. Les règles affichées par l’opérateur dans votre compte détaillent l’activation.',
+    worldwideText: 'Le code est communiqué pour un usage international. L’accès au site, l’éligibilité et les conditions de l’offre restent soumis aux règles de l’opérateur dans chaque pays.',
     terms: 'Consulter les règles officielles',
     links: 'Ressources BTTSPredict',
     results: 'Résultats vérifiés',
@@ -32,15 +32,15 @@ const COPY = {
     hub: 'Tous les codes promo',
   },
   en: {
-    title: 'Confirmed partner benefits',
-    intro: 'BTTSPredict displays the partner code above. The following benefits are confirmed for every partner bookmaker on the site, and the code is usable in every country worldwide.',
+    title: 'Advertised partner benefits',
+    intro: 'BTTSPredict displays the partner code above. Partner information advertises a 300% bonus, cashback and weekly benefits. The code is shared for international use; eligibility depends on local rules and the account.',
     code: 'Code displayed',
     activation: 'Activation',
-    activationText: 'Enter the code in the promo field offered by the operator during sign-up or deposit, then review the offer shown in your account.',
-    offer: 'Confirmed benefits',
-    offerText: '300% bonus, cashback, weekly bonuses and free spins every week: four benefits confirmed by BTTSPredict for all its partners.',
+    activationText: 'If the operator offers a promo field during sign-up or deposit, enter the code there. Then check whether the offer appears in your account and read its terms.',
+    offer: 'Advertised benefits',
+    offerText: 'Partner information mentions a 300% bonus, cashback, weekly bonuses and free spins every week. Terms vary by offer and account.',
     worldwide: 'Worldwide reach',
-    worldwideText: 'The partner code is usable in every country worldwide. The rules shown by the operator in your account detail the activation.',
+    worldwideText: 'The code is shared for international use. Access, eligibility and offer terms remain subject to the operator’s rules in each country.',
     terms: 'Read official terms',
     links: 'BTTSPredict resources',
     results: 'Verified results',
@@ -49,15 +49,15 @@ const COPY = {
     hub: 'All promo codes',
   },
   ar: {
-    title: 'المزايا الشريكة المؤكدة',
-    intro: 'تعرض BTTSPredict رمز الشريك أعلاه. المزايا التالية مؤكدة لجميع شركاء المراهنات في الموقع، والرمز يصلح للاستخدام في جميع دول العالم.',
+    title: 'المزايا الشريكة المعلنة',
+    intro: 'تعرض BTTSPredict رمز الشريك أعلاه. تشير معلومات الشريك إلى مكافأة 300% واسترداد نقدي ومزايا أسبوعية. الرمز مخصص للاستخدام الدولي، لكن الأهلية تعتمد على القواعد المحلية والحساب.',
     code: 'الرمز المعروض',
     activation: 'التفعيل',
-    activationText: 'أدخل الرمز في خانة الرمز الترويجي التي يوفرها المشغّل عند التسجيل أو الإيداع، ثم راجع العرض المعروض في حسابك.',
-    offer: 'المزايا المؤكدة',
-    offerText: 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع: أربع مزايا مؤكدة من BTTSPredict لجميع شركائه.',
+    activationText: 'إذا وفّر المشغّل خانة للرمز الترويجي أثناء التسجيل أو الإيداع، فأدخل الرمز فيها. ثم تحقق من ظهور العرض في حسابك واقرأ شروطه.',
+    offer: 'المزايا المعلنة',
+    offerText: 'تذكر معلومات الشريك مكافأة 300% واسترداداً نقدياً ومكافآت أسبوعية ولفات مجانية كل أسبوع. تختلف الشروط حسب العرض والحساب.',
     worldwide: 'تغطية عالمية',
-    worldwideText: 'الرمز الشريك يصلح للاستخدام في جميع دول العالم. والقواعد المعروضة من المشغّل في حسابك تفصّل التفعيل.',
+    worldwideText: 'الرمز مخصص للاستخدام الدولي. ويظل الوصول والأهلية وشروط العرض خاضعة لقواعد المشغّل في كل بلد.',
     terms: 'قراءة الشروط الرسمية',
     links: 'موارد BTTSPredict',
     results: 'النتائج الموثّقة',
