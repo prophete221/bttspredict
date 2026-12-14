@@ -219,3 +219,6 @@
 - Production desktop 1440×900 : DCL 165 ms, Load 1 517 ms, zéro carte au DCL, première carte à 11 851 ms.
 - Les feeds répondent en 53–99 ms. La lenteur provient du rendu client différé/hydratation avec état initial vide, pas du serveur de données. Pas d'erreur console, pas d'overflow horizontal.
 - PR #216 ajoute les picks du build dans le premier rendu SSR et charge l'historique séparément; mesure post-correctif à attendre du manifeste Playwright.
+
+
+- QA responsive : accueil 390×844 en une colonne et 1440×900 en deux colonnes, aucun overflow; promos AR (1xBet, Melbet, 888Starz) correctes en RTL aux deux largeurs; VIP sans overflow. Le clic hamburger reste à valider.
