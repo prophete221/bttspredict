@@ -149,7 +149,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
   },
 }
 
-export default function LocalizedPromoClient({ bookmaker }: { bookmaker: BookmakerId }) {
+export default function LocalizedPromoClient({ bookmaker, variant = 'main' }: { bookmaker: BookmakerId; variant?: 'main' | 'senegal' }) {
   const { lang } = useLanguage()
   const langKey = lang === 'en' || lang === 'ar' ? lang : 'fr'
   const info = INFO[bookmaker]
@@ -165,6 +165,13 @@ export default function LocalizedPromoClient({ bookmaker }: { bookmaker: Bookmak
   }
 
   const copy = COPY[bookmaker][langKey]
+  const isSenegalLinebet = bookmaker === 'linebet' && variant === 'senegal'
+  const pageTitle = isSenegalLinebet ? promoSeoH1('linebet', langKey, 'senegal') : copy.title
+  const pageIntro = isSenegalLinebet
+    ? langKey === 'en'
+      ? 'BTTSPredict lists VISION221 as the Linebet partner code for Senegal-related searches. The advertised benefits include a 300% bonus, cashback and weekly promotions. Availability and terms must be checked for the Senegal account.'
+      : 'تعرض BTTSPredict الرمز VISION221 كشيفرة شريك Linebet للباحثين عن معلومات تخص السنغال. تشمل المزايا المعلنة مكافأة 300% واسترداداً نقدياً وعروضاً أسبوعية. تحقق من التوفر والشروط لحسابك في السنغال.'
+    : copy.intro
   return (
     <>
       <Navbar />
@@ -179,9 +186,9 @@ export default function LocalizedPromoClient({ bookmaker }: { bookmaker: Bookmak
           signupUrl={info.signup}
           downloadUrl={info.download}
           lang={langKey}
-          title={copy.title}
+          title={pageTitle}
           badge={copy.badge}
-          intro={copy.intro}
+          intro={pageIntro}
           offerHeadline={langKey === 'fr' ? 'Avantages partenaires annoncés' : langKey === 'en' ? 'Advertised partner benefits' : 'المزايا الشريكة المعلنة'}
           offerSub={copy.status}
           benefits={[...ANNOUNCED_BENEFITS[langKey]]}
