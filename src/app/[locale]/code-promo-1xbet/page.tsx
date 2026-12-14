@@ -79,7 +79,7 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="1xbet" />
+      <LocalizedPromoClient bookmaker="1xbet" lang={lang} />
       <PromoValueContent bookmaker="1xbet" lang={lang} />
       <PromoRelatedLinks bookmaker="1xbet" lang={lang} />
     </>
