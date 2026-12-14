@@ -545,3 +545,13 @@ Ne jamais supprimer aveuglément les expressions « fiable(s) », « surebet »,
 20. Documenter chaque preuve et résultat avant de passer à la phase suivante.
 
 Aucune étape ne peut être déclarée terminée sans preuve. En cas d'incertitude SEO, conserver l'élément et collecter les données plutôt que supprimer.
+
+
+## 21. Checkpoint courant — 14 décembre 2026 — PR #214 et documentation
+
+- Main contient la PR #214 fusionnée : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Run de production : [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588). Au dernier contrôle, les tests, narrative guards, lint et typecheck sont réussis; build statique en cours. FTP et publication non confirmés.
+- Le run est code-only + site-wide-cards; les mises à jour de pronostics, résultats, historique, transferts et VIP sont ignorées.
+- Avant reprise : lire le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md`, le rapport `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md` et `README.md`.
+- La capture automatisée 178 × 6 = 1 068 sans échec n'est pas une revue visuelle humaine exhaustive. La vérification post-FTP, l'inspection qualitative et la mesure du premier pronostic restent obligatoires.
+- Les anciens états « PR ouverte », « aucun merge » ou « pas de publication » dans les entrées datées précédentes sont historiques et doivent être interprétés selon leur date, jamais comme l'état courant.
