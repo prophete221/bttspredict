@@ -278,3 +278,14 @@ Autorisation explicite reçue : « Si tu as fini toutes les corrections et que l
 
 ---
 *Refonte fusionnée et déployée avec l'autorisation du propriétaire. Vérifications continues possibles via `scripts/verify-lot2-visual.py` (BASE modifiable).*
+
+
+## 12. Addendum — PR #214 fusionnée et déploiement code-only en cours (14 décembre 2026)
+
+- La PR #214 est fusionnée. Commit de fusion : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Le run de production associé est [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
+- Au dernier contrôle, tests, garde-fous narratifs, lint et TypeScript étaient réussis; le build statique était encore en cours. Aucun transfert FTP ni contrôle de production n'était confirmé.
+- Le mode code-only a ignoré les rafraîchissements de données, l'historique, les résultats, les transferts et la génération VIP. Ne pas attribuer à cette publication une actualisation des données.
+- L'audit automatisé de branche a capturé 178 routes × 6 viewports (1 068 captures, 0 échec de capture); la revue humaine détaillée en production reste à effectuer.
+- Référence opérationnelle et liste des méthodes à ne pas réutiliser aveuglément : `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`.
+- Les anciens paragraphes de ce rapport relatifs à PR #165 et à des déploiements de décembre antérieurs restent des preuves historiques, non l'état courant de PR #214.
