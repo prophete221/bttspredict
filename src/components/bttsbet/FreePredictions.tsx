@@ -356,7 +356,7 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
     </section>
   )
 }
-function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
+function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false, legacyCard = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean; legacyCard?: boolean }) {
   const [expanded, setExpanded] = useState(initialExpanded)
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -392,10 +392,9 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
   const over25Pred = rawOver25 ?? null
   const hasGeminiPick = Boolean(bttsPred || over25Pred)
 
-  // Les pages non éditoriales utilisent le shell universel Concept C.
-  // La page combinée protégée conserve son rendu historique et ses libellés
-  // exacts jusqu'à autorisation explicite de modifier son contenu visible.
-  if (!editorial) {
+  // Les pages non protégées utilisent le shell universel Concept C.
+  // Les pages SEO protégées gardent le renderer historique et leurs libellés exacts.
+  if (!editorial && !legacyCard) {
     const key = publicFixtureKey({ match: match.match, home, away, league: match.league, date: matchDate, time: match.time }) || `${matchDate}|${match.time}|${match.league}|${home}|${away}`
     const aiPicks = match.predictions as GeminiPrediction[]
     const cardData: BttsTodayMatchData = {
@@ -758,7 +757,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
 }
 
 // ─── Main Component ─────────────────────────────────────────────────────
-export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all', presentation = 'default' }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter; presentation?: 'default' | 'editorial' } = {}) {
+export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all', presentation = 'default', legacyCard = false }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter; presentation?: 'default' | 'editorial'; legacyCard?: boolean } = {}) {
   const [ref, isVisible] = useScrollAnimation()
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -884,7 +883,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         ) : (
           <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
             {filteredMatches.map((m, i) => (
-              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} />
+              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} />
             ))}
           </div>
         )}
