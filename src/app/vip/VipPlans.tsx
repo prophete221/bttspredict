@@ -291,6 +291,21 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__disclaimer strong{color:var(--at-text-2);font-weight:650}
         @media(max-width:850px){.vip-plans__hero{padding:28px}.vip-plans__emblem{flex-basis:145px}.vip-plans__emblem-ring{width:120px;height:120px}.vip-plans__grid{gap:9px}.vip-plans__card{padding:16px}.vip-plans__price{font-size:2.15rem}.vip-plans__how{grid-template-columns:1fr;gap:18px}}
         @media(max-width:620px){.vip-plans{padding-top:15px;padding-bottom:24px}.vip-plans__hero{min-height:0;padding:23px 18px;border-radius:var(--at-r-lg)}.vip-plans__hero h1{font-size:2rem;margin:13px 0 8px}.vip-plans__subtitle{font-size:.82rem}.vip-plans__emblem{flex-basis:86px}.vip-plans__emblem-ring{width:78px;height:78px;box-shadow:0 0 0 5px var(--at-lav-soft),inset 0 1px 0 rgba(255,255,255,.05)}.vip-plans__emblem-ring:before{inset:5px}.vip-plans__emblem-ring:after{inset:10px}.vip-plans__emblem small{font-size:.42rem;letter-spacing:.12em}.vip-plans__trust{gap:7px 10px;margin-top:15px}.vip-plans__trust span{font-size:.62rem}.vip-plans__trust :global(svg){width:13px;height:13px}.vip-plans__section-head{margin:25px 0 13px;align-items:flex-end}.vip-plans__section-head h2{font-size:1.35rem}.vip-plans__billing{font-size:.58rem;text-align:end}.vip-plans__grid{grid-template-columns:1fr;gap:11px}.vip-plans__card{padding:17px;border-radius:var(--site-card-radius)}.vip-plans__card h3{margin:14px 0 6px;font-size:1.05rem}.vip-plans__price{font-size:2.3rem}.vip-plans__description{min-height:0;margin:6px 0 12px;font-size:.76rem}.vip-plans__features{gap:8px;padding:12px 0}.vip-plans__features li{font-size:.72rem}.vip-plans__payment{padding:10px 0}.vip-plans__button{padding:12px 14px}.vip-plans__how{margin-top:24px;padding:17px;border-radius:var(--site-card-radius)}.vip-plans__how h2{font-size:1.35rem}.vip-plans__steps{grid-template-columns:1fr;gap:14px}.vip-plans__steps strong{font-size:.76rem}.vip-plans__steps p{font-size:.7rem}.vip-plans__disclaimer{padding:12px;margin-top:12px}.vip-plans__disclaimer p{font-size:.65rem}}
+        /* Mobile hero: the former emblem selector no longer matches the trophy artwork. */
+        @media(max-width:620px){
+          .vip-plans__hero{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:5px;padding:19px 14px}
+          .vip-plans__hero-copy{min-width:0}
+          .vip-plans__hero h1{font-size:clamp(1.45rem,7vw,2rem);line-height:1.08;overflow-wrap:anywhere;letter-spacing:-.04em}
+          .vip-plans__subtitle{font-size:.78rem;line-height:1.45}
+          .vip-plans__motion-art{flex:0 0 100px;width:100px;height:126px;margin:0;transform:scale(.62);transform-origin:center}
+          .vip-plans__trust{gap:7px 9px;margin-top:14px}
+          .vip-plans__trust span{font-size:.62rem}
+        }
+        @media(max-width:360px){
+          .vip-plans__hero{grid-template-columns:minmax(0,1fr) 78px;padding:17px 12px;gap:3px}
+          .vip-plans__motion-art{flex-basis:88px;width:88px;transform:scale(.54)}
+          .vip-plans__hero h1{font-size:1.42rem}
+        }
         @media(prefers-reduced-motion:reduce){.vip-plans__button{transition:none}.vip-plans__button:hover{transform:none}}
       
         .vip-plans[dir="rtl"] .vip-plans__popular{right:auto;left:0;border-radius:0 0 12px 0}
