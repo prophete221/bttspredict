@@ -212,7 +212,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
 
       <style jsx>{`
         .vip-plans{padding-top:30px;padding-bottom:34px;color:var(--at-text-1)}
-        .vip-plans__hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:230px;padding:34px 38px;border:1px solid var(--at-lav-line);border-radius:var(--at-r-lg);overflow:hidden;background:var(--site-card-surface);box-shadow:0 22px 60px rgba(0,0,0,.26)}
+        .vip-plans__hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:230px;padding:34px 38px;border:1px solid var(--at-lav-line);border-radius:var(--at-r-lg);overflow:hidden;background:linear-gradient(90deg,rgba(7,12,19,.97) 0%,rgba(7,12,19,.86) 48%,rgba(7,12,19,.48) 100%),url('/images/vip-stadium-hero.jpg') center right/cover no-repeat,var(--site-card-surface);box-shadow:0 22px 60px rgba(0,0,0,.26)}
         .vip-plans__hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.025) 50%,transparent 65%)}
         .vip-plans__hero-copy{position:relative;z-index:1;max-width:670px}
         .vip-plans__hero h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.6rem);font-weight:850;line-height:1.04;letter-spacing:-.055em;background:linear-gradient(110deg,var(--at-text-1) 20%,var(--at-lav-bright) 82%);background-clip:text;-webkit-background-clip:text;color:transparent}
