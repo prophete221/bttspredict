@@ -301,7 +301,42 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
     aiExtendedMarkets: match.aiExtendedMarkets as BttsTodayExtendedMarkets | undefined,
   }
   const reasonRows = (lang === 'en' ? match.aiReasonsEn : match.aiReasons) || []
-  const additionalAnalysis = (reasonRows.length > 0 || match.formHome || match.formAway) ? (
+  const marketNotes: Array<{ key: string; label: string; note: string }> = []
+  const addMarketNote = (key: string, label: string, pick?: ExtraMarketPick) => {
+    if (!pick) return
+    const parts = [
+      pick.reason,
+      typeof pick.sample_size === 'number' ? `${pick.sample_size} ${lang === 'en' ? 'observations' : lang === 'ar' ? 'ملاحظة' : 'observations'}` : undefined,
+      pick.confidence,
+    ].filter((part): part is string => Boolean(part))
+    if (parts.length) marketNotes.push({ key, label, note: parts.join(' · ') })
+  }
+  for (const [side, team] of [['home', home], ['away', away]] as const) {
+    const picks = match.aiExtendedMarkets?.team_goals?.[side]
+    if (picks) for (const [key, pick] of Object.entries(picks)) {
+      addMarketNote(`goals-${side}-${key}`, `${team} · ${pick.selection} ${pick.line ?? key}`, pick)
+    }
+  }
+  for (const market of ['corners', 'cards'] as const) {
+    for (const side of ['home', 'away', 'total'] as const) {
+      const pick = match.aiExtendedMarkets?.[market]?.[side]
+      const owner = side === 'home' ? home : side === 'away' ? away : (lang === 'en' ? 'Match total' : lang === 'ar' ? 'إجمالي المباراة' : 'Total du match')
+      if (pick) addMarketNote(`${market}-${side}`, `${market} · ${owner} · ${pick.selection} ${pick.line ?? ''}`, pick)
+    }
+  }
+  if (match.aiExtendedMarkets?.exact_score?.reason) {
+    marketNotes.push({ key: 'exact-score', label: match.aiExtendedMarkets.exact_score.score, note: match.aiExtendedMarkets.exact_score.reason })
+  }
+  for (const player of match.aiExtendedMarkets?.possible_scorers || []) {
+    const details = [
+      typeof player.goals_recent === 'number' ? `${player.goals_recent} ${lang === 'en' ? 'recent goals' : lang === 'ar' ? 'أهداف حديثة' : 'buts récents'}` : undefined,
+      player.lineup_confirmed === false ? (lang === 'en' ? 'Starting status not confirmed' : lang === 'ar' ? 'لم يتم تأكيد التشكيلة الأساسية' : 'Titularisation non confirmée') : undefined,
+      player.reason,
+      player.confidence,
+    ].filter((part): part is string => Boolean(part))
+    if (details.length) marketNotes.push({ key: `scorer-${player.team}-${player.name}`, label: player.name, note: details.join(' · ') })
+  }
+  const additionalAnalysis = (reasonRows.length > 0 || match.formHome || match.formAway || marketNotes.length > 0) ? (
     <div className="space-y-3">
       {reasonRows.length > 0 && (
         <section className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
@@ -312,6 +347,21 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
             {reasonRows.map((reason, reasonIndex) => (
               <li key={reasonIndex} className="flex gap-2 text-xs leading-relaxed text-[#C8D2DC]">
                 <span className="text-[var(--at-lav-bright)]">•</span><span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {marketNotes.length > 0 && (
+        <section className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+          <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-cendre">
+            {lang === 'en' ? 'Market details' : lang === 'ar' ? 'تفاصيل الأسواق' : 'Détails des marchés'}
+          </h4>
+          <ul className="space-y-2">
+            {marketNotes.map(note => (
+              <li key={note.key} className="text-xs leading-relaxed text-[#C8D2DC]">
+                <strong className="text-papier">{note.label}</strong>
+                <p className="mt-0.5 text-[#91A2B5]">{note.note}</p>
               </li>
             ))}
           </ul>
