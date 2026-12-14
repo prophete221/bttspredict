@@ -180,6 +180,13 @@ describe('Promo metadata quality', () => {
     }
   })
 
+  it('uses immutable caching only for fingerprinted static assets and keeps HTML uncached', () => {
+    const rules = readFileSync(resolve(ROOT, 'public/.htaccess'), 'utf8')
+    expect(rules).toContain('SetEnvIf Request_URI "^/_next/static/" immutable_next_asset')
+    expect(rules).toContain('Header always set Cache-Control "public, max-age=31536000, immutable" env=immutable_next_asset')
+    expect(rules).toContain('Header always set Cache-Control "no-cache, no-store, must-revalidate"')
+  })
+
   it('keeps both promotional hubs within metadata snippet limits', () => {
     for (const file of ['src/app/codes-promo/page.tsx', 'src/app/en/promo-codes/page.tsx']) {
       const source = readFileSync(resolve(ROOT, file), 'utf8')
