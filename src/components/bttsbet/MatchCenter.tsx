@@ -354,6 +354,7 @@ function MatchCard({ m, lang, results, nowTs }: {
         yes: 'Oui',
         no: 'Non',
         extraMarketsAria: 'Marchés complémentaires du match',
+        probabilityLabel: 'probabilité estimée',
       } : lang === 'en' ? {
         analyse: 'Analysis & data',
         matchSheet: 'Match details',
@@ -363,6 +364,7 @@ function MatchCard({ m, lang, results, nowTs }: {
         yes: 'Yes',
         no: 'No',
         extraMarketsAria: 'Additional match markets',
+        probabilityLabel: 'estimated probability',
       } : undefined}
       marketNamesOverride={lang === 'fr' ? {
         BTTS: 'BTTS — Les deux équipes marquent',
@@ -380,6 +382,7 @@ function MatchCard({ m, lang, results, nowTs }: {
       } : undefined}
       includeExtraMarketIcons={lang === 'ar'}
       oddsHeadingOverride={lang === 'en' ? 'Odds' : lang === 'fr' ? 'Cotes' : undefined}
+      primaryMarket={aiPicks[0]?.market}
       dataAttributes={{ 'data-match': m.match, 'data-match-date': m.date, 'data-match-league': m.league }}
     />
   )
