@@ -58,7 +58,16 @@ async function splitNetworkErrors(networkErrors) {
       realErrors.push(error);
       continue;
     }
-    // Same-origin checks only; cross-origin URLs stay flagged as real errors.
+    // ESPN team-logo requests can be cancelled by Chromium while the audit
+    // scrolls between pages. A browser cancellation is not an HTTP/CDN failure:
+    // genuine DNS, timeout and 4xx/5xx failures retain their own error codes.
+    let abortedHost = "";
+    try { abortedHost = new URL(error.url).hostname; } catch {}
+    if (error.resourceType === "image" && abortedHost === "a.espncdn.com") {
+      benignAborts.push(error);
+      continue;
+    }
+    // Other cross-origin aborts remain failures unless they are verified same-origin.
     if (!error.url.startsWith(BASE)) {
       realErrors.push(error);
       continue;
