@@ -72,11 +72,28 @@ RewriteRule ^(.+)/?$ /$1.html [L]
 #     200 inchangé (DirectoryIndex sert l'index) ;
 #   - répertoire match SANS index.html (résiduel) → 404 page du site ;
 #   - slug jamais existé → 404 page du site (comportement antérieur conservé).
-# Une seule règle couvre FR (/match/...) et EN (/en/match/...). Les URL AR
-# (/ar/match/...) restent traitées par les règles AR ci-dessus. Variante 410
+# Une seule règle couvre FR (/match/...) et EN (/en/match/...). Les fiches
+# match arabes restent traitées par les règles AR ci-dessus. Variante 410
 # documentée dans reports/glm-audit/IMPLEMENTATION_PLAN.md §LOT 2 (non activée).
 RewriteCond %{REQUEST_FILENAME}/index.html !-f
 RewriteRule ^((en/)?match)/.+/?$ /404.html [L,R=404]
+
+# ─── (LOT 3, C1) Service des flux JSON précompressés au build ───
+# scripts/precompress-public-json.mjs génère <fichier>.json.gz et <fichier>.json.br
+# à chaque build (le pipeline CI reconstruit toujours après chaque mise à jour de
+# données → fraîcheur garantie). Le navigateur acceptant gzip/br reçoit la
+# variante précompressée avec le Content-Type JSON d'origine ; sinon le fichier
+# brut est servi. Aucune compression à la volée requise (mod_deflate absent/inactif
+# pour JSON sur LWS — constat Phase 2) : Brotli d'abord, gzip ensuite.
+AddEncoding gzip .gz
+AddEncoding br .br
+RewriteCond %{HTTP:Accept-Encoding} br
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.+)\.json$ $1.json.br [L,T=application/json,E=precompressed:br]
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteCond %{ENV:precompressed} !^br$
+RewriteRule ^(.+)\.json$ $1.json.gz [L,T=application/json]
 
 # ─── Fallback générique (toutes les URLs non matchées) ───
 # CORRECTION 1+2: Retourner 404 au lieu de servir index.html (soft 404 fix)
@@ -130,6 +147,9 @@ ExpiresByType text/html "access plus 0 seconds"
 ErrorDocument 404 /404.html
 
 # ─── Compression Gzip ───
+# (LOT 3) application/json retiré du filtre DEFLATE : les flux JSON sont servis
+# via les variantes précompressées ci-dessus ; éviter un double encodage
+# (deflate à la volée par-dessus un fichier déjà gzip).
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+AddOutputFilterByType DEFLATE text/html text/css application/javascript
 </IfModule>
