@@ -32,9 +32,7 @@ describe('homepage Match Center — universal Concept C card', () => {
   })
 
   it('allows long team names to wrap instead of clipping on narrow screens', () => {
-    expect(conceptCStyles).toContain('overflow-wrap:anywhere')
-    expect(conceptCStyles).toContain('white-space:normal')
-    expect(conceptCStyles).not.toContain('white-space:nowrap;overflow:hidden;text-overflow:ellipsis')
+    expect(conceptCStyles).toMatch(/\\.cc3-tname\\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/)
     expect(artStyles).toContain('font-variant-numeric: tabular-nums')
   })
 
