@@ -146,7 +146,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
   const t = COPY[lang]
   return (
     <section className="vip-plans vipx-shell" aria-labelledby="vip-plans-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-      <motion.div className="vip-plans__hero" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: 'easeOut' }}>
+      <motion.div className="vip-plans__hero" initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: 'easeOut' }}>
         <div className="vip-plans__hero-copy">
           <span className="vipx-eyebrow"><i />{t.eyebrow}</span>
           <h1 id="vip-plans-title">{t.title}</h1>
