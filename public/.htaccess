@@ -35,6 +35,14 @@ RewriteRule ^presse/?$ / [R=301,L]
 RewriteRule ^equipe/?$ / [R=301,L]
 RewriteRule ^over-2-5/?$ / [R=301,L]
 
+# ─── (LOT 2, M2.5) /predictions-archive sans slash final : réécriture interne ───
+# Le répertoire /predictions-archive/ existe côté serveur avec son index.html,
+# mais DirectorySlash Off (ci-dessous) empêche la redirection automatique
+# d'Apache vers la forme avec slash → le répertoire répondait 403 par le même
+# mécanisme que les répertoires match résiduels. Réécriture INTERNE (aucune
+# 301, aucune URL nouvelle : l'URL publique reste /predictions-archive/).
+RewriteRule ^predictions-archive$ /predictions-archive/ [L]
+
 # La racine arabe et son ancien fichier plat ne sont pas publiés; seules les cinq promos le sont.
 RewriteRule ^ar/?$ /404.html [L,R=404]
 RewriteRule ^ar\.html/?$ /404.html [L,R=404]
@@ -52,13 +60,23 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)/?$ /$1.html [L]
 
-# ─── 404 spécifique pour /match/[slug] non généré ───
+# ─── 404 spécifique pour /match/[slug] non généré (LOT 2, M2.1) ───
 # Les pages match sont pré-générées en SSG dans out/match/[slug]/index.html.
-# Si le fichier n'existe pas (match non dans la liste du jour), on renvoie 404.html
-# au lieu de servir la homepage via la fallback index.html (qui masquait le 404).
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^match/.+/?$ /404.html [L,R=404]
+# Correctif 403 (2026-12-15) : le déploiement FTP différentiel retire les
+# index.html expirés mais laisse les répertoires /match/<slug>/ et
+# /en/match/<slug>/ résiduels. Avec Options -Indexes, un répertoire sans
+# index.html répondait 403 (page d'erreur Apache, pas la page du site) car les
+# anciennes règles exigeaient toutes deux %{REQUEST_FILENAME} !-d.
+# Nouvelle sémantique testée :
+#   - répertoire match AVEC index.html (match vivant) → condition fausse →
+#     200 inchangé (DirectoryIndex sert l'index) ;
+#   - répertoire match SANS index.html (résiduel) → 404 page du site ;
+#   - slug jamais existé → 404 page du site (comportement antérieur conservé).
+# Une seule règle couvre FR (/match/...) et EN (/en/match/...). Les URL AR
+# (/ar/match/...) restent traitées par les règles AR ci-dessus. Variante 410
+# documentée dans reports/glm-audit/IMPLEMENTATION_PLAN.md §LOT 2 (non activée).
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteRule ^((en/)?match)/.+/?$ /404.html [L,R=404]
 
 # ─── Fallback générique (toutes les URLs non matchées) ───
 # CORRECTION 1+2: Retourner 404 au lieu de servir index.html (soft 404 fix)
