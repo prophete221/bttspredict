@@ -38,7 +38,17 @@ describe('exact score card dimensions', () => {
     expect(compactCard).toContain('cc3-xstrip')
     expect(conceptC).toContain('.cc3-card')
     expect(conceptC).toContain('.cc3-xstrip')
+    expect(feed).toContain("locale === 'en' ? (")
+    expect(feed).toContain('correct-score-feed__grid--concept-c')
     expect(css).toContain('.correct-score-feed__grid')
+    expect(css).toContain('.correct-score-feed__grid--concept-c { grid-auto-rows:auto !important; }')
+  })
+  it('preserves the protected English exact-score card copy and markup', () => {
+    expect(feed).toContain('correct-score-card__league')
+    expect(feed).toContain('correct-score-card__date')
+    expect(feed).toContain('correct-score-card__score')
+    expect(feed).toContain('{pick.league}')
+    expect(feed).toContain('{pick.score}')
   })
   it('removes all percentage and probability UI from exact-score cards', () => {
     expect(feed).not.toContain('pick.probability')
@@ -56,6 +66,7 @@ describe('exact score card dimensions', () => {
   it('uses the shared bounded team-name structure without clipping long club names', () => {
     expect(feed).toContain('homeLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.homeLogo} name={pick.home} /></span>}')
     expect(feed).toContain('awayLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.awayLogo} name={pick.away} /></span>}')
+    expect(css).toContain('.correct-score-card__team')
     expect(conceptC).toMatch(/\.cc3-tname\{[^}]*overflow-wrap:anywhere/)
     expect(compactCard).toContain('cc3-tname')
   })
