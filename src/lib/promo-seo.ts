@@ -95,24 +95,23 @@ export function promoSeoTitle(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (variant === 'tutorial') {
-    if (lang === 'fr') return `Tutoriel 888Starz ${year} : comment saisir le code btts221`
-    if (lang === 'en') return `888Starz code tutorial ${year}: how to enter btts221`
-    return `برومو كود 888Starz ${year}: شرح إدخال btts221 خطوة بخطوة`
+    if (lang === 'fr') return `Code 888Starz ${code} : tutoriel ${year}`
+    if (lang === 'en') return `888Starz ${code} tutorial: how to enter (${year})`
+    return `شرح رمز 888Starz btts221: طريقة الإدخال ${year}`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 — bonus 300 %`
-    if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221 — 300% Bonus`
-    return `برومو كود Linebet السنغال ${year}: VISION221 — بونص 300%`
+    if (lang === 'fr') return `Code promo Linebet Sénégal : VISION221 (${year})`
+    if (lang === 'en') return `Linebet Senegal Promo Code: VISION221 (${year})`
+    return `برومو كود Linebet السنغال: VISION221 (${year})`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
-  if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
-  return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}, bonus 300 %`
+  if (lang === 'en') return `${brand} Promo Code ${year}: ${code}, 300% bonus`
+  return `برومو كود ${brand} ${year}: ${code} ومكافأة 300%`
 }
 
 /**
- * Meta description qui vend le clic : code exact, avantages confirmés,
- * portée mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
- * apparaissent en gras dans la SERP quand ils matchent la recherche.
+ * Meta description courte, différenciée par marque et par intention.
+ * Le code et les avantages annoncés sont conservés; les règles du compte restent déterminantes.
  */
 export function promoSeoDescription(
   bookmaker: PromoSeoBookmaker,
@@ -121,20 +120,19 @@ export function promoSeoDescription(
 ): string {
   const brand = BRAND[bookmaker]
   const code = CODE[bookmaker]
-  const year = PROMO_CURRENT_YEAR
   if (variant === 'tutorial') {
-    if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
-    if (lang === 'en') return `Step-by-step: where to enter the 888Starz code btts221 during sign-up or deposit, and what to check in your account. 18+.`
-    return `شرح خطوة بخطوة: أين تُدخل رمز 888Starz btts221 عند التسجيل أو الإيداع، وماذا تتحقق منه في حسابك. +18.`
+    if (lang === 'fr') return `Tutoriel 888Starz : où saisir btts221 à l’inscription ou au dépôt, puis vérifier l’offre affichée dans votre compte. 18+.`
+    if (lang === 'en') return `888Starz tutorial: where to enter btts221 at sign-up or deposit, then check the offer shown in your account. 18+.`
+    return `شرح 888Starz: أين تدخل btts221 عند التسجيل أو الإيداع، وكيف تراجع العرض في حسابك. +18.`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 active le bonus de 300 %, le cashback, les bonus hebdo et les free spins. Valable au Sénégal comme dans tous les pays. 18+.`
-    if (lang === 'en') return `Linebet promo code Senegal ${year}: VISION221 unlocks the 300% bonus, cashback, weekly bonuses and free spins. Valid in Senegal and every country. 18+.`
-    return `برومو كود Linebet السنغال ${year}: VISION221 يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية. صالح في السنغال وجميع الدول. +18.`
+    if (lang === 'fr') return `Code promo Linebet Sénégal VISION221 : bonus 300 %, cashback et avantages hebdomadaires. Code international. Vérifiez les règles du compte. 18+.`
+    if (lang === 'en') return `Linebet Senegal code VISION221: 300% bonus, cashback and weekly benefits. International code. Check your account terms. 18+.`
+    return `رمز Linebet السنغال VISION221: مكافأة 300% واسترداد ومزايا أسبوعية. رمز دولي؛ راجع شروط حسابك. +18.`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} active le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins chaque semaine. Valable dans tous les pays. 18+.`
-  if (lang === 'en') return `${brand} promo code ${year}: ${code} unlocks the 300% bonus, cashback, weekly bonuses and free spins every week. Works in every country. 18+.`
-  return `برومو كود ${brand} ${year}: ${code} يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية كل أسبوع. صالح في جميع الدول. +18.`
+  if (lang === 'fr') return `Code promo ${brand} ${code} : bonus 300 %, cashback, bonus hebdomadaires et free spins. Code international. Vérifiez les règles du compte. 18+.`
+  if (lang === 'en') return `${brand} code ${code}: 300% bonus, cashback, weekly bonuses and free spins. International code. Check your account terms. 18+.`
+  return `رمز ${brand} ${code}: مكافأة 300% واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. رمز دولي؛ راجع شروط حسابك. +18.`
 }
 
 /**
