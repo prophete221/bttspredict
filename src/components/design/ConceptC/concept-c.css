@@ -59,13 +59,13 @@
 .cc3-card--hot{border-color:rgba(99,198,215,.38); box-shadow:0 0 0 1px rgba(99,198,215,.10), 0 8px 30px rgba(0,0,0,.35)}
 
 /* ── Bandeau supérieur : ligue · horodatage · chips · badges ── */
-.cc3-top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--cc3-line-soft);font-size:12px;color:var(--cc3-txt2);font-weight:500;flex-wrap:wrap;row-gap:4px}
-.cc3-league{color:var(--cc3-accent);font-weight:600}
+.cc3-top{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--cc3-line-soft);font-size:12px;color:var(--cc3-txt2);font-weight:500;flex-wrap:wrap;row-gap:4px}
+.cc3-league{display:inline-flex;align-items:center;gap:5px;min-width:0;color:var(--cc3-accent);font-weight:700}\n.cc3-kickoff{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}\n.cc3-top svg,.cc3-countdown svg,.cc3-oddsline svg,.cc3-verdict svg{flex:none}
 .cc3-sep{color:var(--cc3-txt3)}
 .cc3-grow{flex:1}
 .cc3-chips{display:flex;gap:6px;flex-wrap:wrap}
 .cc3-chips i{font-style:normal;font-size:10.5px;font-weight:500;color:#8b9aa6;background:rgba(219,230,234,.05);border:1px solid rgba(219,230,234,.09);border-radius:6px;padding:2.5px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cc3-badge{font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3.5px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.cc3-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3.5px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
 .cc3-badge--soon{background:rgba(219,230,234,.06);color:#aeb7bb;border:1px solid rgba(219,230,234,.16)}
 .cc3-badge--live{background:rgba(255,184,107,.12);color:var(--cc3-live);border:1px solid rgba(255,184,107,.35)}
 .cc3-badge--done{background:rgba(219,230,234,.05);color:#96a1a8;border:1px solid rgba(219,230,234,.12)}
@@ -84,7 +84,7 @@
 .cc3-teams{display:flex;align-items:center;gap:10px;justify-content:center}
 .cc3-team{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .cc3-team--away{justify-content:flex-end}
-.cc3-tname{font-size:12.5px;font-weight:600;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;min-width:0}
+.cc3-tname{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;font-weight:650;line-height:1.2;white-space:normal;overflow-wrap:anywhere;min-width:0}
 .cc3-logo{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--cc3-la,var(--cc3-accent)),var(--cc3-lb,var(--cc3-accent-lo)));letter-spacing:.4px;flex:none;box-shadow:inset 0 0 0 1px rgba(219,230,234,.14)}
 .cc3-logo--lt{color:#1F2937}
 .cc3-score{font-size:16px;font-weight:800;color:var(--cc3-accent);font-variant-numeric:tabular-nums;min-width:16px;text-align:center}
@@ -92,22 +92,22 @@
 
 /* Marchés */
 .cc3-markets{border-inline-start:0;border-top:1px solid var(--cc3-line-soft);padding:10px 2px 2px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.cc3-mkt{display:grid;grid-template-columns:104px 56px 1fr 42px;align-items:center;gap:10px}
+.cc3-mkt{display:grid;grid-template-columns:minmax(88px,1.15fr) auto minmax(42px,1fr) auto;align-items:center;gap:8px;min-width:0}
 .cc3-mkt .cc3-side:last-child{display:none}
-.cc3-mname{font-size:12px;font-weight:600;color:var(--cc3-txt2);white-space:nowrap}
-.cc3-side{font-size:11.5px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;text-align:end}
+.cc3-market-heading{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.15}\n.cc3-mname{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;font-weight:700;color:var(--cc3-txt2);white-space:normal;overflow-wrap:anywhere;line-height:1.2}\n.cc3-mname svg{flex:none;color:var(--cc3-accent)}
+.cc3-side{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0;font-size:11.5px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;text-align:end}\n.cc3-side--on{color:var(--cc3-txt);font-weight:700}\n.cc3-side--on svg{color:var(--cc3-ok);flex:none}
 .cc3-side--on{color:var(--cc3-txt);font-weight:700}
 .cc3-bar{height:4px;border-radius:2px;background:rgba(219,230,234,.12);overflow:hidden}
 .cc3-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cc3-accent),var(--cc3-accent-hi));border-radius:2px}
 .cc3-pct{font-size:12.5px;font-weight:800;color:var(--cc3-accent);font-variant-numeric:tabular-nums;text-align:end}
-.cc3-prob-label{font-size:10px;line-height:1.2;color:var(--cc3-txt3)}
+.cc3-prob-label{font-size:9px;line-height:1.2;color:var(--cc3-txt3);white-space:normal}
 .cc3-empty{font-size:12px;font-weight:500;color:var(--cc3-txt3);padding:4px 0}
 
 /* Colonne actions */
 .cc3-act{border-inline-start:0;border-top:1px solid var(--cc3-line-soft);padding-inline-start:0;padding-top:10px;display:flex;flex-direction:column;gap:7px}
 .cc3-score{font-size:18px}
-.cc3-oddsline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--cc3-txt3);font-weight:500}
-.cc3-oddsline b{color:var(--cc3-txt2);font-weight:600}
+.cc3-oddsline{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--cc3-txt3);font-weight:500}
+.cc3-oddsline b{display:inline-flex;align-items:center;gap:5px;color:var(--cc3-txt2);font-weight:700}
 .cc3-otiles{display:flex;gap:8px}
 .cc3-otile{flex:1;background:rgba(219,230,234,.045);border:1px solid var(--cc3-line);border-radius:9px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .cc3-otile .cc3-olabel{font-size:10px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -119,7 +119,7 @@
 /* Boutons — CTA ivoire du site pour l'action primaire */
 .cc3-btn{border:0;border-radius:8px;font-family:inherit;font-size:11.5px;font-weight:700;padding:6.5px 12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;text-decoration:none;transition:background-color .15s ease, border-color .15s ease, filter .15s ease}
 .cc3-btn--ghost{background:rgba(219,230,234,.06);color:#c9d2d7;border:1px solid rgba(219,230,234,.14)}
-.cc3-btn--ghost:hover{background:rgba(99,198,215,.08);border-color:rgba(99,198,215,.3);color:var(--cc3-txt)}
+.cc3-btn svg{flex:none}\n.cc3-btn--ghost:hover{background:rgba(99,198,215,.08);border-color:rgba(99,198,215,.3);color:var(--cc3-txt)}
 .cc3-btn--solid{background:var(--cc3-cta);color:var(--cc3-cta-txt)}
 .cc3-btn--solid:hover{filter:brightness(1.05)}
 .cc3-btn--vip{background:var(--cc3-vip);color:var(--cc3-bg)}
@@ -164,14 +164,14 @@
    (requêtes de conteneur — la carte s'adapte à sa cellule réelle dans la
    grille du dashboard, pas au viewport ; le rendu de démonstration pleine
    largeur garde la composition desktop d'origine.) */
-.cc3-act .cc3-btn{flex:1;justify-content:center}
+.cc3-act .cc3-btn{flex:1;justify-content:center;min-width:0}
 @container cc3card (min-width:700px){
   .cc3-main{grid-template-columns:340px 1fr 296px;align-items:center;padding:13px 16px;gap:0;min-height:86px}
   .cc3-teams{justify-content:flex-start;padding-inline-end:16px}
   .cc3-tname{font-size:13px}
   .cc3-score{font-size:16px}
   .cc3-markets{border-inline-start:1px solid var(--cc3-line-soft);border-top:0;padding:2px 18px}
-  .cc3-mkt{grid-template-columns:96px 62px 1fr 44px 74px}
+  .cc3-mkt{grid-template-columns:minmax(110px,1.15fr) auto minmax(72px,1fr) auto auto}
   .cc3-mkt .cc3-side:last-child{display:inline}
   .cc3-act{border-inline-start:1px solid var(--cc3-line-soft);border-top:0;padding-inline-start:16px;padding-top:0}
   .cc3-act .cc3-btn{flex:0 1 auto;justify-content:center}
@@ -218,7 +218,7 @@
 .cc3-day{color:var(--cc3-txt2);font-weight:600}
 
 /* Compte à rebours avant coup d'envoi (données réelles, role=status) */
-.cc3-countdown{margin:0;padding:6px 16px;font-size:11.5px;font-weight:600;color:var(--cc3-accent);border-bottom:1px solid var(--cc3-line-soft);font-variant-numeric:tabular-nums}
+.cc3-countdown{display:flex;align-items:center;gap:6px;margin:0;padding:6px 16px;font-size:11.5px;font-weight:600;color:var(--cc3-accent);border-bottom:1px solid var(--cc3-line-soft);font-variant-numeric:tabular-nums}
 
 /* Logos réels du site (TeamLogo) calés sur la boîte des pastilles */
 .cc3-logoslot{width:30px;height:30px;flex:none;display:grid;place-items:center}
