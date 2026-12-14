@@ -38,6 +38,7 @@ const COPY_SOURCES = [
   'src/components/bttsbet/PromoLandingShell.tsx',
   'src/components/bttsbet/PromoCodeActions.tsx',
   'src/components/bttsbet/Star888PromoClient.tsx',
+  'src/components/bttsbet/Star888PromoActions.tsx',
   'src/components/bttsbet/Btts221PromoClient.tsx',
   'src/components/bttsbet/Navbar.tsx',
   'src/components/bttsbet/HomeEditorial.tsx',
