@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import {
   groupWonMainHistoryByDate,
-  selectYesterdayWonMainHistoryEntries,
+  selectWonMainHistoryEntries,
   type MainHistoryWin,
 } from '@/lib/vipWinHistory'
 
@@ -16,7 +16,7 @@ const COPY = {
     eyebrow: 'Historique VIP',
     loading: 'Chargement de l’historique…',
     unavailable: 'L’historique est momentanément indisponible. Réessayez plus tard.',
-    empty: 'Aucune victoire VIP vérifiée pour la journée d’hier.',
+    empty: 'Aucune victoire vérifiée n’est disponible dans l’historique principal pour le moment.',
     selection: 'Sélection',
     market: 'Marché',
     score: 'Score final',
@@ -27,7 +27,7 @@ const COPY = {
     eyebrow: 'VIP history',
     loading: 'Loading history…',
     unavailable: 'History is temporarily unavailable. Please try again later.',
-    empty: 'No verified VIP wins for yesterday.',
+    empty: 'No verified wins are available in the main history yet.',
     selection: 'Selection',
     market: 'Market',
     score: 'Final score',
@@ -38,7 +38,7 @@ const COPY = {
     eyebrow: 'سجل VIP',
     loading: 'جارٍ تحميل السجل…',
     unavailable: 'السجل غير متاح مؤقتًا. يرجى المحاولة لاحقًا.',
-    empty: 'لا توجد انتصارات VIP موثقة ليوم أمس.',
+    empty: 'لا تتوفر انتصارات موثقة في السجل الرئيسي حالياً.',
     selection: 'الاختيار',
     market: 'السوق',
     score: 'النتيجة النهائية',
@@ -75,7 +75,7 @@ export default function VipWinHistory({ onUnlock }: { onUnlock: () => void }) {
       })
       .then((payload) => {
         if (!active) return
-        setRows(selectYesterdayWonMainHistoryEntries(payload.history, new Date()))
+        setRows(selectWonMainHistoryEntries(payload.history, new Date()))
         setState('available')
       })
       .catch(() => {
