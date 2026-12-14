@@ -136,7 +136,7 @@ Le test existant `npm test -- tests/seo-preservation.test.ts` réussit (8 tests)
 
 - Référence main : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`, fusion PR #214.
 - Workflow de publication : [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
-- Dernier état observé : tests, narrative guards, lint et typecheck réussis; build statique en cours. FTP et production non confirmés à cet instant.
+- Dernier état observé : tests, narrative guards, lint, typecheck, build statique, copie routage, correction lang, manifeste et installation lftp réussis; préflight FTP sécurisé en cours. Allowlist, sauvegarde distante, FTP et production non confirmés à cet instant.
 - Déploiement code-only + site-wide-cards; aucune actualisation des pronostics, résultats, historique, transferts ou VIP dans ce run.
 - Audit automatisé : 178 routes × 6 viewports, 1 068 captures et zéro échec de capture. La revue qualitative pleine résolution et le contrôle post-FTP restent à faire.
 - Priorités : vérifier la fin du run et le FTP, vérifier le site public, auditer visuellement chaque page, mesurer le délai du premier pronostic, puis identifier les méthodes réellement obsolètes par recherche de références.
