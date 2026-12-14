@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
 const hero = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Hero.tsx'), 'utf8')
 const matchCenter = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/MatchCenter.tsx'), 'utf8')
-const card = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/PredictionCardV2.tsx'), 'utf8')
+const card = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
 
 describe('homepage hero responsive layout', () => {
   it('keeps the primary CTA separate and both history actions in a two-column row', () => {
