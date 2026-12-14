@@ -72,6 +72,9 @@ describe('homepage Match Center — universal Concept C card', () => {
   it('keeps verified results, result labels and tracking attributes', () => {
     expect(component).toContain('record?.status')
     expect(component).toContain('dataAttributes={{')
+    expect(component).toContain("probabilityLabel: 'estimated probability'")
+    expect(component).toContain("marketNamesOverride={lang === 'fr'")
+    expect(component).toContain('primaryMarket={aiPicks[0]?.market}')
     expect(cardAdapter).toContain('buildVerifiedResult')
     expect(cardAdapter).toContain('statusLabel')
     expect(cardAdapter).toContain('dataAttributes')
