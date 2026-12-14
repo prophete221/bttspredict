@@ -82,3 +82,15 @@ Les données publiques `predictions.json`, `win-history.json`, les archives et l
 ## Limites de cette mise à jour
 
 Cette passe modifie la documentation uniquement. Elle ne modifie aucun code applicatif, aucune donnée, aucun fichier SEO, aucun secret, aucun workflow et aucun réglage FTP. Aucun merge ni déploiement de cette branche documentaire n'est effectué ici.
+
+
+## Exemples de fichiers « legacy » vérifiés par recherche de références
+
+Le mot `legacy` ne signifie pas automatiquement « mort » :
+
+- `src/data/legacy-ar-match-slugs.json` est encore lu par `scripts/verify-ar-match-popup-live.mjs`, `scripts/verify-arabic-promo-allowlist-live.mjs` et `scripts/prepare-ar-match-popup-cleanup.mjs`; il est aussi importé par `tests/ar-match-popup.test.ts` et contrôlé par `tests/deployment-security.test.ts`. **À conserver** tant que cette procédure de vérification/nettoyage AR existe.
+- `scripts/prune-arabic-nonpromo.mjs` est encore appelé par le `postbuild` de `package.json` et importé par `scripts/verify-arabic-promo-internal-links.mjs`, `scripts/verify-arabic-promo-allowlist-live.mjs` et les tests. **Méthode active**, pas un ancien script à supprimer.
+- `tests/free-predictions-ui-legacy-fields.test.tsx` protège volontairement l'interface contre la réapparition d'anciens champs xG/lambda et de probabilités du modèle local. **Garde de non-régression active**, même si elle contient le mot legacy.
+- Les tests `legacy-auth-security` et `legacy-credential-cleanup` sont des garde-fous de sécurité/nettoyage des anciennes valeurs de navigateur. Leur nom ne prouve pas qu'ils sont inutiles.
+
+Cette vérification est ciblée, pas un audit exhaustif de tous les fichiers. Aucun de ces éléments n'a été supprimé ou désactivé. Pour chaque autre candidat, compléter la recherche d'import, d'exécution, de workflow et de test avant de conclure.
