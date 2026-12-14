@@ -215,7 +215,7 @@ function buildExtraMarketRows(
   if (exact?.score && validProbability(exact.probability)) {
     rows.push({
       id: 'exact-score',
-      label: includeIcons ? (lang === 'en' ? '🎯 Exact score' : lang === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact') : (lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact'),
+      label: includeIcons ? (lang === 'en' ? '🔴 ⚽ Goals · Exact score' : lang === 'ar' ? '🔴 ⚽ الأهداف · النتيجة الدقيقة' : '🔴 ⚽ Buts · Score exact') : (lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact'),
       selection: exact.score,
       prob: pct(exact.probability),
     })
@@ -225,7 +225,7 @@ function buildExtraMarketRows(
   if (scorer) {
     rows.push({
       id: 'scorer',
-      label: includeIcons ? (lang === 'en' ? '🥅 Possible scorer' : lang === 'ar' ? '🥅 الهداف المحتمل' : '🥅 Buteur possible') : (lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible'),
+      label: includeIcons ? (lang === 'en' ? '🔴 ⚽ Goals · Possible scorer' : lang === 'ar' ? '🔴 ⚽ الأهداف · الهداف المحتمل' : '🔴 ⚽ Buts · Buteur possible') : (lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible'),
       selection: scorer.name,
       prob: pct(scorer.probability),
     })
