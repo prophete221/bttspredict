@@ -98,10 +98,14 @@
 .cc3-mkt .cc3-side:last-child{display:none}
 .cc3-market-heading{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.15}
 .cc3-mname{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;font-weight:700;color:var(--cc3-txt2);white-space:normal;overflow-wrap:anywhere;line-height:1.2}
-.cc3-mname svg{flex:none;color:var(--cc3-accent)}
+.cc3-mname svg{flex:none;color:#EF4444}
 .cc3-side{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0;font-size:11.5px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;text-align:end}
 .cc3-side--on{color:var(--cc3-txt);font-weight:700}
-.cc3-side--on svg{color:var(--cc3-ok);flex:none}
+.cc3-side--on svg{flex:none}
+.cc3-side--oui svg{color:#35C98A}
+.cc3-side--non svg{color:#EF4444}
+.cc3-side--oui{color:#D9F7E8}
+.cc3-side--non{color:#FCA5A5}
 .cc3-side--on{color:var(--cc3-txt);font-weight:700}
 .cc3-bar{height:4px;border-radius:2px;background:rgba(219,230,234,.12);overflow:hidden}
 .cc3-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cc3-accent),var(--cc3-accent-hi));border-radius:2px}
@@ -277,11 +281,11 @@
 
 
 /* Lisibilité renforcée des actions de fiche match et des marchés étendus. */
-.cc3-btn--solid{background:#E7EDF4;color:#08111B;border:1px solid #FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 12px rgba(0,0,0,.24);font-weight:800}
-.cc3-btn--solid:hover{background:#FFFFFF;color:#050B12;filter:none}
+.cc3-btn--solid{background:#DCEBFA;color:#10243A;border:1px solid #8CB8E8;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 12px rgba(0,0,0,.24);font-weight:850}
+.cc3-btn--solid:hover{background:#FFFFFF;color:#07182B;border-color:#6EA5E0;filter:none}
 .cc3-btn--solid:focus-visible{outline:2px solid #7DB8FF;outline-offset:3px}
 .cc3-xstrip{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;overscroll-behavior-inline:contain;padding-bottom:3px}
 .cc3-xchip{flex:0 0 auto}
 
-/* Marqueur rouge visuel des marchés additionnels; BTTS et Over 2.5 restent inchangés. */
+/* Marqueur rouge des marchés complémentaires et icônes de tous les pronostics. */
 .cc3-xchip-label::before{content:'🔴';display:inline-block;margin-inline-end:5px;font-size:9px;vertical-align:1px}
