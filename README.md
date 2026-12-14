@@ -24,13 +24,26 @@ L’appellation « AI Combo Builder » désigne un outil interactif de combinés
 
 ## État du site et du travail de design
 
-Le sitemap public consulté le **4 novembre 2026** contenait **61 URL** : 19 familles disponibles en français, anglais et arabe (57 URL), plus 4 familles uniquement en français. Le générateur source `src/app/sitemap.ts` suit cette même structure. Le français utilise les chemins sans préfixe, l’anglais `/en` et l’arabe `/ar`; le nombre observé en production est un instantané daté, à vérifier après toute publication.
+**État documentaire vérifié le 14 décembre 2026.** La branche `main` contient la fusion de la PR #214, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. La PR #214 est fermée et fusionnée. Le workflow de production associé est le run [#2731 / 49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
 
-Au 5 novembre 2026 à 15:49 UTC, la dernière publication publique confirmée est le run **#1047** (`42013125937`), commit `6d2e8a34…`. Les runs **#1048** (`42033003173`), **#1049** (`42037614558`), **#1050** (`42042448424`) et **#1051** (`42049267651`) n’ont pas déployé leur révision. #1049 a appliqué 0/37 décisions après 24 erreurs 503, utilisé le fallback local, puis atteint la préparation FTP avant annulation sans transfert confirmé. #1050 a appliqué 0/37 après 39 erreurs 503, utilisé le fallback local sur 37 matchs et a été annulé pendant la mise à jour du contexte d’équipes, avant validation finale, build, commit des données ou FTP. #1051 a appliqué 6/37 décisions Gemini et utilisé le fallback local sur 31 matchs; il a été annulé pendant la mise à jour du contexte d’équipes, avant validation finale, build, commit des données et FTP. Les corrections approuvées C/D/E/F et le garde-fou Gemini-only sont maintenant commités localement sur `main`, mais n’ont pas encore été poussés ni déployés. Elles remplacent l’ancien fallback par des abstentions sans pick local, affichent les métriques publiques globales et actualisent la règle des coupes UEFA en EN/AR; le timestamp de statistiques E était déjà dynamique. Un commit, un build réussi ou des artefacts locaux ne prouvent pas une publication : vérifier une conclusion FTP réussie et les pages publiques avant d’annoncer une version plus récente. Des essais visuels locaux ne constituent pas une refonte approuvée ou publiée. Les douze anciennes maquettes alternatives ont été rejetées. Le travail visuel sur le Match Center et le tableau quotidien est en pause pendant que Meta formule une direction unique pour l’ensemble du site.
+À la dernière vérification, le job de déploiement était encore **en cours de build statique**. Les tests de régression, le garde-fou d'enrichissement narratif, ESLint et TypeScript avaient réussi. Les étapes de rafraîchissement des pronostics, de résultats, d'historique, de transferts et de VIP étaient ignorées conformément au mode code-only. **Aucun transfert FTP ni contrôle public post-déploiement n'était encore confirmé.** Ne pas annoncer cette révision comme publiée tant que le workflow n'a pas terminé avec succès, que l'étape FTP est verte et que les routes publiques ont été vérifiées.
 
-**Aucune direction artistique globale n’est actuellement sélectionnée ou publiée.** Le propriétaire veut d’abord lire la proposition de Meta, puis faire réaliser un aperçu local par l’équipe BTTSPredict. Il décidera ensuite s’il approuve l’aperçu ou demande des modifications. Rien ne sera publié ni déployé avant son approbation explicite des captures finales en FR/EN/AR, sur mobile et desktop.
+La fusion #214 migre les familles de cartes de pronostics et le Match Center vers le shell Concept C. Le dashboard BTTS reste hors de ce périmètre. Les données, archives, paiements, destinations partenaires et textes/métadonnées SEO protégés ne font pas partie de la modification. Le seul changement autorisé sur une page protégée est un choix de rendu visuel de carte, sans changement de titre, H1, contenu SEO, description, canonical ou hreflang. Toute modification SEO ultérieure exige une autorisation distincte.
+
+L'audit automatisé antérieur de la branche a couvert 178 routes sur six viewports (1 068 captures, 0 échec de capture). Ce chiffre prouve la réussite de la capture, **pas** une revue humaine pleine résolution de chaque écran. La revue qualitative et le contrôle de production après le run #2731 restent à consigner séparément. Le délai entre le chargement de la page et l'apparition du premier pronostic doit également être mesuré en conditions runtime; les captures statiques ne suffisent pas.
+
+Pour les informations courantes, suivre en priorité :
+- [Feuille de route et journal de reprise](DESIGN_REFACTOR_PROGRESS.md)
+- [Rapport d'état et méthodes](docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md)
+- [Index documentaire et hiérarchie des sources](docs/INDEX_DOCUMENTATION.md)
+- [État projet](docs/project/reports/ETAT_PROJET.md) et [journal](docs/project/reports/JOURNAL_PROJET.md)
+
+Les anciens paragraphes de rapports datés restent des preuves historiques. Ils ne décrivent pas l'état courant lorsqu'ils contredisent le dernier checkpoint daté ci-dessus.
 
 ## Technologie et développement
+
+**Commandes à utiliser comme référence :** les scripts ci-dessous proviennent du `package.json` de la branche vérifiée. `npm start` sert l'export statique `out/` via `serve`; ce n'est pas un serveur Next.js de production avec rendu dynamique. Le site est publié par le workflow GitHub Actions et FTP LWS, pas par `npm start`.
+
 
 - Next.js 16.1.3 avec App Router et export statique (`output: "export"`), React 19, TypeScript 5 et Tailwind CSS 4.
 - `next-intl` pour les locales; l’arabe doit être mis en page en vrai RTL, et non simplement traduit sur une grille LTR.
@@ -213,4 +226,4 @@ Lis d’abord tout le README. Puis rends uniquement une explication écrite, cla
 
 ## Documentation
 
-Ce README est le brief à partager à Meta : le prompt et le contexte complet restent dans ce fichier, sans document externe à joindre. L’inventaire des routes correspond au sitemap public consulté le 4 novembre 2026.
+Le brief artistique Meta ci-dessus est conservé comme document de référence historique; il ne remplace pas les décisions de design les plus récentes ni la feuille de route. Pour éviter de reprendre une ancienne procédure, consulter l'index documentaire et le rapport d'état daté avant toute intervention. L'inventaire des routes correspond au sitemap public consulté le 4 novembre 2026 et doit être considéré comme un instantané daté, pas comme un décompte de production actuel.
