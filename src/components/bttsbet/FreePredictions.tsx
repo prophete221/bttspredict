@@ -354,7 +354,7 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
     </section>
   )
 }
-function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
+function PredictionCard({ match, index, initialLocale }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const teams = match.match.split(/\\s+vs?\\s+/i)
