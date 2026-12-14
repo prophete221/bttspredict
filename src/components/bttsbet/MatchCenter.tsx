@@ -307,11 +307,11 @@ function MatchCard({ m, lang, results, nowTs }: {
   const homeLogo = resolveTeamLogoSrc(resolvedLogos?.homeLogo ?? m.homeLogo)
   const awayLogo = resolveTeamLogoSrc(resolvedLogos?.awayLogo ?? m.awayLogo)
   const aiPicks: GeminiPrediction[] = (Array.isArray(m.predictions) ? m.predictions : [])
-    .filter(p => (p.market === 'BTTS' || p.market === 'O2.5') && typeof p.proba === 'number' && Number.isFinite(p.proba) && p.proba >= 0 && p.proba <= 1)
+    .filter(p => (p.market === 'BTTS' || p.market === 'O2.5') && (p.prediction === 'Oui' || p.prediction === 'Non') && typeof p.proba === 'number' && Number.isFinite(p.proba) && p.proba >= 0 && p.proba <= 1)
     .map(p => ({
       type: p.market === 'BTTS' ? 'BTTS' : 'Over 2.5',
       market: p.market!,
-      prediction: p.prediction === 'Non' ? 'Non' : 'Oui',
+      prediction: p.prediction,
       proba: p.proba!,
       ...(record?.status ? { status: record.status } : {}),
       ...(record?.finalScore ? { finalScore: record.finalScore } : {}),
