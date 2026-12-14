@@ -94,7 +94,7 @@ describe('emblème VIP exclusif BTTSPredict', () => {
   it('présente les offres VIP comme une vitrine premium, avec Diamond+ prioritaire et palette graphite/saphir', () => {
     expect(vipPlansSrc).toContain('VIP storefront refresh: product-first hierarchy')
     expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.82fr)')
-    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{transform:translateY(-7px)')
+    expect(vipPlansSrc).toContain('border:1px solid #6EA8EC!important')
     expect(vipPlansSrc).toContain('.vip-plans__card--diamond{grid-column:1;grid-row:1;transform:none}')
     expect(vipPlansSrc).toContain('.vip-plans__card--gold{grid-column:2;grid-row:1')
     expect(vipPlansSrc).toContain('.vip-plans__card--trial{grid-column:3;grid-row:1')
