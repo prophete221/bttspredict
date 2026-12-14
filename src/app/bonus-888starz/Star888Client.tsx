@@ -1,5 +1,3 @@
-'use client'
-
 import Star888PromoClient from '@/components/bttsbet/Star888PromoClient'
 import styles from '@/components/bttsbet/PromoBookmakerGlass.module.css'
 
