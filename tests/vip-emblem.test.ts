@@ -58,7 +58,9 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(bottomNavSrc).toContain('<VipEmblem size={22} />')
     expect(navbarSrc).toContain("case 'vip': return <VipEmblem size={22} />")
     expect(navbarSrc).toContain('<VipEmblem size={20} active data-active="true" />')
-    expect(vipPlansSrc).toContain('<VipEmblem size={64} active />')
+    expect(vipPlansSrc).toContain('vip-plans__motion-art')
+    expect(vipPlansSrc).toContain('vip-plans__trophy')
+    expect(vipPlansSrc).toContain('animate={{ y: [0, -7, 0], rotateY: [0, 8, 0, -8, 0] }}')
   })
 
   it('reste reconnaissable à petite taille : tracé simple, éclat à quatre branches', () => {
