@@ -3,7 +3,9 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const hero = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/Hero.tsx'), 'utf8')
-const card = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/PredictionCardV2.tsx'), 'utf8')
+const card = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
+const compactCard = readFileSync(resolve(__dirname, '..', 'src/components/design/ConceptC/PredictionCardCompact.tsx'), 'utf8')
+const conceptStyles = readFileSync(resolve(__dirname, '..', 'src/components/design/ConceptC/concept-c.css'), 'utf8')
 const art = readFileSync(resolve(__dirname, '..', 'src/app/art-2026.css'), 'utf8')
 
 describe('homepage hero cleanup and unified match card', () => {
@@ -40,18 +42,20 @@ describe('homepage hero cleanup and unified match card', () => {
 
   it('keeps the real shared card content and native interactions', () => {
     expect(card).toContain('TeamLogo')
-    expect(card).toContain('pcv2__odds-strip')
+    expect(card).toContain('buildOddsTiles')
     expect(card).toContain('VipMarketTeaser')
-    expect(card).toContain('<details className="pcv2__details">')
-    expect(card).toContain('pcv2__more')
+    expect(card).toContain('vipTeaserSlot={<VipMarketTeaser locale={lang} />}')
+    expect(compactCard).toContain('className="cc3-details" onToggle=')
+    expect(compactCard).toContain('variant="solid"')
+    expect(compactCard).toContain('href={data.matchUrl}')
   })
 
   it('styles the production card for graphite, ice-blue, responsive and accessible interaction states', () => {
-    expect(art).toContain('.pcv2:hover')
-    expect(art).toContain('.pcv2:focus-within')
-    expect(art).toContain('@media (max-width: 420px)')
-    expect(art).toContain('@media (prefers-reduced-motion: reduce)')
-    expect(art).toContain('.pcv2__vip-slot')
-    expect(art).toContain('.pcv2__odds-value')
+    expect(conceptStyles).toContain('.cc3-card:hover')
+    expect(conceptStyles).toContain('.cc3-card :focus-visible')
+    expect(conceptStyles).toContain('@media (max-width:380px)')
+    expect(conceptStyles).toContain('@media (prefers-reduced-motion:reduce)')
+    expect(conceptStyles).toContain('.cc3-vipslot')
+    expect(conceptStyles).toContain('.cc3-otile')
   })
 })

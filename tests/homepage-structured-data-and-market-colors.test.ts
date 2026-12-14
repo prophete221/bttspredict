@@ -6,7 +6,8 @@ const constants = readFileSync('src/lib/constants.ts', 'utf8')
 const footer = readFileSync('src/components/bttsbet/Footer.tsx', 'utf8')
 const hero = readFileSync('src/components/bttsbet/Hero.tsx', 'utf8')
 const matchCenter = readFileSync('src/components/bttsbet/MatchCenter.tsx', 'utf8')
-const cardV2 = readFileSync('src/components/bttsbet/PredictionCardV2.tsx', 'utf8')
+const card = readFileSync('src/components/bttsbet/ConceptCMatchCard.tsx', 'utf8')
+const compactCard = readFileSync('src/components/design/ConceptC/PredictionCardCompact.tsx', 'utf8')
 const redesignCss = readFileSync('src/app/refonte-2026.css', 'utf8')
 
 describe('homepage SEO structure and market styling', () => {
@@ -46,9 +47,10 @@ describe('homepage SEO structure and market styling', () => {
     expect(hero).not.toContain('hp-hero__trust')
     expect(hero).not.toContain('hp-signal-ticker')
     expect(hero).not.toContain('signalPicks')
-    // La carte V2 garde la sélection sémantique par marché, jamais par position.
-    expect(cardV2).toContain('data-market={heroPick?.market ?? undefined}')
-    expect(cardV2).toContain('data-market={otherPick.market}')
+    // Concept C conserve les identifiants de marché sur chaque rangée, jamais par position.
+    expect(card).toContain("id: 'BTTS'")
+    expect(card).toContain("id: 'O2.5'")
+    expect(compactCard).toContain('data-market={market.id}')
     expect(redesignCss).toContain('.bp-feature__pick.is-btts strong')
     expect(redesignCss).toContain('.bp-feature__pick.is-over strong')
     expect(redesignCss).toContain('.btp-market.btp-market--btts .btp-market__name')

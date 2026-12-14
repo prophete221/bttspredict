@@ -27,7 +27,7 @@
  * l'interactif (partage, logos réels, teaser VIP) arrive en ReactNode slots.
  */
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
@@ -135,12 +135,14 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
   },
 }
 
-function marketVisualName(market: 'BTTS' | 'O2.5', lang: Locale): string {
+function marketVisualName(market: 'BTTS' | 'O2.5', lang: Locale, overrides?: Partial<Record<'BTTS' | 'O2.5', string>>): string {
+  if (overrides?.[market]) return overrides[market]!
   if (market === MARKET_BTTS) return `🎯 ${MARKET_BTTS}`
   return lang === 'ar' ? '🎯 أكثر من 2.5' : '🎯 Over 2.5'
 }
 
-function marketAriaName(market: 'BTTS' | 'O2.5', lang: Locale): string {
+function marketAriaName(market: 'BTTS' | 'O2.5', lang: Locale, overrides?: Partial<Record<'BTTS' | 'O2.5', string>>): string {
+  if (overrides?.[market]) return overrides[market]!
   if (market === MARKET_BTTS) {
     return lang === 'en'
       ? 'BTTS — Both teams to score'
@@ -171,6 +173,7 @@ function buildExtraMarketRows(
   home: string,
   away: string,
   lang: Locale,
+  includeIcons = true,
 ): ConceptCExtraMarketRow[] {
   const rows: ConceptCExtraMarketRow[] = []
   if (!xm) return rows
@@ -200,7 +203,7 @@ function buildExtraMarketRows(
         const team = side === 'home' ? home : side === 'away' ? away : secondaryLabels.total
         rows.push({
           id: `${market}-${side}`,
-          label: `${icon} ${secondaryLabels[market]} · ${team}`,
+          label: `${includeIcons ? `${icon} ` : ''}${secondaryLabels[market]} · ${team}`,
           selection: `${pick.selection} ${pick.line ?? ''}`.trim(),
           prob: pct(pick.probability),
         })
@@ -212,7 +215,7 @@ function buildExtraMarketRows(
   if (exact?.score && validProbability(exact.probability)) {
     rows.push({
       id: 'exact-score',
-      label: lang === 'en' ? '🎯 Exact score' : lang === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact',
+      label: includeIcons ? (lang === 'en' ? '🎯 Exact score' : lang === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact') : (lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact'),
       selection: exact.score,
       prob: pct(exact.probability),
     })
@@ -222,7 +225,7 @@ function buildExtraMarketRows(
   if (scorer) {
     rows.push({
       id: 'scorer',
-      label: lang === 'en' ? '🥅 Possible scorer' : lang === 'ar' ? '🥅 الهداف المحتمل' : '🥅 Buteur possible',
+      label: includeIcons ? (lang === 'en' ? '🥅 Possible scorer' : lang === 'ar' ? '🥅 الهداف المحتمل' : '🥅 Buteur possible') : (lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible'),
       selection: scorer.name,
       prob: pct(scorer.probability),
     })
@@ -296,13 +299,40 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
-export default function ConceptCMatchCard({ match, index, status, lang, now }: {
+export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket, resultBadgeOverride, dimmed, countdownLabelOverride, showMissingMarketLink = true }: {
   match: MatchData
   index: number
   status: CardStatus
   lang: Locale
-  now: number
+  now?: number
+  additionalAnalysis?: ReactNode
+  statusLabel?: string
+  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string; 'data-kickoff'?: string }
+  onAnalysisOpen?: () => void
+  labelsOverride?: Partial<ConceptCLabels>
+  marketNamesOverride?: Partial<Record<'BTTS' | 'O2.5', string>>
+  marketAriaNamesOverride?: Partial<Record<'BTTS' | 'O2.5', string>>
+  includeExtraMarketIcons?: boolean
+  oddsHeadingOverride?: string
+  primaryMarket?: 'BTTS' | 'O2.5'
+  resultBadgeOverride?: { status: 'won' | 'lost' | 'verifying'; label: string; score?: string }
+  dimmed?: boolean
+  countdownLabelOverride?: string | null
+  showMissingMarketLink?: boolean
 }) {
+  // Use a deterministic first render on both server and browser. The live clock
+  // starts after hydration, avoiding a server/client timestamp mismatch.
+  const [clientNow, setClientNow] = useState(0)
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setClientNow(Date.now()))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+  const effectiveNow = typeof now === 'number' && Number.isFinite(now) && now > 0 && Number.isFinite(new Date(now).getTime()) ? now : clientNow
+  const cardLabels: Partial<ConceptCLabels> = {
+    ...CC3_LABELS[lang],
+    ...labelsOverride,
+    ...(statusLabel ? { done: statusLabel } : {}),
+  }
   const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
   const vKeyFact = localized(match.aiKeyFact, match.aiKeyFactEn)
   const vAnalysis = localized(match.aiAnalysis, match.aiAnalysisEn)
@@ -321,14 +351,14 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
      classement temporel existant du dashboard reste inchangé. */
   const fine: CardStatus = useMemo(() => {
     if (verifiedResult || status === 'finished') return 'finished'
-    const s = getDakarMatchStatus(match.date, match.time, new Date(now))
+    const s = getDakarMatchStatus(match.date, match.time, new Date(effectiveNow))
     if (s === 'live') return 'live'
     if (s === 'finished') return 'finished'
     return 'scheduled'
-  }, [status, match.date, match.time, now, verifiedResult])
-  const otherMissingMarket: MissingMarket | undefined = bttsPick
+  }, [status, match.date, match.time, effectiveNow, verifiedResult])
+  const otherMissingMarket: MissingMarket | undefined = showMissingMarketLink ? (bttsPick
     ? (!over25Pick ? 'Over 2.5' : undefined)
-    : (!bttsPick && over25Pick ? 'BTTS' : undefined)
+    : (!bttsPick && over25Pick ? 'BTTS' : undefined)) : undefined
 
   const matchPath = localizedPath(`/match/${generateMatchSlug(match.home, match.away, match.date)}`, lang)
 
@@ -345,8 +375,8 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
     observedCount != null ? `${observedCount} ${lang === 'en' ? 'recent matches' : lang === 'ar' ? 'مباريات حديثة' : 'matchs récents'}` : null,
   ].filter(Boolean).join(' · ') || undefined
 
-  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, now) : null
-  const countdownLabel = fine === 'live'
+  const countdown = effectiveNow > 0 && fine === 'scheduled' ? countdownValue(match.date, match.time, effectiveNow) : null
+  const generatedCountdownLabel = fine === 'live'
     ? (lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية')
     : countdown
       ? (lang === 'fr'
@@ -355,6 +385,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
             ? `Starts in ${formatCountdown(countdown, lang)}`
             : `يبدأ بعد ${formatCountdown(countdown, lang)}`)
       : undefined
+  const countdownLabel = countdownLabelOverride !== undefined ? countdownLabelOverride ?? undefined : generatedCountdownLabel
 
   /* Panneau d'analyse repliable — mêmes contenus que PredictionCardV2,
      dans le même ordre (fait clé, forme, analyse, partage). */
@@ -362,11 +393,12 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
   if (vAnalysis) analysisBits.push(vAnalysis)
   if (vOddsInsight) analysisBits.push(vOddsInsight)
   if (vAbsences) analysisBits.push(vAbsences)
-  const hasDetails = !!(vKeyFact || vFormSummary || analysisBits.length > 0)
+  const hasDetails = !!(vKeyFact || vFormSummary || analysisBits.length > 0 || additionalAnalysis)
 
   const analysisPanel = hasDetails
     ? {
-        summary: CC3_LABELS[lang].analyse ?? '🧠 Analyse et données',
+        summary: cardLabels.analyse ?? '🧠 Analyse et données',
+        onToggle: (open: boolean) => { if (open) onAnalysisOpen?.() },
         content: (
           <>
             {vKeyFact && <p><strong>{vKeyFact}</strong></p>}
@@ -374,6 +406,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
             {analysisBits.length > 0 && (
               <p>{analysisBits.reduce<string[]>((acc, bit, i) => (i === 0 ? [bit] : [...acc, ' ', bit]), [])}</p>
             )}
+            {additionalAnalysis}
             <div className="pcv2__details-actions">
               <ShareAnalysisButton
                 home={match.home}
@@ -392,52 +425,74 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
       }
     : undefined
 
+  const fallbackResultScore = resultBadgeOverride?.score ? parseFinalScore(resultBadgeOverride.score) : null
+  const fallbackResults: NonNullable<ConceptCPrediction['results']> | undefined = resultBadgeOverride
+    ? [{
+        name: '',
+        ok: resultBadgeOverride.status === 'won',
+        status: resultBadgeOverride.status,
+        note: resultBadgeOverride.label,
+      }]
+    : undefined
+  const displayResult = verifiedResult ?? (resultBadgeOverride ? {
+    homeScore: fallbackResultScore?.home,
+    awayScore: fallbackResultScore?.away,
+    results: fallbackResults,
+  } : null)
+
+  const marketRows: ConceptCPrediction['markets'] = [
+    ...(bttsPick ? [{
+      id: 'BTTS',
+      name: marketVisualName('BTTS', lang, marketNamesOverride),
+      ariaName: marketAriaName('BTTS', lang, marketAriaNamesOverride),
+      pick: bttsPick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
+      prob: Math.max(0, Math.min(100, bttsPick.proba * 100)),
+      probOther: Math.max(0, Math.min(100, (1 - bttsPick.proba) * 100)),
+      otherLabel: bttsPick.prediction === 'Oui'
+        ? (cardLabels.no ?? 'Non')
+        : (cardLabels.yes ?? 'Oui'),
+    }] : []),
+    ...(over25Pick ? [{
+      id: 'O2.5',
+      name: marketVisualName('O2.5', lang, marketNamesOverride),
+      ariaName: marketAriaName('O2.5', lang, marketAriaNamesOverride),
+      pick: over25Pick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
+      prob: Math.max(0, Math.min(100, over25Pick.proba * 100)),
+      probOther: Math.max(0, Math.min(100, (1 - over25Pick.proba) * 100)),
+      otherLabel: over25Pick.prediction === 'Oui'
+        ? (cardLabels.no ?? 'Non')
+        : (cardLabels.yes ?? 'Oui'),
+    }] : []),
+  ]
+  const primaryMarketId = primaryMarket ?? (bttsPick ? 'BTTS' : over25Pick ? 'O2.5' : undefined)
+  const orderedMarketRows = primaryMarketId === 'O2.5'
+    ? [...marketRows].sort((a, b) => Number(b.id === 'O2.5') - Number(a.id === 'O2.5'))
+    : marketRows
+  const markedMarketRows = orderedMarketRows.map(row => ({ ...row, primary: row.id === primaryMarketId }))
+
   /* Données de la carte — exclusivement des champs de production réels. */
   const cc3Data: ConceptCPrediction = {
     id: match.key,
     league: match.league,
     kickoff: match.time || '--:--',
-    dayLabel: dayLabelFor(match.date, lang, now) ?? undefined,
+    dayLabel: effectiveNow > 0 ? (dayLabelFor(match.date, lang, effectiveNow) ?? undefined) : undefined,
     status: fine === 'live' ? 'live' : fine === 'finished' ? 'finished' : 'upcoming',
     home: match.home,
     away: match.away,
-    markets: [
-      ...(bttsPick ? [{
-        id: 'btts',
-        name: marketVisualName('BTTS', lang),
-        ariaName: marketAriaName('BTTS', lang),
-        pick: bttsPick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
-        prob: Math.max(0, Math.min(100, bttsPick.proba * 100)),
-        probOther: Math.max(0, Math.min(100, (1 - bttsPick.proba) * 100)),
-        otherLabel: bttsPick.prediction === 'Oui'
-          ? (CC3_LABELS[lang].no ?? 'Non')
-          : (CC3_LABELS[lang].yes ?? 'Oui'),
-      }] : []),
-      ...(over25Pick ? [{
-        id: 'over',
-        name: marketVisualName('O2.5', lang),
-        ariaName: marketAriaName('O2.5', lang),
-        pick: over25Pick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
-        prob: Math.max(0, Math.min(100, over25Pick.proba * 100)),
-        probOther: Math.max(0, Math.min(100, (1 - over25Pick.proba) * 100)),
-        otherLabel: over25Pick.prediction === 'Oui'
-          ? (CC3_LABELS[lang].no ?? 'Non')
-          : (CC3_LABELS[lang].yes ?? 'Oui'),
-      }] : []),
-    ],
-    oddsLabel: oddsTiles.length > 0 && oddsProvider ? `💰 ${oddsProvider}` : undefined,
+    markets: markedMarketRows,
+    oddsLabel: oddsTiles.length > 0 ? (oddsHeadingOverride ?? (oddsProvider ? `💰 ${oddsProvider}` : undefined)) : undefined,
     odds: oddsTiles.length > 0 ? oddsTiles : undefined,
-    homeScore: verifiedResult?.homeScore,
-    awayScore: verifiedResult?.awayScore,
-    results: verifiedResult?.results,
+    homeScore: displayResult?.homeScore,
+    awayScore: displayResult?.awayScore,
+    results: displayResult?.results,
     matchUrl: matchPath,
   }
 
   return (
-    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms` }}>
+    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms`, opacity: dimmed ? 0.85 : undefined }}>
       <PredictionCardCompact
         data={cc3Data}
-        labels={CC3_LABELS[lang]}
+        labels={cardLabels}
         homeLogoSlot={match.homeLogo ? <span className="cc3-logoslot"><TeamLogo src={match.homeLogo} name={match.home} /></span> : undefined}
         awayLogoSlot={match.awayLogo ? <span className="cc3-logoslot"><TeamLogo src={match.awayLogo} name={match.away} /></span> : undefined}
         countdownLabel={countdownLabel}
@@ -452,8 +507,9 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
           )
           : undefined}
         analysisPanel={analysisPanel}
-        extraMarkets={buildExtraMarketRows(match.aiExtendedMarkets, match.home, match.away, lang)}
+        extraMarkets={buildExtraMarketRows(match.aiExtendedMarkets, match.home, match.away, lang, includeExtraMarketIcons)}
         showIdBadge={false}
+        dataAttributes={dataAttributes}
       />
     </div>
   )

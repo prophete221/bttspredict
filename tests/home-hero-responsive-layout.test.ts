@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
 const hero = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Hero.tsx'), 'utf8')
 const matchCenter = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/MatchCenter.tsx'), 'utf8')
-const card = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/PredictionCardV2.tsx'), 'utf8')
+const card = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
 
 describe('homepage hero responsive layout', () => {
   it('keeps the primary CTA separate and both history actions in a two-column row', () => {
@@ -24,11 +24,12 @@ describe('homepage hero responsive layout', () => {
   })
 
   it('keeps BTTS and Over 2.5 markets in the real match cards rather than a duplicate hero ticker', () => {
-    expect(matchCenter).toContain('PredictionCardV2')
-    expect(card).toContain('BTTS')
-    expect(card).toContain('Over 2.5')
-    expect(card).toContain('pcv2__odds-strip')
-    expect(card).toContain('VipMarketTeaser')
+    expect(matchCenter).toContain("import ConceptCMatchCard from './ConceptCMatchCard'")
+    expect(matchCenter).toContain('<ConceptCMatchCard')
+    expect(card).toContain("const MARKET_BTTS = 'BTTS'")
+    expect(card).toContain("const MARKET_O25 = 'O2.5'")
+    expect(card).toContain('buildOddsTiles')
+    expect(card).toContain('vipTeaserSlot={<VipMarketTeaser locale={lang} />}')
   })
 
   it('keeps mobile history CTAs readable and responsive', () => {

@@ -53,6 +53,7 @@ function main() {
     }
 
     const missingTitles = []
+    const missingDescriptions = []
     let descriptions = 0
     // relPath -> { title, canonical } ; only indexable, real pages participate
     // in duplicate detection (canonical-consolidated aliases are reported,
@@ -69,6 +70,7 @@ function main() {
       else pageMeta.set(relPath, { title, canonical: extractCanonical(html) })
 
       if (description) descriptions += 1
+      else missingDescriptions.push(relPath)
     }
 
     const titleCounts = new Map()
@@ -79,6 +81,10 @@ function main() {
     console.log(`🔎 Audit metadata : ${files.length} pages HTML analysées.`)
     console.log(`   Titles présents : ${files.length - missingTitles.length}/${files.length}`)
     console.log(`   Meta descriptions présentes : ${descriptions}/${files.length}`)
+    if (missingDescriptions.length) {
+      console.warn('⚠️ Fichiers HTML sans meta description :')
+      for (const file of missingDescriptions) console.warn(`   - ${file}`)
+    }
     console.log('   Aucune limite fixe de caractères appliquée aux titles ou descriptions.')
 
     if (missingTitles.length > 0) {

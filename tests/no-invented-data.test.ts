@@ -28,27 +28,29 @@ describe('no invented data — fallbacks interdits', () => {
 
   it('FreePredictions.tsx n\'affiche que les picks Gemini et aucune sélection locale', () => {
     const source = readSource('src/components/bttsbet/FreePredictions.tsx')
-    // Les deux marchés viennent exclusivement du filtre de décisions Gemini.
+    // Les décisions Gemini restent la seule source des marchés publics.
     expect(source).toContain('const preds = getGeminiPicks(p)')
     expect(source).not.toMatch(/computeBtts|computeOver25|local_decision|apply_local_fallback/i)
-    expect(source).toMatch(/bttsPred \? \(bttsPred\.prediction/)
-    expect(source).toMatch(/over25Pred \? \(over25Pred\.prediction/)
-    expect(source).toContain('<MissingMarketVipLink locale={lang} market="BTTS" />')
-    expect(source).toContain('<MissingMarketVipLink locale={lang} market="Over 2.5" />')
-    // Compteurs bruts descriptifs : aucun seuil ne classe ni ne filtre le pick.
-    expect(source).toContain('observedMatchCountLabel')
+    expect(source).toContain('if (preds.length === 0) continue')
     expect(source).toContain('matchCountHome: typeof p.matchCountHome')
     expect(source).toContain('matchCountAway: typeof p.matchCountAway')
     expect(source).not.toContain('humanMatchDataAvailabilityLabel')
     expect(source).not.toContain('matchDataAvailability')
     expect(source).not.toMatch(/predictionQuality\s*\(|homeLambda|awayLambda|xgHome|xgAway|reliabilityScore/)
-    expect(source).toContain('if (preds.length === 0) continue')
-    expect(source).toContain('analysisHeading')
+    expect(source).toContain('const aiPicks = match.predictions as GeminiPrediction[]')
+    expect(source).toContain('aiPicks,')
+    expect(source).toContain('additionalAnalysis')
+    // Le composant partagé conserve les marchés absents, les cotes, le teaser VIP et la fiche match.
+    const conceptC = readSource('src/components/bttsbet/ConceptCMatchCard.tsx')
+    expect(conceptC).toContain('<MissingMarketVipLink locale={lang} market={otherMissingMarket} />')
+    expect(conceptC).toContain('<VipMarketTeaser locale={lang} />')
+    expect(conceptC).toContain('generateMatchSlug')
+    expect(conceptC).toContain('buildOddsTiles')
     // Anciens libellés robotiques absents
     expect(source).not.toContain('Pronostic IA')
     expect(source).not.toContain('BTTSPredict AI')
     // URL interne, tracking et CTA affiliés conservés
-    expect(source).toContain('generateMatchSlug')
+    expect(source).toContain('trackAffiliateAction')
     expect(source).toContain("import BookmakerCardLinks from './BookmakerCardLinks'")
     expect(source).toContain('placement="free-predictions-partner-rail"')
     expect(source).not.toContain('placement="free-prediction-card"')

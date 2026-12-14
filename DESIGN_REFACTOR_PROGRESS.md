@@ -1,3 +1,17 @@
+# MISE À JOUR COURANTE — 14 DÉCEMBRE 2026 — PR #214
+
+- Dépôt : `prophete221/bttspredict`. Branche dédiée : `design/concept-c-universal-implementation-2026-12-14`.
+- HEAD vérifié : `8311e2df46a679d8bcdd4b81caaa0abd0b7c7943`. PR #214 ouverte, non fusionnée. `main` reste sur `8ad9ab51599f64f4fa073386f90342f99d36c9a9`.
+- CI build/checks : run `49251574620`, succès. Tests applicatifs, gardes narrative, ESLint, TypeScript et export statique réussis. Les étapes de déploiement, VIP privé et routage sont ignorées dans ce run PR.
+- Audit visuel : run `49251574603`, succès. 178 routes × 6 viewports = 1 068 captures, 108 planches de contact, 0 échec de capture. Manifeste inspecté : `/politique-confidentialite` ne déborde pas à 320 ou 360 px (ni aux quatre autres viewports). La vérification de clic depuis l'accueil confirme `/vip#historique-vip`, cible présente et visible.
+- Les captures compactes des pages protégées et les planches de contact ont été téléchargées et inspectées. Les mesures de débordement du manifeste sont toutes négatives pour les routes contrôlées. Cela ne remplace pas une revue qualitative détaillée de chaque capture pleine résolution.
+- Contrôle SEO : le log de build indique 179 pages HTML et 176 meta descriptions présentes. Le script `scripts/verify-seo.mjs` ne liste pas les chemins sans description : les trois routes restent à identifier. Ne pas modifier les pages SEO protégées.
+- Affichage des pronostics : le gate CSS `.mc3d` a été retiré de MatchCenter et les cartes sont conçues pour apparaître immédiatement. Les captures montrent 13 cartes sur `/btts/predictions/today` et 29 sur l'accueil, mais le manifeste ne mesure pas le délai entre navigation et premier rendu de pronostic. Mesure runtime dédiée encore requise.
+- Aucun merge, aucun déploiement, aucune modification de production. Ne pas déclarer la mission terminée avant identification des trois routes sans description et mesure du délai d'apparition.
+- Prochaine étape : ajouter une mesure Playwright du premier pronostic visible sur mobile 390 px et desktop 1440 px; identifier les trois HTML sans description à partir de l'export exact; puis relancer les contrôles sur tout nouveau SHA.
+
+---
+
 # Progression de la refonte professionnelle globale — BTTSPredict
 
 > **ÉTAT COURANT — 12 DÉCEMBRE 2026 — CORRECTION RTL ET VALIDATION ÉLARGIE**
@@ -2310,3 +2324,61 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Correction appliquée sur la même branche dédiée : ajout des seuls préfixes `vip` et `en/vip` à cette seconde allowlist. La fonction d'appariement exige un nom exact `.html` / `.txt` ou un chemin sous le préfixe suivi de `/`, ce qui maintient `vip-admin/` et `en/vip-evil.html` hors de l'exception.
 - Commit de correction : `29a5d5e8d822270e83ed146c6d458322fbc84257`. Les tests existants couvrent les shells HTML/RSC FR/EN, les JSON et archives exclus, ainsi que les chemins voisins rejetés.
 - État de validation au moment de cette mise à jour : commit publié sur la branche de PR #211; aucun résultat CI associé au nouveau SHA n'est encore retourné par l'API consultée. La correction n'est donc pas déclarée verte. Pas de fusion ni de transfert FTP avant les checks complets.
+
+
+## 84. Concept C — correction du rendu initial et affichage immédiat des pronostics — 14 décembre 2026
+
+- Branche active de cette tranche : `design/concept-c-universal-implementation-2026-12-14`, PR #214, dépôt principal uniquement. Dernier SHA poussé : `b942217a1db728eadfe221b8ad89846ed766c7b3`.
+- Le run précédent `49237050649` et son audit visuel `49237050671` ont échoué pendant les tests applicatifs, avant lint, TypeScript, build et captures complètes. Le job `deploy` ainsi que les jobs VIP et routage étaient `skipped`.
+- Cause directe du blocage révélée par les logs : `dayLabelFor()` utilisait par erreur `effectiveNow`, variable locale au composant et inaccessible dans le helper. Correction appliquée : le helper utilise son paramètre `now`. Une assertion dédiée verrouille cette portée.
+- Défaut d'affichage différé observé sur la page d'accueil : `MatchCenter` ajoutait la classe `.mc3d`, qui activait une règle CSS mettant les cartes à `opacity: 0` jusqu'à leur révélation par `IntersectionObserver`. Cela pouvait laisser les pronostics invisibles après le chargement de la page, en attendant l'intersection et l'animation.
+- Correction ciblée : suppression de l'activation du gate `.mc3d` sur MatchCenter. Les cartes restent visibles dès leur rendu, sans attente de révélation au scroll. Le chargement des données et les sources de pronostics ne sont pas modifiés. Un test interdit le retour de cette activation différée.
+- Commits successifs : `a683e616597995cf003d9e46f8f11d3e921e8aca` (helper), `52c82f042377700d277247d09c4ee3195b276b25` (test helper), `3ac4ecd64863bc952014785f3acc78a68e3e8ab5` (affichage immédiat), `b942217a1db728eadfe221b8ad89846ed766c7b3` (test affichage immédiat).
+- À faire avant toute validation : attendre le nouveau workflow déclenché par le dernier push, vérifier que son SHA correspond exactement au HEAD, puis obtenir tests, lint, TypeScript, build et audit visuel complets. Contrôler également les six viewports et les pages SEO protégées par comparaison avec `main`.
+- Ne pas fusionner ni déployer tant qu'un contrôle requis échoue ou qu'un workflow manque. Aucun changement de données, de flux de pronostics, de contenu SEO protégé, de VIP ou d'historique n'a été autorisé dans cette tranche.
+
+
+## 85. Échec Vitest — timestamp non fini dans l'horloge Concept C — 14 décembre 2026
+
+- Runs `49237924946` (checks) et `49237924721` (audit visuel) en échec sur le SHA `ff81677b28dfca51af12c76c79f167454dff7557`. Le job de tests a signalé 11 tests échoués, 1 086 réussis, 3 fichiers en échec et 10 erreurs non interceptées.
+- Cause racine : `effectiveNow` acceptait tout nombre via `typeof now === 'number'`, y compris `NaN`/Infinity. La date invalide transmise à `getDakarDayDiff` déclenchait `RangeError: Invalid time value` dans `Intl.DateTimeFormat.formatToParts`. Les échecs en Compétitions et Match Center étaient des conséquences de ce crash.
+- Correctif ciblé sur `ConceptCMatchCard.tsx` : ne retenir la prop `now` que si elle est numérique, finie et strictement positive ; sinon utiliser l'horloge client initialisée après hydratation.
+- Test de garde ajouté dans `concept-c-universal-adapters.test.ts` pour empêcher l'acceptation d'un timestamp non fini.
+- Commits : `4bb23fa88dd748732840a206e67ab832d8ff97de` (correctif) et `cb346d8bdb3091139945a57ec7bdd0a3b5aee16d` (test).
+- Validation à refaire sur le HEAD suivant : tests complets, lint, TypeScript, build, puis audit Playwright. Aucune production, fusion ou modification des pages SEO protégées n'est autorisée tant que tout n'est pas vert.
+
+
+## 86. Correction du timestamp transmis au libellé de date Concept C — 14 décembre 2026
+
+- Le contrôle des runs `49239313352` et `49239313372` sur le SHA `0e8287d3f8d7862416d46c9e08c67238089d4403` a confirmé un défaut résiduel dans `ConceptCMatchCard.tsx` : le statut du match utilisait `effectiveNow`, mais le champ `dayLabel` appelait encore `dayLabelFor(..., now)` avec la prop optionnelle non initialisée. `new Date(undefined)` produisait une date invalide, déclenchant `RangeError: Invalid time value` dans `getDakarDayDiff` et faisant échouer les rendus Compétitions / Match Center.
+- Correctif appliqué : le libellé de jour utilise désormais `effectiveNow` uniquement après initialisation de l'horloge ; avant cela, le libellé reste simplement absent. Le statut et les cartes ne reçoivent aucune date artificielle.
+- Test de non-régression ajouté pour vérifier l'usage d'`effectiveNow` et interdire le retour de l'appel avec la prop `now` brute.
+- Commits : `04f33beb9ff3cf771f74b4ae75677672c1b87260` (correctif), `8565b8c70ce7cb9b285ca3b8a000df3353b6563f` (test).
+- Les deux runs précédents ont échoué avant lint, TypeScript, build et captures Playwright ; les jobs deploy, routage et VIP étaient `skipped`. Le nouveau HEAD doit maintenant repasser l'intégralité des contrôles. Aucun merge ni déploiement.
+
+
+## 87. Garde complète sur les horodatages JavaScript — 14 décembre 2026
+
+- Analyse des logs du run 49239313352 : le job Vitest échouait dans `getDateParts` / `getDakarDateString` / `getDakarDayDiff`, appelé depuis `dayLabelFor` dans `ConceptCMatchCard`. Les échecs des rendus Compétitions et Match Center étaient des conséquences du crash de carte ; les assertions DOM suivantes échouaient parce que le composant ne rendait plus.
+- Le contrôle précédent acceptait `NaN`/Infinity, puis avait été renforcé avec `Number.isFinite(now)`. Cette condition restait insuffisante : un timestamp peut être un nombre fini positif mais hors de la plage représentable par un objet `Date` JavaScript. `new Date(now)` est alors invalide et `Intl.DateTimeFormat.formatToParts` lève `RangeError: Invalid time value`.
+- Correctif sur la branche dédiée : le timestamp fourni n'est accepté que s'il est numérique, fini, positif **et** que `new Date(now).getTime()` est lui-même fini. Sinon, la carte retombe sur son horloge client initialisée après hydratation.
+- Test de contrat renforcé pour exiger cette validation de la plage réelle des dates. Commits : `45325d3b3a6d3b628af32962f830ff66cd6705c1` (code), `54d01cc2985c8ede234991a8147d8b03ffb82c8a` (test).
+- Le nouveau HEAD de la PR #214 est `54d01cc2985c8ede234991a8147d8b03ffb82c8a`. Les workflows doivent être contrôlés sur ce SHA exact ; les résultats des anciens SHA ne valident pas cette correction.
+- Aucun changement des données de pronostics, sources, archives, historique VIP, paiements, textes ou métadonnées SEO. Aucun merge ni déploiement.
+
+
+## 88. Correctif lint — initialisation différée des horloges React — 14 décembre 2026
+
+- Le run 49241981097 a confirmé 1 097 tests Vitest réussis et les tests Python réussis, puis a échoué uniquement à `npm run lint` avant TypeScript/build. ESLint signalait `react-hooks/set-state-in-effect` dans `ConceptCMatchCard.tsx` (initialisation `setClientNow(Date.now())`) et `MatchCenter.tsx` (initialisation `setNowTs(Date.now())`).
+- Cause racine : mise à jour synchrone de l'état dans le corps de l'effet, interdite par la règle React Hooks activée dans le dépôt. Il ne s'agissait ni d'un échec de tests ni d'un nouveau problème de dates.
+- Correctif : les deux horloges sont maintenant initialisées dans un callback `window.requestAnimationFrame`, exécuté après le rendu/hydratation ; le frame est annulé au démontage. Le rafraîchissement Match Center toutes les 30 secondes est conservé. Cela garde un premier rendu déterministe côté serveur/client et évite de masquer les cartes pendant l'initialisation.
+- Tests de contrat ajustés pour exiger le callback différé et le maintien de l'intervalle 30 secondes.
+- Commits : `ecf90f57477420f23423b5bc5a1cfe3ce352d39a` (ConceptCMatchCard), `b2d57ee5dd1ff737fefd6b3e90abbea5260b2dfb` (MatchCenter), `2acd10634c12142a5e60b72473801bf0b0c4d192` (tests).
+- Le nouveau pipeline doit être contrôlé sur le HEAD exact de la PR #214. Aucun merge, déploiement, changement de flux de données ou de page SEO protégée.
+## 89. Preuve visuelle téléchargeable pour revue pleine résolution — 14 décembre 2026
+
+- Le run visuel 49243343226 a terminé les 178 routes × 6 viewports (1 068 captures), 108 planches de contact, 6 captures de consentement et 0 échec bloquant. Le manifeste est associé au SHA 9983227674834da12d2696d8c6da3cdc91dceafa.
+- L'artefact complet pèse environ 563 Mo et son téléchargement via le connecteur GitHub a échoué à deux reprises. Les captures sont bien produites et téléversées par Actions, mais la revue visuelle humaine pleine résolution des cinq pages protégées n'est donc pas encore attestée.
+- Ajout CI uniquement : produire un second artefact compact contenant le manifeste, les planches de contact et les 30 captures pleine résolution des cinq pages protégées (/ , /en, /en/btts-and-over-2-5-predictions-today, /en/over-2-5/predictions/today, /en/ai-correct-score-predictions) sur les six viewports. Ce paquet permet la revue sans récupérer les 563 Mo de captures complètes.
+- Les pages source page.tsx des cinq routes protégées ont été comparées entre main et la branche : empreintes SHA identiques pour les dix fichiers FR/EN concernés. Aucun titre, H1, texte, metadata ou signal SEO de ces pages n'a été changé dans ces fichiers.
+- Le pipeline CI doit être relancé sur le nouveau HEAD, puis le nouvel artefact compact doit être téléchargé et inspecté avant de décider de la fusion et du déploiement. Aucun merge, aucune mise en production à ce stade.

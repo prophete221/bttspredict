@@ -129,7 +129,7 @@ export default function PolitiqueConfidentialitePage() {
               className="text-4xl sm:text-5xl text-papier mb-4"
               style={{ fontFamily: "var(--font-bebas-neue), 'Bebas Neue', sans-serif", letterSpacing: '0.04em' }}
             >
-              POLITIQUE DE <span className="text-emerald neon-glow">CONFIDENTIALITÉ</span>
+              POLITIQUE DE <span className="text-emerald neon-glow break-words">CONFIDENTIALITÉ</span>
             </h1>
             <p className="text-cendre text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
               Comment BTTSPredict collecte, utilise et protège vos données personnelles.

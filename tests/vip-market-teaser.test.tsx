@@ -43,8 +43,8 @@ describe('CTA VIP pour un marché sans décision Gemini', () => {
     // place d'un marché absent).
     const cardSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
 
-    expect(freePredictionsSource).toContain('<MissingMarketVipLink locale={lang} market="BTTS" />')
-    expect(freePredictionsSource).toContain('<MissingMarketVipLink locale={lang} market="Over 2.5" />')
+    expect(freePredictionsSource).toContain('<ConceptCMatchCard')
+    expect(cardSource).toContain("import MissingMarketVipLink, { type MissingMarket } from './MissingMarketVipLink'")
     // Carte Concept C : le fallback VIP est transmis au marché principal
     // absent (même contrat d'honnêteté — jamais de donnée inventée à la place).
     expect(cardSource).toMatch(/!over25Pick \? 'Over 2\.5' : undefined\)/)
@@ -80,13 +80,12 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
 
   it('conserve la rangée du teaser dans la grille Over 2.5', () => {
     const freePredictionsSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/FreePredictions.tsx'), 'utf8')
-    const globalCss = readFileSync(resolve(__dirname, '..', 'src/app/globals.css'), 'utf8')
+    const conceptC = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
+    const conceptCStyles = readFileSync(resolve(__dirname, '..', 'src/components/design/ConceptC/concept-c.css'), 'utf8')
 
-    expect(freePredictionsSource).toContain('prediction-match-card__footer')
-    expect(freePredictionsSource).toContain('VipMarketTeaser')
-    expect(globalCss).toContain('.page-design--over25 .prediction-match-card__body > .prediction-match-card__vip-teaser')
-    expect(globalCss).toContain('"vip vip"')
-    expect(globalCss).toContain('"vip"')
+    expect(freePredictionsSource).toContain('<ConceptCMatchCard')
+    expect(conceptC).toContain('vipTeaserSlot={<VipMarketTeaser locale={lang} />}')
+    expect(conceptCStyles).toContain('.cc3-card')
   })
 
   it('préserve le teaser historique dans les variantes de cartes gratuites', () => {
@@ -94,11 +93,11 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
     // VIP sur chaque carte de pronostic (même comportement que showVipTeaser).
     const cardSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/ConceptCMatchCard.tsx'), 'utf8')
     expect(cardSource).toContain('<VipMarketTeaser locale={lang} />')
-    for (const file of ['src/components/bttsbet/FreePredictions.tsx', 'src/components/bttsbet/FreePredictionsWidget.tsx']) {
-      const source = readFileSync(resolve(__dirname, '..', file), 'utf8')
-      expect(source, file).toContain("import VipMarketTeaser from './VipMarketTeaser'")
-      expect(source, file).toContain('<VipMarketTeaser locale={')
-    }
+    const freePredictions = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/FreePredictions.tsx'), 'utf8')
+    expect(freePredictions).toContain('<ConceptCMatchCard')
+    const widget = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/FreePredictionsWidget.tsx'), 'utf8')
+    expect(widget).toContain("import VipMarketTeaser from './VipMarketTeaser'")
+    expect(widget).toContain('<VipMarketTeaser locale={')
 
     const teaserSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/VipMarketTeaser.tsx'), 'utf8')
     expect(teaserSource).not.toContain('predictions.json')
@@ -151,7 +150,8 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
     }
 
     const freePredictionsSource = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/FreePredictions.tsx'), 'utf8')
-    expect(freePredictionsSource).toContain('{observedMatchCountLabel(match.matchCountHome, match.matchCountAway, lang)}')
+    expect(freePredictionsSource).toContain('matchCountHome: match.matchCountHome')
+    expect(freePredictionsSource).toContain('matchCountAway: match.matchCountAway')
     expect(freePredictionsSource).not.toContain('humanMatchDataAvailabilityLabel')
   })
 

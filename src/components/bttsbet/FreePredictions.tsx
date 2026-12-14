@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useAnimations'
 import { resolveTeamLogo } from '@/lib/teamLogos'
 import BookmakerCardLinks from './BookmakerCardLinks'
+import ConceptCMatchCard from './ConceptCMatchCard'
+import type { BttsTodayMatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
@@ -354,7 +356,7 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
     </section>
   )
 }
-function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
+function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false, legacyCard = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean; legacyCard?: boolean }) {
   const [expanded, setExpanded] = useState(initialExpanded)
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -389,6 +391,121 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
   const bttsPred = rawBtts ?? null
   const over25Pred = rawOver25 ?? null
   const hasGeminiPick = Boolean(bttsPred || over25Pred)
+
+  // Les pages non protégées utilisent le shell universel Concept C.
+  // Les pages SEO protégées gardent le renderer historique et leurs libellés exacts.
+  if (!editorial && !legacyCard) {
+    const key = publicFixtureKey({ match: match.match, home, away, league: match.league, date: matchDate, time: match.time }) || `${matchDate}|${match.time}|${match.league}|${home}|${away}`
+    const aiPicks = match.predictions as GeminiPrediction[]
+    const cardData: BttsTodayMatchData = {
+      key, home, away, league: match.league, date: matchDate, time: match.time || '--:--',
+      homeLogo, awayLogo, aiPicks,
+      aiKeyFact: match.aiKeyFact, aiAnalysis: match.aiAnalysis, aiFormSummary: match.aiFormSummary,
+      aiAbsences: match.aiAbsences, aiOddsInsight: match.aiOddsInsight,
+      aiKeyFactEn: match.aiKeyFactEn, aiAnalysisEn: match.aiAnalysisEn, aiFormSummaryEn: match.aiFormSummaryEn,
+      aiAbsencesEn: match.aiAbsencesEn, aiOddsInsightEn: match.aiOddsInsightEn,
+      odds: match.odds, matchCountHome: match.matchCountHome, matchCountAway: match.matchCountAway,
+      aiExtendedMarkets: match.aiExtendedMarkets as BttsTodayExtendedMarkets | undefined,
+    }
+    const reasonRows = (lang === 'en' ? match.aiReasonsEn : match.aiReasons) || []
+    const marketNotes: Array<{ key: string; label: string; note: string; pending?: boolean }> = []
+    const addMarketNote = (noteKey: string, label: string, pick?: ExtraMarketPick) => {
+      if (!pick) return
+      const parts = [
+        pick.reason,
+        typeof pick.sample_size === 'number' ? `${pick.sample_size} ${lang === 'en' ? 'observations' : lang === 'ar' ? 'ملاحظة' : 'observations'}` : undefined,
+        pick.confidence,
+      ].filter((part): part is string => Boolean(part))
+      if (parts.length) marketNotes.push({ key: noteKey, label, note: parts.join(' · ') })
+    }
+    for (const [side, team] of [['home', home], ['away', away]] as const) {
+      const picks = match.aiExtendedMarkets?.team_goals?.[side]
+      if (picks) for (const [marketKey, pick] of Object.entries(picks)) {
+        addMarketNote(`goals-${side}-${marketKey}`, `${team} · ${pick.selection} ${pick.line ?? marketKey}`, pick)
+      }
+    }
+    for (const market of ['corners', 'cards'] as const) {
+      for (const side of ['home', 'away', 'total'] as const) {
+        const pick = match.aiExtendedMarkets?.[market]?.[side]
+        const owner = side === 'home' ? home : side === 'away' ? away : (lang === 'en' ? 'Match total' : lang === 'ar' ? 'إجمالي المباراة' : 'Total du match')
+        if (pick) addMarketNote(`${market}-${side}`, `${market} · ${owner} · ${pick.selection} ${pick.line ?? ''}`, pick)
+      }
+    }
+    if (match.aiExtendedMarkets?.exact_score?.reason) {
+      marketNotes.push({ key: 'exact-score', label: match.aiExtendedMarkets.exact_score.score, note: match.aiExtendedMarkets.exact_score.reason })
+    }
+    for (const player of match.aiExtendedMarkets?.possible_scorers || []) {
+      const details = [
+        typeof player.goals_recent === 'number' ? `${player.goals_recent} ${lang === 'en' ? 'recent goals' : lang === 'ar' ? 'أهداف حديثة' : 'buts récents'}` : undefined,
+        player.lineup_confirmed === false ? (lang === 'en' ? 'Starting status not confirmed' : lang === 'ar' ? 'لم يتم تأكيد التشكيلة الأساسية' : 'Titularisation non confirmée') : undefined,
+        player.reason, player.confidence,
+      ].filter((part): part is string => Boolean(part))
+      if (details.length) marketNotes.push({ key: `scorer-${player.team}-${player.name}`, label: player.name, note: details.join(' · '), pending: player.lineup_confirmed === false })
+    }
+    const additionalAnalysis = (reasonRows.length > 0 || match.formHome || match.formAway || marketNotes.length > 0) ? (
+      <div className="space-y-3">
+        {reasonRows.length > 0 && (
+          <section className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-cendre">
+              {lang === 'en' ? 'Why this pick?' : lang === 'ar' ? 'لماذا هذا الاختيار؟' : 'Pourquoi cette sélection ?'}
+            </h4>
+            <ul className="space-y-2">
+              {reasonRows.map((reason, reasonIndex) => (
+                <li key={reasonIndex} className="flex gap-2 text-xs leading-relaxed text-[#C8D2DC]">
+                  <span className="text-[var(--at-lav-bright)]">•</span><span>{reason}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {marketNotes.length > 0 && (
+          <section className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-cendre">
+              {lang === 'en' ? 'Market details' : lang === 'ar' ? 'تفاصيل الأسواق' : 'Détails des marchés'}
+            </h4>
+            <ul className="space-y-2">
+              {marketNotes.map(note => (
+                <li key={note.key} className="text-xs leading-relaxed text-[#C8D2DC]">
+                  <strong className="text-papier">{note.label}</strong>
+                  <p className={`mt-0.5 ${note.pending ? 'text-[var(--at-pending)]' : 'text-[#91A2B5]'}`}>{note.note}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {(match.formHome || match.formAway) && (
+          <div className="grid grid-cols-2 gap-2">
+            {([['home', match.formHome], ['away', match.formAway]] as const).map(([side, form]) => form && (
+              <section key={side} className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-cendre">{side === 'home' ? home : away}</p>
+                <p className="mt-1 text-sm font-bold text-papier">
+                  {form.goalsFor ?? '—'} <span className="text-cendre">GF</span> · {form.goalsAgainst ?? '—'} <span className="text-cendre">GA</span>
+                </p>
+                {typeof form.bttsRate === 'number' && <p className="mt-1 text-[11px] text-cendre">BTTS {Math.round(form.bttsRate * 100)}%</p>}
+                {typeof form.over25Rate === 'number' && <p className="text-[11px] text-cendre">Over 2.5 {Math.round(form.over25Rate * 100)}%</p>}
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+    ) : undefined
+    const cardStatus = status === 'past' ? 'finished' : status === 'live' ? 'live' : 'scheduled'
+    return (
+      <ConceptCMatchCard
+        match={cardData}
+        index={index}
+        status={cardStatus}
+        lang={lang}
+        additionalAnalysis={additionalAnalysis}
+        dataAttributes={{ 'data-match': match.match, 'data-match-date': matchDate, 'data-match-league': match.league }}
+        onAnalysisOpen={() => {
+          trackAffiliateAction('platform', 'prediction_view', `card-expand:${window.location.pathname}`, {
+            match: match.match, market: 'BTTS', lang,
+          })
+        }}
+      />
+    )
+  }
 
   return (
     <motion.div
@@ -639,7 +756,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
 }
 
 // ─── Main Component ─────────────────────────────────────────────────────
-export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all', presentation = 'default' }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter; presentation?: 'default' | 'editorial' } = {}) {
+export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all', presentation = 'default', legacyCard = false }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter; presentation?: 'default' | 'editorial'; legacyCard?: boolean } = {}) {
   const [ref, isVisible] = useScrollAnimation()
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -765,7 +882,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         ) : (
           <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
             {filteredMatches.map((m, i) => (
-              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} />
+              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} />
             ))}
           </div>
         )}

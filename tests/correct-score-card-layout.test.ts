@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 const feed = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/CorrectScoreFeed.tsx'), 'utf8')
 const css = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
+const conceptC = readFileSync(resolve(process.cwd(), 'src/components/design/ConceptC/concept-c.css'), 'utf8')
+const compactCard = readFileSync(resolve(process.cwd(), 'src/components/design/ConceptC/PredictionCardCompact.tsx'), 'utf8')
 const feedRoute = readFileSync(resolve(process.cwd(), 'src/app/correct-score-feed.json/route.ts'), 'utf8')
 const feedData = readFileSync(resolve(process.cwd(), 'src/lib/correctScorePredictions.ts'), 'utf8')
 const page = readFileSync(resolve(process.cwd(), 'src/app/ai-correct-score-predictions/page.tsx'), 'utf8')
@@ -23,16 +25,30 @@ describe('exact score card data loading', () => {
 })
 
 describe('exact score card dimensions', () => {
-  it('uses one fixed card height and equal implicit grid rows', () => {
+  it('uses the shared Concept C card shell with real crests and an exact-score variant', () => {
     expect(feed).toContain("import TeamLogo from './TeamLogo'")
+    expect(feed).toContain('PredictionCardCompact')
     expect(feed).toContain('src={pick.homeLogo}')
     expect(feed).toContain('src={pick.awayLogo}')
     expect(feed).toContain('correct-score-feed__grid')
+    expect(feed).toContain("selection: pick.score")
+    expect(feed).toContain('vipTeaserSlot={<VipMarketTeaser locale={locale} />}')
+    expect(feed).toContain('analysisPanel={pick.reason ?')
+    expect(compactCard).toContain('cc3-card')
+    expect(compactCard).toContain('cc3-xstrip')
+    expect(conceptC).toContain('.cc3-card')
+    expect(conceptC).toContain('.cc3-xstrip')
+    expect(feed).toContain("locale === 'en' ? (")
+    expect(feed).toContain('correct-score-feed__grid--concept-c')
+    expect(css).toContain('.correct-score-feed__grid')
+    expect(css).toContain('.correct-score-feed__grid--concept-c { grid-auto-rows:auto !important; }')
+  })
+  it('preserves the protected English exact-score card copy and markup', () => {
+    expect(feed).toContain('correct-score-card__league')
+    expect(feed).toContain('correct-score-card__date')
     expect(feed).toContain('correct-score-card__score')
-    expect(css).toContain('grid-auto-rows:216px !important')
-    expect(css).toContain('height:216px !important')
-    expect(css).toContain('grid-template-rows:44px minmax(0,1fr) !important')
-    expect(css).toContain('@media (min-width:900px)')
+    expect(feed).toContain('{pick.league}')
+    expect(feed).toContain('{pick.score}')
   })
   it('removes all percentage and probability UI from exact-score cards', () => {
     expect(feed).not.toContain('pick.probability')
@@ -47,12 +63,12 @@ describe('exact score card dimensions', () => {
     expect(feed).not.toContain('copy.sample')
     expect(feed).not.toContain('pick.sampleSize')
   })
-  it('uses the same bounded team-name and score structure on both sides', () => {
-    expect(feed.match(/className="correct-score-card__team"/g)).toHaveLength(2)
+  it('uses the shared bounded team-name structure without clipping long club names', () => {
+    expect(feed).toContain('homeLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.homeLogo} name={pick.home} /></span>}')
+    expect(feed).toContain('awayLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.awayLogo} name={pick.away} /></span>}')
     expect(css).toContain('.correct-score-card__team')
-    expect(css).toContain('-webkit-line-clamp:2')
-    expect(css).toContain('overflow-wrap:anywhere')
-    expect(css).toContain('.correct-score-card__score')
+    expect(conceptC).toMatch(/\.cc3-tname\{[^}]*overflow-wrap:anywhere/)
+    expect(compactCard).toContain('cc3-tname')
   })
 })
 

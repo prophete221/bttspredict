@@ -18,6 +18,8 @@ describe('competition pages use the shared Glacier Data system', () => {
   it('presents an accessible empty state without inventing fixtures', () => {
     expect(page).toContain('role="status" aria-live="polite"')
     expect(page).toContain('matches.length > 0')
+    expect(page).toContain("import ConceptCMatchCard from './ConceptCMatchCard'")
+    expect(page).toContain('<ConceptCMatchCard')
     expect(page).toContain('copy.empty')
     expect(page).toContain('copy.note')
   })

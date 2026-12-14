@@ -4,14 +4,15 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
-import { getDakarDateString, getDakarDayDiff, getDakarMatchStatus, isDakarKickoffUpcomingOrUnscheduled, parseDakarDateTime } from '@/lib/dakar-date'
-import { KICKOFF_I18N } from '@/lib/i18n-extras'
+import { getDakarDateString, getDakarDayDiff, getDakarMatchStatus, isDakarKickoffUpcomingOrUnscheduled } from '@/lib/dakar-date'
 import BookmakerCardLinks from './BookmakerCardLinks'
 import { getGeminiPicks } from '@/lib/gemini-predictions'
 import { groupGeminiItemsByDakarDay, prioritizeMatchCenterItems, selectUpcomingGeminiItems } from '@/lib/match-center-window'
 import { resolveMatchPageLogos } from '@/lib/matchPageLogos'
 import { resolveTeamLogoSrc } from '@/lib/teamLogoOverrides'
-import PredictionCardV2, { type PredictionCardV2ExtendedMarkets } from './PredictionCardV2'
+import ConceptCMatchCard from './ConceptCMatchCard'
+import type { BttsTodayMatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
+import type { GeminiPrediction } from '@/lib/gemini-predictions'
 // useLayoutEffect isomorphe (évite le warning SSR React)
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
@@ -49,7 +50,20 @@ interface FeedItem {
   formBTTS?: number
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
   predictions?: MarketPick[]
-  aiExtendedMarkets?: PredictionCardV2ExtendedMarkets
+  aiExtendedMarkets?: BttsTodayExtendedMarkets
+  dataSource?: string
+  matchCountHome?: number
+  matchCountAway?: number
+  ai_key_fact?: string
+  ai_analysis?: string
+  ai_form_summary?: string
+  ai_absences?: string
+  ai_odds_insight?: string
+  ai_key_fact_en?: string
+  ai_analysis_en?: string
+  ai_form_summary_en?: string
+  ai_absences_en?: string
+  ai_odds_insight_en?: string
   type?: string
   prediction?: string
   ai_source?: string
@@ -66,25 +80,6 @@ interface HistoryRecord {
 
 const hasFinalResult = (record?: HistoryRecord) =>
   Boolean(record?.finalScore || record?.status === 'WON' || record?.status === 'LOST')
-
-/** Unités locales du compte à rebours (jours / heures / minutes). */
-const CD_UNITS: Record<Locale, [string, string, string]> = {
-  fr: ['j', 'h', 'min'],
-  en: ['d', 'h', 'min'],
-  ar: ['ي', 'س', 'د'],
-}
-
-/** « Commence dans 45 min » — delta lisible vers le prochain coup d'envoi Dakar. */
-function formatCountdown(ms: number, lang: Locale): string {
-  const [du, hu, mu] = CD_UNITS[lang] ?? CD_UNITS.fr
-  const mins = Math.max(0, Math.floor(ms / 60_000))
-  const d = Math.floor(mins / 1440)
-  const h = Math.floor((mins % 1440) / 60)
-  const m = mins % 60
-  if (d >= 1) return `${d} ${du} ${h} ${hu}`
-  if (h >= 1) return `${h} ${hu} ${m} ${mu}`
-  return `${m} ${mu}`
-}
 
 function formatCardDate(dateStr: string, lang: Locale): string {
   try {
@@ -106,7 +101,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
   const dakarToday = getDakarDateString()
   // Horloge partagée du compte à rebours — cadence 30 s, synchronisée sur l'horloge du navigateur.
   // pour l'ensemble des cartes (évite 44 intervalles individuels).
-  const [nowTs, setNowTs] = useState<number>(() => Date.now())
+  const [nowTs, setNowTs] = useState<number>(0)
   const gridRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -137,8 +132,12 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
 
   // Compte à rebours temps réel — cadence 30 s, synchronisée sur l'horloge du navigateur.
   useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setNowTs(Date.now()))
     const id = window.setInterval(() => setNowTs(Date.now()), 30_000)
-    return () => window.clearInterval(id)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearInterval(id)
+    }
   }, [])
 
   // Tous les picks Gemini à venir restent visibles; la date Dakar retire les
@@ -187,7 +186,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
       return
     }
 
-    grid.classList.add('mc3d')
+    // Les pronostics restent visibles dès leur rendu : pas de gate d'opacité au scroll.
     const io = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
@@ -290,11 +289,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
   )
 }
 
-// ─── Carte de match V2 — nouveau langage (cahier des charges refonte §5) ────
-// En-tête (compétition + statut + résultat vérifié) → affiche (équipes,
-// heure/score local) → point focal (marché + sélection + probabilité) →
-// marché complémentaire → méta source → accès détail. Pipeline de données
-// public inchangé (picks Gemini validés, historique joint, logos ESPN).
+// ─── Carte de match universelle Concept C ────────────────────────────────
 function MatchCard({ m, lang, results, nowTs }: {
   m: FeedItem
   lang: Locale
@@ -307,86 +302,96 @@ function MatchCard({ m, lang, results, nowTs }: {
   const hasResult = Boolean(record?.finalScore)
   const won = record?.status === 'WON'
   const lost = record?.status === 'LOST'
-
-  // Indicateur temps réel : statut du coup d'envoi + libellé « Commence dans … ».
-  // Recalculé à chaque tick de l'horloge partagée (nowTs, toutes les 30 s).
+  const resultBadge = isFinished ? {
+    status: (won ? 'won' : lost ? 'lost' : 'verifying') as 'won' | 'lost' | 'verifying',
+    label: won ? t.home2.mcWon : lost ? t.home2.mcLost : t.home2.mcVerifying,
+    score: hasResult ? record?.finalScore : undefined,
+  } : undefined
   const matchStatus = getDakarMatchStatus(m.date, m.time, new Date(nowTs))
-  const kickoffMs = useMemo(() => {
-    const kickoff = parseDakarDateTime(m.date, m.time)
-    return kickoff ? kickoff.getTime() : null
-  }, [m.date, m.time])
-  const countdown = kickoffMs !== null && nowTs < kickoffMs
-    ? formatCountdown(kickoffMs - nowTs, lang)
-    : null
-
-  const picks: MarketPick[] = (Array.isArray(m.predictions) ? m.predictions : []).slice(0, 3)
-  // Pronostic principal : premier pick publié ; les picks supplémentaires
-  // passent en tuile complémentaire.
-  const heroPick = picks[0] ?? null
-  const extraPick = picks[1] ?? null
-
-  const matchHref = m.home && m.away && m.date
-    ? localizedPath(`/match/${generateMatchSlug(m.home, m.away, m.date)}`, lang)
-    : ''
+  const cardStatus: 'scheduled' | 'live' | 'finished' = isFinished
+    ? 'finished'
+    : matchStatus === 'live' ? 'live' : 'scheduled'
   const matchSlug = m.home && m.away && m.date ? generateMatchSlug(m.home, m.away, m.date) : ''
   const resolvedLogos = resolveMatchPageLogos(matchSlug, m)
   const homeLogo = resolveTeamLogoSrc(resolvedLogos?.homeLogo ?? m.homeLogo)
   const awayLogo = resolveTeamLogoSrc(resolvedLogos?.awayLogo ?? m.awayLogo)
-
-  const statusLabel = isFinished
-    ? won ? t.home2.mcWon : lost ? t.home2.mcLost : (lang === 'en' ? 'Finished' : lang === 'ar' ? 'منتهية' : 'Terminé')
-    : matchStatus === 'live'
-      ? KICKOFF_I18N[lang].live
-      : matchStatus === 'finished'
-        ? t.home2.mcVerifying
-        : (lang === 'en' ? 'Upcoming' : lang === 'ar' ? 'قادمة' : 'À venir')
-
-  // Badge résultat vérifié (couleur sémantique + libellé — jamais la couleur seule).
-  const resultBadge = isFinished
-    ? { status: (won ? 'won' : lost ? 'lost' : 'verifying') as 'won' | 'lost' | 'verifying', label: statusLabel, score: hasResult ? record?.finalScore : undefined }
-    : null
-
-  const cardStatus: 'scheduled' | 'live' | 'finished' = isFinished
-    ? 'finished'
-    : matchStatus === 'live' ? 'live' : 'scheduled'
-
-  const toV2Pick = (p: MarketPick | null) => {
-    if (!p) return null
-    const typeUp = (p.type || '').toUpperCase()
-    const isBtts = p.market === 'BTTS' || typeUp.includes('BTTS') || typeUp.includes('BOTH')
-    const isOver = p.market === 'O2.5' || typeUp.includes('OVER') || typeUp.includes('2.5')
-    if (!isBtts && !isOver) return null
-    return {
-      market: (isBtts ? 'BTTS' : 'O2.5') as 'BTTS' | 'O2.5',
-      prediction: (p.prediction === 'Non' ? 'Non' : 'Oui') as 'Oui' | 'Non',
-      proba: typeof p.proba === 'number' && p.proba >= 0 && p.proba <= 1 ? p.proba : 0,
-    }
+  const aiPicks: GeminiPrediction[] = (Array.isArray(m.predictions) ? m.predictions : [])
+    .slice(0, 3)
+    .flatMap(p => {
+      const typeUp = (p.type || '').toUpperCase()
+      const isBtts = p.market === 'BTTS' || typeUp.includes('BTTS') || typeUp.includes('BOTH')
+      const isOver = p.market === 'O2.5' || typeUp.includes('OVER') || typeUp.includes('2.5')
+      if ((!isBtts && !isOver) || (p.prediction !== 'Oui' && p.prediction !== 'Non')) return []
+      if (typeof p.proba !== 'number' || !Number.isFinite(p.proba) || p.proba < 0 || p.proba > 1) return []
+      return [{
+        type: isBtts ? 'BTTS' : 'Over 2.5',
+        market: isBtts ? 'BTTS' as const : 'O2.5' as const,
+        prediction: p.prediction as 'Oui' | 'Non',
+        proba: p.proba,
+        ...(record?.status ? { status: record.status } : {}),
+        ...(record?.finalScore ? { finalScore: record.finalScore } : {}),
+      }]
+    })
+  const cardData: BttsTodayMatchData = {
+    key: `${m.date}|${m.time}|${m.league}|${m.home}|${m.away}`,
+    home: m.home,
+    away: m.away,
+    league: m.league,
+    date: m.date,
+    time: m.time || '--:--',
+    homeLogo,
+    awayLogo,
+    aiPicks,
+    odds: m.odds ?? null,
+    aiExtendedMarkets: m.aiExtendedMarkets,
   }
-
-  const sourceLabel = m.odds?.provider || null
-
   return (
-    <PredictionCardV2
-      home={m.home}
-      away={m.away}
-      homeLogo={homeLogo}
-      awayLogo={awayLogo}
-      league={m.league}
-      date={m.date}
-      time={m.time}
+    <ConceptCMatchCard
+      match={cardData}
+      index={0}
       status={cardStatus}
-      heroPick={toV2Pick(heroPick)}
-      otherPick={toV2Pick(extraPick)}
-      extendedMarkets={m.aiExtendedMarkets}
-      showVipTeaser
-      odds={m.odds ?? null}
-      sourceLabel={sourceLabel ?? undefined}
-      countdown={countdown && matchStatus !== 'live' && !isFinished ? `${KICKOFF_I18N[lang].startsSoon} ${countdown}` : null}
-      matchPath={matchHref || null}
       lang={lang}
-      ariaLabel={`${m.home} ${lang === 'ar' ? 'ضد' : 'vs'} ${m.away} — ${m.league}`}
+      labelsOverride={lang === 'fr' ? {
+        analyse: 'Analyse et données',
+        matchSheet: 'Fiche du match',
+        soon: 'À venir',
+        live: 'En direct',
+        done: 'Terminé',
+        yes: 'Oui',
+        no: 'Non',
+        extraMarketsAria: 'Marchés complémentaires du match',
+        probabilityLabel: 'probabilité estimée',
+      } : lang === 'en' ? {
+        analyse: 'Analysis & data',
+        matchSheet: 'Match details',
+        soon: 'Upcoming',
+        live: 'Live',
+        done: 'Finished',
+        yes: 'Yes',
+        no: 'No',
+        extraMarketsAria: 'Additional match markets',
+        probabilityLabel: 'estimated probability',
+      } : undefined}
+      marketNamesOverride={lang === 'fr' ? {
+        BTTS: 'BTTS — Les deux équipes marquent',
+        'O2.5': 'Over 2.5 buts',
+      } : lang === 'en' ? {
+        BTTS: 'BTTS — Both teams to score',
+        'O2.5': 'Over 2.5 goals',
+      } : undefined}
+      marketAriaNamesOverride={lang === 'fr' ? {
+        BTTS: 'BTTS — Les deux équipes marquent',
+        'O2.5': 'Over 2.5 buts',
+      } : lang === 'en' ? {
+        BTTS: 'BTTS — Both teams to score',
+        'O2.5': 'Over 2.5 goals',
+      } : undefined}
+      includeExtraMarketIcons={lang === 'ar'}
+      oddsHeadingOverride={lang === 'en' ? 'Odds' : lang === 'fr' ? 'Cotes' : undefined}
+      primaryMarket={aiPicks[0]?.market}
+      resultBadgeOverride={resultBadge}
       dimmed={isFinished}
-      resultBadge={resultBadge}
+      showMissingMarketLink={false}
       dataAttributes={{ 'data-match': m.match, 'data-match-date': m.date, 'data-match-league': m.league }}
     />
   )
