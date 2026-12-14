@@ -183,7 +183,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
       return
     }
 
-    grid.classList.add('mc3d')
+    // Les pronostics restent visibles dès leur rendu : pas de gate d'opacité au scroll.
     const io = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
