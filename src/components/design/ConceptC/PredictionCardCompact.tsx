@@ -292,7 +292,7 @@ function MarketRow({
   const other = market.otherLabel ?? (market.pick === "oui" ? labels.no : labels.yes);
   const probClamped = Math.max(0, Math.min(100, market.prob));
   return (
-    <div className="cc3-mkt">
+    <div className="cc3-mkt" data-market={market.id}>
       <span className="cc3-mname">{market.name}</span>
       <span className="cc3-side cc3-side--on">
         {market.pick === "oui" ? `✅ ${labels.yes}` : `✖️ ${labels.no}`}
