@@ -372,7 +372,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     observedCount != null ? `${observedCount} ${lang === 'en' ? 'recent matches' : lang === 'ar' ? 'مباريات حديثة' : 'matchs récents'}` : null,
   ].filter(Boolean).join(' · ') || undefined
 
-  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, effectiveNow) : null
+  const countdown = effectiveNow > 0 && fine === 'scheduled' ? countdownValue(match.date, match.time, effectiveNow) : null
   const generatedCountdownLabel = fine === 'live'
     ? (lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية')
     : countdown
