@@ -60,6 +60,7 @@ export default async function Localized888StarzPage({ params }: { params: Promis
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    description: locale === 'en' ? promoSeoDescription('888starz', 'en') : promoSeoDescription('888starz', 'ar'),
     url: articleUrl,
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
