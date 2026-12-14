@@ -232,3 +232,10 @@ Le brief artistique Meta ci-dessus est conservé comme document de référence h
 ## Dernier checkpoint opérationnel — 14 décembre 2026
 
 Le run de publication #2731 (`49279389588`) a réussi les tests, narrative guards, lint, typecheck, build statique, routage, correction des attributs `lang`, conservation des archives, manifeste, allowlist et sauvegarde HTML distante. **Le transfert FTP ciblé reste en cours au dernier contrôle; la mise en production n'est donc pas confirmée.** La publication .htaccess et les vérifications publiques restent en attente. Le pruning est exclu du mode `[code-only]`; les suppressions AR sont désactivées. Suivre le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md` avant toute reprise.
+
+
+## Production — confirmation du 14 décembre 2026
+
+La PR #214 est publiée en production au commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. Le run #2731 / `49279389588` est terminé avec succès : FTP allowlist (1 675 chemins, exit 0), `.htaccess` STOR direct, vérification live, allowlist AR 16/16, canonical 4/4, sitemap HTTP 200 (79 URL, 15/15 promos, zéro erreur). Les suppressions AR et le pruning distant ont été ignorés par le workflow. Les détails et les anomalies ouvertes figurent dans le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md`.
+
+Un défaut d'apparition tardive des cartes Match Center a été confirmé en production; sa cause est identifiée et le correctif est soumis en PR #216, sans fusion ni déploiement. Une anomalie technique SEO sur `/maintenance.html` reste à corriger : directive robots `noarchive` seule, sans `noindex`.
