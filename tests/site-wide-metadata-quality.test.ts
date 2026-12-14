@@ -19,6 +19,7 @@ describe('site-wide metadata quality', () => {
       extract(read('src/app/[locale]/jouer-responsable/page.tsx'), /description:\s*'([^']+)'/),
       extract(read('src/app/[locale]/mentions-legales/page.tsx'), /description:\s*'([^']+)'/),
       extract(read('src/app/[locale]/statistiques/page.tsx'), /description:\s*'([^']+)'/),
+      extract(read('src/app/[locale]/politique-confidentialite/page.tsx'), /description:\s*'([^']+)'/),
     ]
     for (const description of descriptions) {
       expect(description.length, description).toBeGreaterThanOrEqual(70)
@@ -30,11 +31,13 @@ describe('site-wide metadata quality', () => {
     const ai = read('src/app/ai-correct-score-predictions/layout.tsx')
     const combo = read('src/app/btts-and-over-2-5-predictions-today/page.tsx')
     const bttsStats = read('src/app/btts/statistics/page.tsx')
+    const privacy = read('src/app/politique-confidentialite/page.tsx')
     const aviator = read('src/components/bttsbet/AviatorPageContent.tsx')
     const titles = [
       extract(ai, /title:\s*'([^']+)'/),
       extract(combo, /title:\s*'([^']+)'/),
       extract(bttsStats, /title:\s*'([^']+)'/),
+      extract(privacy, /const TITLE = '([^']+)'/),
       ...[...aviator.match(/const title = locale === 'fr'([\s\S]*?)const description/)?.[1]?.matchAll(/'([^']+)'/g) ?? []].map(match => match[1]),
     ]
     for (const title of titles) {
