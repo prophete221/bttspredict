@@ -311,7 +311,7 @@ function MatchCard({ m, lang, results, nowTs }: {
     .map(p => ({
       type: p.market === 'BTTS' ? 'BTTS' : 'Over 2.5',
       market: p.market!,
-      prediction: p.prediction,
+      prediction: p.prediction as 'Oui' | 'Non',
       proba: p.proba!,
       ...(record?.status ? { status: record.status } : {}),
       ...(record?.finalScore ? { finalScore: record.finalScore } : {}),
