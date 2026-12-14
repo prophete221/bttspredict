@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { checkSeo } from '@/lib/seo'
 import { HOME_FAQ_ITEMS } from '@/lib/constants'
 import { getArchiveSummary } from './historique/getArchiveSummary'
+import { getInitialMatchCenterSeed } from '@/lib/predictions-static-feed'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Hero = dynamic(() => import('@/components/bttsbet/Hero'), { loading: () => null })
@@ -128,6 +129,9 @@ const datasetJsonLd = {
 }
 
 export default function Home() {
+  // LOT 3 (C4) : graine Match Center — cartes du jour rendues dès l'hydratation (SSR),
+  // sans attendre le flux ; le fetch client reste le rafraîchissement.
+  const matchCenterSeed = getInitialMatchCenterSeed()
   return (
     <div className="bp-site-page page-design page-design--home relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
@@ -146,7 +150,7 @@ export default function Home() {
       <main id="main-content" className="relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <ErrorBoundary><Navbar /></ErrorBoundary>
         <ErrorBoundary><Hero /></ErrorBoundary>
-        <ErrorBoundary><MatchCenter /></ErrorBoundary>
+        <ErrorBoundary><MatchCenter initialFeed={matchCenterSeed} /></ErrorBoundary>
         <ErrorBoundary><PerformanceDashboard archiveSummary={getArchiveSummary()} /></ErrorBoundary>
 
         <section className="bp-home-summary" aria-labelledby="home-platform-summary">

@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale, translationsFor } from '@/lib/i18n'
 import { getArchiveSummary } from '../historique/getArchiveSummary'
+import { getInitialMatchCenterSeed } from '@/lib/predictions-static-feed'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
@@ -45,7 +46,7 @@ export default async function LocalizedHomePage({ params }: { params: Promise<{ 
       <main id="main-content" className="relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <Navbar />
         <Hero initialLocale={locale} />
-        <MatchCenter initialLocale={locale} />
+        <MatchCenter initialLocale={locale} initialFeed={getInitialMatchCenterSeed()} />
         <PerformanceDashboard initialLocale={locale} archiveSummary={getArchiveSummary()} />
         <PromoCodeSection lang="en" />
         <section className="bp-responsible" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={locale === 'ar' ? 'اللعب المسؤول' : 'Responsible play'}>
