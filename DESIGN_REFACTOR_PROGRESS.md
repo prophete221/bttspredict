@@ -2322,3 +2322,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Commits successifs : `a683e616597995cf003d9e46f8f11d3e921e8aca` (helper), `52c82f042377700d277247d09c4ee3195b276b25` (test helper), `3ac4ecd64863bc952014785f3acc78a68e3e8ab5` (affichage immédiat), `b942217a1db728eadfe221b8ad89846ed766c7b3` (test affichage immédiat).
 - À faire avant toute validation : attendre le nouveau workflow déclenché par le dernier push, vérifier que son SHA correspond exactement au HEAD, puis obtenir tests, lint, TypeScript, build et audit visuel complets. Contrôler également les six viewports et les pages SEO protégées par comparaison avec `main`.
 - Ne pas fusionner ni déployer tant qu'un contrôle requis échoue ou qu'un workflow manque. Aucun changement de données, de flux de pronostics, de contenu SEO protégé, de VIP ou d'historique n'a été autorisé dans cette tranche.
+
+
+## 85. Échec Vitest — timestamp non fini dans l'horloge Concept C — 14 décembre 2026
+
+- Runs `49237924946` (checks) et `49237924721` (audit visuel) en échec sur le SHA `ff81677b28dfca51af12c76c79f167454dff7557`. Le job de tests a signalé 11 tests échoués, 1 086 réussis, 3 fichiers en échec et 10 erreurs non interceptées.
+- Cause racine : `effectiveNow` acceptait tout nombre via `typeof now === 'number'`, y compris `NaN`/Infinity. La date invalide transmise à `getDakarDayDiff` déclenchait `RangeError: Invalid time value` dans `Intl.DateTimeFormat.formatToParts`. Les échecs en Compétitions et Match Center étaient des conséquences de ce crash.
+- Correctif ciblé sur `ConceptCMatchCard.tsx` : ne retenir la prop `now` que si elle est numérique, finie et strictement positive ; sinon utiliser l'horloge client initialisée après hydratation.
+- Test de garde ajouté dans `concept-c-universal-adapters.test.ts` pour empêcher l'acceptation d'un timestamp non fini.
+- Commits : `4bb23fa88dd748732840a206e67ab832d8ff97de` (correctif) et `cb346d8bdb3091139945a57ec7bdd0a3b5aee16d` (test).
+- Validation à refaire sur le HEAD suivant : tests complets, lint, TypeScript, build, puis audit Playwright. Aucune production, fusion ou modification des pages SEO protégées n'est autorisée tant que tout n'est pas vert.
