@@ -323,11 +323,11 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__section-head{margin:30px 0 15px;align-items:end}
         .vip-plans__section-head h2{color:#F4F7FB;font-size:clamp(1.45rem,2.5vw,2rem)}
         .vip-plans__billing{color:#9BAABD}
-        .vip-plans__grid{grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1.12fr);gap:14px;align-items:stretch}
+        .vip-plans__grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.82fr);gap:14px;align-items:stretch}
         .vip-plans__card{padding:22px;background:linear-gradient(155deg,#151E2A 0%,#0D141E 100%)!important;border:1px solid #2A394B!important;border-radius:17px!important;box-shadow:0 14px 34px rgba(0,0,0,.28)!important}
-        .vip-plans__card--trial{background:linear-gradient(155deg,#121923 0%,#0B1119 100%)!important;border-color:#273342!important}
-        .vip-plans__card--gold{background:linear-gradient(155deg,#172536 0%,#0C1521 100%)!important;border-color:#426184!important}
-        .vip-plans__card--diamond{transform:translateY(-7px);background:radial-gradient(ellipse at 50% 0%,rgba(47,125,255,.2),transparent 54%),linear-gradient(155deg,#172B43 0%,#0A1421 72%)!important;border:1px solid #6EA8EC!important;box-shadow:0 18px 42px rgba(0,0,0,.4),0 0 0 1px rgba(93,158,235,.12)!important}
+        .vip-plans__card--trial{grid-column:3;grid-row:1;background:linear-gradient(155deg,#121923 0%,#0B1119 100%)!important;border-color:#273342!important}
+        .vip-plans__card--gold{grid-column:2;grid-row:1;background:linear-gradient(155deg,#172536 0%,#0C1521 100%)!important;border-color:#426184!important}
+        .vip-plans__card--diamond{grid-column:1;grid-row:1;transform:none;background:radial-gradient(ellipse at 50% 0%,rgba(47,125,255,.2),transparent 54%),linear-gradient(155deg,#172B43 0%,#0A1421 72%)!important;border:1px solid #6EA8EC!important;box-shadow:0 18px 42px rgba(0,0,0,.4),0 0 0 1px rgba(93,158,235,.12)!important}
         .vip-plans__tag{color:#91BFF2;letter-spacing:.13em}
         .vip-plans__plan-mark{color:#74869B}
         .vip-plans__card h3{color:#F4F7FB;font-size:1.2rem}
@@ -356,16 +356,16 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans__disclaimer>span{color:#8DBDF1}
         .vip-plans__disclaimer p{color:#A9B6C5;font-size:.68rem}
         .vip-plans__disclaimer strong{color:#D8E1EC}
-        @media(max-width:980px){.vip-plans__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vip-plans__card--trial{order:3}.vip-plans__card--gold{order:1}.vip-plans__card--diamond{order:2;transform:none}.vip-plans__how{grid-template-columns:1fr}}
+        @media(max-width:980px){.vip-plans__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vip-plans__card--diamond{grid-column:1;grid-row:1;transform:none}.vip-plans__card--gold{grid-column:2;grid-row:1}.vip-plans__card--trial{grid-column:1 / -1;grid-row:2}.vip-plans__how{grid-template-columns:1fr}}
         @media(max-width:620px){
           .vip-plans{padding-top:14px;padding-bottom:20px}
           .vip-plans__hero{padding:19px 15px;min-height:0;border-radius:15px}
           .vip-plans__hero h1{font-size:clamp(1.5rem,7vw,2rem);line-height:1.08}
           .vip-plans__section-head{margin:23px 0 12px;gap:8px}
           .vip-plans__grid{grid-template-columns:minmax(0,1fr);gap:10px}
-          .vip-plans__card--diamond{order:1;transform:none}
-          .vip-plans__card--gold{order:2}
-          .vip-plans__card--trial{order:3}
+          .vip-plans__card--diamond{grid-column:1;grid-row:1;transform:none}
+          .vip-plans__card--gold{grid-column:1;grid-row:2}
+          .vip-plans__card--trial{grid-column:1;grid-row:3}
           .vip-plans__card{padding:18px;border-radius:15px!important}
           .vip-plans__card h3{margin:13px 0 5px}
           .vip-plans__price{font-size:2.35rem}
