@@ -38,6 +38,10 @@ Dernière mise à jour : 14 décembre 2026. Dépôt principal : `prophete221/btt
 - Ne jamais modifier les pages SEO protégées, données publiques/VIP, paiements ou secrets dans une passe documentaire.
 - Après chaque publication, mettre à jour le rapport, la feuille de route et le README avec le SHA, le run, le résultat FTP et les vérifications publiques réellement observées.
 
+## Clarification des noms « legacy »
+
+Certains fichiers contenant `legacy` restent actifs : `src/data/legacy-ar-match-slugs.json` alimente les scripts de vérification et de nettoyage AR; `scripts/prune-arabic-nonpromo.mjs` est appelé au postbuild; plusieurs tests `legacy-*` empêchent la réintroduction d'anciens comportements ou champs. Ne pas les supprimer sur la seule base de leur nom. Le rapport d'état du 14-12-2026 documente les références vérifiées.
+
 ## Documents historiques
 
 Les anciens rapports restent volontairement intacts afin de préserver leur valeur probante. Leur date et leur périmètre font partie de leur sens. Pour les réutiliser, reprendre les preuves et les commandes pertinentes, puis les revalider sur le code courant.
