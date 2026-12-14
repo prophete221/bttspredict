@@ -124,3 +124,15 @@ Mesure navigateur de la homepage : placeholder puis 29 cartes visibles dans une 
 Le dépôt main contient 66 éléments dans `scripts/` (dont un bytecode Python). Le workflow de déploiement ne lance pas `prune-archives.mjs`; il vérifie l'inventaire complet et bloque toute suppression d'archives. Le script `prune-archives.mjs` est non destructif et son test conserve 125 fichiers byte-identiques. Les anciennes mentions de rétention à 90 archives dans README/rapports sont obsolètes; README corrigé dans la branche documentaire.
 
 Scripts actifs confirmés : `prune-arabic-nonpromo.mjs` (postbuild), `prepare-ar-match-popup-cleanup.mjs`, `prepare-stale-match-deletions.mjs` (plans FTP ciblés), `visual-audit-all-pages.mjs` (workflow visuel), `analyze_with_gemini.py` (alias de `enrich_predictions.py`). Les scripts `capture-lot2.py` et `verify-lot2-visual.py` sont historiques PR #165 et codent un chemin local et un port obsolètes; ils ne doivent pas être utilisés comme QA courante. Un `.pyc` est suivi par Git, mais aucune suppression n'a été effectuée. Aucun script n'a été supprimé sur la base de son nom seul.
+
+
+## Addendum — SEO, promotions, VIP et revue visuelle (14 décembre)
+
+- Cinq pages SEO protégées contrôlées en HTML public : HTTP 200, titles/descriptions/robots/canonicals/hreflang/H1 présents; aucun changement SEO fait.
+- OpenSEO indique que Search Console et GA4 ne sont pas connectés; l'export GSC brut récent n'est pas disponible. Les chiffres 10 nov.–7 déc. sont historiques, donc pas de redirection ou réécriture basée uniquement sur ces chiffres.
+- 18 URL promotionnelles du sitemap répondent HTTP 200, index/follow, titles/descriptions présents. Codes et liens affiliés des quatre partenaires préservés; liens marqués sponsored/nofollow. Date affichée 10 décembre.
+- LineBet Sénégal/général et 888Starz bonus/tutoriel ont des canonicals/hreflang et intents distincts; aucune fusion/301 proposée sans GSC.
+- VIP : ancre `#historique-vip` vérifiée, plans avant l'historique, données chargées sans erreur; aucun paiement réel.
+- Audit visuel qualitatif à ~970×950 : aucun overflow, overlap, clipping ou image cassée; 390×844 et 1440×900 non testés dans le navigateur interactif. Workflow Playwright PR #216 encore en capture.
+- Des `odds: null` existent dans le flux public et produisent N/A; d'autres matchs n'ont qu'un seul marché sélectionné. C'est une absence de données, pas une permission d'inventer.
+- PR #216 et #217 : tests, guards, lint, TypeScript et build verts; captures visuelles encore en cours; non fusionnées/non déployées. PR #215 documentation prête pour revue, non fusionnée.
