@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  if (locale === 'en') return { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', alternates: frEnAlternates('/statistiques', 'en') }
+  if (locale === 'en') return { title: 'Statistics', description: 'Verified BTTSPredict statistics: public result rates, sample sizes, market and competition breakdowns, and dated updates. 18+.', alternates: frEnAlternates('/statistiques', 'en') }
   return {}
 }
 
