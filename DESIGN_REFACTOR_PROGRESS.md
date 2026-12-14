@@ -2332,3 +2332,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Test de garde ajouté dans `concept-c-universal-adapters.test.ts` pour empêcher l'acceptation d'un timestamp non fini.
 - Commits : `4bb23fa88dd748732840a206e67ab832d8ff97de` (correctif) et `cb346d8bdb3091139945a57ec7bdd0a3b5aee16d` (test).
 - Validation à refaire sur le HEAD suivant : tests complets, lint, TypeScript, build, puis audit Playwright. Aucune production, fusion ou modification des pages SEO protégées n'est autorisée tant que tout n'est pas vert.
+
+
+## 86. Correction du timestamp transmis au libellé de date Concept C — 14 décembre 2026
+
+- Le contrôle des runs `49239313352` et `49239313372` sur le SHA `0e8287d3f8d7862416d46c9e08c67238089d4403` a confirmé un défaut résiduel dans `ConceptCMatchCard.tsx` : le statut du match utilisait `effectiveNow`, mais le champ `dayLabel` appelait encore `dayLabelFor(..., now)` avec la prop optionnelle non initialisée. `new Date(undefined)` produisait une date invalide, déclenchant `RangeError: Invalid time value` dans `getDakarDayDiff` et faisant échouer les rendus Compétitions / Match Center.
+- Correctif appliqué : le libellé de jour utilise désormais `effectiveNow` uniquement après initialisation de l'horloge ; avant cela, le libellé reste simplement absent. Le statut et les cartes ne reçoivent aucune date artificielle.
+- Test de non-régression ajouté pour vérifier l'usage d'`effectiveNow` et interdire le retour de l'appel avec la prop `now` brute.
+- Commits : `04f33beb9ff3cf771f74b4ae75677672c1b87260` (correctif), `8565b8c70ce7cb9b285ca3b8a000df3353b6563f` (test).
+- Les deux runs précédents ont échoué avant lint, TypeScript, build et captures Playwright ; les jobs deploy, routage et VIP étaient `skipped`. Le nouveau HEAD doit maintenant repasser l'intégralité des contrôles. Aucun merge ni déploiement.
