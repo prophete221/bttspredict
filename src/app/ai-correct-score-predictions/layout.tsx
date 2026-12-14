@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Pronostics de score exact par IA | BTTSPredict',
-    description: 'Pronostics de score exact estimés par IA pour les prochains matchs, à partir des données récentes des équipes et de contrôles de publication. Probabilités indicatives. 18+.',
+    description: 'Scores exacts estimés par IA pour les prochains matchs, à partir des données récentes des équipes et de contrôles de publication. Probabilités indicatives, sans garantie. 18+',
     url: 'https://bttspredict.com/ai-correct-score-predictions',
     type: 'article',
   },
