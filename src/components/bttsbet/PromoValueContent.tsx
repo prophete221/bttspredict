@@ -65,6 +65,7 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
   const copy = COPY[lang]
   const info = INFO[bookmaker]
   const prefix = lang === 'fr' ? '' : `/${lang}`
+  const publicPrefix = lang === 'ar' ? '/en' : prefix
   const hubHref = lang === 'fr' ? '/codes-promo' : '/en/promo-codes'
 
   return (
@@ -99,9 +100,9 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
             {copy.terms} · {info.name}
           </a>
           <nav aria-label={copy.links} className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            <a href={`${prefix}/resultats-verifies`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.results}</a>
-            <a href={`${prefix}/historique`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.history}</a>
-            <a href={`${prefix}/methodologie`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.method}</a>
+            <a href={`${publicPrefix}/resultats-verifies`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.results}</a>
+            <a href={`${publicPrefix}/historique`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.history}</a>
+            <a href={`${publicPrefix}/methodologie`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.method}</a>
             {lang !== 'ar' && <a href={hubHref} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.hub}</a>}
           </nav>
         </div>
