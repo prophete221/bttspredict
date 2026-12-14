@@ -121,6 +121,8 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(vipPageCss).toContain('--at-lav: var(--at-accent)')
     expect(vipPageCss).toContain('--vipx-gold: var(--at-accent-bright)')
     expect(vipPageCss).toContain('--vipx-line: var(--at-accent-line)')
+    expect(vipPageCss).toContain('.vip-crypto-backdrop {')
+    expect(vipPageCss).toContain('--at-lav: var(--at-accent)')
     expect(vipPlansSrc).toContain('linear-gradient(120deg,#e8f5ff 0%,#82c6f2')
     expect(vipPlansSrc).toContain('linear-gradient(90deg,#16334a,#c7e8ff')
     expect(vipPlansSrc).not.toContain('#d9a64d')
