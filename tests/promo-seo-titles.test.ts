@@ -110,6 +110,19 @@ describe('Promo page integrity', () => {
     expect(status).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
   })
 
+  it('keeps localized Article JSON-LD descriptions aligned with page metadata', () => {
+    const localizedPages = [
+      ['src/app/[locale]/code-promo-1xbet/page.tsx', "promoSeoDescription('1xbet', 'en')", "promoSeoDescription('1xbet', 'ar')"],
+      ['src/app/[locale]/code-promo-melbet/page.tsx', "promoSeoDescription('melbet', 'en')", "promoSeoDescription('melbet', 'ar')"],
+      ['src/app/[locale]/bonus-888starz/page.tsx', "promoSeoDescription('888starz', 'en')", "promoSeoDescription('888starz', 'ar')"],
+      ['src/app/[locale]/code-promo-linebet-senegal/page.tsx', "promoSeoDescription('linebet', 'en', 'senegal')", "promoSeoDescription('linebet', 'ar', 'senegal')"],
+    ] as const
+    for (const [file, english, arabic] of localizedPages) {
+      const source = readFileSync(resolve(ROOT, file), 'utf8')
+      expect(source).toContain(`description: locale === 'en' ? ${english} : ${arabic}`)
+    }
+  })
+
   it('keeps Arabic content RTL and Latin partner codes isolated', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
