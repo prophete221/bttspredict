@@ -48,6 +48,27 @@ describe('Promo page integrity', () => {
     expect(readFileSync(resolve(ROOT, file), 'utf8')).toContain(code)
   })
 
+  it('keeps promo copy server-rendered and isolates only the code actions in the client', () => {
+    const shell = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
+    const actions = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoCodeActions.tsx'), 'utf8')
+    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
+    expect(shell).not.toMatch(/^['"]use client['"]/)
+    expect(shell).not.toContain('useState')
+    expect(shell).toContain('<details open={index === 0}>')
+    expect(actions).toMatch(/^['"]use client['"]/)
+    expect(actions).toContain('copyTextToClipboard(p.code)')
+    expect(localized).not.toMatch(/^['"]use client['"]/)
+    expect(localized).toContain("lang: 'fr' | 'en' | 'ar'")
+    for (const file of [
+      'src/app/code-promo-1xbet/XbetClient.tsx',
+      'src/app/code-promo-linebet/LinebetClient.tsx',
+      'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
+      'src/app/code-promo-melbet/MelbetClient.tsx',
+    ]) {
+      expect(readFileSync(resolve(ROOT, file), 'utf8')).not.toMatch(/^['"]use client['"]/)
+    }
+  })
+
   it('states the owner-confirmed partner benefits on both shared promo clients', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
