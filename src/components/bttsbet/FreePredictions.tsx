@@ -496,7 +496,6 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
         index={index}
         status={cardStatus}
         lang={lang}
-        now={Date.now()}
         additionalAnalysis={additionalAnalysis}
         dataAttributes={{ 'data-match': match.match, 'data-match-date': matchDate, 'data-match-league': match.league }}
         onAnalysisOpen={() => {
