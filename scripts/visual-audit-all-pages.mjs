@@ -146,7 +146,7 @@ try {
   for (let i = 0; i < routes.length; i++) {
     const route = routes[i];
     const slug = safeName(route);
-    const record = { route, slug, expectedLanguage: expectedLanguage(route), captures: {}, errors: [] };
+    const record = { route, slug, expectedLanguage: expectedLanguage(route), captures: {}, errors: [], headingIssues: [] };
 
     for (const viewport of viewports) {
       const context = await browser.newContext({
@@ -223,6 +223,12 @@ try {
             title: document.title,
             h1: document.querySelector("h1")?.innerText?.trim().slice(0, 240) || "",
             h1Count: document.querySelectorAll("h1").length,
+            headings: [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")]
+              .filter(element => element.getClientRects().length > 0 && !element.closest('[hidden],[aria-hidden="true"]'))
+              .map(element => ({
+                level: Number(element.tagName.slice(1)),
+                text: (element.innerText || "").trim().replace(/\\s+/g, " ").slice(0, 160)
+              })),
             lang: document.documentElement.getAttribute("lang") || "",
             dir: document.documentElement.getAttribute("dir") || "",
             direction: getComputedStyle(document.documentElement).direction,
@@ -252,6 +258,21 @@ try {
         };
         record.captures[viewport.name] = capture;
 
+        if (viewport.name === "desktop-1440") {
+          let previousLevel = 0;
+          const skippedLevels = [];
+          for (const heading of capture.headings || []) {
+            if (previousLevel && heading.level > previousLevel + 1) {
+              skippedLevels.push({ from: previousLevel, to: heading.level, text: heading.text });
+            }
+            previousLevel = heading.level;
+          }
+          if (skippedLevels.length) {
+            record.headingIssues.push({ viewport: viewport.name, skippedLevels });
+            console.log(`HEADING_ORDER_SKIP route=${route} ${JSON.stringify(skippedLevels)}`);
+          }
+        }
+
         if (route === "/" || route === "/en") {
           const historyLink = page.locator('a[data-cta="hero-vip-history"]').first();
           const href = await historyLink.getAttribute("href");
@@ -274,6 +295,83 @@ try {
           if (!capture.interactionChecks.vipHistoryLink.targetVisible) {
             throw new Error(`VIP history anchor did not reach a visible target: ${href}`);
           }
+        } else if (route === "/vip" || route.endsWith("/vip")) {
+          const planGrid = page.locator(".vip-plans__grid");
+          await planGrid.waitFor({ state: "visible" });
+          const planPlacement = await planGrid.evaluate(grid => {
+            const read = selector => {
+              const element = grid.querySelector(selector);
+              if (!element) return null;
+              const style = getComputedStyle(element);
+              return { row: style.gridRowStart, column: style.gridColumnStart };
+            };
+            return {
+              diamond: read(".vip-plans__card--diamond"),
+              gold: read(".vip-plans__card--gold"),
+              trial: read(".vip-plans__card--trial")
+            };
+          });
+          if (viewport.width <= 620) {
+            if (planPlacement.diamond?.row !== "1" || planPlacement.gold?.row !== "2" || planPlacement.trial?.row !== "3") {
+              throw new Error(`VIP mobile plan order is incorrect: ${JSON.stringify(planPlacement)}`);
+            }
+          } else if (viewport.width <= 980) {
+            if (planPlacement.diamond?.row !== "1" || planPlacement.diamond?.column !== "1" ||
+                planPlacement.gold?.row !== "1" || planPlacement.gold?.column !== "2" ||
+                planPlacement.trial?.row !== "2") {
+              throw new Error(`VIP tablet plan order is incorrect: ${JSON.stringify(planPlacement)}`);
+            }
+          } else if (planPlacement.diamond?.row !== "1" || planPlacement.diamond?.column !== "1" ||
+                     planPlacement.gold?.row !== "1" || planPlacement.gold?.column !== "2" ||
+                     planPlacement.trial?.row !== "1" || planPlacement.trial?.column !== "3") {
+            throw new Error(`VIP desktop plan order is incorrect: ${JSON.stringify(planPlacement)}`);
+          }
+
+          const vipWriteRequests = [];
+          page.on("request", request => {
+            if (request.method() === "POST" && /\\/api\\/vip\\//.test(request.url())) {
+              vipWriteRequests.push({ method: request.method(), url: request.url() });
+            }
+          });
+
+          const trialButton = page.locator(".vip-plans__card--trial button").first();
+          await trialButton.click();
+          const discoveryDialog = page.locator('[data-testid="vip-access-flow"]');
+          await discoveryDialog.waitFor({ state: "visible" });
+          const discoveryTitle = await discoveryDialog.locator("#vip-access-title").innerText();
+          await discoveryDialog.locator(".vip-access-flow__close").click();
+          await discoveryDialog.waitFor({ state: "detached" });
+
+          await page.locator(".vip-plans__card--gold button").first().click();
+          const goldDialog = page.locator(".vip-crypto-dialog");
+          await goldDialog.waitFor({ state: "visible" });
+          const goldText = await goldDialog.innerText();
+          if (!goldText.includes("$10")) throw new Error("VIP Gold checkout does not show the $10 price");
+          const deliveryChannels = await goldDialog.locator(".vip-crypto-channels button").count();
+          if (deliveryChannels !== 3) throw new Error(`VIP crypto checkout should expose 3 delivery channels, found ${deliveryChannels}`);
+          await goldDialog.locator(".vip-crypto-channels button").nth(1).click();
+          await goldDialog.locator(".vip-crypto-channels button").nth(2).click();
+          await goldDialog.locator(".vip-crypto-close").click();
+          await goldDialog.waitFor({ state: "detached" });
+
+          await page.locator(".vip-plans__card--diamond button").first().click();
+          const diamondDialog = page.locator(".vip-crypto-dialog");
+          await diamondDialog.waitFor({ state: "visible" });
+          const diamondText = await diamondDialog.innerText();
+          if (!diamondText.includes("$30")) throw new Error("VIP Diamond+ checkout does not show the $30 price");
+          await diamondDialog.locator(".vip-crypto-close").click();
+          await diamondDialog.waitFor({ state: "detached" });
+
+          if (vipWriteRequests.length) {
+            throw new Error(`VIP visual audit triggered an unexpected write request: ${JSON.stringify(vipWriteRequests)}`);
+          }
+          capture.interactionChecks = {
+            vipPlanOrder: planPlacement,
+            discoveryFlow: { opened: true, title: discoveryTitle },
+            goldCryptoCheckout: { opened: true, price: "$10", deliveryChannels },
+            diamondCryptoCheckout: { opened: true, price: "$30" },
+            noPaymentSubmission: vipWriteRequests.length === 0
+          };
         } else if (route === "/btts/predictions/today" || route === "/en/btts/predictions/today") {
           const detailLink = page.locator(".cc3-card a[href], .pcv2__more, .prediction-match-card a[href], .btp-match-card a[href], .hp-mc-card a[href], .fi-match-card a[href], .correct-score-card a[href], .competition-match-card a[href], .vip-plans__card a[href], .vipx .vipx-card a[href]").first();
           if (await detailLink.count()) {
@@ -355,6 +453,7 @@ try {
         routeCount: routes.length,
         viewportCount: viewports.length,
         captureCount: manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0),
+        headingIssueCount: manifest.reduce((sum, item) => sum + (item.headingIssues?.length || 0), 0),
         languageCounts,
         completed: i + 1,
         failures,
@@ -377,6 +476,7 @@ await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
   routeCount: routes.length,
   viewportCount: viewports.length,
   captureCount: manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0),
+  headingIssueCount: manifest.reduce((sum, item) => sum + (item.headingIssues?.length || 0), 0),
   languageCounts,
   benignAbortCount: manifest.reduce((sum, item) => sum + Object.values(item.benignAborts || {}).reduce((acc, list) => acc + list.length, 0), 0),
   completed: manifest.length,
@@ -450,6 +550,6 @@ await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify(finalManifes
 const benignAbortCount = manifest.reduce((sum, item) => sum + Object.values(item.benignAborts || {}).reduce((acc, list) => acc + list.length, 0), 0);
 console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * viewports.length * 2}`);
 console.log(`VISUAL_AUDIT_CONSENT_CAPTURES count=${Object.keys(consentCaptures).length}`);
-console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length} benignAborts=${benignAbortCount}`);
+console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length} benignAborts=${benignAbortCount} headingIssues=${manifest.reduce((sum, item) => sum + (item.headingIssues?.length || 0), 0)}`);
 if (failures.length) console.error(`VISUAL_AUDIT_FAILURES ${JSON.stringify(failures)}`);
 if (manifest.length !== routes.length || failures.length) process.exitCode = 1;

@@ -44,7 +44,7 @@ export default function AICorrectScorePage() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <nav aria-label={lang === 'en' ? 'Breadcrumb' : lang === 'ar' ? 'مسار التنقل' : "Fil d'Ariane"} className="text-xs text-cendre mb-2 max-w-5xl mx-auto px-4 pt-4">
-          <Link href={home} className="hover:text-primary">{t.common.home}</Link>
+          <Link href={home} className="underline underline-offset-2 hover:text-primary">{t.common.home}</Link>
           <span className="mx-1">/</span>
           <span>{lang === 'fr' ? 'Score exact IA' : lang === 'ar' ? 'النتيجة الدقيقة بالذكاء الاصطناعي' : 'AI Correct Score'}</span>
         </nav>

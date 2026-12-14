@@ -1985,14 +1985,14 @@ html, body {
 .bp-site-page p {
   color: var(--at-text-2);
 }
-.page-design a:not(.fi-nav-link),
-.match-analysis-page a,
-.bp-site-page a {
+.page-design a:not(.fi-nav-link):not(.cc3-btn),
+.match-analysis-page a:not(.cc3-btn),
+.bp-site-page a:not(.cc3-btn) {
   color: var(--at-accent-bright);
 }
-.page-design a:not(.fi-nav-link):hover,
-.match-analysis-page a:hover,
-.bp-site-page a:hover {
+.page-design a:not(.fi-nav-link):not(.cc3-btn):hover,
+.match-analysis-page a:not(.cc3-btn):hover,
+.bp-site-page a:not(.cc3-btn):hover {
   color: var(--at-text-1);
 }
 .page-design :is(.btx-card,.btx-combo,.btx-stat,.btx-score,.btx-ai,
