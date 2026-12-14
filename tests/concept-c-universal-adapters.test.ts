@@ -11,6 +11,8 @@ describe('Concept C universal match-card adapters', () => {
     expect(matchCenter).toContain('<ConceptCMatchCard')
     expect(matchCenter).toContain('aiPicks')
     expect(matchCenter).toContain('dataAttributes')
+    expect(matchCenter).toContain("marketNamesOverride={lang === 'fr'")
+    expect(matchCenter).toContain("matchSheet: 'Match details'")
     expect(matchCenter).not.toContain('PredictionCardV2')
   })
 
@@ -25,6 +27,9 @@ describe('Concept C universal match-card adapters', () => {
     expect(freePredictions).toContain('prediction-match-card--editorial')
     const combinedPage = source('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')
     expect(combinedPage).toContain('presentation="editorial"')
+    expect(freePredictions).toContain('legacyCard?: boolean')
+    const protectedOverPage = source('src/app/[locale]/over-2-5/predictions/today/page.tsx')
+    expect(protectedOverPage).toContain('legacyCard')
   })
 
   it('keeps family-specific analysis inside the shared collapsible panel', () => {
