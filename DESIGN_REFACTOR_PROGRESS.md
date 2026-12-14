@@ -2571,3 +2571,10 @@ Requêtes prioritaires observées : `برومو كود melbet` (613 impressions,
 - Écart de périmètre : l'export page-level donne 4 clics sur les 11 URL promotionnelles listées; les rapports antérieurs mentionnaient 6 clics/3 744 impressions. Conserver les deux instantanés datés et ne pas mélanger leurs filtres.
 - OpenSEO n'a pas de connexion Search Console active. L'export suivi dans le dépôt reste la référence disponible; aucun nouvel export post-10 décembre n'a été trouvé.
 - Ne pas fusionner LineBet Sénégal avec LineBet général ni 888Starz bonus avec le tutoriel : leurs titres, canonicals et hreflang sont distincts et leurs intentions aussi.
+
+
+### Précision sur la fenêtre 1xBet et le consentement cookies
+- Le rapport visuel a observé la fenêtre 1xBet après avoir parcouru la page, mais le code `GiftPopup.tsx` montre qu'elle n'est pas affichée au chargement : elle se déclenche après une intention de défilement au-delà de 30 % de la page.
+- Elle est désactivée sur VIP et les pages promotionnelles, clairement étiquetée « Publicité · Lien partenaire », et sa fermeture est mémorisée pour la session (ou pour la journée sur la page prioritaire Over 2.5).
+- Ce comportement est conforme au déclenchement par intention et ne constitue pas un popup automatique au premier écran. Aucun changement recommandé à ce stade.
+- La bannière de consentement cookies reste fixée en bas jusqu'au choix de l'utilisateur et peut recouvrir une partie du footer; c'est un comportement de consentement, pas un défaut de chargement.
