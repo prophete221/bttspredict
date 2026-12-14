@@ -2,10 +2,10 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { ArrowUpRight, CalendarDays, Clock3, Trophy } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Trophy } from 'lucide-react'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { formatCompetitionDate, type CompetitionFeedSnapshot, type CompetitionMatch, type CompetitionPageData } from '@/lib/competition-pages'
-import { useCompetitionFeed } from './useCompetitionFeed'
+import { useCompetitionFeed } from './useCompetitionFeed'\nimport ConceptCMatchCard from './ConceptCMatchCard'\nimport { resolveTeamLogo } from '@/lib/teamLogos'\nimport type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -66,7 +66,7 @@ export default function CompetitionPageContent({ competition, locale, initialFee
           <section className="mt-8" aria-labelledby="competition-fixtures-heading">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><h2 id="competition-fixtures-heading" className="text-xl sm:text-2xl font-bold">{copy.scheduled}</h2><span className="text-xs text-[var(--at-text-3)]">{copy.time}</span></div>
             {feed.status !== 'ready' ? <p role="status" className="rounded-2xl border border-[var(--at-line)] bg-[var(--at-surface-1)] p-6 text-sm text-[var(--at-text-2)]">{feed.status === 'loading' ? copy.loading : copy.error}</p> : matches.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{matches.map(match => <MatchCard key={`${match.date}|${match.home}|${match.away}`} match={match} locale={locale} />)}</div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{matches.map((match, index) => <MatchCard key={`${match.date}|${match.home}|${match.away}`} match={match} locale={locale} index={index} />)}</div>
             ) : <p role="status" aria-live="polite" className="rounded-2xl border border-[var(--at-line)] bg-[var(--at-surface-1)] p-6 text-sm text-[var(--at-text-2)]">{copy.empty}</p>}
           </section>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -79,13 +79,32 @@ export default function CompetitionPageContent({ competition, locale, initialFee
     </div>
   )
 }
-function MatchCard({ match, locale }: { match: CompetitionMatch; locale: Locale }) {
-  const copy = COPY[locale]
+function MatchCard({ match, locale, index }: { match: CompetitionMatch; locale: Locale; index: number }) {
+  const cardData: BttsTodayMatchData = {
+    key: match.id,
+    home: match.home,
+    away: match.away,
+    league: match.league,
+    date: match.date,
+    time: match.time,
+    homeLogo: resolveTeamLogo(match.home),
+    awayLogo: resolveTeamLogo(match.away),
+    aiPicks: match.predictions,
+    dataSource: 'ESPN',
+  }
   return (
-    <article className="competition-match-card min-w-0 rounded-2xl border p-4 sm:p-5" data-match-date={match.date} data-kickoff={match.kickoffAt} style={{ borderColor: 'var(--at-line-strong)', background: 'linear-gradient(145deg,var(--at-surface-2),var(--at-surface-1))' }}>
-      <p className="inline-flex flex-wrap items-center gap-2 text-xs text-[var(--at-text-2)]"><Clock3 size={13} aria-hidden="true" /><time dateTime={match.kickoffAt}>{formatCompetitionDate(match.date, locale)} · {match.time} GMT</time></p>
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3"><p className="min-w-0 break-words text-sm sm:text-base font-semibold">{match.home}</p><span className="text-xs text-[var(--at-text-3)]">{locale === 'ar' ? 'ضد' : 'vs'}</span><p className="min-w-0 break-words text-end text-sm sm:text-base font-semibold">{match.away}</p></div>
-      <div className="mt-4 flex flex-wrap gap-2">{match.predictions.map(pick => <span key={pick.market} className="rounded-lg border border-[var(--at-accent-line)] bg-[var(--at-accent-soft)] px-3 py-2 text-xs text-[var(--at-accent-bright)]">{pick.type} · {pick.prediction === 'Oui' ? copy.yes : copy.no} · {new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(pick.proba)}</span>)}</div>
-    </article>
+    <ConceptCMatchCard
+      match={cardData}
+      index={index}
+      status="scheduled"
+      lang={locale}
+      now={Date.now()}
+      dataAttributes={{
+        'data-match': `${match.home} vs ${match.away}`,
+        'data-match-date': match.date,
+        'data-match-league': match.league,
+        'data-kickoff': match.kickoffAt,
+      }}
+    />
   )
 }
