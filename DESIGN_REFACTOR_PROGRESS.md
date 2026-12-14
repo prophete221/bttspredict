@@ -1,3 +1,10 @@
+## Complément VIP — 14 décembre 2026
+
+- Le contrôle du DOM a révélé que les cartes VIP étaient dans l’ordre HTML Découverte → Gold → Diamond+, alors que le CSS utilisait `order` sur une grille CSS. `order` n’organise pas les éléments Grid : l’ordre attendu n’était donc pas garanti. Les règles de placement explicites `grid-column/grid-row` corrigent maintenant l’ordre Diamond+ → Gold → Découverte sur desktop, tablette et mobile.
+- Le checkout crypto est rendu dans `document.body` par un portail React et ne recevait donc pas les variables définies sous `.vipx`. Un jeu de tokens graphite/saphir dédié a été ajouté à `.vip-crypto-backdrop`, sans toucher aux actions ni à l’API de paiement.
+- Les tests couvrent désormais l’ordre réel des cartes et le thème du portail crypto. Le test visuel de l’ensemble VIP reste à exécuter après le build.
+- Ne pas considérer le thème VIP comme complet avant captures et contrôle des modales FR/EN/AR.
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — CORRECTIONS GLOBALES ET EXPÉRIENCE VIP
 
 - Branche dédiée : `refactor/site-wide-vip-performance-2026-12-14`, issue de la production/main au commit `a93fff7d5d4cb7c25bdc3f201c592f9b68a003c2`. Aucun merge ni déploiement.
