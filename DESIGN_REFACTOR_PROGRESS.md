@@ -3,14 +3,18 @@
 - Base : main après fusion/déploiement PR #219, commit a93fff7d5d4cb7c25bdc3f201c592f9b68a003c2. Branche dédiée : seo/promo-pages-refactor-2026-12-14. Aucun merge ni déploiement de cette branche promotionnelle.
 - Référence GSC 30 jours : 4 219 impressions, 4 clics, CTR calculé 0,095 %. /ar/code-promo-melbet : 3 232 impressions / 4 clics / position 25,82 ; /code-promo-linebet-senegal : 439 / 0 / 25,79 ; /bonus-888starz : 322 / 0 / 21,92 ; /en/code-promo-1xbet : 202 / 0 / 26,52.
 - SERP mobile Sénégal : BTTSPredict absent du top 10 sur les six requêtes testées (Linebet, 1xBet, MelBet, 888Starz, variante anglaise Linebet et requête arabe MelBet).
-- Baseline Lighthouse mobile : accueil 48/100, LCP 19,50 s ; /ar/bonus-888starz 53/100, LCP 9,64 s ; /ar/bonus-888starz-btts221 56/100, LCP 8,73 s. TTFB observé ~70–77 ms : la lenteur mesurée est principalement front-end. L'audit Lighthouse initial était encore partiel (10/20 tests terminés), ne pas le présenter comme un audit final.
+- Audit terminé : 50/50 pages explorées, 20/20 contrôles Lighthouse terminés, 0 échec. Le crawl a toutefois atteint sa limite de 50 pages et signale encore 87 URL non explorées ; ne pas présenter ces 50 pages comme la totalité du site. Lighthouse a testé 10 pages en mobile et les mêmes 10 en desktop ; trois pages promo 888Starz figuraient dans cet échantillon.
+- Baseline mobile : accueil 48/100, LCP 19,50 s ; /ar/bonus-888starz 53/100, LCP 9,64 s ; /ar/bonus-888starz-btts221 56/100, LCP 8,73 s ; /bonus-888starz 56/100, LCP 9,58 s. TTFB promo ~70–77 ms, donc le retard mesuré vient surtout du front-end. Desktop 888Starz : 83–84/100, LCP ~1,58 s.
+- Détail Lighthouse mobile 888Starz : CSS inutilisé 404–417 KiB ; JavaScript inutilisé 235–267 KiB ; cache potentiel 1 275–1 379 KiB ; requêtes bloquant le rendu 4,31–4,39 s ; exécution JS ~1,5 s et travail thread principal ~3,3 s ; logo 888Starz avec ~19 KiB d'économie image possible. Les TTFB sont faibles.
+- Le diagnostic bfcache relève le Cache-Control no-store du HTML ; cette directive est volontaire et conservée pour ne pas affaiblir la confidentialité des pages. Lighthouse classe ce point non actionnable. Les assets fingerprintés /_next/static/ reçoivent en revanche un cache immuable d'un an.
 - Correctifs préparés sur la branche :
   - titles FR/EN/AR et variantes Sénégal/tutoriel raccourcis et différenciés ; descriptions ramenées sous 160 caractères, avec codes exacts et intention transactionnelle.
-  - tests ajoutés pour verrouiller les longueurs de métadonnées.
+  - titles et descriptions des guides FR/EN/AR, des variantes Sénégal/tutoriel et des deux hubs FR/EN raccourcis ; longueur réelle du title bornée à 46 caractères pour laisser la place au suffixe « | BTTSPredict », descriptions sous 160 caractères ; tests ajoutés.
+  - descriptions Article JSON-LD localisées ajoutées pour 1xBet, Melbet, 888Starz et Linebet Sénégal ; métadonnées hubs FR/EN raccourcies.
   - PromoValueContent remplacé par une checklist opérateur courte et utile, afin de supprimer la répétition du bloc générique d'avantages sous chaque landing page.
   - contenu 1xBet / Linebet / Melbet / 888Starz rendu côté serveur ; les actions de copie et CTA sont isolées dans de petits composants client (PromoCodeActions, Star888PromoActions). FAQ 1xBet/Linebet/Melbet rendue avec details natif.
   - logo principal de PromoLandingShell marqué prioritaire ; petits logos secondaires différés.
-  - cache public/.htaccess : ressources fingerprintées /_next/static/ déclarées immuables pendant un an. Les documents HTML restent sans cache.
+  - cache public/.htaccess : ressources fingerprintées /_next/static/ déclarées immuables pendant un an. Les documents HTML restent no-cache/no-store ; le no-store est intentionnel.
 - Préservations : codes VISION221, vipbtts, Bttswin, btts221, liens affiliés, routes, canonicals et hreflang conservés. Aucune page SEO protégée, aucune donnée de pronostics, aucun historique VIP, aucun prix ni paiement modifié.
 - À vérifier avant toute fusion :
   1. CI complet (Vitest, tests Python, lint, TypeScript, export statique).
