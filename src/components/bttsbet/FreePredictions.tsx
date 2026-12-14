@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useAnimations'
 import { resolveTeamLogo } from '@/lib/teamLogos'
 import BookmakerCardLinks from './BookmakerCardLinks'
@@ -9,38 +9,17 @@ import ConceptCMatchCard from './ConceptCMatchCard'
 import type { BttsTodayMatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
-import { generateMatchSlug } from '@/lib/match-slug'
 import { trackAffiliateAction } from '@/lib/affiliateTracking'
-import { analysisHeading } from '@/lib/predictionPresentation'
 import { getDakarDayDiff, getDakarMatchStatus, parseDakarDateTime } from '@/lib/dakar-date'
 import { getDakarDateOffset, publicFixtureKey, selectCalendarItemsForDakarDay, selectFixtureOnlyItems, type PublicCalendarItem } from '@/lib/public-calendar'
-import MissingMarketVipLink from './MissingMarketVipLink'
-import VipMarketTeaser from './VipMarketTeaser'
 import { getGeminiPicks, mergeGeminiMarketPicks, type GeminiPrediction } from '@/lib/gemini-predictions'
 import { filterPredictionsByMarket, type PredictionMarketFilter } from '@/lib/prediction-market-filter'
 import { projectGeminiKeyFact } from '@/lib/match-fact-projection'
-import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
 
 // ─── Helpers ────────────────────────────────────────────────────────────
 function getMatchStatus(date: string, time?: string, now = new Date()): 'live' | 'upcoming' | 'past' {
   const status = getDakarMatchStatus(date, time, now)
   return status === 'finished' ? 'past' : status
-}
-
-function getTimeUntil(date: string, time?: string): { value: string; label: string } | null {
-  if (!date || !time || time === '--:--' || !/^\d{2}:\d{2}$/.test(time)) return null
-  try {
-    const matchDateTime = parseDakarDateTime(date, time)
-    if (!matchDateTime) return null
-    const diffMs = matchDateTime.getTime() - Date.now()
-    if (diffMs < 0) return null
-    const diffMin = Math.floor(diffMs / (1000 * 60))
-    const diffHours = Math.floor(diffMin / 60)
-    const diffDays = Math.floor(diffHours / 24)
-    if (diffDays > 0) return { value: `J-${diffDays}j`, label: 'dans' }
-    if (diffHours > 0) return { value: `${diffHours}h${diffMin % 60 ? ` ${diffMin % 60}m` : ''}`, label: 'dans' }
-    return { value: `${diffMin}min`, label: 'dans' }
-  } catch { return null }
 }
 
 function formatDateShort(dateStr: string, lang: 'fr' | 'en' | 'ar' = 'fr') {
@@ -55,17 +34,6 @@ function formatDateShort(dateStr: string, lang: 'fr' | 'en' | 'ar' = 'fr') {
     if (diffDays === 1) return labels.tomorrow
     return `${labels.weekdays[d.getUTCDay()]} ${day}/${month}`
   } catch { return dateStr }
-}
-
-function observedMatchCountLabel(homeCount: number | undefined, awayCount: number | undefined, lang: Locale): string {
-  const locale = lang === 'en' ? 'en-GB' : lang === 'ar' ? 'ar' : 'fr-FR'
-  const format = (count: number | undefined) => typeof count === 'number' && Number.isInteger(count) && count >= 0
-    ? new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(count)
-    : '—'
-  const counts = `${format(homeCount)} + ${format(awayCount)}`
-  return lang === 'en' ? `Observed matches: ${counts}`
-    : lang === 'ar' ? `المباريات المرصودة: ${counts}`
-      : `Matchs observés : ${counts}`
 }
 
 interface Prediction {
@@ -298,64 +266,6 @@ function TeamLogo({ src, name, size = 48 }: { src?: string; name: string; size?:
 }
 
 // ─── PredictionCard ──────────────────────────────────────────────────────
-function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarketAnalysis; home: string; away: string; lang: Locale }) {
-  const labels = lang === 'en'
-    ? { title: 'Additional markets', goals: 'Team goals', corners: 'Corners', cards: 'Cards', total: 'Match total', scorer: 'Possible scorer', score: 'Possible exact score', over: 'Over', under: 'Under', goalsRecent: 'recent goals', lineup: 'Starting status not confirmed' }
-    : lang === 'ar'
-      ? { title: 'أسواق إضافية', goals: 'أهداف الفريق', corners: 'الركنيات', cards: 'البطاقات', total: 'إجمالي المباراة', scorer: 'الهداف المحتمل', score: 'النتيجة الدقيقة المحتملة', over: 'أكثر من', under: 'أقل من', goalsRecent: 'أهداف حديثة', lineup: 'لم يتم تأكيد التشكيلة الأساسية' }
-      : { title: 'Marchés complémentaires', goals: 'Buts par équipe', corners: 'Corners', cards: 'Cartons', total: 'Total du match', scorer: 'Buteur possible', score: 'Score exact possible', over: 'Plus de', under: 'Moins de', goalsRecent: 'buts récents', lineup: 'Titularisation non confirmée' }
-
-  const rows: Array<{ key: string; icon: string; label: string; pick: ExtraMarketPick }> = []
-  for (const [side, team] of [['home', home], ['away', away]] as const) {
-    const picks = data?.team_goals?.[side]
-    if (!picks) continue
-    for (const [key, pick] of Object.entries(picks)) {
-      if (pick && typeof pick.probability === 'number') rows.push({ key: 'goals-' + side + '-' + key, icon: '⚽', label: labels.goals + ' · ' + team + ' · ' + String(pick.line ?? key.replace('over_', '').replace('_', '.')), pick })
-    }
-  }
-  for (const market of ['corners', 'cards'] as const) {
-    const picks = data?.[market]
-    const icon = market === 'corners' ? '🚩' : '🟨'
-    const marketLabel = market === 'corners' ? labels.corners : labels.cards
-    for (const side of ['home', 'away', 'total'] as const) {
-      const pick = picks?.[side]
-      if (pick && typeof pick.probability === 'number') {
-        const teamLabel = side === 'home' ? home : side === 'away' ? away : labels.total
-        rows.push({ key: market + '-' + side, icon, label: marketLabel + ' · ' + teamLabel, pick })
-      }
-    }
-  }
-  const scorers = (data?.possible_scorers || []).filter(player => player?.name && player?.team)
-  const exact = data?.exact_score
-  if (!rows.length && !scorers.length && !exact?.score) return null
-
-  return (
-    <section className="mt-3 rounded-xl border border-white/10 bg-[#0B1420] p-3 sm:p-4" aria-label={labels.title}>
-      <h4 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--at-lav-bright)]">{labels.title}</h4>
-      {exact?.score && (
-        <div className="mb-2 flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[var(--at-lav-line)] bg-[var(--at-lav-soft)] p-3">
-          <div className="min-w-0"><p className="text-xs font-bold text-[var(--at-lav-bright)]">🎯 {labels.score}</p>{exact.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#91A2B5]">{exact.reason}</p>}</div>
-          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]">{exact.score}</strong><p className="text-[10px] text-[#AAB7C6]">{Math.round(exact.probability * 100)}%</p></div>
-        </div>
-      )}
-      {rows.length > 0 && <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{rows.map(row => (
-        <div key={row.key} className="min-w-0 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
-          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">{row.icon} {row.label}</p>
-          <div className="mt-1 flex items-center justify-between gap-2"><strong className="text-sm text-[#F1F5F9]">{row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}</strong><span className="shrink-0 text-xs font-bold tabular-nums text-[var(--at-lav-bright)]">{Math.round(row.pick.probability * 100)}%</span></div>
-          {row.pick.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
-        </div>
-      ))}</div>}
-      {scorers.length > 0 && <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">{scorers.map(player => (
-        <div key={player.team + '-' + player.name} className="min-w-0 rounded-lg border border-[#2F7DFF]/20 bg-[#2F7DFF]/[0.05] p-3">
-          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">🎯 {labels.scorer} · {player.team}</p>
-          <div className="mt-1 flex items-center justify-between gap-2"><strong className="truncate text-sm text-white">{player.name}</strong><span className="shrink-0 text-xs font-bold text-[#9FC3FF]">{Math.round(player.probability * 100)}%</span></div>
-          <p className="mt-1 text-[10px] text-[#8192A6]">{player.goals_recent} {labels.goalsRecent}</p>
-          {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[var(--at-pending)]">{labels.lineup}</p>}
-        </div>
-      ))}</div>}
-    </section>
-  )
-}
 function PredictionCard({ match, index, initialLocale }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
