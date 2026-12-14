@@ -90,7 +90,7 @@ function formatCountdown({ days, hours, minutes }: { days: number; hours: number
 
 function dayLabelFor(date: string, lang: Locale, now: number): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
-  const diff = getDakarDayDiff(date, new Date(effectiveNow))
+  const diff = getDakarDayDiff(date, new Date(now))
   if (diff === 0) return lang === 'en' ? 'Today' : lang === 'ar' ? 'اليوم' : 'Aujourd’hui'
   if (diff === 1) return lang === 'en' ? 'Tomorrow' : lang === 'ar' ? 'غداً' : 'Demain'
   return null
