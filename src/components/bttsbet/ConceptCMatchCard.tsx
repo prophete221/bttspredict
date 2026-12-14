@@ -444,7 +444,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
           : (CC3_LABELS[lang].yes ?? 'Oui'),
       }] : []),
     ],
-    oddsLabel: oddsHeadingOverride ?? (oddsTiles.length > 0 && oddsProvider ? `💰 ${oddsProvider}` : undefined),
+    oddsLabel: oddsTiles.length > 0 ? (oddsHeadingOverride ?? (oddsProvider ? `💰 ${oddsProvider}` : undefined)) : undefined,
     odds: oddsTiles.length > 0 ? oddsTiles : undefined,
     homeScore: verifiedResult?.homeScore,
     awayScore: verifiedResult?.awayScore,
