@@ -27,8 +27,8 @@ describe('rendu des nouvelles pages depuis le flux courant', () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: width })
     const { container } = render(<CompetitionPageContent competition={getCompetitionPage('bundesliga')!} locale={locale} />)
     const expected = readCurrentCompetitionFeed(feed, now).matches.bundesliga
-    await waitFor(() => expect(container.querySelectorAll('.competition-match-card')).toHaveLength(expected.length))
-    const cards = [...container.querySelectorAll<HTMLElement>('.competition-match-card')]
+    await waitFor(() => expect(container.querySelectorAll('.cc3-card')).toHaveLength(expected.length))
+    const cards = [...container.querySelectorAll<HTMLElement>('.cc3-card')]
     expect(cards.length).toBeGreaterThan(0)
     expect(cards.every(card => Date.parse(card.dataset.kickoff!) > now.getTime())).toBe(true)
     expect(container.textContent).toContain('Bayern Munich')
@@ -51,14 +51,14 @@ describe('rendu des nouvelles pages depuis le flux courant', () => {
   it('indique honnêtement une compétition sans pick courant', async () => {
     const { container } = render(<CompetitionPageContent competition={getCompetitionPage('liga-portugal')!} locale="fr" />)
     await waitFor(() => expect(container.textContent).toContain('Aucune prochaine rencontre avec pronostic disponible'))
-    expect(container.querySelectorAll('.competition-match-card')).toHaveLength(0)
+    expect(container.querySelectorAll('.cc3-card')).toHaveLength(0)
     expect(container.textContent).not.toMatch(/Gemini|Dakar|داكار/i)
   })
   it('ne remplace pas un feed inaccessible par l’ancien snapshot', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('network'))))
     const { container } = render(<CompetitionPageContent competition={getCompetitionPage('bundesliga')!} locale="fr" />)
     await waitFor(() => expect(container.textContent).toContain('temporairement indisponible'))
-    expect(container.querySelectorAll('.competition-match-card')).toHaveLength(0)
+    expect(container.querySelectorAll('.cc3-card')).toHaveLength(0)
   })
 
   it('distingue le H1 des pages compétition entre FR et EN (plus de H1 identiques FR/EN)', async () => {
