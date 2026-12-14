@@ -301,7 +301,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
     aiExtendedMarkets: match.aiExtendedMarkets as BttsTodayExtendedMarkets | undefined,
   }
   const reasonRows = (lang === 'en' ? match.aiReasonsEn : match.aiReasons) || []
-  const marketNotes: Array<{ key: string; label: string; note: string }> = []
+  const marketNotes: Array<{ key: string; label: string; note: string; pending?: boolean }> = []
   const addMarketNote = (key: string, label: string, pick?: ExtraMarketPick) => {
     if (!pick) return
     const parts = [
@@ -334,7 +334,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
       player.reason,
       player.confidence,
     ].filter((part): part is string => Boolean(part))
-    if (details.length) marketNotes.push({ key: `scorer-${player.team}-${player.name}`, label: player.name, note: details.join(' · ') })
+    if (details.length) marketNotes.push({ key: `scorer-${player.team}-${player.name}`, label: player.name, note: details.join(' · '), pending: player.lineup_confirmed === false })
   }
   const additionalAnalysis = (reasonRows.length > 0 || match.formHome || match.formAway || marketNotes.length > 0) ? (
     <div className="space-y-3">
@@ -361,7 +361,7 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
             {marketNotes.map(note => (
               <li key={note.key} className="text-xs leading-relaxed text-[#C8D2DC]">
                 <strong className="text-papier">{note.label}</strong>
-                <p className="mt-0.5 text-[#91A2B5]">{note.note}</p>
+                <p className={`mt-0.5 ${note.pending ? 'text-[var(--at-pending)]' : 'text-[#91A2B5]'}`}>{note.note}</p>
               </li>
             ))}
           </ul>
