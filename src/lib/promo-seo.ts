@@ -115,7 +115,6 @@ export function promoSeoDescription(
 ): string {
   const brand = BRAND[bookmaker]
   const code = CODE[bookmaker]
-  const year = PROMO_CURRENT_YEAR
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel 888Starz : où saisir ${code} et vérifier l’offre dans votre compte. Conditions selon le pays et le compte. 18+.`
     if (lang === 'en') return `888Starz guide: where to enter ${code} and check the offer in your account. Terms vary by country and account. 18+.`
