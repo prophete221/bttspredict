@@ -1,0 +1,33 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const source = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
+
+describe('Concept C universal match-card adapters', () => {
+  it('uses the same Concept C match adapter in the Match Center', () => {
+    const matchCenter = source('src/components/bttsbet/MatchCenter.tsx')
+    expect(matchCenter).toContain("import ConceptCMatchCard from './ConceptCMatchCard'")
+    expect(matchCenter).toContain('<ConceptCMatchCard')
+    expect(matchCenter).toContain('aiPicks')
+    expect(matchCenter).toContain('dataAttributes')
+    expect(matchCenter).not.toContain('PredictionCardV2')
+  })
+
+  it('uses the Concept C match adapter for free prediction cards', () => {
+    const freePredictions = source('src/components/bttsbet/FreePredictions.tsx')
+    expect(freePredictions).toContain("import ConceptCMatchCard from './ConceptCMatchCard'")
+    expect(freePredictions).toContain('<ConceptCMatchCard')
+    expect(freePredictions).toContain('aiExtendedMarkets')
+    expect(freePredictions).toContain('additionalAnalysis')
+    expect(freePredictions).not.toContain('prediction-match-card')
+  })
+
+  it('keeps family-specific analysis inside the shared collapsible panel', () => {
+    const adapter = source('src/components/bttsbet/ConceptCMatchCard.tsx')
+    expect(adapter).toContain('additionalAnalysis?: ReactNode')
+    expect(adapter).toContain('{additionalAnalysis}')
+    expect(adapter).toContain('dataAttributes?')
+    expect(adapter).toContain('statusLabel?')
+  })
+})
