@@ -27,7 +27,7 @@
  * l'interactif (partage, logos réels, teaser VIP) arrive en ReactNode slots.
  */
 
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
@@ -296,12 +296,13 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
-export default function ConceptCMatchCard({ match, index, status, lang, now }: {
+export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis }: {
   match: MatchData
   index: number
   status: CardStatus
   lang: Locale
   now: number
+  additionalAnalysis?: ReactNode
 }) {
   const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
   const vKeyFact = localized(match.aiKeyFact, match.aiKeyFactEn)
@@ -362,7 +363,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
   if (vAnalysis) analysisBits.push(vAnalysis)
   if (vOddsInsight) analysisBits.push(vOddsInsight)
   if (vAbsences) analysisBits.push(vAbsences)
-  const hasDetails = !!(vKeyFact || vFormSummary || analysisBits.length > 0)
+  const hasDetails = !!(vKeyFact || vFormSummary || analysisBits.length > 0 || additionalAnalysis)
 
   const analysisPanel = hasDetails
     ? {
@@ -374,6 +375,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now }: {
             {analysisBits.length > 0 && (
               <p>{analysisBits.reduce<string[]>((acc, bit, i) => (i === 0 ? [bit] : [...acc, ' ', bit]), [])}</p>
             )}
+            {additionalAnalysis}
             <div className="pcv2__details-actions">
               <ShareAnalysisButton
                 home={match.home}
