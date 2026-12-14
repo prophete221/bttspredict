@@ -1,5 +1,3 @@
-'use client'
-
 import Star888PromoClient from '@/components/bttsbet/Star888PromoClient'
 
 type Lang = 'fr' | 'en' | 'ar'
