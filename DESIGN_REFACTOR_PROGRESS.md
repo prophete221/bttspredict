@@ -2541,3 +2541,10 @@ Aucun script supprimé. README corrigé sur la fausse rétention à 90 archives 
 - PR #216 — affichage immédiat Match Center : tests, narrative guards, lint, typecheck et build statique verts; captures visuelles encore en cours. PR ouverte, non fusionnée, non déployée.
 - PR #217 — `maintenance.html` noindex : tests, narrative guards, lint, typecheck et build statique verts; captures visuelles encore en cours. PR ouverte, non fusionnée, non déployée.
 - PR #215 — documentation/feuille de route prête pour revue, non fusionnée. Les rapports et le README sur sa branche reflètent le statut actuel.
+
+
+### Anomalie VIP supplémentaire — source de l'historique
+- Le composant live `src/app/vip/VipWinHistory.tsx` charge `/win-history.json` et utilise `selectWonMainHistoryEntries`; la fonction `src/lib/vipWinHistory.ts` filtre les victoires de l'historique principal sans filtre `tier` ou publication VIP.
+- Le Worker VIP contient une table privée `vip_publications`, mais ses routes publiques exposées ne fournissent pas d'historique VIP public; seules les routes admin peuvent lire le statut de publication. Aucun endpoint public dédié n'a été trouvé.
+- Conséquence : l'interface intitulée « Historique VIP » affiche des victoires de l'historique principal, pas une preuve indépendante de pronostics VIP publiés. Les libellés vides mentionnent explicitement « historique principal », mais le titre de section peut créer une confusion.
+- Ne pas exposer directement `vip_publications` ni les données privées du Worker. Décision requise avant correction : soit assumer clairement que cette section présente les victoires vérifiées du registre principal, soit créer un endpoint public strictement limité aux publications VIP déjà approuvées et partageables. Ne pas inventer de résultats VIP ni afficher des enregistrements privés.
