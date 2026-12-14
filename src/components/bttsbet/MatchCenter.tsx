@@ -4,8 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
-import { getDakarDateString, getDakarDayDiff, getDakarMatchStatus, isDakarKickoffUpcomingOrUnscheduled, parseDakarDateTime } from '@/lib/dakar-date'
-import { KICKOFF_I18N } from '@/lib/i18n-extras'
+import { getDakarDateString, getDakarDayDiff, getDakarMatchStatus, isDakarKickoffUpcomingOrUnscheduled } from '@/lib/dakar-date'
 import BookmakerCardLinks from './BookmakerCardLinks'
 import { getGeminiPicks } from '@/lib/gemini-predictions'
 import { groupGeminiItemsByDakarDay, prioritizeMatchCenterItems, selectUpcomingGeminiItems } from '@/lib/match-center-window'
@@ -66,25 +65,6 @@ interface HistoryRecord {
 
 const hasFinalResult = (record?: HistoryRecord) =>
   Boolean(record?.finalScore || record?.status === 'WON' || record?.status === 'LOST')
-
-/** Unités locales du compte à rebours (jours / heures / minutes). */
-const CD_UNITS: Record<Locale, [string, string, string]> = {
-  fr: ['j', 'h', 'min'],
-  en: ['d', 'h', 'min'],
-  ar: ['ي', 'س', 'د'],
-}
-
-/** « Commence dans 45 min » — delta lisible vers le prochain coup d'envoi Dakar. */
-function formatCountdown(ms: number, lang: Locale): string {
-  const [du, hu, mu] = CD_UNITS[lang] ?? CD_UNITS.fr
-  const mins = Math.max(0, Math.floor(ms / 60_000))
-  const d = Math.floor(mins / 1440)
-  const h = Math.floor((mins % 1440) / 60)
-  const m = mins % 60
-  if (d >= 1) return `${d} ${du} ${h} ${hu}`
-  if (h >= 1) return `${h} ${hu} ${m} ${mu}`
-  return `${m} ${mu}`
-}
 
 function formatCardDate(dateStr: string, lang: Locale): string {
   try {
