@@ -316,3 +316,25 @@ Fournir un rapport vérifiable et concis, accompagné des fichiers de preuve :
 GLM travaille uniquement sur cette branche isolée et suit cette feuille de route à la lettre. Il ne choisit pas lui-même de sacrifier une page performante pour améliorer un score d'audit. Il ne modifie aucun texte ou titre hors des pages promotionnelles explicitement éligibles et listées. Toutes les pages qui reçoivent des clics ou ont une bonne position Google sont protégées. Les corrections techniques doivent préserver leur contenu et leur SEO.
 
 **Aucun merge. Aucun déploiement. Aucune modification de production.** Attendre la vérification indépendante de ChatGPT et l'autorisation explicite de l'utilisateur.
+
+
+---
+
+# ADDENDUM PRIORITAIRE — AUDIT AVANT TOUTE REFONTE (14/12/2026)
+
+La phase d'exécution de cette feuille de route est désormais précédée d'une phase d'audit indépendante obligatoire. Lire et suivre intégralement `GLM_AUDIT_FIRST_MISSION_2026-12-14.md`.
+
+## Ordre mis à jour
+1. Audit général sans modification du code.
+2. Dépôt des rapports, captures, preuves GSC, listes protégées/éligibles et proposition de refonte dans `reports/glm-audit/`.
+3. Arrêt obligatoire et attente de validation de ChatGPT et de l'utilisateur.
+4. Après validation seulement, implémentation par lots isolés selon le plan approuvé.
+
+## Parcours et design
+Tous les parcours, étapes, actions, destinations, règles, données et résultats existants doivent rester strictement identiques. La refonte demandée porte sur le design visuel uniquement. Ne pas réinventer l'expérience fonctionnelle.
+
+## Promotions sans clic
+GLM doit établir, à partir de données GSC datées et de preuves, pourquoi les pages promotionnelles n'obtiennent pas de clics. Les chiffres historiques cités dans le fichier d'audit sont des indices à vérifier, jamais des métriques à présenter comme actuelles. Distinguer faits confirmés, hypothèses et points non vérifiables.
+
+## Règle d'arrêt
+Aucun code, CSS, texte, titre, metadata, configuration, parcours ou donnée applicative ne doit être modifié pendant la phase d'audit. Aucun merge ni déploiement à aucune étape sans autorisation expresse.
