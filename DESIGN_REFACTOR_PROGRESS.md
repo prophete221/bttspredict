@@ -1,3 +1,17 @@
+# MISE À JOUR COURANTE — 14 DÉCEMBRE 2026 — PR #214
+
+- Dépôt : `prophete221/bttspredict`. Branche dédiée : `design/concept-c-universal-implementation-2026-12-14`.
+- HEAD vérifié : `8311e2df46a679d8bcdd4b81caaa0abd0b7c7943`. PR #214 ouverte, non fusionnée. `main` reste sur `8ad9ab51599f64f4fa073386f90342f99d36c9a9`.
+- CI build/checks : run `49251574620`, succès. Tests applicatifs, gardes narrative, ESLint, TypeScript et export statique réussis. Les étapes de déploiement, VIP privé et routage sont ignorées dans ce run PR.
+- Audit visuel : run `49251574603`, succès. 178 routes × 6 viewports = 1 068 captures, 108 planches de contact, 0 échec de capture. Manifeste inspecté : `/politique-confidentialite` ne déborde pas à 320 ou 360 px (ni aux quatre autres viewports). La vérification de clic depuis l'accueil confirme `/vip#historique-vip`, cible présente et visible.
+- Les captures compactes des pages protégées et les planches de contact ont été téléchargées et inspectées. Les mesures de débordement du manifeste sont toutes négatives pour les routes contrôlées. Cela ne remplace pas une revue qualitative détaillée de chaque capture pleine résolution.
+- Contrôle SEO : le log de build indique 179 pages HTML et 176 meta descriptions présentes. Le script `scripts/verify-seo.mjs` ne liste pas les chemins sans description : les trois routes restent à identifier. Ne pas modifier les pages SEO protégées.
+- Affichage des pronostics : le gate CSS `.mc3d` a été retiré de MatchCenter et les cartes sont conçues pour apparaître immédiatement. Les captures montrent 13 cartes sur `/btts/predictions/today` et 29 sur l'accueil, mais le manifeste ne mesure pas le délai entre navigation et premier rendu de pronostic. Mesure runtime dédiée encore requise.
+- Aucun merge, aucun déploiement, aucune modification de production. Ne pas déclarer la mission terminée avant identification des trois routes sans description et mesure du délai d'apparition.
+- Prochaine étape : ajouter une mesure Playwright du premier pronostic visible sur mobile 390 px et desktop 1440 px; identifier les trois HTML sans description à partir de l'export exact; puis relancer les contrôles sur tout nouveau SHA.
+
+---
+
 # Progression de la refonte professionnelle globale — BTTSPredict
 
 > **ÉTAT COURANT — 12 DÉCEMBRE 2026 — CORRECTION RTL ET VALIDATION ÉLARGIE**
