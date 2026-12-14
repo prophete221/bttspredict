@@ -36,7 +36,7 @@ async function walk(dir) {
  * Any requestfailed with an error code other than net::ERR_ABORTED is always a
  * real failure and is never classified as benign.
  */
-const BENIGN_ABORT_RESOURCE_TYPES = new Set(["fetch", "script", "stylesheet", "other"]);
+const BENIGN_ABORT_RESOURCE_TYPES = new Set(["fetch", "script", "stylesheet", "other", "image"]);
 async function checkAbortedUrl(url) {
   try {
     const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000) });
