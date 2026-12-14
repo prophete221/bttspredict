@@ -4,23 +4,29 @@
    ═══════════════════════════════════════════════════════════════ */
 
 .vipx {
+  /* VIP follows the site's graphite / sapphire identity. Keep the lavender
+     navigation emblem isolated; the VIP page itself uses the shared blue tokens. */
+  --at-lav: var(--at-accent);
+  --at-lav-bright: var(--at-accent-bright);
+  --at-lav-soft: var(--at-accent-soft);
+  --at-lav-line: var(--at-accent-line);
   --vipx-bg: #0B1017;
   --vipx-bg-2: #111A24;
   --vipx-card: #111A24;
   --vipx-card-2: #182433;
-  --vipx-gold: var(--at-lav-bright);
-  --vipx-gold-hi: var(--at-lav-bright);
-  --vipx-gold-deep: var(--at-lav);
-  --vipx-gold-soft: color-mix(in srgb,var(--at-lav) 13%,transparent);
-  --vipx-line: color-mix(in srgb,var(--at-lav) 24%,transparent);
-  --vipx-line-faint: color-mix(in srgb,var(--at-lav) 12%,transparent);
+  --vipx-gold: var(--at-accent-bright);
+  --vipx-gold-hi: var(--at-accent-bright);
+  --vipx-gold-deep: var(--at-accent-deep);
+  --vipx-gold-soft: var(--at-accent-soft);
+  --vipx-line: var(--at-accent-line);
+  --vipx-line-faint: color-mix(in srgb,var(--at-accent) 12%,transparent);
   --vipx-text: #EAF0F6;
   --vipx-muted: #AAB7C5;
   --vipx-wa: #25d366;
   --vipx-wa-deep: #128c50;
   --vipx-radius: 18px;
   --vipx-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  --vipx-shadow-gold: 0 14px 44px color-mix(in srgb,var(--at-lav) 22%,transparent);
+  --vipx-shadow-gold: 0 14px 44px rgba(101, 185, 232, 0.22);
 
   background:
     radial-gradient(1100px 520px at 85% -5%, color-mix(in srgb,var(--at-lav) 10%,transparent), transparent 60%),
