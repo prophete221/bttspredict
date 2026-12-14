@@ -251,3 +251,14 @@ Le run de publication #2731 (`49279389588`) a réussi les tests, narrative guard
 La PR #214 est publiée en production au commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. Le run #2731 / `49279389588` est terminé avec succès : FTP allowlist (1 675 chemins, exit 0), `.htaccess` STOR direct, vérification live, allowlist AR 16/16, canonical 4/4, sitemap HTTP 200 (79 URL, 15/15 promos, zéro erreur). Les suppressions AR et le pruning distant ont été ignorés par le workflow. Les détails et les anomalies ouvertes figurent dans le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md`.
 
 Un défaut d'apparition tardive des cartes Match Center a été confirmé en production; sa cause est identifiée et le correctif est soumis en PR #216, sans fusion ni déploiement. Une anomalie technique SEO sur `/maintenance.html` reste à corriger : directive robots `noarchive` seule, sans `noindex`.
+
+
+## Dernier état opérationnel — 14 décembre 2026
+
+- Production PR #214 confirmée; run #2731 réussi. 1 675 fichiers ciblés transférés, .htaccess publié, allowlist AR 16/16, canonical 4/4, sitemap 79 URL et 15/15 pages promo vérifiées.
+- Correctif de latence du Match Center en PR #216 : première carte mesurée à 11,7–11,9 s en production; HTML initial sans carte alors que les JSON répondent en moins de 100 ms. Rendu SSR depuis le flux de build proposé; CI tests/build verts, captures visuelles en cours.
+- Correctif noindex `maintenance.html` en PR #217; tests/build verts, captures visuelles en cours.
+- Revue visuelle homepage : 390×844 une colonne, 1440×900 deux colonnes, pas d'overflow; pages AR RTL et VIP sans overflow.
+- Promotions : 18 routes vérifiées, codes et liens affiliés conservés; contenu éditorial daté du 10 décembre déjà en production. Le fichier GSC suivi dans le dépôt couvre 10 nov.–7 déc. et précède cette mise à jour.
+- Source « Historique VIP » à clarifier : composant actuel fondé sur l'historique public; aucune source publique VIP indépendante trouvée.
+- Feuille de route et rapports consolidés dans PR #215, non fusionnée. Aucune fusion ni publication supplémentaire sans autorisation explicite.
