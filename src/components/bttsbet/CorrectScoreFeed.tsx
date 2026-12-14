@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { filterUpcomingCorrectScorePicks, type CorrectScorePick } from '@/lib/correctScorePredictions'
-import { PredictionCardCompact } from '@/components/design/ConceptC/PredictionCardCompact'\nimport { generateMatchSlug } from '@/lib/match-slug'\nimport { localizedPath } from '@/lib/i18n'\nimport VipMarketTeaser from './VipMarketTeaser'\nimport '@/components/design/ConceptC/concept-c.css'
+import { PredictionCardCompact } from '@/components/design/ConceptC/PredictionCardCompact'
+import { generateMatchSlug } from '@/lib/match-slug'
+import { localizedPath } from '@/lib/i18n'
+import VipMarketTeaser from './VipMarketTeaser'
+import TeamLogo from './TeamLogo'
+import '@/components/design/ConceptC/concept-c.css'
 
 type Locale = 'fr' | 'en' | 'ar'
 const COPY = {
@@ -71,8 +76,8 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
                 matchSheet: locale === 'en' ? 'Match details' : locale === 'ar' ? 'تفاصيل المباراة' : 'Fiche du match',
                 extraMarketsAria: locale === 'en' ? 'Exact score prediction' : locale === 'ar' ? 'توقع النتيجة الدقيقة' : 'Pronostic de score exact',
               }}
-              homeLogoSlot={<span className="cc3-logoslot"><span className="cc3-teamlogo"><span>{pick.home.slice(0, 2).toUpperCase()}</span></span></span>}
-              awayLogoSlot={<span className="cc3-logoslot"><span className="cc3-teamlogo"><span>{pick.away.slice(0, 2).toUpperCase()}</span></span></span>}
+              homeLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.homeLogo} name={pick.home} /></span>}
+              awayLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.awayLogo} name={pick.away} /></span>}
               extraMarkets={[{ id: 'exact-score', label: locale === 'en' ? '🎯 Exact score' : locale === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact', selection: pick.score }]}
               vipTeaserSlot={<VipMarketTeaser locale={locale} />}
               analysisPanel={pick.reason ? {
