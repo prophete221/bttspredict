@@ -117,3 +117,10 @@ Le flux `predictions.json` est daté du 14-12-2026 02:15Z et `win-history.json` 
 Mesure navigateur de la homepage : placeholder puis 29 cartes visibles dans une fenêtre observée de 0 à 5 secondes. Le navigateur ne permettait pas de lire les API Performance/console; aucune mesure exacte en millisecondes n'est disponible. Cause isolée : MatchCenter attendait `Promise.all` entre le flux pronostics et l'historique. Correctif et test en PR #216, encore draft/non fusionnée.
 
 **Anomalie SEO ouverte confirmée :** `/maintenance.html` répond 200, manque de meta description et ne contient que `robots=noarchive`; robots.txt autorise le crawl. Les pages `/predictions-archive/` et `/vip-admin/admin.html` ont respectivement `noindex,follow` et `noindex,nofollow`. Corriger la page maintenance sur une branche dédiée.
+
+
+## Addendum — inventaire ciblé des scripts, 14 décembre 2026
+
+Le dépôt main contient 66 éléments dans `scripts/` (dont un bytecode Python). Le workflow de déploiement ne lance pas `prune-archives.mjs`; il vérifie l'inventaire complet et bloque toute suppression d'archives. Le script `prune-archives.mjs` est non destructif et son test conserve 125 fichiers byte-identiques. Les anciennes mentions de rétention à 90 archives dans README/rapports sont obsolètes; README corrigé dans la branche documentaire.
+
+Scripts actifs confirmés : `prune-arabic-nonpromo.mjs` (postbuild), `prepare-ar-match-popup-cleanup.mjs`, `prepare-stale-match-deletions.mjs` (plans FTP ciblés), `visual-audit-all-pages.mjs` (workflow visuel), `analyze_with_gemini.py` (alias de `enrich_predictions.py`). Les scripts `capture-lot2.py` et `verify-lot2-visual.py` sont historiques PR #165 et codent un chemin local et un port obsolètes; ils ne doivent pas être utilisés comme QA courante. Un `.pyc` est suivi par Git, mais aucune suppression n'a été effectuée. Aucun script n'a été supprimé sur la base de son nom seul.
