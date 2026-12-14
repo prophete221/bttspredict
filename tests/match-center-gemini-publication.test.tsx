@@ -152,7 +152,8 @@ describe('Match Center Gemini-only publication', () => {
       json: async () => ({ free: [livePick] }),
     })
     await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(1))
-    expect(container.textContent).toContain(livePick.match)
+    expect(container.textContent).toContain(livePick.home)
+    expect(container.textContent).toContain(livePick.away)
   })
 
   it('covers every current public-feed Gemini card with a generated FR/EN Match route', () => {
