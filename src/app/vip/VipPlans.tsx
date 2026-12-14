@@ -3,7 +3,6 @@
 // Présentation premium responsive issue de la référence visuelle; les actions restent reliées aux parcours réels.
 
 import type { Locale } from '@/lib/i18n'
-import VipEmblem from '@/components/bttsbet/VipEmblem'
 import { CryptoLogo } from './CryptoLogos'
 import { motion } from 'framer-motion'
 
@@ -157,10 +156,19 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
             <span><CheckIcon />{t.trust3}</span>
           </div>
         </div>
-        <div className="vip-plans__emblem" aria-hidden="true">
-          <div className="vip-plans__emblem-ring"><VipEmblem size={64} active /></div>
-          <small>BTTSPREDICT</small>
-        </div>
+        <motion.div className="vip-plans__motion-art" aria-hidden="true" initial={false}>
+          <motion.div className="vip-plans__orbit vip-plans__orbit--one" animate={{ rotate: 360 }} transition={{ duration: 22, repeat: Infinity, ease: 'linear' }} />
+          <motion.div className="vip-plans__orbit vip-plans__orbit--two" animate={{ rotate: -360 }} transition={{ duration: 16, repeat: Infinity, ease: 'linear' }} />
+          <motion.div className="vip-plans__trophy" animate={{ y: [0, -7, 0], rotateY: [0, 8, 0, -8, 0] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}>
+            <span className="vip-plans__trophy-ball"><i /></span>
+            <span className="vip-plans__trophy-wing vip-plans__trophy-wing--left" />
+            <span className="vip-plans__trophy-wing vip-plans__trophy-wing--right" />
+            <span className="vip-plans__trophy-stem" />
+            <span className="vip-plans__trophy-base" />
+          </motion.div>
+          <motion.span className="vip-plans__energy" animate={{ opacity: [.25, .8, .25], scale: [.94, 1.06, .94] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }} />
+          <small>BTTSPREDICT · VIP</small>
+        </motion.div>
       </motion.div>
 
       <div className="vip-plans__section-head">
@@ -214,6 +222,23 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans{padding-top:30px;padding-bottom:34px;color:var(--at-text-1)}
         .vip-plans__hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:230px;padding:34px 38px;border:1px solid var(--at-lav-line);border-radius:var(--at-r-lg);overflow:hidden;background:linear-gradient(90deg,rgba(7,12,19,.97) 0%,rgba(7,12,19,.86) 48%,rgba(7,12,19,.48) 100%),url('/images/vip-stadium-hero.jpg') center right/cover no-repeat,var(--site-card-surface);box-shadow:0 22px 60px rgba(0,0,0,.26)}
         .vip-plans__hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.025) 50%,transparent 65%)}
+        .vip-plans__motion-art{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 230px;width:230px;height:210px;perspective:900px;isolation:isolate}
+        .vip-plans__motion-art small{position:absolute;bottom:0;font-size:9px;letter-spacing:.32em;font-weight:800;color:rgba(222,235,255,.72);text-shadow:0 0 14px rgba(65,154,255,.65)}
+        .vip-plans__orbit{position:absolute;border-radius:50%;pointer-events:none;filter:drop-shadow(0 0 8px rgba(49,153,255,.65))}
+        .vip-plans__orbit--one{width:205px;height:82px;border:2px solid rgba(77,177,255,.9);transform:rotate(-25deg);box-shadow:0 0 18px rgba(35,139,255,.24),inset 0 0 12px rgba(35,139,255,.2)}
+        .vip-plans__orbit--two{width:178px;height:70px;border:1px solid rgba(255,198,91,.9);transform:rotate(48deg);box-shadow:0 0 15px rgba(255,181,69,.3)}
+        .vip-plans__trophy{position:relative;width:116px;height:156px;transform-style:preserve-3d;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65))}
+        .vip-plans__trophy-ball{position:absolute;z-index:3;top:0;left:31px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 28% 22%,#fff 0 4%,#c7e4ff 8%,#4d7b9f 25%,#0a1725 58%,#02070d 78%);border:1px solid rgba(211,236,255,.9);box-shadow:inset -8px -10px 16px #02060b,0 0 20px rgba(64,160,255,.7)}
+        .vip-plans__trophy-ball:before,.vip-plans__trophy-ball:after{content:'';position:absolute;background:rgba(3,12,22,.88);border:1px solid rgba(220,238,255,.3)}
+        .vip-plans__trophy-ball:before{width:18px;height:18px;left:17px;top:16px;transform:rotate(22deg);clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)}
+        .vip-plans__trophy-ball:after{width:10px;height:10px;left:2px;top:7px;clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)}
+        .vip-plans__trophy-wing{position:absolute;top:39px;width:48px;height:78px;background:linear-gradient(120deg,#fff2c8 0%,#d9a64d 16%,#60401b 38%,#f8d88b 54%,#6b471d 78%,#f9e4a7 100%);border:1px solid rgba(255,226,157,.85);filter:drop-shadow(0 0 9px rgba(255,184,76,.35));clip-path:polygon(50% 0,100% 18%,82% 100%,50% 82%,18% 100%,0 18%)}
+        .vip-plans__trophy-wing--left{left:3px;transform:rotate(-20deg) skewY(8deg)}
+        .vip-plans__trophy-wing--right{right:3px;transform:rotate(20deg) skewY(-8deg)}
+        .vip-plans__trophy-stem{position:absolute;top:103px;left:47px;width:22px;height:29px;background:linear-gradient(90deg,#493016,#f8d98a 30%,#8a5a22 68%,#fff0bd);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+        .vip-plans__trophy-base{position:absolute;top:128px;left:27px;width:62px;height:16px;border-radius:4px;background:linear-gradient(180deg,#fff1b8,#bd8b3d 35%,#33200d 70%,#d9ae62);box-shadow:0 7px 15px rgba(0,0,0,.6)}
+        .vip-plans__energy{position:absolute;width:155px;height:155px;border-radius:50%;background:radial-gradient(circle,rgba(40,138,255,.2),rgba(40,138,255,.08) 48%,transparent 70%);filter:blur(5px);z-index:-1}
+        @media(max-width:640px){.vip-plans__motion-art{flex-basis:128px;width:128px;height:148px;transform:scale(.72);transform-origin:center right;margin-inline-start:-22px;margin-inline-end:-22px}.vip-plans__hero{gap:6px}}
         .vip-plans__hero-copy{position:relative;z-index:1;max-width:670px}
         .vip-plans__hero h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.6rem);font-weight:850;line-height:1.04;letter-spacing:-.055em;background:linear-gradient(110deg,var(--at-text-1) 20%,var(--at-lav-bright) 82%);background-clip:text;-webkit-background-clip:text;color:transparent}
         .vip-plans__subtitle{margin:0;color:var(--at-text-2);font-size:clamp(.9rem,1.6vw,1.05rem);line-height:1.6}
