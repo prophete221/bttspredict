@@ -11,6 +11,7 @@ import { groupGeminiItemsByDakarDay, prioritizeMatchCenterItems, selectUpcomingG
 import { resolveMatchPageLogos } from '@/lib/matchPageLogos'
 import { resolveTeamLogoSrc } from '@/lib/teamLogoOverrides'
 import ConceptCMatchCard from './ConceptCMatchCard'
+import buildTimePredictions from '../../../public/predictions.json'
 import type { BttsTodayMatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
 import type { GeminiPrediction } from '@/lib/gemini-predictions'
 // useLayoutEffect isomorphe (évite le warning SSR React)
@@ -89,44 +90,68 @@ function formatCardDate(dateStr: string, lang: Locale): string {
   } catch { return dateStr }
 }
 
+function getBuildTimeItems(): FeedItem[] {
+  const raw: FeedItem[] = [
+    ...(Array.isArray(buildTimePredictions.free) ? buildTimePredictions.free : []),
+    ...(Array.isArray(buildTimePredictions.predictions) ? buildTimePredictions.predictions : []),
+  ] as FeedItem[]
+  return raw.map(item => ({ ...item, predictions: getGeminiPicks(item) }))
+}
+
 export default function MatchCenter({ initialLocale }: { initialLocale?: Locale } = {}) {
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
 
-  const [items, setItems] = useState<FeedItem[]>([])
+  const [initialItems] = useState<FeedItem[]>(() => getBuildTimeItems())
+  const [items, setItems] = useState<FeedItem[]>(initialItems)
   const [results, setResults] = useState<Map<string, HistoryRecord>>(new Map())
-  const [loading, setLoading] = useState(true)
-  const [dataDate, setDataDate] = useState('')
+  const [loading, setLoading] = useState(initialItems.length === 0)
+  const [dataDate, setDataDate] = useState(() => String(buildTimePredictions.lastUpdated || '').slice(0, 10))
   const dakarToday = getDakarDateString()
   // Horloge partagée du compte à rebours — cadence 30 s, synchronisée sur l'horloge du navigateur.
   // pour l'ensemble des cartes (évite 44 intervalles individuels).
-  const [nowTs, setNowTs] = useState<number>(0)
+  const [nowTs, setNowTs] = useState<number>(() => Date.now())
   const gridRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([
-      fetch('/predictions.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/win-history.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([pred, hist]) => {
-      if (cancelled) return
-      const raw: FeedItem[] = [
-        ...(Array.isArray(pred?.free) ? pred.free : []),
-        ...(Array.isArray(pred?.predictions) ? pred.predictions : []),
-      ]
-      const normalizedItems: FeedItem[] = raw.map(item => ({
-        ...item,
-        predictions: getGeminiPicks(item),
-      }))
-      setItems(normalizedItems)
-      if (pred?.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
-      const map = new Map<string, HistoryRecord>()
-      const recs: HistoryRecord[] = hist?.geminiOnly === true ? hist.history || [] : []
-      for (const rec of recs) map.set(`${rec.match}|${rec.date}`, rec)
-      setResults(map)
-      setLoading(false)
-    })
+
+    // Les pronostics ne doivent jamais attendre le flux d'historique :
+    // la copie intégrée au build est déjà affichée, puis remplacée par le feed live.
+    fetch('/predictions.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Public predictions feed unavailable')
+        return response.json()
+      })
+      .then(pred => {
+        if (cancelled) return
+        const raw: FeedItem[] = [
+          ...(Array.isArray(pred?.free) ? pred.free : []),
+          ...(Array.isArray(pred?.predictions) ? pred.predictions : []),
+        ]
+        setItems(raw.map(item => ({ ...item, predictions: getGeminiPicks(item) })))
+        if (pred?.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
+        setLoading(false)
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    // L'historique enrichit les badges de résultats, mais ne bloque pas les cartes.
+    fetch('/win-history.json')
+      .then(response => response.ok ? response.json() : null)
+      .then(hist => {
+        if (cancelled || !hist) return
+        const map = new Map<string, HistoryRecord>()
+        const recs: HistoryRecord[] = hist?.geminiOnly === true ? hist.history || [] : []
+        for (const rec of recs) map.set(`${rec.match}|${rec.date}`, rec)
+        setResults(map)
+      })
+      .catch(() => {
+        // Les cartes de pronostics restent utilisables sans les badges d'historique.
+      })
+
     return () => { cancelled = true }
   }, [])
 

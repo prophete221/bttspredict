@@ -44,7 +44,7 @@ describe('Concept C universal match-card adapters', () => {
     expect(source('src/components/bttsbet/CompetitionPageContent.tsx')).not.toContain('now={Date.now()}')
     expect(source('src/components/bttsbet/FreePredictions.tsx')).not.toContain('now={Date.now()}')
     const matchCenter = source('src/components/bttsbet/MatchCenter.tsx')
-    expect(matchCenter).toContain('useState<number>(0)')
+    expect(matchCenter).toContain('useState<number>(() => Date.now())')
     expect(matchCenter).toContain('window.requestAnimationFrame(() => setNowTs(Date.now()))')
     expect(matchCenter).toContain('window.setInterval(() => setNowTs(Date.now()), 30_000)')
     expect(matchCenter).not.toContain('now={nowTs}')

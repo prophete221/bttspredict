@@ -131,6 +131,31 @@ describe('Match Center Gemini-only publication', () => {
     expect(container.querySelector('a[href*="barcelona-vs-arsenal"]')).toBeNull()
   })
 
+  it('renders the build-time picks immediately and does not wait for win history', async () => {
+    const kickoff = futureDakarKickoff(3)
+    const livePick = testPick('Live Seed Test', 'Test League', kickoff.time, kickoff.date)
+    let resolvePredictions!: (value: { ok: boolean; json: () => Promise<unknown> }) => void
+    const predictionsRequest = new Promise<{ ok: boolean; json: () => Promise<unknown> }>(resolve => {
+      resolvePredictions = resolve
+    })
+    const historyRequest = new Promise<{ ok: boolean; json: () => Promise<unknown> }>(() => {})
+    vi.stubGlobal('fetch', vi.fn((url: string) => url === '/predictions.json' ? predictionsRequest : historyRequest))
+
+    const { container } = render(<MatchCenter initialLocale="fr" />)
+
+    // Static build data must be rendered before either network request resolves.
+    expect(container.querySelectorAll('article').length).toBeGreaterThan(0)
+
+    // The live prediction response replaces the seed even while history is still pending.
+    resolvePredictions({
+      ok: true,
+      json: async () => ({ free: [livePick] }),
+    })
+    await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(1))
+    expect(container.textContent).toContain(livePick.home)
+    expect(container.textContent).toContain(livePick.away)
+  })
+
   it('covers every current public-feed Gemini card with a generated FR/EN Match route', () => {
     const feed = JSON.parse(readFileSync('public/predictions.json', 'utf8'))
     const raw: Array<Record<string, unknown>> = Array.isArray(feed.free) ? feed.free : Array.isArray(feed.predictions) ? feed.predictions : []
