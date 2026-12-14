@@ -37,6 +37,7 @@ describe('Concept C universal match-card adapters', () => {
     expect(adapter).toContain('const [clientNow, setClientNow] = useState(0)')
     expect(adapter).toContain('useEffect(() => { setClientNow(Date.now()) }, [])')
     expect(adapter).toContain('effectiveNow > 0 && fine === \'scheduled\'')
+    expect(adapter).toContain('getDakarDayDiff(date, new Date(now))')
     expect(source('src/components/bttsbet/CompetitionPageContent.tsx')).not.toContain('now={Date.now()}')
     expect(source('src/components/bttsbet/FreePredictions.tsx')).not.toContain('now={Date.now()}')
     const matchCenter = source('src/components/bttsbet/MatchCenter.tsx')
