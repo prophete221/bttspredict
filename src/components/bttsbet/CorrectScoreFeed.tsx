@@ -66,7 +66,7 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
               </div>
               <div className="correct-score-card__match">
                 <div className="correct-score-card__team"><TeamLogo src={pick.homeLogo} name={pick.home} /><span>{pick.home}</span></div>
-                <div className="correct-score-card__score" aria-label={'Exact score ' + pick.score}>{pick.score}</div>
+                <div className="correct-score-card__score" aria-label={`Exact score ${pick.score}`}>{pick.score}</div>
                 <div className="correct-score-card__team"><TeamLogo src={pick.awayLogo} name={pick.away} /><span>{pick.away}</span></div>
               </div>
             </article>
