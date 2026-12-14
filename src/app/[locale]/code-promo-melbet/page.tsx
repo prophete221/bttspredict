@@ -79,7 +79,7 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="melbet" />
+      <LocalizedPromoClient bookmaker="melbet" lang={lang} />
       <PromoValueContent bookmaker="melbet" lang={lang} />
       <PromoRelatedLinks bookmaker="melbet" lang={lang} />
     </>
