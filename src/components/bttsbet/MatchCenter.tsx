@@ -338,16 +338,6 @@ function MatchCard({ m, lang, results, nowTs }: {
     homeLogo,
     awayLogo,
     aiPicks,
-    aiKeyFact: m.ai_key_fact,
-    aiAnalysis: m.ai_analysis,
-    aiFormSummary: m.ai_form_summary,
-    aiAbsences: m.ai_absences,
-    aiOddsInsight: m.ai_odds_insight,
-    aiKeyFactEn: m.ai_key_fact_en,
-    aiAnalysisEn: m.ai_analysis_en,
-    aiFormSummaryEn: m.ai_form_summary_en,
-    aiAbsencesEn: m.ai_absences_en,
-    aiOddsInsightEn: m.ai_odds_insight_en,
     odds: m.odds ?? null,
     aiExtendedMarkets: m.aiExtendedMarkets,
   }
@@ -398,6 +388,7 @@ function MatchCard({ m, lang, results, nowTs }: {
       primaryMarket={aiPicks[0]?.market}
       resultBadgeOverride={resultBadge}
       dimmed={isFinished}
+      showMissingMarketLink={false}
       dataAttributes={{ 'data-match': m.match, 'data-match-date': m.date, 'data-match-league': m.league }}
     />
   )
