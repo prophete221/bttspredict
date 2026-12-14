@@ -2446,3 +2446,47 @@ Branche documentaire : `docs/refresh-roadmap-readme-reports-2026-12-14`. PR #215
 - Un échec de publication, rollback incomplet, régression SEO, perte de données ou défaut de sécurité est bloquant.
 - Aucun déploiement supplémentaire, aucune suppression FTP, aucune fusion de PR #215 sans contrôle et autorisation.
 - Toute modification applicative se fait sur une branche dédiée; pages SEO protégées et flux de données restent hors périmètre sauf autorisation explicite.
+
+
+## 2026-12-14 — Production verified; latency root cause isolated
+
+### Publication #2731 — closed successfully
+- Run `49279389588`, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`: **success**.
+- FTP allowlist transfer: success, 1,675 paths confirmed, exit code 0; no broad deletion.
+- `.htaccess` direct STOR: success.
+- Live maintenance endpoint probe: HTTP 200 expected.
+- Arabic promo allowlist: 16/16 compliant (5 promo routes allowed; 11 other AR routes blocked).
+- Canonical host / trailing slash: 4/4 passed.
+- Published sitemap: HTTP 200, 79 URLs, 15/15 promo pages validated, 0 errors.
+- Rollback not invoked. AR static cleanup and remote pruning were skipped by workflow conditions; do not infer that they were run.
+- Evidence artifact: `deploy-safe-plan-49279389588`, artifact ID `16748914207`.
+
+### Production route checks
+- FR home, EN home, BTTS predictions FR/EN, Over 2.5 FR/EN, combined BTTS+Over, VIP and Arabic promo routes sampled: HTTP 200.
+- Arabic 1xBet, MelBet and 888Starz promo routes sampled: HTTP 200 and HTML `lang="ar" dir="rtl"`.
+- `/ar/` returns 404, but it is **not a missing localized homepage regression**: the published sitemap does not define an Arabic homepage or Arabic sports-prediction family; Arabic coverage is intentionally limited to listed promo pages. Do not add an Arabic home route as a quick fix.
+- Legacy Arabic 888Starz route `/ar/bonus-888starz-btts221` also returns HTTP 200 and remains in the sitemap; inspect its relationship to the canonical promo route before any redirect/removal.
+- Public feed `predictions.json`: HTTP 200, `lastUpdated=2026-12-14T02:15:21.767Z`.
+- Public history `win-history.json`: HTTP 200, `generatedAt=2026-12-14T02:24:20.051Z`; 581 verified entries, 394 WON / 187 LOST, current period through 2026-12-14. These are observed source values, not a request to rewrite displayed statistics.
+- VIP page order is correct in live content: plans first, history at bottom; trial 72h/$3 bookmaker deposit, Gold $10/30 days, Diamond+ $30/30 days and supported crypto networks visible. No real payment was submitted.
+
+### Confirmed latency defect and correction in progress
+- Browser observation of the production homepage: initial navigation showed the matches counter placeholder and zero prediction cards; all 29 cards appeared within the next 5-second observation window. Exact milliseconds and console/network logs were unavailable in this browser environment; do not invent them.
+- Root cause in `src/components/bttsbet/MatchCenter.tsx`: initial `items` state is empty and `loading=true`; an effect awaited `Promise.all(predictions.json, win-history.json)` before setting any picks. A slow history response therefore delayed predictions even when the prediction feed was already available.
+- Fix is isolated on `fix/home-matchcenter-first-paint-2026-12-14`, PR #216 (draft, not merged): seed MatchCenter from build-time `public/predictions.json`, update it from live `/predictions.json`, and load `/win-history.json` independently so history never blocks cards. Added regression test with history intentionally pending.
+- PR #216 CI/preview and post-fix runtime comparison are still required. No merge or deployment authorized by this checkpoint.
+
+### SEO anomaly discovered during live verification
+- `/predictions-archive/` is correctly `noindex, follow`.
+- `/vip-admin/admin.html` is correctly `noindex,nofollow`.
+- `/maintenance.html` returns HTTP 200, has no meta description, and its exact robots tag is only `noarchive`; `robots.txt` allows crawling. This contradicts an older note claiming `noindex,nofollow,noarchive`. It is an open technical SEO anomaly and must be corrected to `noindex,nofollow,noarchive` on a dedicated branch, then verified live. Do not treat it as the public site maintenance interstitial: the main site itself is live.
+- Node deprecation warnings (punycode, url.parse, Actions Node 20 forced to 24) are non-blocking technical cleanup items, not current test failures.
+
+### Updated execution order
+1. Complete PR #216 validation and prove first-paint behavior; do not deploy before green checks.
+2. Correct and verify the `/maintenance.html` robots directive.
+3. Finish mobile/desktop/RTL qualitative audit and responsive checks.
+4. Finish protected SEO checks and promo route/content review.
+5. Verify VIP anchor/history interactions and safe payment flow in non-production/sandbox only.
+6. Complete promotion-page improvements, then technical inventory.
+7. Refresh all reports and README with final evidence; keep PR #215 draft until review and explicit merge approval.
