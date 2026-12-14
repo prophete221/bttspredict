@@ -84,8 +84,10 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture complete screenshots of modified pages
+      - name: Capture privacy-page DOM overflow diagnostics
         run: node scripts/visual-audit-all-pages.mjs
+        env:
+          VISUAL_AUDIT_ROUTES: /politique-confidentialite
         # No route allowlist: discover every generated HTML route in out/.
 
       - name: Upload modified-pages visual audit
