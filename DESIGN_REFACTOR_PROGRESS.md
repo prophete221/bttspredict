@@ -1,3 +1,14 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — COULEURS ET MARCHÉS DES CARTES CONCEPT C
+
+- Demande utilisateur précisée avec capture : la coche Oui doit rester verte, mais le symbole X et le libellé Non doivent être rouges; l'icône cible des lignes BTTS et Over 2.5 doit être rouge. Les marchés complémentaires Team Over, cartons, corners et buteur possible conservent leurs données de production et leur marqueur rouge.
+- Correctif sur `PredictionCardCompact.tsx` : classe d'état explicite `cc3-side--oui/non` et attribut `data-pick`; les couleurs dépendent désormais du choix réel, plus d'un style vert partagé.
+- Correctif sur `concept-c.css` : cible des marchés rouge, indicateur rouge des marchés complémentaires, bouton « Fiche du match » avec texte bleu nuit très contrasté sur fond bleu clair.
+- Correctif sur `MatchCenter.tsx` : les marqueurs des marchés complémentaires sont activés dans toutes les langues, pas uniquement en arabe.
+- Commits successifs : `c6337f1`, `e3b619e`, `4caafca`. PR #219 reste en brouillon, non fusionnée, non déployée. Vérifier les workflows et captures visuelles avant de déclarer le rendu validé.
+- Aucun changement à l'historique VIP, aux flux/données, ni aux textes ou métadonnées SEO protégés.
+
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — RÉGRESSION VIP MOBILE ET FILTRES HOME EN
 
 - Branche dédiée : `fix/vip-mobile-home-date-shells-2026-12-14`, issue de `main` après la fusion de PR #218 (base `75849ceb168c3fbfefce99320f5c740c5b7bc3da`).
