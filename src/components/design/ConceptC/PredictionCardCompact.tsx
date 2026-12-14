@@ -300,11 +300,15 @@ function MarketRow({
   const probClamped = Math.max(0, Math.min(100, market.prob));
   return (
     <div className="cc3-mkt" data-market={market.id}>
-      <span className="cc3-mname">{stripCardEmoji(market.name)}</span>
-      <span className="cc3-side cc3-side--on">
-        {market.pick === "oui" ? `✅ ${labels.yes}` : `✖️ ${labels.no}`}
+      <span className="cc3-market-heading">
+        <span className="cc3-mname"><Target size={13} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(market.name)}</span>
+        {market.primary && labels.probabilityLabel && <span className="cc3-prob-label">{stripCardEmoji(labels.probabilityLabel)}</span>}
       </span>
-      {market.primary && labels.probabilityLabel && <span className="cc3-prob-label">{labels.probabilityLabel}</span>}
+      <span className="cc3-side cc3-side--on">
+        {market.pick === "oui"
+          ? <><Check size={12} strokeWidth={2.8} aria-hidden="true" />{stripCardEmoji(labels.yes)}</>
+          : <><X size={12} strokeWidth={2.8} aria-hidden="true" />{stripCardEmoji(labels.no)}</>}
+      </span>
       <div
         className="cc3-bar"
         role="progressbar"
@@ -367,7 +371,7 @@ function ActionButton({
   if (href) {
     return (
       <a className={cls} href={href} data-cc3-action={action}>
-        {label}
+        <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(label)}
       </a>
     );
   }
@@ -376,7 +380,7 @@ function ActionButton({
        réellement actif, sans aria-disabled, clic délégué au parent client. */
     return (
       <button type="button" className={cls} data-cc3-action={action}>
-        {label}
+        <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(label)}
       </button>
     );
   }
@@ -391,7 +395,7 @@ function ActionButton({
       aria-disabled="true"
       title={unavailableTitle}
     >
-      {label}
+      <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(label)}
     </button>
   );
 }
@@ -485,7 +489,7 @@ export function PredictionCardCompact({
         {topPick && <span className="cc3-badge cc3-badge--fire"><Flame size={12} aria-hidden="true" />{stripCardEmoji(labels.topPickBadge)}</span>}
         {vipUnlocked && <span className="cc3-badge cc3-badge--vip"><Gem size={12} aria-hidden="true" />{stripCardEmoji(labels.vipUnlockedBadge)}</span>}
         {vipLocked && <span className="cc3-badge cc3-badge--vip"><LockKeyhole size={11} aria-hidden="true" />{stripCardEmoji(labels.vipBadge)}</span>}
-        {status === "upcoming" && <span className="cc3-badge cc3-badge--soon">{labels.soon}</span>}
+        {status === "upcoming" && <span className="cc3-badge cc3-badge--soon"><Clock3 size={12} aria-hidden="true" />{stripCardEmoji(labels.soon)}</span>}
         {status === "live" && <span className="cc3-badge cc3-badge--live"><Zap size={12} aria-hidden="true" />{stripCardEmoji(badgeLive)}</span>}
         {isFinished && <span className="cc3-badge cc3-badge--done"><Flag size={12} aria-hidden="true" />{stripCardEmoji(labels.done)}</span>}
         {showIdBadge && <span className="cc3-mnum">#{data.id}</span>}
@@ -510,7 +514,7 @@ export function PredictionCardCompact({
             <div className="cc3-result">
               {results!.map((r, i) => (
                 <div className="cc3-rrow" key={`${i}-${r.name}-${r.note}`}>
-                  {r.name}
+                  {stripCardEmoji(r.name)}
                   <span className={`cc3-res ${r.status ? `cc3-res--${r.status}` : r.ok ? "cc3-res--ok" : "cc3-res--no"}`}>{r.note}</span>
                 </div>
               ))}
