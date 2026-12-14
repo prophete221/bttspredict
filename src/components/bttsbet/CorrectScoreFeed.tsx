@@ -84,16 +84,16 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
                 matchUrl: localizedPath(`/match/${generateMatchSlug(pick.home, pick.away, pick.date)}`, locale),
               }}
               labels={{
-                analyse: locale === 'en' ? 'Score details' : locale === 'ar' ? 'تفاصيل النتيجة' : 'Détails du score',
-                matchSheet: locale === 'en' ? 'Match details' : locale === 'ar' ? 'تفاصيل المباراة' : 'Fiche du match',
-                extraMarketsAria: locale === 'en' ? 'Exact score prediction' : locale === 'ar' ? 'توقع النتيجة الدقيقة' : 'Pronostic de score exact',
+                analyse: locale === 'ar' ? 'تفاصيل النتيجة' : 'Détails du score',
+                matchSheet: locale === 'ar' ? 'تفاصيل المباراة' : 'Fiche du match',
+                extraMarketsAria: locale === 'ar' ? 'توقع النتيجة الدقيقة' : 'Pronostic de score exact',
               }}
               homeLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.homeLogo} name={pick.home} /></span>}
               awayLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.awayLogo} name={pick.away} /></span>}
-              extraMarkets={[{ id: 'exact-score', label: locale === 'en' ? '🎯 Exact score' : locale === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact', selection: pick.score }]}
+              extraMarkets={[{ id: 'exact-score', label: locale === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact', selection: pick.score }]}
               vipTeaserSlot={<VipMarketTeaser locale={locale} />}
               analysisPanel={pick.reason ? {
-                summary: locale === 'en' ? 'Score rationale' : locale === 'ar' ? 'سبب النتيجة' : 'Justification du score',
+                summary: locale === 'ar' ? 'سبب النتيجة' : 'Justification du score',
                 content: <p>{pick.reason}</p>,
               } : undefined}
               showIdBadge={false}
