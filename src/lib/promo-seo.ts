@@ -15,9 +15,8 @@
  *   - année courante injectée depuis la date de build Dakar (fraîcheur
  *     permanente sans prétendre à une vérification d'offre datée) ;
  *   - code partenaire exact dans le title, la description et le H1 ;
- *   - avantages confirmés par le propriétaire (300 %, cashback, bonus
- *     hebdomadaires, free spins, tous pays) ;
- *   - date de mise à jour honnête (date de build) pour la fraîcheur.
+ *   - avantages annoncés, avec conditions et éligibilité à vérifier ;
+ *   - date de génération éditoriale clairement distinguée d'une vérification d'offre.
  *
  * Les cinq pages SEO protégées, les URL, canonical, hreflang, redirections et
  * codes partenaires exacts restent inchangés.
@@ -147,23 +146,5 @@ export function promoSeoH1(
   }
   if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
   if (lang === 'en') return `${brand} promo code ${year}: ${code}`
-  return `برومو كود ${brand} ${year}: ${code}`
-}
-
-export function promoSeoH1(
-  bookmaker: PromoSeoBookmaker,
-  lang: PromoSeoLang,
-  variant: 'main' | 'senegal' = 'main',
-): string {
-  const brand = BRAND[bookmaker]
-  const code = CODE[bookmaker]
-  const year = PROMO_CURRENT_YEAR
-  if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221`
-    if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221`
-    return `برومو كود Linebet السنغال ${year}: VISION221`
-  }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
-  if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
   return `برومو كود ${brand} ${year}: ${code}`
 }
