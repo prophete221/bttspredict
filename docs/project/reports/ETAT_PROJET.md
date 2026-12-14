@@ -130,3 +130,14 @@ Le test existant `npm test -- tests/seo-preservation.test.ts` réussit (8 tests)
 - **Validation :** 50 fichiers Vitest, 25 tests Python, lint, TypeScript et build statique réussis dans Actions. `predictions.json` public répond HTTP 200. Les preuves détaillées sont consignées dans `RAPPORT_CORRECTION_PREFLIGHT_FTP_GEMINI_2026-11-05.md`.
 - **Limite locale :** l’installation `npm ci` locale a échoué sur saturation des inodes; les contrôles complets ont été exécutés avec succès dans le runner distant. Aucun autre worktree n’a été nettoyé ou modifié.
 - **Décision :** aucune action supplémentaire n’est en attente pour le correctif autorisé; aucune autre modification applicative n’est incluse dans cette mise à jour d’état.
+
+
+## Mise à jour du 14 décembre 2026 — état courant après fusion PR #214
+
+- Référence main : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`, fusion PR #214.
+- Workflow de publication : [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
+- Dernier état observé : tests, narrative guards, lint et typecheck réussis; build statique en cours. FTP et production non confirmés à cet instant.
+- Déploiement code-only + site-wide-cards; aucune actualisation des pronostics, résultats, historique, transferts ou VIP dans ce run.
+- Audit automatisé : 178 routes × 6 viewports, 1 068 captures et zéro échec de capture. La revue qualitative pleine résolution et le contrôle post-FTP restent à faire.
+- Priorités : vérifier la fin du run et le FTP, vérifier le site public, auditer visuellement chaque page, mesurer le délai du premier pronostic, puis identifier les méthodes réellement obsolètes par recherche de références.
+- Référence documentaire : `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`.
