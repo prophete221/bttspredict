@@ -239,6 +239,7 @@ export interface PredictionCardCompactProps {
   extraMarkets?: ConceptCExtraMarketRow[];
   /** false → masque le badge « #id » (défaut : true, maquettes de démo) */
   showIdBadge?: boolean;
+  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string }
 }
 
 function Logo({ logo, alt }: { logo?: ConceptCLogo; alt: string }) {
@@ -400,6 +401,7 @@ export function PredictionCardCompact({
   analysisPanel,
   extraMarkets,
   showIdBadge = true,
+  dataAttributes,
 }: PredictionCardCompactProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsOverride };
   const {
@@ -441,6 +443,7 @@ export function PredictionCardCompact({
       data-match-id={data.id}
       data-status={status}
       aria-label={`${data.home} vs ${data.away} · ${data.league}`}
+      {...dataAttributes}
     >
       {/* Bandeau : ligue · horodatage · chips · badges */}
       <div className="cc3-top">
