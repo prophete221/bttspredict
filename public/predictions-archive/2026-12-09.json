@@ -36686,7 +36686,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-14T02:21:25.889Z"
     },
     {
       "id": "lincolnc-vs-norwichc-2026-12-13",

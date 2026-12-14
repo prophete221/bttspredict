@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T20:46:09.828Z",
+  "generatedAt": "2026-12-14T02:24:20.051Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1091,
-    "won": 799,
-    "lost": 292,
-    "pending": 80,
+    "total": 1098,
+    "won": 801,
+    "lost": 297,
+    "pending": 103,
     "unverifiable": 434,
-    "archivedTotal": 1605,
-    "rate": 73.2,
+    "archivedTotal": 1635,
+    "rate": 73,
     "gold": {
-      "total": 886,
-      "won": 652,
-      "lost": 234,
-      "rate": 73.6
+      "total": 893,
+      "won": 654,
+      "lost": 239,
+      "rate": 73.2
     },
     "standard": {
       "total": 205,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 754,
-        "won": 564,
-        "lost": 190,
-        "rate": 74.8
+        "total": 758,
+        "won": 565,
+        "lost": 193,
+        "rate": 74.5
       },
       "over25": {
-        "total": 337,
-        "won": 235,
-        "lost": 102,
-        "rate": 69.7
+        "total": 340,
+        "won": 236,
+        "lost": 104,
+        "rate": 69.4
       }
     },
     "trend14": [
@@ -142,19 +142,110 @@
       },
       {
         "date": "2026-12-13",
-        "total": 39,
-        "won": 23,
-        "lost": 16,
-        "rate": 59
+        "total": 46,
+        "won": 25,
+        "lost": 21,
+        "rate": 54.3
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-13",
-      "days": 115
+      "to": "2026-12-14",
+      "days": 116
     }
   },
   "history": [
+    {
+      "date": "2026-12-13",
+      "match": "Crystal Palace vs Manchester United",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-14T02:21:25.889Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Lyon vs Marseille",
+      "league": "Ligue 1",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-14T02:21:02.829Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Lyon vs Marseille",
+      "league": "Ligue 1",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-14T02:21:02.829Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Napoli vs AC Milan",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-14T02:21:02.828Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Napoli vs AC Milan",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-14T02:21:02.828Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Real Valladolid vs Tenerife",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-14T02:21:02.828Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Real Valladolid vs Tenerife",
+      "league": "LaLiga 2",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-14T02:21:02.828Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
     {
       "date": "2026-12-13",
       "match": "Deportivo vs Athletic Club",
