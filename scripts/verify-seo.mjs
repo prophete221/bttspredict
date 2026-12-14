@@ -72,7 +72,7 @@ function main() {
       if (!title) missingTitles.push(relPath)
       else pageMeta.set(relPath, { title, canonical: extractCanonical(html) })
 
-      const isPromoRoute = /(^|\\/)(?:codes-promo|promo-codes|code-promo-[^/]+|bonus-888starz[^/]*|linebet-promo-code)(?:\\/|\\.html$)/i.test(relPath)
+      const isPromoRoute = /(^|\/)(?:codes-promo|promo-codes|code-promo-[^/]+|bonus-888starz[^/]*|linebet-promo-code)(?:\/|\.html$)/i.test(relPath)
       if (isPromoRoute && title && title.length > 60) longPromoTitles.push({ path: relPath, length: title.length, title })
       if (description) {
         descriptions += 1
