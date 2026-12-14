@@ -7,7 +7,7 @@
  *   - cashback
  *   - weekly bonuses
  *   - free spins every week
- *   - partner codes usable in every country worldwide
+ *   - partner codes communicated for international use, subject to local eligibility
  *
  * Benefits are described as announced, not guaranteed. Country/account
  * eligibility and activation conditions must be checked with each operator.
