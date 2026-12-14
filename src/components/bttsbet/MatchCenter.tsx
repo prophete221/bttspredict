@@ -101,7 +101,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
   const dakarToday = getDakarDateString()
   // Horloge partagée du compte à rebours — cadence 30 s, synchronisée sur l'horloge du navigateur.
   // pour l'ensemble des cartes (évite 44 intervalles individuels).
-  const [nowTs, setNowTs] = useState<number>(() => Date.now())
+  const [nowTs, setNowTs] = useState<number>(0)
   const gridRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -132,6 +132,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
 
   // Compte à rebours temps réel — cadence 30 s, synchronisée sur l'horloge du navigateur.
   useEffect(() => {
+    setNowTs(Date.now())
     const id = window.setInterval(() => setNowTs(Date.now()), 30_000)
     return () => window.clearInterval(id)
   }, [])
@@ -347,7 +348,6 @@ function MatchCard({ m, lang, results, nowTs }: {
       index={0}
       status={cardStatus}
       lang={lang}
-      now={nowTs}
       labelsOverride={lang === 'fr' ? {
         analyse: 'Analyse et données',
         matchSheet: 'Fiche du match',
