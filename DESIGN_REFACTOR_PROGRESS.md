@@ -1,3 +1,15 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — VITRINE VIP PREMIUM
+
+- Demande : refonte de la mise en page globale de l'espace VIP pour présenter les abonnements comme des produits premium, sans aspect blog ni surcharge visuelle.
+- Inspection live de `/vip` effectuée : le contenu est déjà organisé plans → étapes → note → historique. Les trois offres avaient toutefois une hiérarchie trop faible (cartes presque identiques) et l'accent lavande dominait l'ensemble. L'historique long est constitué d'accordéons de résultats, pas de prose éditoriale.
+- Refonte visuelle CSS dans `src/app/vip/VipPlans.tsx` : palette graphite/noir et bleu saphir, hero plus sobre, Diamond+ prioritaire, Gold en deuxième niveau, Découverte clairement secondaire, boutons crypto bleus contrastés, étapes compactées et note légale discrète. Ordre mobile : Diamond+, Gold, Découverte.
+- Test de contrat ajouté dans `tests/vip-emblem.test.ts` pour la hiérarchie, la palette et les règles responsive.
+- L'audit navigateur n'a pas pu capturer de véritables viewports 390/360 px; la partie mobile a été évaluée par DOM/CSS. Un contrôle Playwright visuel reste requis avant validation finale.
+- Fichier `VipWinHistory.tsx` et section historique VIP non modifiés. Aucun flux de paiement, route, données, contenu ou métadonnée SEO protégé modifié.
+- Branche `fix/vip-mobile-home-date-shells-2026-12-14`, PR #219 toujours non fusionnée et non déployée. Attendre CI et audit visuel; pas de production sans autorisation explicite.
+
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — COULEURS ET MARCHÉS DES CARTES CONCEPT C
 
 - Demande utilisateur précisée avec capture : la coche Oui doit rester verte, mais le symbole X et le libellé Non doivent être rouges; l'icône cible des lignes BTTS et Over 2.5 doit être rouge. Les marchés complémentaires Team Over, cartons, corners et buteur possible conservent leurs données de production et leur marqueur rouge.
