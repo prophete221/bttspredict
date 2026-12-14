@@ -35,7 +35,7 @@
 
 Données primaires (export xlsx du 09/12, fenêtre 28 j) : `/ar/code-promo-melbet` 4 clics / 3 024 impressions / **pos 25,25** ; `/code-promo-linebet-senegal` 0 clic / 388 impr. / pos 25,73 ; `/bonus-888starz` 0 clic / 299 impr. / pos 22,73 ; `/en/code-promo-1xbet` 0 clic / 202 impr. / pos 26,49. Export 3 mois Linebet (05/12) : **0 clic sur toutes les requêtes Linebet** malgré 705 impressions. Les positions 19–29 (pages 2–3) rendent le CTR quasi nul ; les concurrents en tête affichent code + bonus + année + CTA (captures du 10/12). Les titles transactionnels actuels (avec code + année + « 300 % ») ont été déployés **après** la fenêtre de données : leur effet n'est pas encore mesurable.
 
-**Classification réglementaire** : 442 URLs → **426 PROTECTED_NO_CONTENT_CHANGE** (clics, positions ≤10, liste explicite, non-promo, prudence 11–20) · **10 BLOCKED_GSC_DATA_MISSING** (promos sans confirmation 90 j — protégées par défaut) · 6 OUT_OF_SCOPE. **`SEO_EDITABLE_PROMO_URLS.csv` = 0 URL éligible** : aucune page ne remplit les conditions cumulatives §3.3 (même `/code-promo-linebet-senegal`, à 0 clic sur 28 j et 90 j, tombe dans la bande de position 11–20 → protégée par prudence). **Aucune modification éditoriale n'est donc autorisée dans la suite de la mission sans instruction écrite contraire.**
+**Classification réglementaire** : 442 URLs classées → **426 PROTECTED_NO_CONTENT_CHANGE** (clics, positions ≤10, liste explicite, non-promo, prudence 11–20) · **10 BLOCKED_GSC_DATA_MISSING** (promos sans confirmation 90 j — protégées par défaut) · 6 OUT_OF_SCOPE. **Le périmètre réel du gel éditorial est donc 436 pages** (426 strictes + 10 protégées par défaut) ; les 6 OUT_OF_SCOPE sont des routes système non indexables (recompte du 15/12 : 442 lignes, 0 doublon, 426+10+6 = 442 — voir AUDIT_COMPLEMENT_PHASE2_2026-12-15.md §2). **`SEO_EDITABLE_PROMO_URLS.csv` = 0 URL éligible** : aucune page ne remplit les conditions cumulatives §3.3 (même `/code-promo-linebet-senegal`, à 0 clic sur 28 j et 90 j, tombe dans la bande de position 11–20 → protégée par prudence). **Aucune modification éditoriale n'est donc autorisée dans la suite de la mission sans instruction écrite contraire.**
 
 ## 4. Défauts UX visuels confirmés (captures datées)
 
@@ -68,3 +68,16 @@ Direction validée par le propriétaire appliquée à tout le site : **noir/grap
 2. **Trancher le sort des pages AR indexées** (P1) : réactivation vs redirection autorisée vs abandon assumé du signal.
 3. **Autoriser (ou non) les corrections techniques** : D2 (403→404 serveur), D3 (flux compact), D4 (hreflang on-page), D5 (lang à la source) — chacune séparément, avec son périmètre exact.
 4. **Confirmer le gel éditorial des promos** (liste blanche vide) ou instruire explicitement une exception.
+
+---
+
+## 9. ADDENDUM PHASE 2 (15/12/2026) — vérifications complémentaires demandées par le propriétaire
+
+Complément détaillé avec preuves : **`AUDIT_COMPLEMENT_PHASE2_2026-12-15.md`** (+ CSV `AR_40_URLS_STATUT_GSC_MAPPING.csv` et `MATCH_242_URLS_STATUT_GSC.csv`). Aucune modification de code, donnée, SEO ou fonctionnalité — le diff du commit ne contient que des rapports.
+
+1. **40 URL AR (P1)** : liste exacte livrée (famille d'ancienne route + équivalents FR/EN attendus). Mesure du 15/12 : **39 × 404, 1 × 200** (promo Melbet). Non-promo : 3 clics / 508 impressions / 28 j. Aucune restauration ni redirection effectuée — décision A/B/C attendue.
+2. **442 vs 426** : recompte exact = 442 lignes (426 PROTECTED + 10 BLOCKED + 6 OUT_OF_SCOPE) ; **gel éditorial réel = 436 pages**. Formulation du résumé corrigée en conséquence.
+3. **403 match (P2)** : sur les 242 URL match GSC, **208 × 403, 34 × 404, 0 × 200** ; les 9 pages avec clics sont toutes cassées. Cause racine démontrée : répertoires résiduels sans `index.html` sur le serveur + `Options -Indexes`. Options S1/S2/S3 proposées, préservant URL, résultats et données.
+4. **predictions.json (P3)** : double chargement confirmé par le manifeste (7 routes × 3 viewports ; `/competitions` re-télécharge en réseau via `cache:'no-store'`) ; composants responsables identifiés (Navbar sur toutes les pages pour un seul champ, MatchCenter sans graine sur l'accueil, etc.). **Correction de Phase 1 : le fichier servi = 709 313 octets** (route compacte), non 1,1 Mo ; **servi sans compression** (gzip possible : −89 %) ; le JSON brut 1,1 Mo est de plus embarqué dans le bundle JS.
+5. **hreflang/lang (D4/D5)** : `lang` déjà corrigé en production (postbuild OK). **D4 était un faux positif** : hreflang présent (`hrefLang`, valide) sur 77/179 pages ; vraies lacunes = 102 pages (match + 9 non-match) et **page n°1 sans paire `fr`**.
+6. **Parcours** : 39 routes testées en production — 26 × 200, 4 × 301 legacy conformes, `/ar` 404 attendu ; marqueurs HTML présents ; **aucune divergence** avec les 30 parcours documentés (paiements VIP non exercés, par nature).
