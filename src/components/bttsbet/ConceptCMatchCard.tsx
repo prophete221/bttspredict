@@ -27,7 +27,7 @@
  * l'interactif (partage, logos réels, teaser VIP) arrive en ReactNode slots.
  */
 
-import { useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
@@ -90,7 +90,7 @@ function formatCountdown({ days, hours, minutes }: { days: number; hours: number
 
 function dayLabelFor(date: string, lang: Locale, now: number): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
-  const diff = getDakarDayDiff(date, new Date(now))
+  const diff = getDakarDayDiff(date, new Date(effectiveNow))
   if (diff === 0) return lang === 'en' ? 'Today' : lang === 'ar' ? 'اليوم' : 'Aujourd’hui'
   if (diff === 1) return lang === 'en' ? 'Tomorrow' : lang === 'ar' ? 'غداً' : 'Demain'
   return null
@@ -304,7 +304,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   index: number
   status: CardStatus
   lang: Locale
-  now: number
+  now?: number
   additionalAnalysis?: ReactNode
   statusLabel?: string
   dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string; 'data-kickoff'?: string }
@@ -320,6 +320,11 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   countdownLabelOverride?: string | null
   showMissingMarketLink?: boolean
 }) {
+  // Use a deterministic first render on both server and browser. The live clock
+  // starts after hydration, avoiding a server/client timestamp mismatch.
+  const [clientNow, setClientNow] = useState(0)
+  useEffect(() => { setClientNow(Date.now()) }, [])
+  const effectiveNow = typeof now === 'number' ? now : clientNow
   const cardLabels: Partial<ConceptCLabels> = {
     ...CC3_LABELS[lang],
     ...labelsOverride,
@@ -347,7 +352,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     if (s === 'live') return 'live'
     if (s === 'finished') return 'finished'
     return 'scheduled'
-  }, [status, match.date, match.time, now, verifiedResult])
+  }, [status, match.date, match.time, effectiveNow, verifiedResult])
   const otherMissingMarket: MissingMarket | undefined = showMissingMarketLink ? (bttsPick
     ? (!over25Pick ? 'Over 2.5' : undefined)
     : (!bttsPick && over25Pick ? 'BTTS' : undefined)) : undefined
@@ -367,7 +372,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     observedCount != null ? `${observedCount} ${lang === 'en' ? 'recent matches' : lang === 'ar' ? 'مباريات حديثة' : 'matchs récents'}` : null,
   ].filter(Boolean).join(' · ') || undefined
 
-  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, now) : null
+  const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, effectiveNow) : null
   const generatedCountdownLabel = fine === 'live'
     ? (lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية')
     : countdown
