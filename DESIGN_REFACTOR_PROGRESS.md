@@ -2303,3 +2303,60 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajustement limité à l'outil d'audit : une annulation Chromium (`net::ERR_ABORTED`) d'une image du domaine `a.espncdn.com` pendant le changement de route est enregistrée comme annulation navigateur non bloquante. Les erreurs DNS, timeouts, réponses HTTP 4xx/5xx et autres erreurs réseau restent bloquantes.
 - Test de contrat ajouté pour empêcher une régression de cette classification. Aucun composant du site, contenu, SEO, donnée, algorithme ou parcours n'est modifié par ce correctif.
 - Validation à relancer sur le nouveau SHA : tests, lint, TypeScript, build/export et audit visuel complet. Aucun merge ni déploiement avant ces résultats.
+
+## 82. Reprise de l’unification réelle des cartes sur tout le site — 14 décembre 2026
+
+- Branche dédiée créée depuis le main vérifié (f0c7da9e9d0426ad02e12d2102fd8dd214f24ece) : design/sitewide-concept-c-card-unification-2026-12-14. Aucun changement sur main ni en production.
+- Inspection navigateur en lecture seule de trois routes de production : /, /btts/predictions/today, /vip. Aucun contenu ni paramètre métier modifié.
+- Défaut confirmé entre deux cartes de match équivalentes : l’accueil utilise encore PredictionCardV2 / .pcv2, tandis que la page BTTS du jour utilise ConceptCMatchCard / .cc3-card. Leurs structures, densités, fonds, bordures et élévations ne sont donc pas identiques malgré les tokens CSS globaux.
+- La section VIP utilise une troisième famille (vip-plans__card) qui doit partager la même grammaire de surface et d’espacement, tout en conservant son contenu métier, ses prix, ses CTA et ses parcours propres. Ne pas forcer les cartes statistiques, FAQ, pricing et match à partager une structure HTML unique ; partager le shell visuel et réserver Concept C aux cartes de match/pronostics.
+- Défauts visuels observés : hero d’accueil trop haut et trop vide avant les matchs ; cartes d’accueil trop plates/discrètes ; variation de densité/hauteur sur les cartes de pronostics lorsque certains marchés VIP/cotes additionnels existent ; hiérarchie trop faible entre les trois cartes de formules VIP. Les logos ESPN sont une dépendance externe à contrôler, sans modifier les données sources.
+- Limite de l’inspection navigateur : trois routes desktop seulement (~1280 px). Le navigateur utilisé ne permettait pas de redimensionner le viewport ; le mobile, les breakpoints, les sections sous le fold et les autres routes ne sont pas encore validés. Ne pas présenter cette première inspection comme un audit exhaustif.
+- État du code confirmé sur main : BttsTodayDashboard délègue déjà à ConceptCMatchCard, mais PredictionCardV2 existe toujours et l’accueil l’utilise ; site-card-system.css harmonise des surfaces génériques sans unifier la structure ni les espacements internes de ces cartes.
+- Direction d’implémentation : faire de Concept C le modèle unique des cartes de matchs/pronostics sur toutes les routes concernées, avec un adaptateur de données par source existante. Les cartes VIP/pricing, statistiques et contenu conservent leur sémantique mais utilisent un shell/tokens communs. Aucun champ, calcul, lien, CTA, callback, événement, source de données ou fonction ne doit disparaître.
+- Audit à terminer avant implémentation globale : inventorier les routes et familles de cartes, relever les composants encore autonomes (PredictionCardV2, cartes Match Center, compétitions, score exact, historiques et pages localisées), identifier les données et actions de chacun, puis contrôler visuellement toutes les routes éditoriales et un échantillon complet des pages match générées dans les langues disponibles. Couverture responsive requise : 320/360/390/768/1024/1440 px, avec captures avant/après et mesures de hauteur, largeur, débordement, alignement et espaces inutiles.
+- Protection : cinq pages SEO protégées intactes (textes, titres, H1, descriptions, canonicals, hreflang, JSON-LD, URL, liens stratégiques) ; aucune donnée JSON, archive, historique VIP/public, offre, paiement, destination, logique métier ou parcours modifié. Pas de suppression ni désactivation de fonctionnalités. Pas de merge ni déploiement avant contrôles verts et validation visuelle complète.
+
+
+## 83. Suivi validé : restauration VIP, audit exhaustif et carte universelle — 14 décembre 2026
+
+### Ordre de travail validé par le propriétaire
+1. Confirmer la publication de la restauration VIP et vérifier `/vip#historique-vip` en production.
+2. Terminer l'audit navigateur desktop/mobile.
+3. Examiner les captures et établir les défauts par route et famille de pages.
+4. Améliorer Concept C et construire le composant universel de cartes de match/pronostics.
+5. Tester l'intégration sur toutes les routes concernées avant toute nouvelle publication.
+6. Ne publier la refonte globale qu'après validation complète. Préserver tous les correctifs déjà acquis.
+
+### 83.1. Restauration VIP : transfert terminé, vérification fonctionnelle non validée
+- PR #209 est fusionnée dans `main` : commit `b41d41f52c24f037e37fec7baa11a4e8cdd8b882`.
+- Workflow production `49206923769` terminé avec succès. Build statique, tests, lint, TypeScript, préflight FTP, allowlist, sauvegarde/rollback et transfert FTP sont verts.
+- Les étapes ESPN, Gemini, enrichissement, génération VIP, synchronisation et commit de données ont été ignorées. La purge FTP et le nettoyage AR ont également été ignorés. Le transfert est validé comme code-only, sans suppression distante.
+- Vérification navigateur en production : `/vip#historique-vip` charge et l'ancre existe, mais la section rend toujours l'ancien message vide « Aucun résultat privé vérifié n'est actuellement publié » et zéro ligne. Ce texte ne correspond pas au composant fusionné, dont l'état vide et les libellés sont différents. La publication du code est donc confirmée par le workflow, mais son exécution réelle dans la page VIP ne l'est pas.
+- Lecture seule de la source JSON réellement servie par la production : `generatedAt=2026-12-14T02:24:20.051Z`, 581 entrées dans `history`, dont 394 victoires confirmées `WON/GAGNÉ/GAGNE` à la date du contrôle ou avant. Les cinq premières victoires observées datent du 13 décembre 2026 : Crystal Palace vs Manchester United (2-1), Napoli vs AC Milan (1-1), Deportivo vs Athletic Club (1-1), Atlético Madrid vs Valencia (2-2), Lincoln City vs Norwich City (2-2).
+- Le composant source fusionné charge `/win-history.json`, lit `payload.history`, sélectionne les victoires confirmées, exclut les dates futures et groupe par date décroissante. Le contraste entre le composant source et le texte historique visible en production reste à diagnostiquer : vérifier HTML livré, références JS/chunks et cache CDN avant toute nouvelle modification. Ne pas toucher aux données publiques/VIP ni les régénérer pour contourner ce décalage.
+- État VIP : **déploiement technique réussi, affichage métier en production non validé**. Ne pas fermer ce point tant que les victoires ne sont pas réellement visibles et que l'ordre chronologique/exclusion des pertes, pending et futurs ne sont pas vérifiés dans le navigateur.
+
+### 83.2. Audit desktop/mobile
+- PR #210 reste ouverte en brouillon, non fusionnée et sans déploiement.
+- Workflow visuel `49206354566` : le job de capture est encore en cours au dernier contrôle ; aucun artefact complet exploitable n'a été retourné à ce stade. Ne pas déclarer l'audit exhaustif terminé.
+- Viewports requis : 320, 360, 390, 768, 1024 et 1440 px. Inventaire de référence : 931 HTML sur la branche de travail (864 pages match, 67 pages éditoriales/techniques), à confronter au contenu réellement produit par le build courant. Publier un rapport explicite de couverture : routes attendues, routes réellement capturées, captures manquantes, erreurs réseau/console, débordements et direction RTL.
+- La simple réussite de Vitest, Python, ESLint, TypeScript ou build ne remplace pas l'examen des captures. Aucun diagnostic page par page ne doit être présenté avant lecture des captures correspondantes.
+- Après récupération des artefacts, produire une matrice route × viewport : défaut, gravité, preuve/capture, composant concerné, correction visuelle autorisée et statut. Distinguer les défauts communs de shell des défauts propres à une page.
+
+### 83.3. Carte universelle et intégration
+- Aucun changement applicatif de la refonte universelle n'est encore autorisé par cette étape de validation. Ne pas commencer le remplacement global avant le rapport visuel et l'inventaire des données/actions de chaque famille.
+- Concept C devient la base des cartes de matchs/pronostics. Prévoir des adaptateurs de données pour l'accueil, BTTS/Over, Match Center, pronostics gratuits, compétitions, score exact, historique et routes FR/EN/AR. Une seule structure/shell de carte de match, avec variantes de contenu, sans perte de champs, cotes, marchés, score, statut, liens, CTA, événements, callbacks ou actions.
+- Les cartes VIP/pricing et statistiques gardent leur sémantique métier, mais partagent les tokens de surface, rayon, ombre, espacement et règles responsive. Ne pas forcer les panneaux non-match dans le même HTML.
+- Exigences visuelles : BTTS et Over 2.5 lisibles immédiatement, cotes clairement identifiées, verrou VIP visible, équipes et scores hiérarchisés, emojis/icônes utiles et cohérents, cartes compactes sans vide artificiel ni surcharge, hauteurs dictées par le contenu, aucun débordement mobile, RTL correct.
+- Après implémentation, tester chaque route/famille touchée sur les six viewports, vérifier les liens et interactions, comparer les captures avant/après et rejouer les tests de préservation SEO/contenu. Les cinq pages SEO protégées doivent conserver strictement textes, titres, H1, descriptions, canonical, hreflang, JSON-LD, URL et signaux de classement.
+- La refonte globale reste non publiée jusqu'à ce que tous les contrôles requis soient verts, les captures examinées et le propriétaire informé du résumé complet des changements. Conserver les correctifs fusionnés de `main`; synchroniser la branche de refonte avec `main` sans restaurer de fichiers obsolètes.
+
+
+### 83.4. Cause racine du décalage VIP et correction ciblée en préparation — 14 décembre 2026
+- Analyse de l'artefact FTP du run réussi `49206923769` : le plan était `codeOnly=true`, `includeRenderedPages=false`. Il a bien transféré les nouveaux chunks JavaScript VIP, mais pas `vip.html`, `vip.txt`, `vip/__next.*.txt`, ni les équivalents EN.
+- Cause confirmée : la politique code-only exclut par défaut les shells HTML/RSC pré-rendus. Elle ne contenait une exception ciblée que pour les pages Score exact IA. Le navigateur a donc continué à recevoir l'ancien shell VIP et son ancien texte vide, malgré le transfert réussi des chunks.
+- Les données réellement servies en production restent inchangées : 581 entrées, 394 victoires confirmées dans `/win-history.json` (généré le 14 décembre à 02:24:20 UTC). Le composant de restauration doit afficher ces entrées ; aucune régénération ni synchronisation de données n'est autorisée.
+- Correction minimale préparée sur la branche dédiée `fix/vip-history-shell-code-only-2026-12-14`, PR #211 (brouillon) : ajouter uniquement les préfixes exacts `vip` et `en/vip` à l'allowlist des shells HTML/RSC autorisés en code-only. Les JSON, archives, `vip-combos.json`, `win-history.json`, autres routes, `vip-admin/` et les noms proches non autorisés restent exclus.
+- Tests ajoutés pour prouver l'inclusion des shells VIP FR/EN et le rejet de chemins voisins `vip-admin/` et `en/vip-evil.html`. La PR #211 n'est ni fusionnée ni déployée ; attendre tous les checks verts.
+- Après validation CI, le résumé exact des fichiers et chemins transférés sera communiqué avant le déploiement ciblé. Vérifier ensuite dans le navigateur que les victoires s'affichent, que l'ordre est décroissant et qu'aucune défaite, attente ou date future n'apparaît.
