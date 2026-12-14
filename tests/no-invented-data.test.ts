@@ -38,7 +38,7 @@ describe('no invented data — fallbacks interdits', () => {
     expect(source).not.toContain('matchDataAvailability')
     expect(source).not.toMatch(/predictionQuality\s*\(|homeLambda|awayLambda|xgHome|xgAway|reliabilityScore/)
     expect(source).toContain('const aiPicks = match.predictions as GeminiPrediction[]')
-    expect(source).toContain('    aiPicks,')
+    expect(source).toContain('aiPicks,')
     expect(source).toContain('additionalAnalysis')
     // Le composant partagé conserve les marchés absents, les cotes, le teaser VIP et la fiche match.
     const conceptC = readSource('src/components/bttsbet/ConceptCMatchCard.tsx')
