@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 describe('liens des pages promotionnelles arabes', () => {
   it('envoie les liens non traduits vers les équivalents anglais', () => {
     const value = readFileSync('src/components/bttsbet/PromoValueContent.tsx', 'utf8')
-    const star = readFileSync('src/components/bttsbet/Star888PromoClient.tsx', 'utf8')
+    const star = readFileSync('src/components/bttsbet/Star888PromoActions.tsx', 'utf8')
     expect(value).toContain("const publicPrefix = lang === 'ar' ? '/en' : prefix")
     expect(value).toContain('href={`${publicPrefix}/resultats-verifies`}')
     expect(value).toContain('href={`${publicPrefix}/historique`}')
