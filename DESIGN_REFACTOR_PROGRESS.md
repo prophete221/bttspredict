@@ -2490,3 +2490,21 @@ Branche documentaire : `docs/refresh-roadmap-readme-reports-2026-12-14`. PR #215
 5. Verify VIP anchor/history interactions and safe payment flow in non-production/sandbox only.
 6. Complete promotion-page improvements, then technical inventory.
 7. Refresh all reports and README with final evidence; keep PR #215 draft until review and explicit merge approval.
+
+
+## 2026-12-14 — Audit ciblé des méthodes et scripts historiques
+
+### Faits confirmés dans le dépôt main
+- Inventaire GitHub : 2 084 fichiers suivis, 66 éléments sous `scripts/` (dont 1 bytecode `.pyc`).
+- Le workflow `.github/workflows/deploy.yml` **ne lance pas** `scripts/prune-archives.mjs`. Il vérifie l'inventaire complet des archives avant refresh et bloque toute suppression d'archive.
+- `scripts/prune-archives.mjs` est explicitement non destructif; le test `tests/prune-archives.test.ts` confirme qu'il conserve 125 archives byte-identiques et que le workflow ne contient pas d'appel à cette commande. Les mentions de « 90 archives conservées » sont périmées et doivent être corrigées.
+- `scripts/prune-arabic-nonpromo.mjs` est appelé par le `postbuild`: actif.
+- `scripts/prepare-ar-match-popup-cleanup.mjs` et `scripts/prepare-stale-match-deletions.mjs` participent à la préparation des plans ciblés de nettoyage FTP : actifs, sensibles; ne pas exécuter manuellement hors workflow.
+- `scripts/visual-audit-all-pages.mjs` est le script Playwright courant, appelé par `.github/workflows/visual-preview.yml`.
+- `scripts/analyze_with_gemini.py` est un alias CLI vers `enrich_predictions.py`, pas un second moteur.
+- `scripts/capture-lot2.py` et `scripts/verify-lot2-visual.py` sont des scripts historiques PR #165 avec chemins locaux codés en dur (`/home/z/my-project/bttspredict`, `localhost:4174`). Ne pas les utiliser pour la QA courante.
+- `scripts/__pycache__/enrich_predictions.cpython-312.pyc` est un artefact bytecode suivi par Git; le fichier source `.py` reste la référence. Aucune suppression de code effectuée dans cet audit.
+- Les anciens noms `fix-double-brand.py`, `fix-og-titles.py`, `scrape-transfers.py` ne sont pas présents dans l'arborescence actuelle; ne pas inventer de procédure de lancement.
+
+### Décision
+Aucun script supprimé. README corrigé sur la fausse rétention à 90 archives et complété avec les commandes actives/historiques. La suppression du bytecode suivi reste une tâche séparée, non nécessaire au fonctionnement et à valider avec CI avant retrait.
