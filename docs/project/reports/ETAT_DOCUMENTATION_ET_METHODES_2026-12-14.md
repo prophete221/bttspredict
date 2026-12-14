@@ -141,3 +141,10 @@ Scripts actifs confirmés : `prune-arabic-nonpromo.mjs` (postbuild), `prepare-ar
 ### Anomalie ouverte — source de l'historique VIP
 
 Le composant `VipWinHistory.tsx` lit `/win-history.json` et filtre les victoires du registre principal, sans filtre de niveau VIP. Le Worker contient `vip_publications`, mais aucune route publique de lecture de cet historique n'a été trouvée; les routes exposées sont santé, demandes, crypto, synchronisation interne et administration. La section « Historique VIP » n'est donc pas alimentée par un flux VIP indépendant. Ne pas exposer les données privées du Worker. Décision à prendre avant modification : conserver le libellé en expliquant la source principale, ou publier un flux public séparé uniquement à partir des publications VIP explicitement approuvées et partageables.
+
+
+## Addendum — export Search Console retrouvé dans le dépôt (10 nov.–7 déc. 2026)
+
+Correction du checkpoint précédent : aucun export brut n'était trouvé dans Library, mais le fichier `bttspredict.com-Performance-on-Search-2026-12-09.xlsx` est suivi dans le dépôt. Les feuilles Pages/Requêtes ont été extraites. Pages prioritaires : `/ar/code-promo-melbet` 4 clics / 3 024 impressions / CTR 0,13 % / position 25,25; `/code-promo-linebet-senegal` 0/388/0 %/25,73; `/bonus-888starz` 0/299/0 %/22,73; `/en/code-promo-1xbet` 0/202/0 %/26,49. Requêtes arabes Melbet dominantes : 613 impressions sur `برومو كود melbet`, 375 sur `برومو كود ميلبيت`, 266 sur `الرمز الترويجي melbet`, 266 sur `رمز ترويجي melbet`, sans clics dans cet export. Période terminée le 7 décembre, donc avant le contenu revu le 10 décembre.
+
+La refonte éditoriale transactionnelle est déjà visible en production sur les 18 routes échantillonnées (code, bénéfices confirmés, étapes, FAQ, termes officiels, liens affiliés). Pas de réécriture supplémentaire avant une nouvelle fenêtre GSC postérieure au 10 décembre. Écart de périmètre à conserver : cet export page-level compte 4 clics sur 11 pages promo; un rapport antérieur indiquait 6 clics/3 744 impressions. Ne pas fusionner les périmètres.
