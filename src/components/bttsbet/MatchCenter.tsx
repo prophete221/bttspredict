@@ -292,8 +292,17 @@ function MatchCard({ m, lang, results, nowTs }: {
   results: Map<string, HistoryRecord>
   nowTs: number
 }) {
+  const t = translationsFor(lang)
   const record = results.get(`${m.match}|${m.date}`)
   const isFinished = hasFinalResult(record)
+  const hasResult = Boolean(record?.finalScore)
+  const won = record?.status === 'WON'
+  const lost = record?.status === 'LOST'
+  const resultBadge = isFinished ? {
+    status: (won ? 'won' : lost ? 'lost' : 'verifying') as 'won' | 'lost' | 'verifying',
+    label: won ? t.home2.mcWon : lost ? t.home2.mcLost : t.home2.mcVerifying,
+    score: hasResult ? record?.finalScore : undefined,
+  } : undefined
   const matchStatus = getDakarMatchStatus(m.date, m.time, new Date(nowTs))
   const cardStatus: 'scheduled' | 'live' | 'finished' = isFinished
     ? 'finished'
@@ -383,6 +392,8 @@ function MatchCard({ m, lang, results, nowTs }: {
       includeExtraMarketIcons={lang === 'ar'}
       oddsHeadingOverride={lang === 'en' ? 'Odds' : lang === 'fr' ? 'Cotes' : undefined}
       primaryMarket={aiPicks[0]?.market}
+      resultBadgeOverride={resultBadge}
+      dimmed={isFinished}
       dataAttributes={{ 'data-match': m.match, 'data-match-date': m.date, 'data-match-league': m.league }}
     />
   )
