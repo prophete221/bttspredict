@@ -83,9 +83,10 @@ const EXCLUDED_DIRS = new Set(['predeploy-backups', 'ftp-diag'])
 // En code-only, les données et documents pré-rendus restent distants par défaut.
 // Exception [site-wide-cards] : publier les shells HTML/RSC différentiels avec leurs assets,
 // sans jamais autoriser les JSON ni les archives.
-// Exception ciblée : les deux pages Score exact IA sont client-driven et lisent
-// /predictions.json à l'exécution; leurs shells HTML/RSC doivent être publiés
-// avec les chunks pour que le navigateur charge la nouvelle page.
+// Exceptions ciblées : les pages Score exact IA sont client-driven et lisent
+// /predictions.json à l'exécution; les pages VIP doivent publier leurs shells
+// HTML/RSC avec les chunks pour que la restauration de l'historique s'affiche.
+// Ces exceptions n'autorisent jamais les JSON, archives ou autres pages rendues.
 const CODE_ONLY_DATA_FILES = new Set([
   'predictions.json',
   'win-history.json',
@@ -98,6 +99,8 @@ const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
 const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'ai-correct-score-predictions',
   'en/ai-correct-score-predictions',
+  'vip',
+  'en/vip',
 ]
 
 const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
