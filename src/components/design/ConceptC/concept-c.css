@@ -179,7 +179,7 @@
   .cc3-score{font-size:16px}
   .cc3-markets{border-inline-start:1px solid var(--cc3-line-soft);border-top:0;padding:2px 18px}
   .cc3-mkt{grid-template-columns:minmax(110px,1.15fr) auto minmax(72px,1fr) auto auto}
-  .cc3-mkt .cc3-side:last-child{display:inline}
+  .cc3-mkt .cc3-side:last-child{display:inline-flex}
   .cc3-act{border-inline-start:1px solid var(--cc3-line-soft);border-top:0;padding-inline-start:16px;padding-top:0}
   .cc3-act .cc3-btn{flex:0 1 auto;justify-content:center}
   .cc3-arow{justify-content:flex-end}
@@ -256,7 +256,7 @@
 /* Panneau d'analyse repliable — natif <details>, aucune dépendance JS */
 .cc3-details{border-top:1px solid var(--cc3-line-soft)}
 .cc3-details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;padding:9px 16px;font-size:11.5px;font-weight:700;color:var(--cc3-txt2);transition:color .15s ease,background-color .15s ease}
-.cc3-details summary::-webkit-details-marker{display:none}
+.cc3-details summary::-webkit-details-marker{display:none}\n.cc3-analysis-summary{display:inline-flex;align-items:center;gap:6px;min-width:0}\n.cc3-analysis-summary svg{flex:none;color:var(--cc3-accent)}
 .cc3-details summary:hover{color:var(--cc3-txt);background:rgba(99,198,215,.06)}
 .cc3-details[open] .cc3-details-chevron{transform:rotate(180deg)}
 .cc3-details-chevron{flex:none;transition:transform .2s ease}
