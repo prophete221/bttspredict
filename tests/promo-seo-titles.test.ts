@@ -52,6 +52,8 @@ describe('Promo page integrity', () => {
     const shell = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
     const actions = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoCodeActions.tsx'), 'utf8')
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
+    const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
+    const starActions = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoActions.tsx'), 'utf8')
     expect(shell).not.toMatch(/^['"]use client['"]/)
     expect(shell).not.toContain('useState')
     expect(shell).toContain('<details open={index === 0}>')
@@ -59,6 +61,10 @@ describe('Promo page integrity', () => {
     expect(actions).toContain('copyTextToClipboard(p.code)')
     expect(localized).not.toMatch(/^['"]use client['"]/)
     expect(localized).toContain("lang: 'fr' | 'en' | 'ar'")
+    expect(star).not.toMatch(/^['"]use client['"]/)
+    expect(star).not.toContain('useState')
+    expect(starActions).toMatch(/^['"]use client['"]/)
+    expect(starActions).toContain('copyTextToClipboard(p.code)')
     for (const file of [
       'src/app/code-promo-1xbet/XbetClient.tsx',
       'src/app/code-promo-linebet/LinebetClient.tsx',
