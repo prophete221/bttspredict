@@ -154,3 +154,12 @@
 - Build statique, copie du routage, correction des attributs `lang`, vérification de conservation des archives, génération du manifeste et installation de `lftp` réussis.
 - Préflight FTP sécurisé encore en cours; allowlist, sauvegarde distante et transfert FTP en attente.
 - Conclusion à cet instant : contrôles pré-FTP réussis; **site non déclaré en production**. Publication à valider uniquement après transfert FTP réussi et vérification publique.
+
+
+## 2026-12-14 — Progression FTP et ordre de reprise
+
+- Run #2731 / `49279389588` : tests, narrative guards, lint, typecheck, build statique, copie routage, correction lang, conservation archives, manifeste, allowlist et sauvegarde HTML distante réussis.
+- L'étape FTP ciblée reste en cours; .htaccess et contrôles live non démarrés. Aucun succès de production ne peut être annoncé.
+- Le pruning est exclu par le marqueur `[code-only]`; les étapes de suppression AR sont désactivées. Aucune suppression distante ne doit être déclenchée manuellement.
+- Feuille de route réordonnée dans la branche documentaire : finir run/FTP, vérifier production, audit visuel, mesurer latence, SEO, VIP/historiques, promotions, inventaire technique, puis synchronisation documentaire finale.
+- PR #215 reste ouverte en brouillon; pas de fusion sans autorisation.
