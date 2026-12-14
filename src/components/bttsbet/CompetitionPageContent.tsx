@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, CalendarDays, Trophy } from 'lucide-react'
 import { localizedPath, type Locale } from '@/lib/i18n'
@@ -9,6 +10,7 @@ import { useCompetitionFeed } from './useCompetitionFeed'
 import ConceptCMatchCard from './ConceptCMatchCard'
 import { resolveTeamLogo } from '@/lib/teamLogos'
 import type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
+import { getDakarDateOffset } from '@/lib/public-calendar'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -43,6 +45,9 @@ export default function CompetitionPageContent({ competition, locale, initialFee
   const copy = COPY[locale]
   const feed = useCompetitionFeed(initialFeed)
   const matches = feed.matches[competition.slug] || []
+  const [selectedDayOffset, setSelectedDayOffset] = useState(0)
+  const selectedDate = getDakarDateOffset(selectedDayOffset) || ''
+  const visibleMatches = matches.filter(match => match.date === selectedDate)
   const updated = feed.lastUpdated ? formatCompetitionDate(feed.lastUpdated.slice(0, 10), locale) : null
   const name = competition.displayName[locale]
   return (
@@ -59,7 +64,7 @@ export default function CompetitionPageContent({ competition, locale, initialFee
             <p className="mt-3 text-sm sm:text-base leading-7 text-[var(--at-text-2)]">{copy.subtitle}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-[var(--at-text-2)]">
               {updated && <span className="inline-flex items-center gap-2"><CalendarDays size={14} aria-hidden="true" />{copy.updated}: <time dateTime={feed.lastUpdated || undefined}>{updated}</time></span>}
-              {feed.status === 'ready' && <span role="status" className="inline-flex min-h-8 items-center rounded-full border border-[var(--at-accent-line)] bg-[var(--at-accent-soft)] px-3 py-1 font-semibold text-[var(--at-accent-bright)]">{copy.count(matches.length)}</span>}
+              {feed.status === 'ready' && <span role="status" className="inline-flex min-h-8 items-center rounded-full border border-[var(--at-accent-line)] bg-[var(--at-accent-soft)] px-3 py-1 font-semibold text-[var(--at-accent-bright)]">{copy.count(visibleMatches.length)}</span>}
             </div>
           </section>
           <div className="mt-5 flex flex-wrap items-start justify-between gap-4 rounded-2xl border px-4 py-3.5 text-xs leading-6 text-[var(--at-text-2)]" style={{ borderColor: 'var(--at-line)', backgroundColor: 'var(--at-surface-1)' }}>
@@ -68,8 +73,11 @@ export default function CompetitionPageContent({ competition, locale, initialFee
           </div>
           <section className="mt-8" aria-labelledby="competition-fixtures-heading">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><h2 id="competition-fixtures-heading" className="text-xl sm:text-2xl font-bold">{copy.scheduled}</h2><span className="text-xs text-[var(--at-text-3)]">{copy.time}</span></div>
-            {feed.status !== 'ready' ? <p role="status" className="rounded-2xl border border-[var(--at-line)] bg-[var(--at-surface-1)] p-6 text-sm text-[var(--at-text-2)]">{feed.status === 'loading' ? copy.loading : copy.error}</p> : matches.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{matches.map((match, index) => <MatchCard key={`${match.date}|${match.home}|${match.away}`} match={match} locale={locale} index={index} />)}</div>
+            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={locale === 'fr' ? 'Date des pronostics' : locale === 'en' ? 'Prediction date' : 'تاريخ التوقعات'}>
+              {[0, 1, 2].map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[var(--at-accent-bright)] bg-[var(--at-accent-bright)] text-[#08111B]' : 'border-[var(--at-line-strong)] bg-[var(--at-surface-1)] text-[var(--at-text-2)]'}`}>{locale === 'fr' ? ["Aujourd'hui", 'Demain', 'Après-demain'][offset] : locale === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'][offset] : ['اليوم', 'غداً', 'بعد غد'][offset]}</button>)}
+            </div>
+            {feed.status !== 'ready' ? <p role="status" className="rounded-2xl border border-[var(--at-line)] bg-[var(--at-surface-1)] p-6 text-sm text-[var(--at-text-2)]">{feed.status === 'loading' ? copy.loading : copy.error}</p>  : visibleMatches.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{visibleMatches.map((match, index) => <MatchCard key={`${match.date}|${match.home}|${match.away}`} match={match} locale={locale} index={index} />)}</div>
             ) : <p role="status" aria-live="polite" className="rounded-2xl border border-[var(--at-line)] bg-[var(--at-surface-1)] p-6 text-sm text-[var(--at-text-2)]">{copy.empty}</p>}
           </section>
           <div className="mt-8 flex flex-wrap gap-3">
