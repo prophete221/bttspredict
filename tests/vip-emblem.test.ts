@@ -89,6 +89,16 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(vipPlansSrc).toContain('@media(max-width:360px)')
   })
 
+
+  it('présente les offres VIP comme une vitrine premium, avec Diamond+ prioritaire et palette graphite/saphir', () => {
+    expect(vipPlansSrc).toContain('VIP storefront refresh: product-first hierarchy')
+    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1.12fr)')
+    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{transform:translateY(-7px)')
+    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{order:1;transform:none}')
+    expect(vipPlansSrc).toContain('background:linear-gradient(135deg,#438FEA,#2563C9)')
+    expect(vipPlansSrc).toContain('.vip-plans__how{grid-template-columns:.62fr 1.38fr')
+  })
+
   it('l\'ancien bandeau VIP doré (jamais rendu) est supprimé du codebase', () => {
     expect(existsSync(resolve(process.cwd(), 'src/components/bttsbet/StickyVipBandeau.tsx'))).toBe(false)
     expect(readLayer('src/components/bttsbet/index.ts')).not.toContain('StickyVipBandeau')
