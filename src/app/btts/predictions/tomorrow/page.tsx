@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
+
 import Link from 'next/link'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 
@@ -11,6 +13,8 @@ export const metadata: Metadata = {
 }
 
 export default function BTTSPredictionsTomorrowPage() {
+  // LOT 3 : graine projetée en props (SSR) — le parseur client applique dayOffset=1.
+  const predictionsSeed = getInitialPredictionsSeed()
   return (
     <div className="min-h-screen bg-[#0B0F14] flex flex-col text-[#F2F6FA]">
       <Navbar />
@@ -63,7 +67,7 @@ export default function BTTSPredictionsTomorrowPage() {
           </p>
         </section>
         <section className="max-w-5xl mx-auto px-4 py-8">
-          <FreePredictions initialLocale="fr" dayOffset={1} marketFilter="btts" />
+          <FreePredictions initialLocale="fr" dayOffset={1} marketFilter="btts" initialSeedFeed={predictionsSeed} />
         </section>
       </main>
       <Footer />

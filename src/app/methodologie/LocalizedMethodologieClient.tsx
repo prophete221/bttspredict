@@ -42,7 +42,7 @@ const COPY = {
   },
 } as const
 
-export default function LocalizedMethodologieClient() {
+export default function LocalizedMethodologieClient({ initialSeedFeed }: { initialSeedFeed?: import('@/lib/predictions-static-feed').CompactPublicSeed }) {
   const { lang } = useLanguage()
   const copy = COPY[lang]
   const sourceLabel = lang === 'ar' ? 'المصادر' : lang === 'en' ? 'Sources' : 'Sources'
@@ -75,7 +75,7 @@ export default function LocalizedMethodologieClient() {
             <a href={localizedPath('/jouer-responsable', lang)} className="px-5 py-2.5 rounded-[10px] text-sm font-bold" style={{ border: '1px solid #F87171', color: '#F87171' }}>{copy.responsible}</a>
           </div>
         </article>
-        <section className="max-w-5xl mx-auto px-4 py-8"><FreePredictions /></section>
+        <section className="max-w-5xl mx-auto px-4 py-8"><FreePredictions initialSeedFeed={initialSeedFeed} /></section>
       </main>
       <Footer />
     </div>

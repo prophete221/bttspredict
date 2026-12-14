@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 import { frEnAlternates } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
 }
 
 export default function MethodologiePage() {
+  // LOT 3 : graine projetée transmise en props (SSR) — contenu statique inchangé, JSON hors bundle.
+  const predictionsSeed = getInitialPredictionsSeed()
   return (
     <div className="content-page method-page min-h-screen flex flex-col">
       <Navbar />
@@ -219,7 +222,7 @@ export default function MethodologiePage() {
           </section>
         </article>
               <section className="max-w-5xl mx-auto px-4 py-8">
-          <FreePredictions />
+          <FreePredictions initialSeedFeed={predictionsSeed} />
         </section>
       </main>
 

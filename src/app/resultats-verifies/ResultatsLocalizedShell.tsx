@@ -6,7 +6,7 @@ import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import type { ArchiveSummary } from '@/lib/archive-summary'
 
-export default function ResultatsLocalizedShell({ initialData, archiveSummary }: { initialData: unknown; archiveSummary: ArchiveSummary | null }) {
+export default function ResultatsLocalizedShell({ initialData, archiveSummary, initialSeedFeed }: { initialData: unknown; archiveSummary: ArchiveSummary | null; initialSeedFeed?: import('@/lib/predictions-static-feed').CompactPublicSeed }) {
   const { lang } = useLanguage()
   const copy = lang === 'fr' ? {
     title: 'Résultats vérifiés des pronostics', intro: 'Bilan des résultats archivés et détail des pronostics vérifiés après les matchs.', rule: 'Règle d’intégrité :', body: 'Aucun pronostic n’est modifié ou supprimé après publication. Chaque entrée contient la date, le match, le marché, la probabilité, le score final, le résultat et la source ESPN. Les performances historiques ne garantissent pas les résultats futurs. 18+ — Jeu responsable.'
@@ -25,7 +25,7 @@ export default function ResultatsLocalizedShell({ initialData, archiveSummary }:
           <ResultatsClient initialData={initialData} archiveSummary={archiveSummary} />
           <div className="mt-8 p-4 rounded-xl bg-[#141C25] border border-[#6B7A8C]"><p className="text-[11px] text-[#9DABBB] leading-relaxed"><strong className="text-[#9DABBB]">{copy.rule}</strong> {copy.body}</p></div>
         </div>
-        <section className="max-w-5xl mx-auto px-4 py-8"><FreePredictions /></section>
+        <section className="max-w-5xl mx-auto px-4 py-8"><FreePredictions initialSeedFeed={initialSeedFeed} /></section>
       </main>
       <Footer />
     </div>

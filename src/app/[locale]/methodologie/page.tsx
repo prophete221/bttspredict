@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { frEnAlternates } from '@/lib/seo'
 import LocalizedMethodologieClient from '@/app/methodologie/LocalizedMethodologieClient'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 
 export const dynamicParams = false
@@ -20,5 +21,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function LocalizedMethodologiePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (locale !== 'en') notFound()
-  return <LocalizedMethodologieClient />
+  return <LocalizedMethodologieClient initialSeedFeed={getInitialPredictionsSeed()} />
 }

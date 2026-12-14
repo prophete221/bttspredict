@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale, translationsFor } from '@/lib/i18n'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
+
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import VipButtons from '@/components/bttsbet/VipButtons'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
@@ -54,7 +56,7 @@ export default async function LocalizedOver25TodayPage({ params }: { params: Pro
         </section>
 
         <section className="over25-results-section page-design__feed max-w-5xl mx-auto px-4 pb-12">
-          <FreePredictions initialLocale={value as Locale} marketFilter="over25" />
+          <FreePredictions initialLocale={value as Locale} marketFilter="over25" initialSeedFeed={getInitialPredictionsSeed()} />
         </section>
 
         <PromoCodeSection lang="en" />
