@@ -8,8 +8,8 @@ describe('Match Center explanatory-note cleanup', () => {
     const matchCenter = readFileSync('src/components/bttsbet/MatchCenter.tsx', 'utf8')
     const translations = readFileSync('src/lib/i18n.ts', 'utf8')
 
-    expect(home).toContain('<MatchCenter />')
-    expect(localizedHome).toContain('<MatchCenter initialLocale={locale} />')
+    expect(home).toContain('<MatchCenter initialFeed={matchCenterSeed} />')
+    expect(localizedHome).toContain('<MatchCenter initialLocale={locale} initialFeed={getInitialMatchCenterSeed()} />')
     expect(matchCenter).not.toContain('showDayClassificationNote')
     expect(matchCenter).not.toContain('showGeminiValidationNote')
 

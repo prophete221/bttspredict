@@ -22,7 +22,12 @@ const HTACCESS = readFileSync('public/.htaccess', 'utf8')
 function matchRuleBlock(): string {
   const start = HTACCESS.indexOf('404 spécifique pour /match/[slug]')
   expect(start).toBeGreaterThan(-1)
-  const end = HTACCESS.indexOf('─── Fallback générique', start)
+  // Fin du bloc : soit le fallback générique, soit le bloc précompression LOT 3
+  // ajouté après la règle match — whichever comes first.
+  const fallback = HTACCESS.indexOf('─── Fallback générique', start)
+  const precompress = HTACCESS.indexOf('(LOT 3, C1)', start)
+  const ends = [fallback, precompress].filter(i => i > start)
+  const end = Math.min(...ends)
   expect(end).toBeGreaterThan(start)
   return HTACCESS.slice(start, end)
 }

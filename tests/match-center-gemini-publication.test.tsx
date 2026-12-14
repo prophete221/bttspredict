@@ -39,13 +39,20 @@ function testPick(home: string, league: string, time: string, date = getDakarDat
   }
 }
 
-function futureDakarKickoff(hoursAhead: number) {
-  const kickoff = new Date(Date.now() + hoursAhead * 60 * 60 * 1000)
+function futureDakarKickoff(minutesAhead: number) {
+  // Kickoff du JOUR Dakar courant, borné à 23:59 : l'ancienne version
+  // (Date.now() + N heures) franchissait minuit Dakar quand le run passait
+  // dans les ~2 h précédant minuit — dayDiff passait à 1/2 et la vue par
+  // défaut (offset 0) ne montrait plus aucune carte. Correctif de
+  // déterminisme du test (aucune assertion métier modifiée).
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Dakar', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(new Date()).split(':')
+  const nowMinutes = Number(parts[0]) * 60 + Number(parts[1])
+  const total = Math.min(nowMinutes + minutesAhead, 23 * 60 + 59)
   return {
-    date: getDakarDateString(kickoff),
-    time: new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Africa/Dakar', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-    }).format(kickoff),
+    date: getDakarDateString(),
+    time: `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`,
   }
 }
 
@@ -83,8 +90,8 @@ describe('Match Center Gemini-only publication', () => {
   })
 
   it.each(['fr', 'en'] as const)('renders only genuine-source picks in priority order on %s, never a fixture-only analysis link', async locale => {
-    const clubKickoff = futureDakarKickoff(1)
-    const internationalKickoff = futureDakarKickoff(2)
+    const clubKickoff = futureDakarKickoff(30)
+    const internationalKickoff = futureDakarKickoff(90)
     const clubPick = testPick('Test Club', 'Club Friendly', clubKickoff.time, clubKickoff.date)
     const internationalPick = testPick('Test National', 'International Friendly', internationalKickoff.time, internationalKickoff.date)
     const abstention = {
