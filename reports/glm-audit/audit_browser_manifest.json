@@ -1,0 +1,1834 @@
+{
+  "generated_utc": "2026-12-14T21:12:38.510548+00:00",
+  "build_branch": "glm/seo-safe-technical-repair-2026-12-14",
+  "sha_head": "facbc424ebb1aa4660782aac417f25cc9bcff8f0",
+  "export_dir": "out/ (build local HEAD facbc424, audité le 14-15/12/2026)",
+  "note": "Serveur statique local avec mapping URLs propres ; les latences sont locales et ne remplacent pas une mesure production.",
+  "pages": [
+    {
+      "route": "/",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:12:38.885123+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 11,
+          "transferSize": 709613,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "BTTSPredict — Pronostics BTTS du jour et Over 2,5",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/btts/predictions/today",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:12:51.972373+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 504,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 4,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Pronostics BTTS du jour — Sélections gratuites | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/vip",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:12:53.472239+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 1,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Centre VIP — Intelligence match privée | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/codes-promo",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:13:06.720878+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Codes promo bookmakers 2026 : 1xBet, Linebet, Melbet, 888Starz | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/code-promo-linebet-senegal",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:13:19.898925+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Code promo Linebet Sénégal 2026 : VISION221 — bonus 300 % | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/historique",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:13:33.091570+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 5,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Historique vérifié — Nouveau suivi public | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/resultats-verifies",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:13:46.438887+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 817,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Résultats vérifiés des pronostics | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/statistiques",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:13:49.467510+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Statistiques | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/competitions",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:14:02.599404+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 4,
+          "transferSize": 709613,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Prochains matchs par compétition | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/chunks/7bd7c4cc8da36f7e.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ai-correct-score-predictions",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:14:15.647832+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 417,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/correct-score-feed.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Pronostics de score exact par IA | BTTSPredict | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:14:17.318940+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 4,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "BTTS Predictions Today & Over 2.5 | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/btts-and-over-2-5-predictions-today",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:14:30.402023+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": 622,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "BTTS and Over 2.5 Predictions Today | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/over-2-5/predictions/today",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:14:32.613882+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": 673,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "Over 2.5 Predictions Today — Goal Analysis | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/vip",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:14:34.616221+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "VIP BTTS Analysis Desk | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/code-promo-1xbet",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:14:47.874125+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "1xBet Promo Code 2026: vipbtts — 300% Bonus | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ar/code-promo-melbet",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "ar",
+      "timestamp_utc": "2026-12-14T21:15:00.960911+00:00",
+      "http_status": 200,
+      "html_lang": "ar",
+      "html_dir": "rtl",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "برومو كود Melbet 2026: Bttswin — بونص 300% | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ar/vip",
+      "viewport": "mobile",
+      "size": "390x844",
+      "lang_attendu": "ar-404-check",
+      "timestamp_utc": "2026-12-14T21:15:14.004812+00:00",
+      "http_status": 404,
+      "html_lang": "ar",
+      "html_dir": "rtl",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 3,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 390,
+      "title": "BTTSPredict — Pronostics BTTS, Over 2,5 et Score exact",
+      "console_errors": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "console_warnings": [
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/chunks/7bd7c4cc8da36f7e.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/media/NotoSansArabic_Regular-s.p.bbdf6212.ttf was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/media/jetbrains_mono_400-s.p.102b7f24.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageerrors": [
+        "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "failed_requests": []
+    },
+    {
+      "route": "/",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:15:26.924759+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 4,
+          "transferSize": 709613,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "BTTSPredict — Pronostics BTTS du jour et Over 2,5",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/btts/predictions/today",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:15:40.192666+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 368,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 1,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Pronostics BTTS du jour — Sélections gratuites | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/vip",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:15:41.776098+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Centre VIP — Intelligence match privée | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/codes-promo",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:15:55.462876+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Codes promo bookmakers 2026 : 1xBet, Linebet, Melbet, 888Starz | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/code-promo-linebet-senegal",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:16:08.902076+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Code promo Linebet Sénégal 2026 : VISION221 — bonus 300 % | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/historique",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:16:22.127955+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 1,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Historique vérifié — Nouveau suivi public | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/resultats-verifies",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:16:35.667132+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 850,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Résultats vérifiés des pronostics | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/statistiques",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:16:39.366379+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 18,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Statistiques | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/competitions",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:16:52.590635+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 3,
+          "transferSize": 709613,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Prochains matchs par compétition | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/chunks/7bd7c4cc8da36f7e.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ai-correct-score-predictions",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:17:05.669711+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 626,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/correct-score-feed.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 3,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Pronostics de score exact par IA | BTTSPredict | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:17:07.660821+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 3,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "BTTS Predictions Today & Over 2.5 | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/btts-and-over-2-5-predictions-today",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:17:20.854075+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": 725,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "BTTS and Over 2.5 Predictions Today | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/over-2-5/predictions/today",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:17:23.460444+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": 800,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "Over 2.5 Predictions Today — Goal Analysis | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/vip",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:17:25.743408+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "VIP BTTS Analysis Desk | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/code-promo-1xbet",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:17:39.260672+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "1xBet Promo Code 2026: vipbtts — 300% Bonus | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ar/code-promo-melbet",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "ar",
+      "timestamp_utc": "2026-12-14T21:17:52.357058+00:00",
+      "http_status": 200,
+      "html_lang": "ar",
+      "html_dir": "rtl",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "برومو كود Melbet 2026: Bttswin — بونص 300% | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ar/vip",
+      "viewport": "tablet",
+      "size": "768x1024",
+      "lang_attendu": "ar-404-check",
+      "timestamp_utc": "2026-12-14T21:18:05.550125+00:00",
+      "http_status": 404,
+      "html_lang": "ar",
+      "html_dir": "rtl",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 768,
+      "title": "BTTSPredict — Pronostics BTTS, Over 2,5 et Score exact",
+      "console_errors": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "console_warnings": [
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/chunks/7bd7c4cc8da36f7e.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/media/jetbrains_mono_400-s.p.102b7f24.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageerrors": [
+        "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "failed_requests": []
+    },
+    {
+      "route": "/",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:18:18.551280+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 5,
+          "transferSize": 709613,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "BTTSPredict — Pronostics BTTS du jour et Over 2,5",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/btts/predictions/today",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:18:32.064111+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 594,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Pronostics BTTS du jour — Sélections gratuites | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/vip",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:18:34.114496+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Centre VIP — Intelligence match privée | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/codes-promo",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:18:48.292125+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Codes promo bookmakers 2026 : 1xBet, Linebet, Melbet, 888Starz | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/code-promo-linebet-senegal",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:19:01.877966+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Code promo Linebet Sénégal 2026 : VISION221 — bonus 300 % | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/historique",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:19:15.298064+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Historique vérifié — Nouveau suivi public | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/resultats-verifies",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:19:28.832181+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 697,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Résultats vérifiés des pronostics | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/statistiques",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:19:33.324671+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Statistiques | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/competitions",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:19:46.637896+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 3,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 6,
+          "transferSize": 709613,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Prochains matchs par compétition | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/chunks/7bd7c4cc8da36f7e.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ai-correct-score-predictions",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "fr",
+      "timestamp_utc": "2026-12-14T21:19:59.730904+00:00",
+      "http_status": 200,
+      "html_lang": "fr",
+      "html_dir": null,
+      "first_prediction_visible_ms": 442,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/correct-score-feed.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Pronostics de score exact par IA | BTTSPredict | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:20:01.507135+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        },
+        {
+          "name": "predictions.json",
+          "duration": 3,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "BTTS Predictions Today & Over 2.5 | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/btts-and-over-2-5-predictions-today",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:20:14.842838+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": 768,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "BTTS and Over 2.5 Predictions Today | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/over-2-5/predictions/today",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:20:17.582530+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": 834,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        },
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 5,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "Over 2.5 Predictions Today — Goal Analysis | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/vip",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:20:20.203439+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "VIP BTTS Analysis Desk | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/en/code-promo-1xbet",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "en",
+      "timestamp_utc": "2026-12-14T21:20:34.093160+00:00",
+      "http_status": 200,
+      "html_lang": "en",
+      "html_dir": "ltr",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 1,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "1xBet Promo Code 2026: vipbtts — 300% Bonus | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ar/code-promo-melbet",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "ar",
+      "timestamp_utc": "2026-12-14T21:20:47.408501+00:00",
+      "http_status": 200,
+      "html_lang": "ar",
+      "html_dir": "rtl",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "برومو كود Melbet 2026: Bttswin — بونص 300% | BTTSPredict",
+      "console_errors": [],
+      "console_warnings": [],
+      "pageerrors": [],
+      "failed_requests": []
+    },
+    {
+      "route": "/ar/vip",
+      "viewport": "desktop",
+      "size": "1440x900",
+      "lang_attendu": "ar-404-check",
+      "timestamp_utc": "2026-12-14T21:21:00.676125+00:00",
+      "http_status": 404,
+      "html_lang": "ar",
+      "html_dir": "rtl",
+      "first_prediction_visible_ms": null,
+      "predictions_requests": [
+        {
+          "url": "/predictions.json",
+          "status": 200
+        }
+      ],
+      "predictions_timing": [
+        {
+          "name": "predictions.json",
+          "duration": 2,
+          "transferSize": 0,
+          "decodedBodySize": 709313
+        }
+      ],
+      "horizontal_overflow": false,
+      "doc_width": 1440,
+      "title": "BTTSPredict — Pronostics BTTS, Over 2,5 et Score exact",
+      "console_errors": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "console_warnings": [
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/chunks/7bd7c4cc8da36f7e.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource http://localhost:8901/_next/static/media/jetbrains_mono_400-s.p.102b7f24.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageerrors": [
+        "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "failed_requests": []
+    }
+  ]
+}

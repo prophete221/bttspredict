@@ -1,3 +1,61 @@
+# MISE À JOUR — 15 DÉCEMBRE 2026 — AUDIT GÉNÉRAL COMPLET AVANT REFONTE (PHASE 1 GLM — TERMINÉE, ARRÊT OBLIGATOIRE)
+
+## Cadre de la session
+- Mission détaillée : `GLM_AUDIT_FIRST_MISSION_2026-12-14.md` (audit avant refonte) + `GLM_ROADMAP_SEO_SAFE_2026-12-14.md` (contrat SEO).
+- Branche exclusive : `glm/seo-safe-technical-repair-2026-12-14`. SHA de base de la mission : `a93fff7d5d4cb7c25bdc3f201c592f9b68a003c2` (main). SHA audité en début de session : `facbc424ebb1aa4660782aac417f25cc9bcff8f0`.
+- **Aucun fichier applicatif, CSS, texte, metadata, configuration, donnée, route ou parcours n'a été modifié.** Le commit de cette session ne contient que `reports/glm-audit/**` et cette mise à jour de journal. (Le fichier généré `promo-build-date.generated.ts`, touché par le `prebuild` du build de référence, a été restauré à l'identique et n'est pas commité.)
+
+## Livrables déposés dans `reports/glm-audit/`
+1. `EXECUTIVE_SUMMARY.md` — synthèse et risques prioritaires.
+2. `FULL_TECHNICAL_AUDIT.md` — audit technique complet (12 défauts D1–D12 avec preuves).
+3. `SEO_GSC_AUDIT.md` — analyse Search Console et diagnostic des pages promotionnelles.
+4. `SEO_PROTECTED_URLS.csv` — 442 URLs classées : 426 PROTECTED_NO_CONTENT_CHANGE, 10 BLOCKED_GSC_DATA_MISSING, 6 OUT_OF_SCOPE.
+5. `SEO_EDITABLE_PROMO_URLS.csv` — **0 URL éligible** (conditions cumulatives §3.3 non réunies ; prudence 11–20 et données 90 j manquantes).
+6. `UX_DESIGN_AUDIT.md` — défauts UX avec captures (U1–U7).
+7. `REDESIGN_PROPOSAL.md` — proposition de refonte en 10 lots, matrice de traçabilité et critères mesurables.
+8. `USER_JOURNEY_PRESERVATION.csv` — 30 parcours documentés (départ, étapes, boutons, routes, validations, résultat attendu, composants).
+9. `TEST_BASELINE.md` — tests, lint, TypeScript, build, postbuild, contrôles HTTP production.
+10. `screenshots/` — 102 captures JPEG datées 2026-12-14 (17 routes × 3 viewports 390/768/1440, pleine page + premier écran) ; `audit_browser_manifest.json` (console, réseau, débordements, délais, lang/dir) ; `evidence/` (exports GSC bruts en CSV : pages, requêtes, pages promo, requêtes promo).
+
+## Sources de données réellement utilisées (toutes datées, aucune invention)
+- Export GSC primaire **présent dans le dépôt** : `bttspredict.com-Performance-on-Search-2026-12-09.xlsx` — filtre Web textuel, 28 derniers jours = **2026-11-10 → 2026-12-07** ; 2 510 clics / 21 631 impressions / CTR 11,6 % (série quotidienne) ; 316 pages ; 519 requêtes.
+- Extraction 3 mois Linebet : `docs/seo/linebet-gsc-analysis-2026-12-05.md` (0 clic sur toutes les requêtes Linebet ; page FR 705 impr. pos 20,53 ; page EN 27 impr. 1 clic pos 24,15).
+- Fenêtre 04–31/10/2026 publiée dans ce journal (§1.2/§3, export du 02/11).
+- Extractions Windsor.ai consignées dans ce journal (07–12/12) — utilisées comme pistes secondaires, jamais comme données primaires.
+- **Aucun accès GSC direct dans cette session** ; aucun chiffre fabriqué.
+
+## Problèmes majeurs découverts (preuves dans FULL_TECHNICAL_AUDIT.md)
+- **D1** : 40 URLs `/ar/*` indexées (3 532 impressions, 7 clics en 28 j ; `/ar/vip` pos 1,12, `/ar/methodologie` 2,11, `/ar/btts/predictions/today` 3,11) renvoient **404 serveur** (`.htaccess` 38–44 + prune) — vérifié en production le 14/12. Décision produit requise.
+- **D2** : pages match expirées → **403** avec page d'erreur hébergeur au lieu de 404 (242 URLs match dans GSC sur 28 j, 1 002 impr., 9 clics) — vérifié en production.
+- **D3** : `/predictions.json` = **1,1 Mo**, fetché côté client par **7 composants** ; **2 requêtes observées** sur les pages clés (`/`, `/en`, BTTS du jour, combiné EN…) ; accueil sans graine statique (écran « 0 matchs affichés » le soir) contrairement aux dashboards à graine (cartes visibles ~370–850 ms en local). Remède existant : généraliser `/correct-score-feed.json` — autorisation séparée requise.
+- **D4** : hreflang absent des pages HTML (présent uniquement dans sitemap.xml : 79 URLs, 248 alternates) sur les pages clés et les 11 promos.
+- **D5** : `lang="fr"` en brut sur tout l'export avant correction postbuild (78 EN + 5 AR corrigés par script).
+- **D6** : dette CSS — 9 fichiers, 24 853 lignes, 7 couches de design system en cascade.
+- **D7** : pages promo à positions moyennes 19–29 (pages 2–3) → CTR quasi nul ; titles transactionnels de décembre **postérieurs** à la fenêtre de données (effet non mesurable).
+- **U1 (UX, P1)** : sur `/vip` mobile, le trophée décoratif doré **chevauche les titres** et « 30 jours par paiement » est tronqué (capture datée) — défaut que l'évaluation DOM/CSS antérieure n'avait pas vu.
+- **U2** : bandeau de consentement recouvrant le premier contenu (mobile et desktop, accueil/BTTS/page n°1 EN).
+
+## État de santé mesuré au HEAD audité (référence avant refonte)
+- `npm test` : **1 099/1 099** verts (151 fichiers) ; `npm run lint` : 0 erreur ; `npx tsc --noEmit` : succès ; `npm run build` : exit 0 avec postbuild vert (titles 179/179 ; 447 blocs JSON-LD valides ; 1 882 images avec alt ; 0 doublon de title).
+- Audit navigateur local : **0 erreur console, 0 exception JS, 0 requête échouée, 0 débordement horizontal, 0 mismatch lang/dir** sur 51 combinaisons (17 routes × 3 viewports).
+- Production (GET uniquement) : 200 sur les pages clés FR/EN/AR promo, robots et sitemap ; 404 sur `/ar/*` non promo ; 403 sur les matchs expirés.
+- Aucune fusion, aucun déploiement, aucune modification de `main` ou de la production.
+
+## État de reprise (protocole §11.6)
+- **Dernière phase active :** Phase 1 — audit général avant refonte (TERMINÉE).
+- **Dernière tâche terminée :** dépôt des 10 livrables + preuves dans `reports/glm-audit/` sur la branche dédiée.
+- **Tâche exacte à reprendre :** ATTENTE DE VALIDATION du rapport et du plan par l'utilisateur/ChatGPT. Aucune implémentation avant accord explicite.
+- **Branche / dernier SHA :** `glm/seo-safe-technical-repair-2026-12-14` ; SHA du commit d'audit : tête de la branche après le commit de cette session (communiqué au propriétaire).
+- **État CI du dernier SHA :** non déclenchée (documentation seule) — ne pas déclarer verte.
+- **Routes couvertes :** inventaire complet des 179 pages exportées ; audit navigateur approfondi sur 17 routes représentatives toutes familles + contrôle 404 AR ; couverture exhaustive 179×3 prévue à l'implémentation (outil `scripts/visual-audit-all-pages.mjs`).
+- **Langues et viewports inspectés :** FR, EN, AR/RTL ; 390/768/1440 px.
+- **Tests réellement exécutés :** Vitest 1 099 verts, lint, tsc, build+postbuild, contrôles HTTP production, audit navigateur Playwright.
+- **Défauts ou blocages ouverts :** D1 (décision produit AR), D2 (autorisation serveur), D3 (autorisation flux compact), D4/D5 (autorisation SEO technique), liste blanche promo vide (gel éditorial), U1–U7 à corriger pendant la refonte.
+- **Prochaine action unique :** obtenir la validation du rapport et du plan de refonte ; ensuite, lot L0 (tokens) sur branche dédiée.
+- **Autorisation merge/deploy :** NON — aucune fusion ni publication sans accord explicite distinct.
+
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — VITRINE VIP PREMIUM
 
 - Demande : refonte de la mise en page globale de l'espace VIP pour présenter les abonnements comme des produits premium, sans aspect blog ni surcharge visuelle.
