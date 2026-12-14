@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { groupWonMainHistoryByDate, selectWonMainHistoryEntries } from '@/lib/vipWinHistory'
+import { groupWonMainHistoryByDate, selectWonMainHistoryEntries, selectYesterdayWonMainHistoryEntries } from '@/lib/vipWinHistory'
 
 const now = new Date('2026-11-05T12:00:00.000Z')
 const won = {
@@ -13,6 +13,30 @@ const won = {
 }
 
 describe('VIP teaser from principal history', () => {
+  it('shows only verified wins dated yesterday, excluding older, current-day, future, losses and pending rows', () => {
+    const rows = [
+      { ...won, date: '2026-11-04', match: 'Yesterday win' },
+      { ...won, date: '2026-11-03', match: 'Older win' },
+      { ...won, date: '2026-11-05', match: 'Today win' },
+      { ...won, date: '2026-11-04', match: 'Yesterday loss', status: 'LOST' },
+      { ...won, date: '2026-11-04', match: 'Yesterday pending', status: 'PENDING' },
+    ]
+
+    expect(selectYesterdayWonMainHistoryEntries(rows, now).map((row) => row.match)).toEqual([
+      'Yesterday win',
+    ])
+  })
+
+  it('uses the previous UTC calendar day across month and year boundaries', () => {
+    const rows = [
+      { ...won, date: '2026-12-31', match: 'Previous year win' },
+      { ...won, date: '2027-01-01', match: 'Current day win' },
+    ]
+
+    expect(selectYesterdayWonMainHistoryEntries(rows, new Date('2027-01-01T03:00:00.000Z')).map((row) => row.match))
+      .toEqual(['Previous year win'])
+  })
+
   it('keeps only past main-history entries whose result is actually WON or GAGNÉ', () => {
     const rows = [
       won,
