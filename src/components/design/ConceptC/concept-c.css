@@ -282,3 +282,6 @@
 .cc3-btn--solid:focus-visible{outline:2px solid #7DB8FF;outline-offset:3px}
 .cc3-xstrip{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;overscroll-behavior-inline:contain;padding-bottom:3px}
 .cc3-xchip{flex:0 0 auto}
+
+/* Marqueur rouge visuel des marchés additionnels; BTTS et Over 2.5 restent inchangés. */
+.cc3-xchip-label::before{content:'🔴';display:inline-block;margin-inline-end:5px;font-size:9px;vertical-align:1px}
