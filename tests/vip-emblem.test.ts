@@ -17,6 +17,7 @@ const bottomNavSrc = readFileSync(resolve(process.cwd(), 'src/components/bttsbet
 const navbarSrc = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Navbar.tsx'), 'utf8')
 const vipPlansSrc = readFileSync(resolve(process.cwd(), 'src/app/vip/VipPlans.tsx'), 'utf8')
 const artCss = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
+const vipPageCss = readFileSync(resolve(process.cwd(), 'src/app/vip/vip.css'), 'utf8')
 
 const GOLD_HEXES = ['#F2D28C', '#f2d28c', '#d8c18e', '#f1d99f', '#d7b75a', '#f2d891', '#d9b65d']
 const NAV_CSS_LAYERS = [
@@ -114,5 +115,15 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     }
     // L'onglet VIP mobile suit la palette lavande du système art-2026.
     expect(artCss).toContain('.bottomnav-tab--vip { color: #B7B8F3 !important; }')
+  })
+
+  it('unifies the VIP storefront, steps and checkout surfaces with the graphite/sapphire identity', () => {
+    expect(vipPageCss).toContain('--at-lav: var(--at-accent)')
+    expect(vipPageCss).toContain('--vipx-gold: var(--at-accent-bright)')
+    expect(vipPageCss).toContain('--vipx-line: var(--at-accent-line)')
+    expect(vipPlansSrc).toContain('linear-gradient(120deg,#e8f5ff 0%,#82c6f2')
+    expect(vipPlansSrc).toContain('linear-gradient(90deg,#16334a,#c7e8ff')
+    expect(vipPlansSrc).not.toContain('#d9a64d')
+    expect(vipPlansSrc).not.toContain('#f8d98a')
   })
 })
