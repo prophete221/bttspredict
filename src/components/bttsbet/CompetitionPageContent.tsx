@@ -10,7 +10,6 @@ import { useCompetitionFeed } from './useCompetitionFeed'
 import ConceptCMatchCard from './ConceptCMatchCard'
 import { resolveTeamLogo } from '@/lib/teamLogos'
 import type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
-import { getDakarDateOffset } from '@/lib/public-calendar'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -46,7 +45,11 @@ export default function CompetitionPageContent({ competition, locale, initialFee
   const feed = useCompetitionFeed(initialFeed)
   const matches = feed.matches[competition.slug] || []
   const [selectedDayOffset, setSelectedDayOffset] = useState(0)
-  const selectedDate = getDakarDateOffset(selectedDayOffset) || ''
+  const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Abidjan', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+  const todayIso = `${dateParts.find(part => part.type === 'year')?.value}-${dateParts.find(part => part.type === 'month')?.value}-${dateParts.find(part => part.type === 'day')?.value}`
+  const selectedDateObject = new Date(`${todayIso}T12:00:00.000Z`)
+  selectedDateObject.setUTCDate(selectedDateObject.getUTCDate() + selectedDayOffset)
+  const selectedDate = selectedDateObject.toISOString().slice(0, 10)
   const visibleMatches = matches.filter(match => match.date === selectedDate)
   const updated = feed.lastUpdated ? formatCompetitionDate(feed.lastUpdated.slice(0, 10), locale) : null
   const name = competition.displayName[locale]
