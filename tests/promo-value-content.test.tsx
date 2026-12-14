@@ -5,17 +5,17 @@ import { describe, expect, it } from 'vitest'
 import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 
 describe('partner code status panel', () => {
-  it('shows the exact partner code and the owner-confirmed partner benefits', () => {
+  it('shows the exact partner code and partner-announced benefits with eligibility caveats', () => {
     const linebet = renderToStaticMarkup(createElement(PromoValueContent, { bookmaker: 'linebet', lang: 'fr' }))
     const star = renderToStaticMarkup(createElement(PromoValueContent, { bookmaker: '888starz', lang: 'fr' }))
     expect(linebet).toContain('VISION221')
-    expect(linebet).toContain('Avantages partenaires confirmés')
-    expect(linebet).toContain('Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine')
+    expect(linebet).toContain('Avantages partenaires annoncés')
+    expect(linebet).toContain('Les informations partenaires mentionnent un bonus de 300 %, du cashback, des bonus hebdomadaires et des free spins chaque semaine')
     expect(star).toContain('btts221')
     expect(star).toContain('Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine')
-    expect(linebet).toContain('tous les pays du monde')
+    expect(linebet).toContain('usage international')
     expect(star).toContain('tous les pays du monde')
-    // Owner-confirmed claims must be stated affirmatively, never hedged.
+    // Partner benefits are clearly presented as advertised, with operator eligibility caveats.
     expect(linebet).not.toContain('n’est pas confirmé')
     expect(star).not.toContain('n’est pas confirmé')
   })
@@ -27,7 +27,7 @@ describe('partner code status panel', () => {
     expect(fr).toContain('dir="ltr"')
     expect(fr).toContain('https://guidebook.melbet.com/terms-and-conditions/')
     expect(en).toContain('Read official terms')
-    expect(en).toContain('300% bonus, cashback, weekly bonuses and free spins every week')
+    expect(en).toContain('Partner information mentions a 300% bonus, cashback, weekly bonuses and free spins every week')
     expect(ar).toContain('dir="rtl"')
     expect(ar).toContain('قراءة الشروط الرسمية')
     expect(ar).toContain('مكافأة 300%')
