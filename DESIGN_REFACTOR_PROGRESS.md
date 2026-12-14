@@ -1,3 +1,25 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — CORRECTION DES CONTRATS CI
+
+- Branche dédiée : `feat/prediction-filters-vip-visuals-2026-12-14`, PR #218 en brouillon. Dernier commit de cette correction : `33bcc4341b27c5469e76310baf35579263b804b1`.
+- Trois assertions de tests devenues obsolètes ont été réalignées sur le code réellement autorisé : état vide des compétitions basé sur `visibleMatches`, absence du mode éditorial/ancienne carte forcée sur les deux routes EN, et contrôle du trophée Motion réellement présent dans le hero VIP.
+- Le workflow `visual-preview.yml` n'incluait pas la branche active dans ses déclencheurs `push`. La branche a été ajoutée pour que les prochains commits déclenchent aussi l'audit visuel.
+- Le paquet visuel compact possède encore un point à vérifier : une ancienne exécution a signalé une capture protégée manquante. La capture `mobile-320` existe bien dans la configuration du script d'audit; il faut examiner le manifeste frais et corriger la sélection uniquement si le nouveau run reproduit l'erreur.
+- Aucun changement de logique métier, données, flux, paiements, historique VIP ou texte/métadonnée SEO protégé. Aucune fusion ni mise en production.
+- CI du nouveau HEAD pas encore disponible au moment de cette note. Ne pas considérer les tests comme verts avant les nouveaux runs et la revue des captures desktop/mobile.
+
+---
+
+# MISE À JOUR — 14 DÉCEMBRE 2026 — CHANTIER FILTRES / CARTES / VIP
+
+- Branche dédiée : `feat/prediction-filters-vip-visuals-2026-12-14`. PR #218 ouverte en brouillon vers `main`; aucune fusion ni mise en production à ce stade.
+- Modifications de code déjà poussées : filtres de dates dans `FreePredictions`, `BttsTodayDashboard`, `MatchCenter` et `CompetitionPageContent`; affichage de toutes les lignes de marchés étendus présents dans le flux; repères rouges pour Team Over, buts, cartons et corners; contraste du bouton Fiche du match renforcé; emblème V retiré du hero VIP et remplacé par une composition trophée 3D animée avec Motion; fond de stade conservé dans `public/images/vip-stadium-hero.jpg`.
+- Contrôle de périmètre : aucun fichier d'historique VIP, route API d'historique, donnée, paiement ou page SEO protégée n'a été modifié. Les textes/metadata du VIP n'ont pas été changés.
+- Limites non résolues avant fusion : vérifier CI et captures mobile/desktop après remplacement du V; confirmer la disponibilité effective des sélections Team Over / buts / cartons / corners dans chaque ligne du flux (aucune sélection ne doit être inventée); le diagnostic desktop ne reproduit pas le flash V isolé signalé par l'utilisateur sur téléphone, test mobile réel encore requis.
+- CI et captures visuelles sur le SHA courant : en cours au moment de cette mise à jour. Ne pas fusionner ni déployer tant que les contrôles requis ne sont pas verts et les points ci-dessus traités.
+- GSC Windsor.ai, propriété `sc-domain:bttspredict.com`, extraction disponible du 7 au 12 décembre 2026 : 1 002 clics / 7 659 impressions; page EN BTTS + Over 2.5 : 368 clics / 1 319 impressions / position 3,90; page EN accueil : 443 clics / 4 186 impressions. Ces données servent à la priorisation, sans aucune modification SEO des pages protégées.
+
+---
+
 # MISE À JOUR COURANTE — 14 DÉCEMBRE 2026 — PR #214
 
 - Dépôt : `prophete221/bttspredict`. Branche dédiée : `design/concept-c-universal-implementation-2026-12-14`.
@@ -2382,3 +2404,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajout CI uniquement : produire un second artefact compact contenant le manifeste, les planches de contact et les 30 captures pleine résolution des cinq pages protégées (/ , /en, /en/btts-and-over-2-5-predictions-today, /en/over-2-5/predictions/today, /en/ai-correct-score-predictions) sur les six viewports. Ce paquet permet la revue sans récupérer les 563 Mo de captures complètes.
 - Les pages source page.tsx des cinq routes protégées ont été comparées entre main et la branche : empreintes SHA identiques pour les dix fichiers FR/EN concernés. Aucun titre, H1, texte, metadata ou signal SEO de ces pages n'a été changé dans ces fichiers.
 - Le pipeline CI doit être relancé sur le nouveau HEAD, puis le nouvel artefact compact doit être téléchargé et inspecté avant de décider de la fusion et du déploiement. Aucun merge, aucune mise en production à ce stade.
+
+
+## MISE À JOUR — 14 DÉCEMBRE 2026 — CARTES CONCEPT C SUR LES DEUX PAGES EN
+
+- Sur `/en/over-2-5/predictions/today`, suppression du paramètre `legacyCard` qui forçait l'ancienne carte. La page utilise désormais l'adaptateur Concept C partagé, avec `marketFilter="over25"` conservé.
+- Sur `/en/btts-and-over-2-5-predictions-today`, retrait du mode de présentation éditoriale afin d'utiliser la présentation standard Concept C. Le filtre métier combiné reste strict : les deux sélections publiques validées sont requises.
+- Les contrôleurs de date existants (Aujourd'hui / Demain / Après-demain, libellés localisés) restent actifs dans `FreePredictions`. Les marchés complémentaires ne s'affichent que lorsqu'ils sont présents et valides dans le flux source : Team Over, corners, cartons, score exact et buteur possible. Aucune valeur n'est fabriquée.
+- Aucun H1, texte stratégique, SEO title, meta description, canonical, hreflang ou JSON-LD des pages protégées n'a été modifié. Aucun fichier VIP history ou flux de données n'a été touché.
+- Commit de correction le plus récent : `2ed3cd0724f80ab56d8252caa20e04f19944bae`. Comparaison avec `main` : 21 commits en avance, 12 fichiers modifiés dans le périmètre de la branche; aucun fichier de page SEO protégée autre que l'ajustement de rendu du composant client localisé.
+- CI du SHA courant non encore retournée par l'API au moment de cette mise à jour. Les contrôles visuels mobile/desktop restent à effectuer. Aucun merge ni déploiement.

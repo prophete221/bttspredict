@@ -82,7 +82,7 @@ export default function LocalizedCombinedPredictionsClient() {
           </div>
         </header>
 
-        <FreePredictions marketFilter="combined" presentation="editorial" />
+        <FreePredictions marketFilter="combined" />
         <nav aria-label={copy.quick} className="mx-auto mt-2 grid max-w-[1120px] grid-cols-1 gap-2 px-4 pb-7 sm:grid-cols-3 sm:px-6">
           {[[path('/btts/predictions/today'), copy.bttsLink], [path('/over-2-5/predictions/today'), copy.overLink], [path('/ai-correct-score-predictions'), copy.scoreLink]].map(([href, label]) => <Link key={href} href={href} className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-semibold text-[#BBD0EA] transition hover:border-[#6FA4FF]/40 hover:bg-white/[0.07]">{label} ↗</Link>)}
         </nav>

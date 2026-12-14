@@ -98,6 +98,7 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
   const [results, setResults] = useState<Map<string, HistoryRecord>>(new Map())
   const [loading, setLoading] = useState(true)
   const [dataDate, setDataDate] = useState('')
+  const [selectedDayOffset, setSelectedDayOffset] = useState(0)
   const dakarToday = getDakarDateString()
   // Horloge partagée du compte à rebours — cadence 30 s, synchronisée sur l'horloge du navigateur.
   // pour l'ensemble des cartes (évite 44 intervalles individuels).
@@ -144,8 +145,8 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
   // matches expirés au passage du jour local, sans limite de dates futures.
   const filteredPicks = useMemo(() => {
     const validated = selectUpcomingGeminiItems(items, date => getDakarDayDiff(date, new Date(nowTs)))
-    return validated.filter(item => isDakarKickoffUpcomingOrUnscheduled(item.date, item.time, new Date(nowTs)))
-  }, [items, nowTs])
+    return validated.filter(item => getDakarDayDiff(item.date, new Date(nowTs)) === selectedDayOffset && isDakarKickoffUpcomingOrUnscheduled(item.date, item.time, new Date(nowTs)))
+  }, [items, nowTs, selectedDayOffset])
   const filtered = useMemo(() => {
     if (lang !== 'fr' && lang !== 'en') return filteredPicks
     return prioritizeMatchCenterItems(filteredPicks, dakarToday)
@@ -230,6 +231,10 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
               <span className="hp-data-date">{t.home2.mcUpdated} {formatCardDate(dataDate, lang)}</span>
             )}
           </div>
+        </div>
+
+        <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
+          {[0, 1, 2].map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{lang === 'fr' ? ["Aujourd'hui", 'Demain', 'Après-demain'][offset] : lang === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'][offset] : ['اليوم', 'غداً', 'بعد غد'][offset]}</button>)}
         </div>
 
         {/* Contenu */}

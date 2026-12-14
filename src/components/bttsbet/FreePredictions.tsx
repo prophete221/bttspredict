@@ -760,6 +760,8 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const [ref, isVisible] = useScrollAnimation()
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
+  const [activeDayOffset, setActiveDayOffset] = useState(dayOffset)
+  const dayFilterLabels = lang === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'] : lang === 'ar' ? ['اليوم', 'غداً', 'بعد غد'] : ["Aujourd'hui", 'Demain', 'Après-demain']
 
   // Vue du feed de prédictions (1×/session et par page) — funnel : PRÉDICTION.
   useEffect(() => {
@@ -773,9 +775,11 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
       ? lang === 'en' ? 'BTTS picks' : lang === 'ar' ? 'اختيارات BTTS' : 'Sélections BTTS'
       : marketFilter === 'over25'
         ? lang === 'en' ? 'Over 2.5 picks' : lang === 'ar' ? 'اختيارات Over 2.5' : 'Sélections Over 2,5'
-        : dayOffset === 1
+        : activeDayOffset === 1
           ? lang === 'en' ? "Tomorrow's picks" : lang === 'ar' ? 'اختيارات الغد' : 'Sélections de demain'
-          : lang === 'en' ? "Today's and upcoming picks" : lang === 'ar' ? 'اختيارات اليوم والمباريات القادمة' : 'Sélections du jour et à venir'
+          : activeDayOffset === 2
+            ? lang === 'en' ? "Day after tomorrow's picks" : lang === 'ar' ? 'اختيارات بعد غد' : 'Sélections d’après-demain'
+            : lang === 'en' ? "Today's picks" : lang === 'ar' ? 'اختيارات اليوم' : 'Sélections du jour'
   const intelligenceSubtitle = marketFilter === 'combined'
     ? lang === 'en' ? 'Only matches with a validated pick for both markets.' : lang === 'ar' ? 'تظهر فقط المباريات التي لديها اختيار موثّق في السوقين.' : 'Uniquement les matchs avec des sélections validées sur les deux marchés.'
     : marketFilter === 'btts'
@@ -787,9 +791,9 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const fixturesNote = lang === 'en' ? 'These are scheduled matches only; no prediction is available.' : lang === 'ar' ? 'هذه مباريات مجدولة فقط؛ لا يوجد توقع متاح.' : 'Ce sont des rencontres programmées : aucun pronostic n’est disponible.'
   // Seed build-time: le HTML statique contient déjà les matchs (crawlers / IA).
   // Le fetch client rafraîchit ensuite avec le predictions.json live.
-  const [matches, setMatches] = useState<MatchData[]>(() => seedMatchesFromBuild(dayOffset))
-  const [fixtures, setFixtures] = useState<FixtureData[]>(() => seedFixturesFromBuild(dayOffset))
-  const [loading, setLoading] = useState(() => seedMatchesFromBuild(dayOffset).length === 0)
+  const [matches, setMatches] = useState<MatchData[]>(() => seedMatchesFromBuild(activeDayOffset))
+  const [fixtures, setFixtures] = useState<FixtureData[]>(() => seedFixturesFromBuild(activeDayOffset))
+  const [loading, setLoading] = useState(() => seedMatchesFromBuild(activeDayOffset).length === 0)
   const filteredMatches = useMemo(() => filterPredictionsByMarket(matches, marketFilter), [matches, marketFilter])
   const visibleFixtures = marketFilter === 'all' ? fixtures : []
 
@@ -797,13 +801,13 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
     fetch('/predictions.json')
       .then(r => r.json())
       .then(data => {
-        const next = parseMatchesPayload(data as PublicFeedPayload, new Date(), dayOffset)
+        const next = parseMatchesPayload(data as PublicFeedPayload, new Date(), activeDayOffset)
         setMatches(next)
-        setFixtures(parseFixturesPayload(data as PublicFeedPayload, new Date(), dayOffset))
+        setFixtures(parseFixturesPayload(data as PublicFeedPayload, new Date(), activeDayOffset))
         setLoading(false)
       })
       .catch(() => setLoading(false))
-  }, [dayOffset])
+  }, [activeDayOffset])
 
   const stats = useMemo(() => ({
     total: filteredMatches.length,
@@ -853,6 +857,10 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
             <p className="prediction-section-heading__subtitle">{intelligenceSubtitle}</p>
           </div>
           <span className="prediction-section-heading__count hidden sm:inline-flex">{stats.total} {lang === 'en' ? 'matches' : lang === 'ar' ? 'مباريات' : 'matchs'}</span>
+        </div>
+
+        <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={lang === 'en' ? 'Prediction date' : lang === 'ar' ? 'تاريخ التوقعات' : 'Date des pronostics'}>
+          {dayFilterLabels.map((label, offset) => <button key={offset} type="button" onClick={() => setActiveDayOffset(offset)} aria-pressed={activeDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${activeDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{label}</button>)}
         </div>
 
         {/* Cartes de matchs réels du jour */}
