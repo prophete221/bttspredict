@@ -1,7 +1,4 @@
-'use client'
-
 import { AFFILIATE } from '@/lib/constants'
-import { useLanguage } from './LanguageSwitcher'
 import Navbar from './Navbar'
 import PromoLandingShell from './PromoLandingShell'
 import { getPromoFaq, type PromoBookmakerId } from '@/lib/promo-faq'
@@ -147,9 +144,8 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
   },
 }
 
-export default function LocalizedPromoClient({ bookmaker }: { bookmaker: BookmakerId }) {
-  const { lang } = useLanguage()
-  const langKey = lang === 'en' || lang === 'ar' ? lang : 'fr'
+export default function LocalizedPromoClient({ bookmaker, lang }: { bookmaker: BookmakerId; lang: 'fr' | 'en' | 'ar' }) {
+  const langKey = lang
   const info = INFO[bookmaker]
   const faq = getPromoFaq(bookmaker, langKey)
 
