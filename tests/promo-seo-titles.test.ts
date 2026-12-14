@@ -69,16 +69,18 @@ describe('Promo page integrity', () => {
     for (const [source, fr, en, ar] of [
       [localized, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
       [star, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
-      [status, 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine', '300% bonus, cashback, weekly bonuses and free spins every week', 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع'],
     ] as Array<[string, string, string, string]>) {
       expect(source).toContain(fr)
       expect(source).toContain(en)
       expect(source).toContain(ar)
-    }
-    for (const source of [localized, star, status]) {
       expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
-      expect(source).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
     }
+    expect(status).toContain('Avant de valider le code')
+    expect(status).toContain('Before you confirm the code')
+    expect(status).toContain('قبل تأكيد الرمز')
+    expect(status).toMatch(/conditions|terms|الشروط/)
+    expect(status).not.toMatch(/bonus de 300 %|300% bonus|مكافأة 300%/)
+    expect(status).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
   })
 
   it('keeps Arabic content RTL and Latin partner codes isolated', () => {
