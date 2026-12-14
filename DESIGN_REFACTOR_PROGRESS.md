@@ -2414,3 +2414,35 @@ Les entrées précédentes de ce fichier ne sont pas supprimées : elles sont de
 - Build statique, copie du routage, correction des attributs `lang`, vérification de conservation des archives, génération du manifeste et installation de `lftp` réussis.
 - Préflight FTP sécurisé encore en cours; allowlist, sauvegarde distante et transfert FTP en attente.
 - Conclusion à cet instant : contrôles pré-FTP réussis; **site non déclaré en production**. Publication à valider uniquement après transfert FTP réussi et vérification publique.
+
+
+## 2026-12-14 — Ordre d'exécution obligatoire des tâches restantes (checkpoint actualisé)
+
+Branche documentaire : `docs/refresh-roadmap-readme-reports-2026-12-14`. PR #215 reste en brouillon; cette mise à jour ne vaut pas fusion.
+
+### État réel du déploiement #2731
+- Run : `49279389588`, job `151617938232`, commit déployé `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Tests, narrative guards, lint, typecheck, build statique, routage, correction lang, contrôle archives, manifeste, allowlist et sauvegarde HTML distante : succès.
+- Étape FTP ciblée (étape 39) : encore `in_progress` au dernier relevé. Aucune preuve de transfert terminé ni de vérification publique.
+- Étapes 42 à 45 (site live, allowlist AR, redirections canoniques, sitemap/hreflang) restent en attente.
+- Les étapes de suppression AR 46 à 48 sont explicitement désactivées (`if: false`) dans le workflow courant.
+- Le nettoyage/pruning étape 49 est exclu pour ce push [code-only] par la condition du workflow. Ne pas le lancer manuellement et ne pas étendre la portée FTP.
+- Les données, pronostics, résultats, historiques, transferts et VIP ne sont pas rafraîchis par ce déploiement.
+
+### Ordre obligatoire de reprise — ne pas sauter une étape
+
+1. **Terminer le run #2731** : suivre le job jusqu'à l'état terminal; récupérer les logs; vérifier FTP, .htaccess et rollback. Si le transfert échoue ou si un contrôle live échoue, confirmer le rollback et arrêter toute validation de nouvelle version.
+2. **Contrôle public de production** : HTTP et contenu des routes principales FR/EN/AR réellement publiées; hôte canonique, slash, sitemap, canonical, hreflang, assets et liens. Vérifier que l'ancienne version n'a pas été partiellement publiée.
+3. **Audit visuel qualitatif** : inspecter les captures réelles des pages clés sur 320, 360, 390, 768, 1024 et 1440 px; examiner séparément FR/EN/AR disponibles, RTL, débordements, contrastes, logos, navigation, cartes, cage BTTS/Over 2.5, cotes, slot VIP verrouillé, bouton match, boutons Historique public et Historique VIP. Les 1 068 captures automatisées ne constituent pas une validation humaine.
+4. **Latence d'affichage des pronostics** : mesure navigateur runtime entre navigation, DOM prêt, premier pronostic visible et toutes cartes visibles, sur mobile 390 px et desktop 1440 px, réseau normal et ralenti, chargement direct et navigation interne. Comparer les résultats; ne modifier que le défaut prouvé et ajouter un test de non-régression.
+5. **SEO protégé et anomalies de métadonnées** : identifier exactement les trois routes sans meta description dans l'export; déterminer leur indexabilité et leur rôle avant toute modification. Comparer les cinq pages protégées et leurs signaux SEO avant/après; aucun changement de texte/titre/meta/canonical/hreflang/JSON-LD sans autorisation.
+6. **VIP et historiques** : contrôler séparément l'historique public, l'historique VIP, l'ancre `#historique-vip`, les plans, le parcours essai 72 h/dépôt manuel, approbation et paiements crypto. Ne pas effectuer de dépôt réel ni modifier de transaction; tests en lecture et parcours sandbox seulement.
+7. **Pages promotionnelles** : audit et refonte FR/EN/AR des pages existantes prioritaires, avec liens affiliés et codes inchangés (LineBet `VISION221`, 1xBet `vipbtts`, MelBet `Bttswin`, 888Starz `btts221`). Vérifier offres observées et ne fabriquer aucune promesse, statistique ou nouvelle page pays.
+8. **Inventaire technique** : établir les références/imports/tests/workflows de chaque fichier ou méthode supposé obsolète; distinguer actif, historique, redondant et réellement inutilisé. Aucune suppression avant preuve et tests ciblés.
+9. **Documentation finale** : actualiser README, feuille de route, état projet, journal et rapports à partir des preuves obtenues; réviser PR #215, vérifier diff et CI. Ne pas fusionner PR #215 sans autorisation explicite.
+
+### Conditions d'achèvement
+- Chaque étape est marquée terminée uniquement avec preuve reproductible (run, log, URL, capture, mesure ou test).
+- Un échec de publication, rollback incomplet, régression SEO, perte de données ou défaut de sécurité est bloquant.
+- Aucun déploiement supplémentaire, aucune suppression FTP, aucune fusion de PR #215 sans contrôle et autorisation.
+- Toute modification applicative se fait sur une branche dédiée; pages SEO protégées et flux de données restent hors périmètre sauf autorisation explicite.
