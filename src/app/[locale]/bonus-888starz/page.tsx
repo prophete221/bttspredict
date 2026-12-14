@@ -79,7 +79,7 @@ export default async function Localized888StarzPage({ params }: { params: Promis
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="888starz" />
+      <LocalizedPromoClient bookmaker="888starz" lang={lang} />
       <PromoValueContent bookmaker="888starz" lang={lang} />
       <PromoRelatedLinks bookmaker="888starz" lang={lang} />
     </>
