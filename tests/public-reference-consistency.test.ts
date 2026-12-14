@@ -140,9 +140,12 @@ describe('homepage and responsible-play page consistency', () => {
 
   it('keeps the homepage focused on the two markets in the verified archive without the removed hero strip', () => {
     expect(hero).not.toContain('BTTS · O2.5')
-    expect(matchCenter).toContain('PredictionCardV2')
-    expect(matchCard).toContain("market: 'BTTS' | 'O2.5'")
-    expect(matchCard).toContain('pcv2__market-strip')
+    expect(matchCenter).toContain("import ConceptCMatchCard from './ConceptCMatchCard'")
+    expect(matchCenter).toContain('<ConceptCMatchCard')
+    expect(matchCard).toContain("const MARKET_BTTS = 'BTTS'")
+    expect(matchCard).toContain("const MARKET_O25 = 'O2.5'")
+    expect(matchCard).toContain('buildExtraMarketRows')
+    expect(matchCard).toContain('buildOddsTiles')
     expect(hero).not.toContain('BTTS · O2.5 · CS')
     expect(hero).not.toContain('ai_exact_score')
     expect(hero).not.toContain('Recent form + λ')
