@@ -2361,3 +2361,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Tests de contrat ajustés pour exiger le callback différé et le maintien de l'intervalle 30 secondes.
 - Commits : `ecf90f57477420f23423b5bc5a1cfe3ce352d39a` (ConceptCMatchCard), `b2d57ee5dd1ff737fefd6b3e90abbea5260b2dfb` (MatchCenter), `2acd10634c12142a5e60b72473801bf0b0c4d192` (tests).
 - Le nouveau pipeline doit être contrôlé sur le HEAD exact de la PR #214. Aucun merge, déploiement, changement de flux de données ou de page SEO protégée.
+## 89. Preuve visuelle téléchargeable pour revue pleine résolution — 14 décembre 2026
+
+- Le run visuel 49243343226 a terminé les 178 routes × 6 viewports (1 068 captures), 108 planches de contact, 6 captures de consentement et 0 échec bloquant. Le manifeste est associé au SHA 9983227674834da12d2696d8c6da3cdc91dceafa.
+- L'artefact complet pèse environ 563 Mo et son téléchargement via le connecteur GitHub a échoué à deux reprises. Les captures sont bien produites et téléversées par Actions, mais la revue visuelle humaine pleine résolution des cinq pages protégées n'est donc pas encore attestée.
+- Ajout CI uniquement : produire un second artefact compact contenant le manifeste, les planches de contact et les 30 captures pleine résolution des cinq pages protégées (/ , /en, /en/btts-and-over-2-5-predictions-today, /en/over-2-5/predictions/today, /en/ai-correct-score-predictions) sur les six viewports. Ce paquet permet la revue sans récupérer les 563 Mo de captures complètes.
+- Les pages source page.tsx des cinq routes protégées ont été comparées entre main et la branche : empreintes SHA identiques pour les dix fichiers FR/EN concernés. Aucun titre, H1, texte, metadata ou signal SEO de ces pages n'a été changé dans ces fichiers.
+- Le pipeline CI doit être relancé sur le nouveau HEAD, puis le nouvel artefact compact doit être téléchargé et inspecté avant de décider de la fusion et du déploiement. Aucun merge, aucune mise en production à ce stade.
