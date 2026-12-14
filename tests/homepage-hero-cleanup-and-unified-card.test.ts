@@ -46,7 +46,8 @@ describe('homepage hero cleanup and unified match card', () => {
     expect(card).toContain('VipMarketTeaser')
     expect(card).toContain('vipTeaserSlot={<VipMarketTeaser locale={lang} />}')
     expect(compactCard).toContain('className="cc3-details" onToggle=')
-    expect(compactCard).toContain('cc3-btn--solid')
+    expect(compactCard).toContain('variant="solid"')
+    expect(compactCard).toContain('href={data.matchUrl}')
   })
 
   it('styles the production card for graphite, ice-blue, responsive and accessible interaction states', () => {
