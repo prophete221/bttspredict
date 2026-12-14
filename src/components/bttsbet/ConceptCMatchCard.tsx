@@ -299,7 +299,7 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
-export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket, resultBadgeOverride, dimmed, countdownLabelOverride }: {
+export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket, resultBadgeOverride, dimmed, countdownLabelOverride, showMissingMarketLink = true }: {
   match: MatchData
   index: number
   status: CardStatus
@@ -318,6 +318,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   resultBadgeOverride?: { status: 'won' | 'lost' | 'verifying'; label: string; score?: string }
   dimmed?: boolean
   countdownLabelOverride?: string | null
+  showMissingMarketLink?: boolean
 }) {
   const cardLabels: Partial<ConceptCLabels> = {
     ...CC3_LABELS[lang],
@@ -347,9 +348,9 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     if (s === 'finished') return 'finished'
     return 'scheduled'
   }, [status, match.date, match.time, now, verifiedResult])
-  const otherMissingMarket: MissingMarket | undefined = bttsPick
+  const otherMissingMarket: MissingMarket | undefined = showMissingMarketLink ? (bttsPick
     ? (!over25Pick ? 'Over 2.5' : undefined)
-    : (!bttsPick && over25Pick ? 'BTTS' : undefined)
+    : (!bttsPick && over25Pick ? 'BTTS' : undefined)) : undefined
 
   const matchPath = localizedPath(`/match/${generateMatchSlug(match.home, match.away, match.date)}`, lang)
 
