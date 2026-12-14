@@ -100,6 +100,7 @@
 .cc3-bar{height:4px;border-radius:2px;background:rgba(219,230,234,.12);overflow:hidden}
 .cc3-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cc3-accent),var(--cc3-accent-hi));border-radius:2px}
 .cc3-pct{font-size:12.5px;font-weight:800;color:var(--cc3-accent);font-variant-numeric:tabular-nums;text-align:end}
+.cc3-prob-label{font-size:10px;line-height:1.2;color:var(--cc3-txt3)}
 .cc3-empty{font-size:12px;font-weight:500;color:var(--cc3-txt3);padding:4px 0}
 
 /* Colonne actions */
