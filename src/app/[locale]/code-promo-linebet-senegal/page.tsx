@@ -65,6 +65,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    description: locale === 'en' ? promoSeoDescription('linebet', 'en', 'senegal') : promoSeoDescription('linebet', 'ar', 'senegal'),
     url: articleUrl,
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
