@@ -33,7 +33,7 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     expect(title).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
     expect(title).not.toMatch(/300% Bonus/)
-    expect(title.length).toBeLessThanOrEqual(65)
+    expect(title.length).toBeLessThanOrEqual(46)
   })
 
   it.each(BOOKMAKERS)('$brand : title AR aligné sur « برومو كود »', ({ key, brand, code }) => {
@@ -75,7 +75,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
     expect(description).toContain('free spins')
     expect(description).toContain('tous les pays')
     expect(description).toContain('18+')
-    expect(description.length).toBeLessThanOrEqual(165)
+    expect(description.length).toBeLessThanOrEqual(160)
   })
 
   it.each(BOOKMAKERS)('$brand : description EN transactionnelle', ({ key, brand }) => {
