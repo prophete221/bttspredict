@@ -299,7 +299,7 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
-export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket }: {
+export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket, resultBadgeOverride, dimmed, countdownLabelOverride }: {
   match: MatchData
   index: number
   status: CardStatus
@@ -315,6 +315,9 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   includeExtraMarketIcons?: boolean
   oddsHeadingOverride?: string
   primaryMarket?: 'BTTS' | 'O2.5'
+  resultBadgeOverride?: { status: 'won' | 'lost' | 'verifying'; label: string; score?: string }
+  dimmed?: boolean
+  countdownLabelOverride?: string | null
 }) {
   const cardLabels: Partial<ConceptCLabels> = {
     ...CC3_LABELS[lang],
@@ -364,7 +367,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   ].filter(Boolean).join(' · ') || undefined
 
   const countdown = fine === 'scheduled' ? countdownValue(match.date, match.time, now) : null
-  const countdownLabel = fine === 'live'
+  const generatedCountdownLabel = fine === 'live'
     ? (lang === 'fr' ? 'Match en cours' : lang === 'en' ? 'Match in progress' : 'المباراة جارية')
     : countdown
       ? (lang === 'fr'
@@ -373,6 +376,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
             ? `Starts in ${formatCountdown(countdown, lang)}`
             : `يبدأ بعد ${formatCountdown(countdown, lang)}`)
       : undefined
+  const countdownLabel = countdownLabelOverride !== undefined ? countdownLabelOverride ?? undefined : generatedCountdownLabel
 
   /* Panneau d'analyse repliable — mêmes contenus que PredictionCardV2,
      dans le même ordre (fait clé, forme, analyse, partage). */
@@ -411,6 +415,21 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
         ),
       }
     : undefined
+
+  const fallbackResultScore = resultBadgeOverride?.score ? parseFinalScore(resultBadgeOverride.score) : null
+  const fallbackResults: NonNullable<ConceptCPrediction['results']> | undefined = resultBadgeOverride
+    ? [{
+        name: '',
+        ok: resultBadgeOverride.status === 'won',
+        status: resultBadgeOverride.status,
+        note: resultBadgeOverride.label,
+      }]
+    : undefined
+  const displayResult = verifiedResult ?? (resultBadgeOverride ? {
+    homeScore: fallbackResultScore?.home,
+    awayScore: fallbackResultScore?.away,
+    results: fallbackResults,
+  } : null)
 
   const marketRows: ConceptCPrediction['markets'] = [
     ...(bttsPick ? [{
@@ -454,14 +473,14 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     markets: markedMarketRows,
     oddsLabel: oddsTiles.length > 0 ? (oddsHeadingOverride ?? (oddsProvider ? `💰 ${oddsProvider}` : undefined)) : undefined,
     odds: oddsTiles.length > 0 ? oddsTiles : undefined,
-    homeScore: verifiedResult?.homeScore,
-    awayScore: verifiedResult?.awayScore,
-    results: verifiedResult?.results,
+    homeScore: displayResult?.homeScore,
+    awayScore: displayResult?.awayScore,
+    results: displayResult?.results,
     matchUrl: matchPath,
   }
 
   return (
-    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms` }}>
+    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms`, opacity: dimmed ? 0.85 : undefined }}>
       <PredictionCardCompact
         data={cc3Data}
         labels={cardLabels}
