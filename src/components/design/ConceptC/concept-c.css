@@ -143,6 +143,7 @@
 .cc3-res{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:7px;white-space:nowrap}
 .cc3-res--ok{color:var(--cc3-ok);background:rgba(76,195,138,.12);border:1px solid rgba(76,195,138,.34)}
 .cc3-res--no{color:var(--cc3-warn);background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3)}
+.cc3-res--verifying{color:var(--cc3-txt2);background:rgba(255,255,255,.06);border:1px solid var(--cc3-border)}
 .cc3-verdict{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;font-weight:700;color:var(--cc3-ok)}
 .cc3-verdict small{display:block;font-size:10.5px;font-weight:500;color:var(--cc3-txt3);line-height:1.4}
 
