@@ -146,3 +146,11 @@
 - README, feuille de route, rapport de refonte et état projet actualisés sur une branche documentaire dédiée.
 - Les anciennes instructions contradictoires sont conservées comme historique et explicitement supplantées par les checkpoints datés.
 - La revue visuelle de production et la mesure runtime du premier pronostic restent ouvertes.
+
+
+## 2026-12-14 — Avancement du run de production #2731
+
+- Tests de régression, narrative guards, lint et typecheck réussis.
+- Build statique, copie du routage, correction des attributs `lang`, vérification de conservation des archives, génération du manifeste et installation de `lftp` réussis.
+- Préflight FTP sécurisé encore en cours; allowlist, sauvegarde distante et transfert FTP en attente.
+- Conclusion à cet instant : contrôles pré-FTP réussis; **site non déclaré en production**. Publication à valider uniquement après transfert FTP réussi et vérification publique.
