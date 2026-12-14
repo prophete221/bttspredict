@@ -4,16 +4,16 @@ import { describe, expect, it } from 'vitest'
 const history = readFileSync('src/app/vip/VipWinHistory.tsx', 'utf8')
 
 describe('VIP history publication truthfulness', () => {
-  it('never presents public main-history wins as private VIP results', () => {
-    expect(history).not.toContain("fetch('/win-history.json'")
-    expect(history).not.toContain('selectWonMainHistoryEntries')
-    expect(history).not.toContain('groupWonMainHistoryByDate')
+  it('uses the requested main archive and the verified-win-only selector', () => {
+    expect(history).toContain("fetch('/win-history.json'")
+    expect(history).toContain('selectWonMainHistoryEntries')
+    expect(history).toContain('groupWonMainHistoryByDate')
   })
 
-  it('clearly states in every locale that verified private results are not yet published', () => {
-    expect(history).toContain('Aucun résultat privé vérifié n’est actuellement publié.')
-    expect(history).toContain('No verified private results are currently published.')
-    expect(history).toContain('لا توجد حالياً نتائج خاصة موثقة منشورة')
+  it('clearly distinguishes loading, unavailable and empty verified-win states in every locale', () => {
+    expect(history).toContain('Aucune victoire vérifiée n’est disponible')
+    expect(history).toContain('No verified wins are available')
+    expect(history).toContain('لا تتوفر انتصارات موثقة')
   })
 
   it('preserves the VIP history anchor and access action', () => {
