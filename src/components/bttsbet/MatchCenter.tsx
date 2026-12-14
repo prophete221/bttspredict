@@ -312,15 +312,22 @@ function MatchCard({ m, lang, results, nowTs }: {
   const homeLogo = resolveTeamLogoSrc(resolvedLogos?.homeLogo ?? m.homeLogo)
   const awayLogo = resolveTeamLogoSrc(resolvedLogos?.awayLogo ?? m.awayLogo)
   const aiPicks: GeminiPrediction[] = (Array.isArray(m.predictions) ? m.predictions : [])
-    .filter(p => (p.market === 'BTTS' || p.market === 'O2.5') && (p.prediction === 'Oui' || p.prediction === 'Non') && typeof p.proba === 'number' && Number.isFinite(p.proba) && p.proba >= 0 && p.proba <= 1)
-    .map(p => ({
-      type: p.market === 'BTTS' ? 'BTTS' : 'Over 2.5',
-      market: p.market!,
-      prediction: p.prediction as 'Oui' | 'Non',
-      proba: p.proba!,
-      ...(record?.status ? { status: record.status } : {}),
-      ...(record?.finalScore ? { finalScore: record.finalScore } : {}),
-    }))
+    .slice(0, 3)
+    .flatMap(p => {
+      const typeUp = (p.type || '').toUpperCase()
+      const isBtts = p.market === 'BTTS' || typeUp.includes('BTTS') || typeUp.includes('BOTH')
+      const isOver = p.market === 'O2.5' || typeUp.includes('OVER') || typeUp.includes('2.5')
+      if ((!isBtts && !isOver) || (p.prediction !== 'Oui' && p.prediction !== 'Non')) return []
+      if (typeof p.proba !== 'number' || !Number.isFinite(p.proba) || p.proba < 0 || p.proba > 1) return []
+      return [{
+        type: isBtts ? 'BTTS' : 'Over 2.5',
+        market: isBtts ? 'BTTS' as const : 'O2.5' as const,
+        prediction: p.prediction as 'Oui' | 'Non',
+        proba: p.proba,
+        ...(record?.status ? { status: record.status } : {}),
+        ...(record?.finalScore ? { finalScore: record.finalScore } : {}),
+      }]
+    })
   const cardData: BttsTodayMatchData = {
     key: `${m.date}|${m.time}|${m.league}|${m.home}|${m.away}`,
     home: m.home,
