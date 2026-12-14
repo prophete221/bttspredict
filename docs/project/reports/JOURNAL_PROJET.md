@@ -174,3 +174,11 @@
 - Audit runtime homepage : 29 cartes sont injectées après le shell, dans une fenêtre observée de 0 à 5 s. Cause identifiée dans MatchCenter : attente conjointe de predictions.json et win-history.json. Correctif et test dans PR #216, sans merge ni déploiement.
 - Anomalie SEO live : `maintenance.html` est HTTP 200, robots `noarchive` seulement et sans meta description, alors que robots.txt autorise le crawl. Correction dédiée requise.
 - Pages techniques archives et admin : noindex confirmé.
+
+
+## 2026-12-14 — Clarification des méthodes d'archives et QA
+
+- Vérification du workflow : aucune exécution de `prune-archives.mjs`; inventaire complet des archives contrôlé, suppression bloquée.
+- Le script `prune-archives.mjs` est un shim non destructif; test confirme 125 fichiers conservés byte-identiques. Les instructions historiques « 90 archives » sont obsolètes.
+- Scripts de nettoyage AR/FTP et audit visuel courant identifiés comme actifs. Les scripts de capture lot 2 avec chemins/ports locaux codés en dur sont historiques.
+- README corrigé dans la branche PR #215. Aucun code ou archive supprimé.
