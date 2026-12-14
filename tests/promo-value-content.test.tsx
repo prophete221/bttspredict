@@ -12,9 +12,9 @@ describe('partner code status panel', () => {
     expect(linebet).toContain('Avantages partenaires annoncés')
     expect(linebet).toContain('Les informations partenaires mentionnent un bonus de 300 %, du cashback, des bonus hebdomadaires et des free spins chaque semaine')
     expect(star).toContain('btts221')
-    expect(star).toContain('Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine')
+    expect(star).toContain('Les informations partenaires mentionnent un bonus de 300 %, du cashback, des bonus hebdomadaires et des free spins chaque semaine')
     expect(linebet).toContain('usage international')
-    expect(star).toContain('tous les pays du monde')
+    expect(star).toContain('usage international')
     // Partner benefits are clearly presented as advertised, with operator eligibility caveats.
     expect(linebet).not.toContain('n’est pas confirmé')
     expect(star).not.toContain('n’est pas confirmé')
