@@ -1,13 +1,10 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
 import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
-import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
-import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
 import { promoSeoH1, promoSeoTitle, promoUpdatedLabel } from '@/lib/promo-seo'
-import PromoCodeFeedback from './PromoCodeFeedback'
+import Star888PromoActions from './Star888PromoActions'
 import styles from './PromoPageRedesign.module.css'
 
 type Lang = 'fr' | 'en' | 'ar'
@@ -128,23 +125,6 @@ export default function Star888PromoClient({
   const base = COPY[lang]
   const copy = variant === 'code' ? { ...base, title: CODE_TITLE[lang] } : base
   const faq = getPromoFaq('888starz', lang)
-  const [copied, setCopied] = useState(false)
-  const [copyFailed, setCopyFailed] = useState(false)
-
-  const handleCopy = async () => {
-    const ok = await copyTextToClipboard(CODE)
-    if (ok) {
-      setCopied(true)
-      setCopyFailed(false)
-      trackAffiliateCodeCopy('888starz', `promo-888starz-${lang}`)
-      window.setTimeout(() => setCopied(false), 2200)
-      navigator.vibrate?.(12)
-    } else {
-      setCopied(false)
-      setCopyFailed(true)
-      window.setTimeout(() => setCopyFailed(false), 3500)
-    }
-  }
 
   return (
     <div
@@ -180,30 +160,23 @@ export default function Star888PromoClient({
           </div>
           <div className="order-2 p-5 sm:p-8 lg:order-2 lg:p-10">
             <p className="mb-4 border-s-4 border-[#65B9E8] ps-3 text-lg font-extrabold leading-snug text-white">888Starz · {copy.status}</p>
-            <p className="text-sm font-bold text-[#CBDDE0]">{copy.codeLabel}</p>
-            <div className="mt-2 rounded-xl border border-white/15 bg-[#0B2B36] p-4 sm:p-5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <code dir="ltr" className="select-all text-3xl font-extrabold tracking-[.12em] text-white sm:text-4xl">{CODE}</code>
-                <button type="button" onClick={handleCopy} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/40 bg-transparent px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#65B9E8] focus-visible:ring-offset-2" data-cta={`promo-copy-888starz-${lang}`} aria-label={copy.copy} aria-live="polite">{copied ? copy.copied : copy.copy}</button>
-              </div>
-              <p className="sr-only" role="status" aria-live="polite">{copyFailed ? copy.copyFailed : copied ? copy.copied : ''}</p>
-              {copyFailed && <p className="mt-2 text-sm font-medium text-[#FF7A9C]" role="alert">{copy.copyFailed}</p>}
-            </div>
-            <a href={AFFILIATE.star888} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction('888starz', 'signup_cta_click', `promo-hero-${lang}`)} data-cta={`promo-signup-888starz-${lang}`} className="mt-5 flex min-h-14 w-full items-center justify-center gap-3 rounded-lg bg-[#65B9E8] px-5 py-3 text-center text-base font-extrabold text-white shadow-sm transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white p-1"><Image src={LOGO} alt="" width={28} height={28} className="h-6 w-6 object-contain" /></span>
-              <span>{copy.visit}</span>
-            </a>
-            {showDownload && (
-              <a href={AFFILIATE.star888Download} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackAffiliateAction('888starz', 'download_click', `promo-apk-${lang}`)} data-cta={`promo-apk-888starz-${lang}`} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-transparent px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#65B9E8] focus-visible:ring-offset-2">
-                <Image src="/logos/google-play.svg" alt="" aria-hidden="true" width={23} height={23} className="h-6 w-6 shrink-0" /><span>{copy.download}</span>
-              </a>
-            )}
-            <PromoCodeFeedback lang={lang} bookmaker="888starz" />
-            <p data-affiliate-disclosure className="mt-4 text-center text-xs leading-relaxed text-[#9FB6BB]">{copy.affiliateDisclosure}</p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#9FB6BB]">
-              <span>18+</span><span aria-hidden="true">·</span>
-              <a href={lang === 'fr' ? '/jouer-responsable' : '/en/jouer-responsable'} className="font-semibold text-white underline underline-offset-2">{copy.responsible}</a>
-            </div>
+            <Star888PromoActions
+              lang={lang}
+              code={CODE}
+              logo={LOGO}
+              signupUrl={AFFILIATE.star888}
+              downloadUrl={AFFILIATE.star888Download}
+              showDownload={showDownload}
+              codeLabel={copy.codeLabel}
+              copyLabel={copy.copy}
+              copiedLabel={copy.copied}
+              copyFailedLabel={copy.copyFailed}
+              visitLabel={copy.visit}
+              downloadLabel={copy.download}
+              affiliateDisclosure={copy.affiliateDisclosure}
+              responsibleLabel={copy.responsible}
+              responsibleHref={lang === 'fr' ? '/jouer-responsable' : '/en/jouer-responsable'}
+            />
           </div>
         </div>
       </section>
