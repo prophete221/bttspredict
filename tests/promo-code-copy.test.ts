@@ -35,6 +35,7 @@ const SOURCES = [
 /** Handlers de copie : l’argument doit être une variable de code, jamais une phrase. */
 const COPY_SOURCES = [
   'src/components/bttsbet/PromoLandingShell.tsx',
+  'src/components/bttsbet/PromoCodeActions.tsx',
   'src/components/bttsbet/Star888PromoClient.tsx',
   'src/components/bttsbet/Btts221PromoClient.tsx',
   'src/components/bttsbet/Navbar.tsx',
