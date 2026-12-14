@@ -45,7 +45,7 @@ describe('homepage hero cleanup and unified match card', () => {
     expect(card).toContain('buildOddsTiles')
     expect(card).toContain('VipMarketTeaser')
     expect(card).toContain('vipTeaserSlot={<VipMarketTeaser locale={lang} />}')
-    expect(compactCard).toContain('<details className="cc3-details">')
+    expect(compactCard).toContain('className="cc3-details" onToggle=')
     expect(compactCard).toContain('cc3-btn--solid')
   })
 
