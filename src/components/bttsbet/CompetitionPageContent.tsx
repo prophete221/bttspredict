@@ -101,7 +101,6 @@ function MatchCard({ match, locale, index }: { match: CompetitionMatch; locale: 
       index={index}
       status="scheduled"
       lang={locale}
-      now={Date.now()}
       dataAttributes={{
         'data-match': `${match.home} vs ${match.away}`,
         'data-match-date': match.date,
