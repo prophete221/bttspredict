@@ -83,11 +83,11 @@ describe('FreePredictions rendered UI ignores legacy local-model fields', () => 
     const { container } = render(<FreePredictions initialLocale="fr" />)
 
     await waitFor(() => expect(container.textContent).toContain('Audit Gemini Home'))
-    const analysis = container.querySelector('.prediction-match-card__analysis')
-    expect(analysis?.textContent).toContain('BTTS')
-    expect(analysis?.textContent).toContain('Oui')
-    expect(analysis?.textContent).toContain('Matchs observés : 1 + 0')
-    expect(analysis?.textContent).not.toContain('insuffisant')
+    const card = container.querySelector('.cc3-card')
+    expect(card?.textContent).toContain('BTTS')
+    expect(card?.textContent).toContain('Oui')
+    expect(container.querySelector('.cc3-prov')?.textContent).toContain('1 matchs récents')
+    expect(card?.textContent).not.toContain('insuffisant')
     for (const forbidden of ['xG', '1.234', '4.321', '5.555', '9.876', '8.765', '99%', '98%']) {
       expect(container.textContent).not.toContain(forbidden)
     }
