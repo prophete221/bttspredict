@@ -180,6 +180,21 @@ describe('Promo metadata quality', () => {
     }
   })
 
+  it('keeps both promotional hubs within metadata snippet limits', () => {
+    for (const file of ['src/app/codes-promo/page.tsx', 'src/app/en/promo-codes/page.tsx']) {
+      const source = readFileSync(resolve(ROOT, file), 'utf8')
+      const title = source.match(/const TITLE = '([^']+)'/)?.[1]
+      const description = source.match(/const DESCRIPTION = '([^']+)'/)?.[1]
+      expect(title, file).toBeTruthy()
+      expect(description, file).toBeTruthy()
+      expect(title!.length, `${file} title: ${title}`).toBeLessThanOrEqual(60)
+      expect(description!.length, `${file} description: ${description}`).toBeLessThanOrEqual(160)
+      for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) {
+        expect(source).toContain(code)
+      }
+    }
+  })
+
   it('keeps each bookmaker intent distinct in French titles', () => {
     const titles = ['linebet', '1xbet', 'melbet', '888starz'].map(brand => promoSeoTitle(brand as 'linebet' | '1xbet' | 'melbet' | '888starz', 'fr'))
     expect(new Set(titles).size).toBe(4)
