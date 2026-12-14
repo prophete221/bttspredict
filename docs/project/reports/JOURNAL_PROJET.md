@@ -211,3 +211,11 @@
 
 
 - Précision QA : la fenêtre 1xBet est déclenchée après un scroll de plus de 30 %, non au premier chargement; exclue des pages VIP/promo et fermeture mémorisée. Pas d'anomalie auto-popup.
+
+
+## 2026-12-14 — Mesure précise de la latence des pronostics
+
+- Production mobile 390×844 : DCL 161–223 ms, Load 1 432 ms, zéro carte au DCL, première carte à 11 721–11 794 ms.
+- Production desktop 1440×900 : DCL 165 ms, Load 1 517 ms, zéro carte au DCL, première carte à 11 851 ms.
+- Les feeds répondent en 53–99 ms. La lenteur provient du rendu client différé/hydratation avec état initial vide, pas du serveur de données. Pas d'erreur console, pas d'overflow horizontal.
+- PR #216 ajoute les picks du build dans le premier rendu SSR et charge l'historique séparément; mesure post-correctif à attendre du manifeste Playwright.
