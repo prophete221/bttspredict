@@ -69,7 +69,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description complète, avantages confirmés, 18+', ({ key, code }) => {
     const description = promoSeoDescription(key, 'fr')
     expect(description).toContain(code)
-    expect(description).toContain('bonus de 300 %')
+    expect(description).toContain('bonus 300 %')
     expect(description).toContain('cashback')
     expect(description).toContain('bonus hebdomadaires')
     expect(description).toContain('free spins')
@@ -84,7 +84,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
     expect(description).toContain('300% bonus')
     expect(description).toContain('every country')
     expect(description).toContain('18+')
-    expect(description.length).toBeLessThanOrEqual(165)
+    expect(description.length).toBeLessThanOrEqual(160)
   })
 
   it.each(BOOKMAKERS)('$brand : description AR transactionnelle', ({ key }) => {
