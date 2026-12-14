@@ -2592,3 +2592,11 @@ Une mesure Firecrawl/Playwright avec Performance Navigation API a remplacé l'es
 - Largeur du document 380 px pour viewport 390 et 1 430 px pour 1 440; aucun overflow horizontal.
 - Diagnostic corrigé : le facteur principal est que `MatchCenter` commence avec `items=[]`, `loading=true` et que le HTML initial ne contient aucune carte; le composant apparaît après hydratation JS, environ 11,7–11,9 s après navigation. `Promise.all` attend aussi l'historique, mais les réponses réseau sont rapides et ne sont pas la cause des ~12 s.
 - PR #216 corrige le facteur principal en injectant les picks validés du fichier de build dans l'état initial SSR, puis actualise depuis le flux live; elle sépare aussi le chargement historique. L'objectif de validation est une première carte dans le HTML initial et une première visibilité très proche de DCL. Attendre le manifeste Playwright de PR #216 pour les mesures après correctif.
+
+
+### Responsive QA exacte — contrôles navigateur 14 décembre
+- Accueil à 390×844 : 29 cartes présentes après rendu, colonne unique, largeur de carte 352 px, document 380 px, aucun overflow.
+- Accueil à 1440×900 : 29 cartes, deux colonnes, largeur de carte 574 px, document 1 430 px, aucun overflow.
+- Pages AR `/ar/code-promo-1xbet`, `/ar/code-promo-melbet`, `/ar/bonus-888starz` à 390×844 et 1440×900 : HTTP 200, `lang=ar`, `dir=rtl`, direction calculée RTL, aucun overflow.
+- Page VIP à 390×844 et 1440×900 : HTTP 200, aucun overflow.
+- Le test de clic du menu hamburger n'a pas été conclu; ne pas le déclarer validé. Les contrôles de viewport et de layout ne remplacent pas une revue visuelle complète.
