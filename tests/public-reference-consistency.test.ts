@@ -136,7 +136,7 @@ describe('homepage and responsible-play page consistency', () => {
   const historyPage = read('src/app/historique/page.tsx')
   const correctScorePage = read('src/app/ai-correct-score-predictions/page.tsx')
   const matchCenter = read('src/components/bttsbet/MatchCenter.tsx')
-  const matchCard = read('src/components/bttsbet/PredictionCardV2.tsx')
+  const matchCard = read('src/components/bttsbet/ConceptCMatchCard.tsx')
 
   it('keeps the homepage focused on the two markets in the verified archive without the removed hero strip', () => {
     expect(hero).not.toContain('BTTS · O2.5')
