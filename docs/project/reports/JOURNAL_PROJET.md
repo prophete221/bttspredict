@@ -136,3 +136,13 @@
 - **Gemini/public :** 22/24 candidats ont reçu une décision Gemini vérifiée; les deux non vérifiés sont exclus. Le flux public contient 22/22 sélections attribuées à `gemini-stats-v1` / `gemini-3.5-flash-lite`; aucun fallback empirique n’est publié. Les taux empiriques restent des champs de contexte, pas des sélections.
 - **FTP/public :** état distant conservé 635/635; 1 756 fichiers et 54 031 411 octets dans l’allowlist; 0 suppression. L’artefact confirme FTP code 0 et la page `ar/match/agf-vs-braga-2026-11-05.html` parmi les 1 759 chemins confirmés. La page publique répond HTTP 200 et son empreinte correspond au manifeste déployé; `predictions.json` répond HTTP 200.
 - **Décision en attente :** aucune pour le périmètre autorisé. Aucun changement d’URL, de canonical ou des autres protections.
+
+
+## 2026-12-14 — Fusion PR #214 et synchronisation documentaire
+
+- PR #214 fusionnée sur `main`, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Run de production #2731 / 49279389588 démarré. Au contrôle documentaire, les tests, narrative guards, lint et typecheck sont verts; le build statique est encore en cours. Aucun FTP/publication n'est confirmé.
+- Mode code-only + site-wide-cards : rafraîchissements de données et tâches VIP ignorés.
+- README, feuille de route, rapport de refonte et état projet actualisés sur une branche documentaire dédiée.
+- Les anciennes instructions contradictoires sont conservées comme historique et explicitement supplantées par les checkpoints datés.
+- La revue visuelle de production et la mesure runtime du premier pronostic restent ouvertes.
