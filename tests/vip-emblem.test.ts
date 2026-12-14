@@ -58,9 +58,10 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(bottomNavSrc).toContain('<VipEmblem size={22} />')
     expect(navbarSrc).toContain("case 'vip': return <VipEmblem size={22} />")
     expect(navbarSrc).toContain('<VipEmblem size={20} active data-active="true" />')
-    expect(vipPlansSrc).toContain('vip-plans__motion-art')
-    expect(vipPlansSrc).toContain('vip-plans__trophy')
-    expect(vipPlansSrc).toContain('animate={{ y: [0, -7, 0], rotateY: [0, 8, 0, -8, 0] }}')
+    expect(vipPlansSrc).not.toContain('vip-plans__motion-art')
+    expect(vipPlansSrc).not.toContain('vip-plans__trophy')
+    expect(vipPlansSrc).not.toContain("from 'framer-motion'")
+    expect(vipPlansSrc).toContain('vip-plans__hero-actions')
   })
 
   it('reste reconnaissable à petite taille : tracé simple, éclat à quatre branches', () => {
@@ -81,12 +82,16 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(emblemSrc).not.toMatch(/animate|AnimatePresence|whileTap|motion\./)
   })
 
-  it('garde le hero VIP lisible sur mobile avec le nouvel emblème trophée', () => {
-    expect(vipPlansSrc).toContain('@media(max-width:620px)')
-    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,1fr) 96px')
-    expect(vipPlansSrc).toContain('.vip-plans__hero-copy{min-width:0}')
-    expect(vipPlansSrc).toContain('.vip-plans__motion-art{flex:0 0 100px')
-    expect(vipPlansSrc).toContain('@media(max-width:360px)')
+  it('garde le hero VIP lisible sans illustration Motion qui recouvre le titre', () => {
+    expect(vipPlansSrc).not.toContain('vip-plans__motion-art')
+    expect(vipPlansSrc).not.toContain('vip-plans__trophy')
+    expect(vipPlansSrc).not.toContain('vip-plans__orbit')
+    expect(vipPlansSrc).not.toContain("from 'framer-motion'")
+    expect(vipPlansSrc).toContain('vip-plans__hero-actions')
+    expect(vipPlansSrc).toContain('href="#vip-plans-offers"')
+    expect(vipPlansSrc).toContain('href="#historique-vip"')
+    expect(vipPlansSrc).toContain('grid-template-columns:1fr 1fr')
+    expect(vipPlansSrc).toContain('VIP Hero sans Motion')
   })
 
 
