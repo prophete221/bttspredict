@@ -70,8 +70,23 @@ export function rewriteHtmlTag(html, locale) {
   return html.slice(0, idx) + nextTag + html.slice(tagEnd + 1)
 }
 
+/**
+ * LOT 4 (M4.3) — normalisation orthographique hrefLang → hreflang en sortie.
+ * React émet l'attribut camelCase `hrefLang` (valide HTML — les attributs sont
+ * insensibles à la casse) ; la casse basse canonique `hreflang` est ce que
+ * Google/Bing documentent. Idempotent : ne touche QUE cette orthographe dans
+ * les balises <link rel="alternate">, aucun autre attribut ni contenu.
+ */
+export function normalizeHreflangCase(html) {
+  const cleaned = html.replace(
+    /(<link\b[^>]*\brel=["']alternate["'][^>]*\b)hrefLang(=["'])/giu,
+    '$1hreflang$2',
+  )
+  return cleaned === html ? null : cleaned
+}
+
 export function fixHtmlLang(outDir) {
-  const result = { en: { fixed: 0, alreadyOk: 0 }, ar: { fixed: 0, alreadyOk: 0 }, errors: [] }
+  const result = { en: { fixed: 0, alreadyOk: 0 }, ar: { fixed: 0, alreadyOk: 0 }, hreflangNormalized: 0, errors: [] }
   if (!fs.existsSync(outDir)) {
     result.errors.push(`out/ introuvable: ${outDir} — exécuter next build d'abord`)
     return result
@@ -81,6 +96,11 @@ export function fixHtmlLang(outDir) {
     result.errors.push('en.html absent — la page /en doit être générée par l’export statique')
   } else {
     const html = fs.readFileSync(englishRoot, 'utf8')
+    const normalized = normalizeHreflangCase(html)
+    if (normalized !== null) {
+      fs.writeFileSync(englishRoot, normalized)
+      result.hreflangNormalized += 1
+    }
     const next = rewriteHtmlTag(html, 'en')
     if (next === null) {
       const tag = html.match(/<html[^>]*>/)?.[0] ?? ''
@@ -98,6 +118,11 @@ export function fixHtmlLang(outDir) {
       const rel = `${locale}/${relLocal}`
       const full = path.join(outDir, rel)
       const html = fs.readFileSync(full, 'utf8')
+      const normalized = normalizeHreflangCase(html)
+      if (normalized !== null) {
+        fs.writeFileSync(full, normalized)
+        result.hreflangNormalized += 1
+      }
       const next = rewriteHtmlTag(html, locale)
       if (next === null) {
         // déjà correct OU aucune balise html/lang trouvée : on vérifie après coup
@@ -143,7 +168,8 @@ if (isMain) {
   const result = fixHtmlLang(outDir)
   console.log(
     `[fix-html-lang] en: ${result.en.fixed} corrigés, ${result.en.alreadyOk} déjà OK — ` +
-      `ar: ${result.ar.fixed} corrigés, ${result.ar.alreadyOk} déjà OK`,
+      `ar: ${result.ar.fixed} corrigés, ${result.ar.alreadyOk} déjà OK` +
+      ` — hreflang normalisé sur ${result.hreflangNormalized} fichier(s)`,
   )
   if (result.errors.length) {
     for (const e of result.errors) console.error(`[fix-html-lang] ERREUR ${e}`)
