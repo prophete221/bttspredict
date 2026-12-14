@@ -54,6 +54,9 @@ function main() {
 
     const missingTitles = []
     const missingDescriptions = []
+    const longPromoTitles = []
+    const longPromoDescriptions = []
+    const missingPromoDescriptions = []
     let descriptions = 0
     // relPath -> { title, canonical } ; only indexable, real pages participate
     // in duplicate detection (canonical-consolidated aliases are reported,
@@ -69,8 +72,15 @@ function main() {
       if (!title) missingTitles.push(relPath)
       else pageMeta.set(relPath, { title, canonical: extractCanonical(html) })
 
-      if (description) descriptions += 1
-      else missingDescriptions.push(relPath)
+      const isPromoRoute = /(^|\\/)(?:codes-promo|promo-codes|code-promo-[^/]+|bonus-888starz[^/]*|linebet-promo-code)(?:\\/|\\.html$)/i.test(relPath)
+      if (isPromoRoute && title && title.length > 60) longPromoTitles.push({ path: relPath, length: title.length, title })
+      if (description) {
+        descriptions += 1
+        if (isPromoRoute && description.length > 160) longPromoDescriptions.push({ path: relPath, length: description.length })
+      } else {
+        missingDescriptions.push(relPath)
+        if (isPromoRoute) missingPromoDescriptions.push(relPath)
+      }
     }
 
     const titleCounts = new Map()
@@ -85,7 +95,14 @@ function main() {
       console.warn('⚠️ Fichiers HTML sans meta description :')
       for (const file of missingDescriptions) console.warn(`   - ${file}`)
     }
-    console.log('   Aucune limite fixe de caractères appliquée aux titles ou descriptions.')
+    console.log('   Contrôle ciblé des pages promotionnelles : title ≤ 60 caractères, description ≤ 160 caractères.')
+    for (const item of longPromoTitles) console.error(`❌ Title promo trop long (${item.length}) : ${item.path} — ${item.title}`)
+    for (const item of longPromoDescriptions) console.error(`❌ Description promo trop longue (${item.length}) : ${item.path}`)
+    for (const file of missingPromoDescriptions) console.error(`❌ Meta description promo manquante : ${file}`)
+
+    if (longPromoTitles.length || longPromoDescriptions.length || missingPromoDescriptions.length) {
+      process.exitCode = 1
+    }
 
     if (missingTitles.length > 0) {
       console.error('❌ Pages sans title exploitable :')
@@ -106,7 +123,7 @@ function main() {
         aliases.push({ title, files: sharers.map(([path]) => path) })
         continue
       }
-      const canonicals = new Set(relevant.map(([, meta]) => meta.canonical ?? path))
+      const canonicals = new Set(relevant.map(([routePath, meta]) => meta.canonical ?? routePath))
       if (canonicals.size <= 1) {
         aliases.push({ title, files: relevant.map(([path]) => path) })
       } else {
