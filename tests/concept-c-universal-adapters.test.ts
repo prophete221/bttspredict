@@ -20,6 +20,7 @@ describe('Concept C universal match-card adapters', () => {
     expect(freePredictions).toContain('<ConceptCMatchCard')
     expect(freePredictions).toContain('aiExtendedMarkets')
     expect(freePredictions).toContain('additionalAnalysis')
+    expect(freePredictions).toContain("trackAffiliateAction('platform', 'prediction_view'")
     expect(freePredictions).not.toContain('prediction-match-card')
   })
 
@@ -29,5 +30,8 @@ describe('Concept C universal match-card adapters', () => {
     expect(adapter).toContain('{additionalAnalysis}')
     expect(adapter).toContain('dataAttributes?')
     expect(adapter).toContain('statusLabel?')
+    expect(adapter).toContain('onAnalysisOpen?: () => void')
+    const compact = source('src/components/design/ConceptC/PredictionCardCompact.tsx')
+    expect(compact).toContain('onToggle?: (open: boolean) => void')
   })
 })
