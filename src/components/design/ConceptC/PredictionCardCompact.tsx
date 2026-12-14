@@ -60,6 +60,7 @@ export interface ConceptCLogo {
 
 export interface ConceptCMarketRow {
   id: string;
+  primary?: boolean;
   /** ex. "🎯 BTTS" ou "🎯 Over 2.5" */
   name: string;
   /** Nom complet localisé pour l'aria-label (ex. "BTTS — Les deux équipes marquent") */
@@ -177,6 +178,8 @@ export interface ConceptCLabels {
   no: string;
   /** aria-label du bandeau de marchés étendus */
   extraMarketsAria: string;
+  /** Optional source label for the primary market probability. */
+  probabilityLabel?: string;
 }
 
 const DEFAULT_LABELS: ConceptCLabels = {
@@ -297,6 +300,7 @@ function MarketRow({
       <span className="cc3-side cc3-side--on">
         {market.pick === "oui" ? `✅ ${labels.yes}` : `✖️ ${labels.no}`}
       </span>
+      {market.primary && labels.probabilityLabel && <span className="cc3-prob-label">{labels.probabilityLabel}</span>}
       <div
         className="cc3-bar"
         role="progressbar"
