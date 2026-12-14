@@ -43,6 +43,7 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
 import type { ReactNode } from "react";
+import { Banknote, BrainCircuit, Check, ClipboardList, Clock3, Flame, Flag, Gem, Hourglass, LockKeyhole, Star, Target, Trophy, X, ChartNoAxesCombined } from "lucide-react";
 
 export type ConceptCStatus = "upcoming" | "live" | "finished";
 export type ConceptCSide = "oui" | "non";
@@ -183,20 +184,20 @@ export interface ConceptCLabels {
   probabilityLabel?: string;
 }
 
-const DEFAULT_LABELS: ConceptCLabels = {
-  analyse: "🧠 Analyse",
-  analyseVip: "🧠 Analyse VIP détaillée",
-  matchSheet: "📋 Fiche du match",
+const stripCardEmoji = (value: string) => value.replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D]/gu, "").replace(/\\s{2,}/g, " ").trim();\n\nconst DEFAULT_LABELS: ConceptCLabels = {
+  analyse: "Analyse",
+  analyseVip: "Analyse VIP détaillée",
+  matchSheet: "Fiche du match",
   unlock: "Débloquer",
   unavailable: "Action indisponible — lien non configuré",
   noMarkets: "Marchés en préparation — aucune donnée disponible",
-  vipLockedOdds: "💎 Cotes réservées VIP 🔒",
-  vipBadge: "💎 VIP 🔒",
-  vipUnlockedBadge: "💎 VIP · Débloqué",
-  topPickBadge: "🔥 Top pick",
+  vipLockedOdds: "Cotes réservées VIP",
+  vipBadge: "VIP",
+  vipUnlockedBadge: "VIP · Débloqué",
+  topPickBadge: "Top pick",
   soon: "À venir",
-  live: "⚡ LIVE",
-  done: "🏁 Terminé",
+  live: "LIVE",
+  done: "Terminé",
   yes: "Oui",
   no: "Non",
   extraMarketsAria: "Marchés complémentaires du match",
@@ -297,7 +298,7 @@ function MarketRow({
   const probClamped = Math.max(0, Math.min(100, market.prob));
   return (
     <div className="cc3-mkt" data-market={market.id}>
-      <span className="cc3-mname">{market.name}</span>
+      <span className="cc3-mname">{stripCardEmoji(market.name)}</span>
       <span className="cc3-side cc3-side--on">
         {market.pick === "oui" ? `✅ ${labels.yes}` : `✖️ ${labels.no}`}
       </span>
@@ -334,7 +335,7 @@ function OddsSource({ source }: { source: ConceptCOddsSource }) {
     <div className={`cc3-src${source.best ? " cc3-src--best" : ""}`}>
       <span className="cc3-slabel">
         {source.book}
-        {source.best ? " ⭐" : ""}
+        {source.best ? "" : ""}
       </span>
       <b>{source.value}</b>
     </div>
@@ -359,7 +360,7 @@ function ActionButton({
   liveActions?: ConceptCAction[];
   unavailableTitle: string;
 }) {
-  const cls = `cc3-btn cc3-btn--${variant}`;
+  const cls = `cc3-btn cc3-btn--${variant}`;\n  const ActionIcon = action === "match" ? ClipboardList : action === "analyse" ? BrainCircuit : LockKeyhole;
   if (href) {
     return (
       <a className={cls} href={href} data-cc3-action={action}>
@@ -452,9 +453,9 @@ export function PredictionCardCompact({
     >
       {/* Bandeau : ligue · horodatage · chips · badges */}
       <div className="cc3-top">
-        <span className="cc3-league">🏆 {data.league}</span>
+        <span className="cc3-league"><Trophy size={13} aria-hidden="true" />{data.league}</span>
         <span className="cc3-sep">·</span>
-        <span>⏰ {data.kickoff}</span>
+        <span className="cc3-kickoff"><Clock3 size={13} aria-hidden="true" />{data.kickoff}</span>
         {data.dayLabel && (
           <>
             <span className="cc3-sep">·</span>
@@ -478,17 +479,17 @@ export function PredictionCardCompact({
             </span>
           )
         )}
-        {topPick && <span className="cc3-badge cc3-badge--fire">{labels.topPickBadge}</span>}
-        {vipUnlocked && <span className="cc3-badge cc3-badge--vip">{labels.vipUnlockedBadge}</span>}
-        {vipLocked && <span className="cc3-badge cc3-badge--vip">{labels.vipBadge}</span>}
+        {topPick && <span className="cc3-badge cc3-badge--fire"><Flame size={12} aria-hidden="true" />{stripCardEmoji(labels.topPickBadge)}</span>}
+        {vipUnlocked && <span className="cc3-badge cc3-badge--vip"><Gem size={12} aria-hidden="true" />{stripCardEmoji(labels.vipUnlockedBadge)}</span>}
+        {vipLocked && <span className="cc3-badge cc3-badge--vip"><LockKeyhole size={11} aria-hidden="true" />{stripCardEmoji(labels.vipBadge)}</span>}
         {status === "upcoming" && <span className="cc3-badge cc3-badge--soon">{labels.soon}</span>}
-        {status === "live" && <span className="cc3-badge cc3-badge--live">{badgeLive}</span>}
-        {isFinished && <span className="cc3-badge cc3-badge--done">{labels.done}</span>}
+        {status === "live" && <span className="cc3-badge cc3-badge--live"><Zap size={12} aria-hidden="true" />{stripCardEmoji(badgeLive)}</span>}
+        {isFinished && <span className="cc3-badge cc3-badge--done"><Flag size={12} aria-hidden="true" />{stripCardEmoji(labels.done)}</span>}
         {showIdBadge && <span className="cc3-mnum">#{data.id}</span>}
       </div>
 
       {countdownLabel && (
-        <p className="cc3-countdown" role="status">⏳ {countdownLabel}</p>
+        <p className="cc3-countdown" role="status"><Hourglass size={13} aria-hidden="true" />{stripCardEmoji(countdownLabel)}</p>
       )}
 
       {/* Corps 3 colonnes */}
@@ -531,7 +532,7 @@ export function PredictionCardCompact({
             <div className="cc3-xstrip" aria-label={labels.extraMarketsAria}>
               {extraMarkets!.slice(0, 4).map((row) => (
                 <div className="cc3-xchip" key={row.id}>
-                  <span className="cc3-xchip-label">{row.label}</span>
+                  <span className="cc3-xchip-label">{stripCardEmoji(row.label)}</span>
                   <strong>{row.selection}</strong>
                   {typeof row.prob === "number" && Number.isFinite(row.prob) && (
                     <span className="cc3-xchip-prob">{Math.round(Math.max(0, Math.min(100, row.prob)))}%</span>
@@ -549,14 +550,14 @@ export function PredictionCardCompact({
         <div className="cc3-act">
           {isFinished && verdict ? (
             <div className="cc3-verdict">
-              ✅ {verdict.label}
+              ✅ <Check size={13} aria-hidden="true" />{stripCardEmoji(verdict.label)}
               {verdict.note && <small>{verdict.note}</small>}
             </div>
           ) : (
             <>
               {(data.oddsLabel || data.oddsUpdatedAt) && (
                 <div className="cc3-oddsline">
-                  <b>{data.oddsLabel ?? "💰 Cotes"}</b>
+                  <b><Banknote size={13} aria-hidden="true" />{stripCardEmoji(data.oddsLabel ?? "Cotes")}</b>
                   {data.oddsUpdatedAt && <span>{data.oddsUpdatedAt}</span>}
                 </div>
               )}
@@ -566,7 +567,7 @@ export function PredictionCardCompact({
                     <OddsTile key={`${i}-${t.label}`} tile={t} />
                   ))}
                   <div className="cc3-vipcover">
-                    <span>{labels.vipLockedOdds}</span>
+                    <span><Gem size={13} aria-hidden="true" />{stripCardEmoji(labels.vipLockedOdds)}</span>
                     <ActionButton
                       variant="vip"
                       label={labels.unlock}
@@ -601,7 +602,7 @@ export function PredictionCardCompact({
               )}
               {data.confidenceLabel && (
                 <div className="cc3-oddsline">
-                  <span>📈 {data.confidenceLabel}</span>
+                  <span><ChartNoAxesCombined size={13} aria-hidden="true" />{stripCardEmoji(data.confidenceLabel)}</span>
                   {data.confidenceValue && <b>{data.confidenceValue}</b>}
                 </div>
               )}
