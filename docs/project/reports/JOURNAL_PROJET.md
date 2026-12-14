@@ -163,3 +163,14 @@
 - Le pruning est exclu par le marqueur `[code-only]`; les étapes de suppression AR sont désactivées. Aucune suppression distante ne doit être déclenchée manuellement.
 - Feuille de route réordonnée dans la branche documentaire : finir run/FTP, vérifier production, audit visuel, mesurer latence, SEO, VIP/historiques, promotions, inventaire technique, puis synchronisation documentaire finale.
 - PR #215 reste ouverte en brouillon; pas de fusion sans autorisation.
+
+
+## 2026-12-14 — Vérification réelle de la publication #2731
+
+- Run `49279389588` terminé avec succès; FTP 1 675 chemins confirmés, exit 0, `.htaccess` publié par STOR direct, aucune suppression générale.
+- Contrôles workflow : allowlist AR 16/16; canonical 4/4; sitemap HTTP 200, 79 URL, 15/15 promos, 0 erreur; artefact de preuve ID `16748914207`.
+- Routes publiques principales FR/EN et promos AR échantillonnées en HTTP 200. `/ar/` est hors sitemap et n'est pas une homepage arabe publiée; les promos AR sont présentes.
+- Les flux de données publics sont frais au 14-12-2026 (predictions 02:15Z, historique 02:24Z).
+- Audit runtime homepage : 29 cartes sont injectées après le shell, dans une fenêtre observée de 0 à 5 s. Cause identifiée dans MatchCenter : attente conjointe de predictions.json et win-history.json. Correctif et test dans PR #216, sans merge ni déploiement.
+- Anomalie SEO live : `maintenance.html` est HTTP 200, robots `noarchive` seulement et sans meta description, alors que robots.txt autorise le crawl. Correction dédiée requise.
+- Pages techniques archives et admin : noindex confirmé.
