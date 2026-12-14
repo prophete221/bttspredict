@@ -1,3 +1,27 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — REFONTE SEO ET PERFORMANCE PROMOTIONNELLE
+
+- Base : main après fusion/déploiement PR #219, commit a93fff7d5d4cb7c25bdc3f201c592f9b68a003c2. Branche dédiée : seo/promo-pages-refactor-2026-12-14. Aucun merge ni déploiement de cette branche promotionnelle.
+- Référence GSC 30 jours : 4 219 impressions, 4 clics, CTR calculé 0,095 %. /ar/code-promo-melbet : 3 232 impressions / 4 clics / position 25,82 ; /code-promo-linebet-senegal : 439 / 0 / 25,79 ; /bonus-888starz : 322 / 0 / 21,92 ; /en/code-promo-1xbet : 202 / 0 / 26,52.
+- SERP mobile Sénégal : BTTSPredict absent du top 10 sur les six requêtes testées (Linebet, 1xBet, MelBet, 888Starz, variante anglaise Linebet et requête arabe MelBet).
+- Baseline Lighthouse mobile : accueil 48/100, LCP 19,50 s ; /ar/bonus-888starz 53/100, LCP 9,64 s ; /ar/bonus-888starz-btts221 56/100, LCP 8,73 s. TTFB observé ~70–77 ms : la lenteur mesurée est principalement front-end. L'audit Lighthouse initial était encore partiel (10/20 tests terminés), ne pas le présenter comme un audit final.
+- Correctifs préparés sur la branche :
+  - titles FR/EN/AR et variantes Sénégal/tutoriel raccourcis et différenciés ; descriptions ramenées sous 160 caractères, avec codes exacts et intention transactionnelle.
+  - tests ajoutés pour verrouiller les longueurs de métadonnées.
+  - PromoValueContent remplacé par une checklist opérateur courte et utile, afin de supprimer la répétition du bloc générique d'avantages sous chaque landing page.
+  - contenu 1xBet / Linebet / Melbet / 888Starz rendu côté serveur ; les actions de copie et CTA sont isolées dans de petits composants client (PromoCodeActions, Star888PromoActions). FAQ 1xBet/Linebet/Melbet rendue avec details natif.
+  - logo principal de PromoLandingShell marqué prioritaire ; petits logos secondaires différés.
+  - cache public/.htaccess : ressources fingerprintées /_next/static/ déclarées immuables pendant un an. Les documents HTML restent sans cache.
+- Préservations : codes VISION221, vipbtts, Bttswin, btts221, liens affiliés, routes, canonicals et hreflang conservés. Aucune page SEO protégée, aucune donnée de pronostics, aucun historique VIP, aucun prix ni paiement modifié.
+- À vérifier avant toute fusion :
+  1. CI complet (Vitest, tests Python, lint, TypeScript, export statique).
+  2. captures FR/EN/AR, 320/360/390/768/1024/1440 px, absence de débordement, code copiable et CTA fonctionnels.
+  3. contrôle des 18 URLs promotionnelles : HTTP, canonical, hreflang réciproques, robots, sitemap, JSON-LD et HTML exporté.
+  4. nouveau Lighthouse mobile/desktop sur les pages promotionnelles.
+  5. le diagnostic a identifié environ 415 KiB de CSS inutilisé provenant du socle CSS global importé dans le layout racine ; ce chantier n'est pas encore éliminé par cette refonte limitée aux promos. Mesurer à nouveau après le découpage client/serveur avant de décider d'une refonte globale des styles.
+- La validation des changements de code, l'ouverture de PR, la fusion, le transfert FTP et la vérification live restent des états distincts. Pas de production sans nouvelle validation et autorisation explicite.
+
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — VITRINE VIP PREMIUM
 
 - Demande : refonte de la mise en page globale de l'espace VIP pour présenter les abonnements comme des produits premium, sans aspect blog ni surcharge visuelle.
