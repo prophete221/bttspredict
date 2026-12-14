@@ -2294,3 +2294,12 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - L'audit avait échoué uniquement parce que deux slugs de matchs historiques n'existent plus dans l'export du 13 décembre. Ils ne sont pas réintroduits ni redirigés.
 - Les pages match disponibles sont maintenant découvertes directement dans l'export courant, une route FR et une EN au maximum. Les 36 routes fixes restantes couvrent les pages réellement publiées.
 - Le dossier des captures est vidé avant toute validation des routes : même si un contrôle échoue, aucun screenshot périmé ne peut être envoyé comme preuve du run actuel.
+
+
+### 81.3. Classification des annulations de logos dans l'audit visuel — 14 décembre 2026
+
+- Le contrôle Playwright du commit précédent a couvert 38 routes et 228 captures, sans débordement signalé, mais s'est terminé en échec sur une seule requête d'image ESPN marquée `net::ERR_ABORTED` sur l'accueil mobile. Les autres erreurs réseau réelles restent des échecs.
+- Le site en production a été contrôlé dans un navigateur réel : les logos ESPN se chargent, et les 8 pronostics présents dans le flux sont visibles sur la page BTTS du jour (4 aujourd'hui, 4 à venir).
+- Ajustement limité à l'outil d'audit : une annulation Chromium (`net::ERR_ABORTED`) d'une image du domaine `a.espncdn.com` pendant le changement de route est enregistrée comme annulation navigateur non bloquante. Les erreurs DNS, timeouts, réponses HTTP 4xx/5xx et autres erreurs réseau restent bloquantes.
+- Test de contrat ajouté pour empêcher une régression de cette classification. Aucun composant du site, contenu, SEO, donnée, algorithme ou parcours n'est modifié par ce correctif.
+- Validation à relancer sur le nouveau SHA : tests, lint, TypeScript, build/export et audit visuel complet. Aucun merge ni déploiement avant ces résultats.
