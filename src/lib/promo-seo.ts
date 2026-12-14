@@ -104,8 +104,8 @@ export function promoSeoTitle(
     if (lang === 'en') return `Linebet Senegal Promo Code: VISION221 (${year})`
     return `برومو كود Linebet السنغال: VISION221 (${year})`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}, bonus 300 %`
-  if (lang === 'en') return `${brand} Promo Code ${year}: ${code}, 300% bonus`
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
+  if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
   return `برومو كود ${brand} ${year}: ${code} ومكافأة 300%`
 }
 
