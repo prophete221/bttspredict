@@ -1,3 +1,19 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — CORRECTIONS GLOBALES ET EXPÉRIENCE VIP
+
+- Branche dédiée : `refactor/site-wide-vip-performance-2026-12-14`, issue de la production/main au commit `a93fff7d5d4cb7c25bdc3f201c592f9b68a003c2`. Aucun merge ni déploiement.
+- Objectif élargi : corriger les défauts transversaux des pages publiques, améliorer le temps d’apparition des pronostics et unifier toute l’expérience VIP (vitrine, étapes et paiement) sans toucher à l’historique VIP ni aux flux métier.
+- Diagnostic confirmé sur l’accueil : `MatchCenter` attendait une `Promise.all` entre `/predictions.json` (~1,10 Mo non compressé dans le dépôt) et `/win-history.json` avant d’afficher les pronostics. L’historique, qui est un enrichissement, pouvait donc bloquer les cartes principales. Le flux de pronostics est maintenant traité séparément et les cartes sont rendues dès sa réponse; l’historique se charge indépendamment.
+- Un preload de `/predictions.json` a été ajouté à la page d’accueil pour démarrer la requête avant l’hydratation du composant. Une vérification Playwright de l’ordre de disponibilité (cartes avant réponse historique) est ajoutée; les mesures réelles du délai et la revue du waterfall restent à exécuter après build.
+- Refonte VIP : la palette de la zone `.vipx` utilise maintenant les tokens graphite/saphir du système global au lieu de la lavande; le trophée du hero est passé en métal bleu/saphir. Les plans Diamond+ / Gold / Découverte, prix, durées, parcours d’achat, logos crypto, canaux de livraison et textes fonctionnels sont conservés.
+- Aucun changement dans `VipWinHistory.tsx`, les routes/API d’historique, les données, les paiements, les prix, les codes partenaires ou les pages SEO protégées.
+- Audit des styles : `globals.css` pèse 420 034 caractères, `identity-2026.css` 116 822, `art-2026.css` 104 069 et `bttspredict-design-system.css` 47 706. Ces feuilles globales sont encore chargées depuis le layout racine. Le CSS VIP (`vip.css`, 100 029 caractères) est importé depuis la page VIP. La réduction des styles inutilisés n’est pas encore faite : elle nécessite une couverture CSS multi-routes et une migration progressive pour éviter de casser les pages.
+- À faire avant fusion : CI complète; Playwright sur accueil et VIP FR/EN/AR en 320/360/390/768/1024/1440 px; mesure du délai navigation → premier pronostic visible; vérification des flux découverte 72 h et crypto Gold/Diamond+ sans soumission réelle; audit complet des routes publiques et protégées; couverture CSS et réduction des règles inutilisées par lots; contrôle RTL et accessibilité; comparaison Lighthouse mobile/desktop.
+- La refonte promotionnelle reste séparée sur PR #222. Le correctif de contenu qui rétablit explicitement le bonus 300 %, cashback, bonus hebdomadaires, free spins et portée mondiale a été poussé sur sa branche dédiée; ses nouveaux workflows doivent être validés avant fusion. Ne pas mélanger les branches.
+- Les 5 pages SEO protégées gardent leurs textes, titres, descriptions, canonicals, hreflang et signaux inchangés. Les codes VISION221, vipbtts, Bttswin et btts221 ainsi que les liens affiliés restent intacts.
+- État : corrections initiales poussées sur branche de travail, aucune PR/production à ce stade. Ne pas annoncer la mission terminée avant tous les contrôles ci-dessus.
+
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — VITRINE VIP PREMIUM
 
 - Demande : refonte de la mise en page globale de l'espace VIP pour présenter les abonnements comme des produits premium, sans aspect blog ni surcharge visuelle.
