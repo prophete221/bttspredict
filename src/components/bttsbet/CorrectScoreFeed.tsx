@@ -58,7 +58,19 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
         <div className="rounded-2xl border border-edge bg-panel p-6 text-sm leading-6 text-cendre" role="status">{copy.empty}</div>
       ) : (
         <div className="correct-score-feed__grid gap-4">
-          {picks.map(pick => (
+          {picks.map(pick => locale === 'en' ? (
+            <article key={pick.id} className="correct-score-card min-w-0 overflow-hidden rounded-2xl border border-edge bg-panel shadow-sm">
+              <div className="correct-score-card__header">
+                <span className="correct-score-card__league">{pick.league}</span>
+                <span className="correct-score-card__date">{dateLabel(pick.date, pick.time)} · {pick.time} GMT</span>
+              </div>
+              <div className="correct-score-card__match">
+                <div className="correct-score-card__team"><TeamLogo src={pick.homeLogo} name={pick.home} /><span>{pick.home}</span></div>
+                <div className="correct-score-card__score" aria-label={'Exact score ' + pick.score}>{pick.score}</div>
+                <div className="correct-score-card__team"><TeamLogo src={pick.awayLogo} name={pick.away} /><span>{pick.away}</span></div>
+              </div>
+            </article>
+          ) : (
             <PredictionCardCompact
               key={pick.id}
               data={{
