@@ -41,5 +41,8 @@ describe('Concept C universal match-card adapters', () => {
     expect(adapter).toContain('onAnalysisOpen?: () => void')
     const compact = source('src/components/design/ConceptC/PredictionCardCompact.tsx')
     expect(compact).toContain('onToggle?: (open: boolean) => void')
+    expect(compact).toContain('{hasResults && (')
+    expect(compact).toContain('data.markets.map((m) =>')
+    expect(compact).toContain('r.status ? `cc3-res--${r.status}`')
   })
 })
