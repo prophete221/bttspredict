@@ -231,7 +231,7 @@ try {
                       tag: element.tagName.toLowerCase(),
                       id: element.id || "",
                       className: typeof element.className === "string" ? element.className.slice(0, 180) : "",
-                      text: (element.innerText || element.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 120),
+                      text: (element.innerText || element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120),
                       left: Math.round(rect.left * 10) / 10,
                       right: Math.round(rect.right * 10) / 10,
                       elementWidth: Math.round(rect.width * 10) / 10,
