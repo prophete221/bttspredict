@@ -136,3 +136,8 @@ Scripts actifs confirmés : `prune-arabic-nonpromo.mjs` (postbuild), `prepare-ar
 - Audit visuel qualitatif à ~970×950 : aucun overflow, overlap, clipping ou image cassée; 390×844 et 1440×900 non testés dans le navigateur interactif. Workflow Playwright PR #216 encore en capture.
 - Des `odds: null` existent dans le flux public et produisent N/A; d'autres matchs n'ont qu'un seul marché sélectionné. C'est une absence de données, pas une permission d'inventer.
 - PR #216 et #217 : tests, guards, lint, TypeScript et build verts; captures visuelles encore en cours; non fusionnées/non déployées. PR #215 documentation prête pour revue, non fusionnée.
+
+
+### Anomalie ouverte — source de l'historique VIP
+
+Le composant `VipWinHistory.tsx` lit `/win-history.json` et filtre les victoires du registre principal, sans filtre de niveau VIP. Le Worker contient `vip_publications`, mais aucune route publique de lecture de cet historique n'a été trouvée; les routes exposées sont santé, demandes, crypto, synchronisation interne et administration. La section « Historique VIP » n'est donc pas alimentée par un flux VIP indépendant. Ne pas exposer les données privées du Worker. Décision à prendre avant modification : conserver le libellé en expliquant la source principale, ou publier un flux public séparé uniquement à partir des publications VIP explicitement approuvées et partageables.
