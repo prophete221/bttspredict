@@ -53,6 +53,16 @@ describe('validated FTP upload allowlist', () => {
       'en/ai-correct-score-predictions.txt': 'score-en-rsc',
       'en/ai-correct-score-predictions/__next._full.txt': 'score-en-full',
       'en/ai-correct-score-predictions-evil.html': 'not-allowed',
+      'vip.html': 'vip-fr',
+      'vip.txt': 'vip-fr-rsc',
+      'vip/__next._full.txt': 'vip-fr-full',
+      'vip/__next.vip.__PAGE__.txt': 'vip-fr-page',
+      'en/vip.html': 'vip-en',
+      'en/vip.txt': 'vip-en-rsc',
+      'en/vip/__next._full.txt': 'vip-en-full',
+      'en/vip/__next.$d$locale.vip.__PAGE__.txt': 'vip-en-page',
+      'vip-admin/admin.html': 'not-vip',
+      'en/vip-evil.html': 'not-vip-evil',
       '_next/static/chunks/app/[locale]/predictions.json/route.js': 'code-chunk',
       'predeploy-backups/sitemap.xml': 'backup',
       'deploy-manifest.json': 'manifest',
@@ -62,13 +72,16 @@ describe('validated FTP upload allowlist', () => {
       'history-exclusions.json', 'predictions-archive/2026-11-04.json', 'predictions.json',
       'team-context.json', 'transfers.json', 'vip-combos.json', 'win-history.json',
     ]
-    const excludedPaths = [...dataPaths, 'partners/partner-page.html', 'en/ai-correct-score-predictions-evil.html']
+    const excludedPaths = [...dataPaths, 'partners/partner-page.html', 'en/ai-correct-score-predictions-evil.html', 'vip-admin/admin.html', 'en/vip-evil.html']
     const paths = [
       'index.html', '.htaccess', 'robots.txt', 'sitemap.xml',
       ...dataPaths, 'team-media/crest.jpg', 'partners/partner-page.html',
       'ai-correct-score-predictions.html', 'ai-correct-score-predictions.txt', 'ai-correct-score-predictions/__next._full.txt',
       'en/ai-correct-score-predictions.html', 'en/ai-correct-score-predictions.txt', 'en/ai-correct-score-predictions/__next._full.txt',
       'en/ai-correct-score-predictions-evil.html',
+      'vip.html', 'vip.txt', 'vip/__next._full.txt', 'vip/__next.vip.__PAGE__.txt',
+      'en/vip.html', 'en/vip.txt', 'en/vip/__next._full.txt', 'en/vip/__next.$d$locale.vip.__PAGE__.txt',
+      'vip-admin/admin.html', 'en/vip-evil.html',
       '_next/static/chunks/app/[locale]/predictions.json/route.js',
       'predeploy-backups/sitemap.xml', 'deploy-manifest.json', 'remote-inventory.tsv',
     ]
@@ -83,21 +96,33 @@ describe('validated FTP upload allowlist', () => {
       'en/ai-correct-score-predictions/__next._full.txt',
       'ai-correct-score-predictions.html',
       'en/ai-correct-score-predictions.html',
+      'vip.html',
+      'vip.txt',
+      'vip/__next._full.txt',
+      'vip/__next.vip.__PAGE__.txt',
+      'en/vip.html',
+      'en/vip.txt',
+      'en/vip/__next._full.txt',
+      'en/vip/__next.$d$locale.vip.__PAGE__.txt',
     ]))
     expect(plan.uploadPaths).toContain('index.html')
     expect(plan.uploadPaths).not.toContain('200.html')
     expect(plan.uploadPaths).not.toContain('en/ai-correct-score-predictions-evil.html')
+    expect(plan.uploadPaths).not.toContain('vip-admin/admin.html')
+    expect(plan.uploadPaths).not.toContain('en/vip-evil.html')
     const firstHtml = plan.uploadPaths.findIndex(path => path.endsWith('.html'))
     expect(plan.uploadPaths.slice(firstHtml).every(path => path.endsWith('.html'))).toBe(true)
     expect(plan.diffFileCount).toBe(paths.length)
     expect(plan.excludedDataPaths).toEqual([
       'en/ai-correct-score-predictions-evil.html',
+      'en/vip-evil.html',
       'history-exclusions.json',
       'partners/partner-page.html',
       'predictions-archive/2026-11-04.json',
       'predictions.json',
       'team-context.json',
       'transfers.json',
+      'vip-admin/admin.html',
       'vip-combos.json',
       'win-history.json',
     ])
@@ -112,6 +137,12 @@ describe('validated FTP upload allowlist', () => {
     expect(script).toContain("put 'index.html' -o './index.html'")
     expect(script).not.toContain("put 'partners/partner-page.html'")
     expect(script).not.toContain("put 'en/ai-correct-score-predictions-evil.html'")
+    expect(script).not.toContain("put 'vip-admin/admin.html'")
+    expect(script).not.toContain("put 'en/vip-evil.html'")
+    expect(script).toContain("put 'vip.html' -o './vip.html'")
+    expect(script).toContain("put 'en/vip.html' -o './en/vip.html'")
+    expect(script).toContain("put 'vip/__next._full.txt' -o './vip/__next._full.txt'")
+    expect(script).toContain("put 'en/vip/__next._full.txt' -o './en/vip/__next._full.txt'")
     expect(script).toContain("put 'ai-correct-score-predictions.html' -o './ai-correct-score-predictions.html'")
     expect(script).toContain("put 'en/ai-correct-score-predictions.html' -o './en/ai-correct-score-predictions.html'")
     expect(script).toContain("put 'ai-correct-score-predictions/__next._full.txt' -o './ai-correct-score-predictions/__next._full.txt'")

@@ -2303,3 +2303,10 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajustement limité à l'outil d'audit : une annulation Chromium (`net::ERR_ABORTED`) d'une image du domaine `a.espncdn.com` pendant le changement de route est enregistrée comme annulation navigateur non bloquante. Les erreurs DNS, timeouts, réponses HTTP 4xx/5xx et autres erreurs réseau restent bloquantes.
 - Test de contrat ajouté pour empêcher une régression de cette classification. Aucun composant du site, contenu, SEO, donnée, algorithme ou parcours n'est modifié par ce correctif.
 - Validation à relancer sur le nouveau SHA : tests, lint, TypeScript, build/export et audit visuel complet. Aucun merge ni déploiement avant ces résultats.
+
+
+### 83.5. Deuxième allowlist du planificateur corrigée — 14 décembre 2026
+- L'échec du test provenait d'une duplication de la politique : `scripts/ftp-diff.mjs` autorisait déjà `vip` et `en/vip`, mais le générateur réellement testé, `scripts/prepare-ftp-upload-allowlist.mjs`, conservait une seconde constante `CODE_ONLY_RENDERED_PAGE_PREFIXES` sans ces routes. Le planificateur reclassait donc les shells VIP comme documents rendus exclus.
+- Correction appliquée sur la même branche dédiée : ajout des seuls préfixes `vip` et `en/vip` à cette seconde allowlist. La fonction d'appariement exige un nom exact `.html` / `.txt` ou un chemin sous le préfixe suivi de `/`, ce qui maintient `vip-admin/` et `en/vip-evil.html` hors de l'exception.
+- Commit de correction : `29a5d5e8d822270e83ed146c6d458322fbc84257`. Les tests existants couvrent les shells HTML/RSC FR/EN, les JSON et archives exclus, ainsi que les chemins voisins rejetés.
+- État de validation au moment de cette mise à jour : commit publié sur la branche de PR #211; aucun résultat CI associé au nouveau SHA n'est encore retourné par l'API consultée. La correction n'est donc pas déclarée verte. Pas de fusion ni de transfert FTP avant les checks complets.
