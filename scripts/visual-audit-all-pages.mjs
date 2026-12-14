@@ -222,6 +222,31 @@ try {
             width: documentWidth,
             viewportWidth,
             horizontalOverflow: documentWidth > viewportWidth + 1,
+            overflowElements: documentWidth > viewportWidth + 1
+              ? [...document.querySelectorAll("body *")]
+                  .map((element) => {
+                    const rect = element.getBoundingClientRect();
+                    const style = getComputedStyle(element);
+                    return {
+                      tag: element.tagName.toLowerCase(),
+                      id: element.id || "",
+                      className: typeof element.className === "string" ? element.className.slice(0, 180) : "",
+                      text: (element.innerText || element.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 120),
+                      left: Math.round(rect.left * 10) / 10,
+                      right: Math.round(rect.right * 10) / 10,
+                      elementWidth: Math.round(rect.width * 10) / 10,
+                      scrollWidth: element.scrollWidth,
+                      clientWidth: element.clientWidth,
+                      minWidth: style.minWidth,
+                      whiteSpace: style.whiteSpace,
+                      overflowX: style.overflowX,
+                      display: style.display
+                    };
+                  })
+                  .filter((element) => element.right > viewportWidth + 1 || element.left < -1)
+                  .sort((a, b) => b.right - a.right)
+                  .slice(0, 12)
+              : [],
             height: document.documentElement.scrollHeight
           };
         });
