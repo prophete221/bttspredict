@@ -208,3 +208,6 @@
 - Les pages partenaires actuellement live contiennent déjà les codes, bénéfices confirmés, étapes, FAQ et liens officiels; 18 routes vérifiées HTTP 200, index/follow, liens affiliés sponsorisés.
 - Le contenu courant date du 10 décembre, après la fin de la fenêtre GSC. La refonte est considérée publiée; attendre une fenêtre GSC postérieure au 10 décembre avant de réécrire.
 - Conserver l'écart entre l'export page-level (4 clics/11 pages) et l'ancien rapport (6 clics/3 744 impressions), sans mélanger les périmètres.
+
+
+- Précision QA : la fenêtre 1xBet est déclenchée après un scroll de plus de 30 %, non au premier chargement; exclue des pages VIP/promo et fermeture mémorisée. Pas d'anomalie auto-popup.
