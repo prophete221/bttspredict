@@ -299,7 +299,7 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
-export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride }: {
+export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket }: {
   match: MatchData
   index: number
   status: CardStatus
@@ -314,6 +314,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   marketAriaNamesOverride?: Partial<Record<'BTTS' | 'O2.5', string>>
   includeExtraMarketIcons?: boolean
   oddsHeadingOverride?: string
+  primaryMarket?: 'BTTS' | 'O2.5'
 }) {
   const cardLabels: Partial<ConceptCLabels> = {
     ...CC3_LABELS[lang],
@@ -411,6 +412,36 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
       }
     : undefined
 
+  const marketRows: ConceptCPrediction['markets'] = [
+    ...(bttsPick ? [{
+      id: 'BTTS',
+      name: marketVisualName('BTTS', lang, marketNamesOverride),
+      ariaName: marketAriaName('BTTS', lang, marketAriaNamesOverride),
+      pick: bttsPick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
+      prob: Math.max(0, Math.min(100, bttsPick.proba * 100)),
+      probOther: Math.max(0, Math.min(100, (1 - bttsPick.proba) * 100)),
+      otherLabel: bttsPick.prediction === 'Oui'
+        ? (cardLabels.no ?? 'Non')
+        : (cardLabels.yes ?? 'Oui'),
+    }] : []),
+    ...(over25Pick ? [{
+      id: 'O2.5',
+      name: marketVisualName('O2.5', lang, marketNamesOverride),
+      ariaName: marketAriaName('O2.5', lang, marketAriaNamesOverride),
+      pick: over25Pick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
+      prob: Math.max(0, Math.min(100, over25Pick.proba * 100)),
+      probOther: Math.max(0, Math.min(100, (1 - over25Pick.proba) * 100)),
+      otherLabel: over25Pick.prediction === 'Oui'
+        ? (cardLabels.no ?? 'Non')
+        : (cardLabels.yes ?? 'Oui'),
+    }] : []),
+  ]
+  const primaryMarketId = primaryMarket ?? (bttsPick ? 'BTTS' : over25Pick ? 'O2.5' : undefined)
+  const orderedMarketRows = primaryMarketId === 'O2.5'
+    ? [...marketRows].sort((a, b) => Number(b.id === 'O2.5') - Number(a.id === 'O2.5'))
+    : marketRows
+  const markedMarketRows = orderedMarketRows.map(row => ({ ...row, primary: row.id === primaryMarketId }))
+
   /* Données de la carte — exclusivement des champs de production réels. */
   const cc3Data: ConceptCPrediction = {
     id: match.key,
@@ -420,30 +451,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     status: fine === 'live' ? 'live' : fine === 'finished' ? 'finished' : 'upcoming',
     home: match.home,
     away: match.away,
-    markets: [
-      ...(bttsPick ? [{
-        id: 'BTTS',
-        name: marketVisualName('BTTS', lang, marketNamesOverride),
-        ariaName: marketAriaName('BTTS', lang, marketAriaNamesOverride),
-        pick: bttsPick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
-        prob: Math.max(0, Math.min(100, bttsPick.proba * 100)),
-        probOther: Math.max(0, Math.min(100, (1 - bttsPick.proba) * 100)),
-        otherLabel: bttsPick.prediction === 'Oui'
-          ? (CC3_LABELS[lang].no ?? 'Non')
-          : (CC3_LABELS[lang].yes ?? 'Oui'),
-      }] : []),
-      ...(over25Pick ? [{
-        id: 'O2.5',
-        name: marketVisualName('O2.5', lang, marketNamesOverride),
-        ariaName: marketAriaName('O2.5', lang, marketAriaNamesOverride),
-        pick: over25Pick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
-        prob: Math.max(0, Math.min(100, over25Pick.proba * 100)),
-        probOther: Math.max(0, Math.min(100, (1 - over25Pick.proba) * 100)),
-        otherLabel: over25Pick.prediction === 'Oui'
-          ? (CC3_LABELS[lang].no ?? 'Non')
-          : (CC3_LABELS[lang].yes ?? 'Oui'),
-      }] : []),
-    ],
+    markets: markedMarketRows,
     oddsLabel: oddsTiles.length > 0 ? (oddsHeadingOverride ?? (oddsProvider ? `💰 ${oddsProvider}` : undefined)) : undefined,
     odds: oddsTiles.length > 0 ? oddsTiles : undefined,
     homeScore: verifiedResult?.homeScore,
