@@ -239,7 +239,7 @@ export interface PredictionCardCompactProps {
   extraMarkets?: ConceptCExtraMarketRow[];
   /** false → masque le badge « #id » (défaut : true, maquettes de démo) */
   showIdBadge?: boolean;
-  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string }
+  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string; 'data-kickoff'?: string }
 }
 
 function Logo({ logo, alt }: { logo?: ConceptCLogo; alt: string }) {
