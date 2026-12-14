@@ -23,7 +23,8 @@ describe('Concept C universal match-card adapters', () => {
     expect(freePredictions).toContain("trackAffiliateAction('platform', 'prediction_view'")
     expect(freePredictions).toContain('if (!editorial)')
     expect(freePredictions).toContain('prediction-match-card--editorial')
-    expect(freePredictions).toContain('presentation="editorial"') || expect(source('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')).toContain('presentation="editorial"')
+    const combinedPage = source('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')
+    expect(combinedPage).toContain('presentation="editorial"')
   })
 
   it('keeps family-specific analysis inside the shared collapsible panel', () => {
