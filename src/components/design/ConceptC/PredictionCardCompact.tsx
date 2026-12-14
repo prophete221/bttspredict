@@ -481,7 +481,7 @@ export function PredictionCardCompact({
           data.chips.length > 0 && (
             <span className="cc3-chips">
               {data.chips.map((c, i) => (
-                <i key={`${i}-${c}`}>{c}</i>
+                <i key={`${i}-${c}`}>{stripCardEmoji(c)}</i>
               ))}
             </span>
           )
