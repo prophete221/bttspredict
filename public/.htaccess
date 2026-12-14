@@ -102,6 +102,11 @@ ExpiresByType application/json "access plus 1 hour"
 # Les pages HTML statiques doivent refléter immédiatement chaque déploiement.
 # Les assets versionnés restent fortement cacheables séparément.
 ExpiresByType text/html "access plus 0 seconds"
+
+# Les ressources Next.js sous /_next/static/ portent un hash de contenu :
+# elles peuvent être mises en cache un an sans retarder les mises à jour HTML.
+SetEnvIf Request_URI "^/_next/static/" immutable_next_asset
+Header always set Cache-Control "public, max-age=31536000, immutable" env=immutable_next_asset
 <FilesMatch "\.(html|htm)$">
   Header always set Cache-Control "no-cache, no-store, must-revalidate"
   Header always set Pragma "no-cache"
