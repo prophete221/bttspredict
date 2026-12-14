@@ -89,9 +89,10 @@ export interface ConceptCOddsSource {
 }
 
 export interface ConceptCResultRow {
-  /** ex. "🎯 BTTS" */
+  /** ex. "🎯 BTTS"; may be empty when the card only needs a result badge. */
   name: string;
   ok: boolean;
+  status?: 'won' | 'lost' | 'verifying';
   /** ex. "✅ Oui · 2 buts marqués" */
   note: string;
 }
@@ -501,52 +502,46 @@ export function PredictionCardCompact({
 
         {/* Marchés / résultats / comparateur */}
         <div className="cc3-markets">
-          {hasResults ? (
+          {hasResults && (
             <div className="cc3-result">
               {results!.map((r, i) => (
-                <div className="cc3-rrow" key={`${i}-${r.name}`}>
+                <div className="cc3-rrow" key={`${i}-${r.name}-${r.note}`}>
                   {r.name}
-                  <span className={`cc3-res ${r.ok ? "cc3-res--ok" : "cc3-res--no"}`}>{r.note}</span>
+                  <span className={`cc3-res ${r.status ? `cc3-res--${r.status}` : r.ok ? "cc3-res--ok" : "cc3-res--no"}`}>{r.note}</span>
                 </div>
               ))}
             </div>
-          ) : (
+          )}
+          {hasSources && (
             <>
-              {hasSources && (
-                <>
-                  <div className="cc3-srcgrid">
-                    {oddsSources!.map((s, i) => (
-                      <OddsSource key={`${i}-${s.book}`} source={s} />
-                    ))}
-                  </div>
-                  {oddsSourcesNote && <div className="cc3-src-note">{oddsSourcesNote}</div>}
-                </>
-              )}
-              {hasMarkets &&
-                data.markets.map((m) => (
-                  <MarketRow key={`${m.id}-${m.name}`} market={m} labels={labels} />
+              <div className="cc3-srcgrid">
+                {oddsSources!.map((s, i) => (
+                  <OddsSource key={`${i}-${s.book}`} source={s} />
                 ))}
-              {missingMarketSlot && <div className="cc3-mmrow">{missingMarketSlot}</div>}
-              {hasExtraMarkets && (
-                <div
-                  className="cc3-xstrip"
-                  aria-label={labels.extraMarketsAria}
-                >
-                  {extraMarkets!.slice(0, 4).map((row) => (
-                    <div className="cc3-xchip" key={row.id}>
-                      <span className="cc3-xchip-label">{row.label}</span>
-                      <strong>{row.selection}</strong>
-                      {typeof row.prob === "number" && Number.isFinite(row.prob) && (
-                        <span className="cc3-xchip-prob">{Math.round(Math.max(0, Math.min(100, row.prob)))}%</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-              {!hasMarkets && !hasSources && !missingMarketSlot && (
-                <div className="cc3-empty">{labels.noMarkets}</div>
-              )}
+              </div>
+              {oddsSourcesNote && <div className="cc3-src-note">{oddsSourcesNote}</div>}
             </>
+          )}
+          {hasMarkets &&
+            data.markets.map((m) => (
+              <MarketRow key={`${m.id}-${m.name}`} market={m} labels={labels} />
+            ))}
+          {missingMarketSlot && <div className="cc3-mmrow">{missingMarketSlot}</div>}
+          {hasExtraMarkets && (
+            <div className="cc3-xstrip" aria-label={labels.extraMarketsAria}>
+              {extraMarkets!.slice(0, 4).map((row) => (
+                <div className="cc3-xchip" key={row.id}>
+                  <span className="cc3-xchip-label">{row.label}</span>
+                  <strong>{row.selection}</strong>
+                  {typeof row.prob === "number" && Number.isFinite(row.prob) && (
+                    <span className="cc3-xchip-prob">{Math.round(Math.max(0, Math.min(100, row.prob)))}%</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          {!hasResults && !hasMarkets && !hasSources && !missingMarketSlot && !hasExtraMarkets && (
+            <div className="cc3-empty">{labels.noMarkets}</div>
           )}
         </div>
 
