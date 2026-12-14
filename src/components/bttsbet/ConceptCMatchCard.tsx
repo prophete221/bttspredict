@@ -409,7 +409,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     away: match.away,
     markets: [
       ...(bttsPick ? [{
-        id: 'btts',
+        id: 'BTTS',
         name: marketVisualName('BTTS', lang),
         ariaName: marketAriaName('BTTS', lang),
         pick: bttsPick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
@@ -420,7 +420,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
           : (CC3_LABELS[lang].yes ?? 'Oui'),
       }] : []),
       ...(over25Pick ? [{
-        id: 'over',
+        id: 'O2.5',
         name: marketVisualName('O2.5', lang),
         ariaName: marketAriaName('O2.5', lang),
         pick: over25Pick.prediction === 'Oui' ? ('oui' as const) : ('non' as const),
