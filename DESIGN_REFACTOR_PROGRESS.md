@@ -2508,3 +2508,36 @@ Branche documentaire : `docs/refresh-roadmap-readme-reports-2026-12-14`. PR #215
 
 ### Décision
 Aucun script supprimé. README corrigé sur la fausse rétention à 90 archives et complété avec les commandes actives/historiques. La suppression du bytecode suivi reste une tâche séparée, non nécessaire au fonctionnement et à valider avec CI avant retrait.
+
+
+## 2026-12-14 — Avancement des contrôles de contenu, SEO, VIP et correctifs
+
+### Pages SEO protégées
+- Les cinq pages protégées ont été contrôlées en HTML public : title, description, robots, canonical, hreflang et H1 présents; toutes répondent HTTP 200 et sont indexables.
+- Les expressions de marque « Plateforme N°1 Mondiale » et « BTTS & Over 2.5 Master » sont visibles dans le hero de la page FR.
+- Aucun changement de texte, title, meta, canonical, hreflang ou JSON-LD n'a été effectué.
+- OpenSEO indique que Search Console et GA4 ne sont pas connectés au projet. Aucun export GSC brut récent n'est disponible dans le Library; les chiffres de 10 nov.–7 déc. restent des instantanés historiques. Ne pas décider de redirection/canonical ou réécriture SEO sur cette base seule.
+
+### Pages promotionnelles — audit public effectué
+- 18 routes du sitemap échantillonnées, toutes HTTP 200, `index,follow`, title et description présents.
+- Codes confirmés dans les versions présentes : 1xBet `vipbtts`, LineBet `VISION221`, MelBet `Bttswin`, 888Starz `btts221`.
+- Les liens affiliés et leurs paramètres sont identiques entre langues; liens sortants vérifiés portent `rel="sponsored nofollow noopener noreferrer"`.
+- Date de mise à jour affichée : 10 décembre 2026.
+- Les versions FR/EN/AR principales des quatre partenaires sont accessibles; pages AR échantillonnées avec `lang=ar` et `dir=rtl`.
+- LineBet Sénégal et LineBet général ont des canonicals/hreflang distincts (Sénégal FR/EN; général FR/EN/AR) : ne pas fusionner ni rediriger sans données GSC/backlinks.
+- 888Starz bonus et tutoriel de saisie ont des titres, H1 et canonicals distincts : intentions différentes, ne pas fusionner par réflexe.
+- Les améliorations éditoriales profondes sont suspendues à la disponibilité d'un export GSC récent : la propriété n'est pas connectée dans OpenSEO et le fichier brut annoncé dans le plan n'est pas retrouvé. Les audits existants sont secondaires et présentent des écarts de périmètre. Aucune réécriture spéculative faite.
+
+### VIP et historiques
+- Le navigateur a confirmé `/vip#historique-vip` : ancre positionnée sur « Historique VIP », pas sur le footer; plans Découverte 72 h, Gold 10 $/30 j et Diamond+ 30 $/30 j au-dessus; historique entièrement chargé du 13 décembre au 6 novembre 2026, sans erreur.
+- Aucun checkout, dépôt, paiement crypto ou transaction réelle n'a été déclenché.
+
+### Audit visuel qualitatif
+- Page d'accueil inspectée au viewport réel disponible ~970×950 : navigation, hero, identité, cage BTTS/Over, cotes, slot VIP, fiche match et CTAs d'historiques présents; pas de débordement horizontal, texte tronqué, chevauchement, images cassées ou contraste illisible.
+- Limite : le navigateur d'audit ne permet pas de redimensionner/émuler 390×844 ou 1440×900; ces deux dimensions restent non validées qualitativement. Les captures Playwright du workflow PR #216 sont encore en cours.
+- Anomalie de données, pas de rendu : plusieurs matchs ont `odds: null` dans `predictions.json`, donc les cartes affichent N/A; d'autres n'ont qu'un marché sélectionné, donc l'autre marché n'a pas de probabilité. Ne jamais fabriquer les cotes/probabilités. Décision UI à prendre après revue des captures.
+
+### Correctifs en revue
+- PR #216 — affichage immédiat Match Center : tests, narrative guards, lint, typecheck et build statique verts; captures visuelles encore en cours. PR ouverte, non fusionnée, non déployée.
+- PR #217 — `maintenance.html` noindex : tests, narrative guards, lint, typecheck et build statique verts; captures visuelles encore en cours. PR ouverte, non fusionnée, non déployée.
+- PR #215 — documentation/feuille de route prête pour revue, non fusionnée. Les rapports et le README sur sa branche reflètent le statut actuel.
