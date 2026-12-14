@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useAnimations'
 import { resolveTeamLogo } from '@/lib/teamLogos'
-import BookmakerCardLinks from './BookmakerCardLinks'
+import BookmakerCardLinks from './BookmakerCardLinks'\nimport ConceptCMatchCard from './ConceptCMatchCard'\nimport type { BttsTodayMatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
@@ -355,286 +355,84 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
   )
 }
 function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean }) {
-  const [expanded, setExpanded] = useState(initialExpanded)
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
-  const t = translationsFor(lang)
-  const teams = match.match.split(/\s+vs?\s+/i)
+  const teams = match.match.split(/\\s+vs?\\s+/i)
   const home = teams[0]?.trim() || ''
   const away = teams[1]?.trim() || ''
-  const homeLogo = match.homeLogo || resolveTeamLogo(home)
-  const awayLogo = match.awayLogo || resolveTeamLogo(away)
-  // Slug officiel partagé avec le SSG de /match/[slug] (src/lib/match-slug.ts)
-  // — garantit un lien interne sans 404, préfixé par la locale courante.
   const matchDate = (match.date || '').slice(0, 10)
-  const matchHref = home && away && matchDate ? localizedPath(`/match/${generateMatchSlug(home, away, matchDate)}`, lang) : ''
-
-  // N’afficher que le texte disponible dans la langue de l’interface.
-  const pick = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
-  const vKeyFact = pick(match.aiKeyFact, match.aiKeyFactEn)
-  const vAnalysis = pick(match.aiAnalysis, match.aiAnalysisEn)
-  const vFormSummary = pick(match.aiFormSummary, match.aiFormSummaryEn)
-  const vAbsences = pick(match.aiAbsences, match.aiAbsencesEn)
-  const vOddsInsight = pick(match.aiOddsInsight, match.aiOddsInsightEn)
-  const hasLocalizedDetails = Boolean(vKeyFact || vAnalysis || vFormSummary || vAbsences || vOddsInsight || match.formHome || match.formAway || (lang === 'en' ? match.aiReasonsEn?.length : match.aiReasons?.length))
-  const hasSourceDetails = Boolean(match.aiKeyFact || match.aiAnalysis || match.aiFormSummary || match.aiAbsences || match.aiOddsInsight || match.aiKeyFactEn || match.aiAnalysisEn || match.aiFormSummaryEn || match.aiAbsencesEn || match.aiOddsInsightEn)
-
-  const status = getMatchStatus(match.date, match.time)
-  const timeUntil = getTimeUntil(match.date, match.time)
-  const dateLabel = formatDateShort(match.date, lang)
-
-  // Current market picks are accepted only from authenticated Gemini rows.
-  const rawBtts = match.predictions.find(p => p.type === 'BTTS')
-  const rawOver25 = match.predictions.find(p => p.type === 'Over 2.5')
-  const bttsPred = rawBtts ?? null
-  const over25Pred = rawOver25 ?? null
-  const hasGeminiPick = Boolean(bttsPred || over25Pred)
+  const key = publicFixtureKey({ match: match.match, home, away, league: match.league, date: matchDate, time: match.time }) || `${matchDate}|${match.time}|${match.league}|${home}|${away}`
+  const aiPicks = match.predictions as GeminiPrediction[]
+  const cardData: BttsTodayMatchData = {
+    key,
+    home,
+    away,
+    league: match.league,
+    date: matchDate,
+    time: match.time || '--:--',
+    homeLogo: match.homeLogo || resolveTeamLogo(home),
+    awayLogo: match.awayLogo || resolveTeamLogo(away),
+    aiPicks,
+    aiKeyFact: match.aiKeyFact,
+    aiAnalysis: match.aiAnalysis,
+    aiFormSummary: match.aiFormSummary,
+    aiAbsences: match.aiAbsences,
+    aiOddsInsight: match.aiOddsInsight,
+    aiKeyFactEn: match.aiKeyFactEn,
+    aiAnalysisEn: match.aiAnalysisEn,
+    aiFormSummaryEn: match.aiFormSummaryEn,
+    aiAbsencesEn: match.aiAbsencesEn,
+    aiOddsInsightEn: match.aiOddsInsightEn,
+    odds: match.odds,
+    matchCountHome: match.matchCountHome,
+    matchCountAway: match.matchCountAway,
+    aiExtendedMarkets: match.aiExtendedMarkets as BttsTodayExtendedMarkets | undefined,
+  }
+  const reasonRows = (lang === 'en' ? match.aiReasonsEn : match.aiReasons) || []
+  const additionalAnalysis = (reasonRows.length > 0 || match.formHome || match.formAway) ? (
+    <div className="space-y-3">
+      {reasonRows.length > 0 && (
+        <section className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+          <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-cendre">
+            {lang === 'en' ? 'Why this pick?' : lang === 'ar' ? 'لماذا هذا الاختيار؟' : 'Pourquoi cette sélection ?'}
+          </h4>
+          <ul className="space-y-2">
+            {reasonRows.map((reason, reasonIndex) => (
+              <li key={reasonIndex} className="flex gap-2 text-xs leading-relaxed text-[#C8D2DC]">
+                <span className="text-[var(--at-lav-bright)]">•</span><span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {(match.formHome || match.formAway) && (
+        <div className="grid grid-cols-2 gap-2">
+          {([['home', match.formHome], ['away', match.formAway]] as const).map(([side, form]) => form && (
+            <section key={side} className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-cendre">{side === 'home' ? home : away}</p>
+              <p className="mt-1 text-sm font-bold text-papier">
+                {form.goalsFor ?? '—'} <span className="text-cendre">GF</span> · {form.goalsAgainst ?? '—'} <span className="text-cendre">GA</span>
+              </p>
+              {typeof form.bttsRate === 'number' && <p className="mt-1 text-[11px] text-cendre">BTTS {Math.round(form.bttsRate * 100)}%</p>}
+              {typeof form.over25Rate === 'number' && <p className="text-[11px] text-cendre">Over 2.5 {Math.round(form.over25Rate * 100)}%</p>}
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  ) : undefined
+  const rawStatus = getMatchStatus(matchDate, match.time)
+  const status = rawStatus === 'past' ? 'finished' : rawStatus === 'live' ? 'live' : 'scheduled'
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.2) }}
-      className={`prediction-match-card bp-prediction-card ${editorial ? 'prediction-match-card--editorial' : 'prediction-match-card--compact'} overflow-hidden transition-all`}
-    >
-      {/* Top accent line */}
-      <div className="prediction-match-card__accent h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
-
-      <div className="prediction-match-card__body p-4 sm:p-5">
-        {/* Header row: status + league */}
-        <div className="prediction-match-card__meta flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2 min-w-0">
-            {status === 'live' && (
-              <span className="badge badge-live">
-                <span className="v31-ticker-dot live" /> <span className="live-text">LIVE</span>
-              </span>
-            )}
-            {status === 'upcoming' && (
-              <span className="text-xs text-cendre mono tabular-nums">{match.time || '--:--'}</span>
-            )}
-            {status === 'past' && (
-              <span className="text-xs text-cendre mono tabular-nums">{match.time || '--:--'}</span>
-            )}
-            <span className="text-xs text-cendre uppercase tracking-widest font-semibold break-words">
-              {match.league}
-            </span>
-          </div>
-          <span className="text-xs text-cendre mono whitespace-nowrap">{dateLabel}</span>
-        </div>
-
-        {/* Teams */}
-        <div className="prediction-match-card__teams grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 mb-4">
-          {/* Home */}
-          <div className="prediction-match-card__team flex flex-col items-center text-center gap-2">
-            <TeamLogo src={homeLogo} name={home} size={40} />
-            <span className="text-sm font-semibold text-papier max-w-full leading-tight break-words [overflow-wrap:anywhere]">{home}</span>
-          </div>
-
-          {/* VS */}
-          <div className="flex flex-col items-center">
-            <span className="text-sm font-bold text-tertiary-muted mono tabular-nums" style={{ color: '#6B7A8C' }}>VS</span>
-          </div>
-
-          {/* Away */}
-          <div className="prediction-match-card__team flex flex-col items-center text-center gap-2">
-            <TeamLogo src={awayLogo} name={away} size={40} />
-            <span className="text-sm font-semibold text-papier max-w-full leading-tight break-words [overflow-wrap:anywhere]">{away}</span>
-          </div>
-        </div>
-
-        {/* ═══ UNIFIED PREDICTION — BTTS + Over 2.5 in ONE block (Oui/Non only) ═══ */}
-        <div className="prediction-match-card__analysis bg-dark-900 border border-edge rounded-lg p-3 sm:p-4">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-1.5">
-              <div className="w-5 h-5 rounded bg-success/15 border border-success/30 flex items-center justify-center">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2F7DFF" strokeWidth="2.5">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-                  <line x1="9" y1="9" x2="9.01" y2="9" />
-                  <line x1="15" y1="9" x2="15.01" y2="9" />
-                </svg>
-              </div>
-              {/* Libellé humain de la section d'analyse */}
-              <span className="text-xs uppercase tracking-widest font-semibold text-cendre">{analysisHeading(lang)}</span>
-            </div>
-            <span className="text-xs text-cendre">BTTS + Over 2.5</span>
-          </div>
-
-          {/* Two markets side by side — Oui/Non only */}
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            {/* BTTS column */}
-            <div className="prediction-market space-y-2 text-center" data-market="BTTS">
-              <div className="prediction-market__label text-xs uppercase tracking-widest font-semibold text-primary">BTTS</div>
-              <div className="prediction-market__selection text-2xl sm:text-3xl font-bold" data-prediction={bttsPred?.prediction === 'Oui' ? 'yes' : bttsPred ? 'no' : 'missing'} style={{ color: bttsPred?.prediction === 'Oui' ? 'var(--at-accent)' : 'var(--at-text-2)' }}>
-                {bttsPred ? (bttsPred.prediction === 'Oui' ? t.predictions.bttsYes : t.predictions.bttsNo) : <MissingMarketVipLink locale={lang} market="BTTS" />}
-              </div>
-            </div>
-
-            {/* Over 2.5 column */}
-            <div className="prediction-market space-y-2 text-center border-l border-[#223041] pl-3 sm:pl-4" data-market="O2.5">
-              <div className="prediction-market__label text-xs uppercase tracking-widest font-semibold text-primary">Over 2.5</div>
-              <div className="prediction-market__selection text-2xl sm:text-3xl font-bold" data-prediction={over25Pred?.prediction === 'Oui' ? 'yes' : over25Pred ? 'no' : 'missing'} style={{ color: over25Pred?.prediction === 'Oui' ? 'var(--at-lav)' : 'var(--at-text-2)' }}>
-                {over25Pred ? (over25Pred.prediction === 'Oui' ? t.predictions.bttsYes : t.predictions.bttsNo) : <MissingMarketVipLink locale={lang} market="Over 2.5" />}
-              </div>
-            </div>
-          </div>
-
-          {hasGeminiPick && (
-            <p className="text-[11px] text-cendre mt-2 text-center">
-              {observedMatchCountLabel(match.matchCountHome, match.matchCountAway, lang)}
-            </p>
-          )}
-        </div>
-        <VipMarketTeaser locale={lang} />
-        {/* Expandable analysis section */}
-        <AnimatePresence>
-          {expanded && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <div className="mt-4 pt-4 border-t border-edge space-y-3">
-                <ExtendedMarketPanel data={match.aiExtendedMarkets} home={home} away={away} lang={lang} />
-                {/* Enrichissement — libellé humain */}
-                {hasLocalizedDetails && (
-                  <div className="bg-[#2F7DFF]/5 rounded-lg p-3 border border-[#2F7DFF]/20">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F7DFF" strokeWidth="2">
-                          <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                          <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
-                        </svg>
-                        <span className="text-xs uppercase tracking-widest font-semibold text-[#4A90FF]">{lang === 'en' ? 'Match analysis' : lang === 'ar' ? 'تحليل المباراة' : 'Analyse du match'}</span>
-                      </div>
-                    </div>
-
-                    {vKeyFact && (
-                      <p className="text-sm text-[#F2F6FA] font-semibold mb-2">📊 {vKeyFact}</p>
-                    )}
-
-                    {/* Forme récente des deux équipes */}
-                    {vFormSummary && (
-                      <div className="rounded-lg p-2.5 mb-2 border border-white/5" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
-                        <div className="text-[10px] uppercase tracking-widest text-cendre mb-1">{lang === 'en' ? 'Recent form' : lang === 'ar' ? 'الفورمة الأخيرة' : 'Forme récente (5 derniers matchs)'}</div>
-                        <p className="text-[12px] text-[#C8D2DC] leading-relaxed">📈 {vFormSummary}</p>
-                      </div>
-                    )}
-
-                    {/* Cotes réelles du marché (sans clé API — ESPN/bookmaker) */}
-                    {match.odds && (match.odds.home || match.odds.away) && (
-                      <div className="rounded-lg p-2.5 mb-2 border border-[#2F7DFF]/15" style={{ backgroundColor: 'rgba(47,125,255,0.06)' }}>
-                        <div className="text-[10px] uppercase tracking-widest text-cendre mb-1.5">
-                          {lang === 'en' ? 'Market odds' : lang === 'ar' ? 'أودز السوق' : 'Cotes marché'}{match.odds.provider ? ` · ${match.odds.provider}` : ''}
-                        </div>
-                        <div className="flex items-center gap-2 text-center">
-                          <div className="flex-1 rounded p-1" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
-                            <div className="text-[9px] uppercase text-cendre">1</div>
-                            <div className="text-[13px] font-bold text-[#F2F6FA] font-mono">{match.odds.home ?? '—'}</div>
-                          </div>
-                          <div className="flex-1 rounded p-1" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
-                            <div className="text-[9px] uppercase text-cendre">N</div>
-                            <div className="text-[13px] font-bold text-[#F2F6FA] font-mono">{match.odds.draw ?? '—'}</div>
-                          </div>
-                          <div className="flex-1 rounded p-1" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
-                            <div className="text-[9px] uppercase text-cendre">2</div>
-                            <div className="text-[13px] font-bold text-[#F2F6FA] font-mono">{match.odds.away ?? '—'}</div>
-                          </div>
-                          {match.odds.over25 && (
-                            <div className="flex-1 rounded p-1" style={{ backgroundColor: 'var(--at-lav-soft)' }}>
-                              <div className="text-[9px] uppercase text-cendre">O2.5</div>
-                              <div className="text-[13px] font-bold text-[var(--at-text-1)] font-mono">{match.odds.over25}</div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {vAnalysis && (
-                      <p className="text-[13px] text-[#9DABBB] leading-relaxed mb-2">{vAnalysis}</p>
-                    )}
-
-                    {/* Lecture des cotes par l'IA */}
-                    {vOddsInsight && (
-                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed mb-1.5">💰 {vOddsInsight}</p>
-                    )}
-
-                    {/* Disponibilités / absents */}
-                    {vAbsences && (
-                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed">🩹 {vAbsences}</p>
-                    )}
-                    {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.length ? (
-                      <div className="rounded-lg border border-white/5 bg-white/[0.025] p-3">
-                        <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-cendre">{lang === 'en' ? 'Why this pick?' : lang === 'ar' ? 'لماذا هذا الاختيار؟' : 'Pourquoi cette sélection ?'}</h4>
-                        <ul className="space-y-2">
-                          {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.map((reason, reasonIndex) => <li key={reasonIndex} className="flex gap-2 text-xs leading-relaxed text-[#C8D2DC]"><span className="text-[var(--at-lav-bright)]">•</span><span>{reason}</span></li>)}
-                        </ul>
-                      </div>
-                    ) : null}
-                    {(match.formHome || match.formAway) && (
-                      <div className="grid grid-cols-2 gap-2">
-                        {([['home', match.formHome], ['away', match.formAway]] as const).map(([side, form]) => form && (
-                          <div key={side} className="rounded-lg border border-white/5 bg-white/[0.025] p-3">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-cendre">{side === 'home' ? home : away}</p>
-                            <p className="mt-1 text-sm font-bold text-papier">{form.goalsFor ?? '—'} <span className="text-cendre">GF</span> · {form.goalsAgainst ?? '—'} <span className="text-cendre">GA</span></p>
-                            {typeof form.bttsRate === 'number' && <p className="mt-1 text-[11px] text-cendre">BTTS {Math.round(form.bttsRate * 100)}%</p>}
-                            {typeof form.over25Rate === 'number' && <p className="text-[11px] text-cendre">Over 2.5 {Math.round(form.over25Rate * 100)}%</p>}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-                {!hasLocalizedDetails && hasSourceDetails && (
-                  <p className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-xs leading-relaxed text-[#C8D2DC]">
-                    {lang === 'en' ? 'Match analysis text is not available in English for this fixture yet.' : lang === 'ar' ? 'تحليل المباراة غير متاح بهذه اللغة حالياً.' : 'Le texte d’analyse n’est pas disponible pour ce match.'}
-                  </p>
-                )}
-
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Footer toggle — CTA contextualisé avec noms d'équipes */}
-        <div className="prediction-match-card__footer flex items-stretch gap-2 mt-3 pt-3 border-t border-edge">
-          <button
-            onClick={() => {
-              const opening = !expanded
-              setExpanded(e => !e)
-              if (opening) {
-                trackAffiliateAction('platform', 'prediction_view', `card-expand:${window.location.pathname}`, {
-                  match: match.match,
-                  market: 'BTTS',
-                  lang,
-                })
-              }
-            }}
-            className="flex-1 flex items-center justify-center gap-1.5 text-[13px] text-cendre hover:text-success transition-colors"
-            aria-expanded={expanded}
-            aria-label={expanded ? (lang === 'en' ? `Show less analysis for ${home} – ${away}` : lang === 'ar' ? `عرض تحليل أقل لـ ${home} – ${away}` : `Voir moins d'analyse pour ${home} – ${away}`) : (lang === 'en' ? `View analysis for ${home} – ${away}` : lang === 'ar' ? `عرض التحليل ${home} – ${away}` : `Voir l'analyse ${home} – ${away}`)}
-          >
-            {expanded ? (
-              <>{t.predictions.analysis} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="18 15 12 9 6 15" /></svg></>
-            ) : (
-              <>{lang === 'en' ? 'View full analysis' : lang === 'ar' ? 'عرض التحليل الكامل' : 'Voir toute l’analyse'} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9" /></svg></>
-            )}
-          </button>
-          {/* Lien vers la page d'analyse détaillée du match (tunnel PRÉDICTION → ANALYSE) */}
-          {matchHref && (
-            <a
-              href={matchHref}
-              className="flex items-center gap-1 px-3 text-[11px] font-semibold text-[var(--at-accent)] hover:text-[var(--at-accent-bright)] transition-colors whitespace-nowrap"
-              aria-label={lang === 'en' ? `Detailed analysis ${home} – ${away}` : lang === 'ar' ? `تحليل مفصل ${home} – ${away}` : `Analyse détaillée ${home} – ${away}`}
-            >
-              {t.predictions.matchPage || 'Match'} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 6 15 12 9 18" /></svg>
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.div>
+    <ConceptCMatchCard
+      match={cardData}
+      index={index}
+      status={status}
+      lang={lang}
+      now={Date.now()}
+      additionalAnalysis={additionalAnalysis}
+    />
   )
 }
 
