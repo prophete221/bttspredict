@@ -2578,3 +2578,17 @@ Requêtes prioritaires observées : `برومو كود melbet` (613 impressions,
 - Elle est désactivée sur VIP et les pages promotionnelles, clairement étiquetée « Publicité · Lien partenaire », et sa fermeture est mémorisée pour la session (ou pour la journée sur la page prioritaire Over 2.5).
 - Ce comportement est conforme au déclenchement par intention et ne constitue pas un popup automatique au premier écran. Aucun changement recommandé à ce stade.
 - La bannière de consentement cookies reste fixée en bas jusqu'au choix de l'utilisateur et peut recouvrir une partie du footer; c'est un comportement de consentement, pas un défaut de chargement.
+
+
+### Mesure instrumentée corrigée — latence des pronostics en production
+Une mesure Firecrawl/Playwright avec Performance Navigation API a remplacé l'estimation précédente :
+| Viewport | DCL | Load | Cartes à DCL | Première carte visible |
+|---|---:|---:|---:|---:|
+| 390×844 | 161 ms (répétition 161–223 ms) | 1 432 ms | 0 | 11 721 ms (répétition 11 794 ms) |
+| 1440×900 | 165 ms | 1 517 ms | 0 | 11 851 ms |
+
+- `/predictions.json` répond HTTP 200 en 53–59 ms; `/win-history.json` en 94–99 ms. Les deux sont très rapides par rapport au délai d'affichage.
+- Aucun message console error observé. Des `net::ERR_ABORTED` sur des chunks/images apparaissent au teardown du navigateur; ils ne sont pas établis comme erreurs serveur.
+- Largeur du document 380 px pour viewport 390 et 1 430 px pour 1 440; aucun overflow horizontal.
+- Diagnostic corrigé : le facteur principal est que `MatchCenter` commence avec `items=[]`, `loading=true` et que le HTML initial ne contient aucune carte; le composant apparaît après hydratation JS, environ 11,7–11,9 s après navigation. `Promise.all` attend aussi l'historique, mais les réponses réseau sont rapides et ne sont pas la cause des ~12 s.
+- PR #216 corrige le facteur principal en injectant les picks validés du fichier de build dans l'état initial SSR, puis actualise depuis le flux live; elle sépare aussi le chargement historique. L'objectif de validation est une première carte dans le HTML initial et une première visibilité très proche de DCL. Attendre le manifeste Playwright de PR #216 pour les mesures après correctif.
