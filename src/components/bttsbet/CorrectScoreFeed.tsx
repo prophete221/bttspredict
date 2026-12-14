@@ -57,7 +57,7 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
       ) : picks.length === 0 ? (
         <div className="rounded-2xl border border-edge bg-panel p-6 text-sm leading-6 text-cendre" role="status">{copy.empty}</div>
       ) : (
-        <div className="correct-score-feed__grid gap-4">
+        <div className={locale === 'en' ? 'correct-score-feed__grid gap-4' : 'correct-score-feed__grid correct-score-feed__grid--concept-c gap-4'}>
           {picks.map(pick => locale === 'en' ? (
             <article key={pick.id} className="correct-score-card min-w-0 overflow-hidden rounded-2xl border border-edge bg-panel shadow-sm">
               <div className="correct-score-card__header">
