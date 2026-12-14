@@ -83,10 +83,10 @@ export function aviatorMeta(locale: Locale) {
   const path = '/aviator'
   const canonical = `https://bttspredict.com${localizedPath(path, locale)}`
   const title = locale === 'fr'
-    ? 'Aviator : fonctionnement du jeu et lecture des manches'
+    ? 'Aviator : règles et lecture d’une manche'
     : locale === 'en'
-      ? 'Aviator: how the game works and how to read a round'
-      : 'Aviator: آلية اللعبة وفهم الجولات'
+      ? 'Aviator: rules and round guide'
+      : 'Aviator: شرح اللعبة والجولة'
   const description = locale === 'fr'
     ? 'Découvrez le fonctionnement d’Aviator et les repères d’une manche. Aucun résultat de manche ni pronostic n’est affiché.'
     : locale === 'en'
