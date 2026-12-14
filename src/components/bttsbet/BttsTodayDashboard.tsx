@@ -27,7 +27,7 @@ import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import Link from 'next/link'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale } from '@/lib/i18n'
-import { getDakarDateString, getDakarMatchStatus, getDakarDayDiff } from '@/lib/dakar-date'
+import { getDakarDateString, getDakarDateOffset, getDakarMatchStatus, getDakarDayDiff } from '@/lib/dakar-date'
 import { buildBttsTodayDashboardData, type BttsTodayDashboardData, type BttsTodayMatchData as MatchData, type BttsTodayScheduleFixture as ScheduleFixture } from '@/lib/btts-today-dashboard-data'
 import { summarizeVisibleBttsPredictions } from '@/lib/btts-today-dashboard-stats'
 import BookmakerCardLinks from './BookmakerCardLinks'
@@ -190,6 +190,7 @@ export default function BttsTodayDashboard({
   const [loading, setLoading] = useState(!initialDashboard)
   const [activeFilter, setActiveFilter] = useState<FilterType>('all')
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all')
+  const [selectedDayOffset, setSelectedDayOffset] = useState(0)
   const selectMetric = (metric: QuickFilter) => {
     setActiveFilter('all')
     setQuickFilter(current => current === metric ? 'all' : metric)
@@ -222,17 +223,22 @@ export default function BttsTodayDashboard({
       .catch(() => setLoading(false))
   }, [])
 
+  const selectedDate = getDakarDateOffset(selectedDayOffset, new Date(now)) || getDakarDateString(new Date(now))
+  const selectedDayMatches = useMemo(
+    () => selectedDayOffset === 0 ? todayMatches : matches.filter(m => m.date === selectedDate),
+    [selectedDayOffset, todayMatches, matches, selectedDate],
+  )
   const finishedTodayMatches = useMemo(
-    () => todayMatches.filter(m => getDakarMatchStatus(m.date, m.time, new Date(now)) === 'finished'),
-    [todayMatches, now],
+    () => selectedDayMatches.filter(m => getDakarMatchStatus(m.date, m.time, new Date(now)) === 'finished'),
+    [selectedDayMatches, now],
   )
   const liveTodayMatches = useMemo(
-    () => todayMatches.filter(m => getDakarMatchStatus(m.date, m.time, new Date(now)) === 'live'),
-    [todayMatches, now],
+    () => selectedDayMatches.filter(m => getDakarMatchStatus(m.date, m.time, new Date(now)) === 'live'),
+    [selectedDayMatches, now],
   )
   const scheduledTodayMatches = useMemo(
-    () => todayMatches.filter(m => getDakarMatchStatus(m.date, m.time, new Date(now)) === 'upcoming'),
-    [todayMatches, now],
+    () => selectedDayMatches.filter(m => getDakarMatchStatus(m.date, m.time, new Date(now)) === 'upcoming'),
+    [selectedDayMatches, now],
   )
 
   // ─── Filtres ──────────────────────────────────────────────────────────
@@ -245,14 +251,14 @@ export default function BttsTodayDashboard({
   const passesDashboardFilters = (match: MatchData) => passesFilter(match, activeFilter)
   const visibleTodayMatches = [...liveTodayMatches, ...scheduledTodayMatches].filter(passesDashboardFilters)
   const visibleFinishedMatches = quickFilter === 'today' ? [] : finishedTodayMatches.filter(passesDashboardFilters)
-  const visibleUpcomingMatches = quickFilter === 'today' ? [] : upcomingMatches.filter(passesDashboardFilters)
+  const visibleUpcomingMatches = selectedDayOffset === 0 && quickFilter !== 'today' ? upcomingMatches.filter(passesDashboardFilters) : []
   const displayedPredictionMatches = [...visibleTodayMatches, ...visibleFinishedMatches, ...visibleUpcomingMatches]
   // Count only prediction cards currently rendered; schedule-only fixture rows are intentionally excluded.
   const stats = summarizeVisibleBttsPredictions(displayedPredictionMatches)
   const hasVisibleMatches = visibleTodayMatches.length + visibleFinishedMatches.length + visibleUpcomingMatches.length > 0
-  const todayDate = getDakarDateString(new Date(now))
+  const todayDate = selectedDate
   const visibleFixtures = activeFilter === 'all' && (quickFilter === 'all' || quickFilter === 'today')
-    ? scheduleFixtures.filter(fixture => quickFilter !== 'today' || fixture.date === todayDate)
+    ? scheduleFixtures.filter(fixture => fixture.date === todayDate)
     : []
   const hasVisibleContent = hasVisibleMatches || visibleFixtures.length > 0
 
@@ -359,6 +365,9 @@ export default function BttsTodayDashboard({
         </aside>
         <aside className="btx-dashboard-filters">
       {/* ─── FILTRES ─── */}
+      <div className="btx-filters btx-rev mb-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
+        {[0, 1, 2].map(offset => <button key={offset} type="button" className={`btx-filter${selectedDayOffset === offset ? ' is-active' : ''}`} aria-pressed={selectedDayOffset === offset} onClick={() => { setSelectedDayOffset(offset); setQuickFilter('all') }}>{lang === 'fr' ? ["Aujourd'hui", 'Demain', 'Après-demain'][offset] : lang === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'][offset] : ['اليوم', 'غداً', 'بعد غد'][offset]}</button>)}
+      </div>
       <div id="opportunities" className="btx-filters btx-rev mb-4" role="group" aria-label={lang === 'fr' ? 'Filtres de pronostics' : lang === 'ar' ? 'مرشحات التوقعات' : 'Prediction filters'} style={{ ['--d' as string]: '90ms', scrollMarginTop: '84px' }}>
         {filters.map(f => (
           <button
@@ -383,7 +392,7 @@ export default function BttsTodayDashboard({
           {/* ─── Aujourd'hui (live + à venir) ─── */}
           <div className="mb-7">
             <h3 className="btx-section-title">
-              {lang === 'fr' ? 'Aujourd’hui' : lang === 'en' ? 'Today' : 'اليوم'}
+              {selectedDayOffset === 0 ? (lang === 'fr' ? 'Aujourd’hui' : lang === 'en' ? 'Today' : 'اليوم') : selectedDayOffset === 1 ? (lang === 'fr' ? 'Demain' : lang === 'en' ? 'Tomorrow' : 'غداً') : (lang === 'fr' ? 'Après-demain' : lang === 'en' ? 'Day after tomorrow' : 'بعد غد')}
               <span className={`btx-count-pill${visibleTodayMatches.length > 0 ? ' btx-count-pill--green' : ' btx-count-pill--muted'}`}>
                 {visibleTodayMatches.length}
               </span>
