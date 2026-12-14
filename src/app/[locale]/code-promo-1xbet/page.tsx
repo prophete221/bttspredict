@@ -60,6 +60,7 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    description: locale === 'en' ? promoSeoDescription('1xbet', 'en') : promoSeoDescription('1xbet', 'ar'),
     url: articleUrl,
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
