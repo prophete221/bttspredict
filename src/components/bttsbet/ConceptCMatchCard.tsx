@@ -348,7 +348,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
      classement temporel existant du dashboard reste inchangé. */
   const fine: CardStatus = useMemo(() => {
     if (verifiedResult || status === 'finished') return 'finished'
-    const s = getDakarMatchStatus(match.date, match.time, new Date(now))
+    const s = getDakarMatchStatus(match.date, match.time, new Date(effectiveNow))
     if (s === 'live') return 'live'
     if (s === 'finished') return 'finished'
     return 'scheduled'
