@@ -321,7 +321,7 @@ function MarketRow({
       </div>
       <span className="cc3-pct">{Math.round(probClamped)}%</span>
       <span className="cc3-side">
-        {other} {Math.round(Math.max(0, Math.min(100, market.probOther)))}%
+        {stripCardEmoji(other)} {Math.round(Math.max(0, Math.min(100, market.probOther)))}%
       </span>
     </div>
   );
@@ -598,7 +598,7 @@ export function PredictionCardCompact({
               {oddsBestLabel && oddsBestTiles && oddsBestTiles.length > 0 && (
                 <>
                   <div className="cc3-oddsline">
-                    <b>{oddsBestLabel}</b>
+                    <b><Star size={12} fill="currentColor" aria-hidden="true" />{stripCardEmoji(oddsBestLabel)}</b>
                   </div>
                   <div className="cc3-otiles">
                     {oddsBestTiles.map((t, i) => (
