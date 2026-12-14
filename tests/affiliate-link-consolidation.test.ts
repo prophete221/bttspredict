@@ -37,12 +37,14 @@ describe('affiliate link consolidation', () => {
   })
 
   it('shows both the partner logo and Google Play icon in APK CTAs', () => {
-    const sharedPromo = source('src/components/bttsbet/PromoLandingShell.tsx')
+    const sharedPromo = source('src/components/bttsbet/PromoCodeActions.tsx')
     expect(sharedPromo).toContain('<img src={p.logo}')
     expect(sharedPromo).toContain('src="/logos/google-play.svg"')
 
     const star888 = source('src/components/bttsbet/Star888PromoClient.tsx')
+    const starActions = source('src/components/bttsbet/Star888PromoActions.tsx')
     expect(star888).toContain('<Image src={LOGO}')
-    expect(star888).toContain('src="/logos/google-play.svg"')
+    expect(starActions).toContain('src="/logos/google-play.svg"')
+    expect(starActions).toContain('<Image src={p.logo}')
   })
 })

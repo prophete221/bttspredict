@@ -65,6 +65,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    description: locale === 'en' ? promoSeoDescription('linebet', 'en', 'senegal') : promoSeoDescription('linebet', 'ar', 'senegal'),
     url: articleUrl,
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
@@ -84,7 +85,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="linebet" />
+      <LocalizedPromoClient bookmaker="linebet" lang={lang} />
       <PromoValueContent bookmaker="linebet" lang={lang} />
       <PromoRelatedLinks bookmaker="linebet-senegal" lang={lang} />
     </>

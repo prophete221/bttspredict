@@ -60,6 +60,7 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    description: locale === 'en' ? promoSeoDescription('melbet', 'en') : promoSeoDescription('melbet', 'ar'),
     url: articleUrl,
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
@@ -79,7 +80,7 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="melbet" />
+      <LocalizedPromoClient bookmaker="melbet" lang={lang} />
       <PromoValueContent bookmaker="melbet" lang={lang} />
       <PromoRelatedLinks bookmaker="melbet" lang={lang} />
     </>

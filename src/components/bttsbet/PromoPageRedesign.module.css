@@ -126,6 +126,12 @@
   font-size: clamp(14px, 1.5vw, 16px);
   line-height: 1.8;
 }
+.promoRedesign :global(.bp-promo__code-wrap) {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+}
 .promoRedesign :global(.bp-promo__code) {
   display: grid;
   grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
@@ -332,6 +338,39 @@
   border: 1px solid var(--promo-line);
   border-radius: 13px;
   background: rgba(255,255,255,.03);
+}
+.promoRedesign :global(.bp-promo__faq article details) {
+  min-width: 0;
+}
+.promoRedesign :global(.bp-promo__faq article summary) {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  color: #edf3ff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: start;
+  list-style: none;
+}
+.promoRedesign :global(.bp-promo__faq article summary::-webkit-details-marker) {
+  display: none;
+}
+.promoRedesign :global(.bp-promo__faq article summary b) {
+  flex: 0 0 auto;
+  color: #8FCCEF;
+  font-size: 19px;
+}
+.promoRedesign :global(.bp-promo__faq article details > p) {
+  margin: 0;
+  padding: 0 15px 15px;
+  color: var(--promo-muted);
+  font-size: 12px;
+  line-height: 1.75;
 }
 .promoRedesign :global(.bp-promo__faq article button) {
   display: flex;

@@ -1,7 +1,7 @@
 /**
- * Compact status panel shared by partner promo pages.
- * Owner-confirmed commercial claims (2026-12-10): 300 % bonus, cashback,
- * weekly bonuses, free spins every week, codes usable in every country.
+ * Compact operator-specific verification panel shared by partner promo pages.
+ * Keeps the owner-confirmed worldwide benefits visible without repeating a long
+ * generic block; operator terms still govern eligibility and redemption.
  */
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
@@ -15,16 +15,14 @@ const INFO: Record<Bookmaker, { name: string; code: string; terms: string }> = {
 
 const COPY = {
   fr: {
-    title: 'Avantages partenaires confirmés',
-    intro: 'BTTSPredict présente le code partenaire ci-dessus. Les avantages suivants sont confirmés pour tous les partenaires bookmakers du site, et le code est utilisable dans tous les pays du monde.',
-    code: 'Code présenté',
-    activation: 'Activation',
-    activationText: 'Saisissez le code dans le champ promotionnel proposé par l’opérateur lors de l’inscription ou du dépôt, puis contrôlez l’offre affichée dans votre compte.',
-    offer: 'Avantages confirmés',
-    offerText: 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine : quatre avantages confirmés par BTTSPredict pour tous ses partenaires.',
-    worldwide: 'Portée mondiale',
-    worldwideText: 'Le code partenaire est utilisable dans tous les pays du monde. Les règles affichées par l’opérateur dans votre compte détaillent l’activation.',
-    terms: 'Consulter les règles officielles',
+    title: 'Avant de valider le code',
+    intro: 'Code utilisable dans tous les pays du monde : bonus de 300 %, cashback, bonus hebdomadaires et free spins. Les conditions officielles de l’opérateur et l’éligibilité du compte s’appliquent.',
+    checks: [
+      { title: 'Vérifiez le code', body: 'Respectez exactement les majuscules et minuscules indiquées dans le guide.' },
+      { title: 'Contrôlez l’offre affichée', body: 'Avant de déposer, vérifiez dans votre compte le bonus, le cashback et les avantages hebdomadaires proposés.' },
+      { title: 'Lisez les conditions', body: 'Vérifiez l’éligibilité, les éventuelles exigences de mise, les limites et la date d’expiration dans les règles officielles.' },
+    ],
+    terms: 'Règles officielles',
     links: 'Ressources BTTSPredict',
     results: 'Résultats vérifiés',
     history: 'Historique',
@@ -32,16 +30,14 @@ const COPY = {
     hub: 'Tous les codes promo',
   },
   en: {
-    title: 'Confirmed partner benefits',
-    intro: 'BTTSPredict displays the partner code above. The following benefits are confirmed for every partner bookmaker on the site, and the code is usable in every country worldwide.',
-    code: 'Code displayed',
-    activation: 'Activation',
-    activationText: 'Enter the code in the promo field offered by the operator during sign-up or deposit, then review the offer shown in your account.',
-    offer: 'Confirmed benefits',
-    offerText: '300% bonus, cashback, weekly bonuses and free spins every week: four benefits confirmed by BTTSPredict for all its partners.',
-    worldwide: 'Worldwide reach',
-    worldwideText: 'The partner code is usable in every country worldwide. The rules shown by the operator in your account detail the activation.',
-    terms: 'Read official terms',
+    title: 'Before you confirm the code',
+    intro: 'Usable in every country worldwide: 300% bonus, cashback, weekly bonuses and free spins. The operator’s official terms and account eligibility apply.',
+    checks: [
+      { title: 'Check the code', body: 'Match the exact upper- and lower-case characters shown in this guide.' },
+      { title: 'Review the offer in your account', body: 'Before depositing, check the bonus, cashback and weekly benefits displayed in your account.' },
+      { title: 'Read the terms', body: 'Check eligibility, any wagering requirements, limits and expiry date in the official rules.' },
+    ],
+    terms: 'Official rules',
     links: 'BTTSPredict resources',
     results: 'Verified results',
     history: 'History',
@@ -49,16 +45,14 @@ const COPY = {
     hub: 'All promo codes',
   },
   ar: {
-    title: 'المزايا الشريكة المؤكدة',
-    intro: 'تعرض BTTSPredict رمز الشريك أعلاه. المزايا التالية مؤكدة لجميع شركاء المراهنات في الموقع، والرمز يصلح للاستخدام في جميع دول العالم.',
-    code: 'الرمز المعروض',
-    activation: 'التفعيل',
-    activationText: 'أدخل الرمز في خانة الرمز الترويجي التي يوفرها المشغّل عند التسجيل أو الإيداع، ثم راجع العرض المعروض في حسابك.',
-    offer: 'المزايا المؤكدة',
-    offerText: 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع: أربع مزايا مؤكدة من BTTSPredict لجميع شركائه.',
-    worldwide: 'تغطية عالمية',
-    worldwideText: 'الرمز الشريك يصلح للاستخدام في جميع دول العالم. والقواعد المعروضة من المشغّل في حسابك تفصّل التفعيل.',
-    terms: 'قراءة الشروط الرسمية',
+    title: 'قبل تأكيد الرمز',
+    intro: 'صالح للاستخدام في جميع دول العالم: مكافأة 300% واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. تسري شروط المشغّل الرسمية وأهلية الحساب.',
+    checks: [
+      { title: 'تحقق من الرمز', body: 'استخدم الأحرف الكبيرة والصغيرة تماماً كما وردت في هذا الدليل.' },
+      { title: 'راجع العرض في حسابك', body: 'قبل الإيداع، تحقق من المكافأة والاسترداد النقدي والمزايا الأسبوعية الظاهرة في حسابك.' },
+      { title: 'اقرأ الشروط', body: 'تحقق من الأهلية ومتطلبات الرهان والحدود وتاريخ الانتهاء في القواعد الرسمية.' },
+    ],
+    terms: 'القواعد الرسمية',
     links: 'موارد BTTSPredict',
     results: 'النتائج الموثّقة',
     history: 'السجل',
@@ -73,33 +67,39 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
   const prefix = lang === 'fr' ? '' : `/${lang}`
   const publicPrefix = lang === 'ar' ? '/en' : prefix
   const hubHref = lang === 'fr' ? '/codes-promo' : '/en/promo-codes'
+
   return (
-    <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={`promo-status-${bookmaker}-${lang}`}
+    <section
+      lang={lang}
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      aria-labelledby={`promo-checks-${bookmaker}-${lang}`}
       data-promo-value={`${bookmaker}-${lang}`}
-      className="mx-auto my-5 w-full min-w-0 max-w-4xl overflow-x-clip px-4 sm:px-6">
+      data-promo-worldwide="true"
+      className="mx-auto my-5 w-full min-w-0 max-w-4xl overflow-x-clip px-4 sm:px-6"
+    >
       <div data-site-card="true" className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-6">
-        <h2 id={`promo-status-${bookmaker}-${lang}`} className="text-lg font-bold text-[var(--at-text-1)] sm:text-xl">{copy.title}</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--at-text-2)]">{copy.intro}</p>
-        <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-            <dt className="text-xs font-semibold text-[var(--at-text-3)]">{copy.code}</dt>
-            <dd className="mt-1 font-mono text-lg font-bold text-[var(--at-accent-bright)]"><bdi dir="ltr">{info.code}</bdi></dd>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 id={`promo-checks-${bookmaker}-${lang}`} className="text-lg font-bold text-[var(--at-text-1)] sm:text-xl">{copy.title}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--at-text-2)]">{copy.intro}</p>
           </div>
-          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-            <dt className="text-sm font-semibold text-[var(--at-text-1)]">{copy.activation}</dt>
-            <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.activationText}</dd>
-          </div>
-          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-            <dt className="text-sm font-semibold text-[var(--at-text-1)]">{copy.offer}</dt>
-            <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.offerText}</dd>
-          </div>
-        </dl>
-        <div data-site-card="sub" className="mt-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3" data-promo-worldwide>
-          <p className="text-sm font-semibold text-[var(--at-text-1)]">{copy.worldwide}</p>
-          <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.worldwideText}</p>
+          <span className="shrink-0 rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] px-3 py-2 font-mono text-sm font-bold text-[var(--at-accent-bright)]">
+            <bdi dir="ltr">{info.code}</bdi>
+          </span>
         </div>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+          {copy.checks.map((check, index) => (
+            <li key={check.title} data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
+              <span className="text-xs font-bold text-[var(--at-accent-bright)]">0{index + 1}</span>
+              <h3 className="mt-1 text-sm font-semibold text-[var(--at-text-1)]">{check.title}</h3>
+              <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{check.body}</p>
+            </li>
+          ))}
+        </ol>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--at-line)] pt-4">
-          <a href={info.terms} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.terms} · {info.name}</a>
+          <a href={info.terms} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">
+            {copy.terms} · {info.name}
+          </a>
           <nav aria-label={copy.links} className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
             <a href={`${publicPrefix}/resultats-verifies`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.results}</a>
             <a href={`${publicPrefix}/historique`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.history}</a>

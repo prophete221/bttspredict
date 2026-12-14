@@ -60,6 +60,7 @@ export default async function Localized888StarzPage({ params }: { params: Promis
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    description: locale === 'en' ? promoSeoDescription('888starz', 'en') : promoSeoDescription('888starz', 'ar'),
     url: articleUrl,
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
@@ -79,7 +80,7 @@ export default async function Localized888StarzPage({ params }: { params: Promis
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="888starz" />
+      <LocalizedPromoClient bookmaker="888starz" lang={lang} />
       <PromoValueContent bookmaker="888starz" lang={lang} />
       <PromoRelatedLinks bookmaker="888starz" lang={lang} />
     </>

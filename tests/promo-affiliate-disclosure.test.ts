@@ -43,8 +43,9 @@ describe('Divulgation affiliée sur les pages promotionnelles', () => {
     }
 
     const source = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
-    expect(source).toContain('data-affiliate-disclosure')
-    expect(source).toContain('{L.affiliateDisclosure}')
+    const actions = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoCodeActions.tsx'), 'utf8')
+    expect(actions).toContain('data-affiliate-disclosure')
+    expect(actions).toContain('{p.affiliateDisclosure}')
     expect(source).toContain('Operator links are affiliate links')
     expect(source).toContain('Les liens vers l’opérateur sont affiliés')
     expect(source).toContain('روابط المشغّل تابعة')
@@ -52,8 +53,10 @@ describe('Divulgation affiliée sur les pages promotionnelles', () => {
 
   it('affiche la divulgation sur la page promo 888Starz dans les trois langues', () => {
     const source = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
-    expect(source).toContain('data-affiliate-disclosure')
-    expect(source).toContain('{copy.affiliateDisclosure}')
+    const actions = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoActions.tsx'), 'utf8')
+    expect(actions).toContain('data-affiliate-disclosure')
+    expect(actions).toContain('{p.affiliateDisclosure}')
+    expect(source).toContain('affiliateDisclosure={copy.affiliateDisclosure}')
     expect(source).toContain('Les liens vers 888Starz sont affiliés')
     expect(source).toContain('Links to 888Starz are affiliate links')
     expect(source).toContain('روابط 888Starz تابعة')

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { promoSeoH1 } from '../src/lib/promo-seo'
+import { promoSeoH1, promoSeoTitle, promoSeoDescription } from '../src/lib/promo-seo'
 
 const ROOT = resolve(__dirname, '..')
 const OUT = resolve(ROOT, 'out')
@@ -48,6 +48,33 @@ describe('Promo page integrity', () => {
     expect(readFileSync(resolve(ROOT, file), 'utf8')).toContain(code)
   })
 
+  it('keeps promo copy server-rendered and isolates only the code actions in the client', () => {
+    const shell = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
+    const actions = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoCodeActions.tsx'), 'utf8')
+    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
+    const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
+    const starActions = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoActions.tsx'), 'utf8')
+    expect(shell).not.toMatch(/^['"]use client['"]/)
+    expect(shell).not.toContain('useState')
+    expect(shell).toContain('<details open={index === 0}>')
+    expect(actions).toMatch(/^['"]use client['"]/)
+    expect(actions).toContain('copyTextToClipboard(p.code)')
+    expect(localized).not.toMatch(/^['"]use client['"]/)
+    expect(localized).toContain("lang: 'fr' | 'en' | 'ar'")
+    expect(star).not.toMatch(/^['"]use client['"]/)
+    expect(star).not.toContain('useState')
+    expect(starActions).toMatch(/^['"]use client['"]/)
+    expect(starActions).toContain('copyTextToClipboard(p.code)')
+    for (const file of [
+      'src/app/code-promo-1xbet/XbetClient.tsx',
+      'src/app/code-promo-linebet/LinebetClient.tsx',
+      'src/app/code-promo-linebet-senegal/LinebetClient.tsx',
+      'src/app/code-promo-melbet/MelbetClient.tsx',
+    ]) {
+      expect(readFileSync(resolve(ROOT, file), 'utf8')).not.toMatch(/^['"]use client['"]/)
+    }
+  })
+
   it('states the owner-confirmed partner benefits on both shared promo clients', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
@@ -69,15 +96,41 @@ describe('Promo page integrity', () => {
     for (const [source, fr, en, ar] of [
       [localized, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
       [star, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
-      [status, 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine', '300% bonus, cashback, weekly bonuses and free spins every week', 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع'],
     ] as Array<[string, string, string, string]>) {
       expect(source).toContain(fr)
       expect(source).toContain(en)
       expect(source).toContain(ar)
-    }
-    for (const source of [localized, star, status]) {
       expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
-      expect(source).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
+    }
+    expect(status).toContain('Avant de valider le code')
+    expect(status).toContain('Before you confirm the code')
+    expect(status).toContain('قبل تأكيد الرمز')
+    expect(status).toMatch(/conditions|terms|الشروط/)
+    expect(status).toContain('bonus de 300 %')
+    expect(status).toContain('300% bonus')
+    expect(status).toContain('مكافأة 300%')
+    expect(status).toContain('tous les pays du monde')
+    expect(status).toContain('every country worldwide')
+    expect(status).toContain('جميع دول العالم')
+    expect(status).toMatch(/cashback/)
+    expect(status).toMatch(/bonus hebdomadaires/)
+    expect(status).toMatch(/weekly bonuses/)
+    expect(status).toMatch(/مكافآت أسبوعية/)
+    expect(status).toMatch(/free spins/)
+    expect(status).toMatch(/لفات مجانية/)
+    expect(status).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
+  })
+
+  it('keeps localized Article JSON-LD descriptions aligned with page metadata', () => {
+    const localizedPages = [
+      ['src/app/[locale]/code-promo-1xbet/page.tsx', "promoSeoDescription('1xbet', 'en')", "promoSeoDescription('1xbet', 'ar')"],
+      ['src/app/[locale]/code-promo-melbet/page.tsx', "promoSeoDescription('melbet', 'en')", "promoSeoDescription('melbet', 'ar')"],
+      ['src/app/[locale]/bonus-888starz/page.tsx', "promoSeoDescription('888starz', 'en')", "promoSeoDescription('888starz', 'ar')"],
+      ['src/app/[locale]/code-promo-linebet-senegal/page.tsx', "promoSeoDescription('linebet', 'en', 'senegal')", "promoSeoDescription('linebet', 'ar', 'senegal')"],
+    ] as const
+    for (const [file, english, arabic] of localizedPages) {
+      const source = readFileSync(resolve(ROOT, file), 'utf8')
+      expect(source).toContain(`description: locale === 'en' ? ${english} : ${arabic}`)
     }
   })
 
@@ -126,6 +179,56 @@ describe('Promo page integrity', () => {
     expect(client).toMatch(/bonus de 300 %/)
     expect(client).toMatch(/tous les pays du monde, Sénégal inclus/)
     expect(client).not.toMatch(/ne confirme|disponibilité.*non confirmée|éligibilité non confirmée/)
+  })
+})
+
+describe('Promo metadata quality', () => {
+  it('keeps every promo title concise and every description within snippet length', () => {
+    const languages = ['fr', 'en', 'ar'] as const
+    const brands = ['linebet', '1xbet', 'melbet', '888starz'] as const
+    for (const lang of languages) {
+      for (const brand of brands) {
+        const title = promoSeoTitle(brand, lang)
+        const description = promoSeoDescription(brand, lang)
+        expect(title.length, `${brand}/${lang} title: ${title}`).toBeLessThanOrEqual(46)
+        expect(description.length, `${brand}/${lang} description: ${description}`).toBeLessThanOrEqual(160)
+        expect(title).toContain(brand === '1xbet' ? '1xBet' : brand === '888starz' ? '888Starz' : brand === 'melbet' ? 'Melbet' : 'Linebet')
+        expect(description).toContain(brand === 'linebet' ? 'VISION221' : brand === '1xbet' ? 'vipbtts' : brand === 'melbet' ? 'Bttswin' : 'btts221')
+      }
+      for (const variant of ['senegal', 'tutorial'] as const) {
+        const title = promoSeoTitle(variant === 'senegal' ? 'linebet' : '888starz', lang, variant)
+        const description = promoSeoDescription(variant === 'senegal' ? 'linebet' : '888starz', lang, variant)
+        expect(title.length, `${variant}/${lang} title: ${title}`).toBeLessThanOrEqual(46)
+        expect(description.length, `${variant}/${lang} description: ${description}`).toBeLessThanOrEqual(160)
+      }
+    }
+  })
+
+  it('uses immutable caching only for fingerprinted static assets and keeps HTML uncached', () => {
+    const rules = readFileSync(resolve(ROOT, 'public/.htaccess'), 'utf8')
+    expect(rules).toContain('SetEnvIf Request_URI "^/_next/static/" immutable_next_asset')
+    expect(rules).toContain('Header set Cache-Control "public, max-age=31536000, immutable" env=immutable_next_asset')
+    expect(rules).toContain('Header always set Cache-Control "no-cache, no-store, must-revalidate"')
+  })
+
+  it('keeps both promotional hubs within metadata snippet limits', () => {
+    for (const file of ['src/app/codes-promo/page.tsx', 'src/app/en/promo-codes/page.tsx']) {
+      const source = readFileSync(resolve(ROOT, file), 'utf8')
+      const title = source.match(/const TITLE = '([^']+)'/)?.[1]
+      const description = source.match(/const DESCRIPTION = '([^']+)'/)?.[1]
+      expect(title, file).toBeTruthy()
+      expect(description, file).toBeTruthy()
+      expect(title!.length, `${file} title: ${title}`).toBeLessThanOrEqual(46)
+      expect(description!.length, `${file} description: ${description}`).toBeLessThanOrEqual(160)
+      for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) {
+        expect(source).toContain(code)
+      }
+    }
+  })
+
+  it('keeps each bookmaker intent distinct in French titles', () => {
+    const titles = ['linebet', '1xbet', 'melbet', '888starz'].map(brand => promoSeoTitle(brand as 'linebet' | '1xbet' | 'melbet' | '888starz', 'fr'))
+    expect(new Set(titles).size).toBe(4)
   })
 })
 

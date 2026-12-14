@@ -24,16 +24,16 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     const title = promoSeoTitle(key, 'fr')
     expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(/bonus de 300 %/)
-    expect(title.length).toBeLessThanOrEqual(65)
+    expect(title).not.toMatch(/bonus de 300 %/)
+    expect(title.length).toBeLessThanOrEqual(46)
   })
 
   it.each(BOOKMAKERS)('$brand : title EN aligné sur la requête « Promo Code »', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'en')
     expect(title).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(/300% Bonus/)
-    expect(title.length).toBeLessThanOrEqual(65)
+    expect(title).not.toMatch(/300% Bonus/)
+    expect(title.length).toBeLessThanOrEqual(46)
   })
 
   it.each(BOOKMAKERS)('$brand : title AR aligné sur « برومو كود »', ({ key, brand, code }) => {
@@ -58,8 +58,8 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
   })
 
   it('garde la variante tutoriel 888Starz distincte de la page principale', () => {
-    expect(promoSeoTitle('888starz', 'fr', 'tutorial')).toMatch(/^Tutoriel 888Starz/)
-    expect(promoSeoTitle('888starz', 'en', 'tutorial')).toMatch(/^888Starz code tutorial/)
+    expect(promoSeoTitle('888starz', 'fr', 'tutorial')).toMatch(/^Code promo 888Starz/)
+    expect(promoSeoTitle('888starz', 'en', 'tutorial')).toMatch(/^888Starz promo code/)
     expect(promoSeoTitle('888starz', 'fr', 'tutorial')).not.toBe(promoSeoTitle('888starz', 'fr'))
     expect(promoSeoTitle('888starz', 'fr', 'tutorial')).toContain('btts221')
   })
@@ -69,13 +69,13 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description complète, avantages confirmés, 18+', ({ key, code }) => {
     const description = promoSeoDescription(key, 'fr')
     expect(description).toContain(code)
-    expect(description).toContain('bonus de 300 %')
+    expect(description).toContain('bonus 300 %')
     expect(description).toContain('cashback')
     expect(description).toContain('bonus hebdomadaires')
     expect(description).toContain('free spins')
     expect(description).toContain('tous les pays')
     expect(description).toContain('18+')
-    expect(description.length).toBeLessThanOrEqual(165)
+    expect(description.length).toBeLessThanOrEqual(160)
   })
 
   it.each(BOOKMAKERS)('$brand : description EN transactionnelle', ({ key, brand }) => {
@@ -84,7 +84,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
     expect(description).toContain('300% bonus')
     expect(description).toContain('every country')
     expect(description).toContain('18+')
-    expect(description.length).toBeLessThanOrEqual(165)
+    expect(description.length).toBeLessThanOrEqual(160)
   })
 
   it.each(BOOKMAKERS)('$brand : description AR transactionnelle', ({ key }) => {
