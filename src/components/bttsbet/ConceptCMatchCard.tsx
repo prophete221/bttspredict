@@ -371,7 +371,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   const analysisPanel = hasDetails
     ? {
         summary: CC3_LABELS[lang].analyse ?? '🧠 Analyse et données',
-        onToggle: open => { if (open) onAnalysisOpen?.() },
+        onToggle: (open: boolean) => { if (open) onAnalysisOpen?.() },
         content: (
           <>
             {vKeyFact && <p><strong>{vKeyFact}</strong></p>}
