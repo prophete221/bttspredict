@@ -256,7 +256,9 @@
 /* Panneau d'analyse repliable — natif <details>, aucune dépendance JS */
 .cc3-details{border-top:1px solid var(--cc3-line-soft)}
 .cc3-details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;padding:9px 16px;font-size:11.5px;font-weight:700;color:var(--cc3-txt2);transition:color .15s ease,background-color .15s ease}
-.cc3-details summary::-webkit-details-marker{display:none}\n.cc3-analysis-summary{display:inline-flex;align-items:center;gap:6px;min-width:0}\n.cc3-analysis-summary svg{flex:none;color:var(--cc3-accent)}
+.cc3-details summary::-webkit-details-marker{display:none}
+.cc3-analysis-summary{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.cc3-analysis-summary svg{flex:none;color:var(--cc3-accent)}
 .cc3-details summary:hover{color:var(--cc3-txt);background:rgba(99,198,215,.06)}
 .cc3-details[open] .cc3-details-chevron{transform:rotate(180deg)}
 .cc3-details-chevron{flex:none;transition:transform .2s ease}
