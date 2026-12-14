@@ -160,3 +160,7 @@ Playwright/Performance Navigation API sur production : 390×844 DCL 161–223 ms
 
 ### Responsive QA instrumentée
 Accueil : 390×844, 29 cartes, colonne unique, carte 352 px, aucun overflow; 1440×900, deux colonnes, carte 574 px, aucun overflow. Promos AR 1xBet/Melbet/888Starz : 390 et 1440, HTTP 200, `lang=ar`, `dir=rtl`, aucun overflow. VIP : 390 et 1440, aucun overflow. Interaction hamburger non validée; les captures/mesures de layout ne valent pas validation de son clic.
+
+
+### CI visuelle — coût et portée
+Le workflow `visual-preview.yml` n'alimente pas `VISUAL_AUDIT_ROUTES`; le script capture donc toutes les 178 routes à 6 largeurs (1 068 captures), même pour une PR à un seul fichier. Les runs PR #216/#217 restent sur cette étape. Le précédent audit complet PR #214 avait déjà 1 068 captures sans échec. Optimisation proposée : route allowlist calculée depuis le diff et skip pour docs-only; non appliquée dans cette passe.
