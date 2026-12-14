@@ -2229,3 +2229,77 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Limite de couverture : l'audit visuel couvre les 15 routes explicitement listées dans les logs, pas les 198 routes du site. L'aperçu de cette tâche n'est pas une validation exhaustive de chaque page/langue/breakpoint.
 - Les étapes de collecte/enrichissement des pronostics publics ont été ignorées dans le workflow PR ; aucune donnée publique n'a été rafraîchie. Les jobs `deploy`, configuration de routage et génération VIP sont restés `skipped` : aucun transfert ni publication de production.
 - Résultat : suite CI de la PR verte et aperçu visuel ciblé vert. L'audit différentiel complet des cinq pages SEO protégées et le dry-run détaillé de l'allowlist FTP restent des contrôles distincts avant toute fusion/publication. Aucun merge, aucune modification de `main` et aucun déploiement.
+
+
+## 79. Lancement de la refonte artistique globale — 13 décembre 2026
+
+- Demande prioritaire du propriétaire : unifier réellement la direction artistique de toutes les pages et de toutes les familles de pronostics, avec un modèle maître de carte premium 3D maîtrisée, et refondre visuellement l'espace VIP.
+- Problèmes à diagnostiquer : design de carte différent selon les types de pronostics ; pronostics qui semblent absents/non affichés ; apparence parfois éditoriale/blog au lieu d'une plateforme sportive ; hiérarchie et alignements incohérents ; défauts responsive/débordements mobiles ; conflits et dette CSS.
+- Issue de mission : #208 — https://github.com/prophete221/bttspredict/issues/208. Le cahier des charges complet y impose le périmètre strictement visuel et les interdictions SEO/contenu/logique.
+- Branche dédiée créée depuis le `main` actuel (SHA `003b3264dfffbf3d67c71a3963872e2eb15a65ce`) : `design/full-site-visual-consistency-2026-12-13`. Aucun commit applicatif effectué à ce stade ; aucun changement sur `main`.
+- Interdictions absolues : aucun texte existant ne peut être modifié, reformulé, déplacé, supprimé, masqué ou remplacé ; aucun texte nouveau ; aucun SEO/métadonnée/URL/route/sitemap/robots ; aucune logique métier, données, calculs, hooks, événements, liens, parcours VIP, prix, paiements ou destinations. La page VIP est concernée uniquement pour son apparence, parcours inchangés.
+- Périmètre autorisé : CSS, tokens visuels, typographie locale existante, tailles, hiérarchie, alignements, espaces, grilles, responsive, surfaces, ombres, bordures et relief 3D ; correction des erreurs de présentation seulement.
+- Exigences : inventaire de toutes les routes et familles de cartes ; diagnostic des pronostics absents en séparant strictement causes visuelles et métier/données ; couverture visuelle exhaustive sur 320/360/390/768/1024/1440 px et locales disponibles ; tests de préservation des textes/SEO et non-régression ; captures réelles avant/après ; lint, typecheck, tests et build verts.
+- Livraison exigée : PR brouillon vers `main`, sans merge ni déploiement. Toute cause nécessitant une modification de texte, SEO, logique ou parcours doit être rapportée, jamais corrigée dans cette mission.
+- Délégation Copilot : issue #208 créée. L'API de connexion GitHub utilisée ici a refusé l'assignation automatique à l'identifiant `copilot` (assignee invalide) ; la mission n'est donc pas présentée comme assignée ni commencée par Copilot. L'assignation à Copilot doit être faite depuis l'interface GitHub si l'option Coding Agent est disponible.
+- État : mission cadrée et branche isolée créée ; audit et implémentation non commencés. Aucun déploiement de cette nouvelle refonte.
+
+## 80. Harmonisation VIP et portail crypto — 13 décembre 2026
+
+- Branche de travail : `design/full-site-visual-consistency-2026-12-13`, issue #208. Le travail reste strictement isolé de `main`.
+- L'audit du CSS VIP a confirmé plusieurs anciennes règles champagne/or encore présentes après le contrat Glacier Data, ainsi qu'un checkout crypto rendu dans `document.body` et donc hors du scope visuel `.vipx`. Cela expliquait une rupture de palette entre l'espace VIP et le reste de la plateforme.
+- Correctif CSS uniquement dans `src/app/vip/vip.css` : accents VIP et CTA harmonisés avec les tokens lavande/graphite existants ; panneaux et champs du checkout reliés aux surfaces et bordures Glacier Data ; sélection de monnaie/canal harmonisée ; états d'avertissement conservés en ambre sémantique ; survol WhatsApp conservé en vert de service.
+- Aucun texte, prix, offre, callback, hook, événement, lien, destination, moyen de paiement, règle d'accès ou parcours VIP n'a été modifié.
+- Tests de contrat ajoutés dans `tests/site-card-system.test.ts` pour verrouiller la palette VIP, le portail crypto, WhatsApp et les états d'avertissement.
+- Validation locale non exécutée depuis cette session faute d'environnement de build connecté ; le verdict sera basé sur les workflows GitHub déclenchés par la PR, sans prétendre que les tests sont déjà verts.
+- Aucun merge, aucune modification de `main`, aucun déploiement ni transfert FTP.
+
+### 80.1. Correction après contrôle visuel Playwright
+
+- Les 45 captures initiales (15 routes × 3 formats) ont montré que `VipPlans.tsx` conservait des couleurs champagne dans son bloc `styled-jsx`, hors du premier contrat CSS. Le correctif initial était donc incomplet malgré des tests et un build verts.
+- Correction directe du bloc de présentation : suppression des accents champagne et des halos dorés, surfaces graphite communes, accents lavande, ombres sobres, CTA cohérents, avertissement conservé en ambre sémantique ; badge premium et espacement crypto adaptés au RTL.
+- Aucun libellé, nom de plan, prix, texte, callback, accès, méthode de paiement ou parcours n'a été modifié.
+- Tests ajoutés pour interdire le retour des trois anciennes couleurs et vérifier les tokens partagés ainsi que le miroir RTL.
+- La prochaine capture Playwright doit confirmer le rendu corrigé avant de considérer la partie VIP comme terminée.
+
+### 80.2. Suppression du dernier accent champagne VIP
+
+- La capture Playwright du 13 décembre a confirmé que les cartes et CTA de formules étaient passés en lavande, mais un ancien jeton global `--vipx-gold` colorait encore le libellé « Les formules ».
+- La feuille `vip.css` a été harmonisée sur les tokens graphite/lavande. L'accent principal secondaire reste bleu, WhatsApp conserve son vert de marque et les avertissements restent ambre.
+- Les surfaces de paiement crypto, les sélections de réseau/actif et les boutons restent visuellement cohérents ; aucun montant, adresse, méthode, parcours ou texte n'a été modifié.
+- Un test interdit le retour des anciennes couleurs champagne dans la feuille VIP.
+
+
+## 81. Harmonisation des cartes, de la palette et de l'audit responsive — 13 décembre 2026
+
+- Les captures fraîches du 13 décembre ont confirmé le passage des formules VIP au graphite/lavande. Le dernier jeton global champagne a ensuite été remplacé ; WhatsApp reste vert, les alertes restent ambre et l'accent secondaire reste bleu.
+- Harmonisation des accents champagne résiduels dans `FreePredictions` et la page combinée protégée, uniquement au niveau des couleurs et classes visuelles. Les textes, titres, données, probabilités, callbacks, routes, métadonnées et logique de sélection restent inchangés.
+- Le système de cartes réutilise désormais l'ombre de profondeur `--id-shadow-card` avec un léger reflet intérieur, sans inclinaison ni zoom ; les cartes VIP reprennent exactement les mêmes tokens de surface, rayon et ombre.
+- L'audit Playwright couvre maintenant 320, 360, 390, 768, 1024 et 1440 px, compte les vraies familles Concept C, V2, FreePredictions et VIP, efface les anciennes captures avant chaque exécution et inscrit SHA/run ID dans le manifeste pour empêcher les faux résultats périmés.
+- Le parcours visuel élargi inclut les pages principales, les pages match, VIP/historique, résultats, compétitions/statistiques/méthodologie et les pages promo FR/EN/AR existantes. Les routes arabes non générées ne sont pas inventées.
+- Aucun texte SEO protégé, titre, description, canonical, hreflang, URL, offre, prix, méthode de paiement ou règle métier n'a été modifié. Aucun merge ni déploiement.
+
+
+### 81.1. Correction des assertions de validation
+
+- Le premier passage CI a signalé deux attentes de tests devenues obsolètes après la normalisation : l'ancien token d'ombre `--at-shadow-1` et une forme majuscule/forcée de la variable WhatsApp. Les assertions sont alignées sur les nouveaux tokens réels ; aucun retour au style précédent.
+- Le fond Tailwind de la carte VIP combinée utilise maintenant une couleur valide, le fond dégradé final restant géré par le système global de cartes.
+
+
+- Le test historique du checkout crypto contenait encore trois assertions champagne. Il vérifie maintenant les tokens lavande et l'avertissement ambre réels, sans relâcher les contrôles sur les logos.
+
+
+### 81.2. Routes de match dynamiques et artefacts frais
+
+- L'audit avait échoué uniquement parce que deux slugs de matchs historiques n'existent plus dans l'export du 13 décembre. Ils ne sont pas réintroduits ni redirigés.
+- Les pages match disponibles sont maintenant découvertes directement dans l'export courant, une route FR et une EN au maximum. Les 36 routes fixes restantes couvrent les pages réellement publiées.
+- Le dossier des captures est vidé avant toute validation des routes : même si un contrôle échoue, aucun screenshot périmé ne peut être envoyé comme preuve du run actuel.
+
+
+### 81.3. Classification des annulations de logos dans l'audit visuel — 14 décembre 2026
+
+- Le contrôle Playwright du commit précédent a couvert 38 routes et 228 captures, sans débordement signalé, mais s'est terminé en échec sur une seule requête d'image ESPN marquée `net::ERR_ABORTED` sur l'accueil mobile. Les autres erreurs réseau réelles restent des échecs.
+- Le site en production a été contrôlé dans un navigateur réel : les logos ESPN se chargent, et les 8 pronostics présents dans le flux sont visibles sur la page BTTS du jour (4 aujourd'hui, 4 à venir).
+- Ajustement limité à l'outil d'audit : une annulation Chromium (`net::ERR_ABORTED`) d'une image du domaine `a.espncdn.com` pendant le changement de route est enregistrée comme annulation navigateur non bloquante. Les erreurs DNS, timeouts, réponses HTTP 4xx/5xx et autres erreurs réseau restent bloquantes.
+- Test de contrat ajouté pour empêcher une régression de cette classification. Aucun composant du site, contenu, SEO, donnée, algorithme ou parcours n'est modifié par ce correctif.
+- Validation à relancer sur le nouveau SHA : tests, lint, TypeScript, build/export et audit visuel complet. Aucun merge ni déploiement avant ces résultats.

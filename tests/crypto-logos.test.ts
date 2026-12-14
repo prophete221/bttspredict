@@ -103,10 +103,10 @@ describe('disposition des boutons d\'achat (logos à côté du texte)', () => {
   it('les logos s\'alignent horizontalement après le texte, avec repli propre à 320 px', () => {
     // Règles GLOBALES (vip.css) : le scoping styled-jsx ne s'applique pas aux
     // éléments rendus par le composant enfant CryptoLogo — c'est la cause du
-    // défaut « logos empilés verticalement » d'avant.
+    // Alignement logique inline-end : droite en LTR, gauche en RTL.
     expect(vipCss).toContain('.vip-plans__button{display:flex;flex-wrap:wrap')
     expect(vipCss).toContain('.vip-plans__button>span:first-child{flex:1 1 auto;min-width:0')
-    expect(vipCss).toContain('.vip-plans__crypto-marks{display:inline-flex;align-items:center;gap:5px;margin-left:auto')
+    expect(vipCss).toContain('.vip-plans__crypto-marks{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto')
     expect(vipCss).toContain('.vip-plans__crypto-logo{display:block;width:22px;height:22px;flex:0 0 22px')
     // Le min-width forcé qui déséquilibrait les boutons a disparu.
     expect(plansSrc).not.toContain('min-width:131px')
@@ -120,12 +120,17 @@ describe('disposition des boutons d\'achat (logos à côté du texte)', () => {
     expect(vipCss).not.toContain('vip-crypto-mark--')
   })
 
-  it('le checkout utilise l’accent or réservé à VIP, sans ancienne palette jackpot', () => {
+  it('le checkout utilise les accents lavande et conserve l’ambre sémantique, sans ancienne palette jackpot', () => {
     expect(vipCss).not.toContain('#d7b75a')
     expect(vipCss).not.toContain('#282316')
     expect(vipCss).not.toContain('#3a2b16')
-    expect(vipCss).toContain('border-color:#D6B56C;background:rgba(214, 181, 108,.12)')
-    expect(vipCss).toContain('background:linear-gradient(115deg,#F3DFA6,#A98232)')
-    expect(vipCss).toContain('color:#F3DFA6')
+    expect(vipCss).toContain('border-color: var(--at-lav) !important;')
+    expect(vipCss).toContain('background: linear-gradient(115deg,var(--at-lav-bright),var(--at-lav)) !important;')
+    expect(vipCss).toContain('color: var(--at-pending) !important;')
+    expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C/i)
+    expect(vipCss).not.toContain('rgba(214,181,108')
+    expect(vipCss).not.toContain('rgba(214, 181, 108')
+    expect(vipCss).not.toContain('rgba(214,182,111')
+    expect(vipCss).not.toContain('rgba(214, 182, 111')
   })
 })

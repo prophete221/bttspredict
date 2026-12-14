@@ -36,7 +36,7 @@ async function walk(dir) {
  * Any requestfailed with an error code other than net::ERR_ABORTED is always a
  * real failure and is never classified as benign.
  */
-const BENIGN_ABORT_RESOURCE_TYPES = new Set(["fetch", "script", "stylesheet", "other"]);
+const BENIGN_ABORT_RESOURCE_TYPES = new Set(["fetch", "script", "stylesheet", "other", "image"]);
 async function checkAbortedUrl(url) {
   try {
     const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000) });
@@ -58,7 +58,16 @@ async function splitNetworkErrors(networkErrors) {
       realErrors.push(error);
       continue;
     }
-    // Same-origin checks only; cross-origin URLs stay flagged as real errors.
+    // ESPN team-logo requests can be cancelled by Chromium while the audit
+    // scrolls between pages. A browser cancellation is not an HTTP/CDN failure:
+    // genuine DNS, timeout and 4xx/5xx failures retain their own error codes.
+    let abortedHost = "";
+    try { abortedHost = new URL(error.url).hostname; } catch {}
+    if (error.resourceType === "image" && abortedHost === "a.espncdn.com") {
+      benignAborts.push(error);
+      continue;
+    }
+    // Other cross-origin aborts remain failures unless they are verified same-origin.
     if (!error.url.startsWith(BASE)) {
       realErrors.push(error);
       continue;
@@ -100,19 +109,24 @@ function formatConsoleError(error) {
   return `${error.type}: ${error.message}${source}${error.stack ? `\n${error.stack}` : ""}`;
 }
 
+await fs.rm(DEST, { recursive: true, force: true });
+await fs.mkdir(DEST, { recursive: true });
 await walk(ROOT);
 const allRoutes = [...new Map(files.map(file => [routeFor(file), file]).filter(([route]) => route !== null)).keys()].sort();
 const requestedRoutes = (process.env.VISUAL_AUDIT_ROUTES || "")
   .split(",").map(route => route.trim()).filter(Boolean);
 const missingRoutes = requestedRoutes.filter(route => !allRoutes.includes(route));
+const generatedMatchRoutes = [
+  allRoutes.find(route => route.startsWith("/match/") && route.split("/").length === 3),
+  allRoutes.find(route => route.startsWith("/en/match/") && route.split("/").length === 4)
+].filter(Boolean);
 if (missingRoutes.length) {
   throw new Error(`Requested visual-audit routes are missing from the build: ${missingRoutes.join(", ")}`);
 }
-const routes = requestedRoutes.length ? requestedRoutes : allRoutes;
+const routes = requestedRoutes.length ? [...new Set([...requestedRoutes, ...generatedMatchRoutes])] : allRoutes;
 console.log(requestedRoutes.length
-  ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes: ${routes.join(", ")}`
+  ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes (${requestedRoutes.length} requested + ${generatedMatchRoutes.length} generated match pages): ${routes.join(", ")}`
   : `VISUAL_AUDIT_SCOPE full site: ${allRoutes.length} routes`);
-await fs.mkdir(DEST, { recursive: true });
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined
@@ -120,9 +134,12 @@ const browser = await chromium.launch({
 const manifest = [];
 const failures = [];
 const viewports = [
-  { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
-  { name: "tablet", width: 768, height: 1024, isMobile: true, hasTouch: true },
-  { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false }
+  { name: "mobile-320", width: 320, height: 740, isMobile: true, hasTouch: true },
+  { name: "mobile-360", width: 360, height: 780, isMobile: true, hasTouch: true },
+  { name: "mobile-390", width: 390, height: 844, isMobile: true, hasTouch: true },
+  { name: "tablet-768", width: 768, height: 1024, isMobile: true, hasTouch: true },
+  { name: "desktop-1024", width: 1024, height: 900, isMobile: false, hasTouch: false },
+  { name: "desktop-1440", width: 1440, height: 900, isMobile: false, hasTouch: false }
 ];
 
 try {
@@ -182,7 +199,7 @@ try {
           const documentWidth = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
           const localeRoot = document.querySelector("[data-locale]");
           const matchCards = document.querySelectorAll(
-            ".pcv2, .btp-match-card, .hp-mc-card, .fi-match-card, .correct-score-card"
+            ".cc3-card, .pcv2, .prediction-match-card, .btp-match-card, .hp-mc-card, .fi-match-card, .correct-score-card, .competition-match-card, .vip-plans__card, .vipx .vipx-card"
           );
           const links = [...document.querySelectorAll("a[href]")];
           return {
@@ -197,7 +214,7 @@ try {
             localeDir: localeRoot?.getAttribute("dir") || "",
             localeDirection: localeRoot ? getComputedStyle(localeRoot).direction : "",
             cardCount: matchCards.length,
-            cardDetailLinks: document.querySelectorAll(".pcv2__more, .btp-match-card a[href], .hp-mc-card a[href]").length,
+            cardDetailLinks: document.querySelectorAll(".cc3-card a[href], .pcv2__more, .prediction-match-card a[href], .btp-match-card a[href], .hp-mc-card a[href], .fi-match-card a[href], .correct-score-card a[href], .competition-match-card a[href], .vip-plans__card a[href], .vipx .vipx-card a[href]").length,
             navigationLinks: document.querySelectorAll("header a[href], nav a[href]").length,
             internalLinks: links.filter(link => new URL(link.href).origin === location.origin).length,
             externalLinks: links.filter(link => new URL(link.href).origin !== location.origin).length,
@@ -241,7 +258,7 @@ try {
             throw new Error(`VIP history anchor did not reach a visible target: ${href}`);
           }
         } else if (route === "/btts/predictions/today" || route === "/en/btts/predictions/today") {
-          const detailLink = page.locator(".pcv2__more, .btp-match-card a[href], .hp-mc-card a[href]").first();
+          const detailLink = page.locator(".cc3-card a[href], .pcv2__more, .prediction-match-card a[href], .btp-match-card a[href], .hp-mc-card a[href], .fi-match-card a[href], .correct-score-card a[href], .competition-match-card a[href], .vip-plans__card a[href], .vipx .vipx-card a[href]").first();
           if (await detailLink.count()) {
             const href = await detailLink.getAttribute("href");
             if (!href) throw new Error("Prediction card detail link is missing its href");
@@ -315,6 +332,8 @@ try {
       }, {});
       await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
         generatedAt: new Date().toISOString(),
+  headSha: process.env.GITHUB_SHA || null,
+  workflowRunId: process.env.GITHUB_RUN_ID || null,
         source: "built branch static export",
         routeCount: routes.length,
         viewportCount: viewports.length,
@@ -365,8 +384,9 @@ for (const viewportName of viewports.map(item => item.name)) {
         let thumb;
         if (mode === "topfold") {
           const meta = await sharp(source).metadata();
-          const cropHeight = Math.min(meta.height || 844, viewportName === "mobile" ? 844 : viewportName === "tablet" ? 1024 : 900);
-          const cropWidth = Math.min(meta.width || 390, viewportName === "mobile" ? 390 : viewportName === "tablet" ? 768 : 1440);
+          const viewportConfig = viewports.find(item => item.name === viewportName);
+          const cropHeight = Math.min(meta.height || viewportConfig?.height || 844, viewportConfig?.height || 844);
+          const cropWidth = Math.min(meta.width || viewportConfig?.width || 390, viewportConfig?.width || 390);
           thumb = await sharp(source).extract({ left: 0, top: 0, width: cropWidth, height: cropHeight })
             .resize(200, 390, { fit: "contain", background: "#101820" }).png().toBuffer();
         } else {

@@ -87,7 +87,7 @@ jobs:
       - name: Capture complete screenshots of modified pages
         run: node scripts/visual-audit-all-pages.mjs
         env:
-          VISUAL_AUDIT_ROUTES: /,/en,/btts/predictions/today,/en/btts/predictions/today,/btts-and-over-2-5-predictions-today,/en/btts-and-over-2-5-predictions-today,/en/over-2-5/predictions/today,/ai-correct-score-predictions,/en/ai-correct-score-predictions,/vip,/historique,/resultats-verifies,/competitions,/over-2-5/statistics,/methodologie
+          VISUAL_AUDIT_ROUTES: /,/en,/btts/predictions/today,/en/btts/predictions/today,/over-2-5/predictions/today,/en/over-2-5/predictions/today,/btts-and-over-2-5-predictions-today,/en/btts-and-over-2-5-predictions-today,/ai-correct-score-predictions,/en/ai-correct-score-predictions,/vip,/en/vip,/historique,/en/historique,/resultats-verifies,/en/resultats-verifies,/code-promo-1xbet,/code-promo-linebet,/code-promo-linebet-senegal,/code-promo-melbet,/bonus-888starz,/bonus-888starz-btts221,/en/code-promo-1xbet,/en/code-promo-linebet,/en/code-promo-linebet-senegal,/en/code-promo-melbet,/en/bonus-888starz,/en/bonus-888starz-btts221,/ar/code-promo-1xbet,/ar/code-promo-linebet,/ar/code-promo-melbet,/ar/bonus-888starz,/ar/bonus-888starz-btts221,/competitions,/over-2-5/statistics,/methodologie
 
       - name: Upload modified-pages visual audit
         if: always()

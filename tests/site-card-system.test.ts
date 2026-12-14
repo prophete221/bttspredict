@@ -12,7 +12,8 @@ describe('Concept C global card system', () => {
     expect(css).toContain('linear-gradient(180deg,var(--at-surface-1),var(--at-surface-2))')
     expect(css).toContain('--at-line')
     expect(css).toContain('--site-card-radius:14px')
-    expect(css).toContain('--at-shadow-1')
+    expect(css).toContain('--site-card-shadow:var(--id-shadow-card)')
+    expect(css).toContain('--site-card-shadow-hover:0 1px 0 rgba(255,255,255,.05) inset,var(--id-shadow-pop)')
     expect(css).toContain('transform:none!important')
   })
   it('covers the production card families', () => {
@@ -36,5 +37,87 @@ describe('Concept C global card system', () => {
     expect(deploy).toContain('[site-wide-cards]')
     const planner = read('scripts/prepare-ftp-deploy-plan.mjs')
     expect(planner).toContain("diffArgs.push('--include-rendered-pages')")
+  })
+})
+
+describe('VIP visual consistency — Glacier Data', () => {
+  const vipCss = read('src/app/vip/vip.css')
+  it('aligns VIP accents and surfaces with the shared lavender/graphite tokens', () => {
+    const finalContract = vipCss.slice(vipCss.lastIndexOf('FINAL VIP VISUAL CONTRACT'))
+    expect(finalContract).toContain('--vipx-gold: var(--at-lav) !important')
+    expect(finalContract).toContain('--vipx-gold-hi: var(--at-lav-bright) !important')
+    expect(finalContract).toContain('background: linear-gradient(135deg,var(--at-lav-bright),var(--at-lav))')
+    expect(finalContract).toContain('var(--at-surface-1)')
+  })
+  it('styles the crypto checkout portal with shared tokens and keeps WhatsApp green', () => {
+    const finalContract = vipCss.slice(vipCss.lastIndexOf('FINAL VIP VISUAL CONTRACT'))
+    expect(finalContract).toContain('.vip-crypto-dialog')
+    expect(finalContract).toContain('.vip-crypto-channels button.selected')
+    expect(finalContract).toContain('var(--at-lav-soft)')
+    expect(finalContract).toContain('.vipx .vipx-btn--wa:hover')
+    expect(finalContract).toContain('background: var(--vipx-wa)')
+    expect(finalContract).toContain('var(--at-pending)')
+  })
+})
+
+describe('VIP plan component visual tokens', () => {
+  const plans = read('src/app/vip/VipPlans.tsx')
+  const styleBlock = plans.split('<style jsx>{`')[1]?.split('`}</style>')[0] ?? ''
+  it('uses the shared lavender/graphite palette instead of legacy champagne gold', () => {
+    expect(styleBlock).toContain('var(--at-lav-bright)')
+    expect(styleBlock).toContain('var(--at-lav-line)')
+    expect(styleBlock).toContain('var(--site-card-surface)')
+    expect(styleBlock).not.toContain('#D6B56C')
+    expect(styleBlock).not.toContain('#F3DFA6')
+    expect(styleBlock).not.toContain('#A98232')
+  })
+  it('keeps warning semantics and mirrors the premium badge in RTL', () => {
+    expect(styleBlock).toContain('var(--at-pending)')
+    expect(styleBlock).toContain('.vip-plans[dir="rtl"] .vip-plans__popular')
+    expect(read('src/app/vip/vip.css')).toContain('margin-inline-start:auto')
+  })
+})
+
+describe('VIP stylesheet palette contract', () => {
+  const vipCss = read('src/app/vip/vip.css')
+  it('uses the graphite/lavender palette and preserves the blue/WhatsApp semantic accents', () => {
+    expect(vipCss).toMatch(/--vipx-gold:\s*var\(--at-lav\)\s*!important/)
+    expect(vipCss).toMatch(/--vipx-gold-deep:\s*var\(--at-lav\)\s*!important/)
+    expect(vipCss).toMatch(/--vipx-red:\s*var\(--at-accent\)\s*!important/)
+    expect(vipCss).toMatch(/--vipx-wa:\s*#25d366/i)
+    expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C|rgba\(\s*214\s*,\s*181\s*,\s*108|rgba\(\s*214\s*,\s*182\s*,\s*111/i)
+  })
+})
+
+
+describe('Cross-site card family and visual audit coverage', () => {
+  const audit = read('scripts/visual-audit-all-pages.mjs')
+  const free = read('src/components/bttsbet/FreePredictions.tsx')
+  const combined = read('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')
+  const plans = read('src/app/vip/VipPlans.tsx')
+  it('audits all six required responsive widths and the current card families', () => {
+    for (const width of [320, 360, 390, 768, 1024, 1440]) expect(audit).toContain(`width: ${width}`)
+    for (const selector of ['.cc3-card', '.prediction-match-card', '.pcv2', '.vip-plans__card']) expect(audit).toContain(selector)
+  })
+  it('classifies aborted ESPN logo image requests as browser cancellations, not HTTP failures', () => {
+    expect(audit).toContain('error.resourceType === "image" && abortedHost === "a.espncdn.com"')
+    expect(audit).toContain('"fetch", "script", "stylesheet", "other", "image"')
+    expect(audit).toContain('genuine DNS, timeout and 4xx/5xx failures retain their own error codes')
+  })
+  it('clears stale screenshots and identifies the exact commit/run in each audit artifact', () => {
+    expect(audit).toContain('fs.rm(DEST, { recursive: true, force: true })')
+    expect(audit.indexOf('await fs.rm(DEST')).toBeLessThan(audit.indexOf('await walk(ROOT)'))
+    expect(audit).toContain('generatedMatchRoutes')
+    expect(audit).toContain('headSha: process.env.GITHUB_SHA || null')
+    expect(audit).toContain('workflowRunId: process.env.GITHUB_RUN_ID || null')
+  })
+  it('removes the legacy champagne accent from the remaining prediction card families', () => {
+    expect(free).not.toMatch(/#D7B875|#E9D3A5|#F2D49A/i)
+    expect(free).toContain('text-[var(--at-pending)]')
+    expect(free).toContain('text-[var(--at-lav-bright)]')
+    expect(combined).not.toMatch(/#D7B875|#F2D49A|rgba\(215,184,117/i)
+    expect(combined).toContain('text-[var(--at-lav-bright)]')
+    expect(combined).not.toContain('bg-[var(--site-card-surface)]')
+    expect(plans).toContain('box-shadow:var(--site-card-shadow)!important')
   })
 })
