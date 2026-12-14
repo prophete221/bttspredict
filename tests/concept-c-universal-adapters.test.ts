@@ -23,7 +23,7 @@ describe('Concept C universal match-card adapters', () => {
     expect(freePredictions).toContain('aiExtendedMarkets')
     expect(freePredictions).toContain('additionalAnalysis')
     expect(freePredictions).toContain("trackAffiliateAction('platform', 'prediction_view'")
-    expect(freePredictions).toContain('if (!editorial)')
+    expect(freePredictions).toContain('if (!editorial && !legacyCard)')
     expect(freePredictions).toContain('prediction-match-card--editorial')
     const combinedPage = source('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')
     expect(combinedPage).toContain('presentation="editorial"')
