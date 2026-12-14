@@ -23,7 +23,7 @@ const FreePredictions = dynamic(() => import('@/components/bttsbet/FreePredictio
 
 export const metadata: Metadata = {
   title: 'Pronostics BTTS + Over 2,5 du jour',
-  description: 'Pronostics BTTS et Over 2,5 du jour : un match n’est listé que si les deux sélections validées sont publiées. Consultation gratuite, historique public vérifié. Aucun résultat futur n’est garanti. 18+.',
+  description: 'Pronostics BTTS et Over 2,5 du jour, publiés après validation des deux marchés. Historique public vérifié, sans garantie de résultat. 18+.',
   alternates: frEnAlternates('/btts-and-over-2-5-predictions-today', 'fr'),
   robots: { index: true, follow: true },
   openGraph: {
