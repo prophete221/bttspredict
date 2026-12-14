@@ -106,7 +106,7 @@ export function promoSeoTitle(
   }
   if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
   if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
-  return `برومو كود ${brand} ${year}: ${code} ومكافأة 300%`
+  return `برومو كود ${brand} ${year}: ${code} وبونص 300%`
 }
 
 /**
@@ -126,12 +126,12 @@ export function promoSeoDescription(
     return `شرح برومو كود 888Starz btts221: أين تدخله عند التسجيل أو الإيداع، وكيف تراجع العرض في حسابك. +18.`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal VISION221 : bonus 300 %, cashback et avantages hebdomadaires. Code international. Vérifiez les règles du compte. 18+.`
-    if (lang === 'en') return `Linebet Senegal promo code VISION221: 300% bonus, cashback and weekly benefits. International code. Check your account terms. 18+.`
-    return `برومو كود Linebet السنغال VISION221: مكافأة 300% واسترداد ومزايا أسبوعية. رمز دولي؛ راجع شروط حسابك. +18.`
+    if (lang === 'fr') return `Code promo Linebet Sénégal VISION221 : bonus 300 %, cashback et avantages hebdomadaires. Utilisable dans tous les pays. Vérifiez les règles du compte. 18+.`
+    if (lang === 'en') return `Linebet Senegal promo code VISION221: 300% bonus, cashback and weekly benefits. Valid in Senegal and every country. Check your account terms. 18+.`
+    return `برومو كود Linebet السنغال VISION221: بونص 300% واسترداد ومزايا أسبوعية. رمز صالح في جميع الدول؛ راجع شروط حسابك. +18.`
   }
   if (lang === 'fr') return `Code promo ${brand} ${code} : bonus 300 %, cashback, bonus hebdomadaires et free spins. Code international. Vérifiez les règles du compte. 18+.`
-  if (lang === 'en') return `${brand} promo code ${code}: 300% bonus, cashback, weekly bonuses and free spins. International code. Check your account terms. 18+.`
+  if (lang === 'en') return `${brand} promo code ${code}: 300% bonus, cashback, weekly bonuses and free spins. Usable in every country. Check your account terms. 18+.`
   return `برومو كود ${brand} ${code}: مكافأة 300% واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. رمز دولي؛ راجع شروط حسابك. +18.`
 }
 
