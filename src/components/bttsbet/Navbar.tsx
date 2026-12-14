@@ -158,8 +158,11 @@ function NavigationContent() {
   }, [pathname])
 
   useEffect(() => {
+    // LOT 3 (C3) : la navbar ne lit que la date de fraîcheur — elle consulte le
+    // micro-flux predictions-meta.json (~50 o généré au build) au lieu de
+    // télécharger tout predictions.json (~709 Ko) sur chaque page.
     let cancelled = false
-    fetch('/predictions.json')
+    fetch('/predictions-meta.json')
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         if (cancelled || !data?.lastUpdated) return
