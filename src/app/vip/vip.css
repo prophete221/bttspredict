@@ -3,6 +3,22 @@
    Noir profond + accents lavande · Mobile-first · Relief subtil
    ═══════════════════════════════════════════════════════════════ */
 
+/* Crypto checkout is rendered in document.body through a portal, outside .vipx.
+   Give the dialog the same local sapphire tokens instead of leaking lavender. */
+.vip-crypto-backdrop {
+  --at-lav: var(--at-accent);
+  --at-lav-bright: var(--at-accent-bright);
+  --at-lav-soft: var(--at-accent-soft);
+  --at-lav-line: var(--at-accent-line);
+  --vipx-gold: var(--at-accent-bright);
+  --vipx-gold-hi: var(--at-accent-bright);
+  --vipx-gold-deep: var(--at-accent-deep);
+  --vipx-gold-soft: var(--at-accent-soft);
+  --vipx-line: var(--at-accent-line);
+  --vipx-line-faint: color-mix(in srgb,var(--at-accent) 12%,transparent);
+  --vipx-shadow-gold: 0 14px 44px rgba(101, 185, 232, 0.22);
+}
+
 .vipx {
   /* VIP follows the site's graphite / sapphire identity. Keep the lavender
      navigation emblem isolated; the VIP page itself uses the shared blue tokens. */
