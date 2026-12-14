@@ -193,3 +193,10 @@
 - QA homepage à ~970 px : pas de défaut structurel; 390 px et 1440 px non inspectés visuellement par le navigateur interactif. Les captures Playwright PR #216 sont en cours.
 - Données odds nulles sur plusieurs rencontres confirmées dans predictions.json; ne pas inventer les cotes.
 - PR #216 (latence) et #217 (maintenance noindex) : tests/lint/typecheck/build réussis; captures visuelles en cours; aucun merge/deploy.
+
+
+## 2026-12-14 — Contrôle de la source d'historique VIP
+
+- `VipWinHistory.tsx` lit `/win-history.json` et sélectionne les victoires de l'historique principal, sans filtre VIP.
+- Le Worker contient une table privée `vip_publications`, mais aucune route publique de lecture n'a été trouvée; ne pas exposer les enregistrements privés.
+- Anomalie ouverte : le panneau nommé « Historique VIP » n'est pas une archive indépendante des publications VIP. Décision produit nécessaire avant changement; aucune donnée modifiée.
