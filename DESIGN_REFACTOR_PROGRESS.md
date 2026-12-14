@@ -2600,3 +2600,10 @@ Une mesure Firecrawl/Playwright avec Performance Navigation API a remplacé l'es
 - Pages AR `/ar/code-promo-1xbet`, `/ar/code-promo-melbet`, `/ar/bonus-888starz` à 390×844 et 1440×900 : HTTP 200, `lang=ar`, `dir=rtl`, direction calculée RTL, aucun overflow.
 - Page VIP à 390×844 et 1440×900 : HTTP 200, aucun overflow.
 - Le test de clic du menu hamburger n'a pas été conclu; ne pas le déclarer validé. Les contrôles de viewport et de layout ne remplacent pas une revue visuelle complète.
+
+
+### Inefficacité CI visuelle identifiée
+- `.github/workflows/visual-preview.yml` appelle `visual-audit-all-pages.mjs` sans définir `VISUAL_AUDIT_ROUTES`; le script retombe donc sur les 178 routes exportées × 6 viewports (1 068 captures), même pour une modification d'un seul composant ou une page technique.
+- Le script supporte déjà une allowlist de routes, mais le workflow ne la calcule pas à partir du diff PR. Les runs visuels PR #216 et #217 sont donc toujours dans l'étape capture, alors que leurs portées réelles sont respectivement la homepage FR/EN et `maintenance.html`.
+- Le précédent audit complet PR #214 avait déjà 1 068 captures sans échec. La revue humaine ciblée et les mesures de layout sont consignées ci-dessus.
+- Amélioration recommandée mais non appliquée : calculer une allowlist à partir des fichiers modifiés et ne pas lancer l'audit visuel pour une PR documentation-only; conserver le full-site audit sur demande ou pour les changements globaux CSS/layout.
