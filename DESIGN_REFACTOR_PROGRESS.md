@@ -2406,3 +2406,11 @@ Les entrées précédentes de ce fichier ne sont pas supprimées : elles sont de
 3. Si publication confirmée, vérifier les pages publiques et mener l'audit visuel qualitatif.
 4. Mesurer le délai du premier pronostic visible sur mobile 390 px et desktop 1440 px.
 5. Relever chaque fichier/méthode candidat à déprécier avec ses références/imports/tests/workflows avant toute suppression.
+
+
+## 2026-12-14 — Avancement du run de production #2731
+
+- Tests de régression, narrative guards, lint et typecheck réussis.
+- Build statique, copie du routage, correction des attributs `lang`, vérification de conservation des archives, génération du manifeste et installation de `lftp` réussis.
+- Préflight FTP sécurisé encore en cours; allowlist, sauvegarde distante et transfert FTP en attente.
+- Conclusion à cet instant : contrôles pré-FTP réussis; **site non déclaré en production**. Publication à valider uniquement après transfert FTP réussi et vérification publique.
