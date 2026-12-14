@@ -537,7 +537,7 @@ export function PredictionCardCompact({
           {missingMarketSlot && <div className="cc3-mmrow">{missingMarketSlot}</div>}
           {hasExtraMarkets && (
             <div className="cc3-xstrip" aria-label={labels.extraMarketsAria}>
-              {extraMarkets!.slice(0, 4).map((row) => (
+              {extraMarkets!.map((row) => (
                 <div className="cc3-xchip" key={row.id}>
                   <span className="cc3-xchip-label">{stripCardEmoji(row.label)}</span>
                   <strong>{row.selection}</strong>
