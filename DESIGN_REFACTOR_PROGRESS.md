@@ -2463,3 +2463,18 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - GLM doit produire les listes `SEO_PROTECTED_URLS.csv` et `SEO_EDITABLE_PROMO_URLS.csv`, un audit technique intégral, les preuves avant/après, les résultats complets des tests et un rapport final.
 - Aucun changement des données métier, pronostics, historiques VIP, paiements, workers, D1, tracking affilié ou production. Aucun merge, aucune PR fusionnée, aucun déploiement.
 - Reprise obligatoire : lire la feuille de route complète et ce fichier avant tout travail. En cas de doute sur une URL ou une modification, ne pas intervenir et signaler le blocage.
+
+
+---
+
+# 14 DÉCEMBRE 2026 — AUDIT GÉNÉRAL AVANT REFONTE (PHASE 1)
+
+- Nouvelle consigne prioritaire : GLM commence par un audit général indépendant sans modifier le code.
+- Mission détaillée : `GLM_AUDIT_FIRST_MISSION_2026-12-14.md`.
+- Feuille de route SEO stricte complétée : `GLM_ROADMAP_SEO_SAFE_2026-12-14.md`.
+- Branche dédiée : `glm/seo-safe-technical-repair-2026-12-14`.
+- Tous les parcours utilisateurs, étapes, actions, destinations, règles métier, données et résultats doivent rester identiques. La refonte demandée concerne le design visuel uniquement.
+- Pendant la phase audit : aucun changement de code, CSS, texte, titre, metadata, configuration, URL, donnée ou parcours. GLM dépose ses rapports, preuves GSC, captures, inventaire des parcours et proposition de refonte dans `reports/glm-audit/`, puis s'arrête et attend validation.
+- L'analyse des pages promotionnelles sans clic doit s'appuyer sur GSC datée, les requêtes, positions, CTR, indexation, intention de recherche, concurrence et preuves. Distinguer faits et hypothèses. Les anciennes métriques ne sont que des pistes à revérifier.
+- Les pages recevant des clics ou ayant de bonnes positions restent protégées. Données manquantes = protection par défaut. Seules les promotions explicitement inscrites sur la liste blanche après vérification pourront faire l'objet de changements éditoriaux ultérieurs.
+- Aucun merge, déploiement ou changement de production.
