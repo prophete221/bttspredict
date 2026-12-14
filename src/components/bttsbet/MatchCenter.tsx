@@ -10,7 +10,9 @@ import { getGeminiPicks } from '@/lib/gemini-predictions'
 import { groupGeminiItemsByDakarDay, prioritizeMatchCenterItems, selectUpcomingGeminiItems } from '@/lib/match-center-window'
 import { resolveMatchPageLogos } from '@/lib/matchPageLogos'
 import { resolveTeamLogoSrc } from '@/lib/teamLogoOverrides'
-import ConceptCMatchCard from './ConceptCMatchCard'\nimport type { BttsTodayMatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'\nimport type { GeminiPrediction } from '@/lib/gemini-predictions'
+import ConceptCMatchCard from './ConceptCMatchCard'
+import type { BttsTodayMatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
+import type { GeminiPrediction } from '@/lib/gemini-predictions'
 // useLayoutEffect isomorphe (évite le warning SSR React)
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
@@ -48,7 +50,20 @@ interface FeedItem {
   formBTTS?: number
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
   predictions?: MarketPick[]
-  aiExtendedMarkets?: BttsTodayExtendedMarkets\n  dataSource?: string\n  matchCountHome?: number\n  matchCountAway?: number\n  ai_key_fact?: string\n  ai_analysis?: string\n  ai_form_summary?: string\n  ai_absences?: string\n  ai_odds_insight?: string\n  ai_key_fact_en?: string\n  ai_analysis_en?: string\n  ai_form_summary_en?: string\n  ai_absences_en?: string\n  ai_odds_insight_en?: string
+  aiExtendedMarkets?: BttsTodayExtendedMarkets
+  dataSource?: string
+  matchCountHome?: number
+  matchCountAway?: number
+  ai_key_fact?: string
+  ai_analysis?: string
+  ai_form_summary?: string
+  ai_absences?: string
+  ai_odds_insight?: string
+  ai_key_fact_en?: string
+  ai_analysis_en?: string
+  ai_form_summary_en?: string
+  ai_absences_en?: string
+  ai_odds_insight_en?: string
   type?: string
   prediction?: string
   ai_source?: string
