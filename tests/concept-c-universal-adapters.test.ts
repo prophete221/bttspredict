@@ -44,6 +44,7 @@ describe('Concept C universal match-card adapters', () => {
     expect(matchCenter).toContain('useState<number>(0)')
     expect(matchCenter).toContain('setNowTs(Date.now())')
     expect(matchCenter).not.toContain('now={nowTs}')
+    expect(matchCenter).not.toContain("grid.classList.add('mc3d')")
   })
 
   it('keeps family-specific analysis inside the shared collapsible panel', () => {
