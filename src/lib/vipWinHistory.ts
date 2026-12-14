@@ -18,30 +18,22 @@ function isValidDateOnly(value: unknown): value is string {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
 }
 
-function isWonMainHistoryEntry(value: unknown): value is MainHistoryWin {
+function isWonMainHistoryEntry(value: unknown, now: Date): value is MainHistoryWin {
   if (!value || typeof value !== 'object') return false
   const row = value as Record<string, unknown>
   const outcome = String(row.status ?? '').trim().toUpperCase()
   const isWon = outcome === 'WON' || outcome === 'GAGNÉ' || outcome === 'GAGNE'
-  return isWon && isValidDateOnly(row.date) &&
+  const today = now.toISOString().slice(0, 10)
+
+  return isWon && isValidDateOnly(row.date) && row.date <= today &&
     typeof row.match === 'string' && row.match.trim().length > 0
 }
 
-/** Select only verified wins from the previous UTC calendar day for the VIP teaser. */
-export function selectYesterdayWonMainHistoryEntries(records: unknown, now = new Date()): MainHistoryWin[] {
-  if (!Array.isArray(records)) return []
-  const yesterday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 1))
-    .toISOString().slice(0, 10)
-  return records
-    .filter((record): record is MainHistoryWin => isWonMainHistoryEntry(record) && record.date === yesterday)
-}
-
-/** Retained for other callers that need the complete verified-wins archive. */
+/** Use only the principal history and retain its completed wins without tier assumptions. */
 export function selectWonMainHistoryEntries(records: unknown, now = new Date()): MainHistoryWin[] {
   if (!Array.isArray(records)) return []
-  const today = now.toISOString().slice(0, 10)
   return records
-    .filter((record): record is MainHistoryWin => isWonMainHistoryEntry(record) && record.date <= today)
+    .filter((record): record is MainHistoryWin => isWonMainHistoryEntry(record, now))
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
