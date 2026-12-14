@@ -2341,3 +2341,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Test de non-régression ajouté pour vérifier l'usage d'`effectiveNow` et interdire le retour de l'appel avec la prop `now` brute.
 - Commits : `04f33beb9ff3cf771f74b4ae75677672c1b87260` (correctif), `8565b8c70ce7cb9b285ca3b8a000df3353b6563f` (test).
 - Les deux runs précédents ont échoué avant lint, TypeScript, build et captures Playwright ; les jobs deploy, routage et VIP étaient `skipped`. Le nouveau HEAD doit maintenant repasser l'intégralité des contrôles. Aucun merge ni déploiement.
+
+
+## 87. Garde complète sur les horodatages JavaScript — 14 décembre 2026
+
+- Analyse des logs du run 49239313352 : le job Vitest échouait dans `getDateParts` / `getDakarDateString` / `getDakarDayDiff`, appelé depuis `dayLabelFor` dans `ConceptCMatchCard`. Les échecs des rendus Compétitions et Match Center étaient des conséquences du crash de carte ; les assertions DOM suivantes échouaient parce que le composant ne rendait plus.
+- Le contrôle précédent acceptait `NaN`/Infinity, puis avait été renforcé avec `Number.isFinite(now)`. Cette condition restait insuffisante : un timestamp peut être un nombre fini positif mais hors de la plage représentable par un objet `Date` JavaScript. `new Date(now)` est alors invalide et `Intl.DateTimeFormat.formatToParts` lève `RangeError: Invalid time value`.
+- Correctif sur la branche dédiée : le timestamp fourni n'est accepté que s'il est numérique, fini, positif **et** que `new Date(now).getTime()` est lui-même fini. Sinon, la carte retombe sur son horloge client initialisée après hydratation.
+- Test de contrat renforcé pour exiger cette validation de la plage réelle des dates. Commits : `45325d3b3a6d3b628af32962f830ff66cd6705c1` (code), `54d01cc2985c8ede234991a8147d8b03ffb82c8a` (test).
+- Le nouveau HEAD de la PR #214 est `54d01cc2985c8ede234991a8147d8b03ffb82c8a`. Les workflows doivent être contrôlés sur ce SHA exact ; les résultats des anciens SHA ne valident pas cette correction.
+- Aucun changement des données de pronostics, sources, archives, historique VIP, paiements, textes ou métadonnées SEO. Aucun merge ni déploiement.
