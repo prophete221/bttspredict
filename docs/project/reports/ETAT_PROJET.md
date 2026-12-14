@@ -141,3 +141,16 @@ Le test existant `npm test -- tests/seo-preservation.test.ts` réussit (8 tests)
 - Audit automatisé : 178 routes × 6 viewports, 1 068 captures et zéro échec de capture. La revue qualitative pleine résolution et le contrôle post-FTP restent à faire.
 - Priorités : vérifier la fin du run et le FTP, vérifier le site public, auditer visuellement chaque page, mesurer le délai du premier pronostic, puis identifier les méthodes réellement obsolètes par recherche de références.
 - Référence documentaire : `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`.
+
+
+## État consolidé — 14 décembre 2026, après contrôles publics
+
+- Production PR #214 confirmée au commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`, run #2731 / `49279389588` en succès : FTP allowlist 1 675 chemins, .htaccess STOR, allowlist AR 16/16, canonical 4/4, sitemap 79 URL, 15/15 promos et zéro erreur.
+- Contrôle homepage : 29 cartes, 0 au DCL et première carte à 11 721–11 794 ms mobile 390×844 et 11 851 ms desktop 1440×900; flux JSON 53–99 ms. Cause : état initial MatchCenter vide et rendu après hydratation. Correctif SSR en PR #216, tests/guards/lint/TypeScript/build verts; audit Playwright de capture encore en cours.
+- Anomalie SEO `/maintenance.html` : noarchive seul, sans noindex. Correctif `noindex,nofollow,noarchive` et test en PR #217, tests/guards/lint/TypeScript/build verts; audit Playwright de capture en cours.
+- Responsive QA : accueil 390 en une colonne, 1440 en deux colonnes; promos AR RTL et VIP sans overflow aux deux largeurs. QA qualitative homepage à ~970 px sans défaut structurel.
+- SEO protégé : 5 pages contrôlées, aucune modification. Promotions : 18 routes contrôlées, codes et liens affiliés corrects; contenu éditorial du 10 décembre déjà publié. Export GSC du dépôt 10 nov.–7 déc. antérieur à ce contenu.
+- VIP : plans avant l'historique et ancre correcte; le panneau « Historique VIP » lit actuellement l'historique public `win-history.json`, sans source VIP indépendante. Ne pas exposer la table privée Worker; décision produit à obtenir.
+- Scripts : README corrige les instructions périmées « 90 archives »; aucun script ni archive supprimé.
+- Documentation mise à jour sur branche dédiée PR #215, prête pour revue, non fusionnée.
+- Aucun PR #216, #217 ou #215 fusionné/déployé; autorisation explicite requise avant fusion/publication.
