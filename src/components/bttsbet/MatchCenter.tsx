@@ -292,12 +292,8 @@ function MatchCard({ m, lang, results, nowTs }: {
   results: Map<string, HistoryRecord>
   nowTs: number
 }) {
-  const t = translationsFor(lang)
   const record = results.get(`${m.match}|${m.date}`)
   const isFinished = hasFinalResult(record)
-  const statusLabel = isFinished
-    ? record?.status === 'WON' ? t.home2.mcWon : record?.status === 'LOST' ? t.home2.mcLost : t.home2.mcVerifying
-    : undefined
   const matchStatus = getDakarMatchStatus(m.date, m.time, new Date(nowTs))
   const cardStatus: 'scheduled' | 'live' | 'finished' = isFinished
     ? 'finished'
@@ -349,7 +345,41 @@ function MatchCard({ m, lang, results, nowTs }: {
       status={cardStatus}
       lang={lang}
       now={nowTs}
-      statusLabel={statusLabel}
+      labelsOverride={lang === 'fr' ? {
+        analyse: 'Analyse et données',
+        matchSheet: 'Fiche du match',
+        soon: 'À venir',
+        live: 'En direct',
+        done: 'Terminé',
+        yes: 'Oui',
+        no: 'Non',
+        extraMarketsAria: 'Marchés complémentaires du match',
+      } : lang === 'en' ? {
+        analyse: 'Analysis & data',
+        matchSheet: 'Match details',
+        soon: 'Upcoming',
+        live: 'Live',
+        done: 'Finished',
+        yes: 'Yes',
+        no: 'No',
+        extraMarketsAria: 'Additional match markets',
+      } : undefined}
+      marketNamesOverride={lang === 'fr' ? {
+        BTTS: 'BTTS — Les deux équipes marquent',
+        'O2.5': 'Over 2.5 buts',
+      } : lang === 'en' ? {
+        BTTS: 'BTTS — Both teams to score',
+        'O2.5': 'Over 2.5 goals',
+      } : undefined}
+      marketAriaNamesOverride={lang === 'fr' ? {
+        BTTS: 'BTTS — Les deux équipes marquent',
+        'O2.5': 'Over 2.5 buts',
+      } : lang === 'en' ? {
+        BTTS: 'BTTS — Both teams to score',
+        'O2.5': 'Over 2.5 goals',
+      } : undefined}
+      includeExtraMarketIcons={lang === 'ar'}
+      oddsHeadingOverride={lang === 'en' ? 'Odds' : lang === 'fr' ? 'Cotes' : undefined}
       dataAttributes={{ 'data-match': m.match, 'data-match-date': m.date, 'data-match-league': m.league }}
     />
   )
