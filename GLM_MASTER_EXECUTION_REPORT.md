@@ -218,3 +218,6 @@ Je confirme :
 ---
 
 *Rapport généré le 2026-08-10 par exécution de la Tâche 002 sur la branche `chore/master-prompt-execution`. Aucun push, aucun déploiement.*
+
+
+> **NOTE DE STATUT — DOCUMENT HISTORIQUE (10 août 2026).** Ce rapport décrit une mission ancienne, ses branches et ses validations de l'époque. Il ne constitue pas un état actuel du dépôt et ses listes « à vérifier », son verdict « READY/BLOCKED » et ses instructions de branche ne doivent pas être reprises comme consignes actives. Pour l'état courant, consulter `README.md`, `DESIGN_REFACTOR_PROGRESS.md` et `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`.

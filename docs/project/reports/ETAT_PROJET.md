@@ -130,3 +130,27 @@ Le test existant `npm test -- tests/seo-preservation.test.ts` réussit (8 tests)
 - **Validation :** 50 fichiers Vitest, 25 tests Python, lint, TypeScript et build statique réussis dans Actions. `predictions.json` public répond HTTP 200. Les preuves détaillées sont consignées dans `RAPPORT_CORRECTION_PREFLIGHT_FTP_GEMINI_2026-11-05.md`.
 - **Limite locale :** l’installation `npm ci` locale a échoué sur saturation des inodes; les contrôles complets ont été exécutés avec succès dans le runner distant. Aucun autre worktree n’a été nettoyé ou modifié.
 - **Décision :** aucune action supplémentaire n’est en attente pour le correctif autorisé; aucune autre modification applicative n’est incluse dans cette mise à jour d’état.
+
+
+## Mise à jour du 14 décembre 2026 — état courant après fusion PR #214
+
+- Référence main : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`, fusion PR #214.
+- Workflow de publication : [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
+- Dernier état observé : tests, narrative guards, lint, typecheck, build statique, copie routage, correction lang, manifeste et installation lftp réussis; préflight FTP sécurisé en cours. Allowlist, sauvegarde distante, FTP et production non confirmés à cet instant.
+- Déploiement code-only + site-wide-cards; aucune actualisation des pronostics, résultats, historique, transferts ou VIP dans ce run.
+- Audit automatisé : 178 routes × 6 viewports, 1 068 captures et zéro échec de capture. La revue qualitative pleine résolution et le contrôle post-FTP restent à faire.
+- Priorités : vérifier la fin du run et le FTP, vérifier le site public, auditer visuellement chaque page, mesurer le délai du premier pronostic, puis identifier les méthodes réellement obsolètes par recherche de références.
+- Référence documentaire : `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`.
+
+
+## État consolidé — 14 décembre 2026, après contrôles publics
+
+- Production PR #214 confirmée au commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`, run #2731 / `49279389588` en succès : FTP allowlist 1 675 chemins, .htaccess STOR, allowlist AR 16/16, canonical 4/4, sitemap 79 URL, 15/15 promos et zéro erreur.
+- Contrôle homepage : 29 cartes, 0 au DCL et première carte à 11 721–11 794 ms mobile 390×844 et 11 851 ms desktop 1440×900; flux JSON 53–99 ms. Cause : état initial MatchCenter vide et rendu après hydratation. Correctif SSR en PR #216, tests/guards/lint/TypeScript/build verts; audit Playwright de capture encore en cours.
+- Anomalie SEO `/maintenance.html` : noarchive seul, sans noindex. Correctif `noindex,nofollow,noarchive` et test en PR #217, tests/guards/lint/TypeScript/build verts; audit Playwright de capture en cours.
+- Responsive QA : accueil 390 en une colonne, 1440 en deux colonnes; promos AR RTL et VIP sans overflow aux deux largeurs. QA qualitative homepage à ~970 px sans défaut structurel.
+- SEO protégé : 5 pages contrôlées, aucune modification. Promotions : 18 routes contrôlées, codes et liens affiliés corrects; contenu éditorial du 10 décembre déjà publié. Export GSC du dépôt 10 nov.–7 déc. antérieur à ce contenu.
+- VIP : plans avant l'historique et ancre correcte; le panneau « Historique VIP » lit actuellement l'historique public `win-history.json`, sans source VIP indépendante. Ne pas exposer la table privée Worker; décision produit à obtenir.
+- Scripts : README corrige les instructions périmées « 90 archives »; aucun script ni archive supprimé.
+- Documentation mise à jour sur branche dédiée PR #215, prête pour revue, non fusionnée.
+- Aucun PR #216, #217 ou #215 fusionné/déployé; autorisation explicite requise avant fusion/publication.

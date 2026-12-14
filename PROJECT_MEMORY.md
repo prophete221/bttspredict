@@ -724,3 +724,15 @@ Une étape est terminée uniquement avec une preuve (fichier, test, capture, ré
 
 ### Porte de validation SEO
 Toute suppression ou réécriture d'un terme ou passage susceptible de ranker exige : (a) preuve GSC et contexte de page, (b) justification utilisateur/confiance, (c) reformulation préservant l'intention de recherche, (d) comparaison avant/après. À défaut, conserver le texte. Les mots-clés ne doivent jamais être retirés au nom d'un nettoyage esthétique.
+
+
+## Mise à jour faisant autorité — 14 décembre 2026
+
+La PR #214 est fusionnée sur `main` au commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. Le run de production #2731 / 49279389588 était encore au build statique lors du dernier contrôle documentaire; tests, narrative guards, lint et typecheck avaient réussi, mais FTP et publication n'étaient pas confirmés. Mode code-only + site-wide-cards; aucune actualisation des données ou VIP. Lire `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md` et le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md` avant toute action. Les anciennes dates/états de ce fichier sont historiques.
+
+
+## Mise à jour de continuité — 14 décembre 2026
+
+Production PR #214 confirmée : commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`, run #2731 réussi, 1 675 chemins FTP, canonical 4/4, sitemap 79 URL, allowlist AR 16/16. Retard homepage mesuré à 11,7–11,9 s; PR #216 propose le rendu SSR depuis le JSON de build, tests/build verts, visuel en cours. `maintenance.html` sans noindex corrigé dans PR #217, tests/build verts, visuel en cours. PR #215 synchronise la documentation et reste non fusionnée.
+
+Promotions : 18 routes contrôlées, codes/affiliations conservés, refonte du 10 décembre déjà live; export GSC disponible dans le dépôt couvre 10 nov.–7 déc. L'historique VIP utilise actuellement le registre public, pas un flux VIP indépendant; ne pas exposer les tables privées du Worker sans validation. Aucun merge/deploy des PR #215–#217 sans permission explicite.

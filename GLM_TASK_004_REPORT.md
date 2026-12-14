@@ -1,3 +1,5 @@
+> **STATUT : RAPPORT HISTORIQUE.** Ce document décrit une tâche antérieure à la refonte et à la PR #214. Ses branches, instructions d'exécution, verdicts et états de déploiement ne sont pas la référence courante. Vérifier `docs/INDEX_DOCUMENTATION.md`, le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md` et `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md` avant toute action.
+
 # Tâche 004 — Statistiques sourcées
 
 ## Valeurs retirées, remplacées ou conservées

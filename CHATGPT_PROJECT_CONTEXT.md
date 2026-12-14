@@ -545,3 +545,24 @@ Ne jamais supprimer aveuglément les expressions « fiable(s) », « surebet »,
 20. Documenter chaque preuve et résultat avant de passer à la phase suivante.
 
 Aucune étape ne peut être déclarée terminée sans preuve. En cas d'incertitude SEO, conserver l'élément et collecter les données plutôt que supprimer.
+
+
+## 21. Checkpoint courant — 14 décembre 2026 — PR #214 et documentation
+
+- Main contient la PR #214 fusionnée : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Run de production : [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588). Au dernier contrôle, les tests, narrative guards, lint et typecheck sont réussis; build statique en cours. FTP et publication non confirmés.
+- Le run est code-only + site-wide-cards; les mises à jour de pronostics, résultats, historique, transferts et VIP sont ignorées.
+- Avant reprise : lire le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md`, le rapport `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md` et `README.md`.
+- La capture automatisée 178 × 6 = 1 068 sans échec n'est pas une revue visuelle humaine exhaustive. La vérification post-FTP, l'inspection qualitative et la mesure du premier pronostic restent obligatoires.
+- Les anciens états « PR ouverte », « aucun merge » ou « pas de publication » dans les entrées datées précédentes sont historiques et doivent être interprétés selon leur date, jamais comme l'état courant.
+
+
+## Checkpoint de continuité — 14 décembre 2026, après publication PR #214
+
+- Production main : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`, run #2731 / `49279389588` réussi. FTP 1 675 chemins, allowlist AR 16/16, canonical 4/4, sitemap 79 URL, 15/15 promos.
+- Défaut first paint mesuré : mobile 390×844 = 11 721–11 794 ms; desktop 1440×900 = 11 851 ms; zéro carte au DCL; feeds JSON répondent en moins de 100 ms. PR #216 en revue, tests et build verts, capture Playwright encore en cours.
+- Anomalie `maintenance.html` noindex corrigée dans PR #217, tests/build verts, capture Playwright encore en cours.
+- PR #215 met à jour README, feuille de route et rapports; branche documentaire prête pour revue, non fusionnée.
+- Promos 18 routes vérifiées, codes inchangés; contenu 10 décembre déjà live. Export GSC du dépôt couvre 10 nov.–7 déc., donc avant cette révision.
+- Source de l'historique VIP : le composant lit le registre public `win-history.json`; aucune route publique dédiée aux publications VIP privées n'a été trouvée. Ne pas exposer `vip_publications` sans décision et filtrage explicites.
+- Aucun merge/deploy des PR #215, #216 ou #217 sans autorisation explicite. Pages SEO protégées, archives et données restent intactes.

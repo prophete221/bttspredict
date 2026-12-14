@@ -24,13 +24,26 @@ L’appellation « AI Combo Builder » désigne un outil interactif de combinés
 
 ## État du site et du travail de design
 
-Le sitemap public consulté le **4 novembre 2026** contenait **61 URL** : 19 familles disponibles en français, anglais et arabe (57 URL), plus 4 familles uniquement en français. Le générateur source `src/app/sitemap.ts` suit cette même structure. Le français utilise les chemins sans préfixe, l’anglais `/en` et l’arabe `/ar`; le nombre observé en production est un instantané daté, à vérifier après toute publication.
+**État documentaire vérifié le 14 décembre 2026.** La branche `main` contient la fusion de la PR #214, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. La PR #214 est fermée et fusionnée. Le workflow de production associé est le run [#2731 / 49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
 
-Au 5 novembre 2026 à 15:49 UTC, la dernière publication publique confirmée est le run **#1047** (`42013125937`), commit `6d2e8a34…`. Les runs **#1048** (`42033003173`), **#1049** (`42037614558`), **#1050** (`42042448424`) et **#1051** (`42049267651`) n’ont pas déployé leur révision. #1049 a appliqué 0/37 décisions après 24 erreurs 503, utilisé le fallback local, puis atteint la préparation FTP avant annulation sans transfert confirmé. #1050 a appliqué 0/37 après 39 erreurs 503, utilisé le fallback local sur 37 matchs et a été annulé pendant la mise à jour du contexte d’équipes, avant validation finale, build, commit des données ou FTP. #1051 a appliqué 6/37 décisions Gemini et utilisé le fallback local sur 31 matchs; il a été annulé pendant la mise à jour du contexte d’équipes, avant validation finale, build, commit des données et FTP. Les corrections approuvées C/D/E/F et le garde-fou Gemini-only sont maintenant commités localement sur `main`, mais n’ont pas encore été poussés ni déployés. Elles remplacent l’ancien fallback par des abstentions sans pick local, affichent les métriques publiques globales et actualisent la règle des coupes UEFA en EN/AR; le timestamp de statistiques E était déjà dynamique. Un commit, un build réussi ou des artefacts locaux ne prouvent pas une publication : vérifier une conclusion FTP réussie et les pages publiques avant d’annoncer une version plus récente. Des essais visuels locaux ne constituent pas une refonte approuvée ou publiée. Les douze anciennes maquettes alternatives ont été rejetées. Le travail visuel sur le Match Center et le tableau quotidien est en pause pendant que Meta formule une direction unique pour l’ensemble du site.
+Au contrôle le plus récent, le build statique, la copie des fichiers de routage, la correction des attributs `lang`, le manifeste et l'installation de `lftp` avaient réussi. Le préflight FTP sécurisé était **en cours**; la préparation de l'allowlist, la sauvegarde distante et le transfert FTP n'avaient pas encore commencé. Les tests de régression, le garde-fou d'enrichissement narratif, ESLint et TypeScript étaient verts. Les étapes de rafraîchissement des pronostics, de résultats, d'historique, de transferts et de VIP étaient ignorées conformément au mode code-only. **Aucun transfert FTP ni contrôle public post-déploiement n'était encore confirmé.** Ne pas annoncer cette révision comme publiée tant que le workflow n'a pas terminé avec succès, que l'étape FTP est verte et que les routes publiques ont été vérifiées.
 
-**Aucune direction artistique globale n’est actuellement sélectionnée ou publiée.** Le propriétaire veut d’abord lire la proposition de Meta, puis faire réaliser un aperçu local par l’équipe BTTSPredict. Il décidera ensuite s’il approuve l’aperçu ou demande des modifications. Rien ne sera publié ni déployé avant son approbation explicite des captures finales en FR/EN/AR, sur mobile et desktop.
+La fusion #214 migre les familles de cartes de pronostics et le Match Center vers le shell Concept C. Le dashboard BTTS reste hors de ce périmètre. Les données, archives, paiements, destinations partenaires et textes/métadonnées SEO protégés ne font pas partie de la modification. Le seul changement autorisé sur une page protégée est un choix de rendu visuel de carte, sans changement de titre, H1, contenu SEO, description, canonical ou hreflang. Toute modification SEO ultérieure exige une autorisation distincte.
+
+L'audit automatisé antérieur de la branche a couvert 178 routes sur six viewports (1 068 captures, 0 échec de capture). Ce chiffre prouve la réussite de la capture, **pas** une revue humaine pleine résolution de chaque écran. La revue qualitative et le contrôle de production après le run #2731 restent à consigner séparément. Le délai entre le chargement de la page et l'apparition du premier pronostic doit également être mesuré en conditions runtime; les captures statiques ne suffisent pas.
+
+Pour les informations courantes, suivre en priorité :
+- [Feuille de route et journal de reprise](DESIGN_REFACTOR_PROGRESS.md)
+- [Rapport d'état et méthodes](docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md)
+- [Index documentaire et hiérarchie des sources](docs/INDEX_DOCUMENTATION.md)
+- [État projet](docs/project/reports/ETAT_PROJET.md) et [journal](docs/project/reports/JOURNAL_PROJET.md)
+
+Les anciens paragraphes de rapports datés restent des preuves historiques. Ils ne décrivent pas l'état courant lorsqu'ils contredisent le dernier checkpoint daté ci-dessus.
 
 ## Technologie et développement
+
+**Commandes à utiliser comme référence :** les scripts ci-dessous proviennent du `package.json` de la branche vérifiée. `npm start` sert l'export statique `out/` via `serve`; ce n'est pas un serveur Next.js de production avec rendu dynamique. Le site est publié par le workflow GitHub Actions et FTP LWS, pas par `npm start`.
+
 
 - Next.js 16.1.3 avec App Router et export statique (`output: "export"`), React 19, TypeScript 5 et Tailwind CSS 4.
 - `next-intl` pour les locales; l’arabe doit être mis en page en vrai RTL, et non simplement traduit sur une grille LTR.
@@ -66,9 +79,9 @@ Repère historique de l’ancienne méthode, et non promesse de durée ou de per
 
 Le site est exporté en pages statiques. Les interfaces lisent des fichiers JSON publics au lieu de recalculer les pronostics à chaque visite : `public/predictions.json` pour les matchs et sélections libres, `public/win-history.json` pour les résultats et statistiques, et `public/predictions-archive/` pour les instantanés de pronostics. La route `/predictions.json` et les scripts de nettoyage limitent l’export aux données autorisées; les champs VIP et les combos VIP ne doivent pas être exposés dans les JSON publics, archives, HTML ou JavaScript.
 
-Le workflow complet `.github/workflows/deploy.yml` commence par limiter les archives aux 90 fichiers récents, puis `scripts/quick-update-predictions.mjs` interroge les calendriers et statistiques ESPN pour aujourd’hui et une fenêtre de dates à venir. Les plafonds configurés sont jusqu’à 24 matchs gratuits du jour et 8 par jour futur, avec au plus cinq jours futurs; le nombre réel dépend des calendriers, des statistiques disponibles, des règles de qualité et de la disponibilité de la source. La validation vérifie notamment la date Dakar, l’horodatage, le schéma et les bornes. Une journée sans données admissibles peut rester vide plutôt que d’inventer des rencontres.
+Le workflow complet `.github/workflows/deploy.yml` vérifie d’abord que l’inventaire des archives suivies correspond aux fichiers présents, puis `scripts/quick-update-predictions.mjs` interroge les calendriers et statistiques ESPN pour aujourd’hui et une fenêtre de dates à venir. **Aucun pruning automatique des archives n’est exécuté** : le workflow refuse une suppression et conserve les instantanés historiques. `scripts/prune-archives.mjs` est une ancienne commande de compatibilité devenue non destructive; elle ne limite plus le dossier à 90 fichiers et n’est pas appelée par le workflow courant. Les plafonds configurés sont jusqu’à 24 matchs gratuits du jour et 8 par jour futur, avec au plus cinq jours futurs; le nombre réel dépend des calendriers, des statistiques disponibles, des règles de qualité et de la disponibilité de la source. La validation vérifie notamment la date Dakar, l’horodatage, le schéma et les bornes. Une journée sans données admissibles peut rester vide plutôt que d’inventer des rencontres.
 
-Après l’enrichissement Gemini, `scripts/finalize-predictions.mjs` archive et protège les sélections déjà publiées selon les règles d’immutabilité du projet. `scripts/verify-results.mjs` cherche les scores finaux ESPN, avec TheSportsDB en secours, et conserve un état en attente si le score ou le match n’est pas rapproché; le rapprochement des noms est heuristique et des vérifications peuvent manquer en cas d’indisponibilité ou de timeout. `scripts/update-win-history.mjs` agrège l’historique, déduplique les entrées et applique une période de grâce de 48 heures. Les cas non vérifiables restent dans les archives mais ne sont pas comptés comme gagnés ou perdus dans les totaux publics. L’élagage et la vérification sont bornés aux 90 archives conservées.
+Après l’enrichissement Gemini, `scripts/finalize-predictions.mjs` archive et protège les sélections déjà publiées selon les règles d’immutabilité du projet. `scripts/verify-results.mjs` cherche les scores finaux ESPN, avec TheSportsDB en secours, et conserve un état en attente si le score ou le match n’est pas rapproché; le rapprochement des noms est heuristique et des vérifications peuvent manquer en cas d’indisponibilité ou de timeout. `scripts/update-win-history.mjs` agrège l’historique, déduplique les entrées et applique une période de grâce de 48 heures. Les cas non vérifiables restent dans les archives mais ne sont pas comptés comme gagnés ou perdus dans les totaux publics. L’inventaire et la vérification portent sur l’ensemble des archives présentes; ne pas réintroduire de rétention glissante à 90 fichiers.
 
 La collecte de transferts et la mise à jour du contexte d’équipes sont des étapes auxiliaires « best effort »; elles ne garantissent ni fraîcheur ni exhaustivité. Avant publication, le workflow relance les tests, le lint et le typecheck, valide les données, construit l’export statique, corrige les attributs `lang` des pages EN/AR et commet les données générées.
 
@@ -211,6 +224,41 @@ TA RÉPONSE ATTENDUE
 Lis d’abord tout le README. Puis rends uniquement une explication écrite, claire et structurée, de ta direction globale : concept, personnalité, palette que tu proposes avec contrastes, textures/matières, typographies, grille et mise en page, composants, navigation, motion design, accessibilité et déclinaison par chacune des familles de pages listées. Fais ressortir ce qui doit être commun et ce qui doit changer selon l’objectif d’une page. N’ajoute ni maquette, ni image, ni code, ni fichier. L’équipe BTTSPredict transformera ensuite ta description en aperçus locaux; le propriétaire les approuvera ou demandera des corrections avant toute publication.
 ```
 
+
+
+### Scripts historiques et commandes à ne pas reprendre aveuglément
+
+- `scripts/prune-archives.mjs` : nom historique trompeur; le script est non destructif, ne supprime aucune archive et n’est pas appelé par le workflow de production. Le test `tests/prune-archives.test.ts` vérifie explicitement la conservation de 125 fichiers et l’absence de commande de pruning dans le workflow.
+- `scripts/prune-arabic-nonpromo.mjs` : actif dans le `postbuild`; ne pas le supprimer.
+- `scripts/prepare-ar-match-popup-cleanup.mjs` et `scripts/prepare-stale-match-deletions.mjs` : outils actifs de préparation de plans de nettoyage ciblés; ils ne justifient jamais une suppression FTP manuelle ou générale.
+- `scripts/visual-audit-all-pages.mjs` : audit visuel Playwright courant, appelé par `.github/workflows/visual-preview.yml`.
+- `scripts/analyze_with_gemini.py` : alias CLI qui délègue à `scripts/enrich_predictions.py`; ce n’est pas un moteur distinct.
+- `scripts/capture-lot2.py` et `scripts/verify-lot2-visual.py` : scripts historiques du lot 2 / PR #165; chemins de dépôt et ports locaux codés en dur (`/home/z/my-project/bttspredict`, `localhost:4174`). Ne pas les utiliser comme procédure de QA courante. Utiliser le workflow de prévisualisation actuel et son script `visual-audit-all-pages.mjs`.
+- `scripts/__pycache__/*.pyc` : artefacts de bytecode générés; ne pas les exécuter ni les traiter comme source. Le code de référence est le fichier `.py` correspondant.
+
 ## Documentation
 
-Ce README est le brief à partager à Meta : le prompt et le contexte complet restent dans ce fichier, sans document externe à joindre. L’inventaire des routes correspond au sitemap public consulté le 4 novembre 2026.
+Le brief artistique Meta ci-dessus est conservé comme document de référence historique; il ne remplace pas les décisions de design les plus récentes ni la feuille de route. Pour éviter de reprendre une ancienne procédure, consulter l'index documentaire et le rapport d'état daté avant toute intervention. L'inventaire des routes correspond au sitemap public consulté le 4 novembre 2026 et doit être considéré comme un instantané daté, pas comme un décompte de production actuel.
+
+
+## Dernier checkpoint opérationnel — 14 décembre 2026
+
+Le run de publication #2731 (`49279389588`) a réussi les tests, narrative guards, lint, typecheck, build statique, routage, correction des attributs `lang`, conservation des archives, manifeste, allowlist et sauvegarde HTML distante. **Le transfert FTP ciblé reste en cours au dernier contrôle; la mise en production n'est donc pas confirmée.** La publication .htaccess et les vérifications publiques restent en attente. Le pruning est exclu du mode `[code-only]`; les suppressions AR sont désactivées. Suivre le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md` avant toute reprise.
+
+
+## Production — confirmation du 14 décembre 2026
+
+La PR #214 est publiée en production au commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. Le run #2731 / `49279389588` est terminé avec succès : FTP allowlist (1 675 chemins, exit 0), `.htaccess` STOR direct, vérification live, allowlist AR 16/16, canonical 4/4, sitemap HTTP 200 (79 URL, 15/15 promos, zéro erreur). Les suppressions AR et le pruning distant ont été ignorés par le workflow. Les détails et les anomalies ouvertes figurent dans le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md`.
+
+Un défaut d'apparition tardive des cartes Match Center a été confirmé en production; sa cause est identifiée et le correctif est soumis en PR #216, sans fusion ni déploiement. Une anomalie technique SEO sur `/maintenance.html` reste à corriger : directive robots `noarchive` seule, sans `noindex`.
+
+
+## Dernier état opérationnel — 14 décembre 2026
+
+- Production PR #214 confirmée; run #2731 réussi. 1 675 fichiers ciblés transférés, .htaccess publié, allowlist AR 16/16, canonical 4/4, sitemap 79 URL et 15/15 pages promo vérifiées.
+- Correctif de latence du Match Center en PR #216 : première carte mesurée à 11,7–11,9 s en production; HTML initial sans carte alors que les JSON répondent en moins de 100 ms. Rendu SSR depuis le flux de build proposé; CI tests/build verts, captures visuelles en cours.
+- Correctif noindex `maintenance.html` en PR #217; tests/build verts, captures visuelles en cours.
+- Revue visuelle homepage : 390×844 une colonne, 1440×900 deux colonnes, pas d'overflow; pages AR RTL et VIP sans overflow.
+- Promotions : 18 routes vérifiées, codes et liens affiliés conservés; contenu éditorial daté du 10 décembre déjà en production. Le fichier GSC suivi dans le dépôt couvre 10 nov.–7 déc. et précède cette mise à jour.
+- Source « Historique VIP » à clarifier : composant actuel fondé sur l'historique public; aucune source publique VIP indépendante trouvée.
+- Feuille de route et rapports consolidés dans PR #215, non fusionnée. Aucune fusion ni publication supplémentaire sans autorisation explicite.

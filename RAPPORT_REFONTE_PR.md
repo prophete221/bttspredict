@@ -278,3 +278,25 @@ Autorisation explicite reçue : « Si tu as fini toutes les corrections et que l
 
 ---
 *Refonte fusionnée et déployée avec l'autorisation du propriétaire. Vérifications continues possibles via `scripts/verify-lot2-visual.py` (BASE modifiable).*
+
+
+## 12. Addendum — PR #214 fusionnée et déploiement code-only en cours (14 décembre 2026)
+
+- La PR #214 est fusionnée. Commit de fusion : `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Le run de production associé est [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
+- Au dernier contrôle, tests, garde-fous narratifs, lint et TypeScript étaient réussis; le build statique était encore en cours. Aucun transfert FTP ni contrôle de production n'était confirmé.
+- Le mode code-only a ignoré les rafraîchissements de données, l'historique, les résultats, les transferts et la génération VIP. Ne pas attribuer à cette publication une actualisation des données.
+- L'audit automatisé de branche a capturé 178 routes × 6 viewports (1 068 captures, 0 échec de capture); la revue humaine détaillée en production reste à effectuer.
+- Référence opérationnelle et liste des méthodes à ne pas réutiliser aveuglément : `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`.
+- Les anciens paragraphes de ce rapport relatifs à PR #165 et à des déploiements de décembre antérieurs restent des preuves historiques, non l'état courant de PR #214.
+
+
+## 13. Addendum — contrôles post-publication PR #214 et correctifs en attente
+
+La PR #214 est publiée; run #2731 réussi. Contrôles publics : allowlist AR 16/16, canonical 4/4, sitemap 79 URL, 15/15 promos. La revue homepage à 970 px et les mesures exactes 390/1440 sont consignées dans le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md`.
+
+Deux défauts non liés à la PR #214 ont été isolés :
+- Retard des cartes Match Center : 11,7–11,9 s après navigation malgré des feeds en 53–99 ms. PR #216 injecte les picks de build au rendu initial et sépare l'historique. CI tests/build verts; captures visuelles en cours.
+- `maintenance.html` sans noindex : PR #217 ajoute `noindex,nofollow,noarchive`. CI tests/build verts; captures visuelles en cours.
+
+Aucune de ces PR n'est fusionnée ou déployée. La source de l'historique VIP reste un point produit ouvert : le panneau actuel dérive du registre public, sans flux VIP public indépendant.

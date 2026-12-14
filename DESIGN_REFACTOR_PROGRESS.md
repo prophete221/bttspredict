@@ -2382,3 +2382,228 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajout CI uniquement : produire un second artefact compact contenant le manifeste, les planches de contact et les 30 captures pleine résolution des cinq pages protégées (/ , /en, /en/btts-and-over-2-5-predictions-today, /en/over-2-5/predictions/today, /en/ai-correct-score-predictions) sur les six viewports. Ce paquet permet la revue sans récupérer les 563 Mo de captures complètes.
 - Les pages source page.tsx des cinq routes protégées ont été comparées entre main et la branche : empreintes SHA identiques pour les dix fichiers FR/EN concernés. Aucun titre, H1, texte, metadata ou signal SEO de ces pages n'a été changé dans ces fichiers.
 - Le pipeline CI doit être relancé sur le nouveau HEAD, puis le nouvel artefact compact doit être téléchargé et inspecté avant de décider de la fusion et du déploiement. Aucun merge, aucune mise en production à ce stade.
+
+
+## 2026-12-14 — Checkpoint documentaire faisant autorité
+
+- La PR #214 est **fusionnée** dans `main` par le commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. Les anciens passages de ce document indiquant « PR ouverte », « aucun merge » ou « aucun déploiement » décrivent leur date historique et ne décrivent plus l'état Git courant.
+- Le run de production lié est [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588). Au dernier contrôle du 14 décembre, tests, garde-fous narratifs, lint et typecheck étaient verts; le build statique était encore en cours. Le transfert FTP et la vérification publique n'étaient pas confirmés. Ne pas transformer ce statut en « déployé » avant les preuves.
+- Mode utilisé : code-only + site-wide-cards. Les rafraîchissements ESPN/Gemini, résultats, historique, transferts et VIP ont été ignorés. L'upload FTP est conçu autour d'un manifeste et d'une allowlist, sans suppression générale; le nettoyage/pruning est exclu de ce mode.
+- Le rapport de référence courant est `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`; l'index de hiérarchie documentaire est `docs/INDEX_DOCUMENTATION.md`.
+- Le README a été actualisé pour supprimer le statut de novembre qui disait encore que les corrections n'étaient pas poussées et que la direction globale n'était pas publiée. Les anciens détails datés restent archivés comme historique.
+- Le contrôle automatisé de 178 routes × 6 viewports (1 068 captures, 0 échec de capture) est une preuve d'exécution de capture, pas une validation humaine pleine résolution de toutes les pages. La revue visuelle en production reste à faire après confirmation FTP.
+- La mesure runtime du délai avant apparition du premier pronostic reste requise; les captures statiques ne mesurent pas cette latence.
+- Cette mise à jour documentaire n'autorise aucune modification des pages SEO protégées, des données, des historiques, des paiements ou du code de production.
+
+### Règle de lecture des checkpoints
+
+Les entrées précédentes de ce fichier ne sont pas supprimées : elles sont des journaux historiques. Pour connaître l'état courant, lire le dernier checkpoint daté, puis le rapport d'état correspondant. Ne jamais reprendre une ancienne instruction « aucun merge/déploiement » sans vérifier le SHA et le workflow actuels.
+
+### Prochaine reprise obligatoire
+
+1. Lire ce checkpoint et le rapport d'état.
+2. Vérifier le résultat final du run #2731 et l'étape FTP.
+3. Si publication confirmée, vérifier les pages publiques et mener l'audit visuel qualitatif.
+4. Mesurer le délai du premier pronostic visible sur mobile 390 px et desktop 1440 px.
+5. Relever chaque fichier/méthode candidat à déprécier avec ses références/imports/tests/workflows avant toute suppression.
+
+
+## 2026-12-14 — Avancement du run de production #2731
+
+- Tests de régression, narrative guards, lint et typecheck réussis.
+- Build statique, copie du routage, correction des attributs `lang`, vérification de conservation des archives, génération du manifeste et installation de `lftp` réussis.
+- Préflight FTP sécurisé encore en cours; allowlist, sauvegarde distante et transfert FTP en attente.
+- Conclusion à cet instant : contrôles pré-FTP réussis; **site non déclaré en production**. Publication à valider uniquement après transfert FTP réussi et vérification publique.
+
+
+## 2026-12-14 — Ordre d'exécution obligatoire des tâches restantes (checkpoint actualisé)
+
+Branche documentaire : `docs/refresh-roadmap-readme-reports-2026-12-14`. PR #215 reste en brouillon; cette mise à jour ne vaut pas fusion.
+
+### État réel du déploiement #2731
+- Run : `49279389588`, job `151617938232`, commit déployé `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Tests, narrative guards, lint, typecheck, build statique, routage, correction lang, contrôle archives, manifeste, allowlist et sauvegarde HTML distante : succès.
+- Étape FTP ciblée (étape 39) : encore `in_progress` au dernier relevé. Aucune preuve de transfert terminé ni de vérification publique.
+- Étapes 42 à 45 (site live, allowlist AR, redirections canoniques, sitemap/hreflang) restent en attente.
+- Les étapes de suppression AR 46 à 48 sont explicitement désactivées (`if: false`) dans le workflow courant.
+- Le nettoyage/pruning étape 49 est exclu pour ce push [code-only] par la condition du workflow. Ne pas le lancer manuellement et ne pas étendre la portée FTP.
+- Les données, pronostics, résultats, historiques, transferts et VIP ne sont pas rafraîchis par ce déploiement.
+
+### Ordre obligatoire de reprise — ne pas sauter une étape
+
+1. **Terminer le run #2731** : suivre le job jusqu'à l'état terminal; récupérer les logs; vérifier FTP, .htaccess et rollback. Si le transfert échoue ou si un contrôle live échoue, confirmer le rollback et arrêter toute validation de nouvelle version.
+2. **Contrôle public de production** : HTTP et contenu des routes principales FR/EN/AR réellement publiées; hôte canonique, slash, sitemap, canonical, hreflang, assets et liens. Vérifier que l'ancienne version n'a pas été partiellement publiée.
+3. **Audit visuel qualitatif** : inspecter les captures réelles des pages clés sur 320, 360, 390, 768, 1024 et 1440 px; examiner séparément FR/EN/AR disponibles, RTL, débordements, contrastes, logos, navigation, cartes, cage BTTS/Over 2.5, cotes, slot VIP verrouillé, bouton match, boutons Historique public et Historique VIP. Les 1 068 captures automatisées ne constituent pas une validation humaine.
+4. **Latence d'affichage des pronostics** : mesure navigateur runtime entre navigation, DOM prêt, premier pronostic visible et toutes cartes visibles, sur mobile 390 px et desktop 1440 px, réseau normal et ralenti, chargement direct et navigation interne. Comparer les résultats; ne modifier que le défaut prouvé et ajouter un test de non-régression.
+5. **SEO protégé et anomalies de métadonnées** : identifier exactement les trois routes sans meta description dans l'export; déterminer leur indexabilité et leur rôle avant toute modification. Comparer les cinq pages protégées et leurs signaux SEO avant/après; aucun changement de texte/titre/meta/canonical/hreflang/JSON-LD sans autorisation.
+6. **VIP et historiques** : contrôler séparément l'historique public, l'historique VIP, l'ancre `#historique-vip`, les plans, le parcours essai 72 h/dépôt manuel, approbation et paiements crypto. Ne pas effectuer de dépôt réel ni modifier de transaction; tests en lecture et parcours sandbox seulement.
+7. **Pages promotionnelles** : audit et refonte FR/EN/AR des pages existantes prioritaires, avec liens affiliés et codes inchangés (LineBet `VISION221`, 1xBet `vipbtts`, MelBet `Bttswin`, 888Starz `btts221`). Vérifier offres observées et ne fabriquer aucune promesse, statistique ou nouvelle page pays.
+8. **Inventaire technique** : établir les références/imports/tests/workflows de chaque fichier ou méthode supposé obsolète; distinguer actif, historique, redondant et réellement inutilisé. Aucune suppression avant preuve et tests ciblés.
+9. **Documentation finale** : actualiser README, feuille de route, état projet, journal et rapports à partir des preuves obtenues; réviser PR #215, vérifier diff et CI. Ne pas fusionner PR #215 sans autorisation explicite.
+
+### Conditions d'achèvement
+- Chaque étape est marquée terminée uniquement avec preuve reproductible (run, log, URL, capture, mesure ou test).
+- Un échec de publication, rollback incomplet, régression SEO, perte de données ou défaut de sécurité est bloquant.
+- Aucun déploiement supplémentaire, aucune suppression FTP, aucune fusion de PR #215 sans contrôle et autorisation.
+- Toute modification applicative se fait sur une branche dédiée; pages SEO protégées et flux de données restent hors périmètre sauf autorisation explicite.
+
+
+## 2026-12-14 — Production verified; latency root cause isolated
+
+### Publication #2731 — closed successfully
+- Run `49279389588`, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`: **success**.
+- FTP allowlist transfer: success, 1,675 paths confirmed, exit code 0; no broad deletion.
+- `.htaccess` direct STOR: success.
+- Live maintenance endpoint probe: HTTP 200 expected.
+- Arabic promo allowlist: 16/16 compliant (5 promo routes allowed; 11 other AR routes blocked).
+- Canonical host / trailing slash: 4/4 passed.
+- Published sitemap: HTTP 200, 79 URLs, 15/15 promo pages validated, 0 errors.
+- Rollback not invoked. AR static cleanup and remote pruning were skipped by workflow conditions; do not infer that they were run.
+- Evidence artifact: `deploy-safe-plan-49279389588`, artifact ID `16748914207`.
+
+### Production route checks
+- FR home, EN home, BTTS predictions FR/EN, Over 2.5 FR/EN, combined BTTS+Over, VIP and Arabic promo routes sampled: HTTP 200.
+- Arabic 1xBet, MelBet and 888Starz promo routes sampled: HTTP 200 and HTML `lang="ar" dir="rtl"`.
+- `/ar/` returns 404, but it is **not a missing localized homepage regression**: the published sitemap does not define an Arabic homepage or Arabic sports-prediction family; Arabic coverage is intentionally limited to listed promo pages. Do not add an Arabic home route as a quick fix.
+- Legacy Arabic 888Starz route `/ar/bonus-888starz-btts221` also returns HTTP 200 and remains in the sitemap; inspect its relationship to the canonical promo route before any redirect/removal.
+- Public feed `predictions.json`: HTTP 200, `lastUpdated=2026-12-14T02:15:21.767Z`.
+- Public history `win-history.json`: HTTP 200, `generatedAt=2026-12-14T02:24:20.051Z`; 581 verified entries, 394 WON / 187 LOST, current period through 2026-12-14. These are observed source values, not a request to rewrite displayed statistics.
+- VIP page order is correct in live content: plans first, history at bottom; trial 72h/$3 bookmaker deposit, Gold $10/30 days, Diamond+ $30/30 days and supported crypto networks visible. No real payment was submitted.
+
+### Confirmed latency defect and correction in progress
+- Browser observation of the production homepage: initial navigation showed the matches counter placeholder and zero prediction cards; all 29 cards appeared within the next 5-second observation window. Exact milliseconds and console/network logs were unavailable in this browser environment; do not invent them.
+- Root cause in `src/components/bttsbet/MatchCenter.tsx`: initial `items` state is empty and `loading=true`; an effect awaited `Promise.all(predictions.json, win-history.json)` before setting any picks. A slow history response therefore delayed predictions even when the prediction feed was already available.
+- Fix is isolated on `fix/home-matchcenter-first-paint-2026-12-14`, PR #216 (draft, not merged): seed MatchCenter from build-time `public/predictions.json`, update it from live `/predictions.json`, and load `/win-history.json` independently so history never blocks cards. Added regression test with history intentionally pending.
+- PR #216 CI/preview and post-fix runtime comparison are still required. No merge or deployment authorized by this checkpoint.
+
+### SEO anomaly discovered during live verification
+- `/predictions-archive/` is correctly `noindex, follow`.
+- `/vip-admin/admin.html` is correctly `noindex,nofollow`.
+- `/maintenance.html` returns HTTP 200, has no meta description, and its exact robots tag is only `noarchive`; `robots.txt` allows crawling. This contradicts an older note claiming `noindex,nofollow,noarchive`. It is an open technical SEO anomaly and must be corrected to `noindex,nofollow,noarchive` on a dedicated branch, then verified live. Do not treat it as the public site maintenance interstitial: the main site itself is live.
+- Node deprecation warnings (punycode, url.parse, Actions Node 20 forced to 24) are non-blocking technical cleanup items, not current test failures.
+
+### Updated execution order
+1. Complete PR #216 validation and prove first-paint behavior; do not deploy before green checks.
+2. Correct and verify the `/maintenance.html` robots directive.
+3. Finish mobile/desktop/RTL qualitative audit and responsive checks.
+4. Finish protected SEO checks and promo route/content review.
+5. Verify VIP anchor/history interactions and safe payment flow in non-production/sandbox only.
+6. Complete promotion-page improvements, then technical inventory.
+7. Refresh all reports and README with final evidence; keep PR #215 draft until review and explicit merge approval.
+
+
+## 2026-12-14 — Audit ciblé des méthodes et scripts historiques
+
+### Faits confirmés dans le dépôt main
+- Inventaire GitHub : 2 084 fichiers suivis, 66 éléments sous `scripts/` (dont 1 bytecode `.pyc`).
+- Le workflow `.github/workflows/deploy.yml` **ne lance pas** `scripts/prune-archives.mjs`. Il vérifie l'inventaire complet des archives avant refresh et bloque toute suppression d'archive.
+- `scripts/prune-archives.mjs` est explicitement non destructif; le test `tests/prune-archives.test.ts` confirme qu'il conserve 125 archives byte-identiques et que le workflow ne contient pas d'appel à cette commande. Les mentions de « 90 archives conservées » sont périmées et doivent être corrigées.
+- `scripts/prune-arabic-nonpromo.mjs` est appelé par le `postbuild`: actif.
+- `scripts/prepare-ar-match-popup-cleanup.mjs` et `scripts/prepare-stale-match-deletions.mjs` participent à la préparation des plans ciblés de nettoyage FTP : actifs, sensibles; ne pas exécuter manuellement hors workflow.
+- `scripts/visual-audit-all-pages.mjs` est le script Playwright courant, appelé par `.github/workflows/visual-preview.yml`.
+- `scripts/analyze_with_gemini.py` est un alias CLI vers `enrich_predictions.py`, pas un second moteur.
+- `scripts/capture-lot2.py` et `scripts/verify-lot2-visual.py` sont des scripts historiques PR #165 avec chemins locaux codés en dur (`/home/z/my-project/bttspredict`, `localhost:4174`). Ne pas les utiliser pour la QA courante.
+- `scripts/__pycache__/enrich_predictions.cpython-312.pyc` est un artefact bytecode suivi par Git; le fichier source `.py` reste la référence. Aucune suppression de code effectuée dans cet audit.
+- Les anciens noms `fix-double-brand.py`, `fix-og-titles.py`, `scrape-transfers.py` ne sont pas présents dans l'arborescence actuelle; ne pas inventer de procédure de lancement.
+
+### Décision
+Aucun script supprimé. README corrigé sur la fausse rétention à 90 archives et complété avec les commandes actives/historiques. La suppression du bytecode suivi reste une tâche séparée, non nécessaire au fonctionnement et à valider avec CI avant retrait.
+
+
+## 2026-12-14 — Avancement des contrôles de contenu, SEO, VIP et correctifs
+
+### Pages SEO protégées
+- Les cinq pages protégées ont été contrôlées en HTML public : title, description, robots, canonical, hreflang et H1 présents; toutes répondent HTTP 200 et sont indexables.
+- Les expressions de marque « Plateforme N°1 Mondiale » et « BTTS & Over 2.5 Master » sont visibles dans le hero de la page FR.
+- Aucun changement de texte, title, meta, canonical, hreflang ou JSON-LD n'a été effectué.
+- OpenSEO indique que Search Console et GA4 ne sont pas connectés au projet. Aucun export GSC brut récent n'est disponible dans le Library; les chiffres de 10 nov.–7 déc. restent des instantanés historiques. Ne pas décider de redirection/canonical ou réécriture SEO sur cette base seule.
+
+### Pages promotionnelles — audit public effectué
+- 18 routes du sitemap échantillonnées, toutes HTTP 200, `index,follow`, title et description présents.
+- Codes confirmés dans les versions présentes : 1xBet `vipbtts`, LineBet `VISION221`, MelBet `Bttswin`, 888Starz `btts221`.
+- Les liens affiliés et leurs paramètres sont identiques entre langues; liens sortants vérifiés portent `rel="sponsored nofollow noopener noreferrer"`.
+- Date de mise à jour affichée : 10 décembre 2026.
+- Les versions FR/EN/AR principales des quatre partenaires sont accessibles; pages AR échantillonnées avec `lang=ar` et `dir=rtl`.
+- LineBet Sénégal et LineBet général ont des canonicals/hreflang distincts (Sénégal FR/EN; général FR/EN/AR) : ne pas fusionner ni rediriger sans données GSC/backlinks.
+- 888Starz bonus et tutoriel de saisie ont des titres, H1 et canonicals distincts : intentions différentes, ne pas fusionner par réflexe.
+- Les améliorations éditoriales profondes sont suspendues à la disponibilité d'un export GSC récent : la propriété n'est pas connectée dans OpenSEO et le fichier brut annoncé dans le plan n'est pas retrouvé. Les audits existants sont secondaires et présentent des écarts de périmètre. Aucune réécriture spéculative faite.
+
+### VIP et historiques
+- Le navigateur a confirmé `/vip#historique-vip` : ancre positionnée sur « Historique VIP », pas sur le footer; plans Découverte 72 h, Gold 10 $/30 j et Diamond+ 30 $/30 j au-dessus; historique entièrement chargé du 13 décembre au 6 novembre 2026, sans erreur.
+- Aucun checkout, dépôt, paiement crypto ou transaction réelle n'a été déclenché.
+
+### Audit visuel qualitatif
+- Page d'accueil inspectée au viewport réel disponible ~970×950 : navigation, hero, identité, cage BTTS/Over, cotes, slot VIP, fiche match et CTAs d'historiques présents; pas de débordement horizontal, texte tronqué, chevauchement, images cassées ou contraste illisible.
+- Limite : le navigateur d'audit ne permet pas de redimensionner/émuler 390×844 ou 1440×900; ces deux dimensions restent non validées qualitativement. Les captures Playwright du workflow PR #216 sont encore en cours.
+- Anomalie de données, pas de rendu : plusieurs matchs ont `odds: null` dans `predictions.json`, donc les cartes affichent N/A; d'autres n'ont qu'un marché sélectionné, donc l'autre marché n'a pas de probabilité. Ne jamais fabriquer les cotes/probabilités. Décision UI à prendre après revue des captures.
+
+### Correctifs en revue
+- PR #216 — affichage immédiat Match Center : tests, narrative guards, lint, typecheck et build statique verts; captures visuelles encore en cours. PR ouverte, non fusionnée, non déployée.
+- PR #217 — `maintenance.html` noindex : tests, narrative guards, lint, typecheck et build statique verts; captures visuelles encore en cours. PR ouverte, non fusionnée, non déployée.
+- PR #215 — documentation/feuille de route prête pour revue, non fusionnée. Les rapports et le README sur sa branche reflètent le statut actuel.
+
+
+### Anomalie VIP supplémentaire — source de l'historique
+- Le composant live `src/app/vip/VipWinHistory.tsx` charge `/win-history.json` et utilise `selectWonMainHistoryEntries`; la fonction `src/lib/vipWinHistory.ts` filtre les victoires de l'historique principal sans filtre `tier` ou publication VIP.
+- Le Worker VIP contient une table privée `vip_publications`, mais ses routes publiques exposées ne fournissent pas d'historique VIP public; seules les routes admin peuvent lire le statut de publication. Aucun endpoint public dédié n'a été trouvé.
+- Conséquence : l'interface intitulée « Historique VIP » affiche des victoires de l'historique principal, pas une preuve indépendante de pronostics VIP publiés. Les libellés vides mentionnent explicitement « historique principal », mais le titre de section peut créer une confusion.
+- Ne pas exposer directement `vip_publications` ni les données privées du Worker. Décision requise avant correction : soit assumer clairement que cette section présente les victoires vérifiées du registre principal, soit créer un endpoint public strictement limité aux publications VIP déjà approuvées et partageables. Ne pas inventer de résultats VIP ni afficher des enregistrements privés.
+
+
+### Mise à jour du statut promotionnel après lecture de l'export GSC suivi dans le dépôt
+
+Le fichier `bttspredict.com-Performance-on-Search-2026-12-09.xlsx` existe dans le dépôt. Firecrawl a extrait les feuilles `Pages` et `Requêtes`; période observée : 10 novembre–7 décembre 2026. L'export est antérieur à la mise à jour éditoriale du 10 décembre visible en production.
+
+Pages prioritaires dans cet export :
+| URL | Clics | Impressions | CTR | Position |
+|---|---:|---:|---:|---:|
+| `/ar/code-promo-melbet` | 4 | 3 024 | 0,13 % | 25,25 |
+| `/code-promo-linebet-senegal` | 0 | 388 | 0,00 % | 25,73 |
+| `/bonus-888starz` | 0 | 299 | 0,00 % | 22,73 |
+| `/en/code-promo-1xbet` | 0 | 202 | 0,00 % | 26,49 |
+
+Requêtes prioritaires observées : `برومو كود melbet` (613 impressions, 0 clic, pos. 27,38), `برومو كود ميلبيت` (375, 0, pos. 27,61), `الرمز الترويجي melbet` (266, 0, pos. 19,61), `رمز ترويجي melbet` (266, 0, pos. 20,25), `code promo linebet` (278, 0, pos. 24,96), `code promo 888starz` (168, 0, pos. 20,65), `1xbet promo code` (46, 0, pos. 15,80).
+
+### Statut révisé de la refonte promotionnelle
+- Le contenu actuellement publié inclut déjà les codes exacts, les quatre avantages confirmés, la portée mondiale demandée, les étapes d'activation, les FAQ, les liens officiels et les liens affiliés. Les 18 routes contrôlées répondent HTTP 200, sont index/follow, et leurs liens sortants portent les attributs `sponsored nofollow`.
+- La date de revue affichée en production est le 10 décembre 2026; la page arabe Melbet contient déjà la requête principale `برومو كود Melbet` et le code `Bttswin`.
+- Les données GSC disponibles s'arrêtent au 7 décembre, avant ce contenu. La refonte éditoriale/technique est donc **déjà publiée et contrôlée**; il reste à mesurer son effet avec un nouvel export après une fenêtre suffisante, pas à réécrire immédiatement les pages.
+- Écart de périmètre : l'export page-level donne 4 clics sur les 11 URL promotionnelles listées; les rapports antérieurs mentionnaient 6 clics/3 744 impressions. Conserver les deux instantanés datés et ne pas mélanger leurs filtres.
+- OpenSEO n'a pas de connexion Search Console active. L'export suivi dans le dépôt reste la référence disponible; aucun nouvel export post-10 décembre n'a été trouvé.
+- Ne pas fusionner LineBet Sénégal avec LineBet général ni 888Starz bonus avec le tutoriel : leurs titres, canonicals et hreflang sont distincts et leurs intentions aussi.
+
+
+### Précision sur la fenêtre 1xBet et le consentement cookies
+- Le rapport visuel a observé la fenêtre 1xBet après avoir parcouru la page, mais le code `GiftPopup.tsx` montre qu'elle n'est pas affichée au chargement : elle se déclenche après une intention de défilement au-delà de 30 % de la page.
+- Elle est désactivée sur VIP et les pages promotionnelles, clairement étiquetée « Publicité · Lien partenaire », et sa fermeture est mémorisée pour la session (ou pour la journée sur la page prioritaire Over 2.5).
+- Ce comportement est conforme au déclenchement par intention et ne constitue pas un popup automatique au premier écran. Aucun changement recommandé à ce stade.
+- La bannière de consentement cookies reste fixée en bas jusqu'au choix de l'utilisateur et peut recouvrir une partie du footer; c'est un comportement de consentement, pas un défaut de chargement.
+
+
+### Mesure instrumentée corrigée — latence des pronostics en production
+Une mesure Firecrawl/Playwright avec Performance Navigation API a remplacé l'estimation précédente :
+| Viewport | DCL | Load | Cartes à DCL | Première carte visible |
+|---|---:|---:|---:|---:|
+| 390×844 | 161 ms (répétition 161–223 ms) | 1 432 ms | 0 | 11 721 ms (répétition 11 794 ms) |
+| 1440×900 | 165 ms | 1 517 ms | 0 | 11 851 ms |
+
+- `/predictions.json` répond HTTP 200 en 53–59 ms; `/win-history.json` en 94–99 ms. Les deux sont très rapides par rapport au délai d'affichage.
+- Aucun message console error observé. Des `net::ERR_ABORTED` sur des chunks/images apparaissent au teardown du navigateur; ils ne sont pas établis comme erreurs serveur.
+- Largeur du document 380 px pour viewport 390 et 1 430 px pour 1 440; aucun overflow horizontal.
+- Diagnostic corrigé : le facteur principal est que `MatchCenter` commence avec `items=[]`, `loading=true` et que le HTML initial ne contient aucune carte; le composant apparaît après hydratation JS, environ 11,7–11,9 s après navigation. `Promise.all` attend aussi l'historique, mais les réponses réseau sont rapides et ne sont pas la cause des ~12 s.
+- PR #216 corrige le facteur principal en injectant les picks validés du fichier de build dans l'état initial SSR, puis actualise depuis le flux live; elle sépare aussi le chargement historique. L'objectif de validation est une première carte dans le HTML initial et une première visibilité très proche de DCL. Attendre le manifeste Playwright de PR #216 pour les mesures après correctif.
+
+
+### Responsive QA exacte — contrôles navigateur 14 décembre
+- Accueil à 390×844 : 29 cartes présentes après rendu, colonne unique, largeur de carte 352 px, document 380 px, aucun overflow.
+- Accueil à 1440×900 : 29 cartes, deux colonnes, largeur de carte 574 px, document 1 430 px, aucun overflow.
+- Pages AR `/ar/code-promo-1xbet`, `/ar/code-promo-melbet`, `/ar/bonus-888starz` à 390×844 et 1440×900 : HTTP 200, `lang=ar`, `dir=rtl`, direction calculée RTL, aucun overflow.
+- Page VIP à 390×844 et 1440×900 : HTTP 200, aucun overflow.
+- Le test de clic du menu hamburger n'a pas été conclu; ne pas le déclarer validé. Les contrôles de viewport et de layout ne remplacent pas une revue visuelle complète.
+
+
+### Inefficacité CI visuelle identifiée
+- `.github/workflows/visual-preview.yml` appelle `visual-audit-all-pages.mjs` sans définir `VISUAL_AUDIT_ROUTES`; le script retombe donc sur les 178 routes exportées × 6 viewports (1 068 captures), même pour une modification d'un seul composant ou une page technique.
+- Le script supporte déjà une allowlist de routes, mais le workflow ne la calcule pas à partir du diff PR. Les runs visuels PR #216 et #217 sont donc toujours dans l'étape capture, alors que leurs portées réelles sont respectivement la homepage FR/EN et `maintenance.html`.
+- Le précédent audit complet PR #214 avait déjà 1 068 captures sans échec. La revue humaine ciblée et les mesures de layout sont consignées ci-dessus.
+- Amélioration recommandée mais non appliquée : calculer une allowlist à partir des fichiers modifiés et ne pas lancer l'audit visuel pour une PR documentation-only; conserver le full-site audit sur demande ou pour les changements globaux CSS/layout.

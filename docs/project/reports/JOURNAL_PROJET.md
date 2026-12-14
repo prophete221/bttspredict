@@ -136,3 +136,89 @@
 - **Gemini/public :** 22/24 candidats ont reçu une décision Gemini vérifiée; les deux non vérifiés sont exclus. Le flux public contient 22/22 sélections attribuées à `gemini-stats-v1` / `gemini-3.5-flash-lite`; aucun fallback empirique n’est publié. Les taux empiriques restent des champs de contexte, pas des sélections.
 - **FTP/public :** état distant conservé 635/635; 1 756 fichiers et 54 031 411 octets dans l’allowlist; 0 suppression. L’artefact confirme FTP code 0 et la page `ar/match/agf-vs-braga-2026-11-05.html` parmi les 1 759 chemins confirmés. La page publique répond HTTP 200 et son empreinte correspond au manifeste déployé; `predictions.json` répond HTTP 200.
 - **Décision en attente :** aucune pour le périmètre autorisé. Aucun changement d’URL, de canonical ou des autres protections.
+
+
+## 2026-12-14 — Fusion PR #214 et synchronisation documentaire
+
+- PR #214 fusionnée sur `main`, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Run de production #2731 / 49279389588 démarré. Au contrôle documentaire, les tests, narrative guards, lint et typecheck sont verts; le build statique est encore en cours. Aucun FTP/publication n'est confirmé.
+- Mode code-only + site-wide-cards : rafraîchissements de données et tâches VIP ignorés.
+- README, feuille de route, rapport de refonte et état projet actualisés sur une branche documentaire dédiée.
+- Les anciennes instructions contradictoires sont conservées comme historique et explicitement supplantées par les checkpoints datés.
+- La revue visuelle de production et la mesure runtime du premier pronostic restent ouvertes.
+
+
+## 2026-12-14 — Avancement du run de production #2731
+
+- Tests de régression, narrative guards, lint et typecheck réussis.
+- Build statique, copie du routage, correction des attributs `lang`, vérification de conservation des archives, génération du manifeste et installation de `lftp` réussis.
+- Préflight FTP sécurisé encore en cours; allowlist, sauvegarde distante et transfert FTP en attente.
+- Conclusion à cet instant : contrôles pré-FTP réussis; **site non déclaré en production**. Publication à valider uniquement après transfert FTP réussi et vérification publique.
+
+
+## 2026-12-14 — Progression FTP et ordre de reprise
+
+- Run #2731 / `49279389588` : tests, narrative guards, lint, typecheck, build statique, copie routage, correction lang, conservation archives, manifeste, allowlist et sauvegarde HTML distante réussis.
+- L'étape FTP ciblée reste en cours; .htaccess et contrôles live non démarrés. Aucun succès de production ne peut être annoncé.
+- Le pruning est exclu par le marqueur `[code-only]`; les étapes de suppression AR sont désactivées. Aucune suppression distante ne doit être déclenchée manuellement.
+- Feuille de route réordonnée dans la branche documentaire : finir run/FTP, vérifier production, audit visuel, mesurer latence, SEO, VIP/historiques, promotions, inventaire technique, puis synchronisation documentaire finale.
+- PR #215 reste ouverte en brouillon; pas de fusion sans autorisation.
+
+
+## 2026-12-14 — Vérification réelle de la publication #2731
+
+- Run `49279389588` terminé avec succès; FTP 1 675 chemins confirmés, exit 0, `.htaccess` publié par STOR direct, aucune suppression générale.
+- Contrôles workflow : allowlist AR 16/16; canonical 4/4; sitemap HTTP 200, 79 URL, 15/15 promos, 0 erreur; artefact de preuve ID `16748914207`.
+- Routes publiques principales FR/EN et promos AR échantillonnées en HTTP 200. `/ar/` est hors sitemap et n'est pas une homepage arabe publiée; les promos AR sont présentes.
+- Les flux de données publics sont frais au 14-12-2026 (predictions 02:15Z, historique 02:24Z).
+- Audit runtime homepage : 29 cartes sont injectées après le shell, dans une fenêtre observée de 0 à 5 s. Cause identifiée dans MatchCenter : attente conjointe de predictions.json et win-history.json. Correctif et test dans PR #216, sans merge ni déploiement.
+- Anomalie SEO live : `maintenance.html` est HTTP 200, robots `noarchive` seulement et sans meta description, alors que robots.txt autorise le crawl. Correction dédiée requise.
+- Pages techniques archives et admin : noindex confirmé.
+
+
+## 2026-12-14 — Clarification des méthodes d'archives et QA
+
+- Vérification du workflow : aucune exécution de `prune-archives.mjs`; inventaire complet des archives contrôlé, suppression bloquée.
+- Le script `prune-archives.mjs` est un shim non destructif; test confirme 125 fichiers conservés byte-identiques. Les instructions historiques « 90 archives » sont obsolètes.
+- Scripts de nettoyage AR/FTP et audit visuel courant identifiés comme actifs. Les scripts de capture lot 2 avec chemins/ports locaux codés en dur sont historiques.
+- README corrigé dans la branche PR #215. Aucun code ou archive supprimé.
+
+
+## 2026-12-14 — Audits SEO, promotionnel, VIP et visuel
+
+- Cinq pages SEO protégées vérifiées en HTTP 200 avec title, description, canonical, hreflang, robots et H1; aucun signal protégé modifié.
+- 18 routes promotionnelles du sitemap vérifiées : 200, index/follow, codes et liens affiliés corrects, `rel=sponsored nofollow`. Les pages LineBet Sénégal/général et 888Starz bonus/tutoriel restent distinctes.
+- Search Console/GA4 non connectés dans OpenSEO; aucun export GSC brut récent retrouvé. Pas de refonte éditoriale SEO spéculative.
+- VIP : ancre #historique-vip et ordre des plans validés; historique entièrement chargé; aucune transaction réelle.
+- QA homepage à ~970 px : pas de défaut structurel; 390 px et 1440 px non inspectés visuellement par le navigateur interactif. Les captures Playwright PR #216 sont en cours.
+- Données odds nulles sur plusieurs rencontres confirmées dans predictions.json; ne pas inventer les cotes.
+- PR #216 (latence) et #217 (maintenance noindex) : tests/lint/typecheck/build réussis; captures visuelles en cours; aucun merge/deploy.
+
+
+## 2026-12-14 — Contrôle de la source d'historique VIP
+
+- `VipWinHistory.tsx` lit `/win-history.json` et sélectionne les victoires de l'historique principal, sans filtre VIP.
+- Le Worker contient une table privée `vip_publications`, mais aucune route publique de lecture n'a été trouvée; ne pas exposer les enregistrements privés.
+- Anomalie ouverte : le panneau nommé « Historique VIP » n'est pas une archive indépendante des publications VIP. Décision produit nécessaire avant changement; aucune donnée modifiée.
+
+
+## 2026-12-14 — Export GSC et statut des pages partenaires
+
+- Retrouvé et extrait `bttspredict.com-Performance-on-Search-2026-12-09.xlsx` (période 10 nov.–7 déc.). `/ar/code-promo-melbet` : 4 clics, 3 024 impressions, CTR 0,13 %, position 25,25; LineBet Sénégal 0/388; 888Starz bonus 0/299; 1xBet EN 0/202.
+- Les pages partenaires actuellement live contiennent déjà les codes, bénéfices confirmés, étapes, FAQ et liens officiels; 18 routes vérifiées HTTP 200, index/follow, liens affiliés sponsorisés.
+- Le contenu courant date du 10 décembre, après la fin de la fenêtre GSC. La refonte est considérée publiée; attendre une fenêtre GSC postérieure au 10 décembre avant de réécrire.
+- Conserver l'écart entre l'export page-level (4 clics/11 pages) et l'ancien rapport (6 clics/3 744 impressions), sans mélanger les périmètres.
+
+
+- Précision QA : la fenêtre 1xBet est déclenchée après un scroll de plus de 30 %, non au premier chargement; exclue des pages VIP/promo et fermeture mémorisée. Pas d'anomalie auto-popup.
+
+
+## 2026-12-14 — Mesure précise de la latence des pronostics
+
+- Production mobile 390×844 : DCL 161–223 ms, Load 1 432 ms, zéro carte au DCL, première carte à 11 721–11 794 ms.
+- Production desktop 1440×900 : DCL 165 ms, Load 1 517 ms, zéro carte au DCL, première carte à 11 851 ms.
+- Les feeds répondent en 53–99 ms. La lenteur provient du rendu client différé/hydratation avec état initial vide, pas du serveur de données. Pas d'erreur console, pas d'overflow horizontal.
+- PR #216 ajoute les picks du build dans le premier rendu SSR et charge l'historique séparément; mesure post-correctif à attendre du manifeste Playwright.
+
+
+- QA responsive : accueil 390×844 en une colonne et 1440×900 en deux colonnes, aucun overflow; promos AR (1xBet, Melbet, 888Starz) correctes en RTL aux deux largeurs; VIP sans overflow. Le clic hamburger reste à valider.
