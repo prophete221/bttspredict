@@ -130,9 +130,9 @@ export function promoSeoDescription(
     if (lang === 'en') return `Linebet Senegal promo code VISION221: 300% bonus, cashback and weekly benefits. Valid in Senegal and every country. Check your account terms. 18+.`
     return `برومو كود Linebet السنغال VISION221: بونص 300% واسترداد ومزايا أسبوعية. رمز صالح في جميع الدول؛ راجع شروط حسابك. +18.`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${code} : bonus 300 %, cashback, bonus hebdomadaires et free spins. Code international. Vérifiez les règles du compte. 18+.`
+  if (lang === 'fr') return `Code promo ${brand} ${code} : bonus 300 %, cashback, bonus hebdomadaires et free spins. Utilisable dans tous les pays. Vérifiez les règles du compte. 18+.`
   if (lang === 'en') return `${brand} promo code ${code}: 300% bonus, cashback, weekly bonuses and free spins. Usable in every country. Check your account terms. 18+.`
-  return `برومو كود ${brand} ${code}: مكافأة 300% واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. رمز دولي؛ راجع شروط حسابك. +18.`
+  return `برومو كود ${brand} ${code}: بونص 300% واسترداد نقدي ومكافآت أسبوعية ولفات مجانية. رمز صالح في جميع الدول؛ راجع شروط حسابك. +18.`
 }
 
 /**
