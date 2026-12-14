@@ -95,25 +95,20 @@ export function promoSeoTitle(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (variant === 'tutorial') {
-    if (lang === 'fr') return `Tutoriel 888Starz ${year} : comment saisir le code btts221`
-    if (lang === 'en') return `888Starz code tutorial ${year}: how to enter btts221`
-    return `برومو كود 888Starz ${year}: شرح إدخال btts221 خطوة بخطوة`
+    if (lang === 'fr') return `Code 888Starz ${code} : mode d’emploi ${year}`
+    if (lang === 'en') return `888Starz code ${code}: how to enter it (${year})`
+    return `شرح رمز 888Starz ${code} لعام ${year}`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 — bonus 300 %`
-    if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221 — 300% Bonus`
-    return `برومو كود Linebet السنغال ${year}: VISION221 — بونص 300%`
+    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : ${code}`
+    if (lang === 'en') return `Linebet promo code Senegal ${year}: ${code}`
+    return `برومو كود Linebet السنغال ${year}: ${code}`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
-  if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
-  return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
+  if (lang === 'en') return `${brand} promo code ${year}: ${code}`
+  return `برومو كود ${brand} ${year}: ${code}`
 }
 
-/**
- * Meta description qui vend le clic : code exact, avantages confirmés,
- * portée mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
- * apparaissent en gras dans la SERP quand ils matchent la recherche.
- */
 export function promoSeoDescription(
   bookmaker: PromoSeoBookmaker,
   lang: PromoSeoLang,
@@ -123,25 +118,38 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (variant === 'tutorial') {
-    if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
-    if (lang === 'en') return `Step-by-step: where to enter the 888Starz code btts221 during sign-up or deposit, and what to check in your account. 18+.`
-    return `شرح خطوة بخطوة: أين تُدخل رمز 888Starz btts221 عند التسجيل أو الإيداع، وماذا تتحقق منه في حسابك. +18.`
+    if (lang === 'fr') return `Tutoriel 888Starz : où saisir ${code} et vérifier l’offre dans votre compte. Conditions selon le pays et le compte. 18+.`
+    if (lang === 'en') return `888Starz guide: where to enter ${code} and check the offer in your account. Terms vary by country and account. 18+.`
+    return `دليل 888Starz: أين تُدخل ${code} وكيف تتحقق من العرض في حسابك. تختلف الشروط حسب البلد والحساب. +18.`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 active le bonus de 300 %, le cashback, les bonus hebdo et les free spins. Valable au Sénégal comme dans tous les pays. 18+.`
-    if (lang === 'en') return `Linebet promo code Senegal ${year}: VISION221 unlocks the 300% bonus, cashback, weekly bonuses and free spins. Valid in Senegal and every country. 18+.`
-    return `برومو كود Linebet السنغال ${year}: VISION221 يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية. صالح في السنغال وجميع الدول. +18.`
+    if (lang === 'fr') return `Code promo Linebet Sénégal : ${code}. Bonus 300 % annoncé, cashback et avantages hebdomadaires. Vérifiez les conditions au Sénégal. 18+.`
+    if (lang === 'en') return `Linebet Senegal code: ${code}. Advertised 300% bonus, cashback and weekly perks. Check Senegal account terms. 18+.`
+    return `رمز Linebet للسنغال: ${code}. مكافأة 300% معلنة واسترداد نقدي ومزايا أسبوعية. تحقق من شروط بلدك وحسابك. +18.`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} active le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins chaque semaine. Valable dans tous les pays. 18+.`
-  if (lang === 'en') return `${brand} promo code ${year}: ${code} unlocks the 300% bonus, cashback, weekly bonuses and free spins every week. Works in every country. 18+.`
-  return `برومو كود ${brand} ${year}: ${code} يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية كل أسبوع. صالح في جميع الدول. +18.`
+  if (lang === 'fr') return `Code promo ${brand} : ${code}. Bonus 300 % annoncé, cashback et avantages hebdomadaires. Conditions selon le pays et le compte. 18+.`
+  if (lang === 'en') return `${brand} code: ${code}. Advertised 300% bonus, cashback and weekly perks. Terms vary by country and account. 18+.`
+  return `رمز ${brand}: ${code}. مكافأة 300% معلنة واسترداد نقدي ومزايا أسبوعية. تختلف الشروط حسب البلد والحساب. +18.`
 }
 
-/**
- * H1 visible des pages partenaires : requête exacte + année + code.
- * L'intention de vérification reste couverte par les étapes et la FAQ,
- * pas par le H1 qui doit convertir la recherche en clic.
- */
+export function promoSeoH1(
+  bookmaker: PromoSeoBookmaker,
+  lang: PromoSeoLang,
+  variant: 'main' | 'senegal' = 'main',
+): string {
+  const brand = BRAND[bookmaker]
+  const code = CODE[bookmaker]
+  const year = PROMO_CURRENT_YEAR
+  if (variant === 'senegal') {
+    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : ${code}`
+    if (lang === 'en') return `Linebet promo code Senegal ${year}: ${code}`
+    return `برومو كود Linebet السنغال ${year}: ${code}`
+  }
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
+  if (lang === 'en') return `${brand} promo code ${year}: ${code}`
+  return `برومو كود ${brand} ${year}: ${code}`
+}
+
 export function promoSeoH1(
   bookmaker: PromoSeoBookmaker,
   lang: PromoSeoLang,
