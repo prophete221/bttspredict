@@ -227,3 +227,8 @@ Lis d’abord tout le README. Puis rends uniquement une explication écrite, cla
 ## Documentation
 
 Le brief artistique Meta ci-dessus est conservé comme document de référence historique; il ne remplace pas les décisions de design les plus récentes ni la feuille de route. Pour éviter de reprendre une ancienne procédure, consulter l'index documentaire et le rapport d'état daté avant toute intervention. L'inventaire des routes correspond au sitemap public consulté le 4 novembre 2026 et doit être considéré comme un instantané daté, pas comme un décompte de production actuel.
+
+
+## Dernier checkpoint opérationnel — 14 décembre 2026
+
+Le run de publication #2731 (`49279389588`) a réussi les tests, narrative guards, lint, typecheck, build statique, routage, correction des attributs `lang`, conservation des archives, manifeste, allowlist et sauvegarde HTML distante. **Le transfert FTP ciblé reste en cours au dernier contrôle; la mise en production n'est donc pas confirmée.** La publication .htaccess et les vérifications publiques restent en attente. Le pruning est exclu du mode `[code-only]`; les suppressions AR sont désactivées. Suivre le dernier checkpoint de `DESIGN_REFACTOR_PROGRESS.md` avant toute reprise.
