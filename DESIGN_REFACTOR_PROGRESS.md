@@ -2548,3 +2548,26 @@ Aucun script supprimé. README corrigé sur la fausse rétention à 90 archives 
 - Le Worker VIP contient une table privée `vip_publications`, mais ses routes publiques exposées ne fournissent pas d'historique VIP public; seules les routes admin peuvent lire le statut de publication. Aucun endpoint public dédié n'a été trouvé.
 - Conséquence : l'interface intitulée « Historique VIP » affiche des victoires de l'historique principal, pas une preuve indépendante de pronostics VIP publiés. Les libellés vides mentionnent explicitement « historique principal », mais le titre de section peut créer une confusion.
 - Ne pas exposer directement `vip_publications` ni les données privées du Worker. Décision requise avant correction : soit assumer clairement que cette section présente les victoires vérifiées du registre principal, soit créer un endpoint public strictement limité aux publications VIP déjà approuvées et partageables. Ne pas inventer de résultats VIP ni afficher des enregistrements privés.
+
+
+### Mise à jour du statut promotionnel après lecture de l'export GSC suivi dans le dépôt
+
+Le fichier `bttspredict.com-Performance-on-Search-2026-12-09.xlsx` existe dans le dépôt. Firecrawl a extrait les feuilles `Pages` et `Requêtes`; période observée : 10 novembre–7 décembre 2026. L'export est antérieur à la mise à jour éditoriale du 10 décembre visible en production.
+
+Pages prioritaires dans cet export :
+| URL | Clics | Impressions | CTR | Position |
+|---|---:|---:|---:|---:|
+| `/ar/code-promo-melbet` | 4 | 3 024 | 0,13 % | 25,25 |
+| `/code-promo-linebet-senegal` | 0 | 388 | 0,00 % | 25,73 |
+| `/bonus-888starz` | 0 | 299 | 0,00 % | 22,73 |
+| `/en/code-promo-1xbet` | 0 | 202 | 0,00 % | 26,49 |
+
+Requêtes prioritaires observées : `برومو كود melbet` (613 impressions, 0 clic, pos. 27,38), `برومو كود ميلبيت` (375, 0, pos. 27,61), `الرمز الترويجي melbet` (266, 0, pos. 19,61), `رمز ترويجي melbet` (266, 0, pos. 20,25), `code promo linebet` (278, 0, pos. 24,96), `code promo 888starz` (168, 0, pos. 20,65), `1xbet promo code` (46, 0, pos. 15,80).
+
+### Statut révisé de la refonte promotionnelle
+- Le contenu actuellement publié inclut déjà les codes exacts, les quatre avantages confirmés, la portée mondiale demandée, les étapes d'activation, les FAQ, les liens officiels et les liens affiliés. Les 18 routes contrôlées répondent HTTP 200, sont index/follow, et leurs liens sortants portent les attributs `sponsored nofollow`.
+- La date de revue affichée en production est le 10 décembre 2026; la page arabe Melbet contient déjà la requête principale `برومو كود Melbet` et le code `Bttswin`.
+- Les données GSC disponibles s'arrêtent au 7 décembre, avant ce contenu. La refonte éditoriale/technique est donc **déjà publiée et contrôlée**; il reste à mesurer son effet avec un nouvel export après une fenêtre suffisante, pas à réécrire immédiatement les pages.
+- Écart de périmètre : l'export page-level donne 4 clics sur les 11 URL promotionnelles listées; les rapports antérieurs mentionnaient 6 clics/3 744 impressions. Conserver les deux instantanés datés et ne pas mélanger leurs filtres.
+- OpenSEO n'a pas de connexion Search Console active. L'export suivi dans le dépôt reste la référence disponible; aucun nouvel export post-10 décembre n'a été trouvé.
+- Ne pas fusionner LineBet Sénégal avec LineBet général ni 888Starz bonus avec le tutoriel : leurs titres, canonicals et hreflang sont distincts et leurs intentions aussi.
