@@ -51,8 +51,8 @@ describe('homepage hero cleanup and unified match card', () => {
 
   it('styles the production card for graphite, ice-blue, responsive and accessible interaction states', () => {
     expect(conceptStyles).toContain('.cc3-card:hover')
-    expect(conceptStyles).toContain('.cc3-card:focus-within')
-    expect(conceptStyles).toContain('@media (max-width:420px)')
+    expect(conceptStyles).toContain('.cc3-card :focus-visible')
+    expect(conceptStyles).toContain('@media (max-width:380px)')
     expect(conceptStyles).toContain('@media (prefers-reduced-motion:reduce)')
     expect(conceptStyles).toContain('.cc3-vipslot')
     expect(conceptStyles).toContain('.cc3-otile')
