@@ -2449,3 +2449,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun H1, texte stratégique, SEO title, meta description, canonical, hreflang ou JSON-LD des pages protégées n'a été modifié. Aucun fichier VIP history ou flux de données n'a été touché.
 - Commit de correction le plus récent : `2ed3cd0724f80ab56d8252caa20e04f19944bae`. Comparaison avec `main` : 21 commits en avance, 12 fichiers modifiés dans le périmètre de la branche; aucun fichier de page SEO protégée autre que l'ajustement de rendu du composant client localisé.
 - CI du SHA courant non encore retournée par l'API au moment de cette mise à jour. Les contrôles visuels mobile/desktop restent à effectuer. Aucun merge ni déploiement.
+
+
+## 90. Suppression de l’illustration Motion encombrante du hero VIP — 14 décembre 2026
+
+- Branche dédiée : `fix/remove-vip-hero-motion-art-2026-12-14`, créée depuis le HEAD `a93fff7d5d4cb7c25bdc3f201c592f9b68a003c2` après le déploiement VIP précédent.
+- Cause : le hero réservait une colonne fixe de 230 px au trophée 3D, à ses orbites animées et à ses effets. Les règles mobiles réduisaient encore cette zone à une colonne dédiée, comprimant le titre et les avantages.
+- Correctif ciblé : suppression du bloc d’illustration, des animations Framer Motion et de leurs règles CSS; le hero devient une composition texte pleine largeur sur desktop et mobile. Le fond graphique sobre du hero, les textes, les formules, les CTA et les callbacks restent inchangés.
+- Le test de contrat `vip-emblem.test.ts` est mis à jour pour interdire le retour de l’illustration Motion et vérifier que le texte du hero utilise toute la largeur disponible.
+- Aucun fichier d’historique VIP, paiement, donnée, route ou page SEO protégée n’est modifié. Aucun merge ni déploiement n’est autorisé par cette correction.
+- À valider : tests ciblés, lint, TypeScript, build/export et captures Playwright du hero VIP en FR/EN/AR aux viewports 320, 360, 390, 768 et 1440 px. Comparer les captures au rendu précédent et vérifier l’absence de débordement.

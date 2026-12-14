@@ -58,9 +58,9 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(bottomNavSrc).toContain('<VipEmblem size={22} />')
     expect(navbarSrc).toContain("case 'vip': return <VipEmblem size={22} />")
     expect(navbarSrc).toContain('<VipEmblem size={20} active data-active="true" />')
-    expect(vipPlansSrc).toContain('vip-plans__motion-art')
-    expect(vipPlansSrc).toContain('vip-plans__trophy')
-    expect(vipPlansSrc).toContain('animate={{ y: [0, -7, 0], rotateY: [0, 8, 0, -8, 0] }}')
+    expect(vipPlansSrc).not.toContain('vip-plans__motion-art')
+    expect(vipPlansSrc).not.toContain('vip-plans__trophy')
+    expect(vipPlansSrc).not.toContain("from 'framer-motion'")
   })
 
   it('reste reconnaissable à petite taille : tracé simple, éclat à quatre branches', () => {
@@ -81,12 +81,12 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(emblemSrc).not.toMatch(/animate|AnimatePresence|whileTap|motion\./)
   })
 
-  it('garde le hero VIP lisible sur mobile avec le nouvel emblème trophée', () => {
-    expect(vipPlansSrc).toContain('@media(max-width:620px)')
-    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,1fr) 96px')
-    expect(vipPlansSrc).toContain('.vip-plans__hero-copy{min-width:0}')
-    expect(vipPlansSrc).toContain('.vip-plans__motion-art{flex:0 0 100px')
-    expect(vipPlansSrc).toContain('@media(max-width:360px)')
+  it('laisse toute la largeur du hero VIP au texte, sans illustration qui le comprime', () => {
+    expect(vipPlansSrc).toContain('.vip-plans__hero{display:block;min-height:190px')
+    expect(vipPlansSrc).toContain('.vip-plans__hero-copy{position:relative;z-index:1;max-width:820px}')
+    expect(vipPlansSrc).not.toContain('grid-template-columns:minmax(0,1fr) 96px')
+    expect(vipPlansSrc).not.toContain('grid-template-columns:minmax(0,1fr) 78px')
+    expect(vipPlansSrc).not.toContain('vip-plans__motion-art')
   })
 
 
