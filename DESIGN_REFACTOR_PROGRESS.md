@@ -2310,3 +2310,15 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Correction appliquée sur la même branche dédiée : ajout des seuls préfixes `vip` et `en/vip` à cette seconde allowlist. La fonction d'appariement exige un nom exact `.html` / `.txt` ou un chemin sous le préfixe suivi de `/`, ce qui maintient `vip-admin/` et `en/vip-evil.html` hors de l'exception.
 - Commit de correction : `29a5d5e8d822270e83ed146c6d458322fbc84257`. Les tests existants couvrent les shells HTML/RSC FR/EN, les JSON et archives exclus, ainsi que les chemins voisins rejetés.
 - État de validation au moment de cette mise à jour : commit publié sur la branche de PR #211; aucun résultat CI associé au nouveau SHA n'est encore retourné par l'API consultée. La correction n'est donc pas déclarée verte. Pas de fusion ni de transfert FTP avant les checks complets.
+
+
+## 84. Concept C — correction du rendu initial et affichage immédiat des pronostics — 14 décembre 2026
+
+- Branche active de cette tranche : `design/concept-c-universal-implementation-2026-12-14`, PR #214, dépôt principal uniquement. Dernier SHA poussé : `b942217a1db728eadfe221b8ad89846ed766c7b3`.
+- Le run précédent `49237050649` et son audit visuel `49237050671` ont échoué pendant les tests applicatifs, avant lint, TypeScript, build et captures complètes. Le job `deploy` ainsi que les jobs VIP et routage étaient `skipped`.
+- Cause directe du blocage révélée par les logs : `dayLabelFor()` utilisait par erreur `effectiveNow`, variable locale au composant et inaccessible dans le helper. Correction appliquée : le helper utilise son paramètre `now`. Une assertion dédiée verrouille cette portée.
+- Défaut d'affichage différé observé sur la page d'accueil : `MatchCenter` ajoutait la classe `.mc3d`, qui activait une règle CSS mettant les cartes à `opacity: 0` jusqu'à leur révélation par `IntersectionObserver`. Cela pouvait laisser les pronostics invisibles après le chargement de la page, en attendant l'intersection et l'animation.
+- Correction ciblée : suppression de l'activation du gate `.mc3d` sur MatchCenter. Les cartes restent visibles dès leur rendu, sans attente de révélation au scroll. Le chargement des données et les sources de pronostics ne sont pas modifiés. Un test interdit le retour de cette activation différée.
+- Commits successifs : `a683e616597995cf003d9e46f8f11d3e921e8aca` (helper), `52c82f042377700d277247d09c4ee3195b276b25` (test helper), `3ac4ecd64863bc952014785f3acc78a68e3e8ab5` (affichage immédiat), `b942217a1db728eadfe221b8ad89846ed766c7b3` (test affichage immédiat).
+- À faire avant toute validation : attendre le nouveau workflow déclenché par le dernier push, vérifier que son SHA correspond exactement au HEAD, puis obtenir tests, lint, TypeScript, build et audit visuel complets. Contrôler également les six viewports et les pages SEO protégées par comparaison avec `main`.
+- Ne pas fusionner ni déployer tant qu'un contrôle requis échoue ou qu'un workflow manque. Aucun changement de données, de flux de pronostics, de contenu SEO protégé, de VIP ou d'historique n'a été autorisé dans cette tranche.
