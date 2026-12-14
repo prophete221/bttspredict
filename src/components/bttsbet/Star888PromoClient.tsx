@@ -1,5 +1,3 @@
-'use client'
-
 import Image from 'next/image'
 import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 import { getPromoFaq } from '@/lib/promo-faq'
