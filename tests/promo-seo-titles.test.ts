@@ -197,7 +197,7 @@ describe('Promo metadata quality', () => {
     const rules = readFileSync(resolve(ROOT, 'public/.htaccess'), 'utf8')
     expect(rules).toContain('SetEnvIf Request_URI "^/_next/static/" immutable_next_asset')
     expect(rules).toContain('Header always set Cache-Control "public, max-age=31536000, immutable" env=immutable_next_asset')
-    expect(rules).toContain('Header always set Cache-Control "no-cache, no-store, must-revalidate"')
+    expect(rules).toContain('Header always set Cache-Control "no-cache, must-revalidate"')
   })
 
   it('keeps both promotional hubs within metadata snippet limits', () => {
