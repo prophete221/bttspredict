@@ -60,6 +60,7 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: locale === 'en' ? TITLE_EN : TITLE_AR,
+    description: locale === 'en' ? promoSeoDescription('melbet', 'en') : promoSeoDescription('melbet', 'ar'),
     url: articleUrl,
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
