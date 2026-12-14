@@ -296,7 +296,7 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
-export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes }: {
+export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen }: {
   match: MatchData
   index: number
   status: CardStatus
@@ -305,6 +305,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   additionalAnalysis?: ReactNode
   statusLabel?: string
   dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string }
+  onAnalysisOpen?: () => void
 }) {
   const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
   const vKeyFact = localized(match.aiKeyFact, match.aiKeyFactEn)
@@ -370,6 +371,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   const analysisPanel = hasDetails
     ? {
         summary: CC3_LABELS[lang].analyse ?? '🧠 Analyse et données',
+        onToggle: open => { if (open) onAnalysisOpen?.() },
         content: (
           <>
             {vKeyFact && <p><strong>{vKeyFact}</strong></p>}
