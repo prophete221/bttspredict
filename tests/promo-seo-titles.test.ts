@@ -196,8 +196,8 @@ describe('Promo metadata quality', () => {
   it('uses immutable caching only for fingerprinted static assets and keeps HTML uncached', () => {
     const rules = readFileSync(resolve(ROOT, 'public/.htaccess'), 'utf8')
     expect(rules).toContain('SetEnvIf Request_URI "^/_next/static/" immutable_next_asset')
-    expect(rules).toContain('Header always set Cache-Control "public, max-age=31536000, immutable" env=immutable_next_asset')
-    expect(rules).toContain('Header always set Cache-Control "no-cache, must-revalidate"')
+    expect(rules).toContain('Header set Cache-Control "public, max-age=31536000, immutable" env=immutable_next_asset')
+    expect(rules).toContain('Header always set Cache-Control "no-cache, no-store, must-revalidate"')
   })
 
   it('keeps both promotional hubs within metadata snippet limits', () => {
