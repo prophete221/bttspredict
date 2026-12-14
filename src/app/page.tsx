@@ -130,6 +130,7 @@ const datasetJsonLd = {
 export default function Home() {
   return (
     <div className="bp-site-page page-design page-design--home relative">
+      <link rel="preload" href="/predictions.json" as="fetch" crossOrigin="anonymous" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />

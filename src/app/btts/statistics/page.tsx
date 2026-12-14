@@ -7,12 +7,12 @@ const PAGE_URL = 'https://bttspredict.com/btts/statistics'
 const DESCRIPTION = "Découvrez les ligues suivies par BTTSPredict pour le marché BTTS. Aucun taux par ligue n’est publié sans résultats historiques et méthode de calcul vérifiables."
 
 export const metadata: Metadata = {
-  title: 'Statistiques BTTS par ligue : compétitions suivies',
+  title: 'Statistiques BTTS par ligue',
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Statistiques BTTS par ligue : compétitions suivies',
+    title: 'Statistiques BTTS par ligue',
     description: DESCRIPTION,
     url: PAGE_URL,
     type: 'article',

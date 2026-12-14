@@ -47,7 +47,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
           {/* ═══ Bloc marque + liens plateforme ═══ */}
           <div className="hp-footer-brand">
             <div className="hp-footer-brand__id">
-              <a href={home} className="flex items-center gap-2.5" aria-label={lang === 'en' ? 'BTTSPredict Match Intelligence — home' : lang === 'ar' ? 'BTTSPredict Match Intelligence — الرئيسية' : 'BTTSPredict Match Intelligence — accueil'}>
+              <a href={home} className="flex items-center gap-2.5" aria-label="BTTSPredict Match Intelligence">
               <BrandMark size={31} />
               <span>
                 <span className="nav-brand-name block text-sm font-bold text-papier tracking-tight">BTTSPredict</span>

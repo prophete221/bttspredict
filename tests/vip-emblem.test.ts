@@ -17,6 +17,7 @@ const bottomNavSrc = readFileSync(resolve(process.cwd(), 'src/components/bttsbet
 const navbarSrc = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/Navbar.tsx'), 'utf8')
 const vipPlansSrc = readFileSync(resolve(process.cwd(), 'src/app/vip/VipPlans.tsx'), 'utf8')
 const artCss = readFileSync(resolve(process.cwd(), 'src/app/art-2026.css'), 'utf8')
+const vipPageCss = readFileSync(resolve(process.cwd(), 'src/app/vip/vip.css'), 'utf8')
 
 const GOLD_HEXES = ['#F2D28C', '#f2d28c', '#d8c18e', '#f1d99f', '#d7b75a', '#f2d891', '#d9b65d']
 const NAV_CSS_LAYERS = [
@@ -92,9 +93,11 @@ describe('emblème VIP exclusif BTTSPredict', () => {
 
   it('présente les offres VIP comme une vitrine premium, avec Diamond+ prioritaire et palette graphite/saphir', () => {
     expect(vipPlansSrc).toContain('VIP storefront refresh: product-first hierarchy')
-    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1.12fr)')
-    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{transform:translateY(-7px)')
-    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{order:1;transform:none}')
+    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.82fr)')
+    expect(vipPlansSrc).toContain('border:1px solid #6EA8EC!important')
+    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{grid-column:1;grid-row:1;transform:none}')
+    expect(vipPlansSrc).toContain('.vip-plans__card--gold{grid-column:2;grid-row:1')
+    expect(vipPlansSrc).toContain('.vip-plans__card--trial{grid-column:3;grid-row:1')
     expect(vipPlansSrc).toContain('background:linear-gradient(135deg,#438FEA,#2563C9)')
     expect(vipPlansSrc).toContain('.vip-plans__how{grid-template-columns:.62fr 1.38fr')
   })
@@ -114,5 +117,17 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     }
     // L'onglet VIP mobile suit la palette lavande du système art-2026.
     expect(artCss).toContain('.bottomnav-tab--vip { color: #B7B8F3 !important; }')
+  })
+
+  it('unifies the VIP storefront, steps and checkout surfaces with the graphite/sapphire identity', () => {
+    expect(vipPageCss).toContain('--at-lav: var(--at-accent)')
+    expect(vipPageCss).toContain('--vipx-gold: var(--at-accent-bright)')
+    expect(vipPageCss).toContain('--vipx-line: var(--at-accent-line)')
+    expect(vipPageCss).toContain('.vip-crypto-backdrop {')
+    expect(vipPageCss).toContain('--at-lav: var(--at-accent)')
+    expect(vipPlansSrc).toContain('linear-gradient(120deg,#e8f5ff 0%,#82c6f2')
+    expect(vipPlansSrc).toContain('linear-gradient(90deg,#16334a,#c7e8ff')
+    expect(vipPlansSrc).not.toContain('#d9a64d')
+    expect(vipPlansSrc).not.toContain('#f8d98a')
   })
 })

@@ -308,16 +308,10 @@ export default function BttsTodayDashboard({
       ? lang === 'fr' ? 'Matchs avec pronostic' : lang === 'en' ? 'Matches with predictions' : 'مباريات لها توقعات'
       : lang === 'fr' ? 'Matchs affichés' : lang === 'en' ? 'Matches shown' : 'المباريات المعروضة'
   const countAriaLabel = lang === 'fr'
-    ? quickFilter === 'today'
-      ? `${animCount} matchs du jour affichés. Touchez pour revenir à tous les matchs avec pronostic.`
-      : `${animCount} matchs avec pronostic. Touchez pour filtrer les matchs du jour.`
+    ? `${countLabel} ${animCount}. ${quickFilter === 'today' ? 'Touchez pour revenir à tous les matchs avec pronostic.' : 'Touchez pour filtrer les matchs du jour.'}`
     : lang === 'en'
-      ? quickFilter === 'today'
-        ? `${animCount} matches today. Activate to show all prediction matches.`
-        : `${animCount} matches with predictions. Activate to filter today’s matches.`
-      : quickFilter === 'today'
-        ? `${animCount} مباراة اليوم. اضغط لعرض جميع المباريات ذات التوقعات.`
-        : `${animCount} مباراة لها توقعات. اضغط لعرض مباريات اليوم فقط.`
+      ? `${countLabel} ${animCount}. ${quickFilter === 'today' ? 'Activate to show all prediction matches.' : 'Activate to filter today’s matches.'}`
+      : `${countLabel} ${animCount}. ${quickFilter === 'today' ? 'اضغط لعرض جميع المباريات ذات التوقعات.' : 'اضغط لعرض مباريات اليوم فقط.'}`
 
   // ─── Render ───────────────────────────────────────────────────────────
   return (

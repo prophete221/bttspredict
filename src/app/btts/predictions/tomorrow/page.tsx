@@ -25,7 +25,7 @@ export default function BTTSPredictionsTomorrowPage() {
           </nav>
 
           <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-4"
-            style={{ backgroundColor: 'rgba(169, 196, 223, 0.12)', color: '#2F7DFF', border: '1px solid rgba(169, 196, 223, 0.25)' }}>
+            style={{ backgroundColor: 'rgba(169, 196, 223, 0.12)', color: '#80B8FF', border: '1px solid rgba(169, 196, 223, 0.25)' }}>
             BTTS · Demain
           </span>
           <AnimatedTitle
@@ -43,13 +43,13 @@ export default function BTTSPredictionsTomorrowPage() {
               Où consulter les autres sélections ?
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed">
-              La page des <Link href="/btts/predictions/today" className="text-[#2F7DFF] underline">pronostics du jour</Link> regroupe les picks publics disponibles et permet de filtrer les rencontres par date.
+              La page des <Link href="/btts/predictions/today" className="text-[#80B8FF] font-semibold underline underline-offset-2">pronostics du jour</Link> regroupe les picks publics disponibles et permet de filtrer les rencontres par date.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link href="#free-predictions" className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] font-bold text-sm transition-all"
-              style={{ backgroundColor: '#2F7DFF', color: '#FFFFFF' }}>
+              style={{ backgroundColor: '#2563C9', color: '#FFFFFF' }}>
               Voir les sélections ci-dessous ↓
             </Link>
             <Link href="/btts/predictions/today" className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] font-bold text-sm transition-all"

@@ -36,6 +36,9 @@ jobs:
       - name: Checkout redesign branch
         uses: actions/checkout@v4
 
+      - name: Clear stale visual evidence
+        run: rm -rf visual-audit visual-review-pack
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -87,11 +90,12 @@ jobs:
           exit 1
 
       - name: Capture complete screenshots of modified pages
+        id: capture
         run: node scripts/visual-audit-all-pages.mjs
         # No route allowlist: discover every generated HTML route in out/.
 
       - name: Prepare compact visual review evidence
-        if: always()
+        if: steps.capture.outcome == 'success'
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs/promises'
@@ -121,7 +125,7 @@ jobs:
           NODE
 
       - name: Upload compact visual review evidence
-        if: always()
+        if: steps.capture.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: bttspredict-visual-review-evidence
@@ -130,7 +134,7 @@ jobs:
           retention-days: 14
 
       - name: Upload modified-pages visual audit
-        if: always()
+        if: always() && steps.capture.outcome != 'skipped' && hashFiles('visual-audit/manifest.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: bttspredict-modified-pages-visual-audit

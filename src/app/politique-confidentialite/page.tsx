@@ -7,7 +7,7 @@ import { Navbar, Footer } from '@/components/bttsbet'
    ────────────────────────────────────────────────────────────── */
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/politique-confidentialite`
-const TITLE = 'Politique de confidentialité et données personnelles'
+const TITLE = 'Politique de confidentialité'
 const DESCRIPTION =
   'Politique de confidentialité de BTTSPredict : données de navigation, formulaires VIP, préférences de mesure d’audience et liens d’affiliation.'
 
