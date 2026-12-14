@@ -39,7 +39,7 @@ describe('hubs promotionnels FR/EN', () => {
     expect(source).toMatch(/avantages annoncés|avantages partenaires annoncés/i)
     expect(source).toMatch(/bonus de 300 %/)
     expect(source).toMatch(/cashback/)
-    expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
+    expect(source).toMatch(/usage international/)
     expect(source).not.toMatch(/garanti|guaranteed/i)
     expect(source).not.toMatch(/non confirmées|pas confirmées|n’ont pas été confirmées/)
   })
