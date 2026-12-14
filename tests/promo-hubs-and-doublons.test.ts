@@ -35,8 +35,8 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Confiance : les avantages partenaires confirmés sont affichés sur le hub FR.
-    expect(source).toMatch(/Avantages confirmés pour tous les partenaires|avantages partenaires confirmés/)
+    // Les avantages sont décrits comme annoncés et soumis aux règles locales.
+    expect(source).toMatch(/avantages annoncés|avantages partenaires annoncés/i)
     expect(source).toMatch(/bonus de 300 %/)
     expect(source).toMatch(/cashback/)
     expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
@@ -51,9 +51,9 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toMatch(/300% bonus, cashback, weekly bonuses and free spins every week/)
-    expect(source).toMatch(/every country worldwide/)
-    expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
+    expect(source).toMatch(/advertises a 300% bonus, cashback, weekly bonuses/)
+    expect(source).toMatch(/international use/)
+    expect(source).toMatch(/eligibility.*country and account/i)
   })
 
 
