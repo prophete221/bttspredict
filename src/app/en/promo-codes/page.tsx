@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'partner code tracked by BTTSPredict: 300% bonus, cashback, weekly bonuses and free spins every week, shared for international use, subject to local eligibility',
+    offer: 'partner code tracked by BTTSPredict: advertised 300% bonus, cashback and weekly benefits; eligibility depends on country and account',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     senegalHref: '/en/code-promo-linebet-senegal',
@@ -49,7 +49,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'partner code tracked by BTTSPredict: 300% bonus, cashback, weekly bonuses and free spins every week, usable in every country worldwide',
+    offer: 'partner code tracked by BTTSPredict: advertised 300% bonus, cashback and weekly benefits; eligibility depends on country and account',
     guideHref: '/en/code-promo-melbet',
     frHref: '/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -141,8 +141,8 @@ export default function PromoCodesHubPage() {
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
           <strong> btts221</strong> (888Starz). This hub lists the codes, the advertised partner benefits and the
-          links to the usage guides. Confirmed benefits for every partner: 300% bonus, cashback,
-          weekly bonuses and free spins every week; the codes are shared for international use; eligibility and terms vary by country and account.
+          links to the usage guides. Partner information advertises a 300% bonus, cashback, weekly bonuses
+          and free spins every week. Codes are shared for international use; eligibility and terms vary by country and account.
           The operator’s terms for your country and account remain the reference for eligibility and activation. 18+.
         </p>
 
@@ -179,9 +179,9 @@ export default function PromoCodesHubPage() {
           <h2 className={styles.sectionTitle}>How to use a promo code: the 4 steps</h2>
           <ol className={styles.steps}>
             <li><strong>01 — Copy the exact code</strong>: respect the casing (vipbtts lowercase; VISION221, Bttswin, btts221 with their capitals).</li>
-            <li><strong>02 — Open the sign-up flow</strong>: follow the process offered by the operator and enter the code in the displayed promo-code field.</li>
-            <li><strong>03 — Activate the offer</strong>: the 300% bonus, cashback, weekly bonuses and free spins show up in your account.</li>
-            <li><strong>04 — Read the details</strong>: the rules shown by the operator in your account detail the activation and use of the confirmed benefits.</li>
+            <li><strong>02 — Open the sign-up flow</strong>: follow the operator’s process; if a promo-code field is offered, enter the code there.</li>
+            <li><strong>03 — Activate the offer</strong>: check whether the offer appears in your account and read its terms before accepting. The code alone does not guarantee activation.</li>
+            <li><strong>04 — Read the details</strong>: the rules shown by the operator in your account detail the eligibility and activation of the advertised benefits.</li>
           </ol>
         </section>
 
@@ -190,26 +190,26 @@ export default function PromoCodesHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>What is the 1xBet promo code in 2026?</h3>
-              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.</p>
+              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). Partner information advertises a 300% bonus, cashback, weekly bonuses and free spins every week. Check eligibility by country and account.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
-              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. It is usable in every country worldwide, Senegal included, with the confirmed partner benefits: 300% bonus, cashback, weekly bonuses and free spins every week.</p>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. The code is shared for international use, including Senegal. Check the Linebet terms that apply to your country and account.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the Melbet code currently tracked by BTTSPredict. It remains usable in every country worldwide with the advertised benefits: 300% bonus, cashback, weekly bonuses and free spins every week. Check eligibility by country and account.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the Melbet code currently tracked by BTTSPredict. The code is shared for international use. Check the Melbet terms that apply to your country and account.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
-              <p className={styles.faqAnswer}>Copy <strong>btts221</strong> and enter it in the promo-code field provided by 888Starz during sign-up or deposit. The dedicated tutorial walks through each screen of the flow.</p>
+              <p className={styles.faqAnswer}>If 888Starz offers a promo-code field during sign-up or deposit, enter <strong>btts221</strong> there. Then check the offer and its terms in your account. The dedicated tutorial explains the flow.</p>
             </div>
           </div>
         </section>
 
         <p className={styles.disclaimer}>
           Betting is prohibited for under-18s. Sports betting carries risk: only stake what you can afford to lose.
-          BTTSPredict is an independent information site. The partner benefits (300% bonus, cashback, weekly bonuses, free spins every week) are commercial offers confirmed by BTTSPredict; the activation rules shown by the operator in your account remain the reference.
+          BTTSPredict is an independent information site. The partner benefits (300% bonus, cashback, weekly bonuses, free spins every week) are partner-advertised benefits; eligibility and activation rules depend on the operator, country and account.
         </p>
       </main>
       <Footer />
