@@ -107,27 +107,41 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([
-      fetch('/predictions.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/win-history.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([pred, hist]) => {
-      if (cancelled) return
-      const raw: FeedItem[] = [
-        ...(Array.isArray(pred?.free) ? pred.free : []),
-        ...(Array.isArray(pred?.predictions) ? pred.predictions : []),
-      ]
-      const normalizedItems: FeedItem[] = raw.map(item => ({
-        ...item,
-        predictions: getGeminiPicks(item),
-      }))
-      setItems(normalizedItems)
-      if (pred?.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
-      const map = new Map<string, HistoryRecord>()
-      const recs: HistoryRecord[] = hist?.geminiOnly === true ? hist.history || [] : []
-      for (const rec of recs) map.set(`${rec.match}|${rec.date}`, rec)
-      setResults(map)
-      setLoading(false)
-    })
+
+    // The public prediction feed is the primary content. Render it as soon as
+    // that request completes; historical results are enrichment and must never
+    // hold the match cards behind a second network request.
+    fetch('/predictions.json')
+      .then(response => (response.ok ? response.json() : null))
+      .catch(() => null)
+      .then(pred => {
+        if (cancelled) return
+        const raw: FeedItem[] = [
+          ...(Array.isArray(pred?.free) ? pred.free : []),
+          ...(Array.isArray(pred?.predictions) ? pred.predictions : []),
+        ]
+        const normalizedItems: FeedItem[] = raw.map(item => ({
+          ...item,
+          predictions: getGeminiPicks(item),
+        }))
+        setItems(normalizedItems)
+        if (pred?.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
+        setLoading(false)
+      })
+
+    // Load the history independently so a slow or unavailable archive cannot
+    // delay the first visible predictions.
+    fetch('/win-history.json')
+      .then(response => (response.ok ? response.json() : null))
+      .catch(() => null)
+      .then(hist => {
+        if (cancelled) return
+        const map = new Map<string, HistoryRecord>()
+        const recs: HistoryRecord[] = hist?.geminiOnly === true ? hist.history || [] : []
+        for (const rec of recs) map.set(`${rec.match}|${rec.date}`, rec)
+        setResults(map)
+      })
+
     return () => { cancelled = true }
   }, [])
 
