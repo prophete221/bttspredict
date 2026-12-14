@@ -32,6 +32,19 @@ describe('Concept C universal match-card adapters', () => {
     expect(protectedOverPage).toContain('legacyCard')
   })
 
+  it('starts the shared match-card clock only after hydration', () => {
+    const adapter = source('src/components/bttsbet/ConceptCMatchCard.tsx')
+    expect(adapter).toContain('const [clientNow, setClientNow] = useState(0)')
+    expect(adapter).toContain('useEffect(() => { setClientNow(Date.now()) }, [])')
+    expect(adapter).toContain('effectiveNow > 0 && fine === \'scheduled\'')
+    expect(source('src/components/bttsbet/CompetitionPageContent.tsx')).not.toContain('now={Date.now()}')
+    expect(source('src/components/bttsbet/FreePredictions.tsx')).not.toContain('now={Date.now()}')
+    const matchCenter = source('src/components/bttsbet/MatchCenter.tsx')
+    expect(matchCenter).toContain('useState<number>(0)')
+    expect(matchCenter).toContain('setNowTs(Date.now())')
+    expect(matchCenter).not.toContain('now={nowTs}')
+  })
+
   it('keeps family-specific analysis inside the shared collapsible panel', () => {
     const adapter = source('src/components/bttsbet/ConceptCMatchCard.tsx')
     expect(adapter).toContain('additionalAnalysis?: ReactNode')
