@@ -2230,6 +2230,11 @@ html, body {
 .correct-score-card__footer { min-height:48px; overflow:hidden; }
 .correct-score-card__footer span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
+/* Correct-score route now uses the universal Concept C shell; release the
+   retired fixed-height card grid so its real content and VIP slot can expand. */
+.correct-score-feed__grid { grid-auto-rows:auto !important; }
+.correct-score-feed__grid .cc3-card { height:auto !important; max-height:none !important; min-height:0 !important; margin-bottom:0 !important; }
+
 .page-design--home .hp-signal-ticker__group .fi-bookmaker-links { display:flex; flex:0 0 auto; align-items:center; gap:6px; }
 .page-design--home .hp-signal-ticker__group .fi-bookmaker-link { padding:2px 4px; }
 .page-design--home .hp-signal-ticker__group .fi-bookmaker-link img { max-height:14px; width:auto; object-fit:contain; }
