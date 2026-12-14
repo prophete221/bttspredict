@@ -472,7 +472,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     id: match.key,
     league: match.league,
     kickoff: match.time || '--:--',
-    dayLabel: dayLabelFor(match.date, lang, now) ?? undefined,
+    dayLabel: effectiveNow > 0 ? (dayLabelFor(match.date, lang, effectiveNow) ?? undefined) : undefined,
     status: fine === 'live' ? 'live' : fine === 'finished' ? 'finished' : 'upcoming',
     home: match.home,
     away: match.away,
