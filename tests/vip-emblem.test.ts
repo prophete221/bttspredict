@@ -81,6 +81,14 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(emblemSrc).not.toMatch(/animate|AnimatePresence|whileTap|motion\./)
   })
 
+  it('garde le hero VIP lisible sur mobile avec le nouvel emblème trophée', () => {
+    expect(vipPlansSrc).toContain('@media(max-width:620px)')
+    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,1fr) 96px')
+    expect(vipPlansSrc).toContain('.vip-plans__hero-copy{min-width:0}')
+    expect(vipPlansSrc).toContain('.vip-plans__motion-art{flex:0 0 100px')
+    expect(vipPlansSrc).toContain('@media(max-width:360px)')
+  })
+
   it('l\'ancien bandeau VIP doré (jamais rendu) est supprimé du codebase', () => {
     expect(existsSync(resolve(process.cwd(), 'src/components/bttsbet/StickyVipBandeau.tsx'))).toBe(false)
     expect(readLayer('src/components/bttsbet/index.ts')).not.toContain('StickyVipBandeau')
