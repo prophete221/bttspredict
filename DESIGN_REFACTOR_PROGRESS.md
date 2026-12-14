@@ -2382,3 +2382,27 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajout CI uniquement : produire un second artefact compact contenant le manifeste, les planches de contact et les 30 captures pleine résolution des cinq pages protégées (/ , /en, /en/btts-and-over-2-5-predictions-today, /en/over-2-5/predictions/today, /en/ai-correct-score-predictions) sur les six viewports. Ce paquet permet la revue sans récupérer les 563 Mo de captures complètes.
 - Les pages source page.tsx des cinq routes protégées ont été comparées entre main et la branche : empreintes SHA identiques pour les dix fichiers FR/EN concernés. Aucun titre, H1, texte, metadata ou signal SEO de ces pages n'a été changé dans ces fichiers.
 - Le pipeline CI doit être relancé sur le nouveau HEAD, puis le nouvel artefact compact doit être téléchargé et inspecté avant de décider de la fusion et du déploiement. Aucun merge, aucune mise en production à ce stade.
+
+
+## 2026-12-14 — Checkpoint documentaire faisant autorité
+
+- La PR #214 est **fusionnée** dans `main` par le commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`. Les anciens passages de ce document indiquant « PR ouverte », « aucun merge » ou « aucun déploiement » décrivent leur date historique et ne décrivent plus l'état Git courant.
+- Le run de production lié est [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588). Au dernier contrôle du 14 décembre, tests, garde-fous narratifs, lint et typecheck étaient verts; le build statique était encore en cours. Le transfert FTP et la vérification publique n'étaient pas confirmés. Ne pas transformer ce statut en « déployé » avant les preuves.
+- Mode utilisé : code-only + site-wide-cards. Les rafraîchissements ESPN/Gemini, résultats, historique, transferts et VIP ont été ignorés. L'upload FTP est conçu autour d'un manifeste et d'une allowlist, sans suppression générale; le nettoyage/pruning est exclu de ce mode.
+- Le rapport de référence courant est `docs/project/reports/ETAT_DOCUMENTATION_ET_METHODES_2026-12-14.md`; l'index de hiérarchie documentaire est `docs/INDEX_DOCUMENTATION.md`.
+- Le README a été actualisé pour supprimer le statut de novembre qui disait encore que les corrections n'étaient pas poussées et que la direction globale n'était pas publiée. Les anciens détails datés restent archivés comme historique.
+- Le contrôle automatisé de 178 routes × 6 viewports (1 068 captures, 0 échec de capture) est une preuve d'exécution de capture, pas une validation humaine pleine résolution de toutes les pages. La revue visuelle en production reste à faire après confirmation FTP.
+- La mesure runtime du délai avant apparition du premier pronostic reste requise; les captures statiques ne mesurent pas cette latence.
+- Cette mise à jour documentaire n'autorise aucune modification des pages SEO protégées, des données, des historiques, des paiements ou du code de production.
+
+### Règle de lecture des checkpoints
+
+Les entrées précédentes de ce fichier ne sont pas supprimées : elles sont des journaux historiques. Pour connaître l'état courant, lire le dernier checkpoint daté, puis le rapport d'état correspondant. Ne jamais reprendre une ancienne instruction « aucun merge/déploiement » sans vérifier le SHA et le workflow actuels.
+
+### Prochaine reprise obligatoire
+
+1. Lire ce checkpoint et le rapport d'état.
+2. Vérifier le résultat final du run #2731 et l'étape FTP.
+3. Si publication confirmée, vérifier les pages publiques et mener l'audit visuel qualitatif.
+4. Mesurer le délai du premier pronostic visible sur mobile 390 px et desktop 1440 px.
+5. Relever chaque fichier/méthode candidat à déprécier avec ses références/imports/tests/workflows avant toute suppression.
