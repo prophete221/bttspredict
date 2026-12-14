@@ -460,6 +460,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
         analysisPanel={analysisPanel}
         extraMarkets={buildExtraMarketRows(match.aiExtendedMarkets, match.home, match.away, lang)}
         showIdBadge={false}
+        dataAttributes={dataAttributes}
       />
     </div>
   )
