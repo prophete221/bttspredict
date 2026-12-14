@@ -35,6 +35,7 @@ describe('Concept C universal match-card adapters', () => {
   it('starts the shared match-card clock only after hydration', () => {
     const adapter = source('src/components/bttsbet/ConceptCMatchCard.tsx')
     expect(adapter).toContain('const [clientNow, setClientNow] = useState(0)')
+    expect(adapter).toContain("Number.isFinite(now) && now > 0")
     expect(adapter).toContain('useEffect(() => { setClientNow(Date.now()) }, [])')
     expect(adapter).toContain('effectiveNow > 0 && fine === \'scheduled\'')
     expect(adapter).toContain('getDakarDayDiff(date, new Date(now))')
