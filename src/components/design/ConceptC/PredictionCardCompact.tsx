@@ -304,7 +304,7 @@ function MarketRow({
         <span className="cc3-mname"><Target size={13} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(market.name)}</span>
         {market.primary && labels.probabilityLabel && <span className="cc3-prob-label">{stripCardEmoji(labels.probabilityLabel)}</span>}
       </span>
-      <span className="cc3-side cc3-side--on">
+      <span className={`cc3-side cc3-side--on cc3-side--${market.pick}`} data-pick={market.pick}>
         {market.pick === "oui"
           ? <><Check size={12} strokeWidth={2.8} aria-hidden="true" />{stripCardEmoji(labels.yes)}</>
           : <><X size={12} strokeWidth={2.8} aria-hidden="true" />{stripCardEmoji(labels.no)}</>}
