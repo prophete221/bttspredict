@@ -94,3 +94,13 @@ Le mot `legacy` ne signifie pas automatiquement « mort » :
 - Les tests `legacy-auth-security` et `legacy-credential-cleanup` sont des garde-fous de sécurité/nettoyage des anciennes valeurs de navigateur. Leur nom ne prouve pas qu'ils sont inutiles.
 
 Cette vérification est ciblée, pas un audit exhaustif de tous les fichiers. Aucun de ces éléments n'a été supprimé ou désactivé. Pour chaque autre candidat, compléter la recherche d'import, d'exécution, de workflow et de test avant de conclure.
+
+
+## Addendum d'exécution — 14 décembre 2026, contrôle 12:03 UTC
+
+- Le run #2731 / `49279389588` a progressé : sauvegarde HTML distante et préparation des commandes de rollback terminées avec succès.
+- L'étape FTP ciblée (job `151617938232`, étape 39) est toujours `in_progress`. Les étapes de publication .htaccess et vérifications live/sitemap/hreflang ne sont pas encore exécutées.
+- Le build, les tests, narrative guards, lint, typecheck, manifeste, allowlist et garde de conservation des archives sont réussis.
+- Le pruning distant est conditionnellement exclu pour le push `[code-only]`; il ne doit pas être déclenché manuellement. Les suppressions statiques AR restent désactivées dans le workflow courant.
+- Conclusion : **publication non confirmée**. Ne pas inspecter la nouvelle version comme déployée ni poursuivre l'audit visuel de production avant la fin du job et les vérifications live.
+- La feuille de route a été réordonnée sur cette branche documentaire; PR #215 reste en brouillon et non fusionnée.
