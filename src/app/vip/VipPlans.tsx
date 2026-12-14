@@ -5,6 +5,7 @@
 import type { Locale } from '@/lib/i18n'
 import VipEmblem from '@/components/bttsbet/VipEmblem'
 import { CryptoLogo } from './CryptoLogos'
+import { motion } from 'framer-motion'
 
 type Props = { lang: Locale; onStartTrial: () => void; onStartPaid: (plan: 'gold' | 'diamond') => void }
 
@@ -145,7 +146,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
   const t = COPY[lang]
   return (
     <section className="vip-plans vipx-shell" aria-labelledby="vip-plans-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-      <div className="vip-plans__hero">
+      <motion.div className="vip-plans__hero" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: 'easeOut' }}>
         <div className="vip-plans__hero-copy">
           <span className="vipx-eyebrow"><i />{t.eyebrow}</span>
           <h1 id="vip-plans-title">{t.title}</h1>
@@ -160,7 +161,7 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
           <div className="vip-plans__emblem-ring"><VipEmblem size={64} active /></div>
           <small>BTTSPREDICT</small>
         </div>
-      </div>
+      </motion.div>
 
       <div className="vip-plans__section-head">
         <div><span className="vipx-eyebrow"><i />{lang === 'fr' ? 'LES FORMULES' : lang === 'ar' ? 'الباقات' : 'MEMBERSHIP PLANS'}</span>
