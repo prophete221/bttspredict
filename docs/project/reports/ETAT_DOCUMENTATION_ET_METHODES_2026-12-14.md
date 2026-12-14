@@ -1,0 +1,84 @@
+# Rapport d'état documentaire et méthodes — 14 décembre 2026
+
+## Périmètre et source de vérité
+
+- Dépôt : `prophete221/bttspredict`.
+- Révision de base : fusion PR #214, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Branche documentaire : `docs/refresh-roadmap-readme-reports-2026-12-14`.
+- Production : run GitHub Actions [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588), déclenché par le commit de fusion.
+- État au dernier contrôle : build statique en cours; aucune confirmation FTP/publication. Les contrôles tests, narrative guards, lint et typecheck étaient verts. Les rafraîchissements de données étaient ignorés en mode code-only.
+
+Ce rapport est un checkpoint daté. Le statut de production doit être actualisé après la fin du run, sans extrapoler depuis un build ou une fusion.
+
+## Décisions et protections à conserver
+
+1. Dépôt de travail unique : `prophete221/bttspredict`. Ne pas reprendre `prophetebeta`, `bttsbet.online` ou un miroir comme base du site principal.
+2. Toute intervention se fait sur une branche dédiée; pas de modification directe de `main`.
+3. Pas de merge ou de déploiement sans autorisation explicite correspondant au périmètre.
+4. Les pages SEO protégées gardent leurs textes, titres, descriptions, canonicals, hreflang et autres signaux. Le changement de rendu visuel approuvé pour la PR #214 ne vaut pas autorisation générale de retoucher leur contenu.
+5. Ne pas toucher aux flux de pronostics, archives, historique public/VIP, paiements, administration ou données partenaires lors d'une tâche documentaire.
+6. Ne jamais supprimer ni réécrire un fichier historique simplement parce qu'il semble ancien. Vérifier ses références, consommateurs et workflows avant toute dépréciation.
+7. Pas de page de maintenance/interstitielle pendant les publications.
+
+## Fusion #214 et déploiement associé
+
+- PR #214 : fusionnée, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
+- Périmètre : extension du shell Concept C aux cartes de pronostics et au Match Center.
+- Contrôles vus au dernier état : tests de régression, garde-fous narratifs, ESLint et TypeScript réussis.
+- Étape build statique : en cours au dernier relevé.
+- FTP, vérifications des routes, sitemap/hreflang et preuve de production : pas encore confirmés.
+- Les étapes de rafraîchissement ESPN/Gemini, vérification des résultats, historique, transferts et VIP ont été ignorées par le mode code-only.
+
+Run à suivre : [Build & Deploy #2731](https://github.com/prophete221/bttspredict/actions/runs/49279389588).
+
+## Méthodes actuelles et méthodes à ne pas confondre
+
+| Sujet | Référence actuelle | À ne pas faire / interprétation erronée |
+|---|---|---|
+| Développement local | `npm ci --legacy-peer-deps`, `npm run dev` | Ne pas supposer qu'un vieux lockfile ou un `npm install` libre est équivalent. |
+| Tests | `npm test` (Vitest) | Ne pas annoncer que lint/build valent tests applicatifs. |
+| Lint | `npm run lint` | Ne pas ignorer une erreur ni ajouter des désactivations ESLint sans justification et test. |
+| TypeScript | `npx tsc --noEmit` | Ne pas se fier uniquement au build Next.js, surtout si une configuration historique ignore les erreurs. |
+| Export | `npm run build -- --webpack` dans le workflow de production | Ne pas publier un dossier `out/` d'un build ancien ou non associé au SHA courant. |
+| Prévisualisation export | `npm start` sert `out/` avec `serve` sur le port 3000 | Ce n'est pas `next start`; le projet est exporté statiquement. |
+| Production | GitHub Actions `.github/workflows/deploy.yml` puis FTP LWS | Ne pas utiliser Vercel comme chemin de production, ni copier manuellement des fichiers hors procédure. |
+| Publication code-only | Push autorisé avec marqueur `[code-only]`; `[site-wide-cards]` élargit l'allowlist aux pages/cartes rendues nécessaires | Ne pas confondre code-only avec un déploiement de données ou une exécution complète ESPN/Gemini. |
+| Mode manuel | `workflow_dispatch` expose les modes décrits dans le workflow (full/code/vip) | Ne pas inventer un mode ni réutiliser les options d'un ancien workflow sans relire le YAML actuel. |
+| FTP | Manifeste, préflight, allowlist, sauvegarde et commandes ciblées; pas de suppression générale en mode code-only | Ne pas employer un miroir FTP avec suppression, un `lftp mirror --delete` improvisé ou une purge manuelle. |
+| Audit visuel | Captures multi-routes/viewports + inspection réelle + tests runtime | Un nombre de captures sans revue humaine ne prouve pas que chaque écran est visuellement validé. |
+| SEO | Comparaison des métadonnées et textes avant/après, routes protégées explicitement exclues | Ne pas réutiliser des chiffres GSC datés comme s'ils étaient actuels. |
+
+## Documentation : hiérarchie et statut
+
+- `DESIGN_REFACTOR_PROGRESS.md` : journal de travail détaillé et reprise obligatoire; ses anciens checkpoints restent historiques, le dernier addendum daté fait foi.
+- `README.md` : présentation du produit et procédures générales; les statuts de déploiement y sont datés.
+- `docs/project/reports/ETAT_PROJET.md` : état synthétique du projet.
+- `docs/project/reports/JOURNAL_PROJET.md` : chronologie des sessions.
+- `RAPPORT_REFONTE_PR.md` : rapport technique historique de refonte; l'addendum #214 précise le statut actuel.
+- `GLM_MASTER_EXECUTION_REPORT.md` et `GLM_TASK_003/004/005_REPORT.md` : rapports de missions antérieures. Ils ne sont pas des instructions d'exécution actuelles.
+- Audits SEO, promo, benchmark et design datés : conserver leurs constats avec leur date/périmètre; ne pas les présenter comme une mesure courante.
+- `CHATGPT_PROJECT_CONTEXT.md` et `PROJECT_MEMORY.md` : documents de passation; le dernier checkpoint daté prime sur les anciennes consignes contradictoires.
+
+## Fichiers, méthodes et données historiques
+
+Un nom contenant `legacy`, `old`, `archive`, `backup`, `deprecated` ou une date ancienne ne suffit pas à prouver qu'un fichier est inutilisé. Avant de supprimer ou remplacer :
+1. rechercher les imports, références, scripts, tests, workflows et liens documentaires;
+2. distinguer fichier de production, fixture de test, archive historique, capture et sauvegarde;
+3. vérifier si un alias ou un ancien chemin est encore demandé par les tests ou par le SEO;
+4. produire une liste des consommateurs et une preuve d'absence d'usage avant toute suppression;
+5. isoler la suppression dans un changement dédié, avec tests et revue.
+
+Les données publiques `predictions.json`, `win-history.json`, les archives et les données VIP ne sont pas des artefacts jetables. Ne pas les nettoyer lors d'une simple maintenance documentaire.
+
+## Travail restant après ce checkpoint
+
+1. Laisser le run #2731 terminer et consigner son résultat réel.
+2. Si le run réussit, vérifier l'étape FTP et contrôler les routes publiques, le sitemap, les canonicals et les hreflang avant de déclarer la publication.
+3. Effectuer la revue visuelle de production page par page, en FR/EN/AR et aux viewports prévus; distinguer capture automatisée et validation humaine.
+4. Mesurer le délai d'apparition du premier pronostic sur mobile et desktop.
+5. Identifier les fichiers/méthodes réellement morts par analyse des références et non par leur nom; ne rien supprimer dans cette passe documentaire.
+6. Mettre à jour ce rapport, la feuille de route et le README avec le SHA/run et les preuves réelles après chaque étape.
+
+## Limites de cette mise à jour
+
+Cette passe modifie la documentation uniquement. Elle ne modifie aucun code applicatif, aucune donnée, aucun fichier SEO, aucun secret, aucun workflow et aucun réglage FTP. Aucun merge ni déploiement de cette branche documentaire n'est effectué ici.
