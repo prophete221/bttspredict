@@ -1,3 +1,16 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — SUPPRESSION DU HERO MOTION QUI MASQUE LE TITRE VIP
+
+- Contrôle de production après le déploiement de PR #219 : le navigateur live sur `/vip` confirme que le trophée doré du hero recouvre partiellement les mots « BTTSPREDICT » et « ESPACE VIP ». Le visuel prend trop de place et détourne la lecture. La structure générale observée est Hero → Formules (Découverte, Gold, Diamond+) → Comment ça marche → Note de risque → Historique VIP → Footer.
+- La capture `1000558565.webp` présente dans les sources est une carte de match, pas le hero VIP. Les fichiers `preview-mobile.png` et `preview-desktop.png` montrent le parcours de paiement crypto, pas le hero de la page d'abonnement. Le diagnostic du hero est donc fondé sur l'inspection directe de la page live.
+- Branche dédiée : `fix/vip-hero-motion-overlap-2026-12-14`, créée depuis le `main` déployé après PR #219.
+- `src/app/vip/VipPlans.tsx` : suppression complète du trophée 3D, des orbites, de l'énergie animée et de la dépendance Motion dans le hero. Le hero conserve son fond de stade, mais redevient un bloc clair et lisible : titre, description, preuves d'accès/paiement, CTA « Voir les formules » et « Historique VIP ». Ajout de l'ancre `#vip-plans-offers` sur l'en-tête des formules; le lien `#historique-vip` réutilise l'ancre déjà présente.
+- Mobile : les deux CTA s'alignent en grille compacte; le titre et les preuves prennent toute la largeur sans colonne décorative.
+- `tests/vip-emblem.test.ts` mis à jour pour interdire le retour de l'art Motion et vérifier les deux CTA et les ancres.
+- Aucun changement à `VipWinHistory.tsx`, ses données, son rendu, sa route, ses ancres ou son mécanisme de rafraîchissement. Aucun changement aux paiements, données, contenus ni métadonnées SEO protégés.
+- HEAD de cette branche : mise à jour du composant et des tests poussée; attendre CI et audit visuel desktop/mobile avant de déclarer la correction terminée. Pas de merge ni de déploiement autorisé pour cette nouvelle correction.
+
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — VITRINE VIP PREMIUM
 
 - Demande : refonte de la mise en page globale de l'espace VIP pour présenter les abonnements comme des produits premium, sans aspect blog ni surcharge visuelle.
