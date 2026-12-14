@@ -296,13 +296,15 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
 
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
-export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis }: {
+export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes }: {
   match: MatchData
   index: number
   status: CardStatus
   lang: Locale
   now: number
   additionalAnalysis?: ReactNode
+  statusLabel?: string
+  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string }
 }) {
   const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
   const vKeyFact = localized(match.aiKeyFact, match.aiKeyFactEn)
@@ -439,7 +441,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms` }}>
       <PredictionCardCompact
         data={cc3Data}
-        labels={CC3_LABELS[lang]}
+        labels={statusLabel ? { ...CC3_LABELS[lang], done: statusLabel } : CC3_LABELS[lang]}
         homeLogoSlot={match.homeLogo ? <span className="cc3-logoslot"><TeamLogo src={match.homeLogo} name={match.home} /></span> : undefined}
         awayLogoSlot={match.awayLogo ? <span className="cc3-logoslot"><TeamLogo src={match.awayLogo} name={match.away} /></span> : undefined}
         countdownLabel={countdownLabel}
