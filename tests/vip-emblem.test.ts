@@ -85,6 +85,7 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(vipPlansSrc).toContain('.vip-plans__hero{display:block;min-height:190px')
     expect(vipPlansSrc).toContain('.vip-plans__hero-copy{position:relative;z-index:1;max-width:820px}')
     expect(vipPlansSrc).not.toContain('grid-template-columns:minmax(0,1fr) 96px')
+    expect(vipPlansSrc).not.toContain('grid-template-columns:minmax(0,1fr) 78px')
     expect(vipPlansSrc).not.toContain('vip-plans__motion-art')
   })
 
