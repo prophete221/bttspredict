@@ -1,3 +1,15 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — RÉGRESSION VIP MOBILE ET FILTRES HOME EN
+
+- Branche dédiée : `fix/vip-mobile-home-date-shells-2026-12-14`, issue de `main` après la fusion de PR #218 (base `75849ceb168c3fbfefce99320f5c740c5b7bc3da`).
+- Diagnostic du déploiement #218 : le transfert a utilisé `[code-only]` sans `[site-wide-cards]`. Le journal FTP confirme `renderedPages=false` et `includeRenderedPages=false`; les documents HTML localisés tels que `en/index.html` ont donc été exclus, alors que seul le shell racine FR bénéficie de l'exception. Cela explique les filtres présents dans le code de `MatchCenter` mais absents sur l'accueil EN en production.
+- Le dépôt prévoit déjà le mode `[code-only] [site-wide-cards]` : publication des shells HTML/RSC différentiels et de leurs assets, tout en excluant les JSON de pronostics, les historiques et les archives. Pour corriger l'accueil EN, le prochain déploiement devra utiliser ce mode; aucun rafraîchissement de données ni prune distant.
+- Contrôle navigateur live : sur desktop, la page VIP montre les trois formules, leurs boutons et l'historique VIP sans erreur visible. Le contrôle mobile n'a pas pu être effectué dans la session navigateur; ne pas déclarer le rendu mobile validé.
+- Correctif responsive préparé sur `VipPlans.tsx` : le nouveau trophée utilisait `.vip-plans__motion-art`, alors que les règles mobile principales visaient encore l'ancien sélecteur `.vip-plans__emblem`. Ajout d'une grille mobile avec largeur minimale garantie au texte, trophée réduit et seuil spécifique sous 360 px. Test de contrat ajouté dans `tests/vip-emblem.test.ts`.
+- Aucun code, donnée, route, ancre, comportement, affichage ni mécanisme de mise à jour de l'historique VIP n'a été touché. Aucun flux, paiement ou donnée partenaire modifié.
+- CI, build et audit visuel mobile/desktop à exécuter sur le HEAD de cette branche. Pas de PR fusionnée ni de déploiement à ce stade. Toute mise en production nécessite une autorisation explicite et le marqueur `[code-only] [site-wide-cards]`; préserver toutes les données JSON et archives.
+ 
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — CORRECTION DES CONTRATS CI
 
 - Branche dédiée : `feat/prediction-filters-vip-visuals-2026-12-14`, PR #218 en brouillon. Dernier commit de cette correction : `33bcc4341b27c5469e76310baf35579263b804b1`.
