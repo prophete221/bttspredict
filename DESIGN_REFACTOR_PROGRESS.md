@@ -2393,3 +2393,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Ajout CI uniquement : produire un second artefact compact contenant le manifeste, les planches de contact et les 30 captures pleine résolution des cinq pages protégées (/ , /en, /en/btts-and-over-2-5-predictions-today, /en/over-2-5/predictions/today, /en/ai-correct-score-predictions) sur les six viewports. Ce paquet permet la revue sans récupérer les 563 Mo de captures complètes.
 - Les pages source page.tsx des cinq routes protégées ont été comparées entre main et la branche : empreintes SHA identiques pour les dix fichiers FR/EN concernés. Aucun titre, H1, texte, metadata ou signal SEO de ces pages n'a été changé dans ces fichiers.
 - Le pipeline CI doit être relancé sur le nouveau HEAD, puis le nouvel artefact compact doit être téléchargé et inspecté avant de décider de la fusion et du déploiement. Aucun merge, aucune mise en production à ce stade.
+
+
+## MISE À JOUR — 14 DÉCEMBRE 2026 — CARTES CONCEPT C SUR LES DEUX PAGES EN
+
+- Sur `/en/over-2-5/predictions/today`, suppression du paramètre `legacyCard` qui forçait l'ancienne carte. La page utilise désormais l'adaptateur Concept C partagé, avec `marketFilter="over25"` conservé.
+- Sur `/en/btts-and-over-2-5-predictions-today`, retrait du mode de présentation éditoriale afin d'utiliser la présentation standard Concept C. Le filtre métier combiné reste strict : les deux sélections publiques validées sont requises.
+- Les contrôleurs de date existants (Aujourd'hui / Demain / Après-demain, libellés localisés) restent actifs dans `FreePredictions`. Les marchés complémentaires ne s'affichent que lorsqu'ils sont présents et valides dans le flux source : Team Over, corners, cartons, score exact et buteur possible. Aucune valeur n'est fabriquée.
+- Aucun H1, texte stratégique, SEO title, meta description, canonical, hreflang ou JSON-LD des pages protégées n'a été modifié. Aucun fichier VIP history ou flux de données n'a été touché.
+- Commit de correction le plus récent : `2ed3cd0724f80ab56d8252caa20e04f19944bae`. Comparaison avec `main` : 21 commits en avance, 12 fichiers modifiés dans le périmètre de la branche; aucun fichier de page SEO protégée autre que l'ajustement de rendu du composant client localisé.
+- CI du SHA courant non encore retournée par l'API au moment de cette mise à jour. Les contrôles visuels mobile/desktop restent à effectuer. Aucun merge ni déploiement.
