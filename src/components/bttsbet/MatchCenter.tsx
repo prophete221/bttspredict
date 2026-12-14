@@ -338,7 +338,6 @@ function MatchCard({ m, lang, results, nowTs }: {
     homeLogo,
     awayLogo,
     aiPicks,
-    dataSource: m.dataSource,
     matchCountHome: m.matchCountHome,
     matchCountAway: m.matchCountAway,
     aiKeyFact: m.ai_key_fact,
