@@ -200,3 +200,11 @@
 - `VipWinHistory.tsx` lit `/win-history.json` et sélectionne les victoires de l'historique principal, sans filtre VIP.
 - Le Worker contient une table privée `vip_publications`, mais aucune route publique de lecture n'a été trouvée; ne pas exposer les enregistrements privés.
 - Anomalie ouverte : le panneau nommé « Historique VIP » n'est pas une archive indépendante des publications VIP. Décision produit nécessaire avant changement; aucune donnée modifiée.
+
+
+## 2026-12-14 — Export GSC et statut des pages partenaires
+
+- Retrouvé et extrait `bttspredict.com-Performance-on-Search-2026-12-09.xlsx` (période 10 nov.–7 déc.). `/ar/code-promo-melbet` : 4 clics, 3 024 impressions, CTR 0,13 %, position 25,25; LineBet Sénégal 0/388; 888Starz bonus 0/299; 1xBet EN 0/202.
+- Les pages partenaires actuellement live contiennent déjà les codes, bénéfices confirmés, étapes, FAQ et liens officiels; 18 routes vérifiées HTTP 200, index/follow, liens affiliés sponsorisés.
+- Le contenu courant date du 10 décembre, après la fin de la fenêtre GSC. La refonte est considérée publiée; attendre une fenêtre GSC postérieure au 10 décembre avant de réécrire.
+- Conserver l'écart entre l'export page-level (4 clics/11 pages) et l'ancien rapport (6 clics/3 744 impressions), sans mélanger les périmètres.
