@@ -1,3 +1,34 @@
+# MISE À JOUR — 15 DÉCEMBRE 2026 — PLAN D'EXÉCUTION TECHNIQUE (PHASE 3 — 5 LOTS, EN ATTENTE DE VALIDATION)
+
+## Cadre de la session
+- Demande du propriétaire : le complément Phase 2 est validé comme base de préparation des corrections ; produire un **plan d'exécution technique détaillé en 5 lots indépendants** (1 pages arabes, 2 anciennes pages match, 3 chargement des pronostics, 4 SEO technique, 5 refonte visuelle), sans modifier le code ni la production.
+- Livrable : `reports/glm-audit/IMPLEMENTATION_PLAN.md` — pour chaque lot : fichiers concernés, modifications envisagées, risques, tests, critères précis de validation, protections SEO/fonctionnelles ; branches isolées par lot (`glm/lot1-…` → `glm/lot5-…`), commits atomiques préfixés (`LOT1:`…), procédure de rollback (revert sélectif + sauvegarde FTP), modes de déploiement futurs documentés.
+- **Aucun fichier applicatif, CSS, texte, metadata, configuration, donnée, route, serveur ni parcours modifié.** Le commit de cette session ne contient que `reports/glm-audit/IMPLEMENTATION_PLAN.md` (nouveau) et cette mise à jour de journal.
+
+## Points clés du plan (vérifiés dans le dépôt le 15/12)
+- Ordre recommandé : LOT 2 (403 → 404 propre) → LOT 3 (compression, flux compacts, graine accueil) → LOT 4 (hreflang confirmé) → LOT 1 (AR, décision produit) → LOT 5 (refonte visuelle, sous-lots L0→L10).
+- **Raffinement technique ajouté** (correctif 403/S2) : la règle doit tester `%{REQUEST_FILENAME}/index.html !-f` (et non un simple `!-f`), sinon les matchs vivants seraient cassés ; une seule règle `^((en/)?match)/` couvre FR+EN ; les répertoires résiduels sans `index.html` répondent alors 404 avec la page du site.
+- LOT 1 : matrice de restauration par famille — T1 (7 URL, 210 impr., pos 1,12–5,92), T2 (12 URL, 41 impr., 2 clics), 20 fiches match **non restaurables** (données expirées, équivalents FR/EN morts) ; jalon préalable = audit de complétude des traductions AR ; `locale-route-policy` + `prune-arabic-nonpromo` + `.htaccess` doivent être étendus ensemble (test croisé d'égalité des listes ajouté au plan).
+- LOT 3 : C1 compression en premier (zéro code, −89 % attendu, précompression si LWS ignore `mod_deflate`), puis C3 Navbar (l. 162), C4 graine `MatchCenter` (accueil FR/EN sans graine confirmé), C2 flux compacts (modèle `correct-score-feed.json`), C6 sortie du JSON des 2 chunks (710 Ko + 523 Ko), C5 dédoublonnage/`no-store` (`useCompetitionFeed.ts:15`, décision métier fraîcheur).
+- LOT 4 : correctif page protégée n°1 = `englishOnlyAlternates` → `frEnAlternates(path,'en')` (helpers vérifiés `src/lib/seo.ts:48–61`) ; 4 pages non-match (paires uniquement pour les langues réellement servies) ; normalisation postbuild `hrefLang`→`hreflang` en option ; sitemap/robots intouchés.
+- LOT 5 : reprise stricte de `REDESIGN_PROPOSAL.md` (L0→L10, une branche par sous-lot) ; CSS recompté : 10 feuilles `src/app` = 25 337 lignes (+3 modules promo = 27 067) ; captures avant/après par sous-lot, baseline avant déjà archivée.
+- Décisions propriétaire listées D-A → D-J (§0.5 du plan) ; aucune redirection ni restauration automatique ; aucun merge ni déploiement.
+
+## État de reprise (protocole §11.6)
+- **Dernière phase active :** Phase 3 — plan d'exécution technique (5 lots) (TERMINÉE, en attente de validation).
+- **Dernière tâche terminée :** dépôt de `reports/glm-audit/IMPLEMENTATION_PLAN.md` + mise à jour de ce journal sur la branche audit.
+- **Tâche exacte à reprendre :** ATTENTE DE VALIDATION des décisions D-A → D-J et de l'ordre d'exécution ; ensuite, création de la branche du premier lot autorisé (recommandé : LOT 2).
+- **Branche / dernier SHA :** `glm/seo-safe-technical-repair-2026-12-14` ; base du plan : `2cd557a0dab14ea7af712c834738919e2c1b555b` (Phase 2) ; SHA du commit du plan : tête de branche après push (communiqué au propriétaire).
+- **État CI du dernier SHA :** non déclenchée (documentation seule) — ne pas déclarer verte.
+- **Routes couvertes :** aucune route modifiée ; le plan couvre 39 URL AR (CSV), 242 URL match (CSV), 7 routes à double fetch, 5 pages hreflang (dont page protégée n°1), toutes familles visuelles.
+- **Langues et viewports inspectés :** FR/EN/AR publiés ; 390/768/1440 px prévus pour la validation de chaque lot.
+- **Tests réellement exécutés :** aucun (documentation seule) ; baseline de référence inchangée : Vitest 1 099 verts, lint/tsc/build verts, 8 vérifications post-build (`TEST_BASELINE.md`).
+- **Défauts ou blocages ouverts :** décisions D-A→D-J ; hreflang page protégée n°1 = accord explicite requis ; fraîcheur `/competitions` (`no-store`) = décision métier ; cache de bord LWS pouvant servir des 403 après correction.
+- **Prochaine action unique :** obtenir les autorisations par lot ; aucun merge, aucun déploiement sans accord explicite distinct.
+- **Autorisation merge/deploy :** NON — aucune fusion ni publication tant que le propriétaire ne l'a pas explicitement accordée.
+
+---
+
 # MISE À JOUR — 15 DÉCEMBRE 2026 — AUDIT GÉNÉRAL COMPLET AVANT REFONTE (PHASE 1 GLM — TERMINÉE, ARRÊT OBLIGATOIRE)
 
 ## Cadre de la session
