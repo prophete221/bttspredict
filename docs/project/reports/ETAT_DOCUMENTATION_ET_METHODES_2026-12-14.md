@@ -6,7 +6,7 @@
 - Révision de base : fusion PR #214, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
 - Branche documentaire : `docs/refresh-roadmap-readme-reports-2026-12-14`.
 - Production : run GitHub Actions [49279389588](https://github.com/prophete221/bttspredict/actions/runs/49279389588), déclenché par le commit de fusion.
-- État au dernier contrôle : build statique en cours; aucune confirmation FTP/publication. Les contrôles tests, narrative guards, lint et typecheck étaient verts. Les rafraîchissements de données étaient ignorés en mode code-only.
+- État au dernier contrôle : build statique, copie routage, correction `lang`, manifeste et installation de `lftp` réussis; préflight FTP sécurisé en cours. Allowlist, sauvegarde distante, transfert FTP et publication non confirmés. Tests, narrative guards, lint et typecheck verts; rafraîchissements de données ignorés en mode code-only.
 
 Ce rapport est un checkpoint daté. Le statut de production doit être actualisé après la fin du run, sans extrapoler depuis un build ou une fusion.
 
@@ -25,7 +25,7 @@ Ce rapport est un checkpoint daté. Le statut de production doit être actualis�
 - PR #214 : fusionnée, commit `34be2430e9e7bf9d8d14e56f845b8a04bc65f6e6`.
 - Périmètre : extension du shell Concept C aux cartes de pronostics et au Match Center.
 - Contrôles vus au dernier état : tests de régression, garde-fous narratifs, ESLint et TypeScript réussis.
-- Étape build statique : en cours au dernier relevé.
+- Build statique : réussi. Copie routage, correction des attributs `lang`, manifeste et installation de `lftp` : réussis. Préflight FTP sécurisé : en cours. Allowlist, sauvegarde distante, transfert FTP et vérifications publiques : non confirmés.
 - FTP, vérifications des routes, sitemap/hreflang et preuve de production : pas encore confirmés.
 - Les étapes de rafraîchissement ESPN/Gemini, vérification des résultats, historique, transferts et VIP ont été ignorées par le mode code-only.
 
