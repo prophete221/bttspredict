@@ -104,3 +104,16 @@ Cette vérification est ciblée, pas un audit exhaustif de tous les fichiers. Au
 - Le pruning distant est conditionnellement exclu pour le push `[code-only]`; il ne doit pas être déclenché manuellement. Les suppressions statiques AR restent désactivées dans le workflow courant.
 - Conclusion : **publication non confirmée**. Ne pas inspecter la nouvelle version comme déployée ni poursuivre l'audit visuel de production avant la fin du job et les vérifications live.
 - La feuille de route a été réordonnée sur cette branche documentaire; PR #215 reste en brouillon et non fusionnée.
+
+
+## Addendum de production vérifiée — 14 décembre 2026
+
+Le run #2731 / `49279389588` est terminé en succès. FTP allowlist : 1 675 chemins confirmés, code 0, aucune suppression générale. `.htaccess` STOR direct réussi. Canonical 4/4; sitemap HTTP 200, 79 URL, 15/15 pages promotionnelles contrôlées, 0 erreur; allowlist AR 16/16. Le rollback n'a pas été invoqué. Les suppressions AR et le pruning distant ont été ignorés selon les conditions du workflow.
+
+Contrôles HTTP publics échantillonnés : accueil FR/EN, tableaux BTTS/Over, combiné, VIP et promos AR ciblées en 200. Les routes promos arabes répondent avec `lang=ar` et `dir=rtl`. `/ar/` n'est pas une page publiée dans le sitemap; son 404 ne prouve donc pas une régression. L'ancienne route `/ar/bonus-888starz-btts221` reste en 200 et listée; examiner le doublon/canonical avant décision.
+
+Le flux `predictions.json` est daté du 14-12-2026 02:15Z et `win-history.json` du 14-12-2026 02:24Z. La page VIP montre les plans avant l'historique; aucun paiement réel n'a été effectué.
+
+Mesure navigateur de la homepage : placeholder puis 29 cartes visibles dans une fenêtre observée de 0 à 5 secondes. Le navigateur ne permettait pas de lire les API Performance/console; aucune mesure exacte en millisecondes n'est disponible. Cause isolée : MatchCenter attendait `Promise.all` entre le flux pronostics et l'historique. Correctif et test en PR #216, encore draft/non fusionnée.
+
+**Anomalie SEO ouverte confirmée :** `/maintenance.html` répond 200, manque de meta description et ne contient que `robots=noarchive`; robots.txt autorise le crawl. Les pages `/predictions-archive/` et `/vip-admin/admin.html` ont respectivement `noindex,follow` et `noindex,nofollow`. Corriger la page maintenance sur une branche dédiée.
