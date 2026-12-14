@@ -292,8 +292,12 @@ function MatchCard({ m, lang, results, nowTs }: {
   results: Map<string, HistoryRecord>
   nowTs: number
 }) {
+  const t = translationsFor(lang)
   const record = results.get(`${m.match}|${m.date}`)
   const isFinished = hasFinalResult(record)
+  const statusLabel = isFinished
+    ? record?.status === 'WON' ? t.home2.mcWon : record?.status === 'LOST' ? t.home2.mcLost : t.home2.mcVerifying
+    : undefined
   const matchStatus = getDakarMatchStatus(m.date, m.time, new Date(nowTs))
   const cardStatus: 'scheduled' | 'live' | 'finished' = isFinished
     ? 'finished'
@@ -345,6 +349,8 @@ function MatchCard({ m, lang, results, nowTs }: {
       status={cardStatus}
       lang={lang}
       now={nowTs}
+      statusLabel={statusLabel}
+      dataAttributes={{ 'data-match': m.match, 'data-match-date': m.date, 'data-match-league': m.league }}
     />
   )
 }
