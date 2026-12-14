@@ -166,7 +166,7 @@
    largeur garde la composition desktop d'origine.) */
 .cc3-act .cc3-btn{flex:1;justify-content:center;min-width:0}
 @container cc3card (min-width:700px){
-  .cc3-main{grid-template-columns:340px 1fr 296px;align-items:center;padding:13px 16px;gap:0;min-height:86px}
+  .cc3-main{grid-template-columns:minmax(240px,.95fr) minmax(300px,1.3fr) minmax(230px,.85fr);align-items:center;padding:13px 16px;gap:0;min-height:86px}
   .cc3-teams{justify-content:flex-start;padding-inline-end:16px}
   .cc3-tname{font-size:13px}
   .cc3-score{font-size:16px}
@@ -182,7 +182,7 @@
 /* ── Responsive : mobiles étroits (390 px et moins) ── */
 @media (max-width:380px){
   .cc3-top{gap:8px}
-  .cc3-mkt{grid-template-columns:92px 54px 1fr 40px;gap:8px}
+  .cc3-mkt{grid-template-columns:minmax(76px,1.1fr) auto minmax(34px,1fr) auto;gap:6px}
   .cc3-btn{font-size:11px;padding:6px 10px}
   .cc3-rrow{flex-wrap:wrap}
   .cc3-vipcover{padding:4px 8px}
@@ -190,8 +190,8 @@
 
 /* ── Responsive : très étroit (320 px) ── */
 @media (max-width:340px){
-  .cc3-main{padding:10px}
-  .cc3-mkt{grid-template-columns:84px 50px 1fr 38px;gap:6px}
+  .cc3-main{padding:9px}
+  .cc3-mkt{grid-template-columns:minmax(70px,1.05fr) auto minmax(30px,1fr) auto;gap:5px}
   .cc3-mname,.cc3-side{font-size:11px}
   .cc3-teams{gap:8px}
   .cc3-logo{width:26px;height:26px;font-size:8.5px}
