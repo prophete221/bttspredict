@@ -182,3 +182,14 @@
 - Le script `prune-archives.mjs` est un shim non destructif; test confirme 125 fichiers conservés byte-identiques. Les instructions historiques « 90 archives » sont obsolètes.
 - Scripts de nettoyage AR/FTP et audit visuel courant identifiés comme actifs. Les scripts de capture lot 2 avec chemins/ports locaux codés en dur sont historiques.
 - README corrigé dans la branche PR #215. Aucun code ou archive supprimé.
+
+
+## 2026-12-14 — Audits SEO, promotionnel, VIP et visuel
+
+- Cinq pages SEO protégées vérifiées en HTTP 200 avec title, description, canonical, hreflang, robots et H1; aucun signal protégé modifié.
+- 18 routes promotionnelles du sitemap vérifiées : 200, index/follow, codes et liens affiliés corrects, `rel=sponsored nofollow`. Les pages LineBet Sénégal/général et 888Starz bonus/tutoriel restent distinctes.
+- Search Console/GA4 non connectés dans OpenSEO; aucun export GSC brut récent retrouvé. Pas de refonte éditoriale SEO spéculative.
+- VIP : ancre #historique-vip et ordre des plans validés; historique entièrement chargé; aucune transaction réelle.
+- QA homepage à ~970 px : pas de défaut structurel; 390 px et 1440 px non inspectés visuellement par le navigateur interactif. Les captures Playwright PR #216 sont en cours.
+- Données odds nulles sur plusieurs rencontres confirmées dans predictions.json; ne pas inventer les cotes.
+- PR #216 (latence) et #217 (maintenance noindex) : tests/lint/typecheck/build réussis; captures visuelles en cours; aucun merge/deploy.
