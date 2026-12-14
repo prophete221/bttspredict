@@ -132,9 +132,12 @@ export default function MatchCenter({ initialLocale }: { initialLocale?: Locale 
 
   // Compte à rebours temps réel — cadence 30 s, synchronisée sur l'horloge du navigateur.
   useEffect(() => {
-    setNowTs(Date.now())
+    const frame = window.requestAnimationFrame(() => setNowTs(Date.now()))
     const id = window.setInterval(() => setNowTs(Date.now()), 30_000)
-    return () => window.clearInterval(id)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearInterval(id)
+    }
   }, [])
 
   // Tous les picks Gemini à venir restent visibles; la date Dakar retire les
