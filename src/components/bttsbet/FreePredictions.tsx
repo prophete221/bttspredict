@@ -394,6 +394,13 @@ function PredictionCard({ match, index, initialLocale }: { match: MatchData; ind
       lang={lang}
       now={Date.now()}
       additionalAnalysis={additionalAnalysis}
+      onAnalysisOpen={() => {
+        trackAffiliateAction('platform', 'prediction_view', `card-expand:${window.location.pathname}`, {
+          match: match.match,
+          market: 'BTTS',
+          lang,
+        })
+      }}
     />
   )
 }
