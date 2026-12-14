@@ -58,7 +58,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'code partenaire suivi par BTTSPredict : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, utilisable dans tous les pays du monde',
+    offer: 'code partenaire suivi par BTTSPredict : bonus 300 % annoncé, cashback et avantages hebdomadaires ; éligibilité selon le pays et le compte',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -138,14 +138,14 @@ export default function CodesPromoHubPage() {
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Espace partenaires · codes et accès directs</p>
-            <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
+            <h1 className={styles.title}>Codes promo bookmakers 2026 : 4 codes partenaires</h1>
             <p className={styles.intro}>
               BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
-              <strong> btts221</strong> (888Starz). Cette page récapitule les codes, les avantages partenaires confirmés
-              et les guides d’utilisation. Avantages confirmés pour tous les partenaires : bonus de 300 %, cashback,
-              bonus hebdomadaires et free spins gratuits chaque semaine ; les codes sont utilisables dans tous les pays
-              du monde. Les modalités d’activation affichées par l’opérateur restent la référence dans votre compte. 18+.
+              <strong> btts221</strong> (888Starz). Cette page récapitule les codes, les avantages annoncés et les guides d’utilisation. Les informations partenaires
+              mentionnent un bonus de 300 %, du cashback, des bonus hebdomadaires et des free spins chaque semaine.
+              Les codes sont communiqués pour un usage international ; l’éligibilité et les conditions varient selon
+              le pays et le compte. Les règles de l’opérateur restent la référence. 18+.
             </p>
           </div>
           <div className={styles.heroAside} aria-label="Résumé des partenaires">
@@ -194,8 +194,8 @@ export default function CodesPromoHubPage() {
           <h2 className={styles.sectionTitle}>Comment utiliser un code promo : les 4 étapes</h2>
           <ol className={styles.steps}>
             <li><strong>01 — Copier le code exact</strong> : respectez la casse (vipbtts en minuscules ; VISION221, Bttswin, btts221 avec leurs majuscules).</li>
-            <li><strong>02 — Ouvrir l’inscription</strong> : suivez le parcours proposé par l’opérateur et saisissez le code dans le champ promotionnel affiché.</li>
-            <li><strong>03 — Activer l’offre</strong> : le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins s’affichent dans votre compte.</li>
+            <li><strong>02 — Ouvrir l’inscription</strong> : suivez le parcours proposé par l’opérateur ; si un champ promotionnel est proposé, saisissez-y le code.</li>
+            <li><strong>03 — Activer l’offre</strong> : vérifiez si l’offre apparaît dans votre compte et lisez ses conditions avant validation. Le code seul ne garantit pas son activation.</li>
             <li><strong>04 — Lire les modalités</strong> : les règles affichées par l’opérateur dans votre compte détaillent l’éligibilité et l’activation des avantages annoncés.</li>
           </ol>
         </section>
@@ -205,7 +205,7 @@ export default function CodesPromoHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le code promo 1xBet en 2026 ?</h3>
-              <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Les avantages partenaires annoncés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, avec un code utilisable dans tous les pays du monde.</p>
+              <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Les informations partenaires annoncent un bonus de 300 %, du cashback, des bonus hebdomadaires et des free spins chaque semaine. Vérifiez l’éligibilité selon le pays et le compte.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel code promo Linebet pour le Sénégal ?</h3>
@@ -217,7 +217,7 @@ export default function CodesPromoHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>
-              <p className={styles.faqAnswer}>Copiez <strong>btts221</strong> et saisissez-le dans le champ promotionnel proposé par 888Starz lors de l’inscription ou du dépôt. Le tutoriel de la page dédiée détaille chaque écran du parcours.</p>
+              <p className={styles.faqAnswer}>Si 888Starz propose un champ promotionnel lors de l’inscription ou du dépôt, saisissez-y <strong>btts221</strong>. Vérifiez ensuite l’offre et ses conditions dans votre compte. Le tutoriel dédié détaille le parcours.</p>
             </div>
           </div>
         </section>
