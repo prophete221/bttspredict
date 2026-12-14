@@ -131,6 +131,36 @@ describe('Match Center Gemini-only publication', () => {
     expect(container.querySelector('a[href*="barcelona-vs-arsenal"]')).toBeNull()
   })
 
+  it('renders prediction cards before the history request finishes', async () => {
+    const kickoff = futureDakarKickoff(2)
+    const pick = testPick('Fast Feed Home', 'Premier League', kickoff.time, kickoff.date)
+    let releaseHistory: ((response: { ok: boolean; json: () => Promise<{ geminiOnly: boolean; history: never[] }> }) => void) | undefined
+    const pendingHistory = new Promise<{ ok: boolean; json: () => Promise<{ geminiOnly: boolean; history: never[] }> }>(resolve => {
+      releaseHistory = resolve
+    })
+
+    const fetchMock = vi.fn((url: string) => {
+      if (url === '/predictions.json') {
+        return Promise.resolve({ ok: true, json: async () => ({ free: [pick] }) })
+      }
+      return pendingHistory
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { container } = render(<MatchCenter initialLocale="fr" />)
+    await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(1))
+    expect(fetchMock).toHaveBeenCalledWith('/win-history.json')
+    expect(container.textContent).toContain('Fast Feed Home')
+
+    releaseHistory?.({ ok: true, json: async () => ({ geminiOnly: true, history: [] }) })
+  })
+
+  it('preloads the public prediction feed before client hydration on the homepage', () => {
+    const home = readFileSync('src/app/page.tsx', 'utf8')
+    expect(home).toContain('<link rel="preload" href="/predictions.json" as="fetch"')
+    expect(home).toContain('crossOrigin="anonymous"')
+  })
+
   it('covers every current public-feed Gemini card with a generated FR/EN Match route', () => {
     const feed = JSON.parse(readFileSync('public/predictions.json', 'utf8'))
     const raw: Array<Record<string, unknown>> = Array.isArray(feed.free) ? feed.free : Array.isArray(feed.predictions) ? feed.predictions : []
