@@ -2449,3 +2449,17 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Aucun H1, texte stratégique, SEO title, meta description, canonical, hreflang ou JSON-LD des pages protégées n'a été modifié. Aucun fichier VIP history ou flux de données n'a été touché.
 - Commit de correction le plus récent : `2ed3cd0724f80ab56d8252caa20e04f19944bae`. Comparaison avec `main` : 21 commits en avance, 12 fichiers modifiés dans le périmètre de la branche; aucun fichier de page SEO protégée autre que l'ajustement de rendu du composant client localisé.
 - CI du SHA courant non encore retournée par l'API au moment de cette mise à jour. Les contrôles visuels mobile/desktop restent à effectuer. Aucun merge ni déploiement.
+
+
+---
+
+# 14 DÉCEMBRE 2026 — NOUVELLE MISSION GLM À PÉRIMÈTRE SEO STRICT
+
+- Branche isolée créée : `glm/seo-safe-technical-repair-2026-12-14`, basée sur `main` au SHA `a93fff7d5d4cb7c25bdc3f201c592f9b68a003c2`.
+- Feuille de route contractuelle : `GLM_ROADMAP_SEO_SAFE_2026-12-14.md`.
+- Règle prioritaire : toute URL ayant reçu au moins un clic GSC sur 90 jours, une position moyenne <= 10, une performance historique ou une protection explicite est classée protégée. Données GSC manquantes = protégée par défaut.
+- Seules les pages promotionnelles existantes avec zéro clic sur 90 jours ET 28 jours, sans position top 10, et inscrites dans la liste blanche préalable, peuvent recevoir des corrections de titres et textes.
+- Les corrections techniques sont permises sur le site entier uniquement si elles préservent les textes, titres, structure éditoriale, metadata, canonicals, hreflang, données structurées, indexabilité et liens SEO des pages protégées.
+- GLM doit produire les listes `SEO_PROTECTED_URLS.csv` et `SEO_EDITABLE_PROMO_URLS.csv`, un audit technique intégral, les preuves avant/après, les résultats complets des tests et un rapport final.
+- Aucun changement des données métier, pronostics, historiques VIP, paiements, workers, D1, tracking affilié ou production. Aucun merge, aucune PR fusionnée, aucun déploiement.
+- Reprise obligatoire : lire la feuille de route complète et ce fichier avant tout travail. En cas de doute sur une URL ou une modification, ne pas intervenir et signaler le blocage.
