@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { promoSeoH1 } from '../src/lib/promo-seo'
+import { promoSeoH1, promoSeoTitle, promoSeoDescription } from '../src/lib/promo-seo'
 
 const ROOT = resolve(__dirname, '..')
 const OUT = resolve(ROOT, 'out')
@@ -126,6 +126,34 @@ describe('Promo page integrity', () => {
     expect(client).toMatch(/bonus de 300 %/)
     expect(client).toMatch(/tous les pays du monde, Sénégal inclus/)
     expect(client).not.toMatch(/ne confirme|disponibilité.*non confirmée|éligibilité non confirmée/)
+  })
+})
+
+describe('Promo metadata quality', () => {
+  it('keeps every promo title concise and every description within snippet length', () => {
+    const languages = ['fr', 'en', 'ar'] as const
+    const brands = ['linebet', '1xbet', 'melbet', '888starz'] as const
+    for (const lang of languages) {
+      for (const brand of brands) {
+        const title = promoSeoTitle(brand, lang)
+        const description = promoSeoDescription(brand, lang)
+        expect(title.length, `${brand}/${lang} title: ${title}`).toBeLessThanOrEqual(60)
+        expect(description.length, `${brand}/${lang} description: ${description}`).toBeLessThanOrEqual(160)
+        expect(title).toContain(brand === '1xbet' ? '1xBet' : brand === '888starz' ? '888Starz' : brand === 'melbet' ? 'Melbet' : 'Linebet')
+        expect(description).toContain(brand === 'linebet' ? 'VISION221' : brand === '1xbet' ? 'vipbtts' : brand === 'melbet' ? 'Bttswin' : 'btts221')
+      }
+      for (const variant of ['senegal', 'tutorial'] as const) {
+        const title = promoSeoTitle(variant === 'senegal' ? 'linebet' : '888starz', lang, variant)
+        const description = promoSeoDescription(variant === 'senegal' ? 'linebet' : '888starz', lang, variant)
+        expect(title.length, `${variant}/${lang} title: ${title}`).toBeLessThanOrEqual(60)
+        expect(description.length, `${variant}/${lang} description: ${description}`).toBeLessThanOrEqual(160)
+      }
+    }
+  })
+
+  it('keeps each bookmaker intent distinct in French titles', () => {
+    const titles = ['linebet', '1xbet', 'melbet', '888starz'].map(brand => promoSeoTitle(brand as 'linebet' | '1xbet' | 'melbet' | '888starz', 'fr'))
+    expect(new Set(titles).size).toBe(4)
   })
 })
 
