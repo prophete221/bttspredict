@@ -152,3 +152,7 @@ La refonte éditoriale transactionnelle est déjà visible en production sur les
 
 ### Correction de l'observation sur GiftPopup
 Le popup 1xBet n'est pas automatique au chargement : `GiftPopup.tsx` l'affiche seulement après un défilement au-delà de 30 %, l'exclut des pages VIP/promo et mémorise la fermeture pour la session (ou la journée sur la page Over 2.5 prioritaire). Il est clairement étiqueté comme publicité. Le rapport visuel l'a déclenché en scrollant; aucune correction requise.
+
+
+### Mesure instrumentée — délai du premier pronostic
+Playwright/Performance Navigation API sur production : 390×844 DCL 161–223 ms, Load 1 432 ms, 0 carte au DCL, première carte 11 721–11 794 ms; 1440×900 DCL 165 ms, Load 1 517 ms, 0 carte au DCL, première carte 11 851 ms. `predictions.json` répond en 53–59 ms et `win-history.json` en 94–99 ms. Aucun console error; aucun overflow (document 380 px/390, 1 430 px/1 440). Diagnostic : HTML initial vide, cartes ajoutées après hydratation client. L'attente Promise.all est secondaire; le réseau ne justifie pas 12 s. PR #216 injecte un seed de build dans l'état initial SSR et sépare l'historique; attendre ses mesures Playwright pour confirmer la correction.
