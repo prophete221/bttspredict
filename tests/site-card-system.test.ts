@@ -101,6 +101,7 @@ describe('Cross-site card family and visual audit coverage', () => {
   })
   it('classifies aborted ESPN logo image requests as browser cancellations, not HTTP failures', () => {
     expect(audit).toContain('error.resourceType === "image" && abortedHost === "a.espncdn.com"')
+    expect(audit).toContain('"fetch", "script", "stylesheet", "other", "image"')
     expect(audit).toContain('genuine DNS, timeout and 4xx/5xx failures retain their own error codes')
   })
   it('clears stale screenshots and identifies the exact commit/run in each audit artifact', () => {
