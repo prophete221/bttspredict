@@ -227,7 +227,7 @@ try {
               .filter(element => element.getClientRects().length > 0 && !element.closest('[hidden],[aria-hidden="true"]'))
               .map(element => ({
                 level: Number(element.tagName.slice(1)),
-                text: (element.innerText || "").trim().replace(/\\s+/g, " ").slice(0, 160)
+                text: (element.innerText || "").trim().replace(/\s+/g, " ").slice(0, 160)
               })),
             lang: document.documentElement.getAttribute("lang") || "",
             dir: document.documentElement.getAttribute("dir") || "",
@@ -329,7 +329,7 @@ try {
 
           const vipWriteRequests = [];
           page.on("request", request => {
-            if (request.method() === "POST" && /\\/api\\/vip\\//.test(request.url())) {
+            if (request.method() === "POST" && /\/api\/vip\//.test(request.url())) {
               vipWriteRequests.push({ method: request.method(), url: request.url() });
             }
           });
