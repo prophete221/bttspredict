@@ -304,7 +304,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   now: number
   additionalAnalysis?: ReactNode
   statusLabel?: string
-  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string }
+  dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string; 'data-kickoff'?: string }
   onAnalysisOpen?: () => void
 }) {
   const localized = (fr?: string, en?: string) => selectLocalizedAnalysis(fr, en, lang)
