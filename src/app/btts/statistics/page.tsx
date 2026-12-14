@@ -11,7 +11,8 @@ const DESCRIPTION = "Découvrez les ligues suivies par BTTSPredict pour le march
 export const metadata: Metadata = {
   title: 'Statistiques BTTS par ligue : compétitions suivies',
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
+  // LOT 4 (M4.2) : aucun alternate EN annoncé — /en/btts/statistics n'est pas publié (M4.0).
+  alternates: { canonical: PAGE_URL, languages: { fr: PAGE_URL, 'x-default': PAGE_URL } },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Statistiques BTTS par ligue : compétitions suivies',

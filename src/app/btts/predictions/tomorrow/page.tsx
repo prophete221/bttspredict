@@ -8,7 +8,8 @@ import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 export const metadata: Metadata = {
   title: 'Pronostics BTTS de demain',
   description: 'Sélections BTTS de demain affichées uniquement après validation. Aucun résultat futur n’est garanti. 18+.',
-  alternates: { canonical: 'https://bttspredict.com/btts/predictions/tomorrow' },
+  // LOT 4 (M4.2) : aucun alternate EN annoncé — /en/btts/predictions/tomorrow n'est pas publié (M4.0).
+  alternates: { canonical: 'https://bttspredict.com/btts/predictions/tomorrow', languages: { fr: 'https://bttspredict.com/btts/predictions/tomorrow', 'x-default': 'https://bttspredict.com/btts/predictions/tomorrow' } },
   robots: { index: true, follow: true },
 }
 

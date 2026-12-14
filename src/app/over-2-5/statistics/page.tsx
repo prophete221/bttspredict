@@ -9,7 +9,8 @@ const DESCRIPTION = 'Les statistiques Over 2,5 par championnat ne sont pas publi
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: 'https://bttspredict.com/over-2-5/statistics' },
+  // LOT 4 (M4.2) : aucun alternate EN annoncé — /en/over-2-5/statistics n'est pas publié (M4.0).
+  alternates: { canonical: 'https://bttspredict.com/over-2-5/statistics', languages: { fr: 'https://bttspredict.com/over-2-5/statistics', 'x-default': 'https://bttspredict.com/over-2-5/statistics' } },
   robots: { index: false, follow: true },
   openGraph: {
     title: `${TITLE} | BTTSPredict`,
