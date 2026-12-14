@@ -43,7 +43,7 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
 import type { ReactNode } from "react";
-import { Banknote, BrainCircuit, Check, ClipboardList, Clock3, Flame, Flag, Gem, Hourglass, LockKeyhole, Star, Target, Trophy, X, ChartNoAxesCombined } from "lucide-react";
+import { Banknote, BrainCircuit, Check, ClipboardList, Clock3, Flame, Flag, Gem, Hourglass, LockKeyhole, Star, Target, Trophy, X, Zap, ChartNoAxesCombined } from "lucide-react";
 
 export type ConceptCStatus = "upcoming" | "live" | "finished";
 export type ConceptCSide = "oui" | "non";
