@@ -5,7 +5,10 @@ import Link from 'next/link'
 import { ArrowUpRight, CalendarDays, Trophy } from 'lucide-react'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { formatCompetitionDate, type CompetitionFeedSnapshot, type CompetitionMatch, type CompetitionPageData } from '@/lib/competition-pages'
-import { useCompetitionFeed } from './useCompetitionFeed'\nimport ConceptCMatchCard from './ConceptCMatchCard'\nimport { resolveTeamLogo } from '@/lib/teamLogos'\nimport type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
+import { useCompetitionFeed } from './useCompetitionFeed'
+import ConceptCMatchCard from './ConceptCMatchCard'
+import { resolveTeamLogo } from '@/lib/teamLogos'
+import type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
