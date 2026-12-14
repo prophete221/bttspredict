@@ -1,3 +1,14 @@
+# MISE À JOUR — 14 DÉCEMBRE 2026 — CORRECTION DES CONTRATS CI
+
+- Branche dédiée : `feat/prediction-filters-vip-visuals-2026-12-14`, PR #218 en brouillon. Dernier commit de cette correction : `33bcc4341b27c5469e76310baf35579263b804b1`.
+- Trois assertions de tests devenues obsolètes ont été réalignées sur le code réellement autorisé : état vide des compétitions basé sur `visibleMatches`, absence du mode éditorial/ancienne carte forcée sur les deux routes EN, et contrôle du trophée Motion réellement présent dans le hero VIP.
+- Le workflow `visual-preview.yml` n'incluait pas la branche active dans ses déclencheurs `push`. La branche a été ajoutée pour que les prochains commits déclenchent aussi l'audit visuel.
+- Le paquet visuel compact possède encore un point à vérifier : une ancienne exécution a signalé une capture protégée manquante. La capture `mobile-320` existe bien dans la configuration du script d'audit; il faut examiner le manifeste frais et corriger la sélection uniquement si le nouveau run reproduit l'erreur.
+- Aucun changement de logique métier, données, flux, paiements, historique VIP ou texte/métadonnée SEO protégé. Aucune fusion ni mise en production.
+- CI du nouveau HEAD pas encore disponible au moment de cette note. Ne pas considérer les tests comme verts avant les nouveaux runs et la revue des captures desktop/mobile.
+
+---
+
 # MISE À JOUR — 14 DÉCEMBRE 2026 — CHANTIER FILTRES / CARTES / VIP
 
 - Branche dédiée : `feat/prediction-filters-vip-visuals-2026-12-14`. PR #218 ouverte en brouillon vers `main`; aucune fusion ni mise en production à ce stade.
