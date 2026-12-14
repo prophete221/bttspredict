@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { promoSeoH1 } from '../src/lib/promo-seo'
+import { promoSeoDescription, promoSeoH1, promoSeoTitle } from '../src/lib/promo-seo'
 
 const ROOT = resolve(__dirname, '..')
 const OUT = resolve(ROOT, 'out')
@@ -48,37 +48,20 @@ describe('Promo page integrity', () => {
     expect(readFileSync(resolve(ROOT, file), 'utf8')).toContain(code)
   })
 
-  it('states the owner-confirmed partner benefits on both shared promo clients', () => {
+  it('uses partner-announced language and operator eligibility caveats in shared clients', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
-    const source = [localized, star].join('\n')
-    expect(source).toMatch(/Avantages partenaires confirmés/)
-    expect(source).toMatch(/Confirmed partner benefits/)
-    expect(source).toMatch(/المزايا الشريكة المؤكدة/)
+    const status = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoValueContent.tsx'), 'utf8')
+    const source = [localized, star, status].join('\\n')
+    expect(source).toMatch(/Avantages partenaires annoncés/)
+    expect(source).toMatch(/Advertised partner benefits/)
+    expect(source).toMatch(/المزايا الشريكة المعلنة/)
     expect(source).toMatch(/bonus de 300 %|300% bonus|مكافأة 300%/)
     expect(source).toMatch(/cashback/)
     expect(source).toMatch(/bonus hebdomadaires|weekly bonuses|مكافآت أسبوعية/)
     expect(source).toMatch(/free spins|لفات مجانية/)
-    expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
-  })
-
-  it('applies the owner-confirmed benefits uniformly in the three languages on every shared client', () => {
-    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
-    const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
-    const status = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoValueContent.tsx'), 'utf8')
-    for (const [source, fr, en, ar] of [
-      [localized, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
-      [star, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
-      [status, 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine', '300% bonus, cashback, weekly bonuses and free spins every week', 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع'],
-    ] as Array<[string, string, string, string]>) {
-      expect(source).toContain(fr)
-      expect(source).toContain(en)
-      expect(source).toContain(ar)
-    }
-    for (const source of [localized, star, status]) {
-      expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
-      expect(source).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
-    }
+    expect(source).toMatch(/éligibilité.*pays|eligibility.*country|الأهلية.*البلد/i)
+    expect(source).toMatch(/ne garantit pas son activation|does not guarantee activation|لا يضمن التفعيل/)
   })
 
   it('keeps Arabic content RTL and Latin partner codes isolated', () => {
@@ -114,18 +97,18 @@ describe('Promo page integrity', () => {
     }
   })
 
-  it('keeps the Senegal Linebet page market-specific with the confirmed worldwide benefits', () => {
+  it('keeps the Senegal Linebet page market-specific with conditional eligibility', () => {
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/LinebetClient.tsx'), 'utf8')
-    // Le H1 visible provient du module SEO transactionnel, variante Sénégal.
+    const localized = readFileSync(resolve(ROOT, 'src/app/[locale]/code-promo-linebet-senegal/page.tsx'), 'utf8')
     expect(client).toContain("promoSeoH1('linebet', 'fr', 'senegal')")
     const h1 = promoSeoH1('linebet', 'fr', 'senegal')
     expect(h1).toContain('Code promo Linebet Sénégal')
     expect(h1).toContain('VISION221')
-    expect(client).toContain('SÉNÉGAL')
-    expect(client).toMatch(/les recherches liées au Sénégal/)
-    expect(client).toMatch(/bonus de 300 %/)
-    expect(client).toMatch(/tous les pays du monde, Sénégal inclus/)
-    expect(client).not.toMatch(/ne confirme|disponibilité.*non confirmée|éligibilité non confirmée/)
+    expect(client).toMatch(/recherches liées au Sénégal/)
+    expect(client).toMatch(/usage international/)
+    expect(client).toMatch(/éligibilité.*pays.*compte/)
+    expect(localized).toContain('variant="senegal"')
+    expect(localized).toContain("promoSeoTitle('linebet', 'en', 'senegal')")
   })
 })
 
@@ -166,5 +149,30 @@ describe('distinction des intentions SEO 888Starz', () => {
     expect(localized).toContain("promoSeoTitle('888starz', 'en', 'tutorial')")
     expect(tutorial).toContain('const PAGE_URL = `\u0024{SITE_URL}/\u0024{SLUG}`')
     expect(localized).toContain('const SLUG = \'bonus-888starz-btts221\'')
+  })
+})
+
+
+describe('Promo metadata budgets', () => {
+  it('keeps promo titles at or below 60 characters and descriptions at or below 160', () => {
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      for (const brand of ['linebet', '1xbet', 'melbet', '888starz'] as const) {
+        expect(promoSeoTitle(brand, lang).length).toBeLessThanOrEqual(60)
+        expect(promoSeoDescription(brand, lang).length).toBeLessThanOrEqual(160)
+      }
+      expect(promoSeoTitle('linebet', lang, 'senegal').length).toBeLessThanOrEqual(60)
+      expect(promoSeoDescription('linebet', lang, 'senegal').length).toBeLessThanOrEqual(160)
+      expect(promoSeoTitle('888starz', lang, 'tutorial').length).toBeLessThanOrEqual(60)
+      expect(promoSeoDescription('888starz', lang, 'tutorial').length).toBeLessThanOrEqual(160)
+    }
+    for (const path of ['src/app/codes-promo/page.tsx', 'src/app/en/promo-codes/page.tsx']) {
+      const source = readFileSync(resolve(ROOT, path), 'utf8')
+      const title = source.match(/const TITLE = '([^']+)'/)?.[1] ?? ''
+      const description = source.match(/const DESCRIPTION = '([^']+)'/)?.[1] ?? ''
+      expect(title.length).toBeGreaterThan(0)
+      expect(title.length).toBeLessThanOrEqual(60)
+      expect(description.length).toBeGreaterThan(0)
+      expect(description.length).toBeLessThanOrEqual(160)
+    }
   })
 })
