@@ -2351,3 +2351,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Test de contrat renforcé pour exiger cette validation de la plage réelle des dates. Commits : `45325d3b3a6d3b628af32962f830ff66cd6705c1` (code), `54d01cc2985c8ede234991a8147d8b03ffb82c8a` (test).
 - Le nouveau HEAD de la PR #214 est `54d01cc2985c8ede234991a8147d8b03ffb82c8a`. Les workflows doivent être contrôlés sur ce SHA exact ; les résultats des anciens SHA ne valident pas cette correction.
 - Aucun changement des données de pronostics, sources, archives, historique VIP, paiements, textes ou métadonnées SEO. Aucun merge ni déploiement.
+
+
+## 88. Correctif lint — initialisation différée des horloges React — 14 décembre 2026
+
+- Le run 49241981097 a confirmé 1 097 tests Vitest réussis et les tests Python réussis, puis a échoué uniquement à `npm run lint` avant TypeScript/build. ESLint signalait `react-hooks/set-state-in-effect` dans `ConceptCMatchCard.tsx` (initialisation `setClientNow(Date.now())`) et `MatchCenter.tsx` (initialisation `setNowTs(Date.now())`).
+- Cause racine : mise à jour synchrone de l'état dans le corps de l'effet, interdite par la règle React Hooks activée dans le dépôt. Il ne s'agissait ni d'un échec de tests ni d'un nouveau problème de dates.
+- Correctif : les deux horloges sont maintenant initialisées dans un callback `window.requestAnimationFrame`, exécuté après le rendu/hydratation ; le frame est annulé au démontage. Le rafraîchissement Match Center toutes les 30 secondes est conservé. Cela garde un premier rendu déterministe côté serveur/client et évite de masquer les cartes pendant l'initialisation.
+- Tests de contrat ajustés pour exiger le callback différé et le maintien de l'intervalle 30 secondes.
+- Commits : `ecf90f57477420f23423b5bc5a1cfe3ce352d39a` (ConceptCMatchCard), `b2d57ee5dd1ff737fefd6b3e90abbea5260b2dfb` (MatchCenter), `2acd10634c12142a5e60b72473801bf0b0c4d192` (tests).
+- Le nouveau pipeline doit être contrôlé sur le HEAD exact de la PR #214. Aucun merge, déploiement, changement de flux de données ou de page SEO protégée.
