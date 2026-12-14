@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { filterUpcomingCorrectScorePicks, type CorrectScorePick } from '@/lib/correctScorePredictions'
-import TeamLogo from './TeamLogo'
+import { PredictionCardCompact } from '@/components/design/ConceptC/PredictionCardCompact'\nimport { generateMatchSlug } from '@/lib/match-slug'\nimport { localizedPath } from '@/lib/i18n'\nimport VipMarketTeaser from './VipMarketTeaser'\nimport '@/components/design/ConceptC/concept-c.css'
 
 type Locale = 'fr' | 'en' | 'ar'
 const COPY = {
@@ -54,17 +54,39 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
       ) : (
         <div className="correct-score-feed__grid gap-4">
           {picks.map(pick => (
-            <article key={pick.id} className="correct-score-card min-w-0 overflow-hidden rounded-2xl border border-edge bg-panel shadow-sm">
-              <div className="correct-score-card__header">
-                <span className="correct-score-card__league">{pick.league}</span>
-                <span className="correct-score-card__date">{dateLabel(pick.date, pick.time)} · {pick.time} GMT</span>
-              </div>
-              <div className="correct-score-card__match">
-                <div className="correct-score-card__team"><TeamLogo src={pick.homeLogo} name={pick.home} /><span>{pick.home}</span></div>
-                <div className="correct-score-card__score" aria-label={`Exact score ${pick.score}`}>{pick.score}</div>
-                <div className="correct-score-card__team"><TeamLogo src={pick.awayLogo} name={pick.away} /><span>{pick.away}</span></div>
-              </div>
-            </article>
+            <PredictionCardCompact
+              key={pick.id}
+              data={{
+                id: pick.id,
+                league: pick.league,
+                kickoff: `${dateLabel(pick.date, pick.time)} · ${pick.time} GMT`,
+                status: 'upcoming',
+                home: pick.home,
+                away: pick.away,
+                markets: [],
+                matchUrl: localizedPath(`/match/${generateMatchSlug(pick.home, pick.away, pick.date)}`, locale),
+              }}
+              labels={{
+                analyse: locale === 'en' ? 'Score details' : locale === 'ar' ? 'تفاصيل النتيجة' : 'Détails du score',
+                matchSheet: locale === 'en' ? 'Match details' : locale === 'ar' ? 'تفاصيل المباراة' : 'Fiche du match',
+                extraMarketsAria: locale === 'en' ? 'Exact score prediction' : locale === 'ar' ? 'توقع النتيجة الدقيقة' : 'Pronostic de score exact',
+              }}
+              homeLogoSlot={<span className="cc3-logoslot"><span className="cc3-teamlogo"><span>{pick.home.slice(0, 2).toUpperCase()}</span></span></span>}
+              awayLogoSlot={<span className="cc3-logoslot"><span className="cc3-teamlogo"><span>{pick.away.slice(0, 2).toUpperCase()}</span></span></span>}
+              extraMarkets={[{ id: 'exact-score', label: locale === 'en' ? '🎯 Exact score' : locale === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact', selection: pick.score }]}
+              vipTeaserSlot={<VipMarketTeaser locale={locale} />}
+              analysisPanel={pick.reason ? {
+                summary: locale === 'en' ? 'Score rationale' : locale === 'ar' ? 'سبب النتيجة' : 'Justification du score',
+                content: <p>{pick.reason}</p>,
+              } : undefined}
+              showIdBadge={false}
+              dataAttributes={{
+                'data-match': `${pick.home} vs ${pick.away}`,
+                'data-match-date': pick.date,
+                'data-match-league': pick.league,
+                'data-kickoff': `${pick.date}T${pick.time}`,
+              }}
+            />
           ))}
         </div>
       )}
