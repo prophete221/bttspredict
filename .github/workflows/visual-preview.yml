@@ -5,6 +5,7 @@ on:
     branches:
       - refonte/promo-direction-artistique-2026-12-10
       - refactor/unified-visual-system-2026-12-11
+      - design/concept-c-universal-implementation-2026-12-14
     paths:
       - .github/workflows/visual-preview.yml
       - scripts/**
