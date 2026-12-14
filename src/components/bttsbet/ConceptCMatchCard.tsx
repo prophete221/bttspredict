@@ -324,7 +324,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   // starts after hydration, avoiding a server/client timestamp mismatch.
   const [clientNow, setClientNow] = useState(0)
   useEffect(() => { setClientNow(Date.now()) }, [])
-  const effectiveNow = typeof now === 'number' && Number.isFinite(now) && now > 0 ? now : clientNow
+  const effectiveNow = typeof now === 'number' && Number.isFinite(now) && now > 0 && Number.isFinite(new Date(now).getTime()) ? now : clientNow
   const cardLabels: Partial<ConceptCLabels> = {
     ...CC3_LABELS[lang],
     ...labelsOverride,
