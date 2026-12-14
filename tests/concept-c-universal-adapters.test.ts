@@ -21,7 +21,9 @@ describe('Concept C universal match-card adapters', () => {
     expect(freePredictions).toContain('aiExtendedMarkets')
     expect(freePredictions).toContain('additionalAnalysis')
     expect(freePredictions).toContain("trackAffiliateAction('platform', 'prediction_view'")
-    expect(freePredictions).not.toContain('prediction-match-card')
+    expect(freePredictions).toContain('if (!editorial)')
+    expect(freePredictions).toContain('prediction-match-card--editorial')
+    expect(freePredictions).toContain('presentation="editorial"') || expect(source('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')).toContain('presentation="editorial"')
   })
 
   it('keeps family-specific analysis inside the shared collapsible panel', () => {
