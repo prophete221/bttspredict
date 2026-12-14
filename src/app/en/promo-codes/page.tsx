@@ -6,7 +6,7 @@ import styles from '@/components/bttsbet/PromoHub.module.css'
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/en/promo-codes`
 const FR_URL = `${SITE_URL}/codes-promo`
-const TITLE = 'Bookmaker Promo Codes 2026: 1xBet, Linebet, Melbet, 888Starz'
+const TITLE = 'Promo codes: 1xBet, Linebet, Melbet, 888Starz'
 const DESCRIPTION = 'Compare 1xBet vipbtts, Linebet VISION221, Melbet Bttswin and 888Starz btts221 promo codes. Guides and terms to check. 18+.'
 
 export const metadata: Metadata = {
