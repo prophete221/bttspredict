@@ -203,6 +203,8 @@ export interface ConceptCAnalysisPanel {
   summary: string;
   /** Contenu du panneau repliable (textes réels + partage) — ReactNode */
   content: ReactNode;
+  /** Client-only analytics hook, invoked when the native panel opens. */
+  onToggle?: (open: boolean) => void;
 }
 
 export interface PredictionCardCompactProps {
@@ -634,7 +636,7 @@ export function PredictionCardCompact({
 
       {/* Panneau d'analyse repliable — <details> natif, zéro JS, RTL OK */}
       {analysisPanel && (
-        <details className="cc3-details">
+        <details className="cc3-details" onToggle={event => analysisPanel.onToggle?.(event.currentTarget.open)}>
           <summary>
             <span>{analysisPanel.summary}</span>
             <svg className="cc3-details-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
