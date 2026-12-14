@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 // Ce layout fournit les metadata complètes ; canonical self-contenu.
 export const metadata: Metadata = {
   title: 'Pronostics de score exact par IA',
-  description: 'Scores exacts estimés par IA pour les prochains matchs, à partir des données récentes des équipes et de contrôles de publication. Probabilités indicatives, sans garantie. 18+.',
+  description: 'Scores exacts estimés par IA pour les prochains matchs, selon les données récentes des équipes et les contrôles de publication. Probabilités indicatives. 18+..',
   alternates: {
     canonical: 'https://bttspredict.com/ai-correct-score-predictions',
     languages: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Pronostics de score exact par IA | BTTSPredict',
-    description: 'Scores exacts estimés par IA pour les prochains matchs, à partir des données récentes des équipes et de contrôles de publication. Probabilités indicatives, sans garantie. 18+',
+    description: 'Scores exacts estimés par IA pour les prochains matchs, selon les données récentes des équipes et les contrôles de publication. Probabilités indicatives. 18+.',
     url: 'https://bttspredict.com/ai-correct-score-predictions',
     type: 'article',
   },
