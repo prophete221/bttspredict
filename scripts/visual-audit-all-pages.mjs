@@ -182,6 +182,22 @@ try {
 
       try {
         const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 30000 });
+        let firstPredictionVisibleMs = null;
+        if (route === "/" || route === "/en") {
+          const predictionSelector = ".cc3-card, .pcv2, .prediction-match-card, .btp-match-card, .hp-mc-card, .fi-match-card, .correct-score-card, .competition-match-card";
+          await page.waitForFunction(selector => {
+            return [...document.querySelectorAll(selector)].some(element => {
+              const rect = element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+              return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0;
+            });
+          }, predictionSelector, { timeout: 20000 });
+          firstPredictionVisibleMs = await page.evaluate(() => {
+            const navigation = performance.getEntriesByType("navigation")[0];
+            return Math.round(performance.now() - (navigation?.startTime || 0));
+          });
+          console.log(`PREDICTION_FIRST_VISIBLE route=${route} ms=${firstPredictionVisibleMs}`);
+        }
         await page.waitForTimeout(650);
         const height = await page.evaluate(() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight));
         for (let y = 0; y < height; y += Math.max(500, viewport.height * 0.8)) {
@@ -230,6 +246,7 @@ try {
           file: fileName,
           status: response?.status() ?? null,
           ...details,
+          ...(firstPredictionVisibleMs !== null ? { firstPredictionVisibleMs } : {}),
           consoleErrors,
           networkErrors
         };
