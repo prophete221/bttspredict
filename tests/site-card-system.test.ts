@@ -99,6 +99,10 @@ describe('Cross-site card family and visual audit coverage', () => {
     for (const width of [320, 360, 390, 768, 1024, 1440]) expect(audit).toContain(`width: ${width}`)
     for (const selector of ['.cc3-card', '.prediction-match-card', '.pcv2', '.vip-plans__card']) expect(audit).toContain(selector)
   })
+  it('classifies aborted ESPN logo image requests as browser cancellations, not HTTP failures', () => {
+    expect(audit).toContain('error.resourceType === "image" && abortedHost === "a.espncdn.com"')
+    expect(audit).toContain('genuine DNS, timeout and 4xx/5xx failures retain their own error codes')
+  })
   it('clears stale screenshots and identifies the exact commit/run in each audit artifact', () => {
     expect(audit).toContain('fs.rm(DEST, { recursive: true, force: true })')
     expect(audit.indexOf('await fs.rm(DEST')).toBeLessThan(audit.indexOf('await walk(ROOT)'))
