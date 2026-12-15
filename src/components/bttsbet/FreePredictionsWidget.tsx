@@ -77,8 +77,8 @@ export default function FreePredictionsWidget() {
   }
 
   return (
-    <section id="free-predictions-widget" className="py-6 px-4" style={{ backgroundColor: 'var(--bg-main)' }}>
-      <div className="max-w-2xl mx-auto">
+    <section id="free-predictions-widget" className="w-full min-w-0 max-w-full overflow-x-clip py-6 px-4" style={{ backgroundColor: 'var(--bg-main)' }}>
+      <div className="mx-auto w-full min-w-0 max-w-2xl">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)', fontFamily: 'Poppins, sans-serif' }}>
             {locale === 'fr' ? 'Pronostics du jour' : locale === 'en' ? "Today's predictions" : 'توقعات اليوم'}
@@ -104,7 +104,7 @@ export default function FreePredictionsWidget() {
         </div>
 
         {predictions.length > 0 ? (
-          <div className="flex sm:grid sm:grid-cols-2 gap-2 overflow-x-auto snap-x snap-mandatory sm:overflow-visible pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="flex w-full min-w-0 max-w-full sm:grid sm:grid-cols-2 gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory sm:overflow-visible pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
             {predictions.map((pred, i) => (
               <PredictionCard key={i} pred={pred} locale={locale} />
             ))}
