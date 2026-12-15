@@ -27,9 +27,10 @@ describe('promo pages stay inside the mobile viewport', () => {
 
   it('constrains the shared free-predictions swipe rail to the mobile viewport', () => {
     const widget = readFileSync('src/components/bttsbet/FreePredictionsWidget.tsx', 'utf8')
-    expect(widget).toContain('id="free-predictions-widget" className="w-full min-w-0 max-w-full overflow-x-clip')
-    expect(widget).toContain('mx-auto w-full min-w-0 max-w-2xl')
-    expect(widget).toContain('flex w-full min-w-0 max-w-full sm:grid sm:grid-cols-2')
+    expect(widget).toContain('id="free-predictions-widget" className="box-border w-full min-w-0 max-w-[100vw] overflow-x-clip')
+    expect(widget).toContain("maxWidth: '100vw'")
+    expect(widget).toContain('mx-auto box-border w-full min-w-0 max-w-2xl')
+    expect(widget).toContain('box-border flex w-full min-w-0 max-w-full sm:grid sm:grid-cols-2')
     expect(widget).toContain('overflow-x-auto overscroll-x-contain snap-x snap-mandatory')
   })
 })
