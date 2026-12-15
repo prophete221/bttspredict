@@ -180,7 +180,7 @@ export function verifyHtmlLang(outDir) {
   } else {
     const tag = fs.readFileSync(arabicRoot, 'utf8').match(/<html[^>]*>/)?.[0] ?? ''
     if (!tag.includes('lang="ar"')) bad.push(`ar.html: lang absent ou incorrect («${tag.slice(0, 100)}»)`)
-    if (!/\\bdir="rtl"/.test(tag)) bad.push(`ar.html: dir="rtl" absent («${tag.slice(0, 100)}»)`)
+    if (!/\bdir="rtl"/.test(tag)) bad.push(`ar.html: dir="rtl" absent («${tag.slice(0, 100)}»)`)
   }
   for (const locale of ['en', 'ar']) {
     const localeDir = path.join(outDir, locale)
