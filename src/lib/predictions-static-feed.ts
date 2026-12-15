@@ -17,6 +17,8 @@ import { getDakarDayDiff, isDakarKickoffUpcomingOrUnscheduled } from './dakar-da
 export interface CompactPublicSeed {
   date?: string | null
   lastUpdated?: string | null
+  /** Build timestamp paired with Match Center seed for deterministic SSR/hydration. */
+  nowTs?: number
   free: Array<Record<string, unknown>>
   fixtures?: Array<Record<string, unknown>>
 }
@@ -79,6 +81,7 @@ export function getInitialMatchCenterSeed(now = new Date()): CompactPublicSeed {
   return {
     date: payload.date ?? null,
     lastUpdated: payload.lastUpdated ?? null,
+    nowTs: now.getTime(),
     free: upcoming.map(projectRow),
   }
 }
