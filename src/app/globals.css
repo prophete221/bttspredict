@@ -443,6 +443,7 @@ a:hover {
    BASE STYLES
    ════════════════════════════════════════════════════════════════════════════ */
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   /* Offset navbar sticky pour les ancres #free-predictions etc. */
   scroll-padding-top: 72px;
