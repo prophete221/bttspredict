@@ -482,3 +482,23 @@ body:has(.fi-navigation) { padding-inline-start:0 !important; }
   .fi-topbar__actions { margin-inline-start:auto; }
   .fi-topbar__vip { display:none !important; }
 }
+
+
+/* Narrow content pages: prevent flex/grid min-content sizing from widening the document. */
+#main-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#main-content > section,
+#main-content > div,
+#main-content article,
+#main-content .card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+#main-content :is(p, li, a, strong, span, h1, h2, h3) {
+  overflow-wrap: anywhere;
+}
