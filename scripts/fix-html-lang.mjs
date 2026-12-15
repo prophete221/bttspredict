@@ -51,7 +51,7 @@ export function rewriteHtmlTag(html, locale) {
   const tagEnd = html.indexOf('>', idx)
   if (tagEnd === -1) return null
   const tag = html.slice(idx, tagEnd + 1)
-  if (tag.includes(`lang="${locale}"`)) return null // déjà correct (idempotence)
+  if (tag.includes(`lang="${locale}"`) && (locale !== 'ar' || /\\bdir="rtl"/.test(tag))) return null // déjà correct (idempotence)
 
   // Cible : la déclaration de langue actuelle de la balise <html> uniquement.
   const langMatch = tag.match(/\blang="[^"]*"/)
@@ -113,6 +113,36 @@ export function fixHtmlLang(outDir) {
       fs.writeFileSync(englishRoot, next)
       result.en.fixed += 1
     }
+  }
+  // La route historique /ar est publiée sous forme du fichier plat out/ar.html
+  // (et non out/ar/index.html). Elle doit recevoir le même lang/dir que /ar/*.
+  const arabicRoot = path.join(outDir, 'ar.html')
+  if (!fs.existsSync(arabicRoot)) {
+    result.errors.push('ar.html absent — la page racine AR doit être générée par l’export statique')
+  } else {
+    const original = fs.readFileSync(arabicRoot, 'utf8')
+    const normalized = normalizeHreflangCase(original)
+    const content = normalized ?? original
+    if (normalized !== null) result.hreflangNormalized += 1
+    const next = rewriteHtmlTag(content, 'ar')
+    if (next === null) {
+      const tag = content.match(/<html[^>]*>/)?.[0] ?? ''
+      if (tag.includes('lang="ar"') && /\\bdir="rtl"/.test(tag)) result.ar.alreadyOk += 1
+      else result.errors.push(`ar.html: balise <html> sans lang/dir reconnu («${tag.slice(0, 80)}»)`)
+      if (content !== original) fs.writeFileSync(arabicRoot, content)
+    } else {
+      fs.writeFileSync(arabicRoot, next)
+      result.ar.fixed += 1
+    }
+  }
+
+  const arabicRoot = path.join(outDir, 'ar.html')
+  if (!fs.existsSync(arabicRoot)) {
+    bad.push('ar.html absent — la page racine AR doit être générée par l’export statique')
+  } else {
+    const tag = fs.readFileSync(arabicRoot, 'utf8').match(/<html[^>]*>/)?.[0] ?? ''
+    if (!tag.includes('lang="ar"')) bad.push(`ar.html: lang absent ou incorrect («${tag.slice(0, 100)}»)`)
+    if (!/\\bdir="rtl"/.test(tag)) bad.push(`ar.html: dir="rtl" absent («${tag.slice(0, 100)}»)`)
   }
   for (const locale of ['en', 'ar']) {
     const localeDir = path.join(outDir, locale)
