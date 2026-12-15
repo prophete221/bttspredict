@@ -95,17 +95,20 @@ export function fixHtmlLang(outDir) {
   if (!fs.existsSync(englishRoot)) {
     result.errors.push('en.html absent — la page /en doit être générée par l’export statique')
   } else {
-    const html = fs.readFileSync(englishRoot, 'utf8')
-    const normalized = normalizeHreflangCase(html)
-    if (normalized !== null) {
-      fs.writeFileSync(englishRoot, normalized)
-      result.hreflangNormalized += 1
-    }
-    const next = rewriteHtmlTag(html, 'en')
+    // (LOT 4 correctif) composer les DEUX transformations sur le même contenu :
+    // la normalisation hreflang puis la réécriture lang. L'ancien code écrivait
+    // normalized puis écrasait avec rewriteHtmlTag(html ORIGINAL) — la
+    // normalisation était perdue sur tout fichier nécessitant les deux correctifs.
+    const original = fs.readFileSync(englishRoot, 'utf8')
+    const normalized = normalizeHreflangCase(original)
+    const content = normalized ?? original
+    if (normalized !== null) result.hreflangNormalized += 1
+    const next = rewriteHtmlTag(content, 'en')
     if (next === null) {
-      const tag = html.match(/<html[^>]*>/)?.[0] ?? ''
+      const tag = content.match(/<html[^>]*>/)?.[0] ?? ''
       if (tag.includes('lang="en"')) result.en.alreadyOk += 1
       else result.errors.push(`en.html: balise <html> sans lang reconnu («${tag.slice(0, 80)}»)`)
+      if (content !== original) fs.writeFileSync(englishRoot, content)
     } else {
       fs.writeFileSync(englishRoot, next)
       result.en.fixed += 1
@@ -117,18 +120,18 @@ export function fixHtmlLang(outDir) {
     for (const relLocal of walkHtml(localeDir)) {
       const rel = `${locale}/${relLocal}`
       const full = path.join(outDir, rel)
-      const html = fs.readFileSync(full, 'utf8')
-      const normalized = normalizeHreflangCase(html)
-      if (normalized !== null) {
-        fs.writeFileSync(full, normalized)
-        result.hreflangNormalized += 1
-      }
-      const next = rewriteHtmlTag(html, locale)
+      // (LOT 4 correctif) même composition que pour en.html — voir ci-dessus.
+      const original = fs.readFileSync(full, 'utf8')
+      const normalized = normalizeHreflangCase(original)
+      const content = normalized ?? original
+      if (normalized !== null) result.hreflangNormalized += 1
+      const next = rewriteHtmlTag(content, locale)
       if (next === null) {
         // déjà correct OU aucune balise html/lang trouvée : on vérifie après coup
-        const tag = html.match(/<html[^>]*>/)?.[0] ?? ''
+        const tag = content.match(/<html[^>]*>/)?.[0] ?? ''
         if (tag.includes(`lang="${locale}"`)) result[locale].alreadyOk += 1
         else result.errors.push(`${rel}: balise <html> sans lang reconnu («${tag.slice(0, 80)}»)`)
+        if (content !== original) fs.writeFileSync(full, content)
         continue
       }
       fs.writeFileSync(full, next)

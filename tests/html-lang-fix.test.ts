@@ -105,4 +105,36 @@ describe('fix-html-lang', () => {
     expect(htmlTag).toContain('dir="rtl"')
     expect(htmlTag).not.toContain('dir="ltr"')
   })
+
+  it('(LOT 4 correctif) la normalisation hreflang survit à la réécriture lang sur un même fichier', () => {
+    // Cas réel M4.3 : un fichier EN peut nécessiter LES DEUX correctifs
+    // (lang="fr" → "en" ET hrefLang camelCase → hreflang). L'ancienne
+    // implémentation écrivait la normalisation puis l'écrasait avec la
+    // réécriture lang dérivée du contenu ORIGINAL non normalisé.
+    const pageWithCamel = FR_PAGE.replace(
+      '<title>EN page</title>',
+      '<link rel="alternate" hrefLang="en" href="https://bttspredict.com/en"/><link rel="alternate" hrefLang="x-default" href="https://bttspredict.com/en"/><title>EN page</title>',
+    )
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-lang-'))
+    fs.mkdirSync(path.join(out, 'en'), { recursive: true })
+    fs.writeFileSync(path.join(out, 'en.html'), pageWithCamel)
+    fs.writeFileSync(path.join(out, 'en', 'index.html'), pageWithCamel)
+    fs.writeFileSync(path.join(out, 'index.html'), FR_PAGE)
+
+    const result = fixHtmlLang(out)
+    expect(result.en.fixed).toBe(2)
+    expect(result.hreflangNormalized).toBe(2)
+    expect(result.errors).toEqual([])
+
+    for (const file of ['en.html', 'en/index.html']) {
+      const html = fs.readFileSync(path.join(out, file), 'utf8')
+      expect(html).toContain('<html lang="en"')
+      expect(html).not.toContain('hrefLang=')
+      expect(html).toContain('<link rel="alternate" hreflang="en" href="https://bttspredict.com/en"/>')
+      expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://bttspredict.com/en"/>')
+    }
+    // Fichier racine FR : ni lang ni hreflang modifiés.
+    expect(fs.readFileSync(path.join(out, 'index.html'), 'utf8')).toBe(FR_PAGE)
+    fs.rmSync(out, { recursive: true, force: true })
+  })
 })
