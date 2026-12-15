@@ -124,7 +124,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
       .then(response => (response.ok ? response.json() : null))
       .then(pred => {
         if (cancelled) return
-        if (!pred) {
+        if (!pred || (!Array.isArray(pred.free) && !Array.isArray(pred.predictions))) {
           setLoading(false)
           return
         }
@@ -136,7 +136,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
           ...item,
           predictions: getGeminiPicks(item),
         }))
-        setItems(current => normalizedItems.length > 0 || current.length === 0 ? normalizedItems : current)
+        setItems(normalizedItems)
         if (pred.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
         setLoading(false)
       })
