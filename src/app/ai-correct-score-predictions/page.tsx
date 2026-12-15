@@ -14,7 +14,7 @@ const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: (
 export default function AICorrectScorePage() {
   const { lang } = useLanguage()
   const t = translationsFor(lang)
-  const home = lang === 'fr' ? '/' : `/${lang}`
+  const home = localizedPath('/', lang)
   const copy = lang === 'fr'
     ? {
         title: 'Prédictions de score exact par IA',

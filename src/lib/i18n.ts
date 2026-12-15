@@ -1,3 +1,6 @@
+import { isArabicPromoPath } from './arabic-promo-routes'
+import { isArabicRestoredPath } from './arabic-restored-routes'
+
 export const SUPPORTED_LOCALES = ['fr', 'en', 'ar'] as const
 export type Locale = (typeof SUPPORTED_LOCALES)[number]
 
@@ -25,9 +28,18 @@ export function localeFromPathname(pathname: string | null | undefined): Locale 
 }
 
 /** Keep existing French URLs canonical; only non-default locales receive a prefix. */
+/**
+ * LOT 1 : l'AR n'est servi que sur les routes publiées (promos + restaurées).
+ * Toute demande d'URL localisée AR sur une route non publiée retombe sur l'URL
+ * FR publiée — les liens internes (fiches match, footer, légal) restent
+ * résolubles et aucune URL /ar/* jamais indexée n'est inventée.
+ */
 export function localizedPath(pathname: string, locale: Locale): string {
   const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`
   const withoutLocale = cleanPath.replace(/^\/(?:en|ar)(?=\/|$)/, '') || '/'
+  if (locale === 'ar' && !isArabicPromoPath(withoutLocale) && !isArabicRestoredPath(withoutLocale)) {
+    return withoutLocale
+  }
   return locale === DEFAULT_LOCALE ? withoutLocale : `/${locale}${withoutLocale === '/' ? '' : withoutLocale}`
 }
 

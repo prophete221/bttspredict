@@ -5,10 +5,11 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { ARABIC_PROMO_PATHS } from './prune-arabic-nonpromo.mjs'
+import { ARABIC_PROMO_PATHS, RESTORED_AR_PATHS } from './prune-arabic-nonpromo.mjs'
 
 const root = process.cwd()
-const allowed = new Set(ARABIC_PROMO_PATHS)
+// LOT 1 : la garde couvre les pages AR publiées = promos + routes restaurées.
+const allowed = new Set([...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS])
 const errors = []
 function checkUrl(raw, page) {
   if (typeof raw !== 'string' || !raw) return
@@ -27,10 +28,12 @@ function visitJson(value, page) {
   if (value && typeof value === 'object') Object.values(value).forEach(item => visitJson(item, page))
 }
 for (const route of allowed) {
-  const candidates = [
-    join(root, 'out/ar' + route + '.html'),
-    join(root, 'out/ar' + route, 'index.html'),
-  ]
+  const candidates = route === '/'
+    ? [join(root, 'out', 'ar.html'), join(root, 'out', 'ar', 'index.html')]
+    : [
+        join(root, 'out/ar' + route + '.html'),
+        join(root, 'out/ar' + route, 'index.html'),
+      ]
   const file = candidates.find(existsSync)
   if (!file) {
     errors.push('Missing exported Arabic promo page: /ar' + route)

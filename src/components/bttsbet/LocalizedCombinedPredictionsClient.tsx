@@ -4,6 +4,7 @@
 import Link from 'next/link'
 import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
 import { useLanguage } from './LanguageSwitcher'
+import { localizedPath } from '@/lib/i18n'
 import VipButtons from './VipButtons'
 import PromoCodeSection from './PromoCodeSection'
 
@@ -11,7 +12,8 @@ export default function LocalizedCombinedPredictionsClient({ initialLocale, init
   const { lang } = useLanguage()
   const en = lang === 'en'
   const ar = lang === 'ar'
-  const path = (value: string) => lang === 'fr' ? value : `/${lang}${value}`
+  // LOT 1 : une seule source de vérité (retour FR publié pour toute route AR non publiée).
+  const path = (value: string) => localizedPath(value, lang)
   const copy = en ? {
     eyebrow: 'DAILY MATCH INTELLIGENCE',
     title: 'BTTS and Over 2.5 Predictions Today',
