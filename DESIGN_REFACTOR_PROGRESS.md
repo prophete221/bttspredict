@@ -2682,3 +2682,16 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - **Tests ajoutés/renforcés :** graine SSR + horloge exacte, rendu avant toute réponse réseau, affichage du feed quand l'historique reste en attente, correction/idempotence de `ar.html`, accessibilité du CTA VIP sous le bandeau de consentement.
 - **SEO protégé :** aucun fichier de contenu/métadonnées des pages protégées n'est conservé dans le diff final ; `src/app/[locale]/page.tsx` a été remis octet-pour-octet à la version de `main`. Aucun titre, texte, H1/H2, meta description, canonical, hreflang, JSON-LD, robots, URL ou lien interne protégé modifié. La page technique /maintenance.html est classée OUT_OF_SCOPE dans SEO_PROTECTED_URLS.csv ; elle reçoit noindex,nofollow,noarchive avec test de non-régression. Le bloc promo anglais sur l'accueil AR et les métadonnées Twitter FR de la page EN protégée restent inchangés : leur correction modifierait du contenu ou des signaux d'une page protégée sans preuve GSC fraîche.
 - **État à cette entrée :** corrections commitées uniquement sur la branche dédiée ; CI et revue du diff à exécuter sur le HEAD final. Aucun merge, aucun déploiement, aucun FTP, aucun rafraîchissement de données.
+
+
+---
+
+# 15 DÉCEMBRE 2026 — CORRECTION PRONOSTICS ACCUEIL : FENÊTRE FUTURE SANS LIMITE ARBITRAIRE
+
+- Branche dédiée : `fix/homepage-all-upcoming-picks-2026-12-15`, créée depuis le SHA de production `1bb1a0e4f255c5a0fc006d798ccfeaa0a61ec510`. Aucun commit direct sur `main`.
+- Diagnostic production confirmé : les flux JSON contenaient des sélections Gemini datées au-delà de J+2, mais le composant Match Center affichait par défaut uniquement le jour courant ; la graine SSR supprimait elle-même toutes les lignes au-delà de J+2. L'état vide de l'accueil était donc fabriqué par deux plafonds de dates incohérents, pas par une absence de données ni par un problème d'hydratation.
+- `src/components/bttsbet/MatchCenter.tsx` : le filtre par défaut devient « Tous les prochains » (FR/EN/AR). Les boutons Aujourd'hui, Demain et Après-demain restent disponibles comme filtres ciblés. Les matchs expirés, invalides, sans sélection Gemini valide ou dont le coup d'envoi est passé restent exclus.
+- `src/lib/predictions-static-feed.ts` : la graine SSR inclut désormais toutes les sélections futures valides, sans limite J+2. Cela évite que le HTML initial soit vide alors que le flux public contient des matchs à J+3 ou plus.
+- Tests de non-régression ajoutés : sélection SSR à plus de deux jours, affichage par défaut d'un match à J+4, maintien des critères de publication. Objectif : un futur changement réintroduisant une fenêtre fixe fera échouer la CI.
+- Aucune modification des données de pronostics, du moteur Gemini, des pages SEO protégées, des titres/meta/canonicals/JSON-LD, des URL, du VIP ou des résultats historiques.
+- État : correctifs committés sur la branche dédiée. CI complète, inspection du diff, PR et contrôle de production restent à exécuter. Aucun merge ni déploiement effectué à cette entrée.
