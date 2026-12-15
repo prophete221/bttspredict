@@ -60,17 +60,22 @@ RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)/?$ /$1.html [L]
 
 # ─── 404 spécifique pour /match/[slug] non généré (LOT 2, M2.1) ───
-# Les pages match sont pré-générées en SSG dans out/match/[slug]/index.html.
-# Correctif 403 (2026-12-15) : le déploiement FTP différentiel retire les
-# index.html expirés mais laisse les répertoires /match/<slug>/ et
-# /en/match/<slug>/ résiduels. Avec Options -Indexes, un répertoire sans
-# index.html répondait 403 (page d'erreur Apache, pas la page du site) car les
-# anciennes règles exigeaient toutes deux %{REQUEST_FILENAME} !-d.
-# Nouvelle sémantique testée :
-#   - répertoire match AVEC index.html (match vivant) → condition fausse →
-#     200 inchangé (DirectoryIndex sert l'index) ;
-#   - répertoire match SANS index.html (résiduel) → 404 page du site ;
+# Sémantique vérifiée (passe corrective 2026-12-15, commit bd07225 → cette règle inchangée) :
+# Le build actuel exporte les fiches match en FICHIERS PLATS out/match/<slug>.html
+# (+ répertoire out/match/<slug>/ ne contenant que les payloads RSC __next.*.txt,
+# sans index.html). Les matchs VIVANTS sont donc servis 200 par la règle
+# d'extension « ^(.+)/?$ → /$1.html [L] » située PLUS HAUT — la règle ci-dessous
+# n'est jamais atteinte pour eux. Elle n'attrape que les états résiduels du
+# serveur (déploiement FTP différentiel : index.html expirés retirés,
+# répertoires laissés sur place), pour les DEUX formats de déploiement :
+#   - match vivant format plat (<slug>.html présent) → 200 (règle .html, plus haut) ;
+#   - match vivant format ancien (<slug>/index.html présent) → condition fausse →
+#     règle sautée → 200 par DirectoryIndex ;
+#   - répertoire résiduel SANS index.html et SANS <slug>.html (match expiré) →
+#     404 page du site (ErrorDocument) — plus jamais la page Apache 403 ;
 #   - slug jamais existé → 404 page du site (comportement antérieur conservé).
+#   - URL avec slash final sur un répertoire → double slash dans le test
+#     « /index.html » : stat() Linux (LWS) absorbe « // » → sémantique inchangée.
 # Une seule règle couvre FR (/match/...) et EN (/en/match/...). Les fiches
 # match arabes restent traitées par les règles AR ci-dessus. Variante 410
 # documentée dans reports/glm-audit/IMPLEMENTATION_PLAN.md §LOT 2 (non activée).
