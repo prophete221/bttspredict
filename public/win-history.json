@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-14T02:24:20.051Z",
+  "generatedAt": "2026-12-15T08:04:47.496Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1098,
-    "won": 801,
-    "lost": 297,
-    "pending": 103,
-    "unverifiable": 434,
-    "archivedTotal": 1635,
-    "rate": 73,
+    "total": 1111,
+    "won": 809,
+    "lost": 302,
+    "pending": 72,
+    "unverifiable": 455,
+    "archivedTotal": 1638,
+    "rate": 72.8,
     "gold": {
-      "total": 893,
-      "won": 654,
-      "lost": 239,
-      "rate": 73.2
+      "total": 906,
+      "won": 662,
+      "lost": 244,
+      "rate": 73.1
     },
     "standard": {
       "total": 205,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 758,
-        "won": 565,
-        "lost": 193,
-        "rate": 74.5
+        "total": 764,
+        "won": 568,
+        "lost": 196,
+        "rate": 74.3
       },
       "over25": {
-        "total": 340,
-        "won": 236,
-        "lost": 104,
-        "rate": 69.4
+        "total": 347,
+        "won": 241,
+        "lost": 106,
+        "rate": 69.5
       }
     },
     "trend14": [
-      {
-        "date": "2026-11-30",
-        "total": 11,
-        "won": 7,
-        "lost": 4,
-        "rate": 63.6
-      },
       {
         "date": "2026-12-01",
         "total": 2,
@@ -146,15 +139,191 @@
         "won": 25,
         "lost": 21,
         "rate": 54.3
+      },
+      {
+        "date": "2026-12-14",
+        "total": 13,
+        "won": 8,
+        "lost": 5,
+        "rate": 61.5
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-14",
-      "days": 116
+      "to": "2026-12-15",
+      "days": 117
     }
   },
   "history": [
+    {
+      "date": "2026-12-14",
+      "match": "Hull City vs Tottenham Hotspur",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-15T08:02:54.558Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Atalanta vs Genoa",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Atalanta vs Genoa",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Benfica vs Braga",
+      "league": "Liga Portugal",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Benfica vs Braga",
+      "league": "Liga Portugal",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Eldense vs FC Andorra",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.53,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Eldense vs FC Andorra",
+      "league": "LaLiga 2",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Espanyol vs Celta Vigo",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.52,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Espanyol vs Celta Vigo",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.55,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Juventus vs Monza",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Sochaux vs Montpellier",
+      "league": "Ligue 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Sochaux vs Montpellier",
+      "league": "Ligue 2",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-14",
+      "match": "Hull City vs Tottenham Hotspur",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-15T08:02:38.494Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
     {
       "date": "2026-12-13",
       "match": "Crystal Palace vs Manchester United",

@@ -21523,7 +21523,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-15T08:02:38.494Z"
     },
     {
       "id": "espanyol-vs-celtavig-2026-12-14",
@@ -21889,7 +21891,9 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "espanyol-vs-celtavig-2026-12-14",
@@ -22255,7 +22259,9 @@
       "prediction": "Oui",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "eldense-vs-fcandorr-2026-12-14",
@@ -22609,7 +22615,9 @@
       "prediction": "Oui",
       "proba": 0.53,
       "confidence": 53,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "eldense-vs-fcandorr-2026-12-14",
@@ -22963,7 +22971,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "atalanta-vs-genoa-2026-12-14",
@@ -23337,7 +23347,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "atalanta-vs-genoa-2026-12-14",
@@ -23711,7 +23723,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "juventus-vs-monza-2026-12-14",
@@ -24076,7 +24090,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "sochaux-vs-montpell-2026-12-14",
@@ -24403,7 +24419,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "sochaux-vs-montpell-2026-12-14",
@@ -24730,7 +24748,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "benfica-vs-braga-2026-12-14",
@@ -25070,7 +25090,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "benfica-vs-braga-2026-12-14",
@@ -25410,7 +25432,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-15T08:02:38.495Z"
     },
     {
       "id": "barnsley-vs-miltonke-2026-12-15",
