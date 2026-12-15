@@ -145,6 +145,21 @@ describe('Match Center Gemini-only publication', () => {
     expect(seed.nowTs).toBe(buildTime.getTime())
   })
 
+  it('shows a valid pick more than two days ahead by default on the homepage', () => {
+    const kickoffDate = new Date(`${getDakarDateString()}T12:00:00.000Z`)
+    kickoffDate.setUTCDate(kickoffDate.getUTCDate() + 4)
+    const futurePick = testPick('Far Future Home', 'Premier League', '12:00', kickoffDate.toISOString().slice(0, 10))
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+
+    const { container } = render(
+      <MatchCenter initialLocale="fr" initialFeed={{ nowTs: Date.now(), free: [futurePick] }} />,
+    )
+
+    expect(container.querySelectorAll('article')).toHaveLength(1)
+    expect(container.textContent).toContain('Far Future Home')
+    expect(container.textContent).toContain('Tous les prochains')
+  })
+
   it('renders the compact server seed before either client request resolves', () => {
     const kickoff = futureDakarKickoff(45)
     const seededPick = testPick('SSR Seed Home', 'Premier League', kickoff.time, kickoff.date)
