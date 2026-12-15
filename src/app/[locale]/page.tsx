@@ -48,12 +48,15 @@ export default async function LocalizedHomePage({ params }: { params: Promise<{ 
   // LOT 1 : l'AR est servi sur la racine restaurée (composants déjà bilingues).
   if (!isLocale(value) || (value !== 'en' && value !== 'ar')) notFound()
   const locale = value as Locale
+  // Même instant de référence pour la sélection serveur et la première hydratation.
+  const initialNow = new Date()
+  const initialFeed = getInitialMatchCenterSeed(initialNow)
   return (
     <div className="bp-site-page page-design page-design--home relative">
       <main id="main-content" className="relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <Navbar />
         <Hero initialLocale={locale} />
-        <MatchCenter initialLocale={locale} initialFeed={getInitialMatchCenterSeed()} />
+        <MatchCenter initialLocale={locale} initialFeed={initialFeed} initialNowTs={initialNow.getTime()} />
         <PerformanceDashboard initialLocale={locale} archiveSummary={getArchiveSummary()} />
         <PromoCodeSection lang="en" />
         <section className="bp-responsible" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={locale === 'ar' ? 'اللعب المسؤول' : 'Responsible play'}>
