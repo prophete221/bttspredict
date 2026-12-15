@@ -49,6 +49,25 @@ const CODE_ONLY_DATA_FILES = new Set([
   'transfers.json',
   'vip-combos.json',
   'team-context.json',
+  // (LOT 3 correctif) flux compacts dérivés du flux source — des données au
+  // même titre que predictions.json : exclus en code-only, publiés en mode complet.
+  'predictions-meta.json',
+  'predictions-competitions.json',
+  'predictions-day-feed.json',
+  // (LOT 3 correctif) variantes précompressées (.br/.gz) — elles voyagent
+  // toujours AVEC leur fichier brut (mode complet) ou restent exclues avec lui
+  // (code-only). Sans cette règle, un déploiement code-only pouvait publier
+  // une variante .br nouvelle alors que le .json distant restait ancien
+  // (flux compact obsolète servi aux navigateurs acceptant brotli).
+  'predictions.json.br', 'predictions.json.gz',
+  'win-history.json.br', 'win-history.json.gz',
+  'history-exclusions.json.br', 'history-exclusions.json.gz',
+  'transfers.json.br', 'transfers.json.gz',
+  'vip-combos.json.br', 'vip-combos.json.gz',
+  'team-context.json.br', 'team-context.json.gz',
+  'predictions-meta.json.br', 'predictions-meta.json.gz',
+  'predictions-competitions.json.br', 'predictions-competitions.json.gz',
+  'predictions-day-feed.json.br', 'predictions-day-feed.json.gz',
 ])
 const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
 const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
@@ -57,8 +76,21 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'vip',
   'en/vip',
 ]
-const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
+// (LOT 3 correctif) les variantes précompressées des deux JSON ciblés voyagent
+// avec eux en mode [history-json] : sinon un win-history.json nouveau serait
+// publié avec un win-history.json.br distant ancien (flux obsolète en brotli).
+const HISTORY_JSON_ONLY_FILES = new Set([
+  'win-history.json', 'history-exclusions.json',
+  'win-history.json.br', 'win-history.json.gz',
+  'history-exclusions.json.br', 'history-exclusions.json.gz',
+])
 const REQUIRED_HISTORY_JSON_PATHS = ['history-exclusions.json', 'win-history.json']
+// Variantes précompressées autorisées en accompagnement des deux JSON requis
+// (présentes uniquement si le fichier brut ≥ 1 Ko — cf. precompress-public-json.mjs).
+const ALLOWED_HISTORY_JSON_VARIANTS = [
+  'history-exclusions.json.br', 'history-exclusions.json.gz',
+  'win-history.json.br', 'win-history.json.gz',
+]
 const EXPLICIT_ROOT_UPLOADS = ['robots.txt', 'sitemap.xml', 'ba48253f4d8544b3a93cc49a1498381a.txt']
 const REQUIRED_ROOT_FILES = ['.htaccess', ...EXPLICIT_ROOT_UPLOADS]
 
@@ -221,9 +253,17 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
   })
   if (uniqueUploadPaths.length !== uploadPaths.length) throw new Error('Diff invalide: chemins d’upload dupliqués')
   if (historyJsonMode) {
+    // (LOT 3 correctif) les deux JSON bruts sont requis ; seules leurs variantes
+    // précompressées .br/.gz peuvent les accompagner — aucune autre donnée.
     const dataUploadPaths = uniqueUploadPaths.filter(isCodeOnlyDataPath).sort()
-    if (JSON.stringify(dataUploadPaths) !== JSON.stringify(REQUIRED_HISTORY_JSON_PATHS)) {
-      throw new Error('Mode history-json refusé: l’allowlist doit contenir exactement win-history.json et history-exclusions.json parmi les données')
+    const allowedDataPaths = [...REQUIRED_HISTORY_JSON_PATHS, ...ALLOWED_HISTORY_JSON_VARIANTS].sort()
+    const unexpectedDataPaths = dataUploadPaths.filter(p => !allowedDataPaths.includes(p))
+    if (unexpectedDataPaths.length) {
+      throw new Error(`Mode history-json refusé: seuls win-history.json et history-exclusions.json (+ variantes .br/.gz) sont autorisés parmi les données — non autorisés: ${unexpectedDataPaths.join(', ')}`)
+    }
+    const missingRequired = REQUIRED_HISTORY_JSON_PATHS.filter(p => !dataUploadPaths.includes(p))
+    if (missingRequired.length) {
+      throw new Error(`Mode history-json refusé: l'allowlist doit contenir exactement win-history.json et history-exclusions.json (plus leurs variantes) parmi les données — manquants: ${missingRequired.join(', ')}`)
     }
   }
   for (const rel of excludedDataSet) excludedDataPaths.push(rel)
@@ -270,8 +310,14 @@ export function assertHistoryJsonOnlyPlan(plan, diffStats) {
     throw new Error('Plan history-json invalide: chemins/commandes absents, dupliqués ou mal comptés')
   }
   const dataUploadPaths = plan.uploadPaths.filter(isCodeOnlyDataPath).sort()
-  if (JSON.stringify(dataUploadPaths) !== JSON.stringify(REQUIRED_HISTORY_JSON_PATHS)) {
-    throw new Error('Plan history-json invalide: seuls win-history.json et history-exclusions.json sont autorisés parmi les données')
+  const allowedDataPaths = [...REQUIRED_HISTORY_JSON_PATHS, ...ALLOWED_HISTORY_JSON_VARIANTS].sort()
+  const unexpectedDataPaths = dataUploadPaths.filter(p => !allowedDataPaths.includes(p))
+  if (unexpectedDataPaths.length) {
+    throw new Error(`Plan history-json invalide: seuls win-history.json et history-exclusions.json (+ variantes .br/.gz) sont autorisés parmi les données — non autorisés: ${unexpectedDataPaths.join(', ')}`)
+  }
+  const missingRequired = REQUIRED_HISTORY_JSON_PATHS.filter(p => !dataUploadPaths.includes(p))
+  if (missingRequired.length) {
+    throw new Error(`Plan history-json invalide: seuls win-history.json et history-exclusions.json sont autorisés parmi les données — et ils sont requis (manquants: ${missingRequired.join(', ')})`)
   }
   if (diffStats.codeOnlyExcludedPaths.some(path => HISTORY_JSON_ONLY_FILES.has(path))) {
     throw new Error('Plan history-json invalide: un JSON requis figure encore parmi les exclusions')
@@ -284,7 +330,9 @@ export function assertHistoryJsonOnlyPlan(plan, diffStats) {
     if (!match || !isCodeOnlyDataPath(match[1], { historyJsonMode: true }) || EXPLICIT_ROOT_UPLOADS.includes(match[1])) return []
     return [{ source: match[1], destination: match[2] }]
   }).sort((a, b) => a.source.localeCompare(b.source))
-  const expectedCommands = REQUIRED_HISTORY_JSON_PATHS.map(path => ({ source: path, destination: `./${path}` }))
+  // (LOT 3 correctif) les commandes data attendues = exactement les chemins
+  // data réellement présents dans le plan (bruts requis + variantes autorisées).
+  const expectedCommands = dataUploadPaths.map(path => ({ source: path, destination: `./${path}` }))
   if (JSON.stringify(protectedPutCommands) !== JSON.stringify(expectedCommands)) {
     throw new Error('Plan history-json invalide: les commandes LFTP data ne correspondent pas exactement aux deux chemins autorisés')
   }

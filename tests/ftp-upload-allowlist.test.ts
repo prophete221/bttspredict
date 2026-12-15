@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { assertHistoryJsonOnlyPlan, buildTransferReport, buildUploadPlan } from '../scripts/prepare-ftp-upload-allowlist.mjs'
 
 const INDEXNOW_KEY_FILE = 'ba48253f4d8544b3a93cc49a1498381a.txt'
+const EXPLICIT_ROOTS = ['robots.txt', 'sitemap.xml', INDEXNOW_KEY_FILE]
 
 const manifest = (files: Record<string, string>) => {
   const allFiles = { [INDEXNOW_KEY_FILE]: 'indexnow-key', ...files }
@@ -245,6 +246,83 @@ describe('validated FTP upload allowlist', () => {
       '.htaccess': 'htaccess', 'robots.txt': 'robots', 'sitemap.xml': 'sitemap',
       'history-exclusions.json': 'exclusions', 'win-history.json': 'history',
     }), { codeOnly: true, historyJsonMode: true, diffStats: withoutWinHistory })).toThrow(/exactement win-history\.json et history-exclusions\.json/)
+  })
+
+  it('(LOT 3 correctif) exclut en code-only les flux compacts et les variantes .br/.gz comme toute donnée', () => {
+    const dataDerivativePaths = [
+      'predictions.json.br', 'predictions.json.gz',
+      'win-history.json.br', 'win-history.json.gz',
+      'history-exclusions.json.br', 'history-exclusions.json.gz',
+      'team-context.json.br', 'team-context.json.gz',
+      'predictions-competitions.json.br', 'predictions-competitions.json.gz',
+      'predictions-day-feed.json.br', 'predictions-day-feed.json.gz',
+      'predictions-meta.json', 'predictions-competitions.json', 'predictions-day-feed.json',
+    ]
+    const plan = buildUploadPlan(manifest({
+      '.htaccess': 'htaccess', 'robots.txt': 'robots', 'sitemap.xml': 'sitemap', 'index.html': 'home',
+      ...Object.fromEntries(dataDerivativePaths.map((name, index) => [name, `v-${index}`])),
+    }), { codeOnly: true, diffStats: diffStats(dataDerivativePaths, { excluded: dataDerivativePaths }) })
+
+    // Aucune donnée dérivée ne fuite dans un transfert code-only.
+    expect(plan.uploadPaths).toEqual([])
+    expect(plan.excludedDataPaths).toEqual([...dataDerivativePaths].sort())
+    // Seuls les racines explicites (robots.txt, sitemap.xml, clé IndexNow) restent uploadées.
+    const putTargets = plan.commands.filter(command => command.startsWith('put ')).map(command => command.match(/^put '([^']+)'/)?.[1])
+    expect(putTargets.sort()).toEqual([...EXPLICIT_ROOTS].sort())
+    for (const derivative of dataDerivativePaths) expect(putTargets).not.toContain(derivative)
+  })
+
+  it('(LOT 3 correctif) en history-json, les variantes .br/.gz des deux JSON voyagent avec leurs fichiers bruts', () => {
+    const historyPaths = [
+      'history-exclusions.json', 'history-exclusions.json.br', 'history-exclusions.json.gz',
+      'win-history.json', 'win-history.json.br', 'win-history.json.gz',
+    ]
+    const excludedPaths = ['predictions.json', 'predictions.json.br', 'predictions-day-feed.json']
+    const stats = diffStats([...historyPaths, ...excludedPaths], { historyJsonMode: true, excluded: excludedPaths })
+    const plan = buildUploadPlan(manifest({
+      '.htaccess': 'htaccess', 'robots.txt': 'robots', 'sitemap.xml': 'sitemap',
+      ...Object.fromEntries(historyPaths.map((name, index) => [name, `h-${index}`])),
+      'predictions.json': 'predictions', 'predictions.json.br': 'predictions-br', 'predictions-day-feed.json': 'dayfeed',
+    }), { codeOnly: true, historyJsonMode: true, diffStats: stats })
+
+    expect([...plan.uploadPaths].sort()).toEqual([...historyPaths].sort())
+    expect(plan.uploadPaths).toContain('win-history.json.br')
+    expect(plan.uploadPaths).toContain('history-exclusions.json.gz')
+    expect(plan.uploadPaths).not.toContain('predictions.json.br')
+    expect(plan.uploadPaths).not.toContain('predictions-day-feed.json')
+    expect(plan.commands).toContain("put 'win-history.json.br' -o './win-history.json.br'")
+    expect(plan.commands).toContain("put 'history-exclusions.json.gz' -o './history-exclusions.json.gz'")
+    expect(assertHistoryJsonOnlyPlan(plan, stats)).toBe(true)
+  })
+
+  it('(LOT 3 correctif) une variante d’un autre flux n’est jamais publiée en history-json (exclusion sûre)', () => {
+    const historyPaths = ['history-exclusions.json', 'win-history.json']
+    const leakAttempt = ['predictions.json.br']
+    const stats = diffStats([...historyPaths, ...leakAttempt], { historyJsonMode: true, excluded: [] })
+    const manifestFiles = { '.htaccess': 'htaccess', 'robots.txt': 'robots', 'sitemap.xml': 'sitemap' }
+    for (const path of [...historyPaths, ...leakAttempt]) manifestFiles[path] = `x-${path}`
+    const plan = buildUploadPlan(manifest(manifestFiles), { codeOnly: true, historyJsonMode: true, diffStats: stats })
+
+    expect([...plan.uploadPaths].sort()).toEqual(['history-exclusions.json', 'win-history.json'])
+    expect(plan.excludedDataPaths).toContain('predictions.json.br')
+    expect(plan.commands).not.toContain("put 'predictions.json.br' -o './predictions.json.br'")
+  })
+
+  it('(LOT 3 correctif) refuse un plan history-json qui contiendrait une donnée dérivée non autorisée', () => {
+    const historyPaths = ['history-exclusions.json', 'win-history.json']
+    const stats = diffStats(historyPaths, { historyJsonMode: true, excluded: [] })
+    const plan = buildUploadPlan(manifest({
+      '.htaccess': 'htaccess', 'robots.txt': 'robots', 'sitemap.xml': 'sitemap',
+      'history-exclusions.json': 'exclusions', 'win-history.json': 'history',
+    }), { codeOnly: true, historyJsonMode: true, diffStats: stats })
+    const unsafePlan = {
+      ...plan,
+      uploadPaths: [...plan.uploadPaths, 'predictions-meta.json'],
+      commands: [...plan.commands, "put 'predictions-meta.json' -o './predictions-meta.json'"],
+      uploadFileCount: plan.uploadFileCount + 1,
+      commandCount: plan.commandCount + 1,
+    }
+    expect(() => assertHistoryJsonOnlyPlan(unsafePlan, stats)).toThrow(/seuls win-history\.json et history-exclusions\.json/)
   })
 
   it('filters code-only data even if a malformed diff includes it, while retaining media and JSON-named app chunks', () => {

@@ -94,6 +94,25 @@ const CODE_ONLY_DATA_FILES = new Set([
   'transfers.json',
   'vip-combos.json',
   'team-context.json',
+  // (LOT 3 correctif) flux compacts dérivés du flux source — des données au
+  // même titre que predictions.json : exclus en code-only, publiés en mode complet.
+  'predictions-meta.json',
+  'predictions-competitions.json',
+  'predictions-day-feed.json',
+  // (LOT 3 correctif) variantes précompressées (.br/.gz) — elles voyagent
+  // toujours AVEC leur fichier brut (mode complet) ou restent exclues avec lui
+  // (code-only). Sans cette règle, un déploiement code-only pouvait publier
+  // une variante .br nouvelle alors que le .json distant restait ancien
+  // (flux compact obsolète servi aux navigateurs acceptant brotli).
+  'predictions.json.br', 'predictions.json.gz',
+  'win-history.json.br', 'win-history.json.gz',
+  'history-exclusions.json.br', 'history-exclusions.json.gz',
+  'transfers.json.br', 'transfers.json.gz',
+  'vip-combos.json.br', 'vip-combos.json.gz',
+  'team-context.json.br', 'team-context.json.gz',
+  'predictions-meta.json.br', 'predictions-meta.json.gz',
+  'predictions-competitions.json.br', 'predictions-competitions.json.gz',
+  'predictions-day-feed.json.br', 'predictions-day-feed.json.gz',
 ])
 const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
 const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
@@ -103,7 +122,14 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'en/vip',
 ]
 
-const HISTORY_JSON_ONLY_FILES = new Set(['win-history.json', 'history-exclusions.json'])
+// (LOT 3 correctif) les variantes précompressées des deux JSON ciblés voyagent
+// avec eux en mode [history-json] : sinon un win-history.json nouveau serait
+// publié avec un win-history.json.br distant ancien (flux obsolète en brotli).
+const HISTORY_JSON_ONLY_FILES = new Set([
+  'win-history.json', 'history-exclusions.json',
+  'win-history.json.br', 'win-history.json.gz',
+  'history-exclusions.json.br', 'history-exclusions.json.gz',
+])
 
 function isCodeOnlyRenderedPage(rel) {
   return CODE_ONLY_RENDERED_PAGE_PREFIXES.some((prefix) =>

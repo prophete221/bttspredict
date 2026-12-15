@@ -574,11 +574,11 @@ jobs:
             const commandFile = fs.readFileSync('out/deploy-upload-commands.lftp', 'utf8')
             if (commandFile !== `${plan.commands.join('\n')}\n`) throw new Error('Le fichier de commandes FTP diffère du plan validé')
           }
-          const protectedData = plan.uploadPaths.filter(p => /^(?:predictions|win-history|history-exclusions|transfers|vip-combos|team-context)\.json$/.test(p) || p.startsWith('predictions-archive/'))
+          const protectedData = plan.uploadPaths.filter(p => /^(?:predictions(?:-meta|-competitions|-day-feed)?|win-history|history-exclusions|transfers|vip-combos|team-context)\.json(?:\.br|\.gz)?$/.test(p) || p.startsWith('predictions-archive/'))
           if (expectedCodeOnly && !expectedHistoryJson && protectedData.length) {
             throw new Error('Une donnée/archive est présente dans le transfert code-only')
           }
-          if (expectedHistoryJson) console.log('[ftp-allowlist] JSON data autorisés exactement: history-exclusions.json, win-history.json; toutes les autres données restent exclues.')
+          if (expectedHistoryJson) console.log('[ftp-allowlist] JSON data autorisés exactement: history-exclusions.json, win-history.json (+ variantes .br/.gz); toutes les autres données restent exclues.')
           console.log(`[ftp-allowlist] diff=${plan.diffFileCount}; upload=${plan.uploadFileCount}; bytes=${plan.uploadBytes}; codeOnly=${plan.codeOnly}; historyJsonMode=${plan.historyJsonMode}; renderedPages=${plan.includeRenderedPages}`)
           const commitMessage = process.env.DEPLOY_COMMIT_MESSAGE || ''
           if (commitMessage.includes('[ar-popup-deploy]')) {

@@ -334,7 +334,14 @@ function main() {
     codeOnlyMode,
     historyJsonMode,
     includeRenderedPages,
-    explicitlyAllowedHistoryJsonPaths: historyJsonMode ? ['history-exclusions.json', 'win-history.json'] : [],
+    // (LOT 3 correctif) les variantes .br/.gz des deux JSON ciblés sont autorisées
+    // en accompagnement (elles dérivent du même build — jamais obsolètes l'une
+    // sans l'autre) ; toute autre donnée reste exclue du transfert ciblé.
+    explicitlyAllowedHistoryJsonPaths: historyJsonMode ? [
+      'history-exclusions.json', 'win-history.json',
+      'history-exclusions.json.br', 'history-exclusions.json.gz',
+      'win-history.json.br', 'win-history.json.gz',
+    ] : [],
     changedPathCount: diffStats.changedCount,
     bytesToAdd: diffStats.bytesToAdd,
     excludedDataPathCount: diffStats.codeOnlyExcludedPaths.length,
