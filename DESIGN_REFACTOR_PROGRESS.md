@@ -1,3 +1,32 @@
+# CONSOLIDATION FINALE — 15 DÉCEMBRE 2026 — LOT UNIQUE COHÉRENT ET VÉRIFIÉ (BRANCHE DÉDIÉE, AUCUN MERGE MAIN)
+
+## Cadre de la session
+- Demande du propriétaire : regrouper TOUS les travaux de la mission (5 lots + corrections, restauration AR, routage 403/404, chargement pronostics/flux JSON, compression/FTP, hreflang, visuel, refonte VIP « Glacier Premium », tests/scripts) dans un seul lot final cohérent, sur une branche de consolidation dédiée, avec contrôles globaux complets rejoués, captures finales, rapport unique, journal actualisé et SHA exact. Aucun merge dans `main`, aucune mise en production.
+- Livrables : branche **`glm/consolidation-finale-2026-12-15`**, rapport unique `reports/glm-audit/CONSOLIDATION_FINALE_REPORT.md`, captures consolidées (`reports/glm-audit/screenshots/consolidation-2026-12-15/` — 9 vues VIP × 3 langues × 3 formats + mesures JSON, 12 vues générales), cette entrée de journal.
+
+## Vérification d'intégrité (zéro perte, zéro conflit)
+- Lignée **linéaire** vérifiée ancêtre-par-ancêtre : tips `glm/lot1…lot5` (7c9f3e6, 3e53a3b, ef765b5, b36f6f5, ae0708d) ⊂ `glm/seo-safe-technical-repair-2026-12-14` @ `28258291` (passe corrective) ⊂ `glm/vip-redesign-2026-12-15` @ `a47b82e1` (Glacier Premium) = base exacte de la consolidation. **Aucun merge croisé, aucun conflit, aucune correction antérieure écrasée.** (`glm/refonte-complete` = ancêtre de `main`, hors périmètre mission.)
+- Diff `main..consolidation` : **274 fichiers, +10 611/−382, 0 suppression** ; moteur de pronostics, flux source `predictions.json`, paiements/checkout, workers, historiques, sitemap : **diff vide** (intouchés octet-pour-octet).
+- Preuves complètes : 165 captures/preuves committées sous `reports/` (les dossiers locaux non suivis `captures/vip-*` sont des copies de travail).
+
+## Contrôles globaux rejoués sur la branche consolidée (résultats réels du 15/12/2026)
+- Vitest **1 189/1 189** (156 fichiers) — gels SEO verts **sans mise à jour de hash** ; lint **0** ; `tsc --noEmit` **0** ; Python **49/49** ; `npm run build` **exit 0** (185 pages) + 10 vérifications post-build vertes (titles 184/184, JSON-LD 428 blocs 0 invalide, 2 022 images alt OK, lang/dir en/ar OK, prune AR 0 retrait, hreflang normalisé 58 fichiers, 8 JSON précompressés −81 à −95 %).
+- SEO protégé : page protégée n°1 title/canonical EN + alternates `en`+`x-default`, **0 hreflang fr** ; metadata FR/EN des pages protégées identiques à `main` (diff ligne à ligne) ; 442 URL protégées intactes.
+- URLs/routes : **24 pages AR publiées** (23 sous `/ar/` + `ar.html`), 0 fiche match AR, liste blanche `.htaccess` cohérente, 8 flux + 16 variantes + 3 compacts dans `out/`.
+- VIP/paiements : **20/20 contrôles navigateur PASS** (modale essai 3 $, checkout crypto Gold $10/Diamond+ $30, USDT/TRX/BTC/SOL/DOGE, canaux Telegram/WhatsApp/e-mail, ancre `#historique-vip`, RTL, 0 erreur console) ; fichiers checkout/API non modifiés.
+- Visuel : VIP consolidée **9/9 vues — 0 chevauchement, 0 débordement, 0 texte tronqué, 0 erreur console** ; 12 vues générales 0 débordement/0 console ; inspection FR mobile/tablette/desktop + AR RTL confirmée.
+- Déploiement : workflow durci testé (`ftp-*`, `deploy-maintenance`, `deployment-security` verts) ; **aucune exécution FTP/déploiement**.
+- Constat mineur documenté (non bloquant) : payload RSD React conserve `hrefLang` camelCase interne ; les balises `<link>` réelles sont normalisées `hreflang` — aucune action requise.
+
+## État de reprise (protocole §11.6)
+- **Dernière phase active :** CONSOLIDATION FINALE (TERMINÉE, en attente de décision de publication).
+- **Branche / SHA :** `glm/consolidation-finale-2026-12-15` — SHA du commit de consolidation communiqué au propriétaire après push (voir rapport §10 et message de livraison).
+- **Branches préservées :** `glm/lot1…lot5`, `glm/seo-safe-technical-repair-2026-12-14`, `glm/vip-redesign-2026-12-15` (aucune supprimée).
+- **Reste à vérifier après publication uniquement :** status HTTP réels des 242 URL match + 24 URL AR, service effectif `.br`/`.gz` (`curl -H 'Accept-Encoding: br'`), Core Web Vitals réels, rendu devices physiques, effet GSC, cache LWS.
+- **Autorisation merge/deploy :** NON accordée — le propriétaire décide de la publication. Rollback : revert par commit atomique (procédure §9 du rapport).
+
+---
+
 # MISSION — 15 DÉCEMBRE 2026 — REFONTE RÉELLE DE LA PAGE VIP « GLACIER PREMIUM » (TERMINÉE, EN ATTENTE DE DÉCISION DE PUBLICATION)
 
 ## Cadre de la session
