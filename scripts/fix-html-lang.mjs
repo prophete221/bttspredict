@@ -136,14 +136,6 @@ export function fixHtmlLang(outDir) {
     }
   }
 
-  const arabicRoot = path.join(outDir, 'ar.html')
-  if (!fs.existsSync(arabicRoot)) {
-    bad.push('ar.html absent — la page racine AR doit être générée par l’export statique')
-  } else {
-    const tag = fs.readFileSync(arabicRoot, 'utf8').match(/<html[^>]*>/)?.[0] ?? ''
-    if (!tag.includes('lang="ar"')) bad.push(`ar.html: lang absent ou incorrect («${tag.slice(0, 100)}»)`)
-    if (!/\bdir="rtl"/.test(tag)) bad.push(`ar.html: dir="rtl" absent («${tag.slice(0, 100)}»)`)
-  }
   for (const locale of ['en', 'ar']) {
     const localeDir = path.join(outDir, locale)
     if (!fs.existsSync(localeDir)) continue
@@ -181,6 +173,14 @@ export function verifyHtmlLang(outDir) {
   } else {
     const tag = fs.readFileSync(englishRoot, 'utf8').match(/<html[^>]*>/)?.[0] ?? ''
     if (!tag.includes('lang="en"')) bad.push(`en.html: «${tag.slice(0, 100)}»`)
+  }
+  const arabicRoot = path.join(outDir, 'ar.html')
+  if (!fs.existsSync(arabicRoot)) {
+    bad.push('ar.html absent — la page racine AR doit être générée par l’export statique')
+  } else {
+    const tag = fs.readFileSync(arabicRoot, 'utf8').match(/<html[^>]*>/)?.[0] ?? ''
+    if (!tag.includes('lang="ar"')) bad.push(`ar.html: lang absent ou incorrect («${tag.slice(0, 100)}»)`)
+    if (!/\\bdir="rtl"/.test(tag)) bad.push(`ar.html: dir="rtl" absent («${tag.slice(0, 100)}»)`)
   }
   for (const locale of ['en', 'ar']) {
     const localeDir = path.join(outDir, locale)
