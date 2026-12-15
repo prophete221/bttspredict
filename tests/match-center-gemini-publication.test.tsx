@@ -147,8 +147,7 @@ describe('Match Center Gemini-only publication', () => {
     const { container } = render(
       <MatchCenter
         initialLocale="fr"
-        initialFeed={{ date: kickoff.date, free: [seededPick] }}
-        initialNowTs={initialNowTs}
+        initialFeed={{ date: kickoff.date, nowTs: initialNowTs, free: [seededPick] }}
       />,
     )
 
@@ -169,7 +168,7 @@ describe('Match Center Gemini-only publication', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const { container } = render(
-      <MatchCenter initialLocale="fr" initialFeed={{ free: [] }} initialNowTs={Date.now()} />,
+      <MatchCenter initialLocale="fr" initialFeed={{ nowTs: Date.now(), free: [] }} />,
     )
 
     await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(1))
