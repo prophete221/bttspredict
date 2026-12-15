@@ -64,20 +64,27 @@ export function getInitialPredictionsSeed(): CompactPublicSeed {
 }
 
 /**
- * Graine Match Center (accueil) : uniquement les rencontres des 3 filtres du
- * composant (offsets 0/1/2) et à venir, projetées — HTML d'accueil minimal.
- * MatchCenter applique ensuite exactement les mêmes filtres côté client.
+ * Sélectionne toutes les lignes publiques futures pour la graine SSR.
+ * Ne limite jamais la fenêtre à un nombre arbitraire de jours : les picks
+ * Gemini publiés à J+3 ou plus doivent être visibles dès le premier rendu.
+ */
+export function selectInitialMatchCenterRows(rows: Array<Record<string, unknown>>, now = new Date()) {
+  return rows.filter(row => {
+    const date = typeof row.date === 'string' ? row.date : ''
+    const time = typeof row.time === 'string' ? row.time : undefined
+    if (!date || getDakarDayDiff(date, now) < 0) return false
+    return isDakarKickoffUpcomingOrUnscheduled(date, time, now)
+  })
+}
+
+/**
+ * Graine Match Center (accueil) : toutes les rencontres Gemini futures,
+ * sans plafond de jours, projetées pour le HTML initial.
+ * MatchCenter applique ensuite le même critère temporel côté client.
  */
 export function getInitialMatchCenterSeed(now = new Date()): CompactPublicSeed {
   const payload = readFullPublicPayload()
-  const upcoming = rowsOf(payload).filter(row => {
-    const date = typeof row.date === 'string' ? row.date : ''
-    const time = typeof row.time === 'string' ? row.time : undefined
-    if (!date) return false
-    const dayDiff = getDakarDayDiff(date, now)
-    if (dayDiff < 0 || dayDiff > 2) return false
-    return isDakarKickoffUpcomingOrUnscheduled(date, time, now)
-  })
+  const upcoming = selectInitialMatchCenterRows(rowsOf(payload), now)
   return {
     date: payload.date ?? null,
     lastUpdated: payload.lastUpdated ?? null,

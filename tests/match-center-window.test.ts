@@ -1,9 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { getMatchCenterCompetitionRank, prioritizeMatchCenterItems, selectUpcomingGeminiItems } from '@/lib/match-center-window'
+import { selectInitialMatchCenterRows } from '@/lib/predictions-static-feed'
 
 const today = '2026-11-12'
 
 describe('Match Center competition priority', () => {
+  it('includes valid upcoming picks beyond the former three-day window', () => {
+    const now = new Date('2026-12-15T12:00:00.000Z')
+    const rows = [
+      { date: '2026-12-15', time: '13:00', match: 'Today' },
+      { date: '2026-12-16', time: '13:00', match: 'Tomorrow' },
+      { date: '2026-12-18', time: '13:00', match: 'Beyond three days' },
+      { date: '2026-12-14', time: '13:00', match: 'Past' },
+    ]
+    expect(selectInitialMatchCenterRows(rows, now).map(row => row.match)).toEqual([
+      'Today', 'Tomorrow', 'Beyond three days',
+    ])
+  })
+
   it('ranks major competitions, international fixtures, top leagues and club friendlies in that order', () => {
     expect(getMatchCenterCompetitionRank("UEFA Women's Champions League")).toBe(0)
     expect(getMatchCenterCompetitionRank('UEFA Europa League')).toBe(1)
