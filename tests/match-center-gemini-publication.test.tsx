@@ -138,6 +138,45 @@ describe('Match Center Gemini-only publication', () => {
     expect(container.querySelector('a[href*="barcelona-vs-arsenal"]')).toBeNull()
   })
 
+  it('renders the compact server seed before either client request resolves', () => {
+    const kickoff = futureDakarKickoff(45)
+    const seededPick = testPick('SSR Seed Home', 'Premier League', kickoff.time, kickoff.date)
+    const initialNowTs = Date.now()
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+
+    const { container } = render(
+      <MatchCenter
+        initialLocale="fr"
+        initialFeed={{ date: kickoff.date, free: [seededPick] }}
+        initialNowTs={initialNowTs}
+      />,
+    )
+
+    expect(container.querySelectorAll('article').length).toBeGreaterThan(0)
+    expect(container.textContent).toContain('SSR Seed Home')
+    expect(container.textContent).toContain('Test Away')
+  })
+
+  it('renders the refreshed prediction feed while win history is still pending', async () => {
+    const kickoff = futureDakarKickoff(60)
+    const livePick = testPick('Feed First Home', 'Premier League', kickoff.time, kickoff.date)
+    const fetchMock = vi.fn((url: string) => {
+      if (url === '/predictions.json') {
+        return Promise.resolve({ ok: true, json: async () => ({ free: [livePick] }) })
+      }
+      return new Promise(() => {})
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { container } = render(
+      <MatchCenter initialLocale="fr" initialFeed={{ free: [] }} initialNowTs={Date.now()} />,
+    )
+
+    await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(1))
+    expect(container.textContent).toContain('Feed First Home')
+    expect(fetchMock).toHaveBeenCalledWith('/win-history.json')
+  })
+
   it('covers every current public-feed Gemini card with a generated FR/EN Match route', () => {
     const feed = JSON.parse(readFileSync('public/predictions.json', 'utf8'))
     const raw: Array<Record<string, unknown>> = Array.isArray(feed.free) ? feed.free : Array.isArray(feed.predictions) ? feed.predictions : []
