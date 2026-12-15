@@ -51,7 +51,7 @@ export function rewriteHtmlTag(html, locale) {
   const tagEnd = html.indexOf('>', idx)
   if (tagEnd === -1) return null
   const tag = html.slice(idx, tagEnd + 1)
-  if (tag.includes(`lang="${locale}"`) && (locale !== 'ar' || /\\bdir="rtl"/.test(tag))) return null // déjà correct (idempotence)
+  if (tag.includes(`lang="${locale}"`) && (locale !== 'ar' || /\bdir="rtl"/.test(tag))) return null // déjà correct (idempotence)
 
   // Cible : la déclaration de langue actuelle de la balise <html> uniquement.
   const langMatch = tag.match(/\blang="[^"]*"/)
@@ -127,7 +127,7 @@ export function fixHtmlLang(outDir) {
     const next = rewriteHtmlTag(content, 'ar')
     if (next === null) {
       const tag = content.match(/<html[^>]*>/)?.[0] ?? ''
-      if (tag.includes('lang="ar"') && /\\bdir="rtl"/.test(tag)) result.ar.alreadyOk += 1
+      if (tag.includes('lang="ar"') && /\bdir="rtl"/.test(tag)) result.ar.alreadyOk += 1
       else result.errors.push(`ar.html: balise <html> sans lang/dir reconnu («${tag.slice(0, 80)}»)`)
       if (content !== original) fs.writeFileSync(arabicRoot, content)
     } else {
@@ -142,7 +142,7 @@ export function fixHtmlLang(outDir) {
   } else {
     const tag = fs.readFileSync(arabicRoot, 'utf8').match(/<html[^>]*>/)?.[0] ?? ''
     if (!tag.includes('lang="ar"')) bad.push(`ar.html: lang absent ou incorrect («${tag.slice(0, 100)}»)`)
-    if (!/\\bdir="rtl"/.test(tag)) bad.push(`ar.html: dir="rtl" absent («${tag.slice(0, 100)}»)`)
+    if (!/\bdir="rtl"/.test(tag)) bad.push(`ar.html: dir="rtl" absent («${tag.slice(0, 100)}»)`)
   }
   for (const locale of ['en', 'ar']) {
     const localeDir = path.join(outDir, locale)
