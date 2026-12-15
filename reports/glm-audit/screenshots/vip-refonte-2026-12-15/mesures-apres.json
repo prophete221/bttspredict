@@ -1,0 +1,466 @@
+{
+  "phase": "after",
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-15T05:22:51.107Z",
+  "views": [
+    {
+      "route": "http://localhost:3000/vip",
+      "viewport": "390",
+      "label": "vip-fr-390",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 33,
+            "y": 95,
+            "w": 324,
+            "h": 203
+          },
+          ".vip-plans__hero h1": {
+            "x": 33,
+            "y": 134,
+            "w": 324,
+            "h": 59
+          },
+          ".vip-plans__subtitle": {
+            "x": 33,
+            "y": 202,
+            "w": 324,
+            "h": 42
+          },
+          ".vip-plans__section-head": {
+            "x": 14,
+            "y": 344,
+            "w": 362,
+            "h": 57
+          },
+          ".vip-plans__grid": {
+            "x": 14,
+            "y": 413,
+            "w": 362,
+            "h": 1251
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/en/vip",
+      "viewport": "390",
+      "label": "vip-en-390",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 33,
+            "y": 95,
+            "w": 324,
+            "h": 203
+          },
+          ".vip-plans__hero h1": {
+            "x": 33,
+            "y": 134,
+            "w": 324,
+            "h": 59
+          },
+          ".vip-plans__subtitle": {
+            "x": 33,
+            "y": 202,
+            "w": 324,
+            "h": 42
+          },
+          ".vip-plans__section-head": {
+            "x": 14,
+            "y": 344,
+            "w": 362,
+            "h": 57
+          },
+          ".vip-plans__grid": {
+            "x": 14,
+            "y": 413,
+            "w": 362,
+            "h": 1231
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": "ltr"
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/ar/vip",
+      "viewport": "390",
+      "label": "vip-ar-390",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 33,
+            "y": 95,
+            "w": 324,
+            "h": 153
+          },
+          ".vip-plans__hero h1": {
+            "x": 33,
+            "y": 134,
+            "w": 324,
+            "h": 29
+          },
+          ".vip-plans__subtitle": {
+            "x": 33,
+            "y": 173,
+            "w": 324,
+            "h": 21
+          },
+          ".vip-plans__section-head": {
+            "x": 14,
+            "y": 294,
+            "w": 362,
+            "h": 57
+          },
+          ".vip-plans__grid": {
+            "x": 14,
+            "y": 363,
+            "w": 362,
+            "h": 1231
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": "rtl"
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/vip",
+      "viewport": "768",
+      "label": "vip-fr-768",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 55,
+            "y": 119,
+            "w": 481,
+            "h": 148
+          },
+          ".vip-plans__hero h1": {
+            "x": 55,
+            "y": 158,
+            "w": 481,
+            "h": 37
+          },
+          ".vip-plans__subtitle": {
+            "x": 55,
+            "y": 205,
+            "w": 481,
+            "h": 23
+          },
+          ".vip-plans__section-head": {
+            "x": 20,
+            "y": 328,
+            "w": 728,
+            "h": 58
+          },
+          ".vip-plans__grid": {
+            "x": 20,
+            "y": 402,
+            "w": 728,
+            "h": 911
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/en/vip",
+      "viewport": "768",
+      "label": "vip-en-768",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 55,
+            "y": 119,
+            "w": 485,
+            "h": 148
+          },
+          ".vip-plans__hero h1": {
+            "x": 55,
+            "y": 158,
+            "w": 485,
+            "h": 37
+          },
+          ".vip-plans__subtitle": {
+            "x": 55,
+            "y": 205,
+            "w": 485,
+            "h": 23
+          },
+          ".vip-plans__section-head": {
+            "x": 20,
+            "y": 328,
+            "w": 728,
+            "h": 58
+          },
+          ".vip-plans__grid": {
+            "x": 20,
+            "y": 402,
+            "w": 728,
+            "h": 895
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": "ltr"
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/ar/vip",
+      "viewport": "768",
+      "label": "vip-ar-768",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 333,
+            "y": 119,
+            "w": 380,
+            "h": 148
+          },
+          ".vip-plans__hero h1": {
+            "x": 333,
+            "y": 158,
+            "w": 380,
+            "h": 37
+          },
+          ".vip-plans__subtitle": {
+            "x": 333,
+            "y": 205,
+            "w": 380,
+            "h": 23
+          },
+          ".vip-plans__section-head": {
+            "x": 20,
+            "y": 328,
+            "w": 728,
+            "h": 58
+          },
+          ".vip-plans__grid": {
+            "x": 20,
+            "y": 402,
+            "w": 728,
+            "h": 895
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": "rtl"
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/vip",
+      "viewport": "1440",
+      "label": "vip-fr-1440",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 195,
+            "y": 119,
+            "w": 643,
+            "h": 168
+          },
+          ".vip-plans__hero h1": {
+            "x": 195,
+            "y": 158,
+            "w": 643,
+            "h": 54
+          },
+          ".vip-plans__subtitle": {
+            "x": 195,
+            "y": 222,
+            "w": 643,
+            "h": 26
+          },
+          ".vip-plans__section-head": {
+            "x": 160,
+            "y": 348,
+            "w": 1120,
+            "h": 67
+          },
+          ".vip-plans__grid": {
+            "x": 160,
+            "y": 431,
+            "w": 1120,
+            "h": 474
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/en/vip",
+      "viewport": "1440",
+      "label": "vip-en-1440",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 195,
+            "y": 119,
+            "w": 660,
+            "h": 222
+          },
+          ".vip-plans__hero h1": {
+            "x": 195,
+            "y": 158,
+            "w": 660,
+            "h": 109
+          },
+          ".vip-plans__subtitle": {
+            "x": 195,
+            "y": 276,
+            "w": 660,
+            "h": 26
+          },
+          ".vip-plans__section-head": {
+            "x": 160,
+            "y": 402,
+            "w": 1120,
+            "h": 67
+          },
+          ".vip-plans__grid": {
+            "x": 160,
+            "y": 485,
+            "w": 1120,
+            "h": 474
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": "ltr"
+      },
+      "consoleErrors": []
+    },
+    {
+      "route": "http://localhost:3000/ar/vip",
+      "viewport": "1440",
+      "label": "vip-ar-1440",
+      "metrics": {
+        "horizontalOverflow": 0,
+        "bodyOverflow": 0,
+        "boxes": {
+          ".vip-plans__motion-art": null,
+          ".vip-plans__trophy": null,
+          ".vip-plans__trophy-ball": null,
+          ".vip-plans__trophy-wing": null,
+          ".vip-plans__orbit": null,
+          ".vip-plans__energy": null,
+          ".vip-plans__hero-copy": {
+            "x": 773,
+            "y": 119,
+            "w": 472,
+            "h": 168
+          },
+          ".vip-plans__hero h1": {
+            "x": 773,
+            "y": 158,
+            "w": 472,
+            "h": 54
+          },
+          ".vip-plans__subtitle": {
+            "x": 773,
+            "y": 222,
+            "w": 472,
+            "h": 26
+          },
+          ".vip-plans__section-head": {
+            "x": 160,
+            "y": 348,
+            "w": 1120,
+            "h": 67
+          },
+          ".vip-plans__grid": {
+            "x": 160,
+            "y": 431,
+            "w": 1120,
+            "h": 501
+          }
+        },
+        "overlaps": [],
+        "clipped": [],
+        "dir": "rtl"
+      },
+      "consoleErrors": []
+    }
+  ]
+}

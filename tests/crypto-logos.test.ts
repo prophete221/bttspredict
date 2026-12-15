@@ -120,12 +120,13 @@ describe('disposition des boutons d\'achat (logos à côté du texte)', () => {
     expect(vipCss).not.toContain('vip-crypto-mark--')
   })
 
-  it('le checkout utilise les accents lavande et conserve l’ambre sémantique, sans ancienne palette jackpot', () => {
+  it('le checkout utilise les accents glacier et conserve l’ambre sémantique, sans ancienne palette jackpot', () => {
     expect(vipCss).not.toContain('#d7b75a')
     expect(vipCss).not.toContain('#282316')
     expect(vipCss).not.toContain('#3a2b16')
-    expect(vipCss).toContain('border-color: var(--at-lav) !important;')
-    expect(vipCss).toContain('background: linear-gradient(115deg,var(--at-lav-bright),var(--at-lav)) !important;')
+    // Refonte VIP 2026-12-15 : accents bleu glacier (#65B9E8 → #3E86D4).
+    expect(vipCss).toContain('border-color: var(--at-accent) !important;')
+    expect(vipCss).toContain('background: linear-gradient(115deg,#65B9E8,#3E86D4) !important;')
     expect(vipCss).toContain('color: var(--at-pending) !important;')
     expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C/i)
     expect(vipCss).not.toContain('rgba(214,181,108')

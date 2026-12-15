@@ -58,9 +58,9 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(bottomNavSrc).toContain('<VipEmblem size={22} />')
     expect(navbarSrc).toContain("case 'vip': return <VipEmblem size={22} />")
     expect(navbarSrc).toContain('<VipEmblem size={20} active data-active="true" />')
-    expect(vipPlansSrc).toContain('vip-plans__motion-art')
-    expect(vipPlansSrc).toContain('vip-plans__trophy')
-    expect(vipPlansSrc).toContain('animate={{ y: [0, -7, 0], rotateY: [0, 8, 0, -8, 0] }}')
+    // Refonte VIP 2026-12-15 : l'emblème exclusif devient la marque premium du
+    // hero VIP — rendu STATIQUE, dans le flux (plus de trophée 3D animé).
+    expect(vipPlansSrc).toContain('<VipEmblem active size={58} />')
   })
 
   it('reste reconnaissable à petite taille : tracé simple, éclat à quatre branches', () => {
@@ -81,22 +81,39 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(emblemSrc).not.toMatch(/animate|AnimatePresence|whileTap|motion\./)
   })
 
-  it('garde le hero VIP lisible sur mobile avec le nouvel emblème trophée', () => {
+  it('hero VIP sans AUCUNE couche décorative chevauchante (défaut U1 corrigé par la refonte 2026-12-15)', () => {
+    // Le trophée 3D, ses rubans dorés et ses ellipses orbitales absolues
+    // (cause mesurée du chevauchement mobile : ballon et rubans au-dessus des
+    // titres) sont introuvables, y compris leur moteur d'animation.
+    expect(vipPlansSrc).not.toContain('vip-plans__motion-art')
+    expect(vipPlansSrc).not.toContain('vip-plans__trophy')
+    expect(vipPlansSrc).not.toContain('vip-plans__orbit')
+    expect(vipPlansSrc).not.toContain('framer-motion')
+    expect(vipPlansSrc).not.toMatch(/animate=\{\{/)
+    // Les techniques qui permettaient le recouvrement sont bannies :
+    // marge négative tirant le décor sur le texte, scale() décoratif.
+    expect(vipPlansSrc).not.toMatch(/margin-inline-start:-\d+px/)
+    expect(vipPlansSrc).not.toMatch(/transform:scale\(\.?\d/)
+    // L'emblème est DANS le flux (flex, z-index 1) et masqué ≤ 980 px —
+    // un élément en flux ne peut jamais recouvrir la copie.
+    expect(vipPlansSrc).toContain('.vip-plans__hero-mark{position:relative;z-index:1;flex:0 0 auto')
+    expect(vipPlansSrc).toContain('.vip-plans__hero-mark{display:none}')
+    // La copie reste fluide et le hero clppe tout débordement résiduel.
+    expect(vipPlansSrc).toContain('.vip-plans__hero-copy{position:relative;z-index:1;min-width:0')
+    expect(vipPlansSrc).toContain('overflow:hidden')
     expect(vipPlansSrc).toContain('@media(max-width:620px)')
-    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,1fr) 96px')
-    expect(vipPlansSrc).toContain('.vip-plans__hero-copy{min-width:0}')
-    expect(vipPlansSrc).toContain('.vip-plans__motion-art{flex:0 0 100px')
     expect(vipPlansSrc).toContain('@media(max-width:360px)')
   })
 
 
-  it('présente les offres VIP comme une vitrine premium, avec Diamond+ prioritaire et palette graphite/saphir', () => {
-    expect(vipPlansSrc).toContain('VIP storefront refresh: product-first hierarchy')
-    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1.12fr)')
-    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{transform:translateY(-7px)')
-    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{order:1;transform:none}')
-    expect(vipPlansSrc).toContain('background:linear-gradient(135deg,#438FEA,#2563C9)')
-    expect(vipPlansSrc).toContain('.vip-plans__how{grid-template-columns:.62fr 1.38fr')
+  it('présente les offres VIP en « Glacier Premium » : graphite + bleu glacier, hiérarchie Découverte < Gold < Diamond+', () => {
+    expect(vipPlansSrc).toContain('REFONTE VIP « Glacier Premium »')
+    expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr)')
+    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{border-color:rgba(101,185,232,.62)!important')
+    expect(vipPlansSrc).toContain('background:linear-gradient(135deg,#65B9E8,#3E86D4)')
+    expect(vipPlansSrc).toContain('.vip-plans__how{display:grid;grid-template-columns:.62fr 1.38fr')
+    // Diamond+ passe en premier sur mobile (ordre de conversion conservé).
+    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{order:1}')
   })
 
   it('l\'ancien bandeau VIP doré (jamais rendu) est supprimé du codebase', () => {

@@ -40,20 +40,20 @@ describe('Concept C global card system', () => {
   })
 })
 
-describe('VIP visual consistency — Glacier Data', () => {
+describe('VIP visual consistency — Glacier Premium (refonte 2026-12-15)', () => {
   const vipCss = read('src/app/vip/vip.css')
-  it('aligns VIP accents and surfaces with the shared lavender/graphite tokens', () => {
+  it('aligns VIP accents and surfaces with the glacier/graphite tokens', () => {
     const finalContract = vipCss.slice(vipCss.lastIndexOf('FINAL VIP VISUAL CONTRACT'))
-    expect(finalContract).toContain('--vipx-gold: var(--at-lav) !important')
-    expect(finalContract).toContain('--vipx-gold-hi: var(--at-lav-bright) !important')
-    expect(finalContract).toContain('background: linear-gradient(135deg,var(--at-lav-bright),var(--at-lav))')
+    expect(finalContract).toContain('--vipx-gold: var(--at-accent) !important')
+    expect(finalContract).toContain('--vipx-gold-hi: #79C3F2 !important')
+    expect(finalContract).toContain('background: linear-gradient(135deg,#65B9E8,#3E86D4)')
     expect(finalContract).toContain('var(--at-surface-1)')
   })
   it('styles the crypto checkout portal with shared tokens and keeps WhatsApp green', () => {
     const finalContract = vipCss.slice(vipCss.lastIndexOf('FINAL VIP VISUAL CONTRACT'))
     expect(finalContract).toContain('.vip-crypto-dialog')
     expect(finalContract).toContain('.vip-crypto-channels button.selected')
-    expect(finalContract).toContain('var(--at-lav-soft)')
+    expect(finalContract).toContain('var(--at-accent)')
     expect(finalContract).toContain('.vipx .vipx-btn--wa:hover')
     expect(finalContract).toContain('background: var(--vipx-wa)')
     expect(finalContract).toContain('var(--at-pending)')
@@ -63,9 +63,8 @@ describe('VIP visual consistency — Glacier Data', () => {
 describe('VIP plan component visual tokens', () => {
   const plans = read('src/app/vip/VipPlans.tsx')
   const styleBlock = plans.split('<style jsx>{`')[1]?.split('`}</style>')[0] ?? ''
-  it('uses the shared lavender/graphite palette instead of legacy champagne gold', () => {
-    expect(styleBlock).toContain('var(--at-lav-bright)')
-    expect(styleBlock).toContain('var(--at-lav-line)')
+  it('uses the shared glacier/graphite palette instead of legacy champagne gold', () => {
+    expect(styleBlock).toContain('var(--at-accent)')
     expect(styleBlock).toContain('var(--site-card-surface)')
     expect(styleBlock).not.toContain('#D6B56C')
     expect(styleBlock).not.toContain('#F3DFA6')
@@ -76,13 +75,21 @@ describe('VIP plan component visual tokens', () => {
     expect(styleBlock).toContain('.vip-plans[dir="rtl"] .vip-plans__popular')
     expect(read('src/app/vip/vip.css')).toContain('margin-inline-start:auto')
   })
+  it('ne positionne aucun décor en absolu hors du reflet 2D du hero (anti-chevauchement)', () => {
+    // Seul le :after du hero (reflet, inset:0, pointer-events:none) peut être absolu.
+    expect(styleBlock).toMatch(/\.vip-plans__hero:after\{content:'';position:absolute;inset:0;pointer-events:none/)
+    const absoluteRules = styleBlock.match(/\.[a-z-]+(?:__[a-z-]+)?\{[^}]*position:absolute[^}]*/g) ?? []
+    const allowed = absoluteRules.filter(rule =>
+      rule.startsWith('.vip-plans__hero:after') || rule.startsWith('.vip-plans__popular') || rule.startsWith('.vip-plans__card:before'))
+    expect(absoluteRules.filter(rule => !allowed.includes(rule))).toEqual([])
+  })
 })
 
 describe('VIP stylesheet palette contract', () => {
   const vipCss = read('src/app/vip/vip.css')
-  it('uses the graphite/lavender palette and preserves the blue/WhatsApp semantic accents', () => {
-    expect(vipCss).toMatch(/--vipx-gold:\s*var\(--at-lav\)\s*!important/)
-    expect(vipCss).toMatch(/--vipx-gold-deep:\s*var\(--at-lav\)\s*!important/)
+  it('uses the graphite/glacier palette and preserves the blue/WhatsApp semantic accents', () => {
+    expect(vipCss).toMatch(/--vipx-gold:\s*var\(--at-accent\)\s*!important/)
+    expect(vipCss).toMatch(/--vipx-gold-deep:\s*#3E86D4\s*!important/)
     expect(vipCss).toMatch(/--vipx-red:\s*var\(--at-accent\)\s*!important/)
     expect(vipCss).toMatch(/--vipx-wa:\s*#25d366/i)
     expect(vipCss).not.toMatch(/#D6B56C|#F3DFA6|#A98232|#EAD8A5|#A98B4C|rgba\(\s*214\s*,\s*181\s*,\s*108|rgba\(\s*214\s*,\s*182\s*,\s*111/i)

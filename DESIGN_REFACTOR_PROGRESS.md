@@ -1,3 +1,30 @@
+# MISSION — 15 DÉCEMBRE 2026 — REFONTE RÉELLE DE LA PAGE VIP « GLACIER PREMIUM » (TERMINÉE, EN ATTENTE DE DÉCISION DE PUBLICATION)
+
+## Cadre de la session
+- Demande du propriétaire (mission indépendante et prioritaire) : la page VIP n'a pas réellement bénéficié de la refonte — sur mobile, l'animation décorative (ballon et rubans dorés) recouvre encore le contenu (défaut U1 confirmé). Exiger une véritable interface premium (graphite + bleu glacier), sans aucun élément masquant le contenu, sans aucune régression des parcours VIP, avec captures avant/après réelles × 3 langues × 3 formats.
+- Livrables : refonte `VipPlans.tsx` + couche glacier `vip.css`, tests gardiens mis à jour (dont 2 nouveaux tests anti-chevauchement), 36 captures avant/après + 3 rapports JSON (`reports/glm-audit/screenshots/vip-refonte-2026-12-15/`), rapport `reports/glm-audit/VIP_REDESIGN_REPORT.md`, scripts reproductibles `scripts/vip-capture.mjs` et `scripts/vip-journeys-check.mjs`, cette entrée de journal.
+- Branche dédiée : **`glm/vip-redesign-2026-12-15`** (créée depuis `glm/seo-safe-technical-repair-2026-12-14` @ `28258291`, branche validée restée intacte). Aucune fusion dans `main`, aucun déploiement, aucune opération FTP, aucune page de maintenance.
+
+## Problème technique (cause racine mesurée)
+- `VipPlans.tsx` embarquait un trophée 3D animé (ballon, deux rubans dorés, deux ellipses orbitales de 205/178 px, halo pulsant) **positionné en absolu dans une boîte de 100–230 px** : décors plus grands que leur conteneur ; `perspective`/`preserve-3d` empêchaient l'`overflow:hidden` du hero de les clippier ; à ≤ 640 px, marges négatives (`-22px`) et `scale(.62–.72)` poussaient le décor sur le texte.
+- Mesures AVANT (390/768/1440 × FR/EN/AR) : **chevauchements sur 9/9 vues** — ex. FR 390 px : orbite ↔ titre 27 434 px², ↔ sous-titre 8 932 px², ↔ « Les formules » 12 441 px² ; ruban ↔ « Les formules » 3 900 px².
+
+## Refonte réalisée (visuel uniquement — fonctionnement intact)
+- **Hero en flux** : copie pleine largeur + emblème VIP exclusif `VipEmblem` (version premium) dans un anneau glacier **dans le flux** (jamais absolu), masqué ≤ 980 px ; halo et filet glacier statiques ; **zéro animation décorative** — chevauchement structurellement impossible (aucun absolu décoratif, aucune marge négative, aucun scale ; seul le reflet 2D `:after` du hero reste absolu, `pointer-events:none`).
+- **Cartes Découverte / Gold / Diamond+ entièrement retravaillées** : largeurs croissantes (0,9/1/1,1 fr), filet supérieur glacier, Diamond+ bordé glacier + halo + badge « CHOIX PREMIUM », numéros de formule décalés sous le badge (affleurement FR/EN/AR corrigé), prix tabulaires, avantages glacier, bloc paiement en inset, CTA glacier ≥ 46 px, `prefers-reduced-motion` respecté.
+- **Palette** : fond noir/graphite, accents bleu glacier (`--at-accent` #65B9E8 → #3E86D4) sur TOUTE la page VIP (formules, historique, modale, checkout) ; **vert WhatsApp et ambre sémantique conservés** ; or champagne toujours interdit (tests).
+- **RTL réel conservé/étendu** : propriétés logiques (`inset-inline`, `padding-inline`, `margin-inline-start:auto`), badge miroir RTL, prix en zone LTR isolée ; hero miroir vérifié par capture AR.
+- **Contrats fonctionnels intacts** : `COPY` octet-pour-octet (0 $/72 h + dépôt bookmaker 3 $ ; $10 ; $30 ; USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin), mêmes CTA (modale essai, checkout crypto Gold/Diamond+), logos crypto officiels partagés, canaux Telegram/WhatsApp/e-mail, notifications admin, parcours dépôt/justificatifs/validations, historique public et VIP intouchés, **formules d'abord / historique en bas**, ancre `#historique-vip` et logique de scroll inchangées. `page.tsx`, `layout.tsx`, `VipJourneyModal`, `VipCryptoCheckout`, `VipWinHistory`, moteurs, données, API, workers, paiements, autres pages SEO protégées : **non modifiés**.
+
+## Tests réellement exécutés
+- Vitest **1 189/1 189** (156 fichiers) ; lint 0 ; `tsc --noEmit` 0 ; `npm run build` exit 0 + postbuild vert (titles 184/184, JSON-LD 428 blocs 0 invalide, 2 022 images alt OK, lang/dir en/ar OK, flux BTTS/AR/match liens OK) ; gels SEO (`seo-preservation`, `retained-match-page`, `vip-hreflang`, `locale-route-policy`, `no-invented-data`) **tous verts sans mise à jour de hash**.
+- Captures APRÈS (9/9 vues) : **0 chevauchement, 0 débordement horizontal, 0 texte tronqué, 0 erreur console** (mesures DOM automatisées + inspection visuelle FR/AR mobile, FR tablette, FR desktop).
+- Parcours VIP navigateur réel : **20/20 PASS** (modale essai, checkout Gold/Diamond+ avec actifs listés et 3 canaux, logos × 2 boutons, ancre `#historique-vip` en vue, CTA historique → modale, RTL, 0 erreur console).
+- **Local vs production :** tout ce qui précède est vérifié en local (build exporté servi statiquement). Restent à confirmer après publication : rendu sur devices physiques réels, service `.br`/`.gz` par le serveur, Core Web Vitals réels, effet GSC/conversion.
+- **Autorisation merge/deploy :** NON accordée — le propriétaire décide de la publication. Rollback : revert du commit unique ou retour à `glm/seo-safe-technical-repair-2026-12-14` @ `28258291`.
+
+---
+
 # MISE À JOUR — 15 DÉCEMBRE 2026 — PASSE CORRECTIVE (VÉRIFICATION INDÉPENDANTE DE `bd07225`) — 5 POINTS TRAITÉS, CONTRÔLES VERTS
 
 ## Passe corrective (dernière entrée — fait foi)

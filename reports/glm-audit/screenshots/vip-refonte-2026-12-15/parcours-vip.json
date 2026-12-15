@@ -1,0 +1,106 @@
+{
+  "base": "http://localhost:3000",
+  "results": [
+    {
+      "name": "FR — section formules présente avant historique",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — CTA essai libellé exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — CTA Gold libellé exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — CTA Diamond+ libellé exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — prix affichés (0 $ / $10 / $30)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — 5 logos crypto dans les boutons d’achat",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — mention dépôt bookmaker 3 $",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — CTA essai ouvre la modale de parcours",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — CTA Gold ouvre le checkout crypto (actifs listés)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — canaux Telegram/WhatsApp/e-mail proposés dans le checkout",
+      "pass": true,
+      "detail": "[\"Telegram\",\"WhatsApp\",\"E-mail\"]"
+    },
+    {
+      "name": "FR — CTA Diamond+ ouvre le checkout crypto",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — ancre #historique-vip positionne l’historique en vue",
+      "pass": true,
+      "detail": "top=168"
+    },
+    {
+      "name": "FR — CTA « Demander l’accès VIP » présent en bas (historique)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FR — CTA historique ouvre la modale de parcours",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "EN — titres et CTA EN",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "EN — prix $10/$30",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "AR — dir=rtl actif (document + section formules)",
+      "pass": true,
+      "detail": "{\"dir\":\"rtl\",\"sectionDir\":\"rtl\",\"title\":true,\"history\":true}"
+    },
+    {
+      "name": "AR — titres AR rendus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "AR — badge « الخيار المميز » miroir RTL",
+      "pass": true,
+      "detail": "badge présent"
+    },
+    {
+      "name": "0 erreur console sur les parcours",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}
