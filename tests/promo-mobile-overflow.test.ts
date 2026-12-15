@@ -25,3 +25,16 @@ describe('promo pages stay inside the mobile viewport', () => {
     expect(star).toContain('overflow-wrap')
   })
 })
+
+
+describe('shared content pages stay within narrow mobile viewports', () => {
+  it('allows main content and nested cards to shrink instead of imposing min-content width', () => {
+    const css = readFileSync('src/app/bttspredict-rebuild.css', 'utf8')
+    expect(css).toContain('#main-content {')
+    expect(css).toContain('width: 100%;')
+    expect(css).toContain('max-width: 100%;')
+    expect(css).toContain('min-width: 0;')
+    expect(css).toContain('#main-content .card')
+    expect(css).toContain('overflow-wrap: anywhere;')
+  })
+})
