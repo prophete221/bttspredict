@@ -1,3 +1,20 @@
+# MISE À JOUR — 15 DÉCEMBRE 2026 — EXÉCUTION COMPLÈTE DES CINQ LOTS (PHASE 4 — TERMINÉE, EN ATTENTE DE DÉCISION DE PUBLICATION)
+
+## Cadre de la session
+- Autorisation du propriétaire : exécution complète et autonome des cinq lots sur les branches de travail — « mêmes parcours, mêmes fonctionnalités, mêmes données, mêmes résultats », aucune fusion dans `main`, aucun déploiement, FTP de production intouché, arrêt final avec rapport complet.
+- Livrables : code des 5 lots (commits atomiques `LOT1:`…`LOT5:`), `reports/glm-audit/FINAL_REDESIGN_REPORT.md` (nouveau), 24 captures avant/après, 5 suites de tests de garde LOT (60 tests), mise à jour de ce journal.
+
+## État de reprise (protocole §11.6)
+- **Dernière phase active :** Phase 4 — exécution des 5 lots (TERMINÉE).
+- **Branche de travail / SHA d'intégration :** `glm/seo-safe-technical-repair-2026-12-14` @ `bd07225` (merge `--no-ff` des lots ; base `7188bb3` conforme au dernier commit connu du propriétaire).
+- **Branches de rollback préservées :** `glm/lot1-arabic-restoration-2026-12-15`, `glm/lot2-match-404-2026-12-15`, `glm/lot3-predictions-performance-2026-12-15`, `glm/lot4-hreflang-gaps-2026-12-15`, `glm/lot5-visual-redesign-2026-12-15` (historique empilé, commits atomiques revertables).
+- **Tests réellement exécutés sur le SHA final :** Vitest **1 182/1 182** (156 fichiers ; baseline 1 099 + 83 nouveaux) ; Python **49/49** ; lint 0 ; `tsc --noEmit` 0 ; `npm run build` exit 0 + 10 vérifications post-build vertes ; `seo-preservation` **8/8 sans mise à jour de hash** ; 30/30 contrôles de parcours PASS ; 24 captures Playwright 0 débordement / 0 erreur console.
+- **Résultats clés :** LOT 1 — 20 pages AR restaurées en 200 (URL historiques exactes, sitemap gelé intact, 0 fiche match AR) ; LOT 2 — règle `.htaccess` verrouillée par test (403 → 404 site, matchs vivants intacts) ; LOT 3 — précompression brotli (predictions 709 Ko → 39 Ko, −94 %), 0 import de predictions.json dans les bundles, graines SSR (accueil FR/EN + dashboards, contenu statique/JSON-LD inchangés), flux compacts par usage ; LOT 4 — paire `fr` ajoutée sur la page protégée n°1 (1 entrée hreflang, canonical inchangé) + 4 pages non-match + normalisation postbuild ; LOT 5 — couche `refonte-final-2026.css` (341 lignes) strictement visuelle.
+- **Défauts/blocages ouverts :** publication non déployée (correctifs serveur actifs après déploiement) ; sitemap AR = décision séparée ; inventaire FTP S1 = opération serveur distincte ; réciproque hreflang FR/EN→AR partielle ; mesures production (LCP/GSC/242 URL match) à refaire après publication.
+- **Autorisation merge/deploy :** NON accordée pour `main` ni pour la production — le propriétaire décide de la publication.
+
+---
+
 # MISE À JOUR — 15 DÉCEMBRE 2026 — PLAN D'EXÉCUTION TECHNIQUE (PHASE 3 — 5 LOTS, EN ATTENTE DE VALIDATION)
 
 ## Cadre de la session
