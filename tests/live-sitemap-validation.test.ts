@@ -24,13 +24,25 @@ describe('validation du sitemap en production', () => {
     expect(result.errors).toEqual([])
   })
 
-  it('rejette les anciennes routes arabes et les alternates Match', () => {
-    const locations = ['/', ...promoSlugs, ...promoSlugs.map(path => `/en${path}`), ...promoSlugs.map(path => `/ar${path}`), '/ar', '/ar/vip']
-    const result = validateSitemap(sitemap(locations, ['/ar/methodologie', '/en/match/old-match']))
-    expect(result.errors).toContain('URL arabe hors allowlist: https://bttspredict.com/ar')
-    expect(result.errors).toContain('URL arabe hors allowlist: https://bttspredict.com/ar/vip')
-    expect(result.errors).toContain('Alternate arabe hors allowlist: https://bttspredict.com/ar/methodologie')
+  it('accepte les routes AR restaurées (LOT 1) et rejette les AR non restaurées + alternates Match', () => {
+    const locations = [
+      '/',
+      ...promoSlugs,
+      ...promoSlugs.map(path => `/en${path}`),
+      ...promoSlugs.map(path => `/ar${path}`),
+      '/ar',
+      '/ar/vip',
+      '/ar/methodologie',
+      '/ar/competitions/bundesliga',
+      '/ar/btts-c-est-quoi',
+    ]
+    const result = validateSitemap(sitemap(locations, ['/ar/mentions-legales', '/en/match/old-match']))
+    expect(result.errors).toContain('URL arabe hors allowlist: https://bttspredict.com/ar/btts-c-est-quoi')
+    expect(result.errors).toContain('Alternate arabe hors allowlist: https://bttspredict.com/ar/mentions-legales')
     expect(result.errors).toContain('Alternate Match interdit: https://bttspredict.com/en/match/old-match')
+    expect(result.errors.filter(error => error.includes('/ar/vip'))).toEqual([])
+    expect(result.errors.filter(error => error.includes('/ar/methodologie'))).toEqual([])
+    expect(result.errors.filter(error => error.includes('bttspredict.com/ar"') || error.endsWith('/ar</loc>'))).toEqual([])
   })
 
   it('signale les doublons et les URLs hors domaine canonique', () => {

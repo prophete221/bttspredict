@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ARABIC_PROMO_PATHS } from './prune-arabic-nonpromo.mjs'
+import { ARABIC_PROMO_PATHS, RESTORED_AR_PATHS } from './prune-arabic-nonpromo.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DEFAULT_BASE = 'https://bttspredict.com'
@@ -36,20 +36,33 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
   // blocks the entire /ar/match prefix; testing all 36 slugs adds load to LWS
   // without increasing coverage of that prefix rule.
   const representativeSlugs = [slugs[0], slugs[14], slugs[slugs.length - 1]]
+  // LOT 1 (M1.3) — l'allowlist live est dérivée de la MÊME source de vérité que
+  // le prune build (prune-arabic-nonpromo.mjs), lui-même croisé avec la policy
+  // par tests/lot1-arabic-restoration.test.ts : les 5 promos + les 19 routes
+  // restaurées sont PUBLIÉES (200), y compris la page d'accueil AR (/ar, /ar/,
+  // /ar.html). Toute divergence future entre policy et vérificateur live casse
+  // le test unitaire, pas la production.
+  const allowed = [...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS].map(route => `/ar${route}`)
   const forbidden = [
-    '/ar',
-    '/ar/',
-    '/ar.html',
     '/ar.html/',
-    '/ar/vip',
     '/ar/index.html',
     '/ar/match',
     '/ar/match/',
     ...representativeSlugs.map(slug => `/ar/match/${encodeURIComponent(slug)}`),
+    // Pages publiées FR/EN mais volontairement non restaurées en AR (pas dans
+    // le CSV GSC historique) : l'allowlist .htaccess doit continuer à les
+    // bloquer en 404 — aucune page AR inventive ne doit apparaître.
+    '/ar/btts-c-est-quoi',
+    '/ar/mentions-legales',
+    '/ar/resultats-verifies',
   ]
-  const allowed = [...ARABIC_PROMO_PATHS].map(route => `/ar${route}`)
   return [
     ...allowed.map(route => ({ path: route, expectedStatus: 200, kind: 'allowed-promo' })),
+    // Variantes directes de la page d'accueil AR (réécriture générique vers
+    // ar.html) et de deux routes représentatives (service fichier plat).
+    { path: '/ar', expectedStatus: 200, kind: 'allowed-promo' },
+    { path: '/ar.html', expectedStatus: 200, kind: 'allowed-promo' },
+    { path: '/ar/vip.html', expectedStatus: 200, kind: 'allowed-promo' },
     ...forbidden.map(route => ({ path: route, expectedStatus: 404, kind: 'forbidden-route' })),
   ]
 }
@@ -119,8 +132,8 @@ export async function verifyArabicPromoAllowlist({
   return {
     checkedAt: new Date().toISOString(),
     base: normalizedBase,
-    allowedPromoCount: [...ARABIC_PROMO_PATHS].length,
-    forbiddenRouteCount: checks.length - [...ARABIC_PROMO_PATHS].length,
+    allowedPromoCount: [...ARABIC_PROMO_PATHS].length + RESTORED_AR_PATHS.length,
+    forbiddenRouteCount: checks.length - [...ARABIC_PROMO_PATHS].length - RESTORED_AR_PATHS.length,
     routeCount: checks.length,
     passedCount: checks.length - failed.length,
     failedCount: failed.length,

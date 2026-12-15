@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ARABIC_PROMO_PATHS } from '../src/lib/arabic-promo-routes.ts'
+import { RESTORED_AR_PATHS } from '../src/lib/arabic-restored-routes.ts'
 
 const BASE = 'https://bttspredict.com'
 const PROMO_SLUGS = [
@@ -13,6 +14,9 @@ const PROMO_SLUGS = [
   '/bonus-888starz-btts221',
 ]
 const ARABIC_PROMO_SET = new Set(ARABIC_PROMO_PATHS)
+// LOT 1 (M1.3) : les 19 routes AR restaurées sont publiées et référencées dans
+// le sitemap (hreflang normalisé LOT 4) — même source de vérité que la policy.
+const RESTORED_AR_SET = new Set(RESTORED_AR_PATHS)
 const MATCH_ROUTE_RE = /^\/(?:[a-z]{2}\/)?match(?:\/|$)/i
 
 function normalizePath(pathname) {
@@ -22,7 +26,8 @@ function normalizePath(pathname) {
 function isUnsupportedArabicPath(pathname) {
   if (pathname === '/ar.html') return true
   if (pathname !== '/ar' && !pathname.startsWith('/ar/')) return false
-  return !ARABIC_PROMO_SET.has(normalizePath(pathname.slice(3) || '/'))
+  const route = normalizePath(pathname.slice(3) || '/')
+  return !ARABIC_PROMO_SET.has(route) && !RESTORED_AR_SET.has(route)
 }
 
 export function validateSitemap(xml) {
