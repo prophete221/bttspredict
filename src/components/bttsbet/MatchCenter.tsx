@@ -89,7 +89,7 @@ function formatCardDate(dateStr: string, lang: Locale): string {
   } catch { return dateStr }
 }
 
-export default function MatchCenter({ initialLocale, initialFeed }: { initialLocale?: Locale; initialFeed?: { date?: string | null; lastUpdated?: string | null; free?: Array<Record<string, unknown>> } } = {}) {
+export default function MatchCenter({ initialLocale, initialFeed, initialNowTs }: { initialLocale?: Locale; initialFeed?: { date?: string | null; lastUpdated?: string | null; free?: Array<Record<string, unknown>> }; initialNowTs?: number } = {}) {
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
@@ -108,35 +108,54 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
   const [loading, setLoading] = useState(() => (initialFeed?.free?.length ?? 0) === 0)
   const [dataDate, setDataDate] = useState(() => (initialFeed?.lastUpdated ? String(initialFeed.lastUpdated).slice(0, 10) : ''))
   const [selectedDayOffset, setSelectedDayOffset] = useState(0)
-  const dakarToday = getDakarDateString()
-  // Horloge partagée du compte à rebours — cadence 30 s, synchronisée sur l'horloge du navigateur.
-  // pour l'ensemble des cartes (évite 44 intervalles individuels).
-  const [nowTs, setNowTs] = useState<number>(0)
+  // L'horodatage de build est transmis avec la graine SSR : serveur et première
+  // hydratation appliquent exactement la même fenêtre Dakar, sans état « 1970 ».
+  const [nowTs, setNowTs] = useState<number>(initialNowTs ?? 0)
+  const dakarToday = getDakarDateString(initialNowTs ? new Date(nowTs) : new Date())
   const gridRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([
-      fetch('/predictions.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/win-history.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([pred, hist]) => {
-      if (cancelled) return
-      const raw: FeedItem[] = [
-        ...(Array.isArray(pred?.free) ? pred.free : []),
-        ...(Array.isArray(pred?.predictions) ? pred.predictions : []),
-      ]
-      const normalizedItems: FeedItem[] = raw.map(item => ({
-        ...item,
-        predictions: getGeminiPicks(item),
-      }))
-      setItems(normalizedItems)
-      if (pred?.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
-      const map = new Map<string, HistoryRecord>()
-      const recs: HistoryRecord[] = hist?.geminiOnly === true ? hist.history || [] : []
-      for (const rec of recs) map.set(`${rec.match}|${rec.date}`, rec)
-      setResults(map)
-      setLoading(false)
-    })
+
+    // Le flux public et l'historique sont indépendants : l'historique ne doit
+    // jamais retarder la première liste de pronostics ni son rafraîchissement.
+    fetch('/predictions.json')
+      .then(response => (response.ok ? response.json() : null))
+      .then(pred => {
+        if (cancelled) return
+        if (!pred) {
+          setLoading(false)
+          return
+        }
+        const raw: FeedItem[] = [
+          ...(Array.isArray(pred.free) ? pred.free : []),
+          ...(Array.isArray(pred.predictions) ? pred.predictions : []),
+        ]
+        const normalizedItems: FeedItem[] = raw.map(item => ({
+          ...item,
+          predictions: getGeminiPicks(item),
+        }))
+        setItems(current => normalizedItems.length > 0 || current.length === 0 ? normalizedItems : current)
+        if (pred.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
+        setLoading(false)
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    fetch('/win-history.json')
+      .then(response => (response.ok ? response.json() : null))
+      .then(hist => {
+        if (cancelled || !hist) return
+        const map = new Map<string, HistoryRecord>()
+        const recs: HistoryRecord[] = hist.geminiOnly === true ? hist.history || [] : []
+        for (const rec of recs) map.set(`${rec.match}|${rec.date}`, rec)
+        setResults(map)
+      })
+      .catch(() => {
+        // L'historique est complémentaire : son indisponibilité ne bloque pas les picks.
+      })
+
     return () => { cancelled = true }
   }, [])
 
