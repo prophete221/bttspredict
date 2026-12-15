@@ -131,7 +131,10 @@ interface FixtureData {
   time: string
 }
 
-import buildTimePredictions from '../../../public/predictions.json'
+/** LOT 3 (M3.5) : plus aucun import statique de predictions.json dans le bundle —
+ * la graine build-time arrive en props depuis les pages serveur (graine projetée
+ * identique, contenu HTML statique inchangé) et le client rafraîchit via le flux
+ * compact /predictions-day-feed.json. */
 
 /** Parse payload → MatchData[] (shared by SSR seed + client refresh). */
 export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unknown[]; date?: string; fixtures?: unknown[] } | null | undefined, now = new Date(), dayOffset = 0): MatchData[] {
@@ -223,17 +226,19 @@ function parseFixturesPayload(data: PublicFeedPayload | null | undefined, now = 
   })
 }
 
-function seedMatchesFromBuild(dayOffset = 0): MatchData[] {
+function seedMatchesFromFeed(seedFeed: PublicFeedPayload | null | undefined, dayOffset = 0): MatchData[] {
   try {
-    return parseMatchesPayload(buildTimePredictions as { free?: unknown[]; predictions?: unknown[] }, new Date(), dayOffset)
+    if (!seedFeed) return []
+    return parseMatchesPayload(seedFeed as { free?: unknown[]; predictions?: unknown[] }, new Date(), dayOffset)
   } catch {
     return []
   }
 }
 
-function seedFixturesFromBuild(dayOffset = 0): FixtureData[] {
+function seedFixturesFromFeed(seedFeed: PublicFeedPayload | null | undefined, dayOffset = 0): FixtureData[] {
   try {
-    return parseFixturesPayload(buildTimePredictions as PublicFeedPayload, new Date(), dayOffset)
+    if (!seedFeed) return []
+    return parseFixturesPayload(seedFeed as PublicFeedPayload, new Date(), dayOffset)
   } catch {
     return []
   }
@@ -756,7 +761,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
 }
 
 // ─── Main Component ─────────────────────────────────────────────────────
-export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all', presentation = 'default', legacyCard = false }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter; presentation?: 'default' | 'editorial'; legacyCard?: boolean } = {}) {
+export default function FreePredictions({ initialLocale, dayOffset = 0, marketFilter = 'all', presentation = 'default', legacyCard = false, initialSeedFeed }: { initialLocale?: Locale; dayOffset?: number; marketFilter?: PredictionMarketFilter; presentation?: 'default' | 'editorial'; legacyCard?: boolean; initialSeedFeed?: PublicFeedPayload } = {}) {
   const [ref, isVisible] = useScrollAnimation()
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -789,16 +794,19 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         : lang === 'en' ? 'Public picks and match analysis; no future outcome is guaranteed.' : lang === 'ar' ? 'الاختيارات العامة وتحليل المباريات؛ لا توجد نتيجة مستقبلية مضمونة.' : 'Sélections publiques et analyses de matchs ; aucun résultat futur n’est garanti.'
   const fixturesTitle = lang === 'en' ? 'Schedule — fixtures without a pick' : lang === 'ar' ? 'الجدول — مباريات بلا توقع' : 'Calendrier — matchs sans pronostic'
   const fixturesNote = lang === 'en' ? 'These are scheduled matches only; no prediction is available.' : lang === 'ar' ? 'هذه مباريات مجدولة فقط؛ لا يوجد توقع متاح.' : 'Ce sont des rencontres programmées : aucun pronostic n’est disponible.'
-  // Seed build-time: le HTML statique contient déjà les matchs (crawlers / IA).
-  // Le fetch client rafraîchit ensuite avec le predictions.json live.
-  const [matches, setMatches] = useState<MatchData[]>(() => seedMatchesFromBuild(activeDayOffset))
-  const [fixtures, setFixtures] = useState<FixtureData[]>(() => seedFixturesFromBuild(activeDayOffset))
-  const [loading, setLoading] = useState(() => seedMatchesFromBuild(activeDayOffset).length === 0)
+  // Seed build-time : la graine projetée arrive des pages serveur (props) — le
+  // HTML statique contient les mêmes matchs/JSON-LD qu'avant, sans JSON dans le
+  // bundle. Le fetch client rafraîchit ensuite avec le flux compact live.
+  const [matches, setMatches] = useState<MatchData[]>(() => seedMatchesFromFeed(initialSeedFeed, activeDayOffset))
+  const [fixtures, setFixtures] = useState<FixtureData[]>(() => seedFixturesFromFeed(initialSeedFeed, activeDayOffset))
+  const [loading, setLoading] = useState(() => seedMatchesFromFeed(initialSeedFeed, activeDayOffset).length === 0)
   const filteredMatches = useMemo(() => filterPredictionsByMarket(matches, marketFilter), [matches, marketFilter])
   const visibleFixtures = marketFilter === 'all' ? fixtures : []
 
   useEffect(() => {
-    fetch('/predictions.json')
+    // LOT 3 : flux compact par usage (projection publique du même flux, ~2× plus
+    // léger et précompressé) — aucune donnée ni sélection modifiée.
+    fetch('/predictions-day-feed.json')
       .then(r => r.json())
       .then(data => {
         const next = parseMatchesPayload(data as PublicFeedPayload, new Date(), activeDayOffset)

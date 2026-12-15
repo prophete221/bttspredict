@@ -1,0 +1,205 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { parseMatchesPayload } from '@/components/bttsbet/FreePredictions'
+import { readCurrentCompetitionFeed } from '@/lib/competition-pages'
+import { buildCompactPublicFeeds, PUBLIC_FEED_ROW_KEYS, PUBLIC_FEED_FIXTURE_KEYS, projectRow } from '../scripts/predictions-feed-projection.mjs'
+
+/**
+ * LOT 3 — Performance du chargement des pronostics.
+ *
+ * Garde-fous :
+ *  1. parité stricte des projections compactes avec le flux public complet
+ *     (mêmes cartes, mêmes fixtures, mêmes compétitions) ;
+ *  2. aucune clé VIP dans les flux compacts (liste blanche) ;
+ *  3. plus aucun import statique de predictions.json dans les bundles ;
+ *  4. flux compacts par usage (Navbar / Widget / FreePredictions / compétitions) ;
+ *  5. service précompressé (.htaccess) ;
+ *  6. graines SSR câblées sur toutes les pages qui montent FreePredictions /
+ *     MatchCenter (le contenu statique et le JSON-LD restent identiques).
+ */
+
+const fullPayload = JSON.parse(readFileSync('public/predictions.json', 'utf8'))
+const compact = buildCompactPublicFeeds(fullPayload)
+
+describe('LOT 3 — parité des projections compactes', () => {
+  it('produit exactement les mêmes matchs que le flux complet (parseMatchesPayload)', () => {
+    for (const dayOffset of [0, 1, 2]) {
+      const fromFull = parseMatchesPayload(fullPayload, new Date(), dayOffset)
+      const fromCompact = parseMatchesPayload(compact.dayFeed, new Date(), dayOffset)
+      expect(fromCompact).toEqual(fromFull)
+      expect(fromCompact.length).toBe(fromFull.length)
+    }
+  })
+
+  it('produit exactement les mêmes fixtures projetées que le flux complet', () => {
+    // parseFixturesPayload est privé ; l'invariant testé : la projection conserve
+    // les mêmes entrées (clés d'identité) avec les champs whitelistés. La
+    // sélection client (selectFixtureOnlyItems) est insensible aux doublons
+    // free/predictions (picks.some) → comportement identique.
+    const identity = (row: Record<string, unknown>) => `${row.match}|${row.date}|${row.time}|${row.home}|${row.away}`
+    const fullIds = (fullPayload.fixtures ?? []).map((row: Record<string, unknown>) => identity(row)).sort()
+    const compactIds = (compact.dayFeed.fixtures ?? []).map((row: Record<string, unknown>) => identity(row)).sort()
+    expect(compactIds).toEqual(fullIds)
+    expect(compactIds.length).toBe(fullIds.length)
+  })
+
+  it('produit exactement le même flux compétitions que le flux complet', () => {
+    const now = new Date()
+    expect(readCurrentCompetitionFeed(compact.competitions, now)).toEqual(readCurrentCompetitionFeed(fullPayload, now))
+  })
+
+  it('la projection est réellement plus légère que le flux complet embarqué aujourd’hui', () => {
+    // Aujourd’hui le bundle embarque le fichier complet (709 Ko, avec le
+    // doublon free==predictions). Le compact embarqué/fetché est 2× plus léger
+    // minimum ; le micro-flux meta reste < 300 o.
+    const fullSize = JSON.stringify(fullPayload).length
+    const compactSize = JSON.stringify(compact.dayFeed).length
+    expect(compactSize).toBeLessThan(fullSize * 0.55)
+    expect(Object.hasOwn(compact.dayFeed, 'predictions')).toBe(false) // doublon retiré
+    expect(JSON.stringify(compact.meta).length).toBeLessThan(300)
+  })
+
+  it('les lignes projetées ne contiennent que des champs de la liste blanche', () => {
+    const allowed = new Set(PUBLIC_FEED_ROW_KEYS)
+    for (const row of compact.dayFeed.free) {
+      for (const key of Object.keys(row)) {
+        expect(allowed.has(key), `champ hors liste blanche : ${key}`).toBe(true)
+      }
+    }
+    const allowedFixtures = new Set(PUBLIC_FEED_FIXTURE_KEYS)
+    for (const fixture of compact.dayFeed.fixtures ?? []) {
+      for (const key of Object.keys(fixture)) {
+        expect(allowedFixtures.has(key)).toBe(true)
+      }
+    }
+  })
+
+  it('aucune clé VIP ni champ privé dans les flux compacts', () => {
+    const forbiddenKey = /vip|private|admin|secret|internal/i
+    for (const row of compact.dayFeed.free) {
+      for (const key of Object.keys(row)) {
+        expect(key).not.toMatch(forbiddenKey)
+      }
+    }
+    for (const pick of compact.dayFeed.free.flatMap(row => Array.isArray(row.predictions) ? row.predictions : [])) {
+      for (const key of Object.keys(pick as Record<string, unknown>)) {
+        expect(key).not.toMatch(forbiddenKey)
+      }
+    }
+    for (const key of Object.keys(compact.meta)) expect(key).not.toMatch(forbiddenKey)
+    for (const key of Object.keys(compact.competitions)) expect(key).not.toMatch(forbiddenKey)
+  })
+
+  it('les champs lourds non consommés sont absents des projections', () => {
+    const dropped = ['last5Home', 'last5Away', 'standingsHome', 'standingsAway', 'matchSemantic', 'h2hAvailable', 'statsOnly', 'ai_extended_markets_version', 'ai_prompt_version']
+    for (const key of dropped) {
+      const present = compact.dayFeed.free.some(row => Object.hasOwn(row, key))
+      expect(present, `${key} doit être retiré du flux compact`).toBe(false)
+    }
+  })
+
+  it('projectRow conserve un champ consommé (non-régression du garde-fou)', () => {
+    const row = { home: 'A', away: 'B', ai_analysis: 'texte', last5Home: [{ x: 1 }] }
+    expect(projectRow(row)).toEqual({ home: 'A', away: 'B', ai_analysis: 'texte' })
+  })
+})
+
+describe('LOT 3 — sortie des bundles et flux compacts par usage', () => {
+  it('FreePredictions n' + "'importe plus predictions.json et consomme le flux compact day-feed", () => {
+    const source = readFileSync('src/components/bttsbet/FreePredictions.tsx', 'utf8')
+    expect(source).not.toContain('public/predictions.json')
+    expect(source).toContain("fetch('/predictions-day-feed.json')")
+    expect(source).toContain('initialSeedFeed')
+  })
+
+  it('FreePredictionsWidget consomme le flux compact', () => {
+    const source = readFileSync('src/components/bttsbet/FreePredictionsWidget.tsx', 'utf8')
+    expect(source).toContain("fetch('/predictions-day-feed.json')")
+    expect(source).not.toContain("fetch('/predictions.json')")
+  })
+
+  it('la Navbar lit predictions-meta.json (~50 o) au lieu du flux complet', () => {
+    const source = readFileSync('src/components/bttsbet/Navbar.tsx', 'utf8')
+    expect(source).toContain("fetch('/predictions-meta.json')")
+    expect(source).not.toContain("fetch('/predictions.json')")
+  })
+
+  it('useCompetitionFeed consomme le flux compact compétitions (no-store conservé)', () => {
+    const source = readFileSync('src/components/bttsbet/useCompetitionFeed.ts', 'utf8')
+    expect(source).toContain("fetch('/predictions-competitions.json', { cache: 'no-store'")
+    expect(source).not.toContain("fetch('/predictions.json'")
+  })
+
+  it('competition-static-feed lit le flux via fs (plus aucun import JSON dans les chunks clients)', () => {
+    const source = readFileSync('src/lib/competition-static-feed.ts', 'utf8')
+    // L'import statique du JSON est supprimé (il embarquait le fichier dans le bundle).
+    expect(source).not.toMatch(/import predictions from ['"]\.\.\/\.\.\/public\/predictions\.json['"]/)
+    expect(source).toContain("readFileSync(file, 'utf8')")
+    expect(source).toContain("path.join(process.cwd(), 'public', 'predictions.json')")
+  })
+
+  it('MatchCenter accepte une graine initiale sans changer son fetch de rafraîchissement', () => {
+    const source = readFileSync('src/components/bttsbet/MatchCenter.tsx', 'utf8')
+    expect(source).toContain('initialFeed')
+    // Le fetch de rafraîchissement reste sur le flux complet (précompressé) + historique.
+    expect(source).toContain("fetch('/predictions.json')")
+  })
+})
+
+describe('LOT 3 — graines SSR câblées sur toutes les pages concernées', () => {
+  const wiredFreePredictionsPages = [
+    'src/app/btts-and-over-2-5-predictions-today/page.tsx',
+    'src/app/over-2-5/predictions/today/page.tsx',
+    'src/app/[locale]/over-2-5/predictions/today/page.tsx',
+    'src/app/[locale]/btts-and-over-2-5-predictions-today/page.tsx',
+    'src/app/btts/statistics/page.tsx',
+    'src/app/btts/predictions/tomorrow/page.tsx',
+    'src/app/methodologie/page.tsx',
+    'src/app/[locale]/methodologie/page.tsx',
+    'src/app/resultats-verifies/page.tsx',
+  ]
+  it.each(wiredFreePredictionsPages)('transmet la graine depuis %s', (file) => {
+    const source = readFileSync(file, 'utf8')
+    expect(source).toContain('getInitialPredictionsSeed')
+    expect(source).toContain('initialSeedFeed')
+  })
+
+  it('les wrappers clients relaient la graine à FreePredictions', () => {
+    expect(readFileSync('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx', 'utf8')).toContain('initialSeedFeed={initialSeedFeed}')
+    expect(readFileSync('src/app/methodologie/LocalizedMethodologieClient.tsx', 'utf8')).toContain('initialSeedFeed={initialSeedFeed}')
+    expect(readFileSync('src/app/resultats-verifies/ResultatsLocalizedShell.tsx', 'utf8')).toContain('initialSeedFeed={initialSeedFeed}')
+  })
+
+  it('les deux pages d’accueil grainent le Match Center', () => {
+    expect(readFileSync('src/app/page.tsx', 'utf8')).toContain('getInitialMatchCenterSeed')
+    expect(readFileSync('src/app/[locale]/page.tsx', 'utf8')).toContain('getInitialMatchCenterSeed')
+  })
+})
+
+describe('LOT 3 — service précompressé et chaîne de build', () => {
+  it('le .htaccess sert les variantes .br puis .gz avec le bon Content-Type', () => {
+    const htaccess = readFileSync('public/.htaccess', 'utf8')
+    expect(htaccess).toContain('AddEncoding gzip .gz')
+    expect(htaccess).toContain('AddEncoding br .br')
+    expect(htaccess).toContain('RewriteCond %{HTTP:Accept-Encoding} br')
+    expect(htaccess).toContain('RewriteCond %{REQUEST_FILENAME}.br -f')
+    expect(htaccess).toContain('RewriteRule ^(.+)\\.json$ $1.json.br [L,T=application/json,E=precompressed:br]')
+    expect(htaccess).toContain('RewriteRule ^(.+)\\.json$ $1.json.gz [L,T=application/json]')
+    // application/json retiré du DEFLATE (pas de double encodage)
+    expect(htaccess).not.toMatch(/AddOutputFilterByType DEFLATE[^#\n]*application\/json/)
+    // Les règles LOT 2 restent intactes
+    expect(htaccess).toContain('RewriteRule ^((en/)?match)/.+/?$ /404.html [L,R=404]')
+  })
+
+  it('le build génère puis précompresse les flux compacts', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+    expect(pkg.scripts.prebuild).toContain('generate-compact-public-feeds.mjs')
+    expect(pkg.scripts.postbuild).toContain('generate-compact-public-feeds.mjs out')
+    expect(pkg.scripts.postbuild).toContain('precompress-public-json.mjs out')
+  })
+
+  it('quick-update resynchronise les flux compacts après chaque écriture du flux public', () => {
+    const source = readFileSync('scripts/quick-update-predictions.mjs', 'utf8')
+    expect(source).toContain('generateCompactPublicFeeds')
+  })
+})

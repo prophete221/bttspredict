@@ -106,6 +106,8 @@ function metadata(path: string, locale: Locale, title: string, description: stri
     alternates: { canonical, languages: {
       fr: `https://bttspredict.com${localizedPath(path, 'fr')}`,
       en: `https://bttspredict.com${localizedPath(path, 'en')}`,
+      // LOT 1 : la page AR restaurée s'annonce elle-même (canonical = URL historique).
+      ...(locale === 'ar' ? { ar: `https://bttspredict.com${localizedPath(path, 'ar')}` } : {}),
       'x-default': `https://bttspredict.com${localizedPath(path, 'fr')}`,
     } },
     openGraph: { title, description, url: canonical, siteName: 'BTTSPredict', type: 'website' as const },

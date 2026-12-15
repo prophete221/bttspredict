@@ -4,7 +4,9 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale, translationsFor } from '@/lib/i18n'
 import { getArchiveSummary } from '../historique/getArchiveSummary'
+import { getInitialMatchCenterSeed } from '@/lib/predictions-static-feed'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
+import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-metadata'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Hero = dynamic(() => import('@/components/bttsbet/Hero'), { loading: () => null })
@@ -19,6 +21,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: value } = await params
+  // LOT 1 (M1.1) : racine AR restaurée — canonical = URL historique /ar.
+  if (value === 'ar') {
+    const meta = RESTORED_AR_META['/']
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+  }
   if (!isLocale(value) || value !== 'en') return {}
   const locale = value as Locale
   const t = translationsFor(locale)
@@ -38,14 +45,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function LocalizedHomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: value } = await params
-  if (!isLocale(value) || value !== 'en') notFound()
+  // LOT 1 : l'AR est servi sur la racine restaurée (composants déjà bilingues).
+  if (!isLocale(value) || (value !== 'en' && value !== 'ar')) notFound()
   const locale = value as Locale
   return (
     <div className="bp-site-page page-design page-design--home relative">
       <main id="main-content" className="relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <Navbar />
         <Hero initialLocale={locale} />
-        <MatchCenter initialLocale={locale} />
+        <MatchCenter initialLocale={locale} initialFeed={getInitialMatchCenterSeed()} />
         <PerformanceDashboard initialLocale={locale} archiveSummary={getArchiveSummary()} />
         <PromoCodeSection lang="en" />
         <section className="bp-responsible" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={locale === 'ar' ? 'اللعب المسؤول' : 'Responsible play'}>

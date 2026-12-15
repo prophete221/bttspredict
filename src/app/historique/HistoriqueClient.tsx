@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
+import { localizedPath } from '@/lib/i18n'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import ArchiveSummaryCards from '@/components/bttsbet/ArchiveSummaryCards'
 import type { ArchiveSummary } from '@/lib/archive-summary'
@@ -177,8 +178,9 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
     : lang === 'en'
       ? '18+ · Sports betting involves a risk of loss. No winnings are guaranteed. BTTSPredict does not accept bets or bookmaker deposits. VIP subscriptions are paid in cryptocurrency; access is activated after payment verification. Please play responsibly.'
       : '18+ · تنطوي المراهنات الرياضية على مخاطر الخسارة. لا توجد أرباح مضمونة. لا تقبل BTTSPredict الرهانات ولا تستقبل إيداعات شركات المراهنات. تُدفع اشتراكات VIP بالعملات الرقمية، ويُفعَّل الوصول بعد التحقق من الدفع. يرجى اللعب بمسؤولية.'
-  const methodologyHref = lang === 'fr' ? '/methodologie' : `/${lang}/methodologie`
-  const predictionsHref = lang === 'fr' ? '/btts/predictions/today' : `/${lang}/btts/predictions/today`
+  // LOT 1 : une seule source de vérité pour les URL localisées.
+  const methodologyHref = localizedPath('/methodologie', lang)
+  const predictionsHref = localizedPath('/btts/predictions/today', lang)
 
   return (
     <>

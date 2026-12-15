@@ -4,6 +4,8 @@ import Link from 'next/link'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import { frEnAlternates } from '@/lib/seo'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
+
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -36,6 +38,8 @@ export const metadata: Metadata = {
 }
 
 export default function BttsAndOver25Page() {
+  // LOT 3 : graine projetée en props (SSR) — contenu statique inchangé, JSON hors bundle.
+  const predictionsSeed = getInitialPredictionsSeed()
   return (
     <div className="page-design page-design--combo min-h-screen bg-[#0B0F14] flex flex-col text-[#F2F6FA]">
       <Navbar />
@@ -69,7 +73,7 @@ export default function BttsAndOver25Page() {
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">
-          <FreePredictions marketFilter="combined" />
+          <FreePredictions marketFilter="combined" initialSeedFeed={predictionsSeed} />
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">

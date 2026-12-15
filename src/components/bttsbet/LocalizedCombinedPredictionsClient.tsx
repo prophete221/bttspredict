@@ -4,14 +4,16 @@
 import Link from 'next/link'
 import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
 import { useLanguage } from './LanguageSwitcher'
+import { localizedPath } from '@/lib/i18n'
 import VipButtons from './VipButtons'
 import PromoCodeSection from './PromoCodeSection'
 
-export default function LocalizedCombinedPredictionsClient() {
+export default function LocalizedCombinedPredictionsClient({ initialLocale, initialSeedFeed }: { initialLocale?: 'en' | 'ar'; initialSeedFeed?: import('@/lib/predictions-static-feed').CompactPublicSeed }) {
   const { lang } = useLanguage()
   const en = lang === 'en'
   const ar = lang === 'ar'
-  const path = (value: string) => lang === 'fr' ? value : `/${lang}${value}`
+  // LOT 1 : une seule source de vérité (retour FR publié pour toute route AR non publiée).
+  const path = (value: string) => localizedPath(value, lang)
   const copy = en ? {
     eyebrow: 'DAILY MATCH INTELLIGENCE',
     title: 'BTTS and Over 2.5 Predictions Today',
@@ -82,7 +84,7 @@ export default function LocalizedCombinedPredictionsClient() {
           </div>
         </header>
 
-        <FreePredictions marketFilter="combined" />
+        <FreePredictions initialLocale={initialLocale} marketFilter="combined" initialSeedFeed={initialSeedFeed} />
         <nav aria-label={copy.quick} className="mx-auto mt-2 grid max-w-[1120px] grid-cols-1 gap-2 px-4 pb-7 sm:grid-cols-3 sm:px-6">
           {[[path('/btts/predictions/today'), copy.bttsLink], [path('/over-2-5/predictions/today'), copy.overLink], [path('/ai-correct-score-predictions'), copy.scoreLink]].map(([href, label]) => <Link key={href} href={href} className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-semibold text-[#BBD0EA] transition hover:border-[#6FA4FF]/40 hover:bg-white/[0.07]">{label} ↗</Link>)}
         </nav>

@@ -1052,6 +1052,16 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
   writeJsonAtomically(PREDICTIONS_FILE, predictionsData)
   console.log(`\n[v91] Written to predictions.json (${free.length} public free predictions; no VIP data)`)
   console.log(`[v91] File size: ${(fs.statSync(PREDICTIONS_FILE).size / 1024).toFixed(1)} KB`)
+  // LOT 3 : resynchronise les flux compacts dérivés (meta / compétitions / day-feed)
+  // immédiatement après chaque écriture du flux public — ils restent toujours
+  // cohérents avec predictions.json, quel que soit le mode de déploiement.
+  try {
+    const { generateCompactPublicFeeds } = await import('./generate-compact-public-feeds.mjs')
+    const compact = generateCompactPublicFeeds(PUBLIC_DIR)
+    console.log(`[v91] Compact feeds resynchronized: meta=${compact.sizes.meta} o · competitions=${compact.sizes.competitions} o · day-feed=${compact.sizes.dayFeed} o`)
+  } catch (compactError) {
+    console.warn(`[v91] Compact feeds resynchronization failed (non bloquant): ${compactError?.message || compactError}`)
+  }
   console.log('[v91] Archive finalization is deferred until enrichment is complete.')
 
   console.log(`\n[v91] Done.`)

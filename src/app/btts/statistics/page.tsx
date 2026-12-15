@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
+
 import Link from 'next/link'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 
@@ -9,7 +11,8 @@ const DESCRIPTION = "Découvrez les ligues suivies par BTTSPredict pour le march
 export const metadata: Metadata = {
   title: 'Statistiques BTTS par ligue : compétitions suivies',
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
+  // LOT 4 (M4.2) : aucun alternate EN annoncé — /en/btts/statistics n'est pas publié (M4.0).
+  alternates: { canonical: PAGE_URL, languages: { fr: PAGE_URL, 'x-default': PAGE_URL } },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Statistiques BTTS par ligue : compétitions suivies',
@@ -55,6 +58,8 @@ const faqJsonLd = {
 }
 
 export default function BTTSStatisticsPage() {
+  // LOT 3 : graine projetée en props (SSR).
+  const predictionsSeed = getInitialPredictionsSeed()
   return (
     <div className="min-h-screen bg-[#0B0F14] flex flex-col text-[#F2F6FA]">
       <Navbar />
@@ -160,7 +165,7 @@ export default function BTTSStatisticsPage() {
           </p>
         </article>
         <section className="max-w-5xl mx-auto px-4 py-8">
-          <FreePredictions />
+          <FreePredictions initialSeedFeed={predictionsSeed} />
         </section>
       </main>
       <Footer />

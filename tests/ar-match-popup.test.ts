@@ -89,7 +89,11 @@ describe('Arabic match route retirement', () => {
     const localizedPage = readFileSync('src/app/[locale]/match/[slug]/page.tsx', 'utf8')
     expect(localizedPage).toContain("getLocalizedMatchStaticParams([...loadAllMatches().values()], getStaticLocalesForPath('/match'))")
     const htaccess = readFileSync('public/.htaccess', 'utf8')
-    expect(htaccess).not.toContain('ar/match')
+    // LOT 1 : le commentaire du .htaccess mentionne les fiches match arabes
+    // NON restaurées — aucune RÈGLE ne doit les publier (aucune directive
+    // active ne référence ar/match).
+    expect(htaccess).not.toMatch(/^RewriteRule .*ar\/match/m)
+    expect(htaccess).not.toMatch(/^RewriteCond .*ar\/match/m)
     expect(htaccess).not.toContain('/ar/match.html')
     expect(htaccess).toContain('RewriteRule \\.html$ - [L]')
     expect(htaccess).not.toContain('RewriteRule ^en/match/')

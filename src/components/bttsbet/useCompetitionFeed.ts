@@ -12,7 +12,10 @@ export function useCompetitionFeed(initialFeed?: CompetitionFeedSnapshot) {
   useEffect(() => {
     let active = true
     const controller = new AbortController()
-    fetch('/predictions.json', { cache: 'no-store', signal: controller.signal })
+    // LOT 3 (C5) : flux compact compétitions (projection publique du même flux,
+    // quelques Ko) au lieu du flux complet (~709 Ko) — élimine le second
+    // téléchargement complet constaté sur /competitions (cache: no-store conservé).
+    fetch('/predictions-competitions.json', { cache: 'no-store', signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error('Public feed unavailable')
         return response.json()

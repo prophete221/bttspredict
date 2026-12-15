@@ -5,6 +5,8 @@ import { getDakarDateString } from '@/lib/dakar-date'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import VipButtons from '@/components/bttsbet/VipButtons'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
+
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -88,7 +90,7 @@ export default function Over25PredictionsTodayPage() {
         </section>
 
         <section id="over25-dashboard" aria-label="Pronostics Over 2.5 du jour" className="over25-results-section max-w-5xl mx-auto px-4 pb-10 scroll-mt-6">
-          <FreePredictions marketFilter="over25" />
+          <FreePredictions marketFilter="over25" initialSeedFeed={getInitialPredictionsSeed()} />
         </section>
 
         <section className="over25-info-section max-w-3xl mx-auto px-4 pb-10">

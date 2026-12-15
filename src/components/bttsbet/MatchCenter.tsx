@@ -89,15 +89,24 @@ function formatCardDate(dateStr: string, lang: Locale): string {
   } catch { return dateStr }
 }
 
-export default function MatchCenter({ initialLocale }: { initialLocale?: Locale } = {}) {
+export default function MatchCenter({ initialLocale, initialFeed }: { initialLocale?: Locale; initialFeed?: { date?: string | null; lastUpdated?: string | null; free?: Array<Record<string, unknown>> } } = {}) {
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
 
-  const [items, setItems] = useState<FeedItem[]>([])
+  // LOT 3 (C4) : graine serveur (accueil FR/EN) — les cartes du jour sont
+  // rendues dès l'hydratation, sans attendre le réseau. Le fetch reste le
+  // rafraîchissement, jamais la première peinture.
+  const normalizeFeedItems = (rows: Array<Record<string, unknown>>): FeedItem[] =>
+    rows.map(item => ({
+      ...item,
+      predictions: getGeminiPicks(item),
+    })) as FeedItem[]
+
+  const [items, setItems] = useState<FeedItem[]>(() => normalizeFeedItems(initialFeed?.free ?? []))
   const [results, setResults] = useState<Map<string, HistoryRecord>>(new Map())
-  const [loading, setLoading] = useState(true)
-  const [dataDate, setDataDate] = useState('')
+  const [loading, setLoading] = useState(() => (initialFeed?.free?.length ?? 0) === 0)
+  const [dataDate, setDataDate] = useState(() => (initialFeed?.lastUpdated ? String(initialFeed.lastUpdated).slice(0, 10) : ''))
   const [selectedDayOffset, setSelectedDayOffset] = useState(0)
   const dakarToday = getDakarDateString()
   // Horloge partagée du compte à rebours — cadence 30 s, synchronisée sur l'horloge du navigateur.

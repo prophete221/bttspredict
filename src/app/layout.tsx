@@ -18,6 +18,12 @@ import "./hologram-2026.css";
 /* ART SYSTEM 2026 « Glacier Data » — cahier des charges de refonte artistique
    intégrale : tokens §3.2, typo §4, cartes V2 §5. Chargé TOUT EN DERNIER. */
 import "./art-2026.css";
+/* REFONTE FINALE 2026 (LOT 5) — couche d'harmonisation : hiérarchie fluide,
+   hero compact, consentement compact non masquant, cotes tabulaires, RTL
+   (cotes en zone LTR, icônes inversées), cibles ≥ 44 px, focus visible,
+   reduced-motion. Strictement visuel : classes, textes, routes, données et
+   règles métier inchangés. Chargée après art-2026, avant site-card-system. */
+import "./refonte-final-2026.css";
 import "./site-card-system.css";
 import ApplicationNavigationShell from "@/components/bttsbet/ApplicationNavigationShell";
 import SITE_ENTITY_JSON_LD from "@/lib/site-structured-data";

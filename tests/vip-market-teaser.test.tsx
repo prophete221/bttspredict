@@ -119,7 +119,8 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
     expect(modalSource).toContain('Demande d’accès VIP')
     expect(modalSource).not.toContain('aucun envoi')
     expect(localizedSource).toContain("getStaticLocaleParams('/vip')")
-    expect(localizedSource).toContain("if (locale !== 'en') notFound()")
+    // LOT 1 : la page /ar/vip restaurée — le wrapper sert l'AR (navbar VIP inchangée).
+    expect(localizedSource).toContain("if (locale !== 'en' && locale !== 'ar') notFound()")
   })
 
   it('ne publie aucune URL VIP arabe', () => {

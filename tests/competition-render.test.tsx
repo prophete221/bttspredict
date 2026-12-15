@@ -36,7 +36,8 @@ describe('rendu des nouvelles pages depuis le flux courant', () => {
     expect(container.textContent).not.toContain(formatCompetitionDate(shiftDate(feedDate, -1), 'fr'))
     expect(container.textContent).not.toMatch(/Gemini|Dakar|داكار/i)
     expect(vi.mocked(fetch)).toHaveBeenCalledTimes(1)
-    expect(vi.mocked(fetch).mock.calls[0][0]).toBe('/predictions.json')
+    // LOT 3 : flux compact compétitions (projection du même flux public).
+    expect(vi.mocked(fetch).mock.calls[0][0]).toBe('/predictions-competitions.json')
     expect(container.firstElementChild?.getAttribute('dir')).toBe(locale === 'ar' ? 'rtl' : 'ltr')
   })
   it('présente onze liens dans l’index sans prétendre que les compétitions vides ont des matchs', async () => {

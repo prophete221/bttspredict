@@ -198,18 +198,16 @@ describe('deployment safety gates', () => {
     expect(ftpUploadPlan).toContain("const REQUIRED_ROOT_FILES = ['.htaccess', ...EXPLICIT_ROOT_UPLOADS]")
   })
 
-  it('blocks Arabic roots and non-promo routes before static fallback without deleting files', () => {
+  it('blocks non-promo, non-restored Arabic routes before static fallback without deleting files', () => {
+    // LOT 1 (2026-12-15) : la racine AR et 19 routes restaurées sont publiées ;
+    // la garde porte sur le reste sous /ar/ (fiches match, routes hors liste),
+    // avant le routage statique et sans aucune suppression de fichiers.
     const htaccess = fs.readFileSync('public/.htaccess', 'utf8')
-    const root404 = htaccess.indexOf('RewriteRule ^ar/?$ /404.html [L,R=404]')
-    const flatRoot404 = htaccess.indexOf('RewriteRule ^ar\\.html/?$ /404.html [L,R=404]')
     const staticFallback = htaccess.indexOf('RewriteRule ^(.+)/?$ /$1.html [L]')
-    const allowlist = '(code-promo-1xbet|code-promo-linebet|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)'
-    expect(root404).toBeGreaterThanOrEqual(0)
-    expect(flatRoot404).toBeGreaterThanOrEqual(0)
-    expect(root404).toBeLessThan(staticFallback)
-    expect(flatRoot404).toBeLessThan(staticFallback)
-    expect(htaccess).toContain(allowlist)
     expect(htaccess).toContain('RewriteRule ^ar/.+ - [L,R=404]')
+    expect(htaccess).not.toMatch(/^RewriteRule \^ar\/\?\$ \/404\.html \[L,R=404\]$/m)
+    expect(htaccess).not.toContain("RewriteRule ^ar" + String.raw`\.html/?$ /404.html [L,R=404]`)
+    expect(htaccess.indexOf('RewriteRule ^ar/.+ - [L,R=404]')).toBeLessThan(staticFallback)
     expect(htaccess).toContain('Options -Indexes')
 
     const htaccessDeploy = deploy.indexOf('name: Deploy .htaccess by direct STOR (no remote deletion)')

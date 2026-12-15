@@ -1,5 +1,7 @@
 'use client'
 
+import { localizedPath } from '@/lib/i18n'
+
 /**
  * /statistiques — tableau de bord analytique honnête (Vague 2).
  *
@@ -273,13 +275,13 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
-        <Link href={lang === 'fr' ? '/methodologie' : `/${lang}/methodologie`} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[rgba(47,125,255,0.6)] transition-colors">
+        <Link href={localizedPath('/methodologie', lang)} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[rgba(47,125,255,0.6)] transition-colors">
           <div className="text-sm font-bold text-[var(--text-primary)]">{copy.method}</div>
         </Link>
-        <Link href={lang === 'fr' ? '/resultats-verifies' : `/${lang}/resultats-verifies`} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[rgba(47,125,255,0.6)] transition-colors">
+        <Link href={localizedPath('/resultats-verifies', lang)} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[rgba(47,125,255,0.6)] transition-colors">
           <div className="text-sm font-bold text-[var(--text-primary)]">{copy.results}</div>
         </Link>
-        <Link href={lang === 'fr' ? '/btts/predictions/today' : `/${lang}/btts/predictions/today`} className="p-4 rounded-xl font-bold text-sm text-center" style={{ backgroundColor: '#2F7DFF', color: '#FFFFFF' }}>
+        <Link href={localizedPath('/btts/predictions/today', lang)} className="p-4 rounded-xl font-bold text-sm text-center" style={{ backgroundColor: '#2F7DFF', color: '#FFFFFF' }}>
           {copy.today}
         </Link>
       </div>

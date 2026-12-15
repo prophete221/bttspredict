@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import ResultatsLocalizedShell from './ResultatsLocalizedShell'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 import { getWinHistory } from '../historique/getWinHistory'
 import { getArchiveSummary } from '../historique/getArchiveSummary'
 import { frEnAlternates } from '@/lib/seo'
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 }
 
 export default function ResultatsVerifiesPage() {
-  return <ResultatsLocalizedShell initialData={getWinHistory()} archiveSummary={getArchiveSummary()} />
+  return <ResultatsLocalizedShell initialData={getWinHistory()} archiveSummary={getArchiveSummary()} initialSeedFeed={getInitialPredictionsSeed()} />
 }

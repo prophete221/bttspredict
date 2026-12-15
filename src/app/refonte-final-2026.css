@@ -1,0 +1,341 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   BTTSPredict — REFONTE FINALE 2026 (LOT 5 — couche d'harmonisation)
+   ════════════════════════════════════════════════════════════════════════════
+   Direction validée (REDESIGN_PROPOSAL §2 — « Glacier Data » premium) :
+   fond noir/graphite, accents bleu glacier, densité maîtrisée, cartes
+   compactes, hiérarchie évidente — FR/EN/AR (RTL réel), mobile d'abord.
+
+   CONTRAT : STRICTEMENT visuel. Aucun nom de classe renommé, aucun texte,
+   aucune route, aucune donnée, aucune action, aucune règle métier modifiée.
+   Aucune police ni image nouvelle (Anton / Inter / JetBrains Mono / Noto Sans
+   Arabic déjà embarquées). Respecte prefers-reduced-motion partout.
+
+   Ordre de chargement : après art-2026.css, avant site-card-system.css
+   (testé par tests/art-system.test.ts et tests/lot5-visual-redesign.test.ts).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 1. Tokens d'harmonisation (palette §2.1 — glacier premium) ─────────── */
+:root {
+  /* Surfaces : profondeur douce, jamais concurrentes entre sections. */
+  --rf-bg-0: #0A0B0D;
+  --rf-bg-1: #0E1114;
+  --rf-surface: linear-gradient(180deg, #12161B 0%, #151A20 100%);
+  --rf-inset: #0E1115;
+  --rf-line: rgba(122, 140, 158, 0.16);
+  --rf-line-strong: rgba(122, 140, 158, 0.30);
+  --rf-text-1: #E9EDF2;
+  --rf-text-2: #A7B1BD;
+  --rf-text-3: #7C8A99;
+  --rf-accent: #4DA8DA;
+  --rf-accent-bright: #65B9E8;
+  --rf-accent-2: #8B8DD6;
+  --rf-gold: #D8B45A;
+  --rf-win: #4CC38A;
+  --rf-loss: #E06C5B;
+  --rf-pending: #D9A13B;
+  --rf-radius-card: 14px;
+  --rf-radius-inset: 10px;
+  --rf-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  --rf-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 10px 28px rgba(0, 0, 0, 0.42);
+  --rf-sp-1: 4px; --rf-sp-2: 8px; --rf-sp-3: 12px; --rf-sp-4: 16px;
+  --rf-sp-5: 20px; --rf-sp-6: 24px; --rf-sp-8: 32px;
+
+  /* Le socle existant suit la même palette — cohérence 1 système. */
+  --at-bg: #0B1017;
+  --at-line: var(--rf-line);
+  --at-line-strong: var(--rf-line-strong);
+}
+
+/* ─── 2. Typographie : hiérarchie fluide, chiffres tabulaires ─────────────── */
+body {
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Cotes, probabilités, horaires : chiffres tabulaires alignés (§5.6). */
+.cc3-proba,
+.cc3-countdown,
+.cc3-odds,
+.cc3-arow,
+.btx-score,
+.hp-stat__value,
+[data-odds],
+time,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ─── 3. Hero compact (§4 accueil) : densité, moins de zone vide ─────────── */
+.hp-hero {
+  min-height: clamp(360px, 52vh, 520px);
+  display: flex;
+  align-items: center;
+}
+
+.hp-hero__inner {
+  padding-top: var(--rf-sp-6);
+  padding-bottom: var(--rf-sp-6);
+}
+
+.hp-hero__grid { gap: var(--rf-sp-6); }
+
+/* Halos lumineux assagés : ambiance, jamais un dégradé « casino ». */
+.hp-hero__glow { opacity: 0.55; filter: blur(64px) saturate(1.05); }
+.hp-hero__gridbg { opacity: 0.30; }
+
+.hp-hero__copy { max-width: 62ch; }
+
+/* ─── 3.b CTA primaire : bleu glacier plein, secondaire graphite (§2.4) ──── */
+.hp-hero__copy a[href*="predictions"],
+.cc3-btn--solid,
+a.cc3-btn.cc3-btn--solid {
+  background: linear-gradient(135deg, #4DA8DA 0%, #3E8FC4 100%) !important;
+  color: #071018 !important;
+  border-color: transparent !important;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+a.cc3-btn.cc3-btn--solid:hover,
+.hp-hero__copy a[href*="predictions"]:hover {
+  filter: brightness(1.08);
+}
+
+/* Eyebrows de section : repère glacier discret, espacement éditorial. */
+.hp-mc__eyebrow,
+[class*="eyebrow"],
+.vipx-eyebrow {
+  color: var(--rf-accent-bright);
+  letter-spacing: 0.22em;
+}
+
+/* ─── 3.c Panneaux de marché : accent latéral par marché (BTTS glacier / Over lavande) ── */
+.cc3-side--on.cc3-side--oui,
+.cc3-side--on.cc3-side--non {
+  border-left: 3px solid var(--rf-accent);
+}
+.cc3-markets > :last-child .cc3-side--on {
+  border-left-color: var(--rf-accent-2);
+}
+[dir="rtl"] .cc3-side--on.cc3-side--oui,
+[dir="rtl"] .cc3-side--on.cc3-side--non {
+  border-left: 1px solid var(--rf-line);
+  border-right: 3px solid var(--rf-accent);
+}
+[dir="rtl"] .cc3-markets > :last-child .cc3-side--on {
+  border-right-color: var(--rf-accent-2);
+}
+
+/* ─── 3.d Tableaux : lignes zébrées sobres + hover discret ──────────────── */
+table.w-full tbody tr:nth-child(even) { background: rgba(122, 140, 158, 0.045); }
+table.w-full tbody tr { transition: background-color 0.15s ease; }
+table.w-full tbody tr:hover { background: rgba(101, 185, 232, 0.07); }
+table.w-full th {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rf-text-2);
+}
+
+/* ─── 4. Cartes : surface unique, hover sans zoom (règle carte premium) ──── */
+.cc3-card,
+.prediction-match-card,
+.hp-mc-card,
+.correct-score-card {
+  border-radius: var(--rf-radius-card);
+  border: 1px solid var(--rf-line);
+  box-shadow: var(--rf-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: auto;
+}
+
+a.cc3-card:hover,
+button.cc3-card:hover,
+.cc3-card--hot {
+  border-color: var(--rf-line-strong);
+  box-shadow: var(--rf-shadow-hover);
+}
+
+/* Deux panneaux de marché STRICTEMENT égaux (criterion §2.4 — J01/J02). */
+.cc3-markets { display: grid; gap: var(--rf-sp-2); }
+.cc3-markets > * { min-height: 58px; }
+.cc3-side {
+  min-height: 58px;
+  border-radius: var(--rf-radius-inset);
+  background: var(--rf-inset);
+  border: 1px solid var(--rf-line);
+}
+
+/* Badges : pastilles sobres, sens avant décoration. */
+.cc3-badge {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.cc3-badge--live { color: var(--rf-loss); }
+.cc3-badge--done { color: var(--rf-win); }
+.cc3-badge--vip  { color: var(--rf-gold); }
+
+/* Analyse repliable : respiration constante. */
+.cc3-details { border-top: 1px solid var(--rf-line); }
+.cc3-details-body { line-height: 1.6; color: var(--rf-text-2); }
+
+/* ─── 5. Navigation : cibles tactiles ≥ 44 px, safe-area, z-order ────────── */
+.bottomnav-shell {
+  background: color-mix(in srgb, var(--rf-bg-1) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--rf-line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottomnav-shell a,
+.bottomnav-shell button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Header desktop : séparateurs discrets, label lisible. */
+.fi-nav-link { border-radius: 10px; transition: background-color 0.15s ease; }
+.fi-nav-link:hover { background: rgba(101, 185, 232, 0.08); }
+
+/* ─── 6. Consentement : bandeau bas compact non masquant (§5.2 — J23) ────── */
+.cookie-consent-panel {
+  align-items: flex-end;
+  padding: var(--rf-sp-2) !important;
+}
+.cookie-consent-panel > div {
+  max-width: 520px;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 14px;
+  box-shadow: var(--rf-shadow-card);
+  background: color-mix(in srgb, var(--rf-bg-1) 96%, transparent);
+  backdrop-filter: blur(12px);
+  padding: var(--rf-sp-3);
+}
+.cookie-consent-title { font-size: 13px; font-weight: 800; }
+.cookie-consent-description {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--rf-text-2);
+  max-height: 3.4em;
+  overflow: hidden;
+}
+@media (max-width: 767px) {
+  .cookie-consent-panel { left: var(--rf-sp-2); right: var(--rf-sp-2); bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: auto; }
+}
+
+/* ─── 7. Lisibilité et contrastes (§5.5) : textes secondaires ≥ 6:1 ──────── */
+.text-cendre,
+.cc3-empty,
+.cookie-consent-description,
+.hp-method__step p,
+.vip-plans__disclaimer {
+  color: var(--rf-text-2);
+}
+
+/* ─── 8. Tableaux : lecture mobile sans scroll horizontal (§3.2) ─────────── */
+@media (max-width: 767px) {
+  table.w-full {
+    font-size: 13px;
+  }
+  table.w-full th,
+  table.w-full td {
+    padding: 8px 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* Conteneurs à défilement : la règle interdit le scroll horizontal —
+     les tableaux larges s'affichent en colonnes compactes lisibles. */
+  .overflow-x-auto { overflow-x: visible; }
+  .overflow-x-auto::-webkit-scrollbar { display: none; }
+}
+
+/* ─── 9. RTL (§4.1) : miroir vérifié, cotes en zone LTR chiffrée ─────────── */
+[dir="rtl"] .cc3-arow,
+[dir="rtl"] .cc3-proba,
+[dir="rtl"] .cc3-countdown,
+[dir="rtl"] .cc3-odds,
+[dir="rtl"] .btx-score,
+[dir="rtl"] .cc3-day {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+
+/* Icônes directionnelles inversées en RTL (chevrons, flèches). */
+[dir="rtl"] .cc3-details-chevron svg,
+[dir="rtl"] svg[data-directional="true"],
+[dir="rtl"] .bottomnav-shell svg.lucide-chevron-right,
+[dir="rtl"] .fi-nav-link svg.lucide-arrow-right {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] body { letter-spacing: 0; }
+[dir="rtl"] { --rf-line: rgba(122, 140, 158, 0.18); }
+
+/* ─── 10. États de chargement honnêtes et sobres (§5.4) ──────────────────── */
+.animate-spin { animation-duration: 0.9s; }
+.cc3-empty {
+  border: 1px dashed var(--rf-line);
+  border-radius: var(--rf-radius-card);
+  background: var(--rf-inset);
+  padding: var(--rf-sp-5);
+}
+
+/* ─── 11. Focus visible systématique (§2.3) ──────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--rf-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ─── 12. VIP : continuité graphite → or, or réservé au VIP (§4 VIP) ─────── */
+.vipx .vipx-plan,
+.vipx .vipx-card {
+  border-color: color-mix(in srgb, var(--rf-gold) 38%, var(--rf-line));
+}
+.vipx .vipx-plan[data-featured="true"],
+.vipx .vipx-plan.vipx-plan--gold {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rf-gold) 45%, transparent), var(--rf-shadow-card);
+}
+
+/* ─── 13. Promos : composition transactionnelle compacte (§4 promos) ─────── */
+.promo-hero { padding-top: var(--rf-sp-6); padding-bottom: var(--rf-sp-5); }
+
+/* ─── 14. Footer : compact, séparations discrètes ────────────────────────── */
+footer {
+  border-top: 1px solid var(--rf-line);
+  background: var(--rf-bg-1);
+}
+footer a { text-underline-offset: 3px; }
+
+/* ─── 15. Mouvement réduit : tout est statique (§2.3) ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── 16. Densité desktop : largeur de lecture maîtrisée ─────────────────── */
+@media (min-width: 1080px) {
+  .cc3-markets { grid-template-columns: 1fr 1fr; align-items: stretch; }
+}

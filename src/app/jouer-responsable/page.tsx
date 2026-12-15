@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Navbar from '@/components/bttsbet/Navbar'
 import Footer from '@/components/bttsbet/Footer'
+import { frEnAlternates } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Jouer de manière responsable | BTTSPredict',
   description: 'Repères de prévention, signes d’alerte et ressources d’aide pour garder le contrôle de sa pratique des jeux d’argent.',
-  alternates: { canonical: 'https://bttspredict.com/jouer-responsable' },
+  // LOT 4 (M4.2) : jumelle /en/jouer-responsable publiée (M4.0) → paire fr/en, canonical FR inchangé.
+  alternates: frEnAlternates('/jouer-responsable', 'fr'),
 }
 
 export default function JouerResponsablePage() {

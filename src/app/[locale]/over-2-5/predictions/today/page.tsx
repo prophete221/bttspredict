@@ -4,6 +4,9 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale, translationsFor } from '@/lib/i18n'
+import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
+import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-metadata'
+
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import VipButtons from '@/components/bttsbet/VipButtons'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
@@ -19,6 +22,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: value } = await params
+  // LOT 1 (M1.1) : /ar/over-2-5/predictions/today restaurée.
+  if (value === 'ar') {
+    const meta = RESTORED_AR_META['/over-2-5/predictions/today']
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/over-2-5/predictions/today'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+  }
   if (!isLocale(value) || value !== 'en') return {}
   const locale = value as Locale
   const url = `https://bttspredict.com/${locale}/over-2-5/predictions/today`
@@ -33,7 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function LocalizedOver25TodayPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: value } = await params
-  if (!isLocale(value) || value !== 'en') notFound()
+  // LOT 1 : l'AR est servi (translationsFor + FreePredictions rendent déjà l'AR).
+  if (!isLocale(value) || (value !== 'en' && value !== 'ar')) notFound()
   const t = translationsFor(value)
   const isAr = false
   return (
@@ -54,7 +63,7 @@ export default async function LocalizedOver25TodayPage({ params }: { params: Pro
         </section>
 
         <section className="over25-results-section page-design__feed max-w-5xl mx-auto px-4 pb-12">
-          <FreePredictions initialLocale={value as Locale} marketFilter="over25" />
+          <FreePredictions initialLocale={value as Locale} marketFilter="over25" initialSeedFeed={getInitialPredictionsSeed()} />
         </section>
 
         <PromoCodeSection lang="en" />

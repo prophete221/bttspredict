@@ -39,7 +39,9 @@ export default function FreePredictionsWidget() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/predictions.json')
+    // LOT 3 : flux compact par usage (projection publique du même flux) au lieu
+    // du flux complet — mêmes sélections, mêmes données, transfert réduit.
+    fetch('/predictions-day-feed.json')
       .then(r => r.json())
       .then(data => {
         const preds = data.free || data.predictions || []
