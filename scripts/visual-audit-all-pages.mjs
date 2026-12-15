@@ -213,6 +213,29 @@ try {
         const details = await page.evaluate(() => {
           const viewportWidth = window.innerWidth;
           const documentWidth = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+          const overflowCandidates = documentWidth > viewportWidth + 1
+            ? [...document.querySelectorAll("body *")]
+                .map(element => {
+                  const rect = element.getBoundingClientRect();
+                  const style = getComputedStyle(element);
+                  return {
+                    tag: element.tagName.toLowerCase(),
+                    id: element.id || "",
+                    className: typeof element.className === "string" ? element.className.slice(0, 180) : "",
+                    left: Math.round(rect.left),
+                    right: Math.round(rect.right),
+                    width: Math.round(rect.width),
+                    scrollWidth: element.scrollWidth,
+                    minWidth: style.minWidth,
+                    position: style.position,
+                    display: style.display,
+                    overflowX: style.overflowX
+                  };
+                })
+                .filter(item => item.display !== "none" && item.width > 0 && (item.right > viewportWidth + 1 || item.left < -1))
+                .sort((a, b) => b.right - a.right)
+                .slice(0, 12)
+            : [];
           const localeRoot = document.querySelector("[data-locale]");
           const matchCards = document.querySelectorAll(
             ".cc3-card, .pcv2, .prediction-match-card, .btp-match-card, .hp-mc-card, .fi-match-card, .correct-score-card, .competition-match-card, .vip-plans__card, .vipx .vipx-card"
@@ -238,6 +261,7 @@ try {
             width: documentWidth,
             viewportWidth,
             horizontalOverflow: documentWidth > viewportWidth + 1,
+            overflowCandidates,
             height: document.documentElement.scrollHeight
           };
         });
@@ -309,8 +333,9 @@ try {
         }
         if (capture.horizontalOverflow) {
           const message = `Horizontal overflow: document ${capture.width}px, viewport ${capture.viewportWidth}px`;
-          record.errors.push({ viewport: viewport.name, message });
-          failures.push({ route, viewport: viewport.name, message });
+          record.errors.push({ viewport: viewport.name, message, overflowCandidates: capture.overflowCandidates });
+          failures.push({ route, viewport: viewport.name, message, overflowCandidates: capture.overflowCandidates });
+          console.error(`VISUAL_OVERFLOW_ELEMENTS route=${route} viewport=${viewport.name} ${JSON.stringify(capture.overflowCandidates)}`);
         }
         if (capture.lang !== record.expectedLanguage) {
           const message = `Unexpected html lang: ${capture.lang}, expected ${record.expectedLanguage}`;
