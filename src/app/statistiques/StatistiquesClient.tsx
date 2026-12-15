@@ -242,7 +242,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
           <p className="text-sm text-[var(--text-secondary)]">—</p>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-            <table className="w-full min-w-[560px] text-sm border-collapse">
+            <table className="w-full table-fixed text-sm border-collapse">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--card)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
                   <th className="text-left py-3 px-3 font-bold">{copy.tableLeague}</th>

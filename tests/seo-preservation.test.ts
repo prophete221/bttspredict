@@ -156,6 +156,11 @@ describe('SEO preservation for non-promo routes', () => {
     expect(hash(selected)).toBe(expected)
   })
 
+  it('keeps the standalone maintenance document out of search indexes', () => {
+    const maintenance = readFileSync('public/maintenance.html', 'utf8')
+    expect(maintenance).toContain('<meta name="robots" content="noindex,nofollow,noarchive">')
+  })
+
   it('keeps the local today preview noindex while production remains indexable', () => {
     const source = readFileSync('src/app/btts/predictions/today/page.tsx', 'utf8')
     expect(source).toContain("process.env.NODE_ENV === 'development'")

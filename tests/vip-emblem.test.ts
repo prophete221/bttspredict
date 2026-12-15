@@ -116,6 +116,15 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(vipPlansSrc).toContain('.vip-plans__card--diamond{order:1}')
   })
 
+  it('keeps VIP plan actions reachable when the consent banner is visible', () => {
+    const consent = readLayer('src/components/bttsbet/CookieConsent.tsx')
+    const vipCss = readLayer('src/app/vip/vip.css')
+    expect(consent).toContain('fixed inset-x-0 bottom-0')
+    expect(consent).toContain("maxHeight: 'min(45vh, 280px)'")
+    expect(vipCss).toContain('body:has(.cookie-consent-panel) .vipx-clean__main')
+    expect(vipCss).toContain('padding-bottom: max(260px')
+  })
+
   it('l\'ancien bandeau VIP doré (jamais rendu) est supprimé du codebase', () => {
     expect(existsSync(resolve(process.cwd(), 'src/components/bttsbet/StickyVipBandeau.tsx'))).toBe(false)
     expect(readLayer('src/components/bttsbet/index.ts')).not.toContain('StickyVipBandeau')

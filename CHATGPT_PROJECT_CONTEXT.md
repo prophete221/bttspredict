@@ -545,3 +545,16 @@ Ne jamais supprimer aveuglément les expressions « fiable(s) », « surebet »,
 20. Documenter chaque preuve et résultat avant de passer à la phase suivante.
 
 Aucune étape ne peut être déclarée terminée sans preuve. En cas d'incertitude SEO, conserver l'élément et collecter les données plutôt que supprimer.
+
+## 2026-12-15 — reprise après audit production / PR #224
+
+- Branche dédiée : `fix/ssr-homepage-feed-and-ar-html-lang-2026-12-15`.
+- Cause principale du retard/absence de cartes accueil : la graine compacte SSR était présente, mais `MatchCenter` initialisait son horloge à zéro ; les filtres Dakar excluaient les matchs jusqu'à l'hydratation. Le timestamp exact est maintenant inclus dans `getInitialMatchCenterSeed` et utilisé dès le premier rendu.
+- Le chargement de `predictions.json` et `win-history.json` est séparé ; l'historique ne bloque plus les pronostics. Réponse vide valide respectée ; requête échouée/mal formée n'écrase pas la graine SSR.
+- Le postbuild corrige et vérifie `out/ar.html` (route racine arabe) ainsi que `out/ar/**` : `lang="ar"`, `dir="rtl"`.
+- Consentement : bandeau fixé explicitement en bas, hauteur plafonnée/scrollable, safe-area et dégagement conditionnel sur la page VIP.
+- `/maintenance.html` classée `OUT_OF_SCOPE` dans le registre GSC : `noindex,nofollow,noarchive` ajouté avec test.
+- SEO protégé : sources des deux accueils, trois pages EN protégées, layout, sitemap et robots vérifiées identiques à `main`. Aucun titre, texte, canonical, hreflang, JSON-LD, robots ou maillage des pages protégées modifié.
+- Les anomalies de copie AR et de métadonnées Twitter EN sur des pages protégées restent intactes faute de données GSC fraîches/autorisation éditoriale.
+- PR #224 ouverte, aucun merge ni déploiement. CI en cours ; une première tentative a révélé un test de contrat Concept C qui attendait encore l'ancienne horloge `useState(0)`. Assertion mise à jour pour vérifier l'horloge issue de la graine SSR ; nouvelle CI lancée.
+- Le workflow planifié de `main` est encore en transfert FTP. Aucun nouveau déploiement ne doit commencer avant sa fin.

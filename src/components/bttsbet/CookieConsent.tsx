@@ -82,8 +82,8 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="cookie-consent-panel fixed z-[11000] p-3 sm:p-5"
-          style={{ backgroundColor: 'rgba(7, 16, 24, 0.97)', backdropFilter: 'blur(18px)', borderTop: '1px solid rgba(91, 169, 255, 0.28)' }}
+          className="cookie-consent-panel fixed inset-x-0 bottom-0 z-[11000] p-3 sm:p-5"
+          style={{ backgroundColor: 'rgba(7, 16, 24, 0.97)', backdropFilter: 'blur(18px)', borderTop: '1px solid rgba(91, 169, 255, 0.28)', maxHeight: 'min(45vh, 280px)', overflowY: 'auto', paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
           role="dialog"
           aria-labelledby="cookie-consent-title"
           aria-describedby="cookie-consent-description"

@@ -32,7 +32,7 @@ describe('Concept C universal match-card adapters', () => {
     expect(protectedOverPage).not.toContain('legacyCard')
   })
 
-  it('starts the shared match-card clock only after hydration', () => {
+  it('hydrates the shared match-card clock from the SSR seed and refreshes after hydration', () => {
     const adapter = source('src/components/bttsbet/ConceptCMatchCard.tsx')
     expect(adapter).toContain('const [clientNow, setClientNow] = useState(0)')
     expect(adapter).toContain("Number.isFinite(now) && now > 0 && Number.isFinite(new Date(now).getTime())")
@@ -44,7 +44,8 @@ describe('Concept C universal match-card adapters', () => {
     expect(source('src/components/bttsbet/CompetitionPageContent.tsx')).not.toContain('now={Date.now()}')
     expect(source('src/components/bttsbet/FreePredictions.tsx')).not.toContain('now={Date.now()}')
     const matchCenter = source('src/components/bttsbet/MatchCenter.tsx')
-    expect(matchCenter).toContain('useState<number>(0)')
+    expect(matchCenter).toContain('const initialNowTs = initialFeed?.nowTs ?? 0')
+    expect(matchCenter).toContain('useState<number>(initialNowTs)')
     expect(matchCenter).toContain('window.requestAnimationFrame(() => setNowTs(Date.now()))')
     expect(matchCenter).toContain('window.setInterval(() => setNowTs(Date.now()), 30_000)')
     expect(matchCenter).not.toContain('now={nowTs}')
