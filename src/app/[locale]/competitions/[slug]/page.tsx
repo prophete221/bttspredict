@@ -10,7 +10,10 @@ export const dynamic = 'force-static'
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return getStaticLocalesForPath('/competitions').flatMap((locale) => COMPETITION_SLUGS.map((slug) => ({ locale, slug })))
+  // LOT 1 (M1.1) : l'AR n'est généré que pour les 8 slugs de compétition
+  // présents dans l'historique GSC (aucune URL AR nouvelle inventée) — la
+  // policy décide par slug exact (cf. arabic-restored-routes.ts).
+  return COMPETITION_SLUGS.flatMap((slug) => getStaticLocalesForPath(`/competitions/${slug}`).map((locale) => ({ locale, slug })))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {

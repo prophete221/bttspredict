@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ARABIC_PROMO_PATHS } from '@/lib/arabic-promo-routes'
+import { RESTORED_AR_PATHS } from '@/lib/arabic-restored-routes'
 import { getStaticLocalesForPath } from '@/lib/locale-route-policy'
 
 const appRoot = path.resolve(process.cwd(), 'src/app')
@@ -27,10 +28,13 @@ describe('génération des routes localisées', () => {
     for (const filePath of pages) {
       const source = fs.readFileSync(filePath, 'utf8')
       const route = routeForPage(filePath)
-      const isPromo = (ARABIC_PROMO_PATHS as readonly string[]).includes(route)
+      // LOT 1 : promos + routes restaurées servent ['en','ar'] ; le reste ['en'].
+      const expectedLocales = (ARABIC_PROMO_PATHS as readonly string[]).includes(route) || (RESTORED_AR_PATHS as readonly string[]).includes(route)
+        ? ['en', 'ar']
+        : ['en']
       expect(source, `${route} must declare generateStaticParams`).toContain('generateStaticParams')
       expect(source, `${route} must use the locale route policy`).toMatch(/getStaticLocale(?:sForPath|Params)/)
-      expect(getStaticLocalesForPath(route), route).toEqual(isPromo ? ['en', 'ar'] : ['en'])
+      expect(getStaticLocalesForPath(route), route).toEqual(expectedLocales)
     }
   })
 

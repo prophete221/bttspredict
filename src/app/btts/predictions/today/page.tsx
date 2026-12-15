@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 import BttsTodayDashboard from '@/components/bttsbet/BttsTodayDashboard'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 import { buildBttsTodayDashboardData } from '@/lib/btts-today-dashboard-data'
-import buildTimePredictions from '../../../../../public/predictions.json'
+import { readPublicPredictionsPayload } from '@/lib/predictions-static-feed'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function BTTSPredictionsTodayPage() {
   const initialNow = Date.now()
-  const initialDashboard = buildBttsTodayDashboardData(buildTimePredictions, new Date(initialNow))
+  const initialDashboard = buildBttsTodayDashboardData(readPublicPredictionsPayload(), new Date(initialNow))
   const predictionList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

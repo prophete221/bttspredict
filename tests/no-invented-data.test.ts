@@ -74,7 +74,8 @@ describe('no invented data — fallbacks interdits', () => {
     expect(journey).toContain('Demande d’accès VIP')
     expect(journey).not.toContain('aucun envoi')
     expect(localized).toContain("getStaticLocaleParams('/vip')")
-    expect(localized).toContain("if (locale !== 'en') notFound()")
+    // LOT 1 : la page /ar/vip est restaurée — le gate du wrapper accepte l'AR.
+    expect(localized).toContain("if (locale !== 'en' && locale !== 'ar') notFound()")
   })
 
   it('match/[slug]/page.tsx n\'affiche plus de date de source codée en dur ni d\'anglicismes', () => {

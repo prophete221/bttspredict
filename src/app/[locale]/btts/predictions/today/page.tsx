@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale } from '@/lib/i18n'
+import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-metadata'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
-import buildTimePredictions from '../../../../../../public/predictions.json'
+import { readPublicPredictionsPayload } from '@/lib/predictions-static-feed'
 import { buildBttsTodayDashboardData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
@@ -18,6 +19,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: value } = await params
+  // LOT 1 (M1.1) : page AR restaurée — canonical = URL historique /ar/btts/predictions/today.
+  if (value === 'ar') {
+    const meta = RESTORED_AR_META['/btts/predictions/today']
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/btts/predictions/today'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+  }
   if (!isLocale(value) || value !== 'en') return {}
   const locale = value as Locale
   const url = `https://bttspredict.com/${locale}/btts/predictions/today`
@@ -32,12 +38,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function LocalizedBttsTodayPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: value } = await params
-  if (!isLocale(value) || value !== 'en') notFound()
+  // LOT 1 : l'AR est servi sur cette route restaurée (contenu déjà bilingue).
+  if (!isLocale(value) || (value !== 'en' && value !== 'ar')) notFound()
 
   // Seed the static HTML with the same strict, validated public feed used by the client.
   // This makes match names and picks available before JavaScript executes (search/AI crawlers).
   const initialNow = Date.now()
-  const initialDashboard = buildBttsTodayDashboardData(buildTimePredictions, new Date(initialNow))
+  const initialDashboard = buildBttsTodayDashboardData(readPublicPredictionsPayload(), new Date(initialNow))
   const predictionList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -58,7 +65,7 @@ export default async function LocalizedBttsTodayPage({ params }: { params: Promi
         <h1 className="sr-only">BTTS Predictions Today</h1>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(predictionList).replace(/</g, '\\u003c') }} />
         <BttsTodayDashboard initialLocale={value as Locale} initialDashboard={initialDashboard} initialNow={initialNow} />
-        <PromoCodeSection lang="en" />
+        <PromoCodeSection lang={value as Locale} />
       </main>
       <Footer />
     </div>

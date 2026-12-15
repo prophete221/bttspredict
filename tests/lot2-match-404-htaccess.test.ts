@@ -64,11 +64,10 @@ describe('LOT 2 — correctif 403 des pages match (.htaccess)', () => {
   })
 
   it('laisse intactes les règles AR et les cinq promos arabes', () => {
-    expect(HTACCESS).toContain(
-      'RewriteCond %{REQUEST_URI} !^/ar/(code-promo-1xbet|code-promo-linebet|code-promo-melbet|bonus-888starz|bonus-888starz-btts221)(\\.html)?/?$',
-    )
+    expect(HTACCESS).toMatch(/RewriteCond %\{REQUEST_URI\} !\^\/ar\/\(code-promo-1xbet\|code-promo-linebet\|code-promo-melbet\|bonus-888starz\|bonus-888starz-btts221\|vip\|methodologie[^\n]*\)\(\\\.html\)\?\/\?\$/)
     expect(HTACCESS).toContain('RewriteRule ^ar/.+ - [L,R=404]')
-    expect(HTACCESS).toContain('RewriteRule ^ar/?$ /404.html [L,R=404]')
+    // LOT 1 : la racine /ar est restaurée — plus de règle 404 racine.
+    expect(HTACCESS).not.toContain('RewriteRule ^ar/?$ /404.html [L,R=404]')
   })
 
   it('préserve les redirections legacy 301 et le routage HTML statique', () => {

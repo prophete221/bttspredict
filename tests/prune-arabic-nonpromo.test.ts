@@ -4,6 +4,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { afterEach, describe, expect, it } from 'vitest'
 import { ARABIC_PROMO_PATHS as SOURCE_PROMO_PATHS } from '../src/lib/arabic-promo-routes'
+import { RESTORED_AR_PATHS } from '../src/lib/arabic-restored-routes'
 import { ARABIC_PROMO_PATHS, pruneArabicNonPromo } from '../scripts/prune-arabic-nonpromo.mjs'
 
 const temporaryRoots: string[] = []
@@ -24,6 +25,8 @@ function createOutputFixture() {
   write('ar/index.html')
   write('ar/vip.html')
   write('ar/match/test-match.html')
+  write('ar/historique.html')
+  write('ar/competitions/bundesliga.html')
   for (const promoPath of ARABIC_PROMO_PATHS) write(`ar${promoPath}.html`)
   return { root, write }
 }
@@ -39,7 +42,9 @@ describe('suppression des routes arabes non promotionnelles', () => {
 
     const result = pruneArabicNonPromo(root)
 
-    expect(result.removedRoutes).toEqual(['/ar', '/ar/match/test-match', '/ar/vip'])
+    // LOT 1 : les promos ET les routes restaurées sont conservées ; hors liste
+    // blanche (fiches match, /ar/historique, …) tout est retiré.
+    expect(result.removedRoutes).toEqual(['/ar/historique', '/ar/match/test-match'])
     expect(result.keptPromoRoutes).toEqual([
       '/ar/bonus-888starz',
       '/ar/bonus-888starz-btts221',
@@ -47,32 +52,30 @@ describe('suppression des routes arabes non promotionnelles', () => {
       '/ar/code-promo-linebet',
       '/ar/code-promo-melbet',
     ])
-    expect(result.strippedAlternateFileCount).toBe(2)
-    expect(fs.existsSync(path.join(root, 'ar/index.html'))).toBe(false)
-    expect(fs.existsSync(path.join(root, 'ar/vip.html'))).toBe(false)
+    expect(result.strippedAlternateFileCount).toBe(0)
+    expect(fs.existsSync(path.join(root, 'ar/index.html'))).toBe(true)
+    expect(fs.existsSync(path.join(root, 'ar/vip.html'))).toBe(true)
+    expect(fs.existsSync(path.join(root, 'ar/competitions/bundesliga.html'))).toBe(true)
     expect(fs.existsSync(path.join(root, 'ar/match/test-match.html'))).toBe(false)
+    expect(fs.existsSync(path.join(root, 'ar/historique.html'))).toBe(false)
     for (const promoPath of ARABIC_PROMO_PATHS) {
       expect(fs.existsSync(path.join(root, `ar${promoPath}.html`))).toBe(true)
     }
-    expect(fs.readFileSync(path.join(root, 'index.html'), 'utf8')).not.toContain('hreflang="ar"')
-    expect(fs.readFileSync(path.join(root, 'en/vip.html'), 'utf8')).not.toContain('hreflang="ar"')
-    expect(fs.readFileSync(path.join(root, 'code-promo-1xbet.html'), 'utf8')).toContain('hreflang="ar"')
-    expect(fs.readFileSync(path.join(root, 'en/code-promo-1xbet.html'), 'utf8')).toContain('hreflang="ar"')
+    // Les pages des routes AR publiées conservent leurs alternates ar.
+    expect(fs.readFileSync(path.join(root, 'index.html'), 'utf8')).toContain('hreflang="ar"')
+    expect(fs.readFileSync(path.join(root, 'en/vip.html'), 'utf8')).toContain('hreflang="ar"')
   })
 
-  it('retourne une vraie 404 sur la racine arabe et son ancien fichier plat avant le routage statique', () => {
+  it('LOT 1 : publie la racine arabe restaurée avant le routage statique (plus de 404 racine)', () => {
     const rules = fs.readFileSync(path.resolve(process.cwd(), 'public/.htaccess'), 'utf8')
-    expect(rules).toMatch(/^RewriteRule \^ar\/\?\$ \/404\.html \[L,R=404\]$/m)
-    expect(rules).toContain(String.raw`RewriteRule ^ar\.html/?$ /404.html [L,R=404]`)
+    expect(rules).not.toMatch(/^RewriteRule \^ar\/\?\$ \/404\.html \[L,R=404\]$/m)
+    expect(rules).not.toContain(String.raw`RewriteRule ^ar\.html/?$ /404.html [L,R=404]`)
     expect(rules).toContain('Options -Indexes')
     expect(rules).toContain('RewriteRule ^code-promo-1xbet/$ /code-promo-1xbet [R=301,L]')
-    const rootOnly = /^ar\/?$/
-    expect(['ar', 'ar/'].every(route => rootOnly.test(route))).toBe(true)
-    expect([...ARABIC_PROMO_PATHS].every(route => !rootOnly.test(`ar${route}`))).toBe(true)
+    // La règle AR reste AVANT le routage HTML statique.
     const staticRewrite = rules.indexOf('RewriteRule ^(.+)/?$ /$1.html [L]')
     expect(staticRewrite).toBeGreaterThan(-1)
-    expect(rules.indexOf('RewriteRule ^ar/?$ /404.html [L,R=404]')).toBeLessThan(staticRewrite)
-    expect(rules.indexOf(String.raw`RewriteRule ^ar\.html/?$ /404.html [L,R=404]`)).toBeLessThan(staticRewrite)
+    expect(rules.indexOf('RewriteRule ^ar/.+ - [L,R=404]')).toBeLessThan(staticRewrite)
   })
 
   it('bloque les anciennes routes arabes même si leurs fichiers sont encore présents', () => {
@@ -84,7 +87,13 @@ describe('suppression des routes arabes non promotionnelles', () => {
       expect(allowlist.test(`/ar${route}`)).toBe(true)
       expect(allowlist.test(`/ar${route}.html`)).toBe(true)
     }
-    for (const route of ['/ar/vip', '/ar/vip.html', '/ar/index.html', '/ar/match/foo', '/ar/bonus-888starz/autre']) {
+    for (const route of [...RESTORED_AR_PATHS]) {
+      if (route === '/') continue
+      expect(allowlist.test(`/ar${route}`)).toBe(true)
+      expect(allowlist.test(`/ar${route}.html`)).toBe(true)
+    }
+    // Racine AR publiée (testée dans le test de la racine ci-dessus).
+    for (const route of ['/ar/match/foo', '/ar/historique', '/ar/bonus-888starz/autre', '/ar/index.html']) {
       expect(allowlist.test(route)).toBe(false)
     }
     expect(rules.indexOf('RewriteRule ^ar/.+ - [L,R=404]')).toBeLessThan(rules.indexOf('RewriteRule \\.html$ - [L]'))

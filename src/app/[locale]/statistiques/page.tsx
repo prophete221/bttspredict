@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { frEnAlternates } from '@/lib/seo'
 import StatistiquesPage from '@/app/statistiques/page'
+import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-metadata'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 
 export const dynamicParams = false
@@ -13,12 +14,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
+  // LOT 1 (M1.1) : /ar/statistiques restaurée.
+  if (locale === 'ar') {
+    const meta = RESTORED_AR_META['/statistiques']
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/statistiques'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+  }
   if (locale === 'en') return { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', alternates: frEnAlternates('/statistiques', 'en') }
   return {}
 }
 
 export default async function LocalizedStatistiquesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  if (locale !== 'en') notFound()
+  // LOT 1 : l'AR est servi (StatistiquesClient rend déjà l'AR).
+  if (locale !== 'en' && locale !== 'ar') notFound()
   return <StatistiquesPage />
 }

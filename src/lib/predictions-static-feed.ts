@@ -83,5 +83,10 @@ export function getInitialMatchCenterSeed(now = new Date()): CompactPublicSeed {
   }
 }
 
+/** Payload public complet (usage build-time serveur uniquement — ex. buildBttsTodayDashboardData). */
+export function readPublicPredictionsPayload(): FullPublicPayload {
+  return readFullPublicPayload()
+}
+
 /** Clés conservées (exposées pour les tests de garde). */
 export { PUBLIC_FEED_ROW_KEYS, PUBLIC_FEED_FIXTURE_KEYS }

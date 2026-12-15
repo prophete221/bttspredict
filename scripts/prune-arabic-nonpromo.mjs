@@ -10,6 +10,34 @@ export const ARABIC_PROMO_PATHS = new Set([
   '/bonus-888starz-btts221',
 ])
 
+// LOT 1 (M1.3) — routes AR restaurées (URL historiques exactes, cf.
+// src/lib/arabic-restored-routes.ts). Liste dupliquée volontairement ici :
+// le test croisé tests/lot1-arabic-restoration.test.ts impose l'égalité
+// stricte entre cette liste et la policy, pour empêcher toute divergence.
+export const RESTORED_AR_PATHS = [
+  '/',
+  '/vip',
+  '/methodologie',
+  '/statistiques',
+  '/jouer-responsable',
+  '/aviator',
+  '/ai-correct-score-predictions',
+  '/btts/predictions/today',
+  '/btts-and-over-2-5-predictions-today',
+  '/over-2-5/predictions/today',
+  '/competitions',
+  '/competitions/laliga',
+  '/competitions/bundesliga',
+  '/competitions/premier-league',
+  '/competitions/austrian-bundesliga',
+  '/competitions/eredivisie',
+  '/competitions/scottish-premiership',
+  '/competitions/2-bundesliga',
+  '/competitions/serie-a',
+]
+
+const ALLOWED_AR_ROUTES = new Set([...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS])
+
 function lstatIfPresent(target) {
   try {
     return fs.lstatSync(target)
@@ -61,6 +89,40 @@ function isPromoHtml(file, root) {
   return ARABIC_PROMO_PATHS.has(withoutLocale(routeForHtml(file, root)))
 }
 
+/** LOT 1 : page AR publiée = promo OU route restaurée (même après strip du préfixe). */
+function isAllowedArHtml(file, root) {
+  return ALLOWED_AR_ROUTES.has(withoutLocale(routeForHtml(file, root)))
+}
+
+/**
+ * LOT 1 — filtrage générique d'un sous-arbre AR : tout HTML dont la route
+ * (hors préfixe de locale) n'est pas dans la liste blanche est retiré ;
+ * les fichiers non HTML (payloads statiques de Next) sont conservés ;
+ * les répertoires vidés sont retirés.
+ */
+function filterAllowedArTree(directory, root, removedRoutes) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const entryPath = path.join(directory, entry.name)
+    assertInside(root, entryPath)
+    if (entry.isSymbolicLink()) {
+      removeTreeSafely(entryPath, root)
+      continue
+    }
+    if (entry.isDirectory()) {
+      filterAllowedArTree(entryPath, root, removedRoutes)
+      if (fs.readdirSync(entryPath).length === 0) fs.rmdirSync(entryPath)
+      continue
+    }
+    if (entry.isFile() && entry.name.endsWith('.html')) {
+      if (!isAllowedArHtml(entryPath, root)) {
+        removedRoutes.push(routeForHtml(entryPath, root))
+        removeTreeSafely(entryPath, root)
+      }
+    }
+    // Fichiers non HTML : conservés (payloads de route).
+  }
+}
+
 function promoRouteForArtifact(name) {
   const withoutExtension = name.replace(/\.(?:html|txt)$/i, '')
   return ARABIC_PROMO_PATHS.has(`/${withoutExtension}`) ? `/${withoutExtension}` : null
@@ -84,7 +146,8 @@ function removeTreeSafely(target, root) {
 function stripArabicAlternates(root) {
   let strippedFileCount = 0
   for (const file of htmlFilesUnder(root, root)) {
-    if (isPromoHtml(file, root)) continue
+    // LOT 1 : les pages AR publiées (promos + restaurées) gardent leurs alternates ar.
+    if (isAllowedArHtml(file, root)) continue
     const html = fs.readFileSync(file, 'utf8')
     const cleaned = html.replace(
       /<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["']ar["'])[^>]*>\s*/giu,
@@ -149,8 +212,21 @@ export function pruneArabicNonPromo(root) {
       }
       if (promoRoute && entry.isFile()) continue
 
-      for (const file of htmlFilesUnder(entryPath, outputRoot)) removedRoutes.push(routeForHtml(file, outputRoot))
-      removeTreeSafely(entryPath, outputRoot)
+      // LOT 1 : filtrage par liste blanche (promos + routes restaurées, y
+      // compris imbriquées) au lieu d'une suppression totale hors promos.
+      if (entry.isSymbolicLink()) {
+        removeTreeSafely(entryPath, outputRoot)
+        continue
+      }
+      if (entry.isDirectory()) {
+        filterAllowedArTree(entryPath, outputRoot, removedRoutes)
+        continue
+      }
+      if (entry.isFile() && entry.name.endsWith('.html') && !isAllowedArHtml(entryPath, outputRoot)) {
+        removedRoutes.push(routeForHtml(entryPath, outputRoot))
+        removeTreeSafely(entryPath, outputRoot)
+      }
+      // Fichiers HTML autorisés et fichiers non HTML : conservés.
     }
     if (fs.readdirSync(arabicRoot).length === 0) fs.rmdirSync(arabicRoot)
   } else if (arabicStat) {
