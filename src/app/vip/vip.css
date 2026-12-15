@@ -2789,3 +2789,9 @@
 
 /* Focus visible glacier (accessibilité) — déjà --at-accent, verrouillé ici. */
 .vipx :focus-visible { outline-color: var(--at-accent) !important; }
+
+/* When consent is visible, keep the VIP plan CTA reachable above the fixed
+   banner: extra scroll clearance is conditional and disappears with consent. */
+body:has(.cookie-consent-panel) .vipx-clean__main {
+  padding-bottom: max(260px, calc(220px + env(safe-area-inset-bottom, 0px))) !important;
+}
