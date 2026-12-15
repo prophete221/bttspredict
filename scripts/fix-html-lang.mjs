@@ -13,7 +13,7 @@
  * réécrit UNIQUEMENT l'attribut lang (et dir="rtl" pour l'arabe) de la balise
  * <html> des fichiers sous out/en/ et out/ar/ :
  *   - out/en/**  → <html lang="en" ...>      (direction inchangée = ltr)
- *   - out/ar/**  → <html lang="ar" dir="rtl" ...>
+ *   - out/ar.html + out/ar/** → <html lang="ar" dir="rtl" ...>
  *
  * Garanties :
  *   - aucun texte, URL, balise meta, canonical, hreflang ou JSON-LD modifié ;
@@ -163,7 +163,7 @@ export function fixHtmlLang(outDir) {
   return result
 }
 
-/** Vérification stricte : aucun .html sous en/ ou ar/ ne doit garder un autre lang. */
+/** Vérification stricte : en.html, ar.html et tous les fichiers sous en/ ou ar/ doivent porter leur langue correcte. */
 export function verifyHtmlLang(outDir) {
   const bad = []
   if (!fs.existsSync(outDir)) return ['out/ introuvable']
