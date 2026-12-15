@@ -163,6 +163,28 @@ describe('Match Center Gemini-only publication', () => {
     expect(container.textContent).toContain('Test Away')
   })
 
+  it('respects a valid empty public feed instead of keeping stale SSR picks', async () => {
+    const kickoff = futureDakarKickoff(45)
+    const staleSeed = testPick('Stale Seed Home', 'Premier League', kickoff.time, kickoff.date)
+    const fetchMock = vi.fn((url: string) => {
+      if (url === '/predictions.json') {
+        return Promise.resolve({ ok: true, json: async () => ({ free: [], predictions: [] }) })
+      }
+      return new Promise(() => {})
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { container } = render(
+      <MatchCenter
+        initialLocale="fr"
+        initialFeed={{ nowTs: Date.now(), free: [staleSeed] }}
+      />,
+    )
+
+    await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(0))
+    expect(container.textContent).not.toContain('Stale Seed Home')
+  })
+
   it('renders the refreshed prediction feed while win history is still pending', async () => {
     const kickoff = futureDakarKickoff(60)
     const livePick = testPick('Feed First Home', 'Premier League', kickoff.time, kickoff.date)
