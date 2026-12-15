@@ -5,13 +5,15 @@ import { normalizeHreflangCase, rewriteHtmlTag } from '../scripts/fix-html-lang.
 /**
  * LOT 4 — hreflang : uniquement les lacunes réellement confirmées (Phase 2 §5).
  *
- * Lacune n°1 (page protégée /en/btts-and-over-2-5-predictions-today, 1 061 clics
- * / 28 j) : englishOnlyAlternates() au lieu de frEnAlternates() — la paire `fr`
- * vers la jumelle FR était absente. Correctif M4.1 : helper existant, canonical
- * EN inchangé, diff attendu = exactement l'entrée `fr` ajoutée.
+ * M4.1 ANNULÉ (décision propriétaire, vérification indépendante du 15/12/2026) :
+ * la paire hreflang `fr` ajoutée sur la page protégée /en/btts-and-over-2-5-
+ * predictions-today est retirée — l'état SEO antérieur à la mission
+ * (englishOnlyAlternates) est rétabli à l'identique et verrouillé ci-dessous.
+ * Aucune autre correction hreflang ne touche une page protégée.
  *
- * Lacunes M4.2 : 4 pages non-match sans hreflang — on n'annonce JAMAIS une
- * langue sans page servie en 200 (M4.0 vérifié dans out/) :
+ * Lacunes M4.2 (conservées) : pages non-match SANS clics Google et non protégées
+ * — on n'annonce JAMAIS une langue sans page servie en 200 (M4.0 vérifié dans
+ * out/) :
  *   - /btts/predictions/tomorrow, /btts/statistics, /over-2-5/statistics :
  *     pas de jumelle EN → auto-référentiel fr + x-default ;
  *   - /jouer-responsable : jumelle EN publiée → paire fr/en (frEnAlternates).
@@ -20,29 +22,34 @@ import { normalizeHreflangCase, rewriteHtmlTag } from '../scripts/fix-html-lang.
  * d'une page qui canonicalise ailleurs. 4 pages système noindex : aucune action.
  * ~90 fiches match éphémères hors sitemap : aucune action (option produit).
  */
-describe('LOT 4 — M4.1 page protégée n°1', () => {
-  it('utilise frEnAlternates (fr + en + x-default) au lieu de englishOnlyAlternates', () => {
+describe('LOT 4 — M4.1 annulé : page protégée n°1 restaurée à son état antérieur à la mission', () => {
+  it('utilise à nouveau englishOnlyAlternates (état SEO antérieur exact)', () => {
     const source = readFileSync('src/app/[locale]/btts-and-over-2-5-predictions-today/page.tsx', 'utf8')
-    expect(source).toContain("frEnAlternates('/btts-and-over-2-5-predictions-today', 'en')")
-    expect(source).not.toContain('englishOnlyAlternates')
+    expect(source).toContain("englishOnlyAlternates('/btts-and-over-2-5-predictions-today')")
+    expect(source).not.toContain("frEnAlternates('/btts-and-over-2-5-predictions-today', 'en')")
   })
 
-  it('frEnAlternates conserve le canonical EN et expose la paire complète', () => {
-    const en = frEn('/btts-and-over-2-5-predictions-today', 'en')
+  it('canonical EN, title et description restent inchangés (état antérieur à la mission)', () => {
+    const en = englishOnly('/btts-and-over-2-5-predictions-today')
     expect(en.canonical).toBe('https://bttspredict.com/en/btts-and-over-2-5-predictions-today')
     expect(en.languages).toEqual({
-      fr: 'https://bttspredict.com/btts-and-over-2-5-predictions-today',
       en: 'https://bttspredict.com/en/btts-and-over-2-5-predictions-today',
-      'x-default': 'https://bttspredict.com/btts-and-over-2-5-predictions-today',
+      'x-default': 'https://bttspredict.com/en/btts-and-over-2-5-predictions-today',
     })
   })
 
-  function frEn(path: string, locale: 'fr' | 'en') {
-    // Recopie du helper src/lib/seo.ts (mêmes valeurs — test de contrat).
+  it('la branche metadata EN est la seule touchée — la restauration AR (LOT 1) reste intacte', () => {
+    const source = readFileSync('src/app/[locale]/btts-and-over-2-5-predictions-today/page.tsx', 'utf8')
+    expect(source).toContain("if (locale === 'ar')")
+    expect(source).toContain("RESTORED_AR_META['/btts-and-over-2-5-predictions-today']")
+    expect(source).toContain("if (locale !== 'en' && locale !== 'ar') notFound()")
+  })
+
+  function englishOnly(path: string) {
+    // Recopie du helper src/lib/seo.ts englishOnlyAlternates (contrat du gel).
     const suffix = path.startsWith('/') ? path : `/${path}`
-    const fr = `https://bttspredict.com${suffix}`
     const enUrl = `https://bttspredict.com/en${suffix}`
-    return { canonical: locale === 'fr' ? fr : enUrl, languages: { fr, en: enUrl, 'x-default': fr } }
+    return { canonical: enUrl, languages: { en: enUrl, 'x-default': enUrl } }
   }
 })
 

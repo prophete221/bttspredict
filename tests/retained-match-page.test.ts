@@ -22,11 +22,8 @@ const PROTECTED_SEO_ROUTES = [
       ['src/app/[locale]/btts-and-over-2-5-predictions-today/page.tsx', [
         "title: 'BTTS and Over 2.5 Predictions Today'",
         "description: 'Combined BTTS and Over 2.5 predictions for international matches.'",
-        // LOT 4 (M4.1, 2026-12-15) : englishOnlyAlternates → frEnAlternates —
-        // ajoute uniquement la paire hreflang `fr` ; canonical EN, title, description
-        // et contenus restent inchangés (accord propriétaire, exécution globale).
-        "alternates: frEnAlternates('/btts-and-over-2-5-predictions-today', 'en')",
-        "if (locale === 'en') return { title: 'BTTS and Over 2.5 Predictions Today', description: 'Combined BTTS and Over 2.5 predictions for international matches.', alternates: frEnAlternates('/btts-and-over-2-5-predictions-today', 'en') }",
+        "alternates: englishOnlyAlternates('/btts-and-over-2-5-predictions-today')",
+        "if (locale === 'en') return { title: 'BTTS and Over 2.5 Predictions Today', description: 'Combined BTTS and Over 2.5 predictions for international matches.', alternates: englishOnlyAlternates('/btts-and-over-2-5-predictions-today') }",
         // LOT 1 : la route AR restaurée est servie par ce wrapper.
         "if (locale !== 'en' && locale !== 'ar') notFound()",
       ]],
