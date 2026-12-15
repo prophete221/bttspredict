@@ -89,7 +89,7 @@ function formatCardDate(dateStr: string, lang: Locale): string {
   } catch { return dateStr }
 }
 
-export default function MatchCenter({ initialLocale, initialFeed, initialNowTs }: { initialLocale?: Locale; initialFeed?: { date?: string | null; lastUpdated?: string | null; free?: Array<Record<string, unknown>> }; initialNowTs?: number } = {}) {
+export default function MatchCenter({ initialLocale, initialFeed }: { initialLocale?: Locale; initialFeed?: { date?: string | null; lastUpdated?: string | null; nowTs?: number; free?: Array<Record<string, unknown>> } } = {}) {
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const t = translationsFor(lang)
@@ -110,7 +110,8 @@ export default function MatchCenter({ initialLocale, initialFeed, initialNowTs }
   const [selectedDayOffset, setSelectedDayOffset] = useState(0)
   // L'horodatage de build est transmis avec la graine SSR : serveur et première
   // hydratation appliquent exactement la même fenêtre Dakar, sans état « 1970 ».
-  const [nowTs, setNowTs] = useState<number>(initialNowTs ?? 0)
+  const initialNowTs = initialFeed?.nowTs ?? 0
+  const [nowTs, setNowTs] = useState<number>(initialNowTs)
   const dakarToday = getDakarDateString(initialNowTs ? new Date(nowTs) : new Date())
   const gridRef = useRef<HTMLDivElement | null>(null)
 
