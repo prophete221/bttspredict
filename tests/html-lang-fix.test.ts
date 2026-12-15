@@ -3,7 +3,7 @@
  *
  * Garanties vérifiées :
  *  1. out/en/**  passe de lang="fr" à lang="en", rien d'autre ne change ;
- *  2. out/ar/**  passe à lang="ar" dir="rtl" (RTL conservé) ;
+ *  2. out/ar.html et out/ar/** passent à lang="ar" dir="rtl" (RTL conservé) ;
  *  3. idempotence (second passage = zéro modification) ;
  *  4. les fichiers hors en//ar/ ne sont jamais touchés ;
  *  5. textes, metas et canonical restent octet-pour-octer identiques.
@@ -52,7 +52,7 @@ describe('fix-html-lang', () => {
     const out = makeTmpOut()
     const result = fixHtmlLang(out)
     expect(result.en.fixed).toBe(3)
-    expect(result.ar.fixed).toBe(1)
+    expect(result.ar.fixed).toBe(2)
     expect(result.errors).toEqual([])
 
     // racine (fr) inchangée
@@ -61,8 +61,10 @@ describe('fix-html-lang', () => {
     const englishRoot = fs.readFileSync(path.join(out, 'en.html'), 'utf8')
     expect(englishRoot).toContain('<html lang="en"')
     expect(englishRoot.replace('<html lang="en"', '<html lang="fr"')).toBe(FR_PAGE)
-    // /ar plat n’appartient pas à cette correction ciblée
-    expect(fs.readFileSync(path.join(out, 'ar.html'), 'utf8')).toBe(AR_PAGE)
+    // /ar plat : la route historique racine reçoit elle aussi lang + RTL.
+    const arabicRoot = fs.readFileSync(path.join(out, 'ar.html'), 'utf8')
+    expect(arabicRoot).toContain('<html lang="ar" dir="rtl"')
+    expect(arabicRoot.replace('<html lang="ar" dir="rtl"', '<html lang="fr"')).toBe(AR_PAGE)
     // en corrigé
     const enTag = fs.readFileSync(path.join(out, 'en', 'index.html'), 'utf8').match(/<html[^>]*>/)?.[0] ?? ''
     expect(enTag).toContain('lang="en"')
@@ -85,7 +87,7 @@ describe('fix-html-lang', () => {
     expect(second.en.fixed).toBe(0)
     expect(second.ar.fixed).toBe(0)
     expect(second.en.alreadyOk).toBe(3)
-    expect(second.ar.alreadyOk).toBe(1)
+    expect(second.ar.alreadyOk).toBe(2)
     expect(verifyHtmlLang(out)).toEqual([])
     fs.rmSync(out, { recursive: true, force: true })
   })
