@@ -98,7 +98,7 @@
 .cc3-mkt .cc3-side:last-child{display:none}
 .cc3-market-heading{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.15}
 .cc3-mname{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;font-weight:700;color:var(--cc3-txt2);white-space:normal;overflow-wrap:anywhere;line-height:1.2}
-.cc3-mname svg{flex:none;color:#EF4444}
+.cc3-mname svg{flex:none;color:var(--cc3-accent)}
 .cc3-side{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0;font-size:11.5px;font-weight:600;color:var(--cc3-txt3);white-space:nowrap;text-align:end}
 .cc3-side--on{color:var(--cc3-txt);font-weight:700}
 .cc3-side--on svg{flex:none}

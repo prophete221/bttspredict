@@ -400,7 +400,7 @@ function MatchCard({ m, lang, results, nowTs }: {
         BTTS: 'BTTS — Both teams to score',
         'O2.5': 'Over 2.5 goals',
       } : undefined}
-      includeExtraMarketIcons
+      includeExtraMarketIcons={lang === 'ar'}
       oddsHeadingOverride={lang === 'en' ? 'Odds' : lang === 'fr' ? 'Cotes' : undefined}
       primaryMarket={aiPicks[0]?.market}
       resultBadgeOverride={resultBadge}
