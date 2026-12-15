@@ -2,15 +2,29 @@
 
 | Item | Valeur |
 |---|---|
-| Date | 15 décembre 2026 |
-| Branche de travail | `glm/seo-safe-technical-repair-2026-12-14` — SHA d'intégration : `bd07225` |
+| Date | 15 décembre 2026 (passe corrective incluse) |
+| Branche de travail | `glm/seo-safe-technical-repair-2026-12-14` — SHA d'intégration : `bd07225` + **passe corrective `fbb10fe8` → `84fc6cd5`** (SHAs complets en §0) |
 | Base de départ | `7188bb3` (conforme au dernier commit connu du propriétaire) |
-| Statut | **Les 5 lots exécutés, testés, documentés et intégrés sur les branches de travail** |
+| Statut | **Les 5 lots exécutés, testés, documentés et intégrés + passe corrective des 5 points de la vérification indépendante de `bd07225`** |
 | Fusion dans `main` | **AUCUNE** |
 | Déploiement production | **AUCUN** — FTP de production non touché |
-| Tests | **1 182/1 182 verts** (156 fichiers Vitest) + 49 tests Python + lint 0 erreur + `tsc --noEmit` 0 erreur |
-| Build production | `npm run build` exit 0 + 10 vérifications post-build vertes (dont les 8 d'origine) |
-| Parcours utilisateurs | 30/30 contrôlés PASS sur le build final (voir §6) |
+| Tests | **1 188/1 188 verts** (156 fichiers Vitest) + 49 tests Python + lint 0 erreur + `tsc --noEmit` 0 erreur |
+| Build production | `npm run build` exit 0 + 10 vérifications post-build vertes (184 pages, titles 184/184, 0 doublon) |
+| Parcours utilisateurs | 30/30 contrôlés PASS (voir §6) |
+
+---
+
+## 0. PASSE CORRECTIVE — 5 points de la vérification indépendante de `bd07225`
+
+| # | Point vérifié | Résultat | Commits |
+|---|---|---|---|
+| 1 | **LOT 4 — page SEO protégée** | M4.1 **ANNULÉ** : `englishOnlyAlternates` rétabli à l'identique sur `/en/btts-and-over-2-5-predictions-today` (canonical EN, title, description = baseline `7188bb3` octet-pour-octet ; le diff restant sur ce fichier ne concerne que la branche AR de LOT 1 et la graine SSR de LOT 3). Gel `retained-match-page` rétabli aux assertions d'origine. Corrections hreflang conservées UNIQUEMENT sur pages non protégées (M4.2 : `/btts/predictions/tomorrow`, `/btts/statistics`, `/over-2-5/statistics`, `/jouer-responsable` ; M4.3 : normalisation postbuild). **Bug M4.3 découvert et corrigé au passage** : la normalisation `hrefLang`→`hreflang` était écrasée par la réécriture `lang` sur les fichiers nécessitant les deux correctifs — composition corrigée + test d'intégration. Contrôle sur le build final : canonical `https://bttspredict.com/en/btts-and-over-2-5-predictions-today`, alternates = `en` + `x-default` uniquement, **0 hreflang `fr`**, 0 camelCase restant. | `fbb10fe8`, `84fc6cd5` |
+| 2 | **LOT 1 — comptage des pages arabes** | **Le « 20 pages » était une erreur arithmétique des documents** (l'énumération du rapport contenait déjà exactement 19 URL). Chiffres exacts vérifiés sur le build réel : **19 routes restaurées** (`RESTORED_AR_PATHS`, correspondance 1:1 avec les 19 URL non-match en 404 du CSV GSC `AR_40_URLS_STATUT_GSC_MAPPING.csv`) + **5 pages promo AR préexistantes** = **24 pages AR publiées au total** (24/24 présentes dans `out/`, statut 200 attendu ; prune : 0 retrait). Les 20 fiches match `/ar/match/*` du CSV ne sont PAS restaurées (données expirées) → 404 site via la règle AR. Aucune URL supplémentaire créée. Liste exacte en §LOT 1 ci-dessous. | docs (ce commit) |
+| 3 | **LOT 2 — sémantique Apache `.htaccess`** | Règle match **inchangée** et vérifiée rigoureusement : (a) les matchs vivants du format actuel (fichiers plats `out/match/<slug>.html`) sont servis 200 par la règle d'extension `.html` située AVANT la règle match — celle-ci n'est jamais atteinte pour eux ; (b) format ancien (`<slug>/index.html`) → condition fausse → 200 DirectoryIndex ; (c) répertoire résiduel sans index.html ni .html → 404 + ErrorDocument (vraie page 404 du site) ; (d) slug inexistant → 404 site ; (e) slash final → `stat()` Linux (LWS) absorbe le double slash — sémantique inchangée (vérifié sur Linux). Périmètre CSV : 242 URL = 88 `/match/` + 134 `/en/match/` + 20 `/ar/match/` (ces 20 → règle AR → 404 site) ; 208 URL mesurées 403 en GSC → toutes couvertes. Le commentaire `.htaccess` décrivant le format ancien a été corrigé (la règle elle-même n'a pas bougé). FTP production non touché. | `a26c4f25` |
+| 4 | **LOT 3 — déploiement des flux** | Transfert vérifié : le walk du manifeste `ftp-diff.mjs` inclut TOUS les fichiers de `out/` (aucun filtre d'extension) → les `.json`, `.br`, `.gz` partent bien en FTP (présents : 16 variantes dans `out/` + 3 flux compacts). Fraîcheur : `prebuild` régénère les compacts depuis `predictions.json`, `postbuild` régénère compacts + variantes sur `out/`, `quick-update-predictions.mjs` resynchronise les compacts après chaque écriture → **les flux compacts ne peuvent pas être obsolètes dans le pipeline standard**. **Deux failles de cohérence des modes ciblés découvertes et corrigées** : en `[code-only]`/`[site-wide-cards]` les dérivés de données (compacts + `.br`/`.gz`) n'étaient pas exclus (risque de variante nouvelle sur brut distant ancien) → exclus désormais ; en `[history-json]` les variantes `.br`/`.gz` des deux JSON ciblés pouvaient rester anciennes → elles voyagent désormais avec leurs bruts (bruts toujours requis, seules leurs variantes autorisées en plus). Regex de défense du workflow durcie. 4 nouveaux tests de garde. Moteur, schéma et données source : inchangés depuis `7188bb3` (vérifié `git diff`). | `e302722c` |
+| 5 | **LOT 5 — contrôle visuel** | **24 captures réellement générées** (`reports/glm-audit/screenshots/refonte-{avant,apres}-*.jpg`, 6 vues × 2 viewports) vérifiées : aucune image vide (ratio de pixels blancs 0,1–1,1 % — thème sombre), différences avant/après réelles (3–29 % de pixels différents par paire). Les **12 captures « après » ont été régénérées sur l'arbre corrigé** (script reproductible `capture-refonte-shots.mjs`) : accueil FR/EN/AR (RTL), VIP FR/AR (RTL), pronostics BTTS ; desktop 1440×900 + mobile 390×844 → **0 débordement horizontal, 0 erreur console sur les 12 vues** ; inspection visuelle confirmée (accueil FR desktop, accueil AR RTL mobile). | captures régénérées (ce commit) |
+
+**Validation après corrections** : Vitest **1 188/1 188** (156 fichiers — 1 099 baseline + 83 lots + 6 correctifs nets), Python 49/49, lint 0, `tsc --noEmit` 0, build exit 0 + 10 vérifications post-build vertes, gels SEO (`seo-preservation` 8/8 sans mise à jour de hash, `retained-match-page`, `vip-hreflang`, `no-invented-data`, `locale-route-policy`, `lot1-arabic-restoration`) tous verts.
 
 ---
 
@@ -23,7 +37,9 @@
 | `a1cbe85` | Restauration des **19 URL AR** non-match (URL historiques GSC exactes, tiers T1+T2 du plan) : policy (`src/lib/arabic-restored-routes.ts`, `locale-route-policy.ts`), prune (`prune-arabic-nonpromo.mjs`), `.htaccess` (liste blanche + racine `/ar` publiée), 10 wrappers `[locale]` servis en AR avec metadata AR dédiées (`arabic-restored-metadata.ts`), 8 slugs de compétition historiques uniquement. **Sitemap gelé intouché** (hash préservé). Fiches match `/ar/match/*` non restaurées (données expirées — cf. plan §1.b). |
 | `7c9f3e6` | Cohérence des liens : `localizedPath` retombe sur l'URL FR publiée pour toute route AR non publiée (0 lien `/ar/*` mort), URLs localisées uniformisées (combined, legal, statistiques, historique, score exact), garde `verify-arabic-promo-internal-links` étendue aux 24 pages AR publiées. |
 
-**Résultat de build** : 20 nouvelles pages AR générées en 200 (`/ar`, `/ar/vip`, `/ar/methodologie`, `/ar/statistiques`, `/ar/jouer-responsable`, `/ar/aviator`, `/ar/ai-correct-score-predictions`, `/ar/btts/predictions/today`, `/ar/btts-and-over-2-5-predictions-today`, `/ar/over-2-5/predictions/today`, `/ar/competitions` + 8 slugs) — 0 fiche match AR. `fix-html-lang` : 29 fichiers AR corrigés (`lang="ar" dir="rtl"`).
+**Résultat de build** : **19 pages AR restaurées** en 200 attendu (`/ar`, `/ar/vip`, `/ar/methodologie`, `/ar/statistiques`, `/ar/jouer-responsable`, `/ar/aviator`, `/ar/ai-correct-score-predictions`, `/ar/btts/predictions/today`, `/ar/btts-and-over-2-5-predictions-today`, `/ar/over-2-5/predictions/today`, `/ar/competitions`, `/ar/competitions/{laliga, bundesliga, premier-league, austrian-bundesliga, eredivisie, scottish-premiership, 2-bundesliga, serie-a}`) + 5 pages promo AR préexistantes (`code-promo-1xbet`, `code-promo-linebet`, `code-promo-melbet`, `bonus-888starz`, `bonus-888starz-btts221`) = **24 pages AR publiées** (24/24 vérifiées dans `out/`). 0 fiche match AR. `fix-html-lang` : lang/dir corrects sur en/ et ar/ (vérification stricte).
+
+**Comptage (corrigé après vérification indépendante)** : le « 20 pages » initialement écrit ici et dans le journal était une erreur arithmétique — la liste énumérée ne contenait que 19 URL. Les chiffres exacts sont **19 restaurées + 5 promos préexistantes = 24 publiées**, sans aucune URL créée au-delà de l'historique GSC (19 = les 19 URL non-match en 404 du CSV GSC, correspondance 1:1 vérifiée programmatiquement). Les 20 URL `/ar/match/*` du CSV restent en 404 site (données expirées, équivalents FR/EN morts).
 
 **Décisions documentées** : sitemap non mis à jour (gel respecté — restaurations découvrables via liens internes, sélecteur de langue et historique GSC ; ajout au sitemap = décision séparée du propriétaire) ; réciproque hreflang partielle (les jumeaux FR/EN figés n'annoncent pas `ar` — les pages AR annoncent fr+en+ar+x-default) ; navigation VIP masquée en AR inchangée (`isVipAvailable` intact) alors que la PAGE `/ar/vip` est restaurée.
 
@@ -53,11 +69,11 @@
 
 | Commit | Contenu |
 |---|---|
-| `8dc7d1a` | M4.1 : page protégée n°1 `/en/btts-and-over-2-5-predictions-today` — `englishOnlyAlternates` → `frEnAlternates` (**exactement 1 entrée hreflang `fr` ajoutée** ; canonical EN, title, description, H1, contenus inchangés ; gel `retained-match-page` mis à jour et documenté). |
+| `8dc7d1a` | ~~M4.1 : page protégée n°1 `/en/btts-and-over-2-5-predictions-today` — `englishOnlyAlternates` → `frEnAlternates`~~ → **ANNULÉ par le propriétaire après vérification indépendante** (`fbb10fe8`) : état SEO antérieur à la mission rétabli à l'identique. |
 | `08c7527` | M4.2 : 4 pages non-match — auto-référentiel `fr`+`x-default` pour `/btts/predictions/tomorrow`, `/btts/statistics`, `/over-2-5/statistics` (jumelles EN **non publiées**, vérifié dans le build M4.0 — aucune langue annoncée sans page servie) ; paire `fr/en` pour `/jouer-responsable` (jumelle publiée). |
-| `b36f6f5` | M4.3 : normalisation postbuild idempotente `hrefLang` → `hreflang` dans `fix-html-lang.mjs` (balises `rel="alternate"` uniquement). |
+| `b36f6f5` | M4.3 : normalisation postbuild idempotente `hrefLang` → `hreflang` dans `fix-html-lang.mjs` (balises `rel="alternate"` uniquement). **Correctif composition (`84fc6cd5`)** : la normalisation était écrasée par la réécriture `lang` sur les fichiers nécessitant les deux correctifs — les deux transformations sont désormais composées et un test d'intégration verrouille le cas. |
 
-Couverture hreflang : 77 → **84 pages** avec alternates on-page (19 restaurées + 5 touchées). `/pronostics`, les 4 pages système noindex et ~90 fiches match : aucune action (conformément au plan).
+Couverture hreflang : les 4 pages non-match M4.2 conservent leurs alternates on-page ; la page protégée n°1 est revenue à son état antérieur (alternates EN-only). `/pronostics`, les 4 pages système noindex et ~90 fiches match : aucune action (conformément au plan). **Contrôle sur le build final** : la page `/en/btts-and-over-2-5-predictions-today` expose canonical EN + `en` + `x-default`, 0 hreflang `fr`, 0 `hrefLang` camelCase restant (composition corrigée).
 
 ### LOT 5 — Refonte visuelle (branche `glm/lot5-visual-redesign-2026-12-15`)
 
@@ -74,20 +90,20 @@ Couverture hreflang : 77 → **84 pages** avec alternates on-page (19 restaurée
 
 | Contrôle | Résultat |
 |---|---|
-| Tests unitaires/intégration (Vitest) | **1 182/1 182** (156 fichiers) — baseline 1 099 + 83 nouveaux, 0 assertion affaiblie (les mises à jour de gel sont documentées dans les commits) |
+| Tests unitaires/intégration (Vitest) | **1 188/1 188** (156 fichiers) — baseline 1 099 + 83 lots + 6 correctifs nets, 0 assertion affaiblie (les mises à jour de gel sont documentées dans les commits) |
 | Tests Python | **49/49 OK** |
 | Lint | **0 erreur, 0 avertissement** |
 | TypeScript | `tsc --noEmit` **0 erreur** |
-| Build de production | exit 0 + 10 vérifications post-build : sanitize (0 nettoyage), prune AR (0 retrait non autorisé), fix-html-lang (78 EN + 29 AR), verify-seo (183 pages, titles 183/183, 0 doublon), verify-jsonld (428 blocs valides, 0 invalide), verify-image-alt (2 022 images, 0 sans alt), verify-btts-static-content (FR+EN OK — 88 rows strict, 22 ItemList — **contenu statique préservé par les graines SSR**), verify-arabic-internal-links (24 pages AR publiées, 0 lien invalide), verify-internal-match-links (0 lien cassé) |
+| Build de production | exit 0 + 10 vérifications post-build : sanitize (0 nettoyage), prune AR (0 retrait non autorisé), fix-html-lang (lang/dir vérifiés sur en/ et ar/, hreflang normalisé sur les balises alternate), verify-seo (184 pages, titles 184/184, 0 doublon), verify-jsonld (428 blocs valides, 0 invalide), verify-image-alt (2 022 images, 0 sans alt), verify-btts-static-content (FR+EN OK — 88 rows strict, 22 ItemList — **contenu statique préservé par les graines SSR**), verify-arabic-internal-links (24 pages AR publiées, 0 lien invalide), verify-internal-match-links (0 lien cassé) |
 | Gel SEO | `seo-preservation.test.ts` **8/8 verts sans mise à jour de hash** (robots, sitemap, submit-indexnow, metadata layout/home/match/methodologie) |
-| Routes et réponses HTTP | 43/43 pages HTML attendues générées ; 20 pages AR restaurées ; **0 fiche match AR** (inchangé) ; 8 flux JSON + variantes .gz/.br présents dans `out/` |
-| Métadonnées protégées | titles/canonicals des 5 pages protégées identiques (contrôle direct + tests de gel) |
+| Routes et réponses HTTP | 43/43 pages HTML attendues générées ; **19 pages AR restaurées + 5 promos = 24 publiées** ; **0 fiche match AR** (inchangé) ; 8 flux JSON + 16 variantes .gz/.br présents dans `out/` |
+| Métadonnées protégées | titles/canonicals des 5 pages protégées identiques (contrôle direct + tests de gel) ; **page `/en/btts-and-over-2-5-predictions-today` : état antérieur à la mission vérifié octet-pour-octet sur la source et dans le build (0 hreflang `fr`)** |
 | 30 parcours utilisateurs | **30/30 PASS** (script de contrôle sur le build final : destinations, éléments interactifs, codes partenaires exacts VISION221/vipbtts/Bttswin/btts221, ancre #historique-vip, checkout crypto — API workers intacte dans le bundle, PWA, 404 de marque) |
 | Historiques public et VIP | `/historique`, `/predictions-archive/`, `win-history.json`, VipWinHistory (API privée) intouchés |
 | Paiements/abonnements | `VipCryptoCheckout` (API `bttspredict-vip-production-api.luxxdii.workers.dev`), montants, CSP VIP : inchangés (aucun fichier checkout/API modifié) |
 | FR/EN/AR | 183 pages FR/EN + 24 pages AR publiées ; metadata AR dédiées ; chaînes i18n gelées intactes |
 | RTL | `lang="ar" dir="rtl"` sur les 29 pages AR (postbuild + vérification stricte) ; cotes/probabilités en zone LTR isolée ; icônes inversées |
-| Mobile/tablette/desktop | 24 captures Playwright (6 routes × 2 viewports × 2 états) : **0 débordement horizontal, 0 erreur console** |
+| Mobile/tablette/desktop | **36 captures Playwright** (24 avant/après d'origine + 12 « après » régénérées sur l'arbre corrigé) : **0 débordement horizontal, 0 erreur console** sur toutes les vues |
 | Console/réseau | 0 erreur console sur toutes les captures |
 | Délai d'affichage des pronostics | Mesure Playwright locale : accueil FR **588 ms**, dashboard BTTS **413 ms** (graine SSR visible au DOM chargé) — contre dépendance réseau au flux 1,1 Mo avant LOT 3. Mesures production à refaire après déploiement |
 | Performances | Transferts flux réduits ×8 à ×17 (brotli) ; +0 police/image ; CSS +341 lignes seulement |
@@ -111,11 +127,10 @@ Couverture hreflang : 77 → **84 pages** avec alternates on-page (19 restaurée
 ## 4. Problèmes non résolus / décisions restantes
 
 1. **Publication** : rien n'est fusionné dans `main` ni déployé. Le correctif LOT 2 (403) et le service précompressé LOT 3 ne prennent effet qu'à la publication (déploiement FTP du workflow existant, mode recommandé `[code-only] [site-wide-cards]`).
-2. **Sitemap** : les 20 pages AR restaurées ne sont pas dans le sitemap (gel respecté). Ajout = mise à jour de hash à autoriser explicitement.
+2. **Sitemap** : les 19 pages AR restaurées ne sont pas dans le sitemap (gel respecté). Ajout = mise à jour de hash à autoriser explicitement.
 3. **Inventaire FTP S1** : le script lecture seule est fourni ; la suppression des répertoires match résiduels reste une opération serveur séparée à autoriser (le correctif S2 la rend facultative pour le SEO).
-4. **Réciproque hreflang FR/EN → AR** partielle (jumeaux figés non modifiés) — documentée au §LOT 1.
-5. **Mesures production** (LCP, GSC, status HTTP des 242 URL match) à exécuter après déploiement.
-6. **Déploiement des variantes .gz/.br** : vérifier au premier déploiement que le transfert FTP inclut bien les fichiers précompressés (l'allowlist ne les exclut pas ; contrôle recommandé `curl -H 'Accept-Encoding: br' -I https://bttspredict.com/predictions.json`).
+4. **Réciproque hreflang FR/EN → AR** partielle (jumeaux figés non modifiés) — documentée au §LOT 1. La réciproque est INTACTE pour la page protégée n°1 (état antérieur restauré).
+5. **Mesures production** (à exécuter APRÈS déploiement uniquement — aucune vérification locale ne peut les remplacer) : status HTTP réels des 242 URL match (`curl -I` sur bttspredict.com), service effectif des variantes précompressées (`curl -H 'Accept-Encoding: br' -I https://bttspredict.com/predictions.json` → `Content-Encoding: br` + `Content-Type: application/json`), LCP/délai d'affichage réel des pronostics, effet GSC (désindexation des 404, reprise des 19 URL AR). En local : sémantique `.htaccess` vérifiée statiquement + filesystem Linux ; les 12 captures « après » proviennent du build local servi par `capture-refonte-shots.mjs` (mêmes fichiers que l'export), pas du serveur de production.
 
 ## 5. Procédure de retour arrière
 
