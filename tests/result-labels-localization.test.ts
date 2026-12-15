@@ -21,7 +21,8 @@ describe('localized labels in public results and statistics tables', () => {
 
   it('gives the competition table a contained, horizontally scrollable layout', () => {
     expect(stats).toContain('overflow-x-auto rounded-xl border')
-    expect(stats).toContain('min-w-[560px]')
+    expect(stats).toContain('table-fixed text-sm border-collapse')
+    expect(stats).not.toContain('min-w-[560px]')
     expect(stats).toContain('hover:bg-white/[0.025]')
   })
 })
