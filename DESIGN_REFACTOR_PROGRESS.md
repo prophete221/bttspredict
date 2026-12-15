@@ -21,7 +21,7 @@
 - Captures APRÈS (9/9 vues) : **0 chevauchement, 0 débordement horizontal, 0 texte tronqué, 0 erreur console** (mesures DOM automatisées + inspection visuelle FR/AR mobile, FR tablette, FR desktop).
 - Parcours VIP navigateur réel : **20/20 PASS** (modale essai, checkout Gold/Diamond+ avec actifs listés et 3 canaux, logos × 2 boutons, ancre `#historique-vip` en vue, CTA historique → modale, RTL, 0 erreur console).
 - **Local vs production :** tout ce qui précède est vérifié en local (build exporté servi statiquement). Restent à confirmer après publication : rendu sur devices physiques réels, service `.br`/`.gz` par le serveur, Core Web Vitals réels, effet GSC/conversion.
-- **Autorisation merge/deploy :** NON accordée — le propriétaire décide de la publication. Rollback : revert du commit unique ou retour à `glm/seo-safe-technical-repair-2026-12-14` @ `28258291`.
+- **Autorisation merge/deploy :** NON accordée — le propriétaire décide de la publication. Rollback : revert du commit unique (`690a032e`) ou retour à `glm/seo-safe-technical-repair-2026-12-14` @ `28258291`. **SHA final poussé : `690a032e`** sur `origin/glm/vip-redesign-2026-12-15`.
 
 ---
 

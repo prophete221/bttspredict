@@ -64,7 +64,7 @@ Le défaut **U1** (rapport `UX_DESIGN_AUDIT.md`, confirmé par le propriétaire)
 ## 6. Livraison
 
 - **Branche : `glm/vip-redesign-2026-12-15`** (dédiée, créée depuis la branche de travail validée `28258291`).
-- **SHA final : voir `git log` de la branche après push** (communiqué dans la réponse de session).
+- **SHA final : `690a032e`** — commit unique atomique de la refonte, poussé sur `origin/glm/vip-redesign-2026-12-15`.
 - Aucune fusion dans `main`, aucun déploiement, aucune opération FTP, aucune page de maintenance.
 
 ## 7. Vérifications locales vs vérifications nécessitant la production
