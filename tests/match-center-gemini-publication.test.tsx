@@ -8,6 +8,7 @@ import { generateMatchSlug } from '@/lib/match-slug'
 import { getDynamicMatchSlugs } from '@/lib/match-page-ssg'
 import { addValidatedMatchPicks, loadAllMatches } from '@/lib/matches'
 import { selectUpcomingGeminiItems } from '@/lib/match-center-window'
+import { getInitialMatchCenterSeed } from '@/lib/predictions-static-feed'
 
 vi.mock('@/components/bttsbet/LanguageSwitcher', () => ({
   useLanguage: () => ({ lang: 'fr' }),
@@ -136,6 +137,12 @@ describe('Match Center Gemini-only publication', () => {
     expect(container.textContent).not.toContain('xG')
     expect(container.textContent).not.toContain('λ')
     expect(container.querySelector('a[href*="barcelona-vs-arsenal"]')).toBeNull()
+  })
+
+  it('pairs the server seed with the exact build-time clock used to filter it', () => {
+    const buildTime = new Date()
+    const seed = getInitialMatchCenterSeed(buildTime)
+    expect(seed.nowTs).toBe(buildTime.getTime())
   })
 
   it('renders the compact server seed before either client request resolves', () => {
