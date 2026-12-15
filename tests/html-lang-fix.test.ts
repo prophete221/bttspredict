@@ -48,7 +48,7 @@ describe('fix-html-lang', () => {
     expect(fixedAr).toContain('<html lang="ar" dir="rtl"')
     expect(fixedAr.replace('<html lang="ar" dir="rtl"', '<html lang="fr"')).toBe(FR_PAGE)
   })
-  it('fixes every html file under en/ and ar/ and nothing outside', () => {
+  it('fixes en.html, ar.html and every localized html file without touching FR', () => {
     const out = makeTmpOut()
     const result = fixHtmlLang(out)
     expect(result.en.fixed).toBe(3)
@@ -120,6 +120,7 @@ describe('fix-html-lang', () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-lang-'))
     fs.mkdirSync(path.join(out, 'en'), { recursive: true })
     fs.writeFileSync(path.join(out, 'en.html'), pageWithCamel)
+    fs.writeFileSync(path.join(out, 'ar.html'), AR_PAGE)
     fs.writeFileSync(path.join(out, 'en', 'index.html'), pageWithCamel)
     fs.writeFileSync(path.join(out, 'index.html'), FR_PAGE)
 
