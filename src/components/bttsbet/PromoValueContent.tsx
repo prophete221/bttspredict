@@ -46,7 +46,7 @@ const LABELS = {
       ['Que faire si le champ n’apparaît pas ?', 'Ne supposez pas que le code sera ajouté après coup. Demandez au support où et à quel moment un code partenaire peut être enregistré.'],
     ],
     source: 'Conditions publiques consultées le 16 décembre 2026 lorsque les pages officielles étaient accessibles. Toute donnée non confirmée est explicitement signalée ; les règles affichées dans le compte prévalent sur ce résumé.',
-    official: 'Consulter le règlement officiel', resources: 'Ressources BTTSPredict', results: 'Résultats vérifiés', history: 'Historique', method: 'Méthodologie', hub: 'Tous les codes promo',
+    official: 'Consulter le règlement officiel', registration: 'Formulaire d’inscription', resources: 'Ressources BTTSPredict', results: 'Résultats vérifiés', history: 'Historique', method: 'Méthodologie', hub: 'Tous les codes promo',
   },
   en: {
     title: 'Brand-specific terms', intro: 'This guide separates the operator’s public information from the partner code displayed by BTTSPredict. An unconfirmed condition is labelled as such: it must not be guessed or borrowed from another country.',
@@ -65,7 +65,7 @@ const LABELS = {
       ['What if the field does not appear?', 'Do not assume the code can be added later. Ask support where and when a partner code can be registered.'],
     ],
     source: 'Public terms checked on 16 December 2026 where official pages were accessible. Unconfirmed data is labelled explicitly; the rules shown in the account take priority over this summary.',
-    official: 'Read official rules', resources: 'BTTSPredict resources', results: 'Verified results', history: 'History', method: 'Methodology', hub: 'All promo codes',
+    official: 'Read official rules', registration: 'Registration form', resources: 'BTTSPredict resources', results: 'Verified results', history: 'History', method: 'Methodology', hub: 'All promo codes',
   },
   ar: {
     title: 'الشروط الخاصة بكل شركة', intro: 'يفصل هذا الدليل بين المعلومات العامة التي ينشرها المشغّل ورمز الشريك الذي تعرضه BTTSPredict. وتُذكر الشروط غير المؤكدة بصفتها غير مؤكدة؛ فلا ينبغي تخمينها أو نقلها من بلد آخر.',
@@ -84,7 +84,7 @@ const LABELS = {
       ['ماذا أفعل إذا لم تظهر الخانة؟', 'لا تفترض إمكانية إضافة الرمز لاحقاً. اسأل الدعم أين ومتى يمكن تسجيل رمز الشريك.'],
     ],
     source: 'تمت مراجعة الشروط العامة في 16 ديسمبر 2026 عندما كانت الصفحات الرسمية متاحة. تم توضيح البيانات غير المؤكدة صراحةً؛ والقواعد الظاهرة في الحساب لها الأولوية على هذا الملخص.',
-    official: 'قراءة القواعد الرسمية', resources: 'موارد BTTSPredict', results: 'النتائج الموثقة', history: 'السجل', method: 'المنهجية', hub: 'جميع الرموز الترويجية',
+    official: 'قراءة القواعد الرسمية', registration: 'نموذج التسجيل', resources: 'موارد BTTSPredict', results: 'النتائج الموثقة', history: 'السجل', method: 'المنهجية', hub: 'جميع الرموز الترويجية',
   },
 } as const
 
@@ -122,6 +122,13 @@ const DETAILS = {
     ar: ['لا تؤكد القواعد العامة لـ 888Starz التي تمت مراجعتها وجود عرض ترحيبي خاص بالسنغال مرتبط بالرمز btts221. قد يقتصر العرض على مناطق معينة أو حسابات جديدة أو فترة حملة محددة. ولا ينبغي تقديم صورة أو نسبة معلنة في بلد آخر على أنها شرط محلي.', 'قبل الإيداع تحقق من الحد الأدنى للمبلغ والحد الأقصى للمكافأة ومعادلة متطلبات الرهان والحد الأدنى للمعامل وأنواع الرهانات المسموح بها. اسأل أيضاً عما إذا كانت الرهانات الملغاة أو السحب المبكر أو أسواق معينة مستثناة. من دون هذه التفاصيل لا يمكن حساب القيمة الفعلية للعرض.', 'قد تسمى خانة الإدخال promo code أو referral code أو partner code. إذا لم يوفر النموذج خانة، اسأل الدعم هل يجب تقديم btts221 قبل التسجيل أو هل توجد طريقة معتمدة للحسابات الحالية.', 'احتفظ بملخص العرض والقواعد ورد الدعم. إذا قُبل الرمز ولم يظهر أي عرض، فانتظر تأكيداً مكتوباً قبل اعتبار المكافأة مضافة. لا تفتح حساباً ثانياً لإعادة المحاولة.'],
   },
 } as const
+
+const REGISTRATION_URLS = {
+  linebet: 'https://linebet.com/en/registration',
+  melbet: 'https://melbet-sn.com/en/registration',
+  '1xbet': 'https://1xbet.sn/en/registration',
+  '888starz': 'https://888starz.com/en/registration',
+}
 
 const URLS = {
   linebet: 'https://linebet.com/en/promotions/1st',
@@ -203,7 +210,7 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
         <footer className="mt-6 border-t border-[var(--at-line)] pt-4">
           <p className="text-xs leading-6 text-[var(--at-text-3)]">{labels.source}</p>
           <p className="mt-2 text-xs leading-6 text-[var(--at-text-3)]">{labels.notice}</p>
-          <a href={URLS[bookmaker]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{labels.official} · {facts.name}</a>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold"><a href={URLS[bookmaker]} target="_blank" rel="noopener noreferrer" className="text-[var(--at-accent-bright)] underline underline-offset-4">{labels.official} · {facts.name}</a><a href={REGISTRATION_URLS[bookmaker]} target="_blank" rel="noopener noreferrer" className="text-[var(--at-accent-bright)] underline underline-offset-4">{labels.registration} · {facts.name}</a></div>
           <nav aria-label={labels.resources} className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">
             <a href={publicPrefix + '/resultats-verifies'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.results}</a>
             <a href={publicPrefix + '/historique'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.history}</a>
