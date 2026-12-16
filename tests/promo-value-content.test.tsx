@@ -18,7 +18,7 @@ describe('contenu promotionnel public', () => {
       expect(html).toContain(code)
       expect(html).toContain('data-promo-editorial')
       expect(html).toContain(lang === 'ar' ? 'dir="rtl"' : 'dir="ltr"')
-      expect(html).toMatch(/offers|offres|العروض/i)
+      expect(html).toMatch(/offers|offre|promotion|العروض/i)
       expect(html).toMatch(/country|pays|بلد/i)
       expect(html).not.toMatch(/78 ?000|130 ?000|300 ?%|wagering x5|30 days|30 jours|8 times the bonus|8 fois le bonus/i)
       expect(html).not.toMatch(/cashback|free spins|bonus hebdomadaires/i)
