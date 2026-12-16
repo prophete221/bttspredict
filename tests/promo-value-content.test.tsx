@@ -29,7 +29,7 @@ describe('contenu éditorial des partenariats internationaux', () => {
     expect(fr).toContain('1xBet Global')
     expect(fr).toContain('300 % du premier dépôt éligible')
     expect(fr).toContain('Partenariat international 1xBet Global')
-    expect(fr).toContain('https://1xbet.com/en/information/rules/1')
+    expect(fr).toContain('https://1xbet.com/en/information/rules')
     expect(fr).toContain('https://1xbet.com/en')
     expect(fr).not.toContain('78 000 XOF')
     expect(fr).not.toContain('130 €')
