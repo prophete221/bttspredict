@@ -6,8 +6,6 @@ import { buildPromoRelatedLinks } from '@/components/bttsbet/PromoRelatedLinks'
 
 const HUB_FR = 'https://bttspredict.com/codes-promo'
 const HUB_EN = 'https://bttspredict.com/en/promo-codes'
-const SENEGAL_FR = 'https://bttspredict.com/code-promo-linebet-senegal'
-const SENEGAL_EN = 'https://bttspredict.com/en/code-promo-linebet-senegal'
 
 describe('hubs promotionnels FR/EN', () => {
   const entries = sitemap()
@@ -77,30 +75,29 @@ describe('hubs promotionnels FR/EN', () => {
 })
 
 describe('résolution du doublon Linebet (Sénégal vs international)', () => {
-  it('supprime les 301 Sénégal du .htaccess et conserve la redirection legacy plate', () => {
+  it('redirige les anciennes URL Sénégal en 301 vers les pages internationales', () => {
     const htaccess = readFileSync('public/.htaccess', 'utf8')
-    expect(htaccess).not.toContain('code-promo-linebet-senegal/?$ /code-promo-linebet')
-    expect(htaccess).not.toContain('en/code-promo-linebet-senegal/?$ /en/code-promo-linebet')
+    expect(htaccess).toContain('RewriteRule ^code-promo-linebet-senegal/?$ /code-promo-linebet [R=301,L]')
+    expect(htaccess).toContain('RewriteRule ^en/code-promo-linebet-senegal/?$ /en/code-promo-linebet [R=301,L]')
     expect(htaccess).toContain('RewriteRule ^linebet-promo-code/?$ /en/code-promo-linebet [R=301,L]')
     expect(htaccess).toContain('RewriteRule ^faille-fifa/?$ / [R=301,L]')
   })
 
-  it('liste les deux pages Sénégal (FR + EN) dans le sitemap', () => {
+  it('exclut les anciennes URL redirigées du sitemap', () => {
     const urls = new Set(sitemap().map((entry) => entry.url))
-    expect(urls.has(SENEGAL_FR)).toBe(true)
-    expect(urls.has(SENEGAL_EN)).toBe(true)
+    expect(urls.has('https://bttspredict.com/code-promo-linebet')).toBe(true)
+    expect(urls.has('https://bttspredict.com/en/code-promo-linebet')).toBe(true)
+    expect([...urls].some((url) => url.includes('code-promo-linebet-senegal'))).toBe(false)
   })
 
-  it('croise les deux pages Sénégal et internationales avec des ancres descriptives', () => {
-    const fr = buildPromoRelatedLinks('linebet-senegal', 'fr')
-    expect(fr.map((link) => link.href)).toContain('/code-promo-linebet')
-    const intlFr = buildPromoRelatedLinks('linebet', 'fr')
-    // La page internationale ne doit pas renvoyer vers l’ancienne page locale :
-    // cela brouillerait l’intention principale et recréerait un lien croisé inutile.
-    expect(intlFr.map((link) => link.href)).not.toContain('/code-promo-linebet-senegal')
-    expect(intlFr.map((link) => link.href)).toContain('/en/code-promo-linebet')
-    const en = buildPromoRelatedLinks('linebet-senegal', 'en')
-    expect(en.map((link) => link.href)).toContain('/en/code-promo-linebet')
+  it('utilise uniquement la page internationale dans le maillage LineBet', () => {
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      const links = buildPromoRelatedLinks('linebet', lang).map((link) => link.href)
+      expect(links).not.toContain('/code-promo-linebet-senegal')
+      expect(links).not.toContain('/en/code-promo-linebet-senegal')
+    }
+    expect(buildPromoRelatedLinks('linebet', 'fr').map((link) => link.href)).toContain('/en/code-promo-linebet')
+    expect(buildPromoRelatedLinks('linebet', 'en').map((link) => link.href)).toContain('/code-promo-linebet')
   })
 })
 
