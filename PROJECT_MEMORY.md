@@ -1,3 +1,18 @@
+# MISE À JOUR — 16 DÉCEMBRE 2026 — REFONTE MELBET BTTSPREDICT (EN COURS)
+
+- Source commerciale : réponse écrite du responsable partenaire MelBet reçue par le propriétaire le 16/12/2026.
+- Code Bttswin confirmé actif ; le manager indique qu'il fonctionne dans tous les pays où MelBet est présent. Ne pas traduire cela par « tous les pays du monde ».
+- Le manager confirme explicitement le Sénégal. MelBet n'accepte actuellement pas le trafic de Côte d'Ivoire et ne travaille pas avec le Royaume-Uni.
+- Bonus communiqué : 200 % pour les douze pays détaillés dans la page MelBet. Dépôt minimum, plafond standard et plafond avec code varient par pays.
+- Données exactes : Kenya 130 KES / 25 700 KES / 38 550 KES ; Nigeria 455 NGN / 320 000 NGN / 480 000 NGN ; Ouganda 4 400 UGX / 880 000 UGX / 1 320 000 UGX ; Tanzanie 2 780 TZS / 500 000 TZS / 750 000 TZS ; Cameroun 600 XAF / 130 000 XAF / 195 000 XAF ; Ghana 7 GHS / 3 100 GHS / 4 650 GHS ; Maroc 20 MAD / 2 000 MAD / 3 000 MAD ; Guinée 10 000 GNF / 2 000 000 GNF / 3 000 000 GNF ; Éthiopie 50 ETB / 24 100 ETB / 36 150 ETB ; RDC 2 375 CDF / 570 000 CDF / 855 000 CDF ; RCA 600 XAF / 130 000 XAF / 195 000 XAF ; Burundi 1 000 BIF / 1 400 000 BIF / 2 100 000 BIF. Format : dépôt minimum / plafond sans code / plafond avec Bttswin.
+- Sénégal : ne pas inventer dépôt minimum ni plafonds. Code confirmé, montants en attente.
+- Conditions variables selon pays : devise, wagering, cotes, paris admissibles, durée, retraits, paiements, commissions, vérification. Bonus de bienvenue généralement premier dépôt ; autres promotions selon marché.
+- Sources liées dans la page : https://melbet.org/bonus/rules/1st et https://melbetpartners.com/ru/terms/ ; les montants du tableau sont attribués au responsable partenaire, pas présentés comme audit indépendant du règlement.
+- Branche dédiée : `promo/melbet-global-terms-refonte-2026-12-16`.
+- Périmètre prévu : pages MelBet FR/EN/AR, FAQ MelBet, composant de conditions par pays et tests ciblés. Aucun autre bookmaker, page SEO protégée, moteur, VIP, paiement, donnée ou historique modifié.
+- Déploiement en attente : le workflow de publication complet déclenché après PR #235 est encore en cours sur main (run 49849424039, vérification du 16/12/2026). Ne pas lancer de second déploiement concurrent.
+
+
 # PROJECT_MEMORY.md — Mémoire de pilotage du projet bttspredict
 
 > **Si tu es l'agent IA qui reprend ce projet : lis CE FICHIER EN ENTIER avant toute action.**
