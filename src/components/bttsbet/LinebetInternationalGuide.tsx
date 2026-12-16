@@ -22,7 +22,7 @@ const COPY = {
   },
   en: {
     title: 'Linebet partner code VISION221: verification',
-    intro: 'BTTSPredict presents VISION221 under its international partnership with Linebet. Service access, code eligibility and offer terms depend on the account country and Linebet's rules.',
+    intro: 'BTTSPredict presents VISION221 under its international partnership with Linebet. Service access, code eligibility and offer terms depend on the account country and Linebet\'s rules.',
     stepsTitle: 'How to activate the code',
     steps: [
       ['Copy the code', 'Copy VISION221 exactly, keeping the capital letters and adding no spaces.'],
@@ -30,7 +30,7 @@ const COPY = {
       ['Activate the offer', 'If the code is accepted, check the exact offer terms shown in your Linebet account before depositing.'],
     ],
     countryTitle: 'International partnership, country-specific availability',
-    country: 'BTTSPredict's partnership with Linebet is international, not Senegal-only or Africa-only. Service access and promotion eligibility still depend on the account country and Linebet's rules.',
+    country: 'BTTSPredict\'s partnership with Linebet is international, not Senegal-only or Africa-only. Service access and promotion eligibility still depend on the account country and Linebet's rules.',
     faqTitle: 'Frequently asked questions',
     faq: [
       ['Which code is displayed?', 'VISION221, with capital letters.'],
