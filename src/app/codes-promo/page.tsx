@@ -188,7 +188,7 @@ export default function CodesPromoHubPage() {
           <ol className={styles.steps}>
             <li><strong>01 — Copier le code exact</strong> : respectez la casse (vipbtts en minuscules ; VISION221, Bttswin, btts221 avec leurs majuscules).</li>
             <li><strong>02 — Ouvrir l’inscription</strong> : suivez le parcours proposé par l’opérateur et saisissez le code dans le champ promotionnel affiché.</li>
-            <li><strong>03 — Activer l’offre</strong> : le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins s’affichent dans votre compte.</li>
+            <li><strong>03 — Activer l’offre</strong> : l’offre et ses conditions exactes apparaissent dans votre compte.</li>
             <li><strong>04 — Lire les modalités</strong> : les règles affichées par l’opérateur dans votre compte détaillent l’activation et l’usage des avantages confirmés.</li>
           </ol>
         </section>
