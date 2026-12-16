@@ -114,7 +114,11 @@ export function promoSeoTitle(
     if (lang === 'en') return `MelBet Promo Code ${year}: Bttswin — 200% Bonus`
     return `برومو كود MelBet ${year}: Bttswin — بونص 200%`
   }
-  if (bookmaker === '888starz') {\n    if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`\n    if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`\n    return `برومو كود ${brand} ${year}: ${code}`\n  }\n  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
+  if (bookmaker === '888starz') {
+    if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
+    if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
+    return `برومو كود ${brand} ${year}: ${code}`
+  }\n  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
   if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
   return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
 }
