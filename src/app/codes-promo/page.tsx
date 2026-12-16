@@ -137,7 +137,7 @@ export default function CodesPromoHubPage() {
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Codes promo · accès directs</p>
-            <h1 className={styles.title}>Codes promo bookmakers 2026 : les codes promo</h1>
+            <h1 className={styles.title}>Codes promo bookmakers 2026 : les quatre codes à connaître</h1>
             <p className={styles.intro}>
               Retrouvez les codes promo de 1xBet Global, LineBet, MelBet et 888Starz :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
