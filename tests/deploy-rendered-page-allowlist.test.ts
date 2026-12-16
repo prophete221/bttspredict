@@ -34,10 +34,11 @@ describe('code-only rendered promo page allowlist', () => {
     for (const scriptUrl of scripts) {
       const source = readFileSync(scriptUrl, 'utf8')
       const block = source.match(/const CODE_ONLY_RENDERED_PAGE_PREFIXES = \[([\s\S]*?)\n\]/)?.[1] ?? ''
-      expect(block).not.toContain("'")
-        || expect(block).toContain("'code-promo-linebet'")
-      expect(block).not.toContain("'index'")
-      expect(block).not.toContain("'en'")
+      const entries = [...block.matchAll(/'([^']+)'/g)].map((match) => match[1])
+      expect(entries).not.toContain('index')
+      expect(entries).not.toContain('en')
+      expect(entries).not.toContain('ar')
+      expect(entries).not.toContain('')
     }
   })
 })
