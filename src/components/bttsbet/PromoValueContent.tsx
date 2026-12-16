@@ -6,59 +6,112 @@ type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 const FACTS = {
   linebet: {
     name: 'LineBet', code: 'VISION221',
-    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond 130 000 XOF', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours', codeStatus: 'Code partenaire VISION221 ; vérifier son acceptation dans le récapitulatif LineBet' },
-    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 130,000', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days', codeStatus: 'VISION221 partner code; confirm acceptance in the LineBet offer summary' },
-    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 130,000 XOF', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً', codeStatus: 'رمز الشريك VISION221؛ تحقق من قبوله في ملخص عرض LineBet' },
-  },
-  melbet: {
-    fr: [
-      'Le code partenaire MelBet suivi par BTTSPredict est Bttswin. Il donne accès à un bonus sportif de 200 %, plafonné à 78 000 XOF au Sénégal. Dans les autres marchés, le plafond de référence est de 130 €.',
-      'Le dépôt minimum est de 1 € ou son équivalent dans la devise locale. Le bonus est calculé sur le dépôt éligible, dans la limite du plafond applicable au pays du compte.',
-      'Le wagering est de cinq fois le bonus crédité. Les paris admissibles sont des combinés d’au moins trois sélections, avec une cote minimale de 1,40 pour chaque sélection.',
-      'Le délai pour remplir les conditions est de 30 jours après activation du bonus. Le guide concerne le bonus sportif associé au code Bttswin ; les offres de casino sont distinctes.',
-    ],
-    en: [
-      'The MelBet partner code tracked by BTTSPredict is Bttswin. It provides access to a 200% sports bonus, capped at XOF 78,000 in Senegal. In other markets, the reference cap is €130.',
-      'The minimum deposit is €1 or its local-currency equivalent. The bonus is calculated on the eligible deposit, subject to the cap for the account country.',
-      'Wagering is five times the credited bonus. Qualifying bets are accumulators with at least three selections, each at minimum odds of 1.40.',
-      'The time limit to complete the requirements is 30 days after bonus activation. This guide covers the sports bonus linked to Bttswin; casino offers are separate.',
-    ],
-    ar: [
-      'رمز شريك MelBet الذي تتابعه BTTSPredict هو Bttswin. ويتيح مكافأة رياضية بنسبة 200%، بحد أقصى 78,000 XOF في السنغال. وفي الأسواق الأخرى يبلغ السقف المرجعي 130 يورو.',
-      'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية. تُحسب المكافأة على الإيداع المؤهل ضمن السقف المطبق على بلد الحساب.',
-      'متطلبات الرهان تساوي خمسة أضعاف المكافأة المضافة. والرهانات المؤهلة هي رهانات تجميعية تضم ثلاثة اختيارات على الأقل، بمعامل 1.40 كحد أدنى لكل اختيار.',
-      'المهلة لاستكمال الشروط هي 30 يوماً بعد تفعيل المكافأة. يشرح هذا الدليل المكافأة الرياضية المرتبطة بالرمز Bttswin؛ أما عروض الكازينو فهي منفصلة.',
-    ],
+    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond 130 000 XOF', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours', codeStatus: 'Code partenaire VISION221' },
+    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 130,000', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days', codeStatus: 'VISION221 partner code' },
+    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 130,000 XOF', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً', codeStatus: 'رمز الشريك VISION221' },
   },
   '1xbet': {
     name: '1xBet', code: 'vipbtts',
-    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '300 % du premier dépôt éligible ; plafond selon le pays (78 000 XOF au Sénégal)', wagering: '5 fois le montant du bonus', bets: 'Paris sportifs combinés d’au moins 3 événements ; cote minimale de 1,40 pour chaque sélection', deadline: '30 jours après activation du bonus', codeStatus: 'Code partenaire BTTSPredict : vipbtts ; contrôler le récapitulatif de l’offre' },
-    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '300% of the first eligible deposit; country cap applies (XOF 78,000 in Senegal)', wagering: '5 times the bonus amount', bets: 'Sports accumulators with at least 3 events; minimum odds of 1.40 for each selection', deadline: '30 days after bonus activation', codeStatus: 'BTTSPredict partner code: vipbtts; check the offer summary' },
-    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '300% من أول إيداع مؤهل؛ ويُطبق الحد الأقصى حسب البلد (78,000 XOF في السنغال)', wagering: 'خمسة أضعاف مبلغ المكافأة', bets: 'رهانات رياضية تجميعية تضم 3 أحداث على الأقل؛ معامل لا يقل عن 1.40 لكل اختيار', deadline: '30 يوماً بعد تفعيل المكافأة', codeStatus: 'رمز شريك BTTSPredict: vipbtts؛ تحقق من ملخص العرض' },
+    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '300 %, plafond de 78 000 XOF au Sénégal ; plafond de référence de 130 € dans les autres marchés', wagering: '5 fois le bonus crédité', bets: 'Combiné sportif d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours après activation du bonus', codeStatus: 'Code partenaire vipbtts' },
+    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '300%, capped at XOF 78,000 in Senegal; €130 reference cap in other markets', wagering: '5 times the credited bonus', bets: 'Sports accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days after bonus activation', codeStatus: 'vipbtts partner code' },
+    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '300%، بحد أقصى 78,000 XOF في السنغال؛ وسقف مرجعي 130 يورو في الأسواق الأخرى', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان رياضي تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً بعد تفعيل المكافأة', codeStatus: 'رمز الشريك vipbtts' },
+  },
+  melbet: {
+    name: 'MelBet', code: 'Bttswin',
+    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond de 78 000 XOF au Sénégal ; plafond de référence de 130 € dans les autres marchés', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours après activation du bonus', codeStatus: 'Code partenaire Bttswin' },
+    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 78,000 in Senegal; €130 reference cap in other markets', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days after bonus activation', codeStatus: 'Bttswin partner code' },
+    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 78,000 XOF في السنغال؛ وسقف مرجعي 130 يورو في الأسواق الأخرى', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً بعد تفعيل المكافأة', codeStatus: 'رمز الشريك Bttswin' },
   },
   '888starz': {
-    fr: [
-      'Le code partenaire 888Starz suivi par BTTSPredict est btts221. Il donne accès à un bonus sportif de 300 %, plafonné à 78 000 XOF au Sénégal. Dans les autres marchés, le plafond de référence est de 130 €.',
-      'Le dépôt minimum est de 1 € ou son équivalent dans la devise locale. Le bonus est calculé sur le dépôt éligible, dans la limite du plafond applicable au pays du compte.',
-      'Le wagering est de cinq fois le bonus crédité. Les paris admissibles sont des combinés d’au moins trois sélections, avec une cote minimale de 1,40 pour chaque sélection.',
-      'Le délai pour remplir les conditions est de 30 jours après activation du bonus. Cette fiche concerne le bonus sportif associé au code btts221 ; les offres de casino sont distinctes.',
-    ],
-    en: [
-      'The 888Starz partner code tracked by BTTSPredict is btts221. It provides access to a 300% sports bonus, capped at XOF 78,000 in Senegal. In other markets, the reference cap is €130.',
-      'The minimum deposit is €1 or its local-currency equivalent. The bonus is calculated on the eligible deposit, subject to the cap for the account country.',
-      'Wagering is five times the credited bonus. Qualifying bets are accumulators with at least three selections, each at minimum odds of 1.40.',
-      'The time limit to complete the requirements is 30 days after bonus activation. This guide covers the sports bonus linked to btts221; casino offers are separate.',
-    ],
-    ar: [
-      'رمز شريك 888Starz الذي تتابعه BTTSPredict هو btts221. ويتيح مكافأة رياضية بنسبة 300%، بحد أقصى 78,000 XOF في السنغال. وفي الأسواق الأخرى يبلغ السقف المرجعي 130 يورو.',
-      'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية. تُحسب المكافأة على الإيداع المؤهل ضمن السقف المطبق على بلد الحساب.',
-      'متطلبات الرهان تساوي خمسة أضعاف المكافأة المضافة. والرهانات المؤهلة هي رهانات تجميعية تضم ثلاثة اختيارات على الأقل، بمعامل 1.40 كحد أدنى لكل اختيار.',
-      'المهلة لاستكمال الشروط هي 30 يوماً بعد تفعيل المكافأة. يشرح هذا الدليل المكافأة الرياضية المرتبطة بالرمز btts221؛ أما عروض الكازينو فهي منفصلة.',
-    ],
+    name: '888Starz', code: 'btts221',
+    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '300 %, plafond de 78 000 XOF au Sénégal ; plafond de référence de 130 € dans les autres marchés', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours après activation du bonus', codeStatus: 'Code partenaire btts221' },
+    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '300%, capped at XOF 78,000 in Senegal; €130 reference cap in other markets', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days after bonus activation', codeStatus: 'btts221 partner code' },
+    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '300%، بحد أقصى 78,000 XOF في السنغال؛ وسقف مرجعي 130 يورو في الأسواق الأخرى', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً بعد تفعيل المكافأة', codeStatus: 'رمز الشريك btts221' },
   },
 } as const
 
-const REGISTRATION_URLS} as const
+const LABELS = {
+  fr: {
+    title: 'Bonus et conditions', intro: 'Retrouvez le code partenaire, le bonus sportif et les conditions principales de l’offre : dépôt minimum, mise requise, sélections admissibles et délai.',
+    bonus: 'Bonus sportif', deposit: 'Dépôt minimum', wagering: 'Wagering', bets: 'Paris admissibles', deadline: 'Délai', code: 'Statut du code', guide: 'Procédure de vérification', steps: [
+      ['Ouvrir le site officiel', 'Passez par le lien partenaire BTTSPredict et vérifiez le domaine, le pays et la devise affichés. Une page localisée pour un autre territoire ne prouve pas les conditions applicables au Sénégal.'],
+      ['Repérer le champ de code', 'Cherchez un champ nommé code promo, code partenaire ou code de recommandation. Son emplacement peut changer selon le formulaire, l’application et la version du site.'],
+      ['Saisir le code exact', 'Copiez le code indiqué sur cette page en respectant les majuscules et minuscules. Ne créez pas un second compte si le code est refusé ou si vous avez oublié de le saisir.'],
+      ['Lire l’offre avant de payer', 'Vérifiez le pourcentage, le plafond, le dépôt minimum, le calcul du wagering, les cotes, les marchés exclus et la date limite. Faites une capture personnelle du récapitulatif réellement affiché.'],
+      ['Confirmer le crédit', 'Après validation, contrôlez le solde bonus et l’historique des promotions. Si rien n’apparaît, demandez une confirmation écrite au support avant tout dépôt supplémentaire.'],
+    ],
+    notice: 'Les captures du formulaire doivent être prises sur le parcours officiel réellement affiché à l’utilisateur. Aucune capture reconstituée ou maquette n’est présentée comme preuve.',
+    faq: 'Points à vérifier avant un dépôt', q: [
+      ['Le code est-il garanti ?', 'Non. BTTSPredict affiche ce code partenaire, mais seule une confirmation de l’opérateur dans le formulaire ou le compte valide son acceptation.'],
+      ['Puis-je utiliser les conditions d’un autre pays ?', 'Non. Le pays, la devise, la méthode de paiement et le statut du compte peuvent modifier les conditions. Utilisez le règlement lié à votre compte.'],
+      ['Le bonus est-il immédiatement retirable ?', 'Pas nécessairement. Un solde promotionnel peut être soumis à un wagering, à des limites de retrait ou à des conditions de conversion.'],
+      ['Que faire si le champ n’apparaît pas ?', 'Ne supposez pas que le code sera ajouté après coup. Demandez au support où et à quel moment un code partenaire peut être enregistré.'],
+    ],
+    source: 'Les conditions présentées correspondent aux informations communiquées pour les codes partenaires BTTSPredict. La disponibilité du bookmaker et de l’offre dépend du pays et de l’éligibilité du compte.',
+    official: 'Consulter le règlement officiel', registration: 'Formulaire d’inscription', resources: 'Ressources BTTSPredict', results: 'Résultats vérifiés', history: 'Historique', method: 'Méthodologie', hub: 'Tous les codes promo',
+  },
+  en: {
+    title: 'Bonus and terms', intro: 'Find the partner code, sports bonus and main offer terms: minimum deposit, wagering requirement, qualifying selections and time limit.',
+    bonus: 'Sports bonus', deposit: 'Minimum deposit', wagering: 'Wagering', bets: 'Eligible bets', deadline: 'Time limit', code: 'Code status', guide: 'Verification procedure', steps: [
+      ['Open the official website', 'Use the BTTSPredict partner link and check the domain, country and currency shown. A page localized for another territory does not prove the terms available in Senegal.'],
+      ['Find the code field', 'Look for a field labelled promo code, partner code or referral code. Its position may change across the form, app and website version.'],
+      ['Enter the exact code', 'Copy the code shown on this page, preserving its capitalization. Do not create a second account if the code is rejected or you forgot to enter it.'],
+      ['Read the offer before paying', 'Check the percentage, cap, minimum deposit, wagering calculation, odds, excluded markets and expiry date. Save your own screenshot of the actual summary shown to you.'],
+      ['Confirm the credit', 'After submitting, check the bonus balance and promotion history. If nothing appears, request written confirmation from support before making another deposit.'],
+    ],
+    notice: 'Screenshots of the form must come from the official journey actually shown to the user. No reconstructed image or mock-up is presented as evidence.',
+    faq: 'Checks to make before depositing', q: [
+      ['Is the code guaranteed?', 'No. BTTSPredict displays this partner code, but only operator confirmation in the form or account validates acceptance.'],
+      ['Can I use terms from another country?', 'No. Country, currency, payment method and account status can change the terms. Use the rules attached to your account.'],
+      ['Can I withdraw the bonus immediately?', 'Not necessarily. A promotional balance may be subject to wagering, withdrawal limits or conversion rules.'],
+      ['What if the field does not appear?', 'Do not assume the code can be added later. Ask support where and when a partner code can be registered.'],
+    ],
+    source: 'Public terms checked on 16 December 2026 where official pages were accessible. Unconfirmed data is labelled explicitly; the rules shown in the account take priority over this summary.',
+    official: 'Read official rules', registration: 'Registration form', resources: 'BTTSPredict resources', results: 'Verified results', history: 'History', method: 'Methodology', hub: 'All promo codes',
+  },
+  ar: {
+    title: 'الشروط الخاصة بكل شركة', intro: 'يفصل هذا الدليل بين المعلومات العامة التي ينشرها المشغّل ورمز الشريك الذي تعرضه BTTSPredict. وتُذكر الشروط غير المؤكدة بصفتها غير مؤكدة؛ فلا ينبغي تخمينها أو نقلها من بلد آخر.',
+    bonus: 'المكافأة الرياضية', deposit: 'الحد الأدنى للإيداع', wagering: 'متطلبات الرهان', bets: 'الرهانات المؤهلة', deadline: 'المهلة', code: 'حالة الرمز', guide: 'خطوات التحقق', steps: [
+      ['افتح الموقع الرسمي', 'استخدم رابط الشريك في BTTSPredict وتحقق من النطاق والبلد والعملة الظاهرة. الصفحة المخصصة لبلد آخر لا تثبت الشروط المتاحة في السنغال.'],
+      ['اعثر على خانة الرمز', 'ابحث عن خانة باسم promo code أو partner code أو referral code. قد يتغير موضعها حسب النموذج والتطبيق وإصدار الموقع.'],
+      ['أدخل الرمز كما هو', 'انسخ الرمز المعروض في هذه الصفحة مع الحفاظ على الأحرف الكبيرة والصغيرة. لا تنشئ حساباً ثانياً إذا رُفض الرمز أو نسيت إدخاله.'],
+      ['اقرأ العرض قبل الدفع', 'تحقق من النسبة والحد الأقصى والحد الأدنى للإيداع وطريقة حساب متطلبات الرهان والمعاملات والأسواق المستثناة وتاريخ الانتهاء. احتفظ بلقطة شاشة شخصية للملخص الظاهر فعلياً.'],
+      ['تأكد من إضافة المكافأة', 'بعد الإرسال تحقق من رصيد المكافأة وسجل العروض. إذا لم يظهر شيء، اطلب تأكيداً مكتوباً من الدعم قبل إجراء إيداع آخر.'],
+    ],
+    notice: 'يجب أن تأتي لقطات شاشة النموذج من المسار الرسمي الذي يظهر للمستخدم فعلياً. لا تُعرض أي صورة معاد تركيبها أو نموذج تجريبي على أنها دليل.',
+    faq: 'تحققات مهمة قبل الإيداع', q: [
+      ['هل الرمز مضمون؟', 'لا. تعرض BTTSPredict رمز الشريك، لكن تأكيد المشغّل داخل النموذج أو الحساب وحده يثبت قبوله.'],
+      ['هل يمكنني استخدام شروط بلد آخر؟', 'لا. قد يغيّر البلد والعملة وطريقة الدفع وحالة الحساب الشروط. اعتمد القواعد المرتبطة بحسابك.'],
+      ['هل يمكن سحب المكافأة فوراً؟', 'ليس بالضرورة. قد يخضع رصيد المكافأة لمتطلبات رهان أو حدود سحب أو قواعد تحويل.'],
+      ['ماذا أفعل إذا لم تظهر الخانة؟', 'لا تفترض إمكانية إضافة الرمز لاحقاً. اسأل الدعم أين ومتى يمكن تسجيل رمز الشريك.'],
+    ],
+    source: 'تستند الشروط المعروضة إلى المعلومات المقدمة لرموز شركاء BTTSPredict. يعتمد توفر المشغّل والعرض على البلد وأهلية الحساب.',
+    official: 'قراءة القواعد الرسمية', registration: 'نموذج التسجيل', resources: 'موارد BTTSPredict', results: 'النتائج الموثقة', history: 'السجل', method: 'المنهجية', hub: 'جميع الرموز الترويجية',
+  },
+} as const
+
+const DETAILS = {
+  linebet: {
+    fr: ['Le code partenaire LineBet suivi par BTTSPredict est VISION221. Il donne accès à un bonus sportif de 200 %, plafonné à 130 000 XOF.', 'Le dépôt minimum est de 1 € ou son équivalent en devise locale. Le wagering est de cinq fois le bonus crédité.', 'Les paris admissibles sont des combinés d’au moins trois sélections, chacune à une cote minimale de 1,40. Le délai est de 30 jours.'],
+    en: ['The LineBet partner code tracked by BTTSPredict is VISION221. It provides a 200% sports bonus capped at XOF 130,000.', 'The minimum deposit is €1 or its local-currency equivalent. Wagering is five times the credited bonus.', 'Qualifying bets are accumulators with at least three selections, each at minimum odds of 1.40. The time limit is 30 days.'],
+    ar: ['رمز شريك LineBet الذي تتابعه BTTSPredict هو VISION221. ويتيح مكافأة رياضية بنسبة 200% بحد أقصى 130,000 XOF.', 'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية. ومتطلبات الرهان خمسة أضعاف المكافأة المضافة.', 'الرهانات المؤهلة هي رهانات تجميعية تضم ثلاثة اختيارات على الأقل، بمعامل 1.40 كحد أدنى لكل اختيار. والمدة 30 يوماً.'],
+  },
+  '1xbet': {
+    fr: ['Le code partenaire 1xBet suivi par BTTSPredict est vipbtts. Le bonus sportif est de 300 %, avec un plafond de 78 000 XOF au Sénégal et un plafond de référence de 130 € dans les autres marchés.', 'Le dépôt minimum est de 1 € ou son équivalent en devise locale. Le wagering est de cinq fois le bonus crédité.', 'Les paris admissibles sont des combinés d’au moins trois sélections, chacune à une cote minimale de 1,40. Le délai est de 30 jours après activation du bonus.'],
+    en: ['The 1xBet partner code tracked by BTTSPredict is vipbtts. The sports bonus is 300%, capped at XOF 78,000 in Senegal and at a €130 reference cap in other markets.', 'The minimum deposit is €1 or its local-currency equivalent. Wagering is five times the credited bonus.', 'Qualifying bets are accumulators with at least three selections, each at minimum odds of 1.40. The time limit is 30 days after bonus activation.'],
+    ar: ['رمز شريك 1xBet الذي تتابعه BTTSPredict هو vipbtts. وتبلغ المكافأة الرياضية 300%، بحد أقصى 78,000 XOF في السنغال وسقف مرجعي 130 يورو في الأسواق الأخرى.', 'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية. ومتطلبات الرهان خمسة أضعاف المكافأة المضافة.', 'الرهانات المؤهلة هي رهانات تجميعية تضم ثلاثة اختيارات على الأقل، بمعامل 1.40 كحد أدنى لكل اختيار. والمدة 30 يوماً بعد تفعيل المكافأة.'],
+  },
+  melbet: {
+    fr: ['Le code partenaire MelBet suivi par BTTSPredict est Bttswin. Il donne accès à un bonus sportif de 200 %, plafonné à 78 000 XOF au Sénégal et à un plafond de référence de 130 € dans les autres marchés.', 'Le dépôt minimum est de 1 € ou son équivalent en devise locale. Le wagering est de cinq fois le bonus crédité.', 'Les paris admissibles sont des combinés d’au moins trois sélections, chacune à une cote minimale de 1,40. Le délai est de 30 jours après activation du bonus.'],
+    en: ['The MelBet partner code tracked by BTTSPredict is Bttswin. It provides a 200% sports bonus, capped at XOF 78,000 in Senegal and at a €130 reference cap in other markets.', 'The minimum deposit is €1 or its local-currency equivalent. Wagering is five times the credited bonus.', 'Qualifying bets are accumulators with at least three selections, each at minimum odds of 1.40. The time limit is 30 days after bonus activation.'],
+    ar: ['رمز شريك MelBet الذي تتابعه BTTSPredict هو Bttswin. ويتيح مكافأة رياضية بنسبة 200%، بحد أقصى 78,000 XOF في السنغال وسقف مرجعي 130 يورو في الأسواق الأخرى.', 'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية. ومتطلبات الرهان خمسة أضعاف المكافأة المضافة.', 'الرهانات المؤهلة هي رهانات تجميعية تضم ثلاثة اختيارات على الأقل، بمعامل 1.40 كحد أدنى لكل اختيار. والمدة 30 يوماً بعد تفعيل المكافأة.'],
+  },
+  '888starz': {
+    fr: ['Le code partenaire 888Starz suivi par BTTSPredict est btts221. Il donne accès à un bonus sportif de 300 %, plafonné à 78 000 XOF au Sénégal et à un plafond de référence de 130 € dans les autres marchés.', 'Le dépôt minimum est de 1 € ou son équivalent en devise locale. Le wagering est de cinq fois le bonus crédité.', 'Les paris admissibles sont des combinés d’au moins trois sélections, chacune à une cote minimale de 1,40. Le délai est de 30 jours après activation du bonus.'],
+    en: ['The 888Starz partner code tracked by BTTSPredict is btts221. It provides a 300% sports bonus, capped at XOF 78,000 in Senegal and at a €130 reference cap in other markets.', 'The minimum deposit is €1 or its local-currency equivalent. Wagering is five times the credited bonus.', 'Qualifying bets are accumulators with at least three selections, each at minimum odds of 1.40. The time limit is 30 days after bonus activation.'],
+    ar: ['رمز شريك 888Starz الذي تتابعه BTTSPredict هو btts221. ويتيح مكافأة رياضية بنسبة 300%، بحد أقصى 78,000 XOF في السنغال وسقف مرجعي 130 يورو في الأسواق الأخرى.', 'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية. ومتطلبات الرهان خمسة أضعاف المكافأة المضافة.', 'الرهانات المؤهلة هي رهانات تجميعية تضم ثلاثة اختيارات على الأقل، بمعامل 1.40 كحد أدنى لكل اختيار. والمدة 30 يوماً بعد تفعيل المكافأة.'],
+  },
+} as const
 
 const REGISTRATION_URLS = {
   linebet: 'https://linebet.com/en/registration',
