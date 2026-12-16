@@ -1,5 +1,3 @@
-import OneXbetCountryCaps from './OneXbetCountryCaps'
-
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 
@@ -33,7 +31,7 @@ const FACTS = {
 const LABELS = {
   fr: {
     title: 'Partenariat international et conditions', intro: 'BTTSPredict présente ces quatre bookmakers comme des partenaires internationaux, et non comme des partenariats réservés au Sénégal ou à une région. L’accès au service, les offres, les devises et les règles peuvent néanmoins varier selon le pays, la réglementation et le compte. Les conditions non confirmées restent signalées comme telles.',
-    bonus: 'Offre publique observée', deposit: 'Dépôt minimum', wagering: 'Wagering', bets: 'Paris admissibles', deadline: 'Délai', code: 'Statut du code', guide: 'Procédure de vérification', steps: [
+    bonus: 'Offre et bonus annoncés', deposit: 'Dépôt minimum', wagering: 'Wagering', bets: 'Paris admissibles', deadline: 'Délai', code: 'Statut du code', guide: 'Procédure de vérification', steps: [
       ['Ouvrir le site officiel', 'Passez par le lien partenaire BTTSPredict et vérifiez le domaine, le pays et la devise affichés. Une page localisée pour un territoire ne prouve pas les conditions applicables à tous les autres marchés.'],
       ['Repérer le champ de code', 'Cherchez un champ nommé code promo, code partenaire ou code de recommandation. Son emplacement peut changer selon le formulaire, l’application et la version du site.'],
       ['Saisir le code exact', 'Copiez le code indiqué sur cette page en respectant les majuscules et minuscules. Ne créez pas un second compte si le code est refusé ou si vous avez oublié de le saisir.'],
@@ -52,7 +50,7 @@ const LABELS = {
   },
   en: {
     title: 'International partnership and terms', intro: 'BTTSPredict presents these bookmakers as international partners, not as partnerships limited to Senegal or one region. Service access, offers, currencies and rules may still vary by country, regulation and account. Unconfirmed terms remain clearly labelled.',
-    bonus: 'Public offer observed', deposit: 'Minimum deposit', wagering: 'Wagering', bets: 'Eligible bets', deadline: 'Time limit', code: 'Code status', guide: 'Verification procedure', steps: [
+    bonus: 'Advertised offer and bonus', deposit: 'Minimum deposit', wagering: 'Wagering', bets: 'Eligible bets', deadline: 'Time limit', code: 'Code status', guide: 'Verification procedure', steps: [
       ['Open the official website', 'Use the BTTSPredict partner link and check the domain, country and currency shown. A page localized for one territory does not prove the terms available in every other market.'],
       ['Find the code field', 'Look for a field labelled promo code, partner code or referral code. Its position may change across the form, app and website version.'],
       ['Enter the exact code', 'Copy the code shown on this page, preserving its capitalization. Do not create a second account if the code is rejected or you forgot to enter it.'],
@@ -71,7 +69,7 @@ const LABELS = {
   },
   ar: {
     title: 'الشراكة الدولية والشروط', intro: 'تعرض BTTSPredict هذه الشركات كشركاء دوليين، وليست شراكات محصورة بالسنغال أو بمنطقة واحدة. ومع ذلك قد يختلف الوصول والعروض والعملات والقواعد بحسب البلد والتنظيم والحساب. وتظل الشروط غير المؤكدة موضحة بجلاء.',
-    bonus: 'العرض العام الذي تمت معاينته', deposit: 'الحد الأدنى للإيداع', wagering: 'متطلبات الرهان', bets: 'الرهانات المؤهلة', deadline: 'المهلة', code: 'حالة الرمز', guide: 'خطوات التحقق', steps: [
+    bonus: 'العرض والمكافأة المعلنان', deposit: 'الحد الأدنى للإيداع', wagering: 'متطلبات الرهان', bets: 'الرهانات المؤهلة', deadline: 'المهلة', code: 'حالة الرمز', guide: 'خطوات التحقق', steps: [
       ['افتح الموقع الرسمي', 'استخدم رابط الشريك في BTTSPredict وتحقق من النطاق والبلد والعملة الظاهرة. الصفحة المخصصة لبلد معين لا تثبت الشروط المتاحة في الأسواق الأخرى.'],
       ['اعثر على خانة الرمز', 'ابحث عن خانة باسم promo code أو partner code أو referral code. قد يتغير موضعها حسب النموذج والتطبيق وإصدار الموقع.'],
       ['أدخل الرمز كما هو', 'انسخ الرمز المعروض في هذه الصفحة مع الحفاظ على الأحرف الكبيرة والصغيرة. لا تنشئ حساباً ثانياً إذا رُفض الرمز أو نسيت إدخاله.'],
@@ -148,7 +146,6 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
           <h3 className="font-bold text-[var(--at-text-1)]">{labels.bonus}</h3>
           <p className="mt-2 text-sm leading-7 text-[var(--at-text-2)]">{values.bonus}</p>
         </section>
-        {bookmaker === '1xbet' ? <OneXbetCountryCaps lang={lang} /> : null}
         <section className="mt-5" aria-label={labels.title}>
           <div className="overflow-x-auto rounded-xl border border-[var(--at-line)]">
             <table className="w-full min-w-[460px] border-collapse text-start text-sm">
