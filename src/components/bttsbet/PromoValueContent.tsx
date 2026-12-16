@@ -45,7 +45,7 @@ const LABELS = {
       ['Le bonus est-il immédiatement retirable ?', 'Pas nécessairement. Un solde promotionnel peut être soumis à un wagering, à des limites de retrait ou à des conditions de conversion.'],
       ['Que faire si le champ n’apparaît pas ?', 'Ne supposez pas que le code sera ajouté après coup. Demandez au support où et à quel moment un code partenaire peut être enregistré.'],
     ],
-    source: 'Conditions publiques consultées le 16 décembre 2026. Les règles affichées dans le compte de l’utilisateur prévalent sur ce résumé.',
+    source: 'Conditions publiques consultées le 16 décembre 2026 lorsque les pages officielles étaient accessibles. Toute donnée non confirmée est explicitement signalée ; les règles affichées dans le compte prévalent sur ce résumé.',
     official: 'Consulter le règlement officiel', resources: 'Ressources BTTSPredict', results: 'Résultats vérifiés', history: 'Historique', method: 'Méthodologie', hub: 'Tous les codes promo',
   },
   en: {
@@ -64,7 +64,7 @@ const LABELS = {
       ['Can I withdraw the bonus immediately?', 'Not necessarily. A promotional balance may be subject to wagering, withdrawal limits or conversion rules.'],
       ['What if the field does not appear?', 'Do not assume the code can be added later. Ask support where and when a partner code can be registered.'],
     ],
-    source: 'Public terms checked on 16 December 2026. The rules shown in the user account take priority over this summary.',
+    source: 'Public terms checked on 16 December 2026 where official pages were accessible. Unconfirmed data is labelled explicitly; the rules shown in the account take priority over this summary.',
     official: 'Read official rules', resources: 'BTTSPredict resources', results: 'Verified results', history: 'History', method: 'Methodology', hub: 'All promo codes',
   },
   ar: {
@@ -83,7 +83,7 @@ const LABELS = {
       ['هل يمكن سحب المكافأة فوراً؟', 'ليس بالضرورة. قد يخضع رصيد المكافأة لمتطلبات رهان أو حدود سحب أو قواعد تحويل.'],
       ['ماذا أفعل إذا لم تظهر الخانة؟', 'لا تفترض إمكانية إضافة الرمز لاحقاً. اسأل الدعم أين ومتى يمكن تسجيل رمز الشريك.'],
     ],
-    source: 'تمت مراجعة الشروط العامة في 16 ديسمبر 2026. القواعد الظاهرة في حساب المستخدم لها الأولوية على هذا الملخص.',
+    source: 'تمت مراجعة الشروط العامة في 16 ديسمبر 2026 عندما كانت الصفحات الرسمية متاحة. تم توضيح البيانات غير المؤكدة صراحةً؛ والقواعد الظاهرة في الحساب لها الأولوية على هذا الملخص.',
     official: 'قراءة القواعد الرسمية', resources: 'موارد BTTSPredict', results: 'النتائج الموثقة', history: 'السجل', method: 'المنهجية', hub: 'جميع الرموز الترويجية',
   },
 } as const
