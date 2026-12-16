@@ -22,9 +22,6 @@ export default function LinebetClient() {
         title={promoSeoH1('linebet', 'fr', 'senegal')}
         badge="CODE PARTENAIRE LINEBET · SÉNÉGAL"
         intro="BTTSPredict présente VISION221 comme code partenaire LineBet. Le formulaire public consulté comporte un champ promotionnel, mais cela ne garantit ni l’acceptation du code ni l’attribution d’un bonus."
-        offerHeadline="Avantages partenaires confirmés"
-        offerSub="Bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde."
-        benefits={['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine']}
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
           { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ promotionnel proposé par Linebet lors de l’inscription ou du dépôt.' },
