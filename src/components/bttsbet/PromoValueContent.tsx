@@ -140,10 +140,10 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
         <section className="mt-6">
           <h3 className="text-lg font-bold text-[var(--at-text-1)]">{copy.termsTitle}</h3>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-            {copy.terms.map(([title, description]) => (
-              <li key={title} className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3 sm:p-4">
-                <h4 className="font-semibold text-[var(--at-text-1)]">{title}</h4>
-                <p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{description}</p>
+            {copy.terms.map((term) => (
+              <li key={term[0]} className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3 sm:p-4">
+                <h4 className="font-semibold text-[var(--at-text-1)]">{term[0]}</h4>
+                <p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{term[1]}</p>
               </li>
             ))}
           </ul>
@@ -152,12 +152,12 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
         <section className="mt-6">
           <h3 className="text-lg font-bold text-[var(--at-text-1)]">{copy.stepsTitle}</h3>
           <ol className="mt-3 grid gap-3">
-            {copy.steps.map(([title, description], index) => (
-              <li key={title} className="flex gap-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3 sm:p-4">
+            {copy.steps.map((step, index) => (
+              <li key={step[0]} className="flex gap-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3 sm:p-4">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--at-accent-soft)] text-sm font-extrabold text-[var(--at-accent-bright)]">{String(index + 1).padStart(2, '0')}</span>
                 <div className="min-w-0">
-                  <h4 className="font-semibold text-[var(--at-text-1)]">{title}</h4>
-                  <p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{description}</p>
+                  <h4 className="font-semibold text-[var(--at-text-1)]">{step[0]}</h4>
+                  <p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{step[1]}</p>
                 </div>
               </li>
             ))}
