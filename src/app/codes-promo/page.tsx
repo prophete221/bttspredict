@@ -139,15 +139,15 @@ export default function CodesPromoHubPage() {
             <p className={styles.eyebrow}>Codes promo · accès directs</p>
             <h1 className={styles.title}>Codes promo bookmakers 2026 : les codes promo</h1>
             <p className={styles.intro}>
-              Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz :
+              Retrouvez les codes promo de 1xBet Global, LineBet, MelBet et 888Starz :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
               <strong> btts221</strong> (888Starz). La disponibilité des services, les moyens de paiement et les promotions varient selon le pays. Consultez les conditions affichées par chaque opérateur avant de vous inscrire ou de déposer. 18+.
             </p>
           </div>
-          <div className={styles.heroAside} aria-label="Résumé des partenaires">
-            <span className={styles.heroAsideLabel}>Répertoire partenaires</span>
+          <div className={styles.heroAside} aria-label="Résumé des codes promo">
+            <span className={styles.heroAsideLabel}>Répertoire des codes promo</span>
             <strong>04</strong>
-            <span>codes partenaires</span>
+            <span>codes promo</span>
             <div className={styles.heroRule} />
             <small>Code exact · guide dédié · accès opérateur</small>
           </div>
@@ -158,7 +158,7 @@ export default function CodesPromoHubPage() {
             <section key={b.id} className={styles.card} data-partner={b.id}>
               <div className={styles.cardTop}>
                 <span className={styles.cardBrand}>{b.name}</span>
-                <span className={styles.cardType}>Code partenaire</span>
+                <span className={styles.cardType}>Code promo</span>
               </div>
               <h2 className={styles.cardTitle}>
                 Code promo {b.name} <span className={styles.code}>{b.code}</span>
