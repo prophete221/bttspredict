@@ -37,7 +37,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE 1XBET',
       title: promoSeoH1('1xbet', 'fr'),
-      intro: 'Le code vipbtts est le code partenaire BTTSPredict pour 1xBet. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.',
+      intro: 'Le code vipbtts est le code promo BTTSPredict pour 1xBet. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.',
       steps: [
         { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
@@ -47,7 +47,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: '1XBET PARTNER CODE',
       title: promoSeoH1('1xbet', 'en'),
-      intro: 'vipbtts is BTTSPredict’s partner code for 1xBet. Check the offers available in your country and the terms shown in your account before depositing.',
+      intro: 'vipbtts is BTTSPredict’s promo code for 1xBet. Check the offers available in your country and the terms shown in your account before depositing.',
       steps: [
         { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter vipbtts in the partner or promotion field shown during registration, before submitting the form.' },
@@ -57,7 +57,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك 1XBET',
       title: promoSeoH1('1xbet', 'ar'),
-      intro: 'vipbtts هو رمز الشريك لدى BTTSPredict لـ 1xBet. راجع العروض المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.',
+      intro: 'vipbtts هو الرمز الترويجي لدى BTTSPredict لـ 1xBet. راجع العروض المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ vipbtts', desc: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل vipbtts في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل تأكيد النموذج.' },
@@ -69,7 +69,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'VISION221 est le code partenaire BTTSPredict pour LineBet. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.',
+      intro: 'VISION221 est le code promo BTTSPredict pour LineBet. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
@@ -79,7 +79,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'VISION221 is BTTSPredict’s partner code for LineBet. Check the offers available in your country and the terms shown in your account before depositing.',
+      intro: 'VISION221 is BTTSPredict’s promo code for LineBet. Check the offers available in your country and the terms shown in your account before depositing.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
@@ -89,7 +89,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك LINEBET',
       title: promoSeoH1('linebet', 'ar'),
-      intro: 'VISION221 هو رمز الشريك لدى BTTSPredict لـ LineBet. راجع العروض المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.',
+      intro: 'VISION221 هو الرمز الترويجي لدى BTTSPredict لـ LineBet. راجع العروض المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
