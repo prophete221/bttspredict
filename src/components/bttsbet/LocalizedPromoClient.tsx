@@ -24,7 +24,7 @@ const INFO: Record<BookmakerId, {
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 % plafonné à 130 000 XOF dans les marchés africains ciblés. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
+      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 % plafonné à 130 000 XOF dans tous les pays. Cette page cible les marchés africains. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
