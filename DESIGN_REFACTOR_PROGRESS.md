@@ -3140,3 +3140,36 @@ Le propriétaire autorise explicitement la mise à jour documentaire, la mise en
 - Contrôle du diff antérieur : 23 fichiers au périmètre promo/docs/tests ; aucun changement volontaire aux destinations affiliées, codes promo, tracking ou `rel="sponsored"`. La mention de divulgation d'affiliation reste présente. La suppression du lien vers les conditions du programme affilié MelBet concerne le lien de programme, et non le lien utilisateur vers le bonus. Pas de modification des pages SEO protégées, pronostics, historiques VIP, paiements ou API.
 - Les résultats verts sont attachés au HEAD ci-dessus. Toute nouvelle modification invaliderait cette validation et imposerait de relancer les contrôles.
 - Fusion autorisée par le propriétaire dans la conversation ; stratégie de publication code-only : utiliser le marqueur `[code-only]` dans le titre du commit de merge pour éviter le rafraîchissement des pronostics/données sportives. Aucun merge ni déploiement n'est encore déclaré dans cette entrée.
+
+
+---
+
+# CONTINUITÉ — PR #241 FUSIONNÉE / PUBLICATION EN COURS — 16 DÉCEMBRE 2026
+
+## Référence Git vérifiée
+- Dépôt : `prophete221/bttspredict`.
+- PR #241 : https://github.com/prophete221/bttspredict/pull/241 — état GitHub : fusionnée.
+- Commit de fusion et `main` observé : `fdc336c2563deb144db9878a0dc6ab52304eae34`.
+- Commit de correction de la FAQ pied de page : `38d1a5014fd26f4641f75f10435edf3f12948d03`.
+- Commit documentaire de validation avant merge sur la branche PR : `806d156592e56c91d3b9efc0429507836403c406`.
+- Branche documentaire actuelle : `docs/session-continuity-pr241-2026-12-16`, créée depuis le SHA main ci-dessus. Cette mise à jour est proposée via PR ; aucun changement direct sur `main`.
+
+## Résultats vérifiés
+- CI sur le dernier HEAD corrigé : run `49922527783`, conclusion `success` (tests, gardes, lint, typecheck et build statique).
+- Audit visuel : run `49922528075`, conclusion `success`. Artefact `bttspredict-visual-review-evidence`, ID `17057013478`. Captures Playwright téléchargées et ouvertes pour inspection ; échantillon contrôlé : hub promo et MelBet FR/EN/AR, mobile 390 px et desktop 1440 px. L'arabe RTL était respecté dans cet échantillon. Cela ne constitue pas une inspection exhaustive de toutes les pages ni une vérification publique post-déploiement.
+- Modifications promo : formulations publiques de partenariat neutralisées en français, anglais et arabe ; codes promo existants conservés. Une occurrence restante dans la FAQ globale du footer a été corrigée dans `src/lib/constants.ts`.
+- Revue du diff effectuée avant merge : aucune modification volontaire aux destinations affiliées, au tracking ou à `rel="sponsored"`; la divulgation d'affiliation a été conservée. Pages SEO protégées, pronostics, historiques VIP, paiements et API hors périmètre.
+
+## Publication : état non final
+- Workflow push : run `49926087794` — https://github.com/prophete221/bttspredict/actions/runs/49926087794.
+- Dernier état consulté : `in_progress`, job `deploy` ; l'étape `Install dependencies` était en cours. Aucun résultat final de transfert FTP ou de vérification du site public n'est encore confirmé dans cette entrée.
+- Le workflow `deploy.yml` a été lu : le marqueur `[code-only]` saute les étapes ESPN/pronostics et Gemini, utilise le mode de build code-only, évite le pruning distant et laisse les données/archives intactes. La ligne de commande de merge contient bien ce marqueur.
+- Le job de déploiement doit être suivi jusqu'à sa conclusion. Vérifier ensuite les routes promo publiques FR/EN/AR, canonicals/hreflang et rendu ; ne pas déclarer la publication terminée avant ces preuves.
+
+## Prochaine tâche confirmée
+1. Suivre le run `49926087794` jusqu'à `success` ou relever précisément l'échec.
+2. Si le workflow réussit, vérifier les pages publiques FR/EN/AR et les liens/code promo ; conserver des preuves réelles.
+3. Mettre à jour cette continuité avec la conclusion réelle du déploiement et les vérifications publiques.
+4. Reprendre ensuite la prochaine tâche réellement inachevée dans cette feuille de route, après lecture complète de la liste noire et vérification de l'état GitHub courant.
+
+Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR #241. La PR #241 est une PR historique fusionnée, pas une base de travail à réutiliser.
