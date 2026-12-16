@@ -6,7 +6,7 @@ import styles from '@/components/bttsbet/PromoHub.module.css'
 const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/codes-promo`
 const EN_URL = `${SITE_URL}/en/promo-codes`
-const TITLE = 'Codes promo bookmakers 2026 : 1xBet, Linebet, Melbet, 888Starz'
+const TITLE = 'Codes promo bookmakers 2026 : 1xBet Global, Linebet, Melbet, 888Starz'
 const DESCRIPTION = 'Les quatre codes promo suivis par BTTSPredict : vipbtts (1xBet), VISION221 (Linebet), Bttswin (Melbet) et btts221 (888Starz). Où saisir chaque code, guides complets et vérifications avant dépôt. 18+.'
 
 export const metadata: Metadata = {
