@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'Code partenaire vipbtts. Bonus sportif annoncé de 300 % ; plafond et éligibilité à vérifier selon le pays du compte.',
+    offer: 'Code partenaire vipbtts. Bonus sportif annoncé de 300 % ; plafond de 78 000 XOF au Sénégal et référence de 130 € ailleurs. Dépôt 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum, délai 30 jours.',
     guideHref: '/code-promo-1xbet',
     enHref: '/en/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'Code partenaire VISION221. Bonus annoncé de 200 % plafonné à 130 000 XOF ; dépôt minimum 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum et délai de 30 jours, sous réserve de disponibilité locale.',
+    offer: 'Code partenaire VISION221. Bonus annoncé de 200 % ; plafond de 78 000 XOF au Sénégal et référence de 130 € ailleurs. Dépôt 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum, délai 30 jours.',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'Code partenaire Bttswin. Bonus annoncé de 200 % ; conditions et rattachement exact du code à l’offre à confirmer dans le compte MelBet.',
+    offer: 'Code partenaire Bttswin. Bonus annoncé de 200 % ; plafond de 78 000 XOF au Sénégal et référence de 130 € ailleurs. Dépôt 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum, délai 30 jours.',
     guideHref: '/code-promo-melbet',
     enHref: '/en/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Code partenaire btts221. Les conditions propres à ce code et son éligibilité doivent être confirmées dans votre compte 888Starz.',
+    offer: 'Code partenaire btts221. Bonus sportif annoncé de 300 % ; plafond de 78 000 XOF au Sénégal et référence de 130 € ailleurs. Dépôt 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum, délai 30 jours.',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -118,8 +118,8 @@ function faqJsonLd() {
       },
       {
         '@type': 'Question',
-        name: 'Où saisir le code 888Starz btts221 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Copiez btts221 et vérifiez où 888Starz accepte les codes partenaires. Les conditions propres au code et son éligibilité doivent être confirmées dans votre compte 888Starz.' },
+        name: 'Quel bonus est annoncé avec le code 888Starz btts221 ?',
+        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict annonce un bonus sportif de 300 %, avec les conditions de mise communes : dépôt minimum 1 €, wagering x5, combiné d’au moins 3 sélections à 1,40 minimum et délai de 30 jours. Plafond de référence : 78 000 XOF au Sénégal et 130 € ailleurs. Vérifiez l’éligibilité dans votre compte.' },
       },
     ],
   }
@@ -141,7 +141,7 @@ export default function CodesPromoHubPage() {
             <p className={styles.intro}>
               BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
-              <strong> btts221</strong> (888Starz). Cette page récapitule les codes et renvoie vers les conditions propres à chaque opérateur. Les offres, plafonds, dépôts minimums et règles de mise ne sont pas identiques d’une marque à l’autre. Vérifiez toujours le pays, l’éligibilité et le récapitulatif affiché dans votre compte avant de déposer. 18+.
+              <strong> btts221</strong> (888Starz). Cette page récapitule les codes et renvoie vers les conditions propres à chaque opérateur. Le pourcentage du bonus varie selon le bookmaker ; les conditions de référence sont communes : dépôt minimum de 1 €, wagering x5, combiné d’au moins 3 sélections à 1,40 minimum chacune et délai de 30 jours. Le plafond de référence est de 78 000 XOF au Sénégal et de 130 € dans les autres marchés. Vérifiez l’offre affichée dans votre compte avant de déposer. 18+.
             </p>
           </div>
           <div className={styles.heroAside} aria-label="Résumé des partenaires">
@@ -202,7 +202,7 @@ export default function CodesPromoHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel code promo Linebet pour le Sénégal ?</h3>
-              <p className={styles.faqAnswer}>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). BTTSPredict annonce un bonus de 200 % plafonné à 130 000 XOF. Vérifiez la disponibilité locale et les conditions dans votre compte.</p>
+              <p className={styles.faqAnswer}>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). BTTSPredict annonce un bonus de 200 %, plafonné à 78 000 XOF au Sénégal et à 130 € de référence dans les autres marchés. Vérifiez l’offre affichée dans votre compte.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
