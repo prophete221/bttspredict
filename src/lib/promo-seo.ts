@@ -129,7 +129,7 @@ export function promoSeoDescription(
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet') {
     if (lang === 'fr') return `Linebet : code VISION221, bonus 200 % jusqu’à 130 000 XOF, dépôt 1 €, wagering x5. Afrique, sous réserve d’éligibilité locale. 18+.`
-    if (lang === 'en') return `Linebet code VISION221: 200% bonus up to XOF 130,000, €1 deposit, x5 wagering. Africa, subject to local eligibility. 18+.`
+    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus up to XOF 130,000, €1 deposit, x5 wagering. Africa, subject to local eligibility. 18+.`
     return `Linebet VISION221: بونص 200% حتى 130,000 XOF، إيداع 1 يورو، رهان x5. أفريقيا وفق الأهلية المحلية. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
