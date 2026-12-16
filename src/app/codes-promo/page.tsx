@@ -198,7 +198,7 @@ export default function CodesPromoHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le code promo 1xBet en 2026 ?</h3>
-              <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Le partenariat 1xBet de BTTSPredict est international. Le code et les promotions disponibles restent soumis aux règles applicables dans le pays du compte.</p>
+              <p className={styles.faqAnswer}>Le code partenaire 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le périmètre du partenariat LineBet ?</h3>
