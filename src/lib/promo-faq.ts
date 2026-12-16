@@ -91,7 +91,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Does the bonus cover casino games?', a: 'This offer covers sports betting. Casino promotions are separate.' },
     ],
     ar: [
-      { q: 'ما رمز MelBet الترويجي Bttswin؟', a: 'رمز الشريك لدى BTTSPredict هو Bttswin، ويبدأ بحرف B كبير.' },
+      { q: 'ما رمز MelBet الترويجي Bttswin؟', a: 'رمز الشريك لدى BTTSPredict هو Bttswin ويبدأ ويبدأ بحرف B كبير.' },
       { q: 'ما المكافأة التي يمنحها Bttswin؟', a: 'يتيح Bttswin مكافأة رياضية بنسبة 200%، بحد أقصى 78,000 XOF في السنغال. والسقف المرجعي في الأسواق الأخرى هو 130 يورو.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية.' },
       { q: 'كيف تعمل متطلبات الرهان؟', a: 'يجب أن يبلغ حجم الرهانات المؤهلة خمسة أضعاف المكافأة المضافة.' },
