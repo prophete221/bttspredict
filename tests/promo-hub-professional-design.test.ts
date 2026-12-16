@@ -23,13 +23,13 @@ describe('promo hubs — professional Glacier Data presentation', () => {
     expect(styles).toContain('prefers-reduced-motion')
   })
 
-  it('gives one consistent activation path backed by the owner-confirmed benefits', () => {
+  it('gives one consistent activation path while keeping unconfirmed terms explicit', () => {
     expect(fr).toContain('saisissez le code dans le champ promotionnel affiché')
     expect(en).toContain('enter the code in the displayed promo-code field')
-    expect(fr).toContain('bonus de 300 %')
-    expect(en).toContain('300% bonus')
-    expect(fr).toContain('free spins')
-    expect(en).toContain('free spins')
+    expect(fr).toContain('Partenariat international 1xBet Global')
+    expect(en).toContain('international partnership')
+    expect(fr).toContain('Offre exacte associée au code à confirmer')
+    expect(en).toContain('must be confirmed with the operator')
     // Restent interdits : inventer un libellé de champ précis ou un « bonus sur les pertes ».
     expect(fr).not.toContain('renseignez le code dans le champ « code promo » du formulaire')
     expect(fr).not.toContain('bonus sur les pertes')

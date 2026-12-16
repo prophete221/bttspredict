@@ -13,12 +13,23 @@ export const SITE = {
   last30Rate: 'Voir /historique',
 }
 
+// RÈGLE PERMANENTE PARTENARIATS : les quatre relations BTTSPredict sont des partenariats internationaux.
+ // Ne jamais les présenter comme des affiliations réservées au Sénégal ou à une région.
+ // Partenariat international ne signifie pas disponibilité légale dans chaque pays :
+ // l'accès, les devises, les offres et les conditions doivent être vérifiés pour le marché et le compte.
+ export const PARTNER_SCOPE_POLICY = {
+   scope: 'international',
+   partners: ['1xbet', 'linebet', 'melbet', '888starz'],
+   neverInferWorldwideAvailability: true,
+   verifyMarketTermsPerAccount: true,
+ } as const
+
 export const AFFILIATE = {
-  // 1xbet — partenaire prioritaire (affilié 2026-11). Code promo : vipbtts
+  // 1xBet Global — programme partenaire international (affilié 2026-11). Ne pas remplacer par 1xbet.sn ou un programme national. Code promo : vipbtts
   // (casse EXACTE fournie par l'affiliateur — ne pas modifier la casse).
   oneXbet: 'https://reffpa.com/L?tag=d_6292935m_1599c_&site=6292935&ad=1599',
   oneXbetDownload: 'https://reffpa.com/L?tag=d_6292935m_45361c_&site=6292935&ad=45361',
-  // Melbet — partenaire affilié (2026-11). Code promo : Bttswin (casse exacte).
+  // MelBet — partenariat international affilié (2026-11). Ne pas transposer automatiquement les règles d'un site national. Code : Bttswin.
   melbet: 'https://refpa3665.com/L?tag=d_6293054m_2170c_&site=6293054&ad=2170',
   melbetDownload: 'https://refpa3665.com/L?tag=d_6293054m_70867c_&site=6293054&ad=70867',
   linebet: 'https://lb-aff.com/L?tag=d_5589568m_22611c_&site=5589568&ad=22611',
@@ -28,7 +39,7 @@ export const AFFILIATE = {
     'https://linebet.press/vision221',
     'https://linebetop.com/en?promocode=VISION221',
   ],
-  // 888starz utilise btts221 — vipbtts est réservé à 1xbet, VISION221 à Linebet,
+  // 888Starz — partenariat international, code btts221 — vipbtts est réservé à 1xBet Global, VISION221 à LineBet,
   // Bttswin à Melbet — ne jamais permuter les codes.
   star888: 'https://888ghta.com/8hwF6V',
   star888Download: 'https://888ghta.com/5o6glw',
@@ -50,7 +61,7 @@ export const VIP_POLICY = {
 // Ne pas réordonner sans validation. Codes = casse exacte de l'affiliateur.
 export const BOOKMAKERS = [
   {
-    id: '1xbet', name: '1xbet', signupLink: AFFILIATE.oneXbet, downloadLink: AFFILIATE.oneXbetDownload,
+    id: '1xbet', name: '1xBet Global', signupLink: AFFILIATE.oneXbet, downloadLink: AFFILIATE.oneXbetDownload,
     promoCode: 'vipbtts', color: 'blue',
     logoFull: '/logos/1xbet-logo.png', logoIcon: '/logos/1xbet-logo.png',
   },

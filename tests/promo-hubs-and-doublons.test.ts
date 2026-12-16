@@ -26,32 +26,28 @@ describe('hubs promotionnels FR/EN', () => {
     expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/codes-promo')).toBe(false)
   })
 
-  it('affiche les quatre codes exacts et la casse verrouillée sur le hub FR', () => {
+  it('affiche les quatre codes exacts et présente les quatre partenariats comme internationaux sur le hub FR', () => {
     const source = readFileSync('src/app/codes-promo/page.tsx', 'utf8')
-    for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) {
-      expect(source).toContain(code)
-    }
+    for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) expect(source).toContain(code)
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Confiance : les avantages partenaires confirmés sont affichés sur le hub FR.
-    expect(source).toMatch(/Avantages confirmés pour tous les partenaires|avantages partenaires confirmés/)
-    expect(source).toMatch(/bonus de 300 %/)
-    expect(source).toMatch(/cashback/)
-    expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
-    expect(source).not.toMatch(/garanti|guaranteed/i)
-    expect(source).not.toMatch(/non confirmées|pas confirmées|n’ont pas été confirmées/)
+    expect(source).toContain('quatre partenariats internationaux')
+    expect(source).toContain('Partenariat international 1xBet Global')
+    expect(source).toContain('Partenariat international MelBet')
+    expect(source).toContain('Partenariat international 888Starz')
+    expect(source).not.toMatch(/utilisable dans tous les pays du monde|bonus de 300 %, cashback|cashback, bonus hebdomadaires/)
   })
 
-  it('affiche les quatre codes exacts sur le hub EN et renvoie vers le hub FR', () => {
+  it('affiche les quatre codes exacts et les partenariats internationaux sur le hub EN', () => {
     const source = readFileSync('src/app/en/promo-codes/page.tsx', 'utf8')
-    for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) {
-      expect(source).toContain(code)
-    }
+    for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) expect(source).toContain(code)
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toMatch(/300% bonus, cashback, weekly bonuses and free spins every week/)
-    expect(source).toMatch(/every country worldwide/)
-    expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
+    expect(source).toContain('four international bookmaker partnerships')
+    expect(source).toContain('1xBet Global')
+    expect(source).toContain('MelBet international partnership')
+    expect(source).toContain('888Starz international partnership')
+    expect(source).not.toMatch(/every country worldwide|300% bonus, cashback|free spins every week/)
   })
 
 

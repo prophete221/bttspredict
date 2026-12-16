@@ -33,7 +33,7 @@ describe('hiérarchie mobile 888Starz', () => {
   it.each(languages)('ne présente pas comme acquises les conditions non confirmées - %s', (lang) => {
     const html = renderToStaticMarkup(createElement(Star888PromoClient, { lang, variant: 'main' }))
     expect(html).toMatch(/btts221/)
-    expect(html).toMatch(/not confirmed|non confirm|غير مؤكدة/i)
+    expect(html).toMatch(/to be confirmed|remain to be confirmed|reste(nt)? à confirmer|بحاجة إلى تأكيد/i)
     expect(html).not.toMatch(/300% bonus|bonus de 300 %|مكافأة 300%/)
     expect(html).not.toMatch(/every country worldwide|tous les pays du monde|جميع دول العالم/)
   })
