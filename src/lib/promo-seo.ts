@@ -138,7 +138,7 @@ export function promoSeoDescription(
     return `برومو كود Linebet VISION221: بونص 200% حتى 130,000 XOF، إيداع 1 يورو، رهان x5. أفريقيا وفق الأهلية المحلية. +18.`
   }
   if (bookmaker === 'melbet' && variant === 'main') {
-    if (lang === 'fr') return `Code promo MelBet Bttswin ${year} : bonus sportif de 200 %, plafond de 78 000 XOF au Sénégal. Dépôt dès 1 €, wagering x5, combinés de 3 sélections à 1,40 minimum, 30 jours. 18+.`
+    if (lang === 'fr') return `Code promo MelBet Bttswin ${year} : bonus 200 %, plafond Sénégal 78 000 XOF. Dépôt 1 €, wagering x5, combiné 3 sélections à 1,40. 18+.`
     if (lang === 'en') return `MelBet promo code Bttswin: 200% bonus, XOF 78,000 Senegal cap, €1 deposit, x5 wagering. 3-selection accumulator, 1.40 minimum odds. 18+.`
     return `برومو كود MelBet Bttswin: بونص 200%، سقف السنغال 78,000 XOF، إيداع 1 يورو، رهان x5. تجميعي 3 اختيارات، معامل 1.40. +18.`
   }
