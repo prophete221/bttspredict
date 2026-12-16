@@ -23,6 +23,10 @@ export type PromoLandingProps = {
   title: string
   badge: string
   intro: string
+  /** Legacy props retained for call-site compatibility; not rendered because claims require operator verification. */
+  offerHeadline?: string
+  offerSub?: string
+  benefits?: string[]
   steps: { n: string; title: string; desc: string }[]
   faq: { q: string; a: string }[]
   labels?: Partial<{
