@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import MelbetPartnerConditions from '@/components/bttsbet/MelbetPartnerConditions'
 import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
 
-describe('Melbet Bttswin manager-confirmed terms', () => {
+describe('Melbet Bttswin country-specific terms', () => {
   it('renders all twelve country amounts exactly as supplied in French', () => {
     const html = renderToStaticMarkup(createElement(MelbetPartnerConditions, { lang: 'fr' }))
     for (const value of [
@@ -28,6 +28,8 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
   it('does not invent Senegal amounts and states the current geographic exclusions', () => {
     const html = renderToStaticMarkup(createElement(MelbetPartnerConditions, { lang: 'fr' }))
     expect(html).toContain('Sénégal : code actif, conditions selon l’offre locale')
+    expect(html).toContain('Les montants du tableau sont indiqués dans la devise locale.')
+    expect(html).not.toContain('Bttswin fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 %')
     expect(html).toContain('Côte d’Ivoire')
     expect(html).toContain('Royaume-Uni')
     expect(html).toContain('dépôt minimum et les plafonds applicables')
@@ -44,6 +46,10 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
     expect(ar).toContain('dir="rtl"')
     expect(ar).toContain('السنغال')
     expect(ar).toContain('Bttswin')
+    expect(ar).toContain('<bdi dir="ltr" class="inline-block">38 550 KES</bdi>')
+    expect(ar).toContain('<bdi dir="ltr" class="inline-block">25 700 KES</bdi>')
+    expect(ar).not.toContain('KES 550 38')
+    expect(ar).toContain('تُعرض مبالغ الجدول بالعملة المحلية لكل بلد')
     for (const html of [en, ar]) {
       expect(html).toContain('https://melbet.org/bonus/rules/1st')
       expect(html).toContain('https://melbetpartners.com/ru/terms/')
