@@ -3101,3 +3101,17 @@ Le propriétaire autorise explicitement la mise à jour documentaire, la mise en
 - Vérification HTTP et rendu public FR/EN/AR :
 - Textes avant/après documentés :
 - Risques ou blocages :
+
+
+---
+
+# MISE À JOUR — 16 DÉCEMBRE 2026 — RÉDACTION PROMOTIONNELLE SANS MISE EN AVANT DES PARTENARIATS
+
+- Décision du propriétaire : les pages et blocs promotionnels ne doivent plus présenter les bookmakers comme des « partenaires » de BTTSPredict ni employer « code partenaire » comme argument commercial.
+- Portée internationale : contenu destiné aux visiteurs de tous les marchés ; ne pas prendre un pays unique comme marché par défaut. La disponibilité de chaque opérateur et de chaque promotion reste conditionnée aux règles effectivement applicables dans le pays de l'utilisateur.
+- Orientation éditoriale : parler de codes promo, d'utilisation, d'inscription, de disponibilité et de conditions locales. Ne pas exposer les communications internes avec les opérateurs.
+- Transparence conservée : les mentions factuelles de liens rémunérés/affiliation dans les emplacements de divulgation et les pages légales ne sont pas supprimées. Ne pas masquer la nature commerciale des liens ni retirer les attributs `rel="sponsored"`.
+- Branche de travail : `fix/remove-public-partnership-copy-global-2026-12-16`, créée depuis `main` au SHA `06d391e075760c029a72e9f00036a4332b5c591a`.
+- Changements éditoriaux commencés sur les composants de codes promo, FAQ FR/EN/AR, hubs promo, liens associés, bloc d'accueil, contenus publics AI/LLM et conditions MelBet.
+- Aucun changement volontaire des codes, URLs affiliées, destinations, règles de suivi, pages SEO protégées, pronostics, historiques, VIP, paiements ou API.
+- État : implémentation partielle ; contrôles, tests, inspection des diff et audit des textes restants à effectuer. Aucune fusion ni aucun déploiement.
