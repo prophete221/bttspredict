@@ -25,7 +25,7 @@ export default function LinebetClient() {
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
           { n: '02', title: 'Saisir le code', desc: 'Si le champ de code apparaît, saisissez VISION221 avant validation. S’il est absent, demandez au support comment enregistrer le code.' },
-          { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si 1xBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
+          { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si LineBet a accepté VISION221 et quelles conditions exactes sont associées à l’offre avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
       />
