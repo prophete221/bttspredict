@@ -74,7 +74,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   melbet: {
     fr: [
       { q: 'Le code partenaire Bttswin est-il actif ?', a: 'Oui. Le responsable partenaire MelBet confirme que Bttswin est actif et fonctionne dans les pays où MelBet est présent, sous réserve de la disponibilité du service et des restrictions locales.' },
-      { q: 'Le code Bttswin donne-t-il droit à un pari gratuit ?', a: 'Le responsable partenaire n’a pas confirmé de pari gratuit associé à Bttswin. Les autres promotions dépendent du pays et doivent être vérifiées dans les offres officielles de votre compte.' },
+      { q: 'Le code Bttswin donne-t-il droit à un pari gratuit ?', a: 'Le responsable partenaire n’a pas confirmé de pari gratuit associé à Bttswin, Les autres promotions dépendent du pays et doivent être vérifiées dans les offres officielles de votre compte.' },
       { q: 'Quel est le pourcentage du bonus ?', a: 'Le responsable communique un bonus de 200 % pour les douze pays détaillés sur cette page. Le dépôt minimum et les plafonds standard et avec code varient selon le pays.' },
       { q: 'Quelles sont les conditions au Sénégal ?', a: 'Le responsable confirme que Bttswin fonctionne au Sénégal, mais le dépôt minimum et les plafonds du bonus au Sénégal restent à confirmer. Consultez le récapitulatif de votre compte avant tout dépôt.' },
       { q: 'Dans quels pays MelBet n’accepte-t-il pas actuellement le trafic ?', a: 'Selon le responsable partenaire, MelBet n’accepte actuellement pas le trafic provenant de Côte d’Ivoire et ne travaille pas avec le Royaume-Uni.' },
@@ -83,7 +83,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ],
     en: [
       { q: 'Is the Bttswin partner code active?', a: 'Yes. MelBet’s partner manager confirms that Bttswin is active and works in countries where MelBet operates, subject to service availability and local restrictions.' },
-      { q: 'Does Bttswin include a free bet?', a: 'The partner manager has not confirmed a free bet linked to Bttswin. Other promotions depend on the country and should be checked in your official account offers.' },
+      { q: 'Does Bttswin include a free bet?', a: 'The partner manager has not confirmed a free bet linked to Bttswin, Other promotions depend on the country and should be checked in your official account offers.' },
       { q: 'What is the bonus percentage?', a: 'The manager reports a 200% bonus for the twelve countries detailed on this page. Minimum deposits and standard and code-linked caps vary by country.' },
       { q: 'What are the terms in Senegal?', a: 'The manager confirms that Bttswin works in Senegal, but the minimum deposit and bonus caps for Senegal are still pending confirmation. Check your account summary before depositing.' },
       { q: 'Where does MelBet currently reject traffic?', a: 'According to the partner manager, MelBet currently does not accept traffic from Côte d’Ivoire and does not operate in the United Kingdom.' },
@@ -91,7 +91,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Are the terms identical in every country?', a: 'No. Currency, minimum deposit, caps, wagering, odds, eligible bets, validity, withdrawals, payments, fees and account verification may vary by country.' },
     ],
     ar: [
-      { q: 'هل يمنح الرمز Bttswin رهاناً مجانياً؟', a: 'لم يؤكد مدير الشراكة وجود رهان مجاني مرتبط بالرمز Bttswin. وتعتمد العروض الأخرى على البلد، لذا يجب التحقق منها ضمن العروض الرسمية في حسابك.' },
+      { q: 'هل يمنح الرمز Bttswin رهاناً مجانياً؟', a: 'لم يؤكد مدير الشراكة وجود رهان مجاني مرتبط بالرمز Bttswin, وتعتمد العروض الأخرى على البلد، لذا يجب التحقق منها ضمن العروض الرسمية في حسابك.' },
       { q: 'كيف أتحقق من الرمز الترويجي MelBet؟', a: 'استخدم الرمز Bttswin في خانة الرمز الترويجي إذا كانت متاحة في بلدك، ثم تحقق من ظهور العرض وشروطه في حسابك قبل إتمام الإيداع.' },
       { q: 'هل رمز الشريك Bttswin نشط؟', a: 'نعم. يؤكد مدير الشراكة في MelBet أن Bttswin نشط ويعمل في البلدان التي تتوفر فيها MelBet، مع مراعاة توفر الخدمة والقيود المحلية.' },
       { q: 'ما نسبة المكافأة؟', a: 'أفاد المدير بأن المكافأة تبلغ 200% في البلدان الاثني عشر المفصلة في هذه الصفحة. ويختلف الحد الأدنى للإيداع وسقف المكافأة العادية وسقفها مع الرمز حسب البلد.' },
