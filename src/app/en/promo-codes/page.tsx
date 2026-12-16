@@ -185,7 +185,7 @@ export default function PromoCodesHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>What is the 1xBet promo code in 2026?</h3>
-              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.</p>
+              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). BTTSPredict advertises a 300% sports bonus. Check the cap, detailed terms and eligibility in your 1xBet account.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
