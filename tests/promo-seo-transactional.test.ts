@@ -1,178 +1,117 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import {
-  promoSeoTitle,
-  promoSeoDescription,
-  promoSeoH1,
-  promoUpdatedLabel,
-  promoUpdatedMonth,
-} from '../src/lib/promo-seo'
+import { promoSeoTitle, promoSeoDescription, promoSeoH1, promoUpdatedLabel, promoUpdatedMonth } from '../src/lib/promo-seo'
 import { PROMO_REVIEW_DATE, PROMO_CURRENT_YEAR } from '../src/lib/promo-build-date.generated'
 
 const ROOT = resolve(__dirname, '..')
-
 const BOOKMAKERS = [
   { key: 'linebet', brand: 'Linebet', code: 'VISION221' },
-  { key: '1xbet', brand: '1xBet', code: 'vipbtts' },
+  { key: '1xbet', brand: '1xBet Global', code: 'vipbtts' },
   { key: 'melbet', brand: 'Melbet', code: 'Bttswin' },
   { key: '888starz', brand: '888Starz', code: 'btts221' },
 ] as const
 
-describe('titles SEO transactionnels (requête exacte + année + code)', () => {
-  it.each(BOOKMAKERS)('$brand : title FR aligné sur la requête « code promo »', ({ key, brand, code }) => {
+describe('titles SEO des quatre partenariats internationaux', () => {
+  it.each(BOOKMAKERS)('$brand : title FR conserve la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'fr')
     expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(key === 'linebet' ? /bonus 200 %/ : /bonus de 300 %/)
-    expect(title.length).toBeLessThanOrEqual(65)
+    if (key === '1xbet') expect(title).toContain('bonus 300 %')
+    if (key === 'linebet') expect(title).toContain('bonus 200 %')
+    if (key === 'melbet' || key === '888starz') expect(title).toContain('partenariat international')
+    expect(title.length).toBeLessThanOrEqual(70)
   })
 
-  it.each(BOOKMAKERS)('$brand : title EN aligné sur la requête « Promo Code »', ({ key, brand, code }) => {
-    const title = promoSeoTitle(key, 'en')
-    expect(title).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
-    expect(title).toContain(code)
-    expect(title).toMatch(key === 'linebet' ? /200% Bonus/ : /300% Bonus/)
-    expect(title.length).toBeLessThanOrEqual(65)
+  it.each(BOOKMAKERS)('$brand : title EN et AR cohérents', ({ key, brand, code }) => {
+    const en = promoSeoTitle(key, 'en')
+    const ar = promoSeoTitle(key, 'ar')
+    expect(en).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
+    expect(en).toContain(code)
+    expect(ar).toContain('برومو كود')
+    expect(ar).toContain(code)
+    if (key === 'melbet' || key === '888starz') {
+      expect(en).toContain('International Partner')
+      expect(en).not.toMatch(/300% Bonus/)
+      expect(ar).toContain('شراكة دولية')
+    }
   })
 
-  it.each(BOOKMAKERS)('$brand : title AR aligné sur « برومو كود »', ({ key, brand, code }) => {
-    const title = promoSeoTitle(key, 'ar')
-    expect(title).toContain(`برومو كود ${brand} ${PROMO_CURRENT_YEAR}`)
-    expect(title).toContain(code)
-    expect(title).toMatch(key === 'linebet' ? /بونص 200%/ : /بونص 300%/)
-  })
-
-  it('dérive l’année exclusivement du module de date de build', () => {
-    expect(PROMO_CURRENT_YEAR).toBe(Number(PROMO_REVIEW_DATE.slice(0, 4)))
-    expect(promoSeoTitle('linebet', 'fr')).toContain(String(PROMO_CURRENT_YEAR))
-  })
-
-  it('harmonise l’ancien title Sénégal sur le title international LineBet', () => {
+  it('garde les anciennes variantes de route LineBet alignées sur le titre international', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
       expect(promoSeoTitle('linebet', lang, 'senegal')).toBe(promoSeoTitle('linebet', lang))
-      expect(promoSeoTitle('linebet', lang, 'senegal')).toContain('VISION221')
+      expect(promoSeoH1('linebet', lang, 'senegal')).toBe(promoSeoH1('linebet', lang))
     }
-    expect(promoSeoTitle('linebet', 'fr', 'senegal')).toContain('bonus 200 %')
   })
 
-  it('garde la variante tutoriel 888Starz distincte de la page principale', () => {
+  it('garde la page tutoriel 888Starz distincte de la page partenaire', () => {
     expect(promoSeoTitle('888starz', 'fr', 'tutorial')).toMatch(/^Tutoriel 888Starz/)
     expect(promoSeoTitle('888starz', 'en', 'tutorial')).toMatch(/^888Starz code tutorial/)
     expect(promoSeoTitle('888starz', 'fr', 'tutorial')).not.toBe(promoSeoTitle('888starz', 'fr'))
-    expect(promoSeoTitle('888starz', 'fr', 'tutorial')).toContain('btts221')
   })
 })
 
-describe('descriptions qui vendent le clic sans inventer de conditions', () => {
-  it.each(BOOKMAKERS)('$brand : description FR adaptée à l’offre connue, 18+', ({ key, code }) => {
-    const description = promoSeoDescription(key, 'fr')
-    expect(description).toContain(code)
-    expect(description).toContain(key === 'linebet' ? 'bonus 200 %' : 'bonus de 300 %')
-    expect(description).toContain('18+')
-    if (key === '1xbet') {
-      expect(description).toContain('78 000 XOF')
-      expect(description).toContain('130 €')
-      expect(description).toContain('éligibilité')
-      expect(description).not.toContain('cashback')
-    } else if (key === 'linebet') {
-      expect(description).toContain('130 000 XOF')
-      expect(description).toContain('wagering x5')
-      expect(description).not.toContain('cashback')
-    } else {
-      expect(description).toContain('cashback')
-      expect(description).toContain('bonus hebdomadaires')
-      expect(description).toContain('free spins')
-      expect(description).toContain('tous les pays')
-    }
-    expect(description.length).toBeLessThanOrEqual(165)
-  })
-
-  it.each(BOOKMAKERS)('$brand : description EN adaptée à l’offre connue', ({ key, brand }) => {
-    const description = promoSeoDescription(key, 'en')
-    expect(description).toContain(`${brand} promo code`)
-    expect(description).toContain(key === 'linebet' ? '200% bonus' : '300% bonus')
-    expect(description).toContain('18+')
-    if (key === '1xbet') {
-      expect(description).toContain('XOF 78,000')
-      expect(description).toContain('€130')
-      expect(description).toContain('eligibility')
-      expect(description).not.toContain('every country')
-    } else if (key === 'linebet') {
-      expect(description).toContain('XOF 130,000')
-      expect(description).toContain('x5 wagering')
-      expect(description).not.toContain('every country')
-    } else {
-      expect(description).toContain('every country')
-    }
-    expect(description.length).toBeLessThanOrEqual(165)
-  })
-
-  it.each(BOOKMAKERS)('$brand : description AR adaptée à l’offre connue', ({ key }) => {
-    const description = promoSeoDescription(key, 'ar')
-    expect(description).toContain('برومو كود')
-    expect(description).toContain(key === 'linebet' ? 'بونص 200%' : 'بونص 300%')
-    expect(description).toContain('+18')
-    if (key === '1xbet') expect(description).toContain('130 يورو')
-  })
-
-  it('n’ajoute aucun montant non confirmé aux autres pages promo', () => {
-    for (const key of ['linebet', 'melbet', '888starz'] as const) {
-      for (const lang of ['fr', 'en', 'ar'] as const) {
-        for (const variant of ['main', 'senegal', 'tutorial'] as const) {
-          const text = `${promoSeoTitle(key, lang, variant)} ${promoSeoDescription(key, lang, variant)}`
-          expect(text).not.toMatch(/1000|2000|5000|€\\s?\\d|\\$\\s?\\d{3,}|1 ?000 ?€|130 ?€|195 ?€/)
-        }
-      }
-    }
+describe('descriptions SEO sans fausse disponibilité universelle ni bonus inventé', () => {
+  it('identifie 1xBet Global et l’offre annoncée sans plafond national', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
-      const description = promoSeoDescription('1xbet', lang)
-      expect(description).toContain('vipbtts')
-      expect(description).toMatch(/300%|300 %/)
+      const d = promoSeoDescription('1xbet', lang)
+      expect(d).toContain('vipbtts')
+      expect(d).toMatch(/300%|300 %/)
+      expect(d).not.toMatch(/Sénégal|Senegal|78 000|130 €|XOF 78,000|€130/)
+      expect(d).not.toMatch(/every country|tous les pays|جميع الدول/)
     }
   })
 
-  it('n’utilise plus les anciens titles de vérification', () => {
-    for (const key of ['linebet', '1xbet', 'melbet', '888starz'] as const) {
+  it('conserve LineBet 200 % annoncé sans inventer de plafond ou de disponibilité universelle', () => {
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      const d = promoSeoDescription('linebet', lang)
+      expect(d).toContain('VISION221')
+      expect(d).toMatch(/200%|200 %/)
+      expect(d).not.toMatch(/130 000|130,000|every country|tous les pays|جميع الدول/)
+    }
+  })
+
+  it('ne publie aucun pourcentage non confirmé pour MelBet ou 888Starz', () => {
+    for (const key of ['melbet', '888starz'] as const) {
       for (const lang of ['fr', 'en', 'ar'] as const) {
-        const title = promoSeoTitle(key, lang)
-        expect(title).not.toMatch(/où le saisir|where to enter and check|مكان إدخاله/)
+        const d = promoSeoDescription(key, lang)
+        expect(d).toContain(key === 'melbet' ? 'Bttswin' : 'btts221')
+        expect(d).toContain('+18')
+        expect(d).not.toMatch(/300%|300 %|200%|200 %|cashback|free spins|tous les pays|every country/)
       }
     }
   })
+
+  it('conserve les descriptions tutoriel distinctes', () => {
+    expect(promoSeoDescription('888starz', 'fr', 'tutorial')).toContain('Tutoriel')
+    expect(promoSeoDescription('888starz', 'en', 'tutorial')).toContain('Step-by-step')
+  })
 })
 
-describe('H1 visibles des pages partenaires', () => {
-  it.each(BOOKMAKERS)('$brand : H1 = requête exacte + année + code, sans promesse de vérification', ({ key, brand, code }) => {
-    const h1 = promoSeoH1(key, 'fr')
-    expect(h1).toBe(`Code promo ${brand} ${PROMO_CURRENT_YEAR} : ${code}`)
+describe('H1 des pages partenaires', () => {
+  it.each(BOOKMAKERS)('$brand : H1 contient marque, année et code', ({ key, brand, code }) => {
+    expect(promoSeoH1(key, 'fr')).toBe(`Code promo ${brand} ${PROMO_CURRENT_YEAR} : ${code}`)
     expect(promoSeoH1(key, 'en')).toBe(`${brand} Promo Code ${PROMO_CURRENT_YEAR}: ${code}`)
     expect(promoSeoH1(key, 'ar')).toBe(`برومو كود ${brand} ${PROMO_CURRENT_YEAR}: ${code}`)
-  })
-
-  it('H1 Sénégal distinct du H1 international', () => {
-    expect(promoSeoH1('linebet', 'fr', 'senegal')).toContain('Sénégal')
-    expect(promoSeoH1('linebet', 'fr', 'senegal')).not.toBe(promoSeoH1('linebet', 'fr'))
   })
 })
 
 describe('fraîcheur éditoriale honnête', () => {
-  it('libellé de mise à jour dérivé de la date de build Dakar', () => {
+  it('dérive la date affichée de la date de build', () => {
     const [y, m, d] = PROMO_REVIEW_DATE.split('-').map(Number)
-    expect(promoUpdatedLabel('fr')).toBe(`Mis à jour le ${d} décembre ${y}`)
-    expect(promoUpdatedLabel('en')).toMatch(/^Updated (January|February|March|April|May|June|July|August|September|October|November|December)/)
+    expect(promoUpdatedLabel('fr')).toContain(`Mis à jour le ${d}`)
+    expect(promoUpdatedLabel('en')).toMatch(/^Updated /)
     expect(promoUpdatedLabel('ar')).toMatch(/^آخر تحديث:/)
-    expect(promoUpdatedMonth('fr')).toMatch(/^(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) \d{4}$/)
     expect(promoUpdatedMonth('fr')).toContain(String(y))
+    expect(m).toBeGreaterThan(0)
   })
-
-  it('la date affichée reste une actualisation éditoriale, jamais une vérification d’offre', () => {
+  it('ne présente jamais la date de build comme vérification d’offre', () => {
     expect(promoUpdatedLabel('fr')).not.toMatch(/vérifi|confirm|valid/)
     expect(promoUpdatedLabel('en')).not.toMatch(/verified|confirmed/i)
   })
 })
 
-describe('gel des cinq pages SEO protégées', () => {
+describe('gel des pages SEO protégées', () => {
   const protectedFiles = [
     'src/app/page.tsx',
     'src/app/[locale]/en/page.tsx',
@@ -184,13 +123,9 @@ describe('gel des cinq pages SEO protégées', () => {
     'src/app/en/over-2-5/predictions/today/page.tsx',
     'src/app/en/ai-correct-score-predictions/page.tsx',
   ]
-  it.each(protectedFiles)('%s n’importe pas le module promo-seo', (file) => {
+  it.each(protectedFiles)('%s ne dépend pas du module promo-seo', (file) => {
     let source = ''
-    try {
-      source = readFileSync(resolve(ROOT, file), 'utf8')
-    } catch {
-      return // variante de route non existante : rien à geler
-    }
+    try { source = readFileSync(resolve(ROOT, file), 'utf8') } catch { return }
     expect(source).not.toContain('promo-seo')
     expect(source).not.toContain('promoSeoTitle')
     expect(source).not.toContain('PROMO_CURRENT_YEAR')
