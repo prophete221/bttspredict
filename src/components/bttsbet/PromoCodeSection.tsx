@@ -47,22 +47,22 @@ const COPY: Record<Lang, {
   aria: string
 }> = {
   fr: {
-    heading: 'Vous ouvrez un compte chez un opérateur partenaire ?',
-    intro: 'Les pronostics BTTSPredict restent gratuits et sans inscription. Si vous vous inscrivez chez l’un de nos opérateurs partenaires, copiez d’abord le code promo correspondant, puis vérifiez les conditions de l’offre directement chez l’opérateur.',
+    heading: 'Vous recherchez un code promo ?',
+    intro: 'Les pronostics BTTSPredict restent gratuits et sans inscription. Retrouvez ci-dessous les codes promo et les guides pour les utiliser. Vérifiez toujours les conditions et la disponibilité de l’offre directement sur le site de l’opérateur.',
     note: '18+ · Les paris comportent un risque de perte · Aucun gain n’est garanti · Liens d’affiliation rémunérés',
-    aria: 'Codes promo des bookmakers partenaires',
+    aria: 'Guides des codes promo',
   },
   en: {
-    heading: 'Opening an account with a partner operator?',
-    intro: 'BTTSPredict picks stay free to read, with no sign-up. If you register with one of our partner operators, copy the matching promo code first, then review the offer terms directly with the operator.',
+    heading: 'Looking for a promo code?',
+    intro: 'BTTSPredict picks stay free to read, with no sign-up. Find the promo codes and usage guides below. Always check offer availability and terms directly on the operator’s website.',
     note: '18+ · Betting carries a risk of loss · No winnings are guaranteed · Paid affiliate links',
-    aria: 'Partner bookmaker promo codes',
+    aria: 'Promo code guides',
   },
   ar: {
-    heading: 'هل تفتح حساباً لدى أحد المشغّلين الشركاء؟',
-    intro: 'تبقى اختيارات BTTSPredict مجانية للتصفح وبدون تسجيل. إذا سجّلت لدى أحد المشغّلين الشركاء، انسخ الرمز الترويجي المناسب أولاً، ثم راجع شروط العرض لدى المشغّل مباشرة.',
+    heading: 'هل تبحث عن رمز ترويجي؟',
+    intro: 'تبقى اختيارات BTTSPredict مجانية للتصفح وبدون تسجيل. اعثر أدناه على الرموز الترويجية وأدلة استخدامها. تحقق دائماً من توفر العرض وشروطه مباشرةً على موقع المشغّل.',
     note: '+18 · المراهنات تنطوي على خطر الخسارة · لا توجد أرباح مضمونة · روابط تسويق بالعمولة',
-    aria: 'رموز المشغّلين الشركاء الترويجية',
+    aria: 'أدلة الرموز الترويجية',
   },
 }
 
