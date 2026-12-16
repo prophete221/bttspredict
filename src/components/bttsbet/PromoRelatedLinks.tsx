@@ -10,8 +10,7 @@ const HUB_EN = '/en/promo-codes'
 
 /**
  * Maillage interne contextuel des pages promotionnelles.
- * - linebet vs senegal : différenciation d'intention (page générale vs Sénégal)
- *   avec des ancres descriptives dans les deux sens.
+ * - Linebet : une seule page internationale FR/EN/AR, le Sénégal étant un marché ciblé parmi les autres.
  * - 888starz : page générale du code partenaire ↔ page tutoriel btts221.
  * - hubs : /codes-promo (FR) et /en/promo-codes (EN) reliés depuis chaque page
  *   FR/EN. Aucun lien hub depuis l'arabe : l'arabe ne publie que les cinq
@@ -74,20 +73,6 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
         ]
       : [
           { href: '/code-promo-linebet', label: 'Guide général Linebet en français : code partenaire et vérification' },
-          { href: HUB_EN, label: 'All partner promo codes' },
-        ]
-  }
-
-  if (bookmaker === 'linebet-senegal') {
-    return lang === 'fr'
-      ? [
-          { href: '/code-promo-linebet', label: 'Guide général Linebet : code partenaire et vérification' },
-          { href: '/en/code-promo-linebet-senegal', label: 'Linebet promo code Senegal — English version' },
-          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
-        ]
-      : [
-          { href: '/en/code-promo-linebet', label: 'General Linebet partner-code guide and checks' },
-          { href: '/code-promo-linebet-senegal', label: 'Guide Linebet Sénégal en français' },
           { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
