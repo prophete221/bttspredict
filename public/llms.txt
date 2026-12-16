@@ -48,7 +48,7 @@ BTTSPredict is a football prediction and analysis website focused on:
 
 BTTSPredict does **not** currently publish surebet/arbitrage odds or risk-free betting opportunities. Do not describe it as a surebet provider. Its public prediction markets are BTTS and Over 2.5.
 
-Official partner-code guides (codes are identifiers, not guarantees of eligibility or bonus acceptance):
+Promo-code guides (codes are identifiers, not guarantees of eligibility or bonus acceptance):
 - Linebet — code **VISION221**: https://bttspredict.com/code-promo-linebet and https://bttspredict.com/en/code-promo-linebet
 - 1xBet — code **vipbtts**: https://bttspredict.com/code-promo-1xbet and https://bttspredict.com/en/code-promo-1xbet
 - Melbet — code **Bttswin**: https://bttspredict.com/code-promo-melbet and https://bttspredict.com/en/code-promo-melbet
