@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'VISION221 partner code: advertised 200% bonus, capped at XOF 78,000 in Senegal and €130 reference elsewhere. €1 minimum deposit, x5 wagering, accumulator with at least 3 selections at minimum odds of 1.40 each, 30 days.',
+    offer: 'VISION221 partner code: advertised 200% bonus capped at XOF 130,000. €1 minimum deposit, x5 wagering, accumulator with at least 3 selections at minimum odds of 1.40 each, 30 days.',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Partner code btts221. Advertised 300% sports bonus, capped at XOF 78,000 in Senegal and €130 reference elsewhere. €1 minimum deposit, x5 wagering, 3 selections at minimum odds of 1.40, 30 days.',
+    offer: 'Partner code btts221 displayed by BTTSPredict. The public sources reviewed do not confirm the specific offer linked to this code; check the bonus, cap and eligibility in your 888Starz account.',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -118,8 +118,8 @@ function faqJsonLd() {
       },
       {
         '@type': 'Question',
-        name: 'What bonus is advertised with the 888Starz btts221 code?',
-        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict advertises a 300% sports bonus with the shared reference terms: €1 minimum deposit, x5 wagering, an accumulator with at least 3 selections at minimum odds of 1.40 each, and 30 days. Reference cap: XOF 78,000 in Senegal and €130 elsewhere. Check eligibility in your account.' },
+        name: 'What should I check with the 888Starz btts221 code?',
+        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict lists btts221 as its 888Starz partner code. The public sources reviewed do not confirm the specific offer linked to this code. Check the bonus, cap, minimum deposit, wagering requirements and eligibility in your account before depositing.' },
       },
     ],
   }
@@ -140,7 +140,7 @@ export default function PromoCodesHubPage() {
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
           <strong> btts221</strong> (888Starz). This hub lists the codes and links to each operator-specific guide.
-          The bonus percentage varies by bookmaker; reference terms are shared: €1 minimum deposit, x5 wagering, an accumulator with at least 3 selections at minimum odds of 1.40 each, and a 30-day period. The reference cap is XOF 78,000 in Senegal and €130 in other markets. Check the offer shown in your account
+          Offers, caps, minimum deposits and wagering rules differ by bookmaker and country. Always check the code, eligibility and offer summary shown in your account before depositing.
           and the offer summary displayed in your account before depositing. 18+.
         </p>
 
@@ -189,7 +189,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
-              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. BTTSPredict advertises a 200% bonus capped at XOF 78,000 in Senegal, with a €130 reference cap in other markets. Check the offer shown in your account.</p>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. BTTSPredict advertises a 200% bonus capped at XOF 130,000 in every country. Check VISION221 acceptance and the terms shown in your account.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
