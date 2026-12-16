@@ -35,9 +35,8 @@ describe('hubs promotionnels FR/EN', () => {
     expect(source).toContain('rel="sponsored nofollow noopener"')
     // Le hub doit présenter les quatre relations comme des partenariats internationaux.
     expect(source).toMatch(/partenariats globaux et non de programmes régionaux/)
+    expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
     expect(source).toMatch(/1xBet Global/)
-    expect(source).toMatch(/bonus de 300 %/)
-    expect(source).toMatch(/cashback/)
     expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
     expect(source).not.toMatch(/garanti|guaranteed/i)
     expect(source).not.toMatch(/non confirmées|pas confirmées|n’ont pas été confirmées/)
@@ -50,6 +49,9 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
+    expect(source).toMatch(/international affiliate partnerships, not regional-only partnerships/)
+    expect(source).toMatch(/vary by account country/)
+    expect(source).not.toMatch(/300% bonus|cashback|weekly bonuses|free spins every week|every country worldwide/i)
     expect(source).toMatch(/international affiliate partnerships, not regional-only partnerships/)
     expect(source).toMatch(/vary by account country/)
     expect(source).not.toMatch(/300% bonus|cashback|weekly bonuses|free spins every week|every country worldwide/i)
