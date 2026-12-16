@@ -120,6 +120,12 @@ if (missingRoutes.length) {
   throw new Error(`Requested visual-audit routes are missing from the build: ${missingRoutes.join(", ")}`);
 }
 const routes = requestedRoutes.length ? [...new Set(requestedRoutes)] : allRoutes;
+const expectedRouteCount = process.env.VISUAL_AUDIT_EXPECTED_ROUTE_COUNT
+  ? Number(process.env.VISUAL_AUDIT_EXPECTED_ROUTE_COUNT)
+  : null;
+if (expectedRouteCount !== null && routes.length !== expectedRouteCount) {
+  throw new Error(`Visual-audit scope mismatch: expected exactly ${expectedRouteCount} routes, received ${routes.length}`);
+}
 console.log(requestedRoutes.length
   ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} requested routes only: ${routes.join(", ")}`
   : `VISUAL_AUDIT_SCOPE full site: ${allRoutes.length} routes`);
