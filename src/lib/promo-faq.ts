@@ -6,19 +6,19 @@ type FAQSet = Record<PromoLang, PromoFaqItem[]>
 const FAQ: Record<PromoBookmakerId, FAQSet> = {
   linebet: {
     fr: [
-      { q: 'Quel est le code partenaire LineBet ?', a: 'Le code est VISION221. Copiez-le exactement et saisissez-le dans le champ prévu par LineBet lors de l’inscription.' },
+      { q: 'Quel est le code partenaire LineBet ?', a: 'Le code est VISION221, à copier exactement puis à saisir dans le champ prévu par LineBet lors de l’inscription.' },
       { q: 'Quelle offre est associée à VISION221 ?', a: 'Consultez les promotions LineBet disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.' },
       { q: 'Le dépôt minimum et les conditions de mise sont-ils fixes ?', a: 'Le dépôt minimum, le plafond et les exigences de mise dépendent de l’offre proposée par LineBet pour votre compte.' },
       { q: 'Les offres LineBet ont-elles les mêmes conditions dans tous les pays ?', a: 'Non. La disponibilité du service, les promotions et l’éligibilité varient selon le pays. Consultez les conditions affichées par LineBet dans votre compte avant de déposer.' },
     ],
     en: [
-      { q: 'What is the LineBet partner code?', a: 'The code is VISION221. Copy it exactly and enter it in the field provided by LineBet during registration.' },
+      { q: 'What is the LineBet partner code?', a: 'The code is VISION221, so copy it exactly and enter it in the field provided by LineBet during registration.' },
       { q: 'Which offer is linked to VISION221?', a: 'Check the LineBet promotions available in your country and the terms displayed in your account before depositing.' },
       { q: 'Are the minimum deposit and wagering terms fixed?', a: 'The minimum deposit, cap and wagering requirements depend on the offer available to your account.' },
       { q: 'Do LineBet offers have the same terms in every country?', a: 'No. Service availability, promotions and eligibility vary by country. Check the terms shown by LineBet for your account before depositing.' },
     ],
     ar: [
-      { q: 'ما رمز الشريك لدى LineBet؟', a: 'الرمز هو VISION221. انسخه كما هو وأدخله في الخانة التي توفرها LineBet أثناء التسجيل.' },
+      { q: 'ما رمز الشريك لدى LineBet؟', a: 'الرمز هو VISION221 انسخه كما هو وأدخله في الخانة التي توفرها LineBet أثناء التسجيل.' },
       { q: 'ما العرض المرتبط بالرمز VISION221؟', a: 'اطّلع على عروض LineBet المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.' },
       { q: 'هل الحد الأدنى للإيداع وشروط الرهان ثابتة؟', a: 'يعتمد الحد الأدنى للإيداع وسقف المكافأة ومتطلبات الرهان على العرض المتاح لحسابك.' },
       { q: 'هل شروط عروض LineBet متطابقة في جميع البلدان؟', a: 'لا. يختلف توفر الخدمة والعروض والأهلية حسب البلد. راجع الشروط الظاهرة في حسابك لدى LineBet قبل الإيداع.' },
@@ -26,21 +26,21 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   },
   '1xbet': {
     fr: [
-      { q: 'Quel est le code partenaire 1xBet ?', a: 'Le code partenaire BTTSPredict est vipbtts. Saisissez-le en minuscules dans le champ prévu par 1xBet.' },
+      { q: 'Quel est le code partenaire 1xBet ?', a: 'Le code partenaire BTTSPredict est vipbtts, à saisir en minuscules dans le champ prévu par 1xBet.' },
       { q: 'Quel bonus donne le code vipbtts ?', a: 'Les offres et les conditions associées à un code peuvent varier. Consultez le récapitulatif affiché par 1xBet dans votre compte avant tout dépôt.' },
       { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum et le plafond dépendent de l’offre disponible pour votre pays et votre compte.' },
       { q: 'Une vérification d’identité peut-elle être demandée ?', a: 'Oui. 1xBet peut demander des justificatifs pour vérifier votre identité ou votre compte, conformément à ses règles et aux exigences locales.' },
       { q: 'Le code fonctionne-t-il dans tous les pays ?', a: 'La disponibilité de 1xBet et l’éligibilité aux promotions dépendent du pays. Consultez le site officiel local et les offres affichées dans votre compte.' },
     ],
     en: [
-      { q: 'What is the 1xBet partner code?', a: 'BTTSPredict’s partner code is vipbtts. Enter it in lowercase in the field provided by 1xBet.' },
+      { q: 'What is the 1xBet partner code?', a: 'BTTSPredict’s partner code is vipbtts, entered in lowercase in the field provided by 1xBet.' },
       { q: 'What bonus does vipbtts provide?', a: 'Offers and code conditions can vary. Check the offer summary shown by 1xBet in your account before depositing.' },
       { q: 'What is the minimum deposit?', a: 'The minimum deposit and bonus cap depend on the offer available for your country and account.' },
       { q: 'Can identity verification be required?', a: 'Yes. 1xBet may request documents to verify your identity or account under its rules and local requirements.' },
       { q: 'Does the code work in every country?', a: '1xBet availability and promotion eligibility depend on the country. Check the official local site and the offers shown in your account.' },
     ],
     ar: [
-      { q: 'ما رمز الشريك لدى 1xBet؟', a: 'رمز الشريك لدى BTTSPredict هو vipbtts. أدخله بالأحرف الصغيرة في الخانة التي توفرها 1xBet.' },
+      { q: 'ما رمز الشريك لدى 1xBet؟', a: 'رمز الشريك لدى BTTSPredict هو vipbtts أدخله بالأحرف الصغيرة في الخانة التي توفرها 1xBet.' },
       { q: 'ما المكافأة التي يمنحها vipbtts؟', a: 'قد تختلف العروض وشروط الرمز. راجع ملخص العرض الظاهر في حسابك لدى 1xBet قبل الإيداع.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'يعتمد الحد الأدنى للإيداع وسقف المكافأة على العرض المتاح لبلدك وحسابك.' },
       { q: 'هل يمكن طلب التحقق من الهوية؟', a: 'نعم. قد تطلب 1xBet مستندات للتحقق من هويتك أو حسابك وفق قواعدها والمتطلبات المحلية.' },
