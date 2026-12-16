@@ -26,14 +26,14 @@ describe('code-only rendered promo page allowlist', () => {
       const block = source.match(/const CODE_ONLY_RENDERED_PAGE_PREFIXES = \[([\s\S]*?)\n\]/)?.[1]
       expect(block, scriptPath).toBeTruthy()
       for (const prefix of expectedPromoPrefixes) {
-        expect(block, String(scriptUrl)).toContain(`'${prefix}'`)
+        expect(block, scriptPath).toContain(`'${prefix}'`)
       }
     }
   })
 
   it('does not enable site-wide rendered HTML publication', () => {
-    for (const scriptUrl of scripts) {
-      const source = readFileSync(scriptUrl, 'utf8')
+    for (const scriptPath of scripts) {
+      const source = readFileSync(resolve(process.cwd(), scriptPath), 'utf8')
       const block = source.match(/const CODE_ONLY_RENDERED_PAGE_PREFIXES = \[([\s\S]*?)\n\]/)?.[1] ?? ''
       const entries = [...block.matchAll(/'([^']+)'/g)].map((match) => match[1])
       expect(entries).not.toContain('index')
