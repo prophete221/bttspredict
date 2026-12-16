@@ -23,9 +23,6 @@ export type PromoLandingProps = {
   title: string
   badge: string
   intro: string
-  offerHeadline: string
-  offerSub: string
-  benefits: string[]
   steps: { n: string; title: string; desc: string }[]
   faq: { q: string; a: string }[]
   labels?: Partial<{
