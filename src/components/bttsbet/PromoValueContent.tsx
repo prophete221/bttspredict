@@ -6,9 +6,9 @@ type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 const FACTS = {
   linebet: {
     name: 'LineBet', code: 'VISION221',
-    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond 130 000 XOF dans tous les pays', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours après activation du bonus', codeStatus: 'Code partenaire VISION221 ; vérifier son acceptation dans le récapitulatif LineBet' },
-    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 130,000 in all countries', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days after bonus activation', codeStatus: 'VISION221 partner code; confirm acceptance in the LineBet offer summary' },
-    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 130,000 XOF في جميع البلدان', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً بعد تفعيل المكافأة', codeStatus: 'رمز الشريك VISION221؛ تحقق من قبوله في ملخص عرض LineBet' },
+    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond 130 000 XOF dans tous les pays', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours', codeStatus: 'Code partenaire VISION221 ; vérifier son acceptation dans le récapitulatif LineBet' },
+    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 130,000 in all countries', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days', codeStatus: 'VISION221 partner code; confirm acceptance in the LineBet offer summary' },
+    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 130,000 XOF في جميع البلدان', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً', codeStatus: 'رمز الشريك VISION221؛ تحقق من قبوله في ملخص عرض LineBet' },
   },
   melbet: {
     name: 'MelBet', code: 'Bttswin',
