@@ -137,9 +137,9 @@ export default function PromoCodesHubPage() {
         <p className={styles.eyebrow}>International bookmaker partnerships · partner codes</p>
         <h1 className={styles.title}>Bookmaker promo codes 2026: BTTSPredict partner codes</h1>
         <p className={styles.intro}>
-          BTTSPredict has international affiliate partnerships, not regional-only partnerships, with 1xBet Global, LineBet, MelBet and 888Starz. The tracked codes are:
+          Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
-          <strong> btts221</strong> (888Starz). These partnerships are international and are not limited to Senegal or one regional market. However, operator access, payment methods and individual promotions may vary by account country. Commercial terms must be checked separately for each operator and offer. 18+.
+          <strong> btts221</strong> (888Starz). Service availability, payment methods and promotions vary by country. Read the terms shown by each operator before registering or depositing. 18+.
         </p>
 
         <div className={styles.grid}>
@@ -186,8 +186,8 @@ export default function PromoCodesHubPage() {
               <p className={styles.faqAnswer}>The 1xBet partner code is <strong>vipbtts</strong> (all lowercase). Check the offers and terms shown by 1xBet for your country and account.</p>
             </div>
             <div className={styles.faqItem}>
-              <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
-              <p className={styles.faqAnswer}><strong>VISION221</strong> is the LineBet partner code. Check the offers available in your country and the terms shown in your account.</p>
+              <h3 className={styles.faqQuestion}>Do LineBet offers have the same terms in every country?</h3>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> is the LineBet partner code. No. Service availability and promotions vary by country. Check the terms shown in your account before depositing.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
