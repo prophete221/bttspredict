@@ -20,7 +20,8 @@ describe('compact promo verification component', () => {
         expect(html).toContain(`lang="${lang}"`)
         expect(html).toContain(`dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`)
         expect(html).toContain(`<bdi dir="ltr">${code}</bdi>`)
-        expect(html).toMatch(/300\s*%|cashback|bonus hebdomadaires|weekly bonuses|free spins/i)
+        expect(html).toMatch(/bonus amount|montant du bonus|مبلغ المكافأة/i)
+        expect(html).not.toMatch(/cashback|free spins|weekly bonuses|tous les pays du monde/i)
         expect(html).toMatch(/code acceptance|code est accepté|قبول الرمز/)
       })
     }
