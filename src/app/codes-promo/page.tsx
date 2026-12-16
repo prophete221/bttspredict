@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'partenariat international BTTSPredict ; code vipbtts associé à une offre sportive annoncée de 300 % du premier dépôt éligible, conditions selon le marché',
+    offer: 'Partenariat international 1xBet Global ; code vipbtts et offre sportive annoncée de 300 % du premier dépôt éligible. Conditions selon le marché et le compte',
     guideHref: '/code-promo-1xbet',
     enHref: '/en/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'partenariat international BTTSPredict ; code vipbtts associé à une offre sportive annoncée de 300 % du premier dépôt éligible, conditions selon le marché',
+    offer: 'Partenariat international MelBet ; code Bttswin. Offre exacte associée au code à confirmer auprès de l’opérateur',
     guideHref: '/code-promo-melbet',
     enHref: '/en/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'partenariat international BTTSPredict ; code vipbtts associé à une offre sportive annoncée de 300 % du premier dépôt éligible, conditions selon le marché',
+    offer: 'Partenariat international 888Starz ; code btts221. Offre exacte associée au code à confirmer auprès de l’opérateur',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -198,7 +198,7 @@ export default function CodesPromoHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le code promo 1xBet en 2026 ?</h3>
-              <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, avec un code utilisable dans tous les pays du monde.</p>
+              <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Le partenariat concerne le programme international 1xBet Global ; l’offre sportive annoncée est de 300 % du premier dépôt éligible, avec conditions selon le marché.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le code partenaire international LineBet ?</h3>
