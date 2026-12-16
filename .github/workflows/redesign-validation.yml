@@ -1,6 +1,7 @@
 name: Redesign branch validation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - redesign/bttspredict-rebuild-final-2026-11-15
