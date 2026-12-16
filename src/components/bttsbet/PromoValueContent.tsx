@@ -126,12 +126,12 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
   const hubHref = lang === 'fr' ? '/codes-promo' : '/en/promo-codes'
   return (
     <article lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-editorial={bookmaker + '-' + lang}
-      className="mx-auto my-6 w-full min-w-0 max-w-5xl overflow-x-clip px-4 sm:px-6">
-      <div className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-7">
+      className="mx-auto my-6 w-full min-w-0 max-w-4xl overflow-x-clip px-4 sm:px-6">
+      <div data-site-card="true" className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-7">
         <header>
           <p className="text-xs font-bold uppercase tracking-wider text-[var(--at-text-3)]">BTTSPredict · {facts.name}</p>
           <h2 className="mt-2 text-xl font-bold text-[var(--at-text-1)] sm:text-2xl">{labels.title}</h2>
-          <p className="mt-3 text-sm leading-7 text-[var(--at-text-2)]">{labels.intro}</p>
+          <p className="mt-3 text-sm leading-7 text-[var(--at-text-2)]">{labels.intro}</p>\n          <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-lg border border-[var(--at-line)] bg-[var(--at-surface-2)] px-3 py-2 text-sm font-semibold text-[var(--at-text-1)]">{labels.code}: <bdi dir="ltr" className="font-mono text-[var(--at-accent-bright)]">{facts.code}</bdi></p>
         </header>
         <section className="mt-5 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-4">
           <h3 className="font-bold text-[var(--at-text-1)]">{labels.bonus}</h3>
