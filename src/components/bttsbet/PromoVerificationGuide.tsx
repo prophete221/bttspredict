@@ -8,8 +8,8 @@ const CODES: Record<PromoBookmakerId, string> = {
 }
 const COPY = {
   fr: { title: 'Avantages du code partenaire', body: 'BTTSPredict présente ce code partenaire avec les avantages confirmés pour tous ses partenaires bookmakers : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine. Le code est utilisable dans tous les pays du monde.' },
-  en: { title: 'Partner code benefits', body: 'BTTSPredict displays this partner code with the benefits confirmed for all its partner bookmakers: 300% bonus, cashback, weekly bonuses and free spins every week. The code is usable in every country worldwide.' },
-  ar: { title: 'مزايا رمز الشريك', body: 'تعرض BTTSPredict رمز الشريك هذا مع المزايا المؤكدة لجميع شركائها: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. الرمز يصلح للاستخدام في جميع دول العالم.' },
+  en: { title: 'Partner code benefits', body: 'BTTSPredict works with bookmakers through international, not regional-only, partnerships. Each offer's availability and terms depend on the account country and the operator's rules.' },
+  ar: { title: 'مزايا رمز الشريك', body: 'تعمل BTTSPredict مع شركات مراهنات ضمن شراكات دولية وليست إقليمية فقط. ويعتمد توفر كل عرض وشروطه على بلد الحساب وقواعد المشغّل.' },
 } as const
 
 export default function PromoVerificationGuide({ bookmaker, lang, variant = 'offer' }: {
