@@ -30,7 +30,7 @@ const COPY = {
       ['Activate the offer', 'If the code is accepted, check the exact offer terms shown in your Linebet account before depositing.'],
     ],
     countryTitle: 'International partnership, country-specific availability',
-    country: 'BTTSPredict\'s partnership with Linebet is international, not Senegal-only or Africa-only. Service access and promotion eligibility still depend on the account country and Linebet's rules.',
+    country: 'BTTSPredict\'s partnership with Linebet is international, not Senegal-only or Africa-only. Service access and promotion eligibility still depend on the account country and Linebet\'s rules.',
     faqTitle: 'Frequently asked questions',
     faq: [
       ['Which code is displayed?', 'VISION221, with capital letters.'],
