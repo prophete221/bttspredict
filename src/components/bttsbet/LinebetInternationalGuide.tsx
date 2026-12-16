@@ -3,15 +3,15 @@ type Lang = 'fr' | 'en' | 'ar'
 const COPY = {
   fr: {
     title: 'Code partenaire Linebet VISION221 : vérification',
-    intro: 'BTTSPredict présente VISION221 comme code partenaire dans le cadre de son partenariat international avec Linebet. La disponibilité du service, l’éligibilité au code et les conditions de l’offre dépendent du pays du compte et des règles de Linebet.',
+    intro: 'VISION221 est le code partenaire BTTSPredict pour LineBet. Les offres disponibles et leurs conditions dépendent du pays et du compte.',
     stepsTitle: 'Comment activer le code',
     steps: [
       ['Copier le code', 'Recopiez VISION221 en respectant les majuscules et sans espace.'],
       ['Saisir le code', 'Entrez VISION221 dans le champ de code promotionnel proposé par Linebet lors de l’inscription ou du dépôt.'],
       ['Activer l’offre', 'Si le code est accepté, consultez dans votre compte les conditions exactes de l’offre affichée par Linebet avant tout dépôt.'],
     ],
-    countryTitle: 'Partenariat international, disponibilité selon le pays',
-    country: 'Le partenariat BTTSPredict–Linebet est international, et non limité au Sénégal ou à l’Afrique. L’accès au service et l’éligibilité à une promotion dépendent toutefois du pays du compte et des règles de Linebet.',
+    countryTitle: 'Disponibilité selon le pays',
+    country: 'Le service LineBet et les promotions proposées peuvent varier selon le pays. Consultez les règles locales avant de vous inscrire.',
     faqTitle: 'Questions fréquentes',
     faq: [
       ['Quel est le code présenté ?', 'VISION221, avec les lettres majuscules.'],
@@ -22,15 +22,15 @@ const COPY = {
   },
   en: {
     title: 'Linebet partner code VISION221: verification',
-    intro: 'BTTSPredict presents VISION221 under its international partnership with Linebet. Service access, code eligibility and offer terms depend on the account country and Linebet\'s rules.',
+    intro: 'VISION221 is BTTSPredict’s partner code for LineBet. Available offers and their terms depend on the country and account.',
     stepsTitle: 'How to activate the code',
     steps: [
       ['Copy the code', 'Copy VISION221 exactly, keeping the capital letters and adding no spaces.'],
       ['Enter the code', 'Type VISION221 into the promo-code field offered by Linebet during sign-up or deposit.'],
       ['Activate the offer', 'If the code is accepted, check the exact offer terms shown in your Linebet account before depositing.'],
     ],
-    countryTitle: 'International partnership, country-specific availability',
-    country: 'BTTSPredict\'s partnership with Linebet is international, not Senegal-only or Africa-only. Service access and promotion eligibility still depend on the account country and Linebet\'s rules.',
+    countryTitle: 'Availability by country',
+    country: 'LineBet services and promotions may vary by country. Check the local rules before registering.',
     faqTitle: 'Frequently asked questions',
     faq: [
       ['Which code is displayed?', 'VISION221, with capital letters.'],
@@ -41,15 +41,15 @@ const COPY = {
   },
   ar: {
     title: 'رمز Linebet الشريك VISION221: التحقق',
-    intro: 'تقدم BTTSPredict الرمز VISION221 ضمن شراكتها الدولية مع Linebet. ويعتمد الوصول إلى الخدمة وأهلية الرمز وشروط العرض على بلد الحساب وقواعد Linebet.',
+    intro: 'VISION221 هو رمز الشريك لدى BTTSPredict لـ LineBet. وتختلف العروض المتاحة وشروطها حسب البلد والحساب.',
     stepsTitle: 'كيفية تفعيل الرمز',
     steps: [
       ['انسخ الرمز', 'انسخ VISION221 كما هو مع الحفاظ على الأحرف الكبيرة ومن دون مسافات.'],
       ['أدخل الرمز', 'اكتب VISION221 في خانة الرمز الترويجي التي توفرها Linebet عند التسجيل أو الإيداع.'],
       ['فعّل العرض', 'إذا تم قبول الرمز، فتحقق من شروط العرض الدقيقة الظاهرة في حساب Linebet قبل الإيداع.'],
     ],
-    countryTitle: 'شراكة دولية وتوفر حسب البلد',
-    country: 'شراكة BTTSPredict مع Linebet دولية وليست مقتصرة على السنغال أو أفريقيا. ومع ذلك، يعتمد الوصول إلى الخدمة وأهلية العرض على بلد الحساب وقواعد Linebet.',
+    countryTitle: 'التوفر حسب البلد',
+    country: 'قد تختلف خدمات LineBet والعروض المتاحة حسب البلد. راجع القواعد المحلية قبل التسجيل.',
     faqTitle: 'الأسئلة الشائعة',
     faq: [
       ['ما الرمز المعروض؟', 'VISION221 مع الحفاظ على الأحرف الكبيرة.'],
