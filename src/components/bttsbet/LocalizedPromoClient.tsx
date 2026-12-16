@@ -73,7 +73,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
-        { n: '03', title: 'Contrôler l’offre', desc: 'Vérifiez le bonus de 200 % (plafond 130 000 XOF), le dépôt minimum de 1 €, le wagering x5, les 3 sélections à 1,40 minimum et le délai de 30 jours dans votre compte.' },
+        { n: '03', title: 'Contrôler l’offre', desc: 'Vérifiez l’offre VISION221 réellement affichée dans votre compte, notamment le plafond, le dépôt, les exigences de mise et la date limite.' },
       ],
     },
     en: {
@@ -83,7 +83,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
-        { n: '03', title: 'Check the offer', desc: 'Confirm the 200% bonus (XOF 130,000 cap), €1 minimum deposit, x5 wagering, 3 selections at minimum 1.40 odds and 30-day period in your account.' },
+        { n: '03', title: 'Check the offer', desc: 'Check the VISION221 offer actually displayed in your account, including its cap, deposit, wagering requirements and deadline.' },
       ],
     },
     ar: {
@@ -93,7 +93,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
-        { n: '03', title: 'تحقق من العرض', desc: 'تأكد من مكافأة 200% (سقف 130,000 XOF)، والحد الأدنى للإيداع 1 يورو، ومتطلبات x5، وثلاثة اختيارات بمعامل 1.40 على الأقل، ومدة 30 يوماً في حسابك.' },
+        { n: '03', title: 'تحقق من العرض', desc: 'تحقق من عرض VISION221 الظاهر فعلياً في حسابك، بما في ذلك السقف والإيداع ومتطلبات الرهان والمهلة.' },
       ],
     },
   },
