@@ -202,7 +202,7 @@ export default function PromoCodesHubPage() {
 
         <p className={styles.disclaimer}>
           Betting is prohibited for under-18s. Sports betting carries risk: only stake what you can afford to lose.
-          BTTSPredict is an independent information site. Its partnerships are international; service availability and offer eligibility depend on the country and each operator’s rules.
+          Service availability and offer eligibility depend on the country and each operator’s rules. Check the terms shown before depositing.
         </p>
       </main>
       <Footer />
