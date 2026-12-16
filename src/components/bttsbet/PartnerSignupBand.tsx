@@ -15,12 +15,12 @@ const PARTNER_CHOICES = [
 export default function PartnerSignupBand({ locale = 'en' }: { locale?: Locale }) {
   const isAr = locale === 'ar'
   const isFr = locale === 'fr'
-  const title = isAr ? 'شركاء BTTSPredict' : isFr ? 'Partenaires BTTSPredict' : 'BTTSPredict partners'
+  const title = isAr ? 'رموز ترويجية' : isFr ? 'Codes promo' : 'Promo codes'
   const sub = isAr
-    ? '1xBet الشريك الرئيسي، ثم Linebet وMelBet و888Starz. تحقق من الشروط والتوفر لدى المشغّل.'
+    ? 'استخدم الرمز المناسب وتحقق من الشروط والتوفر لدى المشغّل.'
     : isFr
-      ? '1xBet est le partenaire principal, suivi de Linebet, MelBet et 888Starz. Vérifiez les conditions et la disponibilité auprès de l’opérateur.'
-      : '1xBet is the primary partner, followed by Linebet, MelBet and 888Starz. Check each operator’s terms and availability.'
+      ? 'Retrouvez les codes disponibles et vérifiez les conditions auprès de chaque opérateur.'
+      : 'Find the available codes and check each operator’s terms and availability.'
   const signup = isAr ? 'زيارة الموقع' : isFr ? 'Consulter' : 'Visit operator'
 
   return (
