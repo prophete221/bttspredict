@@ -1,3 +1,28 @@
+# MISE À JOUR — 16 DÉCEMBRE 2026 — LOT SEO MELBET + 888STARZ (BRANCHE DÉDIÉE, EN VALIDATION)
+
+## Demande et règles confirmées
+- Le propriétaire demande de terminer MelBet et 888Starz dans un seul lot, en reprenant la structure éditoriale de BasketUSA sans copier ses codes ni ses conditions concurrentes.
+- Règle commerciale fournie par le propriétaire : les conditions de mise communes aux quatre partenaires sont identiques ; seul le pourcentage du bonus varie.
+- MelBet : code partenaire Bttswin, bonus 200 %, avec le même plafond de référence que 1xBet (78 000 XOF au Sénégal ; référence 130 € dans les autres marchés). Conditions communes : dépôt minimum 1 €, wagering x5, combiné d'au moins 3 sélections avec cote minimale 1,40 par sélection, délai de 30 jours.
+- 888Starz : code partenaire btts221. La page existante annonçait 300 % ; ce taux a été conservé comme valeur éditoriale de départ. Les conditions communes ci-dessus sont appliquées. Le taux 300 % n'a pas été nouvellement confirmé par un document distinct du partenaire dans cette session.
+- Les mentions de cashback, bonus hebdomadaires, free spins, offres mondiales non démontrées et formulations répétées « non confirmé » ont été retirées des contenus transactionnels de ces deux fiches.
+
+## Modifications sur branche isolée
+- Branche : `seo/melbet-888starz-promo-batch-2026-12-16`, créée depuis main au SHA `da2aec07f6fe26886dbb28cb1213485f696b19ab`.
+- Pages MelBet FR/EN/AR : bonus 200 %, plafond Sénégal 78 000 XOF, dépôt 1 €, x5, 3 sélections à 1,40, 30 jours.
+- Pages 888Starz FR/EN/AR : bonus 300 %, plafond Sénégal 78 000 XOF, dépôt 1 €, x5, 3 sélections à 1,40, 30 jours.
+- Titles, descriptions, introductions, fiches de conditions et FAQ FR/EN/AR harmonisés ; codes et URLs affiliées conservés.
+- Les pages rendues des deux marques ont été ajoutées à l'allowlist ciblée des déploiements code-only et au test de régression. Aucun HTML global ni page SEO protégée n'est autorisé par cette exception.
+- Fichiers modifiés : `src/app/code-promo-melbet/MelbetClient.tsx`, `src/components/bttsbet/LocalizedPromoClient.tsx`, `src/components/bttsbet/Star888PromoClient.tsx`, `src/components/bttsbet/PromoValueContent.tsx`, `src/lib/promo-faq.ts`, `src/lib/promo-seo.ts`, scripts FTP et test d'allowlist.
+
+## Validation et publication
+- Diff de branche : 9 fichiers modifiés, 0 fichier supprimé ; branche 12 commits devant main et 0 derrière au moment de cette entrée.
+- CI, lint, typecheck et build doivent tous être verts avant fusion.
+- Après fusion, publication prévue via le workflow code-only ciblé : uniquement shells HTML/RSC et assets nécessaires pour MelBet/888Starz FR/EN/AR ; aucun rafraîchissement de pronostics, historique VIP, transferts, archives ou données sportives.
+- Vérifications de production obligatoires : contenu exact des 6 routes, titles/descriptions, canonical, hreflang, statut HTTP, présence des codes et des conditions ; comparer la version servie aux nouveaux fichiers pour exclure un cache ou un ancien HTML.
+
+---
+
 # MISE À JOUR — 16 DÉCEMBRE 2026 — MIGRATION SEO LINEBET PANAFRICAINE (PR #229, VALIDATION EN COURS)
 
 ## Demande et conditions confirmées

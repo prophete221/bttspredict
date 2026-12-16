@@ -30,7 +30,7 @@ export type PromoSeoBookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 const BRAND: Record<PromoSeoBookmaker, string> = {
   linebet: 'Linebet',
   '1xbet': '1xBet',
-  melbet: 'Melbet',
+  melbet: 'MelBet',
   '888starz': '888Starz',
 }
 
@@ -104,6 +104,11 @@ export function promoSeoTitle(
     if (lang === 'en') return `Linebet Promo Code ${year}: VISION221 — 200% Bonus`
     return `برومو كود Linebet ${year}: VISION221 — بونص 200%`
   }
+  if (bookmaker === 'melbet') {
+    if (lang === 'fr') return `Code promo MelBet ${year} : Bttswin — bonus 200 %`
+    if (lang === 'en') return `MelBet Promo Code ${year}: Bttswin — 200% Bonus`
+    return `برومو كود MelBet ${year}: Bttswin — بونص 200%`
+  }
   if (variant === 'senegal') {
     if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 — bonus 200 %`
     if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221 — 200% Bonus`
@@ -116,7 +121,7 @@ export function promoSeoTitle(
 
 /**
  * Meta description qui vend le clic : code exact, avantages confirmés,
- * portée mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
+ * conditions connues, sans promesse de disponibilité mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
  * apparaissent en gras dans la SERP quand ils matchent la recherche.
  */
 export function promoSeoDescription(
@@ -132,10 +137,20 @@ export function promoSeoDescription(
     if (lang === 'en') return `Linebet promo code VISION221: 200% bonus up to XOF 130,000, €1 deposit, x5 wagering. Africa, subject to local eligibility. 18+.`
     return `برومو كود Linebet VISION221: بونص 200% حتى 130,000 XOF، إيداع 1 يورو، رهان x5. أفريقيا وفق الأهلية المحلية. +18.`
   }
+  if (bookmaker === 'melbet' && variant === 'main') {
+    if (lang === 'fr') return `Code promo MelBet Bttswin ${year} : bonus 200 %, plafond Sénégal 78 000 XOF. Dépôt 1 €, wagering x5, combiné 3 sélections à 1,40. 18+.`
+    if (lang === 'en') return `MelBet promo code Bttswin: 200% bonus, XOF 78,000 Senegal cap, €1 deposit, x5 wagering. 3-selection accumulator, 1.40 minimum odds. 18+.`
+    return `برومو كود MelBet Bttswin: بونص 200%، سقف السنغال 78,000 XOF، إيداع 1 يورو، رهان x5. تجميعي 3 اختيارات، معامل 1.40. +18.`
+  }
   if (bookmaker === '1xbet' && variant === 'main') {
     if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de 300 %, dépôt dès 1 €, wagering x5. Sénégal : plafond 78 000 XOF ; 130 € ailleurs selon le pays et l’éligibilité. 18+.`
     if (lang === 'en') return `1xBet promo code vipbtts ${year}: 300% bonus, €1 minimum, x5 wagering. Senegal cap: XOF 78,000; €130 elsewhere, subject to local eligibility. 18+.`
     return `برومو كود 1xBet vipbtts ${year}: بونص 300%، إيداع من 1 يورو، رهان x5. سقف السنغال 78,000 XOF و130 يورو للبلدان الأخرى وفق الأهلية. +18.`
+  }
+  if (bookmaker === '888starz' && variant === 'main') {
+    if (lang === 'fr') return `Code promo 888Starz btts221 : bonus de 300 %, plafond Sénégal 78 000 XOF, dépôt 1 €, wagering x5. Combiné 3 sélections, cote 1,40 minimum. 18+.`
+    if (lang === 'en') return `888Starz promo code btts221: 300% bonus, XOF 78,000 Senegal cap, €1 deposit, x5 wagering. 3-selection accumulator, 1.40 minimum odds. 18+.`
+    return `برومو كود 888Starz btts221: بونص 300%، سقف السنغال 78,000 XOF، إيداع 1 يورو، رهان x5. تجميعي 3 اختيارات، معامل 1.40. +18.`
   }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
@@ -147,9 +162,9 @@ export function promoSeoDescription(
     if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+.`
     return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18.`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} active le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins chaque semaine. Valable dans tous les pays. 18+.`
-  if (lang === 'en') return `${brand} promo code ${year}: ${code} unlocks the 300% bonus, cashback, weekly bonuses and free spins every week. Works in every country. 18+.`
-  return `برومو كود ${brand} ${year}: ${code} يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية كل أسبوع. صالح في جميع الدول. +18.`
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}, bonus sportif de 300 %, dépôt dès 1 €, wagering x5 et combiné de 3 sélections minimum à 1,40. 18+.`
+  if (lang === 'en') return `${brand} promo code ${year}: ${code}, 300% sports bonus, €1 minimum deposit, x5 wagering and 3 selections at 1.40 minimum odds. 18+.`
+  return `برومو كود ${brand} ${year}: ${code}، مكافأة رياضية 300%، إيداع 1 يورو، رهان x5 وتجميعي من 3 اختيارات بمعامل 1.40. +18.`
 }
 
 /**

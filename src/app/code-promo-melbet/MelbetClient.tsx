@@ -23,11 +23,11 @@ export default function MelbetClient() {
         lang="fr"
         title={promoSeoH1('melbet', 'fr')}
         badge="CODE PARTENAIRE MELBET"
-        intro="BTTSPredict présente Bttswin comme code partenaire Melbet. Les conditions de l’offre publique observée au Sénégal sont détaillées plus bas ; leur attribution au code doit être confirmée par MelBet."
+        intro="Le code partenaire MelBet Bttswin donne accès à un bonus sportif de 200 %, plafonné à 78 000 XOF au Sénégal. Dépôt minimum : 1 € ; mise requise : 5 fois le bonus ; combiné d’au moins 3 sélections à une cote minimale de 1,40 chacune ; délai : 30 jours."
         steps={[
           { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
-          { n: '02', title: 'Saisir le code', desc: 'Si MelBet propose un champ de code, saisissez Bttswin avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
-          { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si MelBet a accepté Bttswin et quelle offre précise apparaît dans votre compte avant tout dépôt.' },
+          { n: '02', title: 'Saisir le code', desc: 'Entrez Bttswin dans le champ partenaire ou promotionnel proposé pendant l’inscription.' },
+          { n: '03', title: 'Profiter du bonus', desc: 'Le bonus est de 200 %, dans la limite du plafond applicable. Le wagering est de x5 sur des combinés d’au moins 3 sélections à 1,40 minimum chacune, à réaliser sous 30 jours.' },
         ]}
         faq={getPromoFaq('melbet', 'fr')}
       />

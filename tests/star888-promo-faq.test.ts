@@ -30,11 +30,14 @@ describe('hiérarchie mobile 888Starz', () => {
     expect(html).toContain('order-1')
     expect(html).toContain('order-2')
   })
-  it.each(languages)('ne présente pas comme acquises les conditions non confirmées - %s', (lang) => {
+  it.each(languages)('affiche les conditions partenaires communes et le bonus 888Starz - %s', (lang) => {
     const html = renderToStaticMarkup(createElement(Star888PromoClient, { lang, variant: 'main' }))
     expect(html).toMatch(/btts221/)
-    expect(html).toMatch(/not confirmed|non confirm|غير مؤكدة/i)
-    expect(html).not.toMatch(/300% bonus|bonus de 300 %|مكافأة 300%/)
+    expect(html).toMatch(/300%|300 %/)
+    expect(html).toMatch(/78,000|78 000/)
+    expect(html).toMatch(/x5|خمسة أضعاف/)
+    expect(html).toMatch(/1\.40|1,40/)
+    expect(html).not.toMatch(/cashback|weekly bonus|free spins|bonus hebdomadaires/i)
     expect(html).not.toMatch(/every country worldwide|tous les pays du monde|جميع دول العالم/)
   })
 })

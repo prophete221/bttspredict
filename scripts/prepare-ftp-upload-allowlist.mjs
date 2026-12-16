@@ -70,6 +70,10 @@ const CODE_ONLY_DATA_FILES = new Set([
   'predictions-day-feed.json.br', 'predictions-day-feed.json.gz',
 ])
 const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
+const CODE_ONLY_RENDERED_EXCLUSION_PATHS = new Set([
+  'ar/code-promo-melbet.html',
+  'ar/code-promo-melbet.txt',
+])
 const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'ai-correct-score-predictions',
   'en/ai-correct-score-predictions',
@@ -86,6 +90,12 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'code-promo-linebet-senegal',
   'en/code-promo-linebet-senegal',
   'linebet-promo-code',
+  'code-promo-melbet',
+  'en/code-promo-melbet',
+  'ar/code-promo-melbet',
+  'bonus-888starz',
+  'en/bonus-888starz',
+  'ar/bonus-888starz',
 ]
 // (LOT 3 correctif) les variantes précompressées des deux JSON ciblés voyagent
 // avec eux en mode [history-json] : sinon un win-history.json nouveau serait
@@ -129,6 +139,7 @@ function isInternalPath(rel) {
 }
 
 function isCodeOnlyRenderedPage(rel) {
+  if (CODE_ONLY_RENDERED_EXCLUSION_PATHS.has(rel)) return true
   return CODE_ONLY_RENDERED_PAGE_PREFIXES.some(prefix =>
     rel === `${prefix}.html` || rel === `${prefix}.txt` || rel.startsWith(`${prefix}/`),
   )
