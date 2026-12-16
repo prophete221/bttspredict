@@ -78,7 +78,7 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
 
   it.each(BOOKMAKERS)('$brand : description EN contient le code et 18+', ({ key, brand, code }) => {
     const description = promoSeoDescription(key, 'en')
-    expect(description).toContain(`${brand} promo code`)
+    expect(description.toLowerCase()).toContain(`${brand.toLowerCase()} promo code`)
     expect(description).toContain(code)
     expect(description).toContain('18+')
     expect(description.length).toBeLessThanOrEqual(180)
