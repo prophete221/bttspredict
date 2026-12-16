@@ -55,7 +55,7 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
     expect(title).toContain('برومو كود MelBet')
     expect(title).toContain('Bttswin')
     expect(title).toContain('200%')
-    expect(description).toContain('برومو كود MelBet Bttswin')
+    expect(description).toContain('برومو كود Melbet Bttswin')
     expect(description).toContain('12 دولة')
     expect(description).toContain('السنغال')
     expect(description).not.toContain('300%')
