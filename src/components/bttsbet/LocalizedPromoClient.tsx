@@ -47,7 +47,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: '1XBET PARTNER CODE',
       title: promoSeoH1('1xbet', 'en'),
-      intro: 'BTTSPredict partners with 1xBet Global through its international programme, not a Senegal-specific programme. Partner code vipbtts is associated with an advertised 300% sports bonus on the first eligible deposit. Caps and terms vary by market and must be checked in the Global offer.',
+      intro: 'BTTSPredict partners with 1xBet Global through its international programme, not a country-specific programme. Partner code vipbtts is associated with an advertised 300% sports bonus on the first eligible deposit. Caps and terms vary by market and must be checked in the Global offer.',
       steps: [
         { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter vipbtts in the partner or promotion field shown during registration, before submitting the form.' },
