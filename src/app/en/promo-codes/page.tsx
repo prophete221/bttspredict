@@ -104,7 +104,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'What is the 1xBet promo code in 2026?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The 1xBet code tracked by BTTSPredict is vipbtts (all lowercase). BTTSPredict's 1xBet partnership is international. Code eligibility and available promotions remain subject to the rules applicable in the account country.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'The 1xBet code tracked by BTTSPredict is vipbtts (all lowercase). BTTSPredict\'s 1xBet partnership is international. Code eligibility and available promotions remain subject to the rules applicable in the account country.' },
       },
       {
         '@type': 'Question',
@@ -114,7 +114,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Is the Melbet Bttswin promo code still active?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (capital B) is the Melbet code currently tracked by BTTSPredict. BTTSPredict's MelBet partnership is international. Code eligibility and available promotions must be checked for the account country.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (capital B) is the Melbet code currently tracked by BTTSPredict. BTTSPredict\'s MelBet partnership is international. Code eligibility and available promotions must be checked for the account country.' },
       },
       {
         '@type': 'Question',
@@ -183,7 +183,7 @@ export default function PromoCodesHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>What is the 1xBet promo code in 2026?</h3>
-              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). BTTSPredict's 1xBet partnership is international. Code eligibility and available promotions remain subject to the rules applicable in the account country.</p>
+              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). BTTSPredict\'s 1xBet partnership is international. Code eligibility and available promotions remain subject to the rules applicable in the account country.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
@@ -191,7 +191,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the Melbet code currently tracked by BTTSPredict. BTTSPredict's MelBet partnership is international. Code eligibility and available promotions must be checked for the account country.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the Melbet code currently tracked by BTTSPredict. BTTSPredict\'s MelBet partnership is international. Code eligibility and available promotions must be checked for the account country.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
