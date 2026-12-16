@@ -23,7 +23,7 @@ export default function MelbetClient() {
         lang="fr"
         title={promoSeoH1('melbet', 'fr')}
         badge="CODE PARTENAIRE MELBET"
-        intro="BTTSPredict présente Bttswin comme code partenaire Melbet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde."
+        intro="BTTSPredict présente Bttswin comme code partenaire Melbet. Les conditions de l’offre publique observée au Sénégal sont détaillées plus bas ; leur attribution au code doit être confirmée par MelBet."
         offerHeadline="Avantages partenaires confirmés"
         offerSub="Bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde."
         benefits={['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine']}
