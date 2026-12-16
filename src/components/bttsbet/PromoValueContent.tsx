@@ -1,113 +1,203 @@
-/**
- * Compact status panel shared by partner promo pages.
- * Owner-confirmed commercial claims (2026-12-10): 300 % bonus, cashback,
- * weekly bonuses, free spins every week, codes usable in every country.
- */
 type Lang = 'fr' | 'en' | 'ar'
 type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 
-const INFO: Record<Bookmaker, { name: string; code: string; terms: string }> = {
-  linebet: { name: 'Linebet', code: 'VISION221', terms: 'https://linebet.com/fr/bonus/rules' },
-  '1xbet': { name: '1xBet', code: 'vipbtts', terms: 'https://1xbet.com/en/information/rules/6' },
-  melbet: { name: 'Melbet', code: 'Bttswin', terms: 'https://guidebook.melbet.com/terms-and-conditions/' },
-  '888starz': { name: '888Starz', code: 'btts221', terms: 'https://888starz.com/fr/information/rules/terms/14' },
-}
-
-const COPY = {
-  fr: {
-    title: 'Avantages partenaires confirmés',
-    intro: 'BTTSPredict présente le code partenaire ci-dessus. Les avantages suivants sont confirmés pour tous les partenaires bookmakers du site, et le code est utilisable dans tous les pays du monde.',
-    code: 'Code présenté',
-    activation: 'Activation',
-    activationText: 'Saisissez le code dans le champ promotionnel proposé par l’opérateur lors de l’inscription ou du dépôt, puis contrôlez l’offre affichée dans votre compte.',
-    offer: 'Avantages confirmés',
-    offerText: 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine : quatre avantages confirmés par BTTSPredict pour tous ses partenaires.',
-    worldwide: 'Portée mondiale',
-    worldwideText: 'Le code partenaire est utilisable dans tous les pays du monde. Les règles affichées par l’opérateur dans votre compte détaillent l’activation.',
-    terms: 'Consulter les règles officielles',
-    links: 'Ressources BTTSPredict',
-    results: 'Résultats vérifiés',
-    history: 'Historique',
-    method: 'Méthodologie',
-    hub: 'Tous les codes promo',
+const FACTS = {
+  linebet: {
+    name: 'LineBet', code: 'VISION221',
+    fr: { deposit: 'Non lisible sur la page officielle consultée', bonus: '100 %, plafond 65 597,74 XOF', wagering: '5 fois le bonus', bets: 'Combiné de 3 événements minimum ; cote indiquée à partir de 1,40', deadline: '30 jours', codeStatus: 'Champ promo visible ; acceptation de VISION221 non testée' },
+    en: { deposit: 'Not readable on the official page inspected', bonus: '100%, capped at XOF 65,597.74', wagering: '5 times the bonus', bets: 'Accumulator with at least 3 events; stated odds threshold 1.40', deadline: '30 days', codeStatus: 'Promo field visible; VISION221 acceptance not tested' },
+    ar: { deposit: 'غير مقروء في الصفحة الرسمية التي تمت معاينتها', bonus: '100%، بحد أقصى 65,597.74 XOF', wagering: '5 أضعاف المكافأة', bets: 'رهان تجميعي من 3 أحداث على الأقل؛ عتبة المعامل المعلنة 1.40', deadline: '30 يوماً', codeStatus: 'خانة الرمز ظاهرة؛ لم يتم اختبار قبول VISION221' },
   },
-  en: {
-    title: 'Confirmed partner benefits',
-    intro: 'BTTSPredict displays the partner code above. The following benefits are confirmed for every partner bookmaker on the site, and the code is usable in every country worldwide.',
-    code: 'Code displayed',
-    activation: 'Activation',
-    activationText: 'Enter the code in the promo field offered by the operator during sign-up or deposit, then review the offer shown in your account.',
-    offer: 'Confirmed benefits',
-    offerText: '300% bonus, cashback, weekly bonuses and free spins every week: four benefits confirmed by BTTSPredict for all its partners.',
-    worldwide: 'Worldwide reach',
-    worldwideText: 'The partner code is usable in every country worldwide. The rules shown by the operator in your account detail the activation.',
-    terms: 'Read official terms',
-    links: 'BTTSPredict resources',
-    results: 'Verified results',
-    history: 'History',
-    method: 'Methodology',
-    hub: 'All promo codes',
+  melbet: {
+    name: 'MelBet', code: 'Bttswin',
+    fr: { deposit: '600 XOF', bonus: '200 %, plafond 130 000 XOF', wagering: '8 fois le bonus', bets: 'Combiné de 3 événements minimum ; seuil de cote indiqué : 2,10', deadline: '30 jours', codeStatus: 'Code BTTSPredict ; rattachement à cette offre non confirmé' },
+    en: { deposit: 'XOF 600', bonus: '200%, capped at XOF 130,000', wagering: '8 times the bonus', bets: 'Accumulator with at least 3 events; stated odds threshold: 2.10', deadline: '30 days', codeStatus: 'BTTSPredict code; link to this offer not confirmed' },
+    ar: { deposit: '600 XOF', bonus: '200%، بحد أقصى 130,000 XOF', wagering: '8 أضعاف المكافأة', bets: 'رهان تجميعي من 3 أحداث على الأقل؛ عتبة المعامل المعلنة 2.10', deadline: '30 يوماً', codeStatus: 'رمز BTTSPredict؛ لم يتم تأكيد ارتباطه بهذا العرض' },
   },
-  ar: {
-    title: 'المزايا الشريكة المؤكدة',
-    intro: 'تعرض BTTSPredict رمز الشريك أعلاه. المزايا التالية مؤكدة لجميع شركاء المراهنات في الموقع، والرمز يصلح للاستخدام في جميع دول العالم.',
-    code: 'الرمز المعروض',
-    activation: 'التفعيل',
-    activationText: 'أدخل الرمز في خانة الرمز الترويجي التي يوفرها المشغّل عند التسجيل أو الإيداع، ثم راجع العرض المعروض في حسابك.',
-    offer: 'المزايا المؤكدة',
-    offerText: 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع: أربع مزايا مؤكدة من BTTSPredict لجميع شركائه.',
-    worldwide: 'تغطية عالمية',
-    worldwideText: 'الرمز الشريك يصلح للاستخدام في جميع دول العالم. والقواعد المعروضة من المشغّل في حسابك تفصّل التفعيل.',
-    terms: 'قراءة الشروط الرسمية',
-    links: 'موارد BTTSPredict',
-    results: 'النتائج الموثّقة',
-    history: 'السجل',
-    method: 'المنهجية',
-    hub: 'جميع الرموز الترويجية',
+  '1xbet': {
+    name: '1xBet', code: 'vipbtts',
+    fr: { deposit: 'Non confirmé pour vipbtts au Sénégal', bonus: 'Montant et plafond non confirmés', wagering: 'Dépend de l’offre affichée dans le compte', bets: 'Types de paris et cotes minimales non confirmés', deadline: 'Non confirmé pour ce code', codeStatus: 'Code affiché par BTTSPredict ; acceptation non testée' },
+    en: { deposit: 'Not confirmed for vipbtts in Senegal', bonus: 'Amount and cap not confirmed', wagering: 'Depends on the offer shown in the account', bets: 'Bet types and minimum odds not confirmed', deadline: 'Not confirmed for this code', codeStatus: 'Code displayed by BTTSPredict; acceptance not tested' },
+    ar: { deposit: 'غير مؤكد للرمز vipbtts في السنغال', bonus: 'المبلغ والحد الأقصى غير مؤكدين', wagering: 'يعتمد على العرض الظاهر في الحساب', bets: 'أنواع الرهانات والحد الأدنى للمعامل غير مؤكدين', deadline: 'غير مؤكد لهذا الرمز', codeStatus: 'رمز تعرضه BTTSPredict؛ لم يتم اختبار القبول' },
+  },
+  '888starz': {
+    name: '888Starz', code: 'btts221',
+    fr: { deposit: 'Non confirmé pour btts221 au Sénégal', bonus: 'Montant et plafond non confirmés', wagering: 'Non confirmé pour ce code', bets: 'Types de paris et cotes minimales non confirmés', deadline: 'Non confirmé pour ce code', codeStatus: 'Code affiché par BTTSPredict ; acceptation non testée' },
+    en: { deposit: 'Not confirmed for btts221 in Senegal', bonus: 'Amount and cap not confirmed', wagering: 'Not confirmed for this code', bets: 'Bet types and minimum odds not confirmed', deadline: 'Not confirmed for this code', codeStatus: 'Code displayed by BTTSPredict; acceptance not tested' },
+    ar: { deposit: 'غير مؤكد للرمز btts221 في السنغال', bonus: 'المبلغ والحد الأقصى غير مؤكدين', wagering: 'غير مؤكد لهذا الرمز', bets: 'أنواع الرهانات والحد الأدنى للمعامل غير مؤكدين', deadline: 'غير مؤكد لهذا الرمز', codeStatus: 'رمز تعرضه BTTSPredict؛ لم يتم اختبار القبول' },
   },
 } as const
 
+const LABELS = {
+  fr: {
+    title: 'Conditions propres à la marque', intro: 'Cette fiche distingue les informations publiques de l’opérateur du code partenaire affiché par BTTSPredict. Une condition non confirmée est indiquée comme telle : elle ne doit pas être devinée ni extrapolée depuis un autre pays.',
+    bonus: 'Offre publique observée', deposit: 'Dépôt minimum', wagering: 'Wagering', bets: 'Paris admissibles', deadline: 'Délai', code: 'Statut du code', guide: 'Procédure de vérification', steps: [
+      ['Ouvrir le site officiel', 'Passez par le lien partenaire BTTSPredict et vérifiez le domaine, le pays et la devise affichés. Une page localisée pour un autre territoire ne prouve pas les conditions applicables au Sénégal.'],
+      ['Repérer le champ de code', 'Cherchez un champ nommé code promo, code partenaire ou code de recommandation. Son emplacement peut changer selon le formulaire, l’application et la version du site.'],
+      ['Saisir le code exact', 'Copiez le code indiqué sur cette page en respectant les majuscules et minuscules. Ne créez pas un second compte si le code est refusé ou si vous avez oublié de le saisir.'],
+      ['Lire l’offre avant de payer', 'Vérifiez le pourcentage, le plafond, le dépôt minimum, le calcul du wagering, les cotes, les marchés exclus et la date limite. Faites une capture personnelle du récapitulatif réellement affiché.'],
+      ['Confirmer le crédit', 'Après validation, contrôlez le solde bonus et l’historique des promotions. Si rien n’apparaît, demandez une confirmation écrite au support avant tout dépôt supplémentaire.'],
+    ],
+    notice: 'Les captures du formulaire doivent être prises sur le parcours officiel réellement affiché à l’utilisateur. Aucune capture reconstituée ou maquette n’est présentée comme preuve.',
+    faq: 'Points à vérifier avant un dépôt', q: [
+      ['Le code est-il garanti ?', 'Non. BTTSPredict affiche ce code partenaire, mais seule une confirmation de l’opérateur dans le formulaire ou le compte valide son acceptation.'],
+      ['Puis-je utiliser les conditions d’un autre pays ?', 'Non. Le pays, la devise, la méthode de paiement et le statut du compte peuvent modifier les conditions. Utilisez le règlement lié à votre compte.'],
+      ['Le bonus est-il immédiatement retirable ?', 'Pas nécessairement. Un solde promotionnel peut être soumis à un wagering, à des limites de retrait ou à des conditions de conversion.'],
+      ['Que faire si le champ n’apparaît pas ?', 'Ne supposez pas que le code sera ajouté après coup. Demandez au support où et à quel moment un code partenaire peut être enregistré.'],
+    ],
+    source: 'Conditions publiques consultées le 16 décembre 2026. Les règles affichées dans le compte de l’utilisateur prévalent sur ce résumé.',
+    official: 'Consulter le règlement officiel', resources: 'Ressources BTTSPredict', results: 'Résultats vérifiés', history: 'Historique', method: 'Méthodologie', hub: 'Tous les codes promo',
+  },
+  en: {
+    title: 'Brand-specific terms', intro: 'This guide separates the operator’s public information from the partner code displayed by BTTSPredict. An unconfirmed condition is labelled as such: it must not be guessed or borrowed from another country.',
+    bonus: 'Public offer observed', deposit: 'Minimum deposit', wagering: 'Wagering', bets: 'Eligible bets', deadline: 'Time limit', code: 'Code status', guide: 'Verification procedure', steps: [
+      ['Open the official website', 'Use the BTTSPredict partner link and check the domain, country and currency shown. A page localized for another territory does not prove the terms available in Senegal.'],
+      ['Find the code field', 'Look for a field labelled promo code, partner code or referral code. Its position may change across the form, app and website version.'],
+      ['Enter the exact code', 'Copy the code shown on this page, preserving its capitalization. Do not create a second account if the code is rejected or you forgot to enter it.'],
+      ['Read the offer before paying', 'Check the percentage, cap, minimum deposit, wagering calculation, odds, excluded markets and expiry date. Save your own screenshot of the actual summary shown to you.'],
+      ['Confirm the credit', 'After submitting, check the bonus balance and promotion history. If nothing appears, request written confirmation from support before making another deposit.'],
+    ],
+    notice: 'Screenshots of the form must come from the official journey actually shown to the user. No reconstructed image or mock-up is presented as evidence.',
+    faq: 'Checks to make before depositing', q: [
+      ['Is the code guaranteed?', 'No. BTTSPredict displays this partner code, but only operator confirmation in the form or account validates acceptance.'],
+      ['Can I use terms from another country?', 'No. Country, currency, payment method and account status can change the terms. Use the rules attached to your account.'],
+      ['Can I withdraw the bonus immediately?', 'Not necessarily. A promotional balance may be subject to wagering, withdrawal limits or conversion rules.'],
+      ['What if the field does not appear?', 'Do not assume the code can be added later. Ask support where and when a partner code can be registered.'],
+    ],
+    source: 'Public terms checked on 16 December 2026. The rules shown in the user account take priority over this summary.',
+    official: 'Read official rules', resources: 'BTTSPredict resources', results: 'Verified results', history: 'History', method: 'Methodology', hub: 'All promo codes',
+  },
+  ar: {
+    title: 'الشروط الخاصة بكل شركة', intro: 'يفصل هذا الدليل بين المعلومات العامة التي ينشرها المشغّل ورمز الشريك الذي تعرضه BTTSPredict. وتُذكر الشروط غير المؤكدة بصفتها غير مؤكدة؛ فلا ينبغي تخمينها أو نقلها من بلد آخر.',
+    bonus: 'العرض العام الذي تمت معاينته', deposit: 'الحد الأدنى للإيداع', wagering: 'متطلبات الرهان', bets: 'الرهانات المؤهلة', deadline: 'المهلة', code: 'حالة الرمز', guide: 'خطوات التحقق', steps: [
+      ['افتح الموقع الرسمي', 'استخدم رابط الشريك في BTTSPredict وتحقق من النطاق والبلد والعملة الظاهرة. الصفحة المخصصة لبلد آخر لا تثبت الشروط المتاحة في السنغال.'],
+      ['اعثر على خانة الرمز', 'ابحث عن خانة باسم promo code أو partner code أو referral code. قد يتغير موضعها حسب النموذج والتطبيق وإصدار الموقع.'],
+      ['أدخل الرمز كما هو', 'انسخ الرمز المعروض في هذه الصفحة مع الحفاظ على الأحرف الكبيرة والصغيرة. لا تنشئ حساباً ثانياً إذا رُفض الرمز أو نسيت إدخاله.'],
+      ['اقرأ العرض قبل الدفع', 'تحقق من النسبة والحد الأقصى والحد الأدنى للإيداع وطريقة حساب متطلبات الرهان والمعاملات والأسواق المستثناة وتاريخ الانتهاء. احتفظ بلقطة شاشة شخصية للملخص الظاهر فعلياً.'],
+      ['تأكد من إضافة المكافأة', 'بعد الإرسال تحقق من رصيد المكافأة وسجل العروض. إذا لم يظهر شيء، اطلب تأكيداً مكتوباً من الدعم قبل إجراء إيداع آخر.'],
+    ],
+    notice: 'يجب أن تأتي لقطات شاشة النموذج من المسار الرسمي الذي يظهر للمستخدم فعلياً. لا تُعرض أي صورة معاد تركيبها أو نموذج تجريبي على أنها دليل.',
+    faq: 'تحققات مهمة قبل الإيداع', q: [
+      ['هل الرمز مضمون؟', 'لا. تعرض BTTSPredict رمز الشريك، لكن تأكيد المشغّل داخل النموذج أو الحساب وحده يثبت قبوله.'],
+      ['هل يمكنني استخدام شروط بلد آخر؟', 'لا. قد يغيّر البلد والعملة وطريقة الدفع وحالة الحساب الشروط. اعتمد القواعد المرتبطة بحسابك.'],
+      ['هل يمكن سحب المكافأة فوراً؟', 'ليس بالضرورة. قد يخضع رصيد المكافأة لمتطلبات رهان أو حدود سحب أو قواعد تحويل.'],
+      ['ماذا أفعل إذا لم تظهر الخانة؟', 'لا تفترض إمكانية إضافة الرمز لاحقاً. اسأل الدعم أين ومتى يمكن تسجيل رمز الشريك.'],
+    ],
+    source: 'تمت مراجعة الشروط العامة في 16 ديسمبر 2026. القواعد الظاهرة في حساب المستخدم لها الأولوية على هذا الملخص.',
+    official: 'قراءة القواعد الرسمية', resources: 'موارد BTTSPredict', results: 'النتائج الموثقة', history: 'السجل', method: 'المنهجية', hub: 'جميع الرموز الترويجية',
+  },
+} as const
+
+const DETAILS = {
+  linebet: {
+    fr: ['LineBet présente un champ de code promotionnel dans le formulaire public examiné. C’est un élément utile pour expliquer le parcours, mais il ne démontre pas que VISION221 est actif. Le code doit être accepté et rattaché à une offre visible avant que l’utilisateur ne considère la promotion comme acquise.', 'La page officielle consultée pour le Sénégal affiche un bonus sportif de premier dépôt de 100 %, plafonné à 65 597,74 XOF. Le dépôt minimum exact n’était pas lisible. Il est préférable de signaler cette lacune plutôt que d’importer un minimum observé sur un autre marché ou un autre moyen de paiement.', 'Le règlement consulté indique un wagering de cinq fois le bonus et des combinés d’au moins trois événements, avec une cote minimale affichée de 1,40. Le calcul doit porter sur les mises qui répondent réellement aux critères. Les paris annulés, cash-out ou marchés spéciaux peuvent être traités différemment par les règles complètes.', 'La durée affichée est de 30 jours. Vérifiez le point de départ exact et la date d’expiration dans le compte : activation, attribution du bonus et premier dépôt ne sont pas toujours le même événement. Conservez une preuve du règlement présenté le jour de l’inscription.'],
+    en: ['LineBet displays a promo-code field on the public registration form inspected. This is useful for explaining the journey, but it does not demonstrate that VISION221 is active. The code must be accepted and attached to an offer visible in the account before a user treats the promotion as granted.', 'The official Senegal page inspected displays a 100% sports first-deposit bonus capped at XOF 65,597.74. The exact minimum deposit was not readable. It is better to state that gap than to import a minimum from another market or payment method.', 'The rules inspected state wagering of five times the bonus and accumulators with at least three events, with a displayed minimum odds threshold of 1.40. Only stakes that actually meet the criteria should count. Void bets, cash-outs or special markets may be treated differently in the full rules.', 'The displayed period is 30 days. Check the exact start point and expiry date in the account: activation, bonus credit and first deposit are not always the same event. Keep a copy of the rules shown on the registration date.'],
+    ar: ['تعرض LineBet خانة للرمز الترويجي في نموذج التسجيل العام الذي تمت معاينته. وهذا مفيد لشرح خطوات التسجيل، لكنه لا يثبت أن VISION221 نشط. يجب قبول الرمز وربطه بعرض ظاهر في الحساب قبل اعتبار المكافأة ممنوحة.', 'تعرض الصفحة الرسمية الخاصة بالسنغال مكافأة رياضية لأول إيداع بنسبة 100% وبحد أقصى 65,597.74 XOF. لم يكن الحد الأدنى الدقيق للإيداع مقروءاً. من الأفضل توضيح هذه الفجوة بدلاً من نقل حد أدنى من سوق آخر أو وسيلة دفع مختلفة.', 'تذكر القواعد التي تمت معاينتها متطلبات رهان تعادل خمسة أضعاف المكافأة ورهانات تجميعية من ثلاثة أحداث على الأقل مع عتبة معامل أدنى معلنة قدرها 1.40. يجب احتساب الرهانات التي تستوفي المعايير فعلياً فقط. وقد تُعامل الرهانات الملغاة أو السحب المبكر أو الأسواق الخاصة بشكل مختلف في القواعد الكاملة.', 'المدة المعروضة هي 30 يوماً. تحقق من نقطة البداية الدقيقة وتاريخ الانتهاء في الحساب؛ فالتفعيل وإضافة المكافأة وأول إيداع ليست دائماً الحدث نفسه. احتفظ بنسخة من القواعد الظاهرة يوم التسجيل.'],
+  },
+  melbet: {
+    fr: ['La fiche publique MelBet consultée au Sénégal affiche une offre sportive de 200 % jusqu’à 130 000 XOF, avec un dépôt minimum de 600 XOF. Ces chiffres décrivent l’offre publique observée, pas une validation automatique du code Bttswin. Le récapitulatif affiché au compte doit confirmer l’association du code à la promotion.', 'Le wagering public consulté est de huit fois le bonus. Une offre peut sembler élevée en pourcentage tout en exigeant un volume important de mises. Calculez le turnover sur le bonus réellement crédité et non sur un montant maximal théorique que votre compte n’a peut-être pas reçu.', 'Les conditions consultées mentionnent un combiné d’au moins trois événements et un seuil de cote de 2,10. Vérifiez les exclusions détaillées : certains marchés, paris annulés, cash-outs ou sélections non réglées peuvent ne pas contribuer au volume exigé. Le texte exact du règlement prévaut.', 'La période affichée est de 30 jours. Notez le début et la fin de la période dans votre compte. Si la promotion est attribuée après le dépôt ou après une validation, le compte doit indiquer le moment où le compteur commence.'],
+    en: ['The public MelBet page inspected for Senegal displays a 200% sports offer up to XOF 130,000, with a XOF 600 minimum deposit. These figures describe the public offer observed, not automatic validation of Bttswin. The summary shown in the account must confirm that the code is attached to the promotion.', 'The public wagering requirement inspected is eight times the bonus. An offer can look generous by percentage while requiring substantial turnover. Calculate the requirement from the bonus actually credited, not a theoretical maximum your account may not receive.', 'The inspected conditions refer to an accumulator with at least three events and a 2.10 odds threshold. Check detailed exclusions: some markets, void bets, cash-outs or unsettled selections may not count toward the required turnover. The exact rule text takes priority.', 'The displayed period is 30 days. Record the start and end dates in your account. If the promotion is credited after a deposit or verification, the account should identify when the wagering clock begins.'],
+    ar: ['تعرض صفحة MelBet العامة التي تمت معاينتها للسنغال عرضاً رياضياً بنسبة 200% حتى 130,000 XOF، مع حد أدنى للإيداع قدره 600 XOF. تصف هذه الأرقام العرض العام الذي ظهر، ولا تعني قبول الرمز Bttswin تلقائياً. يجب أن يؤكد الملخص الظاهر في الحساب ربط الرمز بالعرض.', 'متطلبات الرهان العامة التي تمت معاينتها تساوي ثمانية أضعاف المكافأة. قد يبدو العرض كبيراً من حيث النسبة لكنه يتطلب حجماً كبيراً من الرهانات. احسب المتطلبات بناءً على المكافأة التي أضيفت فعلياً، وليس على حد أقصى افتراضي قد لا يحصل عليه حسابك.', 'تشير الشروط التي تمت معاينتها إلى رهان تجميعي من ثلاثة أحداث على الأقل وعتبة معامل 2.10. تحقق من الاستثناءات التفصيلية؛ فقد لا تُحتسب بعض الأسواق أو الرهانات الملغاة أو السحب المبكر أو الاختيارات التي لم تتم تسويتها ضمن الحجم المطلوب. نص القاعدة الدقيق هو المرجع.', 'المدة المعروضة 30 يوماً. سجّل تاريخ البداية والنهاية في حسابك. إذا أضيف العرض بعد الإيداع أو التحقق، فينبغي أن يوضح الحساب متى يبدأ احتساب مدة متطلبات الرهان.'],
+  },
+  '1xbet': {
+    fr: ['Les pages officielles examinées décrivent les règles générales de bonus de 1xBet, mais ne rattachent pas de montant précis au code vipbtts pour le Sénégal. Un règlement général ne suffit pas à établir qu’un code particulier ouvre un bonus déterminé. Les offres peuvent varier selon le pays, la campagne et le profil du compte.', 'Avant d’accepter une promotion, relevez le montant maximal, la base de calcul, le dépôt admissible, les cotes minimales, les types de paris autorisés et les marchés exclus. Vérifiez si les mises en direct, les cash-outs et les paris annulés comptent. Ces paramètres doivent être lus dans l’offre affichée, pas supposés.', 'Le wagering peut être calculé sur le bonus seul ou sur le dépôt plus bonus. Cette différence change fortement le volume à miser. Demandez au support de préciser la formule et le délai de validité si le récapitulatif ne les affiche pas clairement.', 'Si vous avez déjà un compte, demandez si un code partenaire peut être ajouté après inscription. N’ouvrez pas un compte supplémentaire pour contourner une restriction : les règles de compte unique peuvent entraîner un blocage ou des difficultés de retrait.'],
+    en: ['The official pages reviewed describe 1xBet’s general bonus rules but do not attach a specific amount to vipbtts for Senegal. General rules are not enough to establish that a particular code unlocks a defined bonus. Offers can vary by country, campaign and account profile.', 'Before accepting a promotion, record the maximum amount, calculation base, qualifying deposit, minimum odds, permitted bet types and excluded markets. Check whether live bets, cash-outs and void bets count. These parameters must be read from the offer shown to you, not assumed.', 'Wagering may be calculated on the bonus alone or on deposit plus bonus. That difference materially changes the required turnover. Ask support to clarify the formula and validity period if the summary does not show them clearly.', 'If you already have an account, ask whether a partner code can be added after registration. Do not open another account to bypass a restriction: single-account rules can lead to account blocks or withdrawal problems.'],
+    ar: ['تشرح الصفحات الرسمية التي تمت مراجعتها القواعد العامة لمكافآت 1xBet، لكنها لا تربط مبلغاً محدداً بالرمز vipbtts في السنغال. لا تكفي القواعد العامة لإثبات أن رمزاً معيناً يفتح مكافأة محددة. وقد تختلف العروض حسب البلد والحملة وملف الحساب.', 'قبل قبول العرض سجّل الحد الأقصى وقاعدة الحساب والإيداع المؤهل والحد الأدنى للمعامل وأنواع الرهانات المسموح بها والأسواق المستثناة. تحقق مما إذا كانت الرهانات المباشرة والسحب المبكر والرهانات الملغاة تُحتسب. يجب قراءة هذه المعايير في العرض الظاهر لك لا افتراضها.', 'قد تُحسب متطلبات الرهان على المكافأة وحدها أو على الإيداع والمكافأة معاً. وهذا الاختلاف يغيّر حجم الرهان المطلوب بشكل كبير. اطلب من الدعم توضيح المعادلة ومدة الصلاحية إذا لم يعرضهما الملخص بوضوح.', 'إذا كان لديك حساب بالفعل، اسأل إن كان يمكن إضافة رمز الشريك بعد التسجيل. لا تفتح حساباً آخر لتجاوز قيد ما؛ فقد تؤدي قواعد الحساب الواحد إلى حظر الحساب أو مشكلات في السحب.'],
+  },
+  '888starz': {
+    fr: ['Les règles générales de 888Starz consultées ne confirment pas une offre de bienvenue spécifique au Sénégal liée à btts221. Une promotion peut être réservée à certains territoires, aux nouveaux comptes ou à une période précise. Un visuel ou un taux annoncé pour un autre pays ne doit pas être présenté comme une condition locale.', 'Avant tout dépôt, vérifiez le montant minimum, le plafond du bonus, la formule de wagering, les cotes minimales et les types de paris autorisés. Demandez également si les paris annulés, les cash-outs ou certains marchés sont exclus. Sans ces détails, la valeur réelle de l’offre ne peut pas être calculée.', 'Le champ de saisie peut être présenté comme promo code, referral code ou partner code. Si le formulaire ne le propose pas, demandez au support si btts221 doit être communiqué avant l’inscription ou s’il existe une procédure autorisée pour les comptes existants.', 'Conservez le récapitulatif de l’offre, le règlement et la réponse du support. Si le code est accepté mais qu’aucune promotion n’apparaît, attendez une confirmation écrite avant de considérer le bonus comme crédité. N’ouvrez pas un second compte pour réessayer.'],
+    en: ['The general 888Starz rules reviewed do not confirm a Senegal welcome offer specifically linked to btts221. A promotion may be limited to certain territories, new accounts or a specific campaign period. A visual or rate advertised for another country must not be presented as a local condition.', 'Before depositing, check the minimum amount, bonus cap, wagering formula, minimum odds and permitted bet types. Also ask whether void bets, cash-outs or specific markets are excluded. Without these details, the real value of the offer cannot be calculated.', 'The entry field may be labelled promo code, referral code or partner code. If the form does not provide one, ask support whether btts221 must be supplied before registration or whether an approved process exists for existing accounts.', 'Keep the offer summary, rules and support reply. If the code is accepted but no promotion appears, wait for written confirmation before treating the bonus as credited. Do not open a second account to try again.'],
+    ar: ['لا تؤكد القواعد العامة لـ 888Starz التي تمت مراجعتها وجود عرض ترحيبي خاص بالسنغال مرتبط بالرمز btts221. قد يقتصر العرض على مناطق معينة أو حسابات جديدة أو فترة حملة محددة. ولا ينبغي تقديم صورة أو نسبة معلنة في بلد آخر على أنها شرط محلي.', 'قبل الإيداع تحقق من الحد الأدنى للمبلغ والحد الأقصى للمكافأة ومعادلة متطلبات الرهان والحد الأدنى للمعامل وأنواع الرهانات المسموح بها. اسأل أيضاً عما إذا كانت الرهانات الملغاة أو السحب المبكر أو أسواق معينة مستثناة. من دون هذه التفاصيل لا يمكن حساب القيمة الفعلية للعرض.', 'قد تسمى خانة الإدخال promo code أو referral code أو partner code. إذا لم يوفر النموذج خانة، اسأل الدعم هل يجب تقديم btts221 قبل التسجيل أو هل توجد طريقة معتمدة للحسابات الحالية.', 'احتفظ بملخص العرض والقواعد ورد الدعم. إذا قُبل الرمز ولم يظهر أي عرض، فانتظر تأكيداً مكتوباً قبل اعتبار المكافأة مضافة. لا تفتح حساباً ثانياً لإعادة المحاولة.'],
+  },
+} as const
+
+const URLS = {
+  linebet: 'https://linebet.com/fr/bonus/rules',
+  melbet: 'https://guidebook.melbet.com/bonus/',
+  '1xbet': 'https://1xbet.sn/fr/bonus/rules',
+  '888starz': 'https://888starz.com/web-api/rulespdf',
+}
+
 export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Bookmaker; lang: Lang }) {
-  const copy = COPY[lang]
-  const info = INFO[bookmaker]
-  const prefix = lang === 'fr' ? '' : `/${lang}`
-  const publicPrefix = lang === 'ar' ? '/en' : prefix
+  const facts = FACTS[bookmaker]
+  const values = facts[lang]
+  const labels = LABELS[lang]
+  const prefix = lang === 'fr' ? '' : '/' + lang
   const hubHref = lang === 'fr' ? '/codes-promo' : '/en/promo-codes'
   return (
-    <section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={`promo-status-${bookmaker}-${lang}`}
-      data-promo-value={`${bookmaker}-${lang}`}
-      className="mx-auto my-5 w-full min-w-0 max-w-4xl overflow-x-clip px-4 sm:px-6">
-      <div data-site-card="true" className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-6">
-        <h2 id={`promo-status-${bookmaker}-${lang}`} className="text-lg font-bold text-[var(--at-text-1)] sm:text-xl">{copy.title}</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--at-text-2)]">{copy.intro}</p>
-        <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-            <dt className="text-xs font-semibold text-[var(--at-text-3)]">{copy.code}</dt>
-            <dd className="mt-1 font-mono text-lg font-bold text-[var(--at-accent-bright)]"><bdi dir="ltr">{info.code}</bdi></dd>
+    <article lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-editorial={bookmaker + '-' + lang}
+      className="mx-auto my-6 w-full min-w-0 max-w-5xl overflow-x-clip px-4 sm:px-6">
+      <div className="rounded-2xl border border-[var(--at-line-strong)] bg-[var(--at-surface-1)] p-4 sm:p-7">
+        <header>
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--at-text-3)]">BTTSPredict · {facts.name}</p>
+          <h2 className="mt-2 text-xl font-bold text-[var(--at-text-1)] sm:text-2xl">{labels.title}</h2>
+          <p className="mt-3 text-sm leading-7 text-[var(--at-text-2)]">{labels.intro}</p>
+        </header>
+        <section className="mt-5 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-4">
+          <h3 className="font-bold text-[var(--at-text-1)]">{labels.bonus}</h3>
+          <p className="mt-2 text-sm leading-7 text-[var(--at-text-2)]">{values.bonus}</p>
+        </section>
+        <section className="mt-5" aria-label={labels.title}>
+          <div className="overflow-x-auto rounded-xl border border-[var(--at-line)]">
+            <table className="w-full min-w-[460px] border-collapse text-start text-sm">
+              <tbody>
+                {[
+                  [labels.deposit, values.deposit],
+                  [labels.wagering, values.wagering],
+                  [labels.bets, values.bets],
+                  [labels.deadline, values.deadline],
+                  [labels.code, values.codeStatus],
+                ].map(([label, value]) => (
+                  <tr key={label} className="border-b border-[var(--at-line)] last:border-b-0">
+                    <th scope="row" className="w-2/5 bg-[var(--at-surface-2)] px-3 py-3 text-start font-semibold text-[var(--at-text-1)]">{label}</th>
+                    <td className="px-3 py-3 leading-6 text-[var(--at-text-2)]">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-            <dt className="text-sm font-semibold text-[var(--at-text-1)]">{copy.activation}</dt>
-            <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.activationText}</dd>
-          </div>
-          <div data-site-card="sub" className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3">
-            <dt className="text-sm font-semibold text-[var(--at-text-1)]">{copy.offer}</dt>
-            <dd className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.offerText}</dd>
-          </div>
-        </dl>
-        <div data-site-card="sub" className="mt-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3" data-promo-worldwide>
-          <p className="text-sm font-semibold text-[var(--at-text-1)]">{copy.worldwide}</p>
-          <p className="mt-1 text-xs leading-5 text-[var(--at-text-2)]">{copy.worldwideText}</p>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--at-line)] pt-4">
-          <a href={info.terms} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{copy.terms} · {info.name}</a>
-          <nav aria-label={copy.links} className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            <a href={`${publicPrefix}/resultats-verifies`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.results}</a>
-            <a href={`${publicPrefix}/historique`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.history}</a>
-            <a href={`${publicPrefix}/methodologie`} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.method}</a>
-            {lang !== 'ar' && <a href={hubHref} className="text-[var(--at-text-2)] underline underline-offset-4">{copy.hub}</a>}
+        </section>
+        <section className="mt-6">
+          <h3 className="text-lg font-bold text-[var(--at-text-1)]">{labels.guide}</h3>
+          <ol className="mt-3 grid gap-3">
+            {labels.steps.map((step, index) => (
+              <li key={step[0]} className="flex gap-3 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3 sm:p-4">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--at-accent-soft)] text-sm font-extrabold text-[var(--at-accent-bright)]">{String(index + 1).padStart(2, '0')}</span>
+                <div className="min-w-0">
+                  <h4 className="font-semibold text-[var(--at-text-1)]">{step[0]}</h4>
+                  <p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{step[1]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section className="mt-6">
+          <h3 className="text-lg font-bold text-[var(--at-text-1)]">{labels.title} · {facts.name}</h3>
+          {DETAILS[bookmaker][lang].map((paragraph) => <p key={paragraph.slice(0, 42)} className="mt-3 text-sm leading-7 text-[var(--at-text-2)]">{paragraph}</p>)}
+        </section>
+        <section className="mt-6">
+          <h3 className="text-lg font-bold text-[var(--at-text-1)]">{labels.faq}</h3>
+          <dl className="mt-3 grid gap-3">
+            {labels.q.map((item) => (
+              <div key={item[0]} className="rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-3 sm:p-4">
+                <dt className="font-semibold text-[var(--at-text-1)]">{item[0]}</dt>
+                <dd className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{item[1]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <footer className="mt-6 border-t border-[var(--at-line)] pt-4">
+          <p className="text-xs leading-6 text-[var(--at-text-3)]">{labels.source}</p>
+          <p className="mt-2 text-xs leading-6 text-[var(--at-text-3)]">{labels.notice}</p>
+          <a href={URLS[bookmaker]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{labels.official} · {facts.name}</a>
+          <nav aria-label={labels.resources} className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+            <a href={prefix + '/resultats-verifies'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.results}</a>
+            <a href={prefix + '/historique'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.history}</a>
+            <a href={prefix + '/methodologie'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.method}</a>
+            {lang !== 'ar' && <a href={hubHref} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.hub}</a>}
           </nav>
-        </div>
+        </footer>
       </div>
-    </section>
+    </article>
   )
 }
