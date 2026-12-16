@@ -4,15 +4,15 @@ type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 const FACTS = {
   linebet: {
     name: 'LineBet', code: 'VISION221',
-    fr: { deposit: 'Non lisible sur la page officielle consultée', bonus: '100 %, plafond 65 597,74 XOF', wagering: '5 fois le bonus', bets: 'Combiné de 3 événements minimum ; cote indiquée à partir de 1,40', deadline: '30 jours', codeStatus: 'Champ promo visible ; acceptation de VISION221 non testée' },
-    en: { deposit: 'Not readable on the official page inspected', bonus: '100%, capped at XOF 65,597.74', wagering: '5 times the bonus', bets: 'Accumulator with at least 3 events; stated odds threshold 1.40', deadline: '30 days', codeStatus: 'Promo field visible; VISION221 acceptance not tested' },
-    ar: { deposit: 'غير مقروء في الصفحة الرسمية التي تمت معاينتها', bonus: '100%، بحد أقصى 65,597.74 XOF', wagering: '5 أضعاف المكافأة', bets: 'رهان تجميعي من 3 أحداث على الأقل؛ عتبة المعامل المعلنة 1.40', deadline: '30 يوماً', codeStatus: 'خانة الرمز ظاهرة؛ لم يتم اختبار قبول VISION221' },
+    fr: { deposit: 'Non lisible sur la page officielle consultée', bonus: '100 %, plafond 65 597,74 XOF', wagering: '5 fois le bonus', bets: 'Combiné de 3 événements minimum ; au moins 3 sélections à 1,40 ou plus', deadline: '30 jours à compter de l’inscription', codeStatus: 'Champ promo visible ; acceptation de VISION221 non testée' },
+    en: { deposit: 'Not readable on the official page inspected', bonus: '100%, capped at XOF 65,597.74', wagering: '5 times the bonus', bets: 'Accumulator with at least 3 events; at least 3 selections at 1.40 odds or higher', deadline: '30 days from registration', codeStatus: 'Promo field visible; VISION221 acceptance not tested' },
+    ar: { deposit: 'غير مقروء في الصفحة الرسمية التي تمت معاينتها', bonus: '100%، بحد أقصى 65,597.74 XOF', wagering: '5 أضعاف المكافأة', bets: 'رهان تجميعي من 3 أحداث على الأقل؛ 3 اختيارات على الأقل بمعامل 1.40 أو أكثر', deadline: '30 يوماً من تاريخ التسجيل', codeStatus: 'خانة الرمز ظاهرة؛ لم يتم اختبار قبول VISION221' },
   },
   melbet: {
     name: 'MelBet', code: 'Bttswin',
-    fr: { deposit: '600 XOF', bonus: '200 %, plafond 130 000 XOF', wagering: '8 fois le bonus', bets: 'Combiné de 3 événements minimum ; seuil de cote indiqué : 2,10', deadline: '30 jours', codeStatus: 'Code BTTSPredict ; rattachement à cette offre non confirmé' },
-    en: { deposit: 'XOF 600', bonus: '200%, capped at XOF 130,000', wagering: '8 times the bonus', bets: 'Accumulator with at least 3 events; stated odds threshold: 2.10', deadline: '30 days', codeStatus: 'BTTSPredict code; link to this offer not confirmed' },
-    ar: { deposit: '600 XOF', bonus: '200%، بحد أقصى 130,000 XOF', wagering: '8 أضعاف المكافأة', bets: 'رهان تجميعي من 3 أحداث على الأقل؛ عتبة المعامل المعلنة 2.10', deadline: '30 يوماً', codeStatus: 'رمز BTTSPredict؛ لم يتم تأكيد ارتباطه بهذا العرض' },
+    fr: { deposit: '600 XOF', bonus: '200 %, plafond 130 000 XOF', wagering: '8 fois le bonus', bets: 'Combiné d’au moins 3 sélections ; 3 sélections au moins à 2,10 ou plus', deadline: '30 jours à compter de l’inscription', codeStatus: 'Code BTTSPredict ; rattachement à cette offre non confirmé' },
+    en: { deposit: 'XOF 600', bonus: '200%, capped at XOF 130,000', wagering: '8 times the bonus', bets: 'Accumulator with at least 3 selections; at least 3 selections at 2.10 odds or higher', deadline: '30 days from registration', codeStatus: 'BTTSPredict code; link to this offer not confirmed' },
+    ar: { deposit: '600 XOF', bonus: '200%، بحد أقصى 130,000 XOF', wagering: '8 أضعاف المكافأة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ 3 اختيارات على الأقل بمعامل 2.10 أو أكثر', deadline: '30 يوماً من تاريخ التسجيل', codeStatus: 'رمز BTTSPredict؛ لم يتم تأكيد ارتباطه بهذا العرض' },
   },
   '1xbet': {
     name: '1xBet', code: 'vipbtts',
