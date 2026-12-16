@@ -36,9 +36,10 @@ const COPY = {
 } as const
 export default function OneXbetCountryCaps({lang}:{lang:Lang}) {
  const c=COPY[lang]
+ const rows = c.rows as readonly (readonly [string, string])[]
  return <section className="mt-6 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-4 sm:p-5" aria-label={c.title}>
   <h3 className="text-lg font-bold text-[var(--at-text-1)]">{c.title}</h3><p className="mt-2 text-sm leading-7 text-[var(--at-text-2)]">{c.intro}</p>
-  <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--at-line)]"><table className="w-full min-w-[340px] border-collapse text-start text-sm"><thead><tr className="bg-[var(--at-surface-1)]"><th className="px-3 py-2 text-start font-semibold text-[var(--at-text-1)]">{c.country}</th><th className="px-3 py-2 text-start font-semibold text-[var(--at-text-1)]">{c.cap}</th></tr></thead><tbody>{c.rows.map(([country,cap])=><tr key={country} className="border-t border-[var(--at-line)]"><td className="px-3 py-2 text-[var(--at-text-2)]">{country}</td><td className="px-3 py-2 font-semibold text-[var(--at-text-1)]"><bdi dir="ltr">{cap}</bdi></td></tr>)}</tbody></table></div>
+  <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--at-line)]"><table className="w-full min-w-[340px] border-collapse text-start text-sm"><thead><tr className="bg-[var(--at-surface-1)]"><th className="px-3 py-2 text-start font-semibold text-[var(--at-text-1)]">{c.country}</th><th className="px-3 py-2 text-start font-semibold text-[var(--at-text-1)]">{c.cap}</th></tr></thead><tbody>{rows.map(([country,cap])=><tr key={country} className="border-t border-[var(--at-line)]"><td className="px-3 py-2 text-[var(--at-text-2)]">{country}</td><td className="px-3 py-2 font-semibold text-[var(--at-text-1)]"><bdi dir="ltr">{cap}</bdi></td></tr>)}</tbody></table></div>
   <h4 className="mt-4 font-bold text-[var(--at-text-1)]">{c.rest}</h4><p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{c.restText}</p>
   <h4 className="mt-4 font-semibold text-[var(--at-text-1)]">{c.en}</h4><p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{c.enList}</p>
   <h4 className="mt-4 font-semibold text-[var(--at-text-1)]">{c.ar}</h4><p className="mt-1 text-sm leading-7 text-[var(--at-text-2)]">{c.arList}</p>
