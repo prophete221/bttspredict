@@ -24,7 +24,7 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     const title = promoSeoTitle(key, 'fr')
     expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(key === 'linebet' || key === 'melbet' ? /bonus de 200 %/ : /bonus de 300 %/)
+    expect(title).toMatch(key === 'linebet' || key === 'melbet' ? /bonus 200 %/ : /bonus de 300 %/)
     expect(title.length).toBeLessThanOrEqual(65)
   })
 
@@ -68,7 +68,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description FR adaptée à l’offre connue, 18+', ({ key, code }) => {
     const description = promoSeoDescription(key, 'fr')
     expect(description).toContain(code)
-    expect(description).toContain(key === 'linebet' || key === 'melbet' ? 'bonus annoncé de 200 %' : 'bonus sportif annoncé de 300 %')
+    expect(description).toContain(key === 'linebet' ? 'bonus 200 %' : key === 'melbet' ? 'bonus annoncé de 200 %' : key === '1xbet' ? 'bonus de 300 %' : 'bonus annoncé de 300 %')
     expect(description).toContain('18+')
     if (key === '1xbet') {
       expect(description).toContain('78 000 XOF')
@@ -110,7 +110,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description AR adaptée à l’offre connue', ({ key }) => {
     const description = promoSeoDescription(key, 'ar')
     expect(description).toContain('برومو كود')
-    expect(description).toContain(key === 'linebet' || key === 'melbet' ? 'بونص 200%' : 'بونص 300%')
+    expect(description).toContain(key === 'linebet' ? 'بونص 200%' : key === 'melbet' ? 'مكافأة معلنة 200%' : key === '888starz' ? 'مكافأة معلنة 300%' : 'بونص 300%')
     expect(description).toContain('+18')
     if (key === '1xbet') expect(description).toContain('130 يورو')
   })
