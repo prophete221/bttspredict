@@ -133,8 +133,8 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 %, plafond Sénégal 78 000 XOF et référence 130 € ailleurs, dépôt 1 €, wagering x5. 18+. 18+.`
-    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus, XOF 78,000 Senegal cap and €130 reference elsewhere, €1 deposit, x5 wagering. 18+. 18+.`
+    if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 %, plafond Sénégal 78 000 XOF et référence 130 € ailleurs, dépôt 1 €, wagering x5. 18+.`
+    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus, XOF 78,000 Senegal cap and €130 reference elsewhere, €1 deposit, x5 wagering. 18+.`
     return `برومو كود Linebet VISION221: بونص 200%، سقف السنغال 78,000 XOF ومرجع 130 يورو في الأسواق الأخرى، إيداع 1 يورو، رهان x5. +18.`
   }
   if (bookmaker === 'melbet' && variant === 'main') {
