@@ -52,7 +52,7 @@ describe('Promo page integrity', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
     const shell = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
-    expect(localized).toContain('BTTSPredict annonce un bonus LineBet de 200 %')
+    expect(localized).toContain('BTTSPredict présente un bonus LineBet de 200 %')
     expect(localized).toContain('BTTSPredict advertises a 200% LineBet bonus')
     expect(localized).toContain('تعلن BTTSPredict عن مكافأة LineBet بنسبة 200%')
     expect(star).toContain('btts221')
