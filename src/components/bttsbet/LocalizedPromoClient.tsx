@@ -69,7 +69,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'BTTSPredict est partenaire international de LineBet et suit le code VISION221. Le bonus de 200 % a été annoncé dans les informations précédentes ; le plafond, le dépôt minimum, le wagering, les cotes et les délais doivent être confirmés pour le marché et le compte concernés. L’accès reste soumis aux règles locales.',
+      intro: 'BTTSPredict est partenaire international de LineBet. Le code suivi dans ce cadre est VISION221 et le bonus de 200 % a été annoncé dans les informations précédentes ; le plafond, le dépôt minimum, le wagering, les cotes et les délais doivent être confirmés pour le marché et le compte concernés. L’accès reste soumis aux règles locales.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
@@ -79,7 +79,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'BTTSPredict is an international LineBet partner and tracks code VISION221. A 200% bonus appeared in earlier information; the cap, minimum deposit, wagering, odds and deadlines must be confirmed for the relevant market and account. Access remains subject to local rules.',
+      intro: 'BTTSPredict is an international LineBet partner. The code tracked under this partnership is VISION221 and a 200% bonus appeared in earlier information; the cap, minimum deposit, wagering, odds and deadlines must be confirmed for the relevant market and account. Access remains subject to local rules.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
@@ -89,7 +89,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك LINEBET',
       title: promoSeoH1('linebet', 'ar'),
-      intro: 'BTTSPredict شريك دولي لـ LineBet ويتابع الرمز VISION221. وردت مكافأة 200% في المعلومات السابقة؛ ويجب تأكيد السقف والحد الأدنى للإيداع ومتطلبات الرهان والمعاملات والمهل للسوق والحساب المعني. ويظل الوصول خاضعاً للقواعد المحلية.',
+      intro: 'BTTSPredict شريك دولي لـ LineBet. والرمز المتابع ضمن هذه الشراكة هو VISION221، وقد وردت مكافأة 200% في المعلومات السابقة؛ ويجب تأكيد السقف والحد الأدنى للإيداع ومتطلبات الرهان والمعاملات والمهل للسوق والحساب المعني. ويظل الوصول خاضعاً للقواعد المحلية.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
@@ -101,7 +101,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE MELBET',
       title: promoSeoH1('melbet', 'fr'),
-      intro: 'BTTSPredict est partenaire international de MelBet et suit le code Bttswin. Les conditions d’une offre affichée sur un site national ne sont pas automatiquement celles du partenariat international. Le bonus et ses modalités propres au code restent à confirmer par MelBet.',
+      intro: 'BTTSPredict est partenaire international de MelBet. Le code partenaire suivi est Bttswin et les conditions d’une offre affichée sur un site national ne sont pas automatiquement celles du partenariat international. Le bonus et ses modalités propres au code restent à confirmer par MelBet.',
       steps: [
         { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Si MelBet propose un champ de code, saisissez Bttswin avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
@@ -111,7 +111,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'MELBET PARTNER CODE',
       title: promoSeoH1('melbet', 'en'),
-      intro: 'BTTSPredict is an international MelBet partner and tracks code Bttswin. Terms shown on a national website are not automatically the terms of the international partnership. The bonus and code-specific conditions remain to be confirmed by MelBet.',
+      intro: 'BTTSPredict is an international MelBet partner. The code tracked under this partnership is Bttswin and terms shown on a national website are not automatically the terms of the international partnership. The bonus and code-specific conditions remain to be confirmed by MelBet.',
       steps: [
         { n: '01', title: 'Copy Bttswin', desc: 'The first character is a capital B; do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'If MelBet provides a code field, enter Bttswin before submitting; otherwise ask support where partner codes are accepted.' },
@@ -121,7 +121,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك MELBET',
       title: promoSeoH1('melbet', 'ar'),
-      intro: 'BTTSPredict شريك دولي لـ MelBet ويتابع الرمز Bttswin. ولا تُعد الشروط المعروضة على موقع وطني شروطاً تلقائية للشراكة الدولية. ولا تزال المكافأة والشروط الخاصة بالرمز بانتظار تأكيد MelBet.',
+      intro: 'BTTSPredict شريك دولي لـ MelBet. والرمز المتابع ضمن هذه الشراكة هو Bttswin، ولا تُعد الشروط المعروضة على موقع وطني شروطاً تلقائية للشراكة الدولية. ولا تزال المكافأة والشروط الخاصة بالرمز بانتظار تأكيد MelBet.',
       steps: [
         { n: '01', title: 'انسخ Bttswin', desc: 'الحرف الأول B كبير؛ لا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'إذا وفرت MelBet خانة للرمز، فأدخل Bttswin قبل التأكيد؛ وإلا فاسأل الدعم أين تُقبل رموز الشركاء.' },
