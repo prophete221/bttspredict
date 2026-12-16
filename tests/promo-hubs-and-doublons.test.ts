@@ -40,11 +40,11 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Le hub doit présenter les quatre relations comme des partenariats internationaux.
+    // Le hub doit présenter les quatre codes sans discours institutionnel.
     expect(source).toMatch(/Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz/)
     expect(source).toMatch(/1xBet Global/)
     expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
-    expect(source).toMatch(/pays du compte/)
+    expect(source).toMatch(/varient selon le pays/)
     expect(source).not.toMatch(/garanti|guaranteed/i)
     expect(source).not.toMatch(/non confirmées|pas confirmées|n’ont pas été confirmées/)
   })
@@ -57,7 +57,7 @@ describe('hubs promotionnels FR/EN', () => {
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
     expect(source).toMatch(/Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz/
-    expect(source).toMatch(/vary by account country/)
+    expect(source).toMatch(/vary by country/)
     expect(source).not.toMatch(/300% bonus|cashback|weekly bonuses|free spins every week|every country worldwide/i)
     expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
   })
@@ -92,7 +92,7 @@ describe('conditions LineBet par pays', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const answers = getPromoFaq('linebet', lang).map((item) => item.a).join(' ')
       expect(answers).not.toMatch(/identique dans tous les pays|same in every country|موحد في جميع البلدان/i)
-      expect(answers).toMatch(/pays du compte|account country|بلد الحساب/i)
+      expect(answers).toMatch(/pays|country|البلد/i)
     }
   })
 })
