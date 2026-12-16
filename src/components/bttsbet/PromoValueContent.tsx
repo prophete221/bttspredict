@@ -123,6 +123,7 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
   const values = facts[lang]
   const labels = LABELS[lang]
   const prefix = lang === 'fr' ? '' : '/' + lang
+  const publicPrefix = lang === 'ar' ? '/en' : prefix
   const hubHref = lang === 'fr' ? '/codes-promo' : '/en/promo-codes'
   return (
     <article lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-editorial={bookmaker + '-' + lang}
@@ -192,9 +193,9 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
           <p className="mt-2 text-xs leading-6 text-[var(--at-text-3)]">{labels.notice}</p>
           <a href={URLS[bookmaker]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-[var(--at-accent-bright)] underline underline-offset-4">{labels.official} · {facts.name}</a>
           <nav aria-label={labels.resources} className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            <a href={prefix + '/resultats-verifies'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.results}</a>
-            <a href={prefix + '/historique'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.history}</a>
-            <a href={prefix + '/methodologie'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.method}</a>
+            <a href={publicPrefix + '/resultats-verifies'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.results}</a>
+            <a href={publicPrefix + '/historique'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.history}</a>
+            <a href={publicPrefix + '/methodologie'} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.method}</a>
             {lang !== 'ar' && <a href={hubHref} className="text-[var(--at-text-2)] underline underline-offset-4">{labels.hub}</a>}
           </nav>
         </footer>
