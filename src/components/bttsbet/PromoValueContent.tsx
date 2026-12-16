@@ -121,7 +121,7 @@ const REGISTRATION_URLS = {
 const URLS = {
   linebet: 'https://linebet.com/en/promotions/1st',
   melbet: 'https://melbet.com/web-api/rulespdf',
-  '1xbet': 'https://1xbet.com/en/information/rules/1',
+  '1xbet': 'https://1xbet.com/en/information/rules',
   '888starz': 'https://888starz.com/web-api/rulespdf',
 }
 
