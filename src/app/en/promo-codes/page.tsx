@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'partner code tracked by BTTSPredict: 300% bonus, cashback, weekly bonuses and free spins every week, usable in every country worldwide',
+    offer: 'international partner code tracked by BTTSPredict; offer eligibility and terms depend on account country and operator rules',
     guideHref: '/en/code-promo-1xbet',
     frHref: '/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -134,7 +134,7 @@ export default function PromoCodesHubPage() {
       <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Partner codes tracked · confirmed benefits for every partner</p>
+        <p className={styles.eyebrow}>International bookmaker partnerships · partner codes</p>
         <h1 className={styles.title}>Bookmaker promo codes 2026: the 4 codes tracked by BTTSPredict</h1>
         <p className={styles.intro}>
           BTTSPredict has international affiliate partnerships, not regional-only partnerships, with 1xBet Global, LineBet, MelBet and 888Starz. The tracked codes are:
@@ -187,7 +187,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
-              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. It is usable in every country worldwide, Senegal included, with the confirmed partner benefits: 300% bonus, cashback, weekly bonuses and free spins every week.</p>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. BTTSPredict's LineBet partnership is international, not Senegal-only or region-only. Service access and offer eligibility depend on the account country and operator rules.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
@@ -202,7 +202,7 @@ export default function PromoCodesHubPage() {
 
         <p className={styles.disclaimer}>
           Betting is prohibited for under-18s. Sports betting carries risk: only stake what you can afford to lose.
-          BTTSPredict is an independent information site. The partner benefits (300% bonus, cashback, weekly bonuses, free spins every week) are commercial offers confirmed by BTTSPredict; the activation rules shown by the operator in your account remain the reference.
+          BTTSPredict is an independent information site. BTTSPredict's partnerships with 1xBet Global, LineBet, MelBet and 888Starz are international. This does not mean every promotion is available in every country; operator rules and account eligibility determine accessible offers.
         </p>
       </main>
       <Footer />
