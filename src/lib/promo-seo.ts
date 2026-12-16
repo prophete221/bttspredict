@@ -122,6 +122,11 @@ export function promoSeoDescription(
   const brand = BRAND[bookmaker]
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
+  if (bookmaker === '1xbet' && variant === 'main') {
+    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus sportif 300 %, dépôt dès 1 €, wagering x5 et plafond Sénégal 78 000 XOF. Plafonds locaux et 130 € ailleurs, sous réserve d’éligibilité. 18+.`
+    if (lang === 'en') return `1xBet promo code vipbtts ${year}: 300% sports bonus, €1 minimum deposit, x5 wagering and XOF 78,000 Senegal cap. Country caps; €130 elsewhere, subject to eligibility. 18+.`
+    return `برومو كود 1xBet vipbtts ${year}: مكافأة رياضية 300%، إيداع يبدأ من 1 يورو، ومتطلبات x5 وسقف السنغال 78,000 XOF. سقوف محلية و130 يورو للبلدان الأخرى وفق الأهلية. +18.`
+  }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
     if (lang === 'en') return `Step-by-step: where to enter the 888Starz code btts221 during sign-up or deposit, and what to check in your account. 18+.`
