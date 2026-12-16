@@ -45,6 +45,9 @@ jobs:
       - name: Install project dependencies
         run: npm ci
 
+      - name: Remove stale visual audit artifacts
+        run: rm -rf visual-audit visual-review-pack
+
       - name: Run application tests
         run: npm test
 
@@ -86,12 +89,14 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture complete screenshots of modified pages
+      - name: Capture only corrected promotional pages
+        env:
+          VISUAL_AUDIT_EXPECTED_ROUTE_COUNT: '17'
+          VISUAL_AUDIT_ROUTES: /codes-promo,/code-promo-1xbet,/code-promo-linebet,/code-promo-melbet,/bonus-888starz,/bonus-888starz-btts221,/en/promo-codes,/en/code-promo-1xbet,/en/code-promo-linebet,/en/code-promo-melbet,/en/bonus-888starz,/en/bonus-888starz-btts221,/ar/code-promo-1xbet,/ar/code-promo-linebet,/ar/code-promo-melbet,/ar/bonus-888starz,/ar/bonus-888starz-btts221
         run: node scripts/visual-audit-all-pages.mjs
-        # No route allowlist: discover every generated HTML route in out/.
 
       - name: Prepare compact visual review evidence
-        if: always()
+        if: success()
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs/promises'
@@ -103,25 +108,22 @@ jobs:
           await fs.copyFile(path.join(root, 'manifest.json'), path.join(dest, 'manifest.json'))
           await fs.cp(path.join(root, 'contact-sheets'), path.join(dest, 'contact-sheets'), { recursive: true })
           const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'))
-          const protectedRoutes = new Set([
-            '/', '/en',
-            '/en/btts-and-over-2-5-predictions-today',
-            '/en/over-2-5/predictions/today',
-            '/en/ai-correct-score-predictions'
-          ])
-          const viewports = ['mobile-320', 'mobile-360', 'mobile-390', 'tablet-768', 'desktop-1024', 'desktop-1440']
-          for (const page of manifest.pages.filter(item => protectedRoutes.has(item.route))) {
-            for (const viewport of viewports) {
-              const file = page.captures?.[viewport]?.file
-              if (!file) throw new Error(`Missing protected-page capture: ${page.route} / ${viewport}`)
-              await fs.copyFile(path.join(root, file), path.join(dest, file))
+          let captureCount = 0
+          for (const page of manifest.pages) {
+            for (const capture of Object.values(page.captures || {})) {
+              if (!capture.file) continue
+              await fs.copyFile(path.join(root, capture.file), path.join(dest, capture.file))
+              captureCount++
             }
           }
-          console.log(`VISUAL_REVIEW_PACK routes=${protectedRoutes.size} protectedCaptures=${protectedRoutes.size * viewports.length} contactSheets=${(await fs.readdir(path.join(dest, 'contact-sheets'))).length}`)
+          for (const file of Object.values(manifest.consentCaptures || {})) {
+            await fs.copyFile(path.join(root, file), path.join(dest, file))
+          }
+          console.log(`VISUAL_REVIEW_PACK routes=${manifest.pages.length} captures=${captureCount} contactSheets=${(await fs.readdir(path.join(dest, 'contact-sheets'))).length}`)
           NODE
 
       - name: Upload compact visual review evidence
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bttspredict-visual-review-evidence
@@ -130,7 +132,7 @@ jobs:
           retention-days: 14
 
       - name: Upload modified-pages visual audit
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bttspredict-modified-pages-visual-audit

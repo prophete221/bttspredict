@@ -116,16 +116,18 @@ const allRoutes = [...new Map(files.map(file => [routeFor(file), file]).filter((
 const requestedRoutes = (process.env.VISUAL_AUDIT_ROUTES || "")
   .split(",").map(route => route.trim()).filter(Boolean);
 const missingRoutes = requestedRoutes.filter(route => !allRoutes.includes(route));
-const generatedMatchRoutes = [
-  allRoutes.find(route => route.startsWith("/match/") && route.split("/").length === 3),
-  allRoutes.find(route => route.startsWith("/en/match/") && route.split("/").length === 4)
-].filter(Boolean);
 if (missingRoutes.length) {
   throw new Error(`Requested visual-audit routes are missing from the build: ${missingRoutes.join(", ")}`);
 }
-const routes = requestedRoutes.length ? [...new Set([...requestedRoutes, ...generatedMatchRoutes])] : allRoutes;
+const routes = requestedRoutes.length ? [...new Set(requestedRoutes)] : allRoutes;
+const expectedRouteCount = process.env.VISUAL_AUDIT_EXPECTED_ROUTE_COUNT
+  ? Number(process.env.VISUAL_AUDIT_EXPECTED_ROUTE_COUNT)
+  : null;
+if (expectedRouteCount !== null && routes.length !== expectedRouteCount) {
+  throw new Error(`Visual-audit scope mismatch: expected exactly ${expectedRouteCount} routes, received ${routes.length}`);
+}
 console.log(requestedRoutes.length
-  ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes (${requestedRoutes.length} requested + ${generatedMatchRoutes.length} generated match pages): ${routes.join(", ")}`
+  ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} requested routes only: ${routes.join(", ")}`
   : `VISUAL_AUDIT_SCOPE full site: ${allRoutes.length} routes`);
 const browser = await chromium.launch({
   headless: true,
@@ -447,30 +449,32 @@ for (const viewportName of viewports.map(item => item.name)) {
     }
   }
 }
-// Capture the consent panel separately, with a clean browser storage state.
-const consentBrowser = await chromium.launch({
-  headless: true,
-  executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined
-});
+// Consent-panel captures are only relevant when the homepage is in the explicit audit scope.
 const consentCaptures = {};
-for (const viewport of viewports) {
-  const context = await consentBrowser.newContext({
-    viewport: { width: viewport.width, height: viewport.height },
-    deviceScaleFactor: 1,
-    isMobile: viewport.isMobile,
-    hasTouch: viewport.hasTouch
+if (routes.includes("/") || routes.includes("/en")) {
+  const consentBrowser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined
   });
-  const page = await context.newPage();
-  await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForTimeout(500);
-  const file = `consent-${viewport.name}.png`;
-  await page.screenshot({ path: path.join(DEST, file), fullPage: false, animations: "disabled" });
-  consentCaptures[viewport.name] = file;
-  await context.close();
+  for (const viewport of viewports) {
+    const context = await consentBrowser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      deviceScaleFactor: 1,
+      isMobile: viewport.isMobile,
+      hasTouch: viewport.hasTouch
+    });
+    const page = await context.newPage();
+    await page.goto(BASE + (routes.includes("/") ? "/" : "/en"), { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForTimeout(500);
+    const file = `consent-${viewport.name}.png`;
+    await page.screenshot({ path: path.join(DEST, file), fullPage: false, animations: "disabled" });
+    consentCaptures[viewport.name] = file;
+    await context.close();
+  }
+  await consentBrowser.close();
 }
-await consentBrowser.close();
 const finalManifest = JSON.parse(await fs.readFile(path.join(DEST, "manifest.json"), "utf8"));
-finalManifest.consentCaptures = consentCaptures;
+if (Object.keys(consentCaptures).length) finalManifest.consentCaptures = consentCaptures;
 await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify(finalManifest, null, 2));
 const benignAbortCount = manifest.reduce((sum, item) => sum + Object.values(item.benignAborts || {}).reduce((acc, list) => acc + list.length, 0), 0);
 console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * viewports.length * 2}`);

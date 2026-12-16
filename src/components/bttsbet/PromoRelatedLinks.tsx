@@ -10,7 +10,7 @@ const HUB_EN = '/en/promo-codes'
 
 /**
  * Maillage interne contextuel des pages promotionnelles.
- * - Linebet : une seule page internationale FR/EN/AR, le Sénégal étant un marché ciblé parmi les autres.
+ * - Les quatre bookmakers (1xBet Global, LineBet, MelBet et 888Starz) sont des partenaires internationaux ; les pays d’accès et les offres disponibles sont des paramètres distincts.
  * - 888starz : page générale du code partenaire ↔ page tutoriel btts221.
  * - hubs : /codes-promo (FR) et /en/promo-codes (EN) reliés depuis chaque page
  *   FR/EN. Aucun lien hub depuis l'arabe : l'arabe ne publie que les cinq

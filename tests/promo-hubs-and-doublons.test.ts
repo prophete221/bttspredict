@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
 import { ARABIC_PROMO_PATHS } from '@/lib/arabic-promo-routes'
 import { buildPromoRelatedLinks } from '@/components/bttsbet/PromoRelatedLinks'
+import { getPromoFaq } from '@/lib/promo-faq'
 
 const HUB_FR = 'https://bttspredict.com/codes-promo'
 const HUB_EN = 'https://bttspredict.com/en/promo-codes'
@@ -33,11 +34,11 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Confiance : les avantages partenaires confirmés sont affichés sur le hub FR.
-    expect(source).toMatch(/Avantages confirmés pour tous les partenaires|avantages partenaires confirmés/)
-    expect(source).toMatch(/bonus de 300 %/)
-    expect(source).toMatch(/cashback/)
-    expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
+    // Le hub doit présenter les quatre relations comme des partenariats internationaux.
+    expect(source).toMatch(/partenariats globaux et non de programmes régionaux/)
+    expect(source).toMatch(/1xBet Global/)
+    expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
+    expect(source).toMatch(/pays du compte/)
     expect(source).not.toMatch(/garanti|guaranteed/i)
     expect(source).not.toMatch(/non confirmées|pas confirmées|n’ont pas été confirmées/)
   })
@@ -49,8 +50,9 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toMatch(/300% bonus, cashback, weekly bonuses and free spins every week/)
-    expect(source).toMatch(/every country worldwide/)
+    expect(source).toMatch(/international affiliate partnerships, not regional-only partnerships/)
+    expect(source).toMatch(/vary by account country/)
+    expect(source).not.toMatch(/300% bonus|cashback|weekly bonuses|free spins every week|every country worldwide/i)
     expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
   })
 
@@ -71,6 +73,21 @@ describe('hubs promotionnels FR/EN', () => {
   it('expose les deux pages hub comme routes Next existantes', () => {
     expect(readFileSync('src/app/codes-promo/page.tsx', 'utf8')).toContain('export default function')
     expect(readFileSync('src/app/en/promo-codes/page.tsx', 'utf8')).toContain('export default function')
+  })
+})
+
+
+describe('conditions LineBet par pays', () => {
+  it('n’affirme pas que le plafond de 130 000 XOF est identique dans tous les pays', () => {
+    const frHub = readFileSync('src/app/codes-promo/page.tsx', 'utf8')
+    const enHub = readFileSync('src/app/en/promo-codes/page.tsx', 'utf8')
+    expect(frHub).not.toMatch(/130 000 XOF[^.]{0,100}identique dans tous les pays/i)
+    expect(enHub).not.toMatch(/XOF 130,000[^.]{0,100}same in every country/i)
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      const answers = getPromoFaq('linebet', lang).map((item) => item.a).join(' ')
+      expect(answers).not.toMatch(/identique dans tous les pays|same in every country|موحد في جميع البلدان/i)
+      expect(answers).toMatch(/pays du compte|account country|بلد الحساب/i)
+    }
   })
 })
 

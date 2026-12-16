@@ -724,3 +724,21 @@ Une étape est terminée uniquement avec une preuve (fichier, test, capture, ré
 
 ### Porte de validation SEO
 Toute suppression ou réécriture d'un terme ou passage susceptible de ranker exige : (a) preuve GSC et contexte de page, (b) justification utilisateur/confiance, (c) reformulation préservant l'intention de recherche, (d) comparaison avant/après. À défaut, conserver le texte. Les mots-clés ne doivent jamais être retirés au nom d'un nettoyage esthétique.
+
+
+## RÈGLE PERMANENTE — PÉRIMÈTRE DES PARTENARIATS BOOKMAKERS (16/12/2026)
+- Les quatre partenariats BTTSPredict sont internationaux/globaux : 1xBet Global (et non 1xBet Sénégal), LineBet, MelBet et 888Starz.
+- Ne jamais qualifier ces relations de partenariats régionaux, sénégalais ou africains. Ne jamais déduire la portée du partenariat du pays d'accès d'une offre.
+- Distinguer systématiquement : (1) périmètre international de la relation partenaire, (2) disponibilité légale/technique du bookmaker selon le pays, (3) éligibilité et conditions d'une promotion précise selon le pays et le compte.
+- Les mentions Sénégal/Afrique ne peuvent décrire qu'un marché, une disponibilité ou un plafond propre à une offre, jamais le périmètre du partenariat.
+- Ne pas affirmer qu'un code ou une promotion fonctionne dans tous les pays sans preuve officielle. Ne pas modifier les bonus/rollovers/plafonds non confirmés.
+
+
+## 16 DÉCEMBRE 2026 — NOUVEAUX GARDE-FOUS DE REFONTE PROMOTIONNELLE
+- La refonte éditoriale et visuelle est autorisée pour les seules pages promotionnelles explicitement inscrites dans la liste blanche de la tâche/PR. Les interdictions globales de modifier tout texte ou tout SEO ne s'appliquent plus à ces pages autorisées.
+- Référence normative : `docs/PROMOTIONAL_REDESIGN_GUARDRAILS_2026-12-16.md`.
+- Les cinq pages SEO protégées, l'accueil, les pronostics, VIP, paiements, données, moteur, URLs et liens affiliés restent protégés hors autorisation distincte.
+- Les textes et métadonnées promotionnels peuvent être améliorés avec baseline GSC et comparaison avant/après. Les conditions commerciales doivent être prouvées par source opérateur/manager datée ; aucune extrapolation de disponibilité mondiale.
+- L'audit visuel doit se limiter aux URL explicitement listées, vérifier le nombre exact attendu, supprimer les anciens artefacts et ne pas téléverser de captures si le run courant échoue.
+- CI corrigée : assertion de test alignée sur le périmètre explicite, garde-fou du nombre exact de routes, nettoyage des artefacts obsolètes et uploads conditionnés à la réussite.
+- Commit de travail après ces changements : `f4919c4ef820f49b2eadc72a81cb6bebbb3870b3` (la CI doit encore valider le HEAD final).

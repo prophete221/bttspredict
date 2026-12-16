@@ -1,3 +1,12 @@
+# MISE À JOUR — 16 DÉCEMBRE 2026 — CORRECTION DU PÉRIMÈTRE INTERNATIONAL DES PARTENARIATS PROMO
+
+- Règle permanente : les partenariats BTTSPredict avec 1xBet Global, LineBet, MelBet et 888Starz sont internationaux/globaux, jamais régionaux.
+- 1xBet doit être désigné 1xBet Global, pas 1xBet Sénégal. Les pages ne doivent pas présenter les affiliations comme limitées au Sénégal ou à l'Afrique.
+- Séparation obligatoire entre partenariat international, disponibilité de l'opérateur dans un pays et éligibilité/conditions d'une promotion dans ce pays.
+- Les conditions commerciales non confirmées ne sont pas affirmées. Aucune extrapolation « valable partout dans le monde » sans preuve propre au code.
+- Branche de correction : `fix/global-bookmaker-partnership-scope-2026-12-16`, créée depuis `main`.
+- Aucune fusion ni aucun déploiement avant tests verts et audit des pages promotionnelles FR/EN/AR.
+
 # MISE À JOUR — 16 DÉCEMBRE 2026 — MIGRATION SEO LINEBET PANAFRICAINE (PR #229, VALIDATION EN COURS)
 
 ## Demande et conditions confirmées
@@ -2719,3 +2728,13 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Tests de non-régression ajoutés : sélection SSR à plus de deux jours, affichage par défaut d'un match à J+4, maintien des critères de publication. Objectif : un futur changement réintroduisant une fenêtre fixe fera échouer la CI.
 - Aucune modification des données de pronostics, du moteur Gemini, des pages SEO protégées, des titres/meta/canonicals/JSON-LD, des URL, du VIP ou des résultats historiques.
 - État : correctifs committés sur la branche dédiée. CI complète, inspection du diff, PR et contrôle de production restent à exécuter. Aucun merge ni déploiement effectué à cette entrée.
+
+
+## 16 DÉCEMBRE 2026 — NOUVEAUX GARDE-FOUS DE REFONTE PROMOTIONNELLE
+- La refonte éditoriale et visuelle est autorisée pour les seules pages promotionnelles explicitement inscrites dans la liste blanche de la tâche/PR. Les interdictions globales de modifier tout texte ou tout SEO ne s'appliquent plus à ces pages autorisées.
+- Référence normative : `docs/PROMOTIONAL_REDESIGN_GUARDRAILS_2026-12-16.md`.
+- Les cinq pages SEO protégées, l'accueil, les pronostics, VIP, paiements, données, moteur, URLs et liens affiliés restent protégés hors autorisation distincte.
+- Les textes et métadonnées promotionnels peuvent être améliorés avec baseline GSC et comparaison avant/après. Les conditions commerciales doivent être prouvées par source opérateur/manager datée ; aucune extrapolation de disponibilité mondiale.
+- L'audit visuel doit se limiter aux URL explicitement listées, vérifier le nombre exact attendu, supprimer les anciens artefacts et ne pas téléverser de captures si le run courant échoue.
+- CI corrigée : assertion de test alignée sur le périmètre explicite, garde-fou du nombre exact de routes, nettoyage des artefacts obsolètes et uploads conditionnés à la réussite.
+- Commit de travail après ces changements : `f4919c4ef820f49b2eadc72a81cb6bebbb3870b3` (la CI doit encore valider le HEAD final).
