@@ -118,7 +118,8 @@ export function promoSeoTitle(
     if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
     if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
     return `برومو كود ${brand} ${year}: ${code}`
-  }\n  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
+  }
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
   if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
   return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
 }
