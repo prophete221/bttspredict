@@ -22,9 +22,9 @@ const FACTS = {
   },
   '888starz': {
     name: '888Starz', code: 'btts221',
-    fr: { deposit: 'Non confirmé pour btts221 au Sénégal', bonus: 'Montant et plafond non confirmés', wagering: 'Non confirmé pour ce code', bets: 'Types de paris et cotes minimales non confirmés', deadline: 'Non confirmé pour ce code', codeStatus: 'Code affiché par BTTSPredict ; acceptation non testée' },
-    en: { deposit: 'Not confirmed for btts221 in Senegal', bonus: 'Amount and cap not confirmed', wagering: 'Not confirmed for this code', bets: 'Bet types and minimum odds not confirmed', deadline: 'Not confirmed for this code', codeStatus: 'Code displayed by BTTSPredict; acceptance not tested' },
-    ar: { deposit: 'غير مؤكد للرمز btts221 في السنغال', bonus: 'المبلغ والحد الأقصى غير مؤكدين', wagering: 'غير مؤكد لهذا الرمز', bets: 'أنواع الرهانات والحد الأدنى للمعامل غير مؤكدين', deadline: 'غير مؤكد لهذا الرمز', codeStatus: 'رمز تعرضه BTTSPredict؛ لم يتم اختبار القبول' },
+    fr: { deposit: 'Non confirmé pour btts221 au Sénégal', bonus: 'Offre mondiale affichée : jusqu’à 400 USD/EUR, 200 % sur les 4 premiers dépôts ; disponibilité Sénégal non établie', wagering: 'Non confirmé pour ce code', bets: 'Types de paris et cotes minimales non confirmés', deadline: 'Non confirmé pour ce code', codeStatus: 'Code affiché par BTTSPredict ; acceptation non testée' },
+    en: { deposit: 'Not confirmed for btts221 in Senegal', bonus: 'Global banner: up to USD/EUR 400, 200% on the first 4 deposits; Senegal availability not established', wagering: 'Not confirmed for this code', bets: 'Bet types and minimum odds not confirmed', deadline: 'Not confirmed for this code', codeStatus: 'Code displayed by BTTSPredict; acceptance not tested' },
+    ar: { deposit: 'غير مؤكد للرمز btts221 في السنغال', bonus: 'الإعلان العالمي: حتى 400 USD/EUR، و200% على أول 4 إيداعات؛ التوفر في السنغال غير مثبت', wagering: 'غير مؤكد لهذا الرمز', bets: 'أنواع الرهانات والحد الأدنى للمعامل غير مؤكدين', deadline: 'غير مؤكد لهذا الرمز', codeStatus: 'رمز تعرضه BTTSPredict؛ لم يتم اختبار القبول' },
   },
 } as const
 
