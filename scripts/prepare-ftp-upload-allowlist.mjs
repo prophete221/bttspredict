@@ -75,6 +75,17 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'en/ai-correct-score-predictions',
   'vip',
   'en/vip',
+  // Pages promotionnelles ciblées : le code-only doit publier leurs shells HTML/RSC
+  // avec les chunks, sans ouvrir la publication des autres pages rendues.
+  'code-promo-1xbet',
+  'en/code-promo-1xbet',
+  'ar/code-promo-1xbet',
+  'code-promo-linebet',
+  'en/code-promo-linebet',
+  'ar/code-promo-linebet',
+  'code-promo-linebet-senegal',
+  'en/code-promo-linebet-senegal',
+  'linebet-promo-code',
 ]
 // (LOT 3 correctif) les variantes précompressées des deux JSON ciblés voyagent
 // avec eux en mode [history-json] : sinon un win-history.json nouveau serait
