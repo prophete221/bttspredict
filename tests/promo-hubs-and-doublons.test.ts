@@ -35,7 +35,6 @@ describe('hubs promotionnels FR/EN', () => {
     expect(source).toContain('rel="sponsored nofollow noopener"')
     // Le hub doit présenter les quatre relations comme des partenariats internationaux.
     expect(source).toMatch(/partenariats globaux et non de programmes régionaux/)
-    expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
     expect(source).toMatch(/1xBet Global/)
     expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
     expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
