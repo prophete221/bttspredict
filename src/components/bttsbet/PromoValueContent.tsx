@@ -6,35 +6,35 @@ type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 const FACTS = {
   linebet: {
     name: 'LineBet', code: 'VISION221',
-    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond 130 000 XOF', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours', codeStatus: 'Code partenaire VISION221 ; vérifier son acceptation dans le récapitulatif LineBet' },
-    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 130,000', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days', codeStatus: 'VISION221 partner code; confirm acceptance in the LineBet offer summary' },
-    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 130,000 XOF', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً', codeStatus: 'رمز الشريك VISION221؛ تحقق من قبوله في ملخص عرض LineBet' },
+    fr: { deposit: 'Selon le pays, la devise et les moyens de paiement proposés par LineBet', bonus: 'Bonus de 200 % annoncé ; plafond et attribution exacte au code à confirmer', wagering: 'À confirmer dans le récapitulatif de l’offre', bets: 'À confirmer dans le règlement applicable au compte', deadline: 'À confirmer dans le compte', codeStatus: 'Partenariat international BTTSPredict ; code VISION221' },
+    en: { deposit: 'Depends on country, currency and LineBet payment methods', bonus: '200% bonus advertised; cap and exact code attribution to be confirmed', wagering: 'Confirm in the offer summary', bets: 'Confirm in the rules applicable to the account', deadline: 'Confirm in the account', codeStatus: 'BTTSPredict international partnership; code VISION221' },
+    ar: { deposit: 'بحسب البلد والعملة ووسائل الدفع المتاحة لدى LineBet', bonus: 'مكافأة معلنة بنسبة 200%؛ يجب تأكيد السقف وربطها بالرمز', wagering: 'تحقق من ملخص العرض', bets: 'تحقق من القواعد المطبقة على الحساب', deadline: 'تحقق من الحساب', codeStatus: 'شراكة دولية مع BTTSPredict؛ الرمز VISION221' },
   },
   melbet: {
     name: 'MelBet', code: 'Bttswin',
-    fr: { deposit: '600 XOF', bonus: '200 %, plafond 130 000 XOF', wagering: '8 fois le bonus', bets: 'Combiné d’au moins 3 sélections ; 3 sélections au moins à 2,10 ou plus', deadline: '30 jours à compter de l’inscription', codeStatus: 'Code BTTSPredict ; rattachement à cette offre non confirmé' },
-    en: { deposit: 'XOF 600', bonus: '200%, capped at XOF 130,000', wagering: '8 times the bonus', bets: 'Accumulator with at least 3 selections; at least 3 selections at 2.10 odds or higher', deadline: '30 days from registration', codeStatus: 'BTTSPredict code; link to this offer not confirmed' },
-    ar: { deposit: '600 XOF', bonus: '200%، بحد أقصى 130,000 XOF', wagering: '8 أضعاف المكافأة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ 3 اختيارات على الأقل بمعامل 2.10 أو أكثر', deadline: '30 يوماً من تاريخ التسجيل', codeStatus: 'رمز BTTSPredict؛ لم يتم تأكيد ارتباطه بهذا العرض' },
+    fr: { deposit: 'À confirmer selon le pays et le compte', bonus: 'Offre exacte associée à Bttswin en attente de confirmation', wagering: 'À confirmer auprès de MelBet', bets: 'À confirmer auprès de MelBet', deadline: 'À confirmer auprès de MelBet', codeStatus: 'Partenariat international BTTSPredict ; code Bttswin' },
+    en: { deposit: 'To be confirmed for the country and account', bonus: 'Exact offer linked to Bttswin awaiting confirmation', wagering: 'Confirm with MelBet', bets: 'Confirm with MelBet', deadline: 'Confirm with MelBet', codeStatus: 'BTTSPredict international partnership; code Bttswin' },
+    ar: { deposit: 'يجب التأكيد بحسب البلد والحساب', bonus: 'العرض الدقيق المرتبط بالرمز Bttswin بانتظار التأكيد', wagering: 'تحقق من MelBet', bets: 'تحقق من MelBet', deadline: 'تحقق من MelBet', codeStatus: 'شراكة دولية مع BTTSPredict؛ الرمز Bttswin' },
   },
   '1xbet': {
-    name: '1xBet', code: 'vipbtts',
-    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '300 % du premier dépôt éligible ; plafond selon le pays (78 000 XOF au Sénégal)', wagering: '5 fois le montant du bonus', bets: 'Paris sportifs combinés d’au moins 3 événements ; cote minimale de 1,40 pour chaque sélection', deadline: '30 jours après activation du bonus', codeStatus: 'Code partenaire BTTSPredict : vipbtts ; contrôler le récapitulatif de l’offre' },
-    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '300% of the first eligible deposit; country cap applies (XOF 78,000 in Senegal)', wagering: '5 times the bonus amount', bets: 'Sports accumulators with at least 3 events; minimum odds of 1.40 for each selection', deadline: '30 days after bonus activation', codeStatus: 'BTTSPredict partner code: vipbtts; check the offer summary' },
-    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '300% من أول إيداع مؤهل؛ ويُطبق الحد الأقصى حسب البلد (78,000 XOF في السنغال)', wagering: 'خمسة أضعاف مبلغ المكافأة', bets: 'رهانات رياضية تجميعية تضم 3 أحداث على الأقل؛ معامل لا يقل عن 1.40 لكل اختيار', deadline: '30 يوماً بعد تفعيل المكافأة', codeStatus: 'رمز شريك BTTSPredict: vipbtts؛ تحقق من ملخص العرض' },
+    name: '1xBet Global', code: 'vipbtts',
+    fr: { deposit: 'Selon le pays, la devise et les moyens de paiement du compte 1xBet Global', bonus: '300 % du premier dépôt éligible ; plafond défini selon le marché et le compte', wagering: '5 fois le montant du bonus, à confirmer dans l’offre Global affichée', bets: 'Combinés sportifs d’au moins 3 événements, cote minimale annoncée de 1,40 par sélection ; vérifier les règles du compte', deadline: '30 jours après activation, à vérifier dans le compte', codeStatus: 'Partenariat international 1xBet Global ; code vipbtts' },
+    en: { deposit: 'Depends on country, currency and payment methods on the 1xBet Global account', bonus: '300% of the first eligible deposit; cap set by market and account', wagering: '5 times the bonus amount; confirm in the Global offer shown', bets: 'Sports accumulators with at least 3 events and stated minimum odds of 1.40 per selection; check account rules', deadline: '30 days after activation; confirm in the account', codeStatus: 'International 1xBet Global partnership; code vipbtts' },
+    ar: { deposit: 'بحسب البلد والعملة ووسائل الدفع في حساب 1xBet Global', bonus: '300% من أول إيداع مؤهل؛ ويحدد السقف بحسب السوق والحساب', wagering: 'خمسة أضعاف مبلغ المكافأة؛ تحقق من عرض Global الظاهر', bets: 'رهانات رياضية تجميعية من 3 أحداث على الأقل وبمعامل معلن 1.40 لكل اختيار؛ تحقق من قواعد الحساب', deadline: '30 يوماً بعد التفعيل؛ تحقق من الحساب', codeStatus: 'شراكة دولية مع 1xBet Global؛ الرمز vipbtts' },
   },
   '888starz': {
     name: '888Starz', code: 'btts221',
-    fr: { deposit: 'Non confirmé pour btts221 au Sénégal', bonus: 'Offre mondiale affichée : jusqu’à 400 USD/EUR, 200 % sur les 4 premiers dépôts ; disponibilité Sénégal non établie', wagering: 'Non confirmé pour ce code', bets: 'Types de paris et cotes minimales non confirmés', deadline: 'Non confirmé pour ce code', codeStatus: 'Code affiché par BTTSPredict ; acceptation non testée' },
-    en: { deposit: 'Not confirmed for btts221 in Senegal', bonus: 'Global banner: up to USD/EUR 400, 200% on the first 4 deposits; Senegal availability not established', wagering: 'Not confirmed for this code', bets: 'Bet types and minimum odds not confirmed', deadline: 'Not confirmed for this code', codeStatus: 'Code displayed by BTTSPredict; acceptance not tested' },
-    ar: { deposit: 'غير مؤكد للرمز btts221 في السنغال', bonus: 'الإعلان العالمي: حتى 400 USD/EUR، و200% على أول 4 إيداعات؛ التوفر في السنغال غير مثبت', wagering: 'غير مؤكد لهذا الرمز', bets: 'أنواع الرهانات والحد الأدنى للمعامل غير مؤكدين', deadline: 'غير مؤكد لهذا الرمز', codeStatus: 'رمز تعرضه BTTSPredict؛ لم يتم اختبار القبول' },
+    fr: { deposit: 'À confirmer selon le pays et le compte', bonus: 'Offre exacte associée à btts221 en attente de confirmation', wagering: 'À confirmer auprès de 888Starz', bets: 'À confirmer auprès de 888Starz', deadline: 'À confirmer auprès de 888Starz', codeStatus: 'Partenariat international BTTSPredict ; code btts221' },
+    en: { deposit: 'To be confirmed for the country and account', bonus: 'Exact offer linked to btts221 awaiting confirmation', wagering: 'Confirm with 888Starz', bets: 'Confirm with 888Starz', deadline: 'Confirm with 888Starz', codeStatus: 'BTTSPredict international partnership; code btts221' },
+    ar: { deposit: 'يجب التأكيد بحسب البلد والحساب', bonus: 'العرض الدقيق المرتبط بالرمز btts221 بانتظار التأكيد', wagering: 'تحقق من 888Starz', bets: 'تحقق من 888Starz', deadline: 'تحقق من 888Starz', codeStatus: 'شراكة دولية مع BTTSPredict؛ الرمز btts221' },
   },
 } as const
 
 const LABELS = {
   fr: {
-    title: 'Conditions propres à la marque', intro: 'Cette fiche distingue les informations publiques de l’opérateur du code partenaire affiché par BTTSPredict. Une condition non confirmée est indiquée comme telle : elle ne doit pas être devinée ni extrapolée depuis un autre pays.',
+    title: 'Partenariat international et conditions', intro: 'BTTSPredict présente ces quatre bookmakers comme des partenaires internationaux, et non comme des partenariats réservés au Sénégal ou à une région. L’accès au service, les offres, les devises et les règles peuvent néanmoins varier selon le pays, la réglementation et le compte. Les conditions non confirmées restent signalées comme telles.',
     bonus: 'Offre publique observée', deposit: 'Dépôt minimum', wagering: 'Wagering', bets: 'Paris admissibles', deadline: 'Délai', code: 'Statut du code', guide: 'Procédure de vérification', steps: [
-      ['Ouvrir le site officiel', 'Passez par le lien partenaire BTTSPredict et vérifiez le domaine, le pays et la devise affichés. Une page localisée pour un autre territoire ne prouve pas les conditions applicables au Sénégal.'],
+      ['Ouvrir le site officiel', 'Passez par le lien partenaire BTTSPredict et vérifiez le domaine, le pays et la devise affichés. Une page localisée pour un territoire ne prouve pas les conditions applicables à tous les autres marchés.'],
       ['Repérer le champ de code', 'Cherchez un champ nommé code promo, code partenaire ou code de recommandation. Son emplacement peut changer selon le formulaire, l’application et la version du site.'],
       ['Saisir le code exact', 'Copiez le code indiqué sur cette page en respectant les majuscules et minuscules. Ne créez pas un second compte si le code est refusé ou si vous avez oublié de le saisir.'],
       ['Lire l’offre avant de payer', 'Vérifiez le pourcentage, le plafond, le dépôt minimum, le calcul du wagering, les cotes, les marchés exclus et la date limite. Faites une capture personnelle du récapitulatif réellement affiché.'],
@@ -51,9 +51,9 @@ const LABELS = {
     official: 'Consulter le règlement officiel', registration: 'Formulaire d’inscription', resources: 'Ressources BTTSPredict', results: 'Résultats vérifiés', history: 'Historique', method: 'Méthodologie', hub: 'Tous les codes promo',
   },
   en: {
-    title: 'Brand-specific terms', intro: 'This guide separates the operator’s public information from the partner code displayed by BTTSPredict. An unconfirmed condition is labelled as such: it must not be guessed or borrowed from another country.',
+    title: 'International partnership and terms', intro: 'BTTSPredict presents these bookmakers as international partners, not as partnerships limited to Senegal or one region. Service access, offers, currencies and rules may still vary by country, regulation and account. Unconfirmed terms remain clearly labelled.',
     bonus: 'Public offer observed', deposit: 'Minimum deposit', wagering: 'Wagering', bets: 'Eligible bets', deadline: 'Time limit', code: 'Code status', guide: 'Verification procedure', steps: [
-      ['Open the official website', 'Use the BTTSPredict partner link and check the domain, country and currency shown. A page localized for another territory does not prove the terms available in Senegal.'],
+      ['Open the official website', 'Use the BTTSPredict partner link and check the domain, country and currency shown. A page localized for one territory does not prove the terms available in every other market.'],
       ['Find the code field', 'Look for a field labelled promo code, partner code or referral code. Its position may change across the form, app and website version.'],
       ['Enter the exact code', 'Copy the code shown on this page, preserving its capitalization. Do not create a second account if the code is rejected or you forgot to enter it.'],
       ['Read the offer before paying', 'Check the percentage, cap, minimum deposit, wagering calculation, odds, excluded markets and expiry date. Save your own screenshot of the actual summary shown to you.'],
@@ -169,15 +169,15 @@ const DETAILS = {
 
 const REGISTRATION_URLS = {
   linebet: 'https://linebet.com/en/registration',
-  melbet: 'https://melbet-sn.com/en/registration',
-  '1xbet': 'https://1xbet.sn/en/registration',
+  melbet: 'https://melbet.com/en',
+  '1xbet': 'https://1xbet.com/en',
   '888starz': 'https://888starz.com/en/registration',
 }
 
 const URLS = {
   linebet: 'https://linebet.com/en/promotions/1st',
-  melbet: 'https://melbet-sn.com/en/bonus/rules/1st',
-  '1xbet': 'https://1xbet.sn/fr/bonus/rules',
+  melbet: 'https://melbet.com/web-api/rulespdf',
+  '1xbet': 'https://1xbet.com/en/information/rules/1',
   '888starz': 'https://888starz.com/web-api/rulespdf',
 }
 
