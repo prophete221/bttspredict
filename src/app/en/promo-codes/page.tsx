@@ -134,7 +134,7 @@ export default function PromoCodesHubPage() {
       <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Partner codes tracked · confirmed benefits for every partner</p>
+        <p className={styles.eyebrow}>Partner codes tracked · terms vary by operator</p>
         <h1 className={styles.title}>Bookmaker promo codes 2026: the 4 codes tracked by BTTSPredict</h1>
         <p className={styles.intro}>
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
@@ -176,7 +176,7 @@ export default function PromoCodesHubPage() {
             <li><strong>01 — Copy the exact code</strong>: respect the casing (vipbtts lowercase; VISION221, Bttswin, btts221 with their capitals).</li>
             <li><strong>02 — Open the sign-up flow</strong>: follow the process offered by the operator and enter the code in the displayed promo-code field.</li>
             <li><strong>03 — Activate the offer</strong>: the selected offer and its exact terms appear in your account.</li>
-            <li><strong>04 — Read the details</strong>: the rules shown by the operator in your account detail the activation and use of the confirmed benefits.</li>
+            <li><strong>04 — Read the details</strong>: the rules shown by the operator in your account detail the activation, limits and use of the selected offer.</li>
           </ol>
         </section>
 
@@ -197,7 +197,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
-              <p className={styles.faqAnswer}>Copy <strong>btts221</strong> and enter it in the promo-code field provided by 888Starz during sign-up or deposit. The dedicated tutorial walks through each screen of the flow.</p>
+              <p className={styles.faqAnswer}>Copy <strong>btts221</strong> and enter it in the promo-code field provided by 888Starz during sign-up or deposit. See the dedicated guide for the checks to make before depositing.</p>
             </div>
           </div>
         </section>
