@@ -175,7 +175,7 @@ export default function PromoCodesHubPage() {
           <ol className={styles.steps}>
             <li><strong>01 — Copy the exact code</strong>: respect the casing (vipbtts lowercase; VISION221, Bttswin, btts221 with their capitals).</li>
             <li><strong>02 — Open the sign-up flow</strong>: follow the process offered by the operator and enter the code in the displayed promo-code field.</li>
-            <li><strong>03 — Activate the offer</strong>: the 300% bonus, cashback, weekly bonuses and free spins show up in your account.</li>
+            <li><strong>03 — Activate the offer</strong>: the selected offer and its exact terms appear in your account.</li>
             <li><strong>04 — Read the details</strong>: the rules shown by the operator in your account detail the activation and use of the confirmed benefits.</li>
           </ol>
         </section>
