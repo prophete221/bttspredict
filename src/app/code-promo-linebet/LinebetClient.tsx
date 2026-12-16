@@ -21,7 +21,7 @@ export default function LinebetClient() {
         lang="fr"
         title={promoSeoH1('linebet', 'fr')}
         badge="CODE PROMO LINEBET"
-        intro="Le code promo LineBet est VISION221. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer."
+        intro="Le code promo LineBet est VISION221 à saisir tel quel. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer."
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
           { n: '02', title: 'Saisir le code', desc: 'Saisissez VISION221 dans le champ de code proposé lors de l’inscription.' },
