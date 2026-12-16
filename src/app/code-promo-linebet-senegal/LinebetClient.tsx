@@ -24,8 +24,8 @@ export default function LinebetClient() {
         intro="BTTSPredict présente VISION221 comme code partenaire LineBet. Le formulaire public consulté comporte un champ promotionnel, mais cela ne garantit ni l’acceptation du code ni l’attribution d’un bonus."
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
-          { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ promotionnel proposé par Linebet lors de l’inscription ou du dépôt.' },
-          { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
+          { n: '02', title: 'Saisir le code', desc: 'Si le champ de code apparaît, saisissez VISION221 avant validation. S’il est absent, demandez au support comment enregistrer le code.' },
+          { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si 1xBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
       />
