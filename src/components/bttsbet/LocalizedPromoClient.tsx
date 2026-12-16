@@ -111,7 +111,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'MELBET PARTNER CODE',
       title: promoSeoH1('melbet', 'en'),
-      intro: 'BTTSPredict displays Bttswin as a MelBet partner code. The public offer terms observed in Senegal are detailed below; MelBet must confirm whether they apply to this code.',
+      intro: 'BTTSPredict presents Bttswin under its international partnership with MelBet. The partner manager confirms that the code is active in countries where MelBet operates, subject to market-specific availability and terms.',
       steps: [
         { n: '01', title: 'Copy Bttswin', desc: 'The first character is a capital B; do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'If MelBet provides a code field, enter Bttswin before submitting; otherwise ask support where partner codes are accepted.' },
@@ -121,7 +121,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك MELBET',
       title: promoSeoH1('melbet', 'ar'),
-      intro: 'تعرض BTTSPredict الرمز Bttswin كشيفرة شريك لـ MelBet. تُعرض أدناه شروط العرض العام الذي ظهر في السنغال، ويجب على MelBet تأكيد ارتباطه بهذا الرمز.',
+      intro: 'تعرض BTTSPredict الرمز Bttswin ضمن شراكتها الدولية مع MelBet. ويؤكد مدير الشراكة أن الرمز نشط في البلدان التي تتوفر فيها MelBet، مع مراعاة التوفر والقيود والشروط الخاصة بكل سوق.',
       steps: [
         { n: '01', title: 'انسخ Bttswin', desc: 'الحرف الأول B كبير؛ لا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'إذا وفرت MelBet خانة للرمز، فأدخل Bttswin قبل التأكيد؛ وإلا فاسأل الدعم أين تُقبل رموز الشركاء.' },

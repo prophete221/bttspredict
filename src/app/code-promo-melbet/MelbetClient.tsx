@@ -23,7 +23,7 @@ export default function MelbetClient() {
         lang="fr"
         title={promoSeoH1('melbet', 'fr')}
         badge="CODE PARTENAIRE MELBET"
-        intro="BTTSPredict présente Bttswin comme code partenaire Melbet. Les conditions de l’offre publique observée au Sénégal sont détaillées plus bas ; leur attribution au code doit être confirmée par MelBet."
+        intro="BTTSPredict présente Bttswin dans le cadre de son partenariat international avec MelBet. Le responsable partenaire confirme que le code est actif dans les pays où MelBet est présent, sous réserve des restrictions et conditions propres à chaque marché."
         steps={[
           { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
           { n: '02', title: 'Saisir le code', desc: 'Si MelBet propose un champ de code, saisissez Bttswin avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },

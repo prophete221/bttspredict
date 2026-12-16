@@ -91,8 +91,8 @@ jobs:
 
       - name: Capture only corrected promotional pages
         env:
-          VISUAL_AUDIT_EXPECTED_ROUTE_COUNT: '17'
-          VISUAL_AUDIT_ROUTES: /codes-promo,/code-promo-1xbet,/code-promo-linebet,/code-promo-melbet,/bonus-888starz,/bonus-888starz-btts221,/en/promo-codes,/en/code-promo-1xbet,/en/code-promo-linebet,/en/code-promo-melbet,/en/bonus-888starz,/en/bonus-888starz-btts221,/ar/code-promo-1xbet,/ar/code-promo-linebet,/ar/code-promo-melbet,/ar/bonus-888starz,/ar/bonus-888starz-btts221
+          VISUAL_AUDIT_EXPECTED_ROUTE_COUNT: '3'
+          VISUAL_AUDIT_ROUTES: /code-promo-melbet,/en/code-promo-melbet,/ar/code-promo-melbet
         run: node scripts/visual-audit-all-pages.mjs
 
       - name: Prepare compact visual review evidence

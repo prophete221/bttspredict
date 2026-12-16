@@ -99,6 +99,11 @@ export function promoSeoTitle(
     if (lang === 'en') return `888Starz code tutorial ${year}: how to enter btts221`
     return `برومو كود 888Starz ${year}: شرح إدخال btts221 خطوة بخطوة`
   }
+  if (bookmaker === 'melbet') {
+    if (lang === 'fr') return `Code promo Melbet ${year} : Bttswin — bonus 200 % selon le pays`
+    if (lang === 'en') return `Melbet Promo Code ${year}: Bttswin — 200% bonus by country`
+    return `برومو كود Melbet ${year}: Bttswin — بونص 200% حسب البلد`
+  }
   if (bookmaker === 'linebet') {
     if (lang === 'fr') return `Code promo Linebet ${year} : VISION221 — bonus 200 %`
     if (lang === 'en') return `Linebet Promo Code ${year}: VISION221 — 200% Bonus`
@@ -136,6 +141,11 @@ export function promoSeoDescription(
     if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de 300 %, dépôt dès 1 €, wagering x5. Sénégal : plafond 78 000 XOF ; 130 € ailleurs selon le pays et l’éligibilité. 18+.`
     if (lang === 'en') return `1xBet promo code vipbtts ${year}: 300% bonus, €1 minimum, x5 wagering. Senegal cap: XOF 78,000; €130 elsewhere, subject to local eligibility. 18+.`
     return `برومو كود 1xBet vipbtts ${year}: بونص 300%، إيداع من 1 يورو، رهان x5. سقف السنغال 78,000 XOF و130 يورو للبلدان الأخرى وفق الأهلية. +18.`
+  }
+  if (bookmaker === 'melbet') {
+    if (lang === 'fr') return `Code promo Melbet Bttswin : bonus annoncé de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. Sénégal confirmé ; Côte d’Ivoire et Royaume-Uni exclus. 18+.`
+    if (lang === 'en') return `Melbet promo code Bttswin: reported 200% bonus in 12 countries. Minimum deposit and caps vary by country. Senegal confirmed; Côte d’Ivoire and UK excluded. 18+.`
+    return `برومو كود Melbet Bttswin: بونص 200% في 12 دولة حسب الشروط المحلية. تعرّف على حد الإيداع وسقف المكافأة وتفعيل الرمز. السنغال مؤكدة؛ ساحل العاج وبريطانيا غير متاحتين. +18.`
   }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
