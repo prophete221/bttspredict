@@ -7,7 +7,7 @@ const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/en/promo-codes`
 const FR_URL = `${SITE_URL}/codes-promo`
 const TITLE = 'Bookmaker Promo Codes 2026: 1xBet, Linebet, Melbet, 888Starz'
-const DESCRIPTION = 'BTTSPredict partner codes for 1xBet Global, LineBet, MelBet and 888Starz: vipbtts, VISION221, Bttswin and btts221. Find usage guides and information about offers available in your country. 18+.'
+const DESCRIPTION = 'Promo codes for 1xBet Global, LineBet, MelBet and 888Starz: vipbtts, VISION221, Bttswin and btts221. Find usage guides and information about offers available in your country. 18+.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'Partner code vipbtts. Check the offers and terms shown by 1xBet for your country and account.',
+    offer: 'Promo code vipbtts. Check the offers and terms shown by 1xBet for your country and account.',
     guideHref: '/en/code-promo-1xbet',
     frHref: '/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'Partner code VISION221. Check the LineBet offers available in your country and the terms shown in your account.',
+    offer: 'Promo code VISION221. Check the LineBet offers available in your country and the terms shown in your account.',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'Partner code Bttswin. The 200% welcome bonus applies in the twelve countries listed on the MelBet page; amounts and terms vary by country.',
+    offer: 'Promo code Bttswin. The 200% welcome bonus applies in the twelve countries listed on the MelBet page; amounts and terms vary by country.',
     guideHref: '/en/code-promo-melbet',
     frHref: '/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Partner code btts221. Check the 888Starz offers available in your country and their terms.',
+    offer: 'Promo code btts221. Check the 888Starz offers available in your country and their terms.',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -104,7 +104,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'What is the 1xBet promo code in 2026?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The 1xBet partner code is <strong>vipbtts</strong> (all lowercase). Check the offers and terms shown by 1xBet for your country and account.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'The 1xBet promo code is <strong>vipbtts</strong> (all lowercase). Check the offers and terms shown by 1xBet for your country and account.' },
       },
       {
         '@type': 'Question',
@@ -114,7 +114,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Is the Melbet Bttswin promo code still active?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is BTTSPredict’s partner code for MelBet. It works in countries where MelBet operates. The 200% welcome bonus applies in the twelve countries listed on the MelBet page.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is The promo code for MelBet. It works in countries where MelBet operates. The 200% welcome bonus applies in the twelve countries listed on the MelBet page.' },
       },
       {
         '@type': 'Question',
@@ -135,9 +135,9 @@ export default function PromoCodesHubPage() {
       <Navbar />
       <main id="main-content" className={styles.main}>
         <p className={styles.eyebrow}>Bookmaker partner promo codes</p>
-        <h1 className={styles.title}>Bookmaker promo codes 2026: BTTSPredict partner codes</h1>
+        <h1 className={styles.title}>Bookmaker promo codes 2026: BTTSPredict promo codes</h1>
         <p className={styles.intro}>
-          Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz:
+          Find the promo codes for 1xBet Global, LineBet, MelBet and 888Starz:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
           <strong> btts221</strong> (888Starz). Service availability, payment methods and promotions vary by country. Read the terms shown by each operator before registering or depositing. 18+.
         </p>
@@ -183,7 +183,7 @@ export default function PromoCodesHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>What is the 1xBet promo code in 2026?</h3>
-              <p className={styles.faqAnswer}>The 1xBet partner code is <strong>vipbtts</strong> (all lowercase). Check the offers and terms shown by 1xBet for your country and account.</p>
+              <p className={styles.faqAnswer}>The 1xBet promo code is <strong>vipbtts</strong> (all lowercase). Check the offers and terms shown by 1xBet for your country and account.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Do LineBet offers have the same terms in every country?</h3>
@@ -191,7 +191,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is BTTSPredict’s partner code for MelBet. It works in countries where MelBet operates; the 200% welcome bonus applies in the twelve countries listed on the MelBet page.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is The promo code for MelBet. It works in countries where MelBet operates; the 200% welcome bonus applies in the twelve countries listed on the MelBet page.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
