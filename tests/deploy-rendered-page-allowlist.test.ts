@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const expectedPromoPrefixes = [
@@ -15,16 +15,16 @@ const expectedPromoPrefixes = [
 ]
 
 const scripts = [
-  new URL('../scripts/ftp-diff.mjs', import.meta.url),
-  new URL('../scripts/prepare-ftp-upload-allowlist.mjs', import.meta.url),
+  'scripts/ftp-diff.mjs',
+  'scripts/prepare-ftp-upload-allowlist.mjs',
 ]
 
 describe('code-only rendered promo page allowlist', () => {
   it('keeps the same explicit 1xBet and LineBet routes in diff and upload validation', () => {
-    for (const scriptUrl of scripts) {
-      const source = readFileSync(fileURLToPath(scriptUrl), 'utf8')
+    for (const scriptPath of scripts) {
+      const source = readFileSync(resolve(process.cwd(), scriptPath), 'utf8')
       const block = source.match(/const CODE_ONLY_RENDERED_PAGE_PREFIXES = \[([\s\S]*?)\n\]/)?.[1]
-      expect(block, String(scriptUrl)).toBeTruthy()
+      expect(block, scriptPath).toBeTruthy()
       for (const prefix of expectedPromoPrefixes) {
         expect(block, String(scriptUrl)).toContain(`'${prefix}'`)
       }
