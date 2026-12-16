@@ -27,10 +27,10 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
 
   it('does not invent Senegal amounts and states the current geographic exclusions', () => {
     const html = renderToStaticMarkup(createElement(MelbetPartnerConditions, { lang: 'fr' }))
-    expect(html).toContain('Sénégal : code confirmé, montants à préciser')
+    expect(html).toContain('Sénégal : code actif, conditions selon l’offre locale')
     expect(html).toContain('Côte d’Ivoire')
     expect(html).toContain('Royaume-Uni')
-    expect(html).toContain('Aucun montant')
+    expect(html).toContain('dépôt minimum et les plafonds applicables')
     expect(html).not.toContain('600 XOF')
     expect(html).not.toContain('130 000 XOF')
   })
@@ -56,7 +56,7 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
     expect(title).toContain('برومو كود Melbet')
     expect(title).toContain('Bttswin')
     expect(title).toContain('200%')
-    expect(description).toContain('برومو كود Melbet Bttswin')
+    expect(description).toContain('برومو كود MelBet Bttswin')
     expect(description).toContain('12 دولة')
     expect(description).toContain('السنغال')
     expect(description).not.toContain('300%')
