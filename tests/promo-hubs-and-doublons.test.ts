@@ -40,8 +40,8 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Le hub doit présenter les quatre codes sans discours institutionnel.
-    expect(source).toMatch(/Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz/)
+    // Le hub présente les quatre codes sans discours institutionnel.
+    expect(source).toMatch(/Retrouvez les codes promo de 1xBet Global, LineBet, MelBet et 888Starz/)
     expect(source).toMatch(/1xBet Global/)
     expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
     expect(source).toMatch(/varient selon le pays/)
@@ -56,7 +56,7 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toMatch(/Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz/)
+    expect(source).toMatch(/Find the promo codes for 1xBet Global, LineBet, MelBet and 888Starz/)
     expect(source).toMatch(/vary by country/)
     expect(source).not.toMatch(/300% bonus|cashback|weekly bonuses|free spins every week|every country worldwide/i)
     expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
@@ -68,8 +68,8 @@ describe('hubs promotionnels FR/EN', () => {
     const related = readFileSync('src/components/bttsbet/PromoRelatedLinks.tsx', 'utf8')
     expect(shell).not.toContain('crossLinks')
     expect(shell).not.toContain('bp-promo__other')
-    expect(related).toContain('Tous les codes promo partenaires')
-    expect(related).toContain('All partner promo codes')
+    expect(related).toContain('Tous les codes promo')
+    expect(related).toContain('All promo codes')
     expect(related).not.toContain('Page générée le')
     expect(related).not.toContain('Page vérifiée le')
     expect(related).not.toMatch(/300\s*%|cashback.{0,35}weekly bonus|bonus annoncé.{0,35}300|advertised bonus.{0,35}300|all countries/i)
