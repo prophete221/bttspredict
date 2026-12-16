@@ -45,6 +45,9 @@ jobs:
       - name: Install project dependencies
         run: npm ci
 
+      - name: Remove stale visual audit artifacts
+        run: rm -rf visual-audit visual-review-pack
+
       - name: Run application tests
         run: npm test
 
@@ -88,11 +91,12 @@ jobs:
 
       - name: Capture only corrected promotional pages
         env:
+          VISUAL_AUDIT_EXPECTED_ROUTE_COUNT: '17'
           VISUAL_AUDIT_ROUTES: /codes-promo,/code-promo-1xbet,/code-promo-linebet,/code-promo-melbet,/bonus-888starz,/bonus-888starz-btts221,/en/promo-codes,/en/code-promo-1xbet,/en/code-promo-linebet,/en/code-promo-melbet,/en/bonus-888starz,/en/bonus-888starz-btts221,/ar/code-promo-1xbet,/ar/code-promo-linebet,/ar/code-promo-melbet,/ar/bonus-888starz,/ar/bonus-888starz-btts221
         run: node scripts/visual-audit-all-pages.mjs
 
       - name: Prepare compact visual review evidence
-        if: always()
+        if: success()
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs/promises'
@@ -119,7 +123,7 @@ jobs:
           NODE
 
       - name: Upload compact visual review evidence
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bttspredict-visual-review-evidence
@@ -128,7 +132,7 @@ jobs:
           retention-days: 14
 
       - name: Upload modified-pages visual audit
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bttspredict-modified-pages-visual-audit
