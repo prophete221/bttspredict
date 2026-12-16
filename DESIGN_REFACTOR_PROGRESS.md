@@ -7,6 +7,8 @@
 - PR #233 : tests, lint, typecheck et build réussis sur son ancien HEAD, mais branche divergente de 2 commits et tranche initiale désormais dépassée par les informations manager MelBet et la PR #236. Ne pas fusionner telle quelle.
 - PR #231 : tests, lint, typecheck et build réussis sur son ancien HEAD, mais contient des conditions MelBet Sénégal (78 000 XOF, dépôt 1 €, wagering x5) qui ne sont pas confirmées par le manager ; ne pas fusionner.
 - PR #208 : déjà fusionnée. Sa branche historique de refonte visuelle est très en retard sur `main` ; elle ne doit pas être fusionnée une seconde fois. Les branches Concept C plus anciennes ne constituent pas une livraison récente vérifiée.
+- Branche `seo/promo-complete-perplexity-2026-12-16` : 79 commits en avance et 2 en retard sur `main`, sans exécution PR récente retrouvée. Son contenu MelBet réintroduit notamment 78 000 XOF au Sénégal, un dépôt de 1 €, un wagering x5 et 30 jours, informations que le manager n'a pas confirmées. Ne pas fusionner.
+- Branche `design/full-site-visual-consistency-2026-12-13` : PR #208 déjà fusionnée, mais le HEAD actuel de la branche n'est pas identique à `main` sur `VipPlans.tsx`, `vip.css`, `FreePredictions.tsx`, `LocalizedCombinedPredictionsClient.tsx` et `tests/site-card-system.test.ts`. `site-card-system.css` et le brief global correspondent à `main`. Ne pas réintroduire ces versions divergentes en bloc.
 - PR #223 et #222 : branches très en retard sur `main` (respectivement 115 et 115 commits derrière selon la comparaison GitHub) ; ne pas réintroduire leurs changements en bloc.
 - Aucune modification de code, de pronostics, d'historique, de VIP, de paiement ou de pages SEO protégées dans cet audit documentaire.
 
