@@ -91,8 +91,6 @@ export function promoSeoTitle(
   lang: PromoSeoLang,
   variant: 'main' | 'senegal' | 'tutorial' = 'main',
 ): string {
-  const brand = BRAND[bookmaker]
-  const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel 888Starz ${year} : comment saisir le code btts221`
