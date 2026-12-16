@@ -44,7 +44,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Le bonus concerne-t-il aussi le casino ?', a: 'Non. Cette fiche décrit le bonus de bienvenue pour les paris sportifs. Les offres de casino et les tours gratuits sont distincts.' },
     ],
     en: [
-      { q: 'What is BTTSPredict’s 1xBet promo code?', a: 'The partner code is vipbtts. Enter it in lowercase in the field provided by 1xBet.' },
+      { q: 'What is BTTSPredict’s 1xBet promo code?', a: 'The partner code is vipbtts and it should be entered in lowercase in the field provided by 1xBet.' },
       { q: 'What bonus does the vipbtts code provide?', a: 'The sports offer supplied for BTTSPredict is 300% of the first eligible deposit, subject to the cap for the account country.' },
       { q: 'What is the 1xBet bonus cap in Senegal?', a: 'The stated Senegal cap is XOF 78,000. Caps vary by country; for countries not individually listed in the table, the supplied reference cap is €130.' },
       { q: 'What is the minimum deposit?', a: 'The stated minimum deposit is €1 or its local-currency equivalent, subject to the payment methods offered.' },
@@ -56,7 +56,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Does this bonus also cover the casino?', a: 'No. This guide describes the sports welcome bonus. Casino offers and free spins are separate promotions.' },
     ],
     ar: [
-      { q: 'ما رمز 1xBet الترويجي لدى BTTSPredict؟', a: 'رمز الشريك هو vipbtts. أدخله بالأحرف الصغيرة في الخانة التي توفرها 1xBet.' },
+      { q: 'ما رمز 1xBet الترويجي لدى BTTSPredict؟', a: 'رمز الشريك هو vipbtts ويجب إدخاله بالأحرف الصغيرة في الخانة التي توفرها 1xBet.' },
       { q: 'ما المكافأة التي يمنحها رمز vipbtts؟', a: 'العرض الرياضي المقدم لـ BTTSPredict هو 300% من أول إيداع مؤهل، مع تطبيق السقف المحدد لبلد الحساب.' },
       { q: 'ما سقف مكافأة 1xBet في السنغال؟', a: 'السقف المحدد للسنغال هو 78,000 XOF. تختلف السقوف حسب البلد؛ وبالنسبة إلى البلدان غير المدرجة بصورة منفصلة في الجدول، فسقف المرجع المقدم هو 130 يورو.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'الحد الأدنى المحدد هو 1 يورو أو ما يعادله بالعملة المحلية، وفق وسائل الدفع المتاحة.' },
