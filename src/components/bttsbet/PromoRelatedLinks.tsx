@@ -9,8 +9,8 @@ const HUB_EN = '/en/promo-codes'
 
 /**
  * Maillage interne contextuel des pages promotionnelles.
- * - Les quatre bookmakers (1xBet Global, LineBet, MelBet et 888Starz) sont des partenaires internationaux ; les pays d’accès et les offres disponibles sont des paramètres distincts.
- * - 888starz : page générale du code partenaire ↔ page tutoriel btts221.
+ * - Les quatre opérateurs sont présentés dans les guides de codes promo ; leur disponibilité et les offres proposées varient selon les pays.
+ * - 888starz : page générale du code promo ↔ page tutoriel btts221.
  * - hubs : /codes-promo (FR) et /en/promo-codes (EN) reliés depuis chaque page
  *   FR/EN. Aucun lien hub depuis l'arabe : l'arabe ne publie que les cinq
  *   routes promo autorisées (voir ARABIC_PROMO_PATHS), les liens AR restent
