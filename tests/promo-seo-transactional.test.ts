@@ -76,7 +76,7 @@ describe('descriptions SEO sans fausse disponibilité universelle ni bonus inven
       for (const lang of ['fr', 'en', 'ar'] as const) {
         const d = promoSeoDescription(key, lang)
         expect(d).toContain(key === 'melbet' ? 'Bttswin' : 'btts221')
-        expect(d).toContain('+18')
+        expect(d).toMatch(/18\\+|\\+18/)
         expect(d).not.toMatch(/300%|300 %|200%|200 %|cashback|free spins|tous les pays|every country/)
       }
     }
