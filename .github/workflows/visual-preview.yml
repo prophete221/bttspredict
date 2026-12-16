@@ -7,6 +7,7 @@ on:
       - refactor/unified-visual-system-2026-12-11
       - design/concept-c-universal-implementation-2026-12-14
       - feat/prediction-filters-vip-visuals-2026-12-14
+      - redesign/promo-experience-first-implementation-2026-12-16
     paths:
       - .github/workflows/visual-preview.yml
       - scripts/**
