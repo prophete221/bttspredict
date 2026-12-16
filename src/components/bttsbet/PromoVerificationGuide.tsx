@@ -7,9 +7,9 @@ const CODES: Record<PromoBookmakerId, string> = {
   '888starz': 'btts221',
 }
 const COPY = {
-  fr: { title: 'Avantages du code partenaire', body: 'BTTSPredict présente ce code partenaire avec les avantages confirmés pour tous ses partenaires bookmakers : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine. Le code est utilisable dans tous les pays du monde.' },
-  en: { title: 'Partner code benefits', body: 'BTTSPredict displays this partner code with the benefits confirmed for all its partner bookmakers: 300% bonus, cashback, weekly bonuses and free spins every week. The code is usable in every country worldwide.' },
-  ar: { title: 'مزايا رمز الشريك', body: 'تعرض BTTSPredict رمز الشريك هذا مع المزايا المؤكدة لجميع شركائها: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. الرمز يصلح للاستخدام في جميع دول العالم.' },
+  fr: { title: 'Vérifications avant dépôt', body: 'Les offres et leurs conditions diffèrent selon le bookmaker et le pays. Vérifiez que le code est accepté, le montant du bonus, le plafond, les exigences de mise et l’éligibilité directement dans votre compte avant tout dépôt.' },
+  en: { title: 'Checks before depositing', body: 'Offers and terms vary by bookmaker and country. Check code acceptance, bonus amount, cap, wagering requirements and eligibility directly in your account before depositing.' },
+  ar: { title: 'تحققات قبل الإيداع', body: 'تختلف العروض وشروطها حسب شركة المراهنات والبلد. تحقق من قبول الرمز ومبلغ المكافأة والسقف ومتطلبات الرهان والأهلية مباشرة في حسابك قبل الإيداع.' },
 } as const
 
 export default function PromoVerificationGuide({ bookmaker, lang, variant = 'offer' }: {
