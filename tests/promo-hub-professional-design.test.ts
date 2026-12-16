@@ -23,13 +23,15 @@ describe('promo hubs — professional Glacier Data presentation', () => {
     expect(styles).toContain('prefers-reduced-motion')
   })
 
-  it('gives one consistent activation path backed by the owner-confirmed benefits', () => {
+  it('keeps activation guidance while avoiding unverified universal bonus claims', () => {
     expect(fr).toContain('saisissez le code dans le champ promotionnel affiché')
     expect(en).toContain('enter the code in the displayed promo-code field')
-    expect(fr).toContain('bonus de 300 %')
-    expect(en).toContain('300% bonus')
-    expect(fr).toContain('free spins')
-    expect(en).toContain('free spins')
+    expect(fr).toMatch(/partenariats globaux et non de programmes régionaux/)
+    expect(en).toMatch(/international affiliate partnerships, not regional-only partnerships/)
+    expect(fr).toMatch(/pays du compte/)
+    expect(en).toMatch(/account country/)
+    expect(fr).not.toMatch(/bonus de 300 %|cashback|free spins/i)
+    expect(en).not.toMatch(/300% bonus|cashback|free spins/i)
     // Restent interdits : inventer un libellé de champ précis ou un « bonus sur les pertes ».
     expect(fr).not.toContain('renseignez le code dans le champ « code promo » du formulaire')
     expect(fr).not.toContain('bonus sur les pertes')
