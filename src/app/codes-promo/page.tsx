@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'code partenaire suivi par BTTSPredict : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, utilisable dans tous les pays du monde',
+    offer: 'partenariat international BTTSPredict ; code vipbtts associé à une offre sportive annoncée de 300 % du premier dépôt éligible, conditions selon le marché',
     guideHref: '/code-promo-1xbet',
     enHref: '/en/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'code partenaire VISION221 : bonus annoncé de 200 % plafonné à 130 000 XOF, dépôt minimum 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum et délai de 30 jours ; marchés africains sous réserve de disponibilité locale',
+    offer: 'partenariat international LineBet ; code VISION221. Bonus de 200 % annoncé dans les informations précédentes ; conditions définitives à confirmer selon le marché et le compte',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'code partenaire suivi par BTTSPredict : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, utilisable dans tous les pays du monde',
+    offer: 'partenariat international BTTSPredict ; code vipbtts associé à une offre sportive annoncée de 300 % du premier dépôt éligible, conditions selon le marché',
     guideHref: '/code-promo-melbet',
     enHref: '/en/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'code partenaire suivi par BTTSPredict : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, utilisable dans tous les pays du monde',
+    offer: 'partenariat international BTTSPredict ; code vipbtts associé à une offre sportive annoncée de 300 % du premier dépôt éligible, conditions selon le marché',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -104,17 +104,17 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Quel est le code promo 1xBet en 2026 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le code 1xBet communiqué par BTTSPredict est vipbtts (tout en minuscules). Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, avec un code utilisable dans tous les pays du monde.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le code 1xBet Global communiqué à BTTSPredict est vipbtts (tout en minuscules). Le partenariat concerne le programme international 1xBet Global ; l’offre sportive annoncée est de 300 % du premier dépôt éligible, avec conditions selon le marché.' },
       },
       {
         '@type': 'Question',
-        name: 'Quel est le bonus Linebet avec VISION221 en Afrique ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict annonce un bonus de 200 % plafonné à 130 000 XOF, un dépôt minimum de 1 €, un wagering x5, un combiné de trois sélections minimum à 1,40 chacune et un délai de 30 jours. La disponibilité dépend du pays et de l’éligibilité du compte.' },
+        name: 'Quel est le bonus LineBet associé à VISION221 ?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Un bonus de 200 % a été annoncé dans les informations précédentes. Le plafond et les conditions exactes restent à confirmer par LineBet pour le marché et le compte concernés.' },
       },
       {
         '@type': 'Question',
         name: 'Le code Melbet Bttswin fonctionne-t-il encore ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Il reste utilisable dans tous les pays du monde avec les avantages confirmés : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (B majuscule) est le code du partenariat international MelBet suivi par BTTSPredict. L’offre précise associée au code reste à confirmer par l’opérateur.' },
       },
       {
         '@type': 'Question',
@@ -139,9 +139,9 @@ export default function CodesPromoHubPage() {
             <p className={styles.eyebrow}>Espace partenaires · codes et accès directs</p>
             <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
             <p className={styles.intro}>
-              BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
+              BTTSPredict suit quatre partenariats internationaux avec des bookmakers et publie pour chacun un code promo à casse exacte :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
-              <strong> btts221</strong> (888Starz). Cette page récapitule les codes et renvoie vers les conditions propres à chaque opérateur. Les offres, plafonds, dépôts minimums et règles de mise ne sont pas identiques d’une marque à l’autre. Vérifiez toujours le pays, l’éligibilité et le récapitulatif affiché dans votre compte avant de déposer. 18+.
+              <strong> btts221</strong> (888Starz). Cette page récapitule les codes et renvoie vers les conditions propres à chaque opérateur. Les partenariats sont internationaux, mais cela ne garantit pas la disponibilité du service dans chaque juridiction. L’accès, les offres, les plafonds, les devises et les règles peuvent varier selon le pays et le compte. Vérifiez le récapitulatif officiel avant tout dépôt. 18+.
             </p>
           </div>
           <div className={styles.heroAside} aria-label="Résumé des partenaires">
@@ -201,7 +201,7 @@ export default function CodesPromoHubPage() {
               <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, avec un code utilisable dans tous les pays du monde.</p>
             </div>
             <div className={styles.faqItem}>
-              <h3 className={styles.faqQuestion}>Quel code promo Linebet pour le Sénégal ?</h3>
+              <h3 className={styles.faqQuestion}>Quel est le code partenaire international LineBet ?</h3>
               <p className={styles.faqAnswer}>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). Il est utilisable dans tous les pays du monde, Sénégal inclus, avec les avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine.</p>
             </div>
             <div className={styles.faqItem}>
@@ -217,7 +217,7 @@ export default function CodesPromoHubPage() {
 
         <p className={styles.disclaimer}>
           Jeu interdit aux moins de 18 ans. Les paris sportifs comportent des risques : misez uniquement ce que vous pouvez vous permettre de perdre.
-          BTTSPredict est un site d’information indépendant. Les avantages partenaires (bonus de 300 %, cashback, bonus hebdomadaires, free spins chaque semaine) sont des offres commerciales confirmées par BTTSPredict ; les modalités d’activation affichées par l’opérateur restent la référence dans votre compte.
+          BTTSPredict est un site d’information indépendant. Les codes sont suivis dans le cadre de partenariats internationaux. Les bonus et conditions propres à chaque code ne sont publiés comme définitifs qu’après confirmation de l’opérateur ; les règles affichées dans le compte prévalent.
         </p>
       </main>
       <Footer />
