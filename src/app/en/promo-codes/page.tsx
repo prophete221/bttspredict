@@ -109,7 +109,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'What Linebet offer is advertised with VISION221?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>VISION221</strong> is the LineBet partner code. Available offers and terms depend on the country and are shown by LineBet in your account.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>VISION221</strong> is the LineBet promo code. Available offers and terms depend on the country and are shown by LineBet in your account.' },
       },
       {
         '@type': 'Question',
@@ -134,7 +134,7 @@ export default function PromoCodesHubPage() {
       <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>Bookmaker partner promo codes</p>
+        <p className={styles.eyebrow}>Bookmaker promo codes</p>
         <h1 className={styles.title}>Bookmaker promo codes 2026: BTTSPredict promo codes</h1>
         <p className={styles.intro}>
           Find the promo codes for 1xBet Global, LineBet, MelBet and 888Starz:
@@ -187,7 +187,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Do LineBet offers have the same terms in every country?</h3>
-              <p className={styles.faqAnswer}><strong>VISION221</strong> is the LineBet partner code. No. Service availability and promotions vary by country. Check the terms shown in your account before depositing.</p>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> is the LineBet promo code. No. Service availability and promotions vary by country. Check the terms shown in your account before depositing.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
