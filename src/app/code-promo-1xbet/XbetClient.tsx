@@ -12,7 +12,7 @@ export default function XbetClient() {
   return (
     <div className={`${styles.glassPage} ${styles.oneXbet}`}>
       <PromoLandingShell
-        brand="1xBet"
+        brand="1xBet Global"
         code={CODE}
         bookmakerId="1xbet"
         accent="#1B6EF3"
@@ -21,13 +21,13 @@ export default function XbetClient() {
         signupUrl={AFFILIATE.oneXbet}
         downloadUrl={AFFILIATE.oneXbetDownload}
         lang="fr"
-        title={promoSeoH1('1xbet', 'fr')}
+        title="Code promo 1xBet Global : vipbtts"
         badge="CODE PARTENAIRE 1XBET"
-        intro="Avec vipbtts, l’offre sportive de bienvenue présentée par BTTSPredict est de 300 % du premier dépôt éligible. Le plafond dépend du pays ; les conditions communiquées sont un wagering x5, des combinés de 3 événements minimum à 1,40 ou plus et 30 jours pour miser."
+        intro="BTTSPredict est partenaire de 1xBet Global dans le cadre de son programme international, et non d’un programme national sénégalais. Le code vipbtts est associé à une offre sportive annoncée à 300 % du premier dépôt éligible. Les plafonds et conditions dépendent du marché et doivent être vérifiés dans l’offre Global."
         steps={[
           { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
           { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
-          { n: '03', title: 'Contrôler le bonus', desc: 'Avant de miser, vérifiez le taux de 300 %, le plafond de votre pays, le dépôt pris en compte, le wagering x5 et le délai de 30 jours.' },
+          { n: '03', title: 'Contrôler le bonus', desc: 'Avant de miser, vérifiez l’offre 1xBet Global affichée pour votre marché, notamment le plafond, le dépôt éligible, le wagering et le délai.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}
       />
