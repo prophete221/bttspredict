@@ -26,7 +26,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   },
   '1xbet': {
     fr: [
-      { q: 'Quel est le code promo 1xBet ?', a: 'Le code promo à saisir chez 1xBet est vipbtts, en minuscules.' },
+      { q: 'Quel est le code promo 1xBet ?', a: 'Le code promo à saisir chez 1xBet est vipbtts en minuscules.' },
       { q: 'Quel bonus donne le code vipbtts ?', a: 'Les offres et les conditions associées à un code peuvent varier. Consultez le récapitulatif affiché par 1xBet dans votre compte avant tout dépôt.' },
       { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum et le plafond dépendent de l’offre disponible pour votre pays et votre compte.' },
       { q: 'Une vérification d’identité peut-elle être demandée ?', a: 'Oui. 1xBet peut demander des justificatifs pour vérifier votre identité ou votre compte, conformément à ses règles et aux exigences locales.' },
@@ -40,7 +40,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Does the code work in every country?', a: '1xBet availability and promotion eligibility depend on the country. Check the official local site and the offers shown in your account.' },
     ],
     ar: [
-      { q: 'ما الرمز الترويجي لدى 1xBet؟', a: 'رمز 1xBet الترويجي هو vipbtts. أدخله بالأحرف الصغيرة في الخانة المخصصة لذلك.' },
+      { q: 'ما الرمز الترويجي لدى 1xBet؟', a: 'رمز 1xBet الترويجي هو vipbtts، أدخله بالأحرف الصغيرة في الخانة المخصصة لذلك.' },
       { q: 'ما المكافأة التي يمنحها vipbtts؟', a: 'قد تختلف العروض وشروط الرمز. راجع ملخص العرض الظاهر في حسابك لدى 1xBet قبل الإيداع.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'يعتمد الحد الأدنى للإيداع وسقف المكافأة على العرض المتاح لبلدك وحسابك.' },
       { q: 'هل يمكن طلب التحقق من الهوية؟', a: 'نعم. قد تطلب 1xBet مستندات للتحقق من هويتك أو حسابك وفق قواعدها والمتطلبات المحلية.' },
