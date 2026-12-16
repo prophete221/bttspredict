@@ -104,7 +104,7 @@ Historical affiliate references (verify current code and approved partner terms 
 - 1xBet: code `Vipbtts`, domain `reffpa.com`, ad `1599`.
 - Melbet: code `Bttswin`, domain `refpa3665.com`, ad `2170`.
 - 888Starz: code `btts221`, domain `888ghta.com`.
-- Owner previously stated that codes are worldwide. Claims previously authorized: “300% worldwide”, cashback, and weekly bonuses. Do not add unverified terms or imply country limitations.
+- The four commercial partnerships are international/global: 1xBet Global, LineBet, MelBet and 888Starz. Distinguish the global partnership scope from operator access and offer eligibility/terms by account country. Never describe a partnership as Senegal-only or Africa-only. Never claim a code or promotion works worldwide, or universal 300%/cashback/weekly benefits, unless current official evidence confirms that exact offer and eligibility.
 
 ## 6. Visual and UX direction
 
