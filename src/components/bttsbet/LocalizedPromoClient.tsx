@@ -50,7 +50,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       intro: 'vipbtts is BTTSPredict’s promo code for 1xBet. Check the offers available in your country and the terms shown in your account before depositing.',
       steps: [
         { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
-        { n: '02', title: 'Enter the code', desc: 'Enter vipbtts in the partner or promotion field shown during registration, before submitting the form.' },
+        { n: '02', title: 'Enter the code', desc: 'Enter vipbtts in the promo field shown during registration, before submitting the form.' },
         { n: '03', title: 'Check the bonus', desc: 'Check the offer, minimum deposit and wagering terms displayed in your 1xBet account before betting.' },
       ],
     },
