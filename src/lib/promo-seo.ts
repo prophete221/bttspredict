@@ -99,6 +99,16 @@ export function promoSeoTitle(
     if (lang === 'en') return `888Starz code tutorial ${year}: how to enter btts221`
     return `برومو كود 888Starz ${year}: شرح إدخال btts221 خطوة بخطوة`
   }
+  if (bookmaker === 'melbet') {
+    if (lang === 'fr') return `Code promo MelBet ${year} : Bttswin — bonus 200 % selon le pays`
+    if (lang === 'en') return `MelBet Promo Code ${year}: Bttswin — 200% bonus by country`
+    return `برومو كود MelBet ${year}: Bttswin — بونص 200% حسب البلد`
+  }
+  if (bookmaker === 'melbet') {
+    if (lang === 'fr') return `Code promo MelBet Bttswin : bonus annoncé de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. Sénégal confirmé ; Côte d’Ivoire et Royaume-Uni exclus. 18+.`
+    if (lang === 'en') return `MelBet Bttswin promo code: reported 200% bonus in 12 countries. Minimum deposit and caps vary by country. Senegal confirmed; Côte d’Ivoire and UK excluded. 18+.`
+    return `برومو كود MelBet Bttswin: بونص 200% في 12 دولة حسب الشروط المحلية. تعرّف على حد الإيداع وسقف المكافأة وتفعيل الرمز. السنغال مؤكدة؛ ساحل العاج وبريطانيا غير متاحتين. +18.`
+  }
   if (bookmaker === 'linebet') {
     if (lang === 'fr') return `Code promo Linebet ${year} : VISION221 — bonus 200 %`
     if (lang === 'en') return `Linebet Promo Code ${year}: VISION221 — 200% Bonus`
