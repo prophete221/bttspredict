@@ -34,7 +34,7 @@ const INFO: Record<BookmakerId, {
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 130,000 across the targeted African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days. Check local availability and code acceptance before depositing.',
+      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 130,000 in every country. This page targets African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days. Check local availability and code acceptance before depositing.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
@@ -44,7 +44,7 @@ const INFO: Record<BookmakerId, {
     ar: {
       badge: 'رمز شريك LINEBET',
       title: promoSeoH1('linebet', 'ar'),
-      intro: 'باستخدام الرمز VISION221 تعلن BTTSPredict عن مكافأة LineBet بنسبة 200% وبحد أقصى 130,000 XOF في الأسواق الأفريقية المستهدفة. الحد الأدنى للإيداع 1 يورو؛ متطلبات الرهان x5؛ رهان تجميعي من 3 اختيارات على الأقل بمعامل 1.40 لكل منها؛ المدة 30 يوماً. تحقق من التوفر المحلي وقبول الرمز قبل الإيداع.',
+      intro: 'باستخدام الرمز VISION221 تعلن BTTSPredict عن مكافأة LineBet بنسبة 200% وبحد أقصى 130,000 XOF في جميع البلدان. تستهدف هذه الصفحة الأسواق الأفريقية. الحد الأدنى للإيداع 1 يورو؛ متطلبات الرهان x5؛ رهان تجميعي من 3 اختيارات على الأقل بمعامل 1.40 لكل منها؛ المدة 30 يوماً. تحقق من التوفر المحلي وقبول الرمز قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
