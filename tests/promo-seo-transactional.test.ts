@@ -15,7 +15,7 @@ const ROOT = resolve(__dirname, '..')
 const BOOKMAKERS = [
   { key: 'linebet', brand: 'Linebet', code: 'VISION221' },
   { key: '1xbet', brand: '1xBet', code: 'vipbtts' },
-  { key: 'melbet', brand: 'Melbet', code: 'Bttswin' },
+  { key: 'melbet', brand: 'MelBet', code: 'Bttswin' },
   { key: '888starz', brand: '888Starz', code: 'btts221' },
 ] as const
 
