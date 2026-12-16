@@ -3,7 +3,6 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
-import { promoUpdatedLabel } from '@/lib/promo-seo'
 import PromoCodeFeedback from './PromoCodeFeedback'
 import styles from './PromoPageRedesign.module.css'
 
@@ -98,7 +97,7 @@ export default function PromoLandingShell(p: PromoLandingProps) {
               <span className="bp-promo__badge"><i />{p.badge}</span>
               <div className="bp-promo__logo"><img src={p.logo} alt={`${p.brand} logo`} width={p.logoW ?? 200} height={p.logoH ?? 56} /></div>
             </div>
-            <p className="bp-promo__overline">BTTSPredict <span>·</span> {p.brand} <span aria-hidden="true">·</span> <span className="bp-promo__updated">{promoUpdatedLabel(p.lang)}</span></p>
+            <p className="bp-promo__overline">BTTSPredict <span>·</span> {p.brand}</p>
             <h1 id="promo-page-title">{renderTitleWithCode(p.title, p.code)}</h1>
             <p className="bp-promo__intro">{p.intro}</p>
           </header>
@@ -121,18 +120,6 @@ export default function PromoLandingShell(p: PromoLandingProps) {
             <PromoCodeFeedback lang={p.lang} bookmaker={p.bookmakerId} />
             <p className="bp-promo__disclosure" data-affiliate-disclosure>{L.affiliateDisclosure}</p>
           </section>
-        </section>
-
-        <section className="bp-promo__offer" aria-labelledby="promo-offer-title">
-          <div>
-            <span>{p.brand}</span>
-            <h2 id="promo-offer-title">{p.lang === 'en' ? 'Offer terms to verify' : p.lang === 'ar' ? 'شروط العرض التي يجب التحقق منها' : 'Conditions de l’offre à vérifier'}</h2>
-            <p>{p.lang === 'en'
-              ? 'The operator’s public promotion and a partner code are not necessarily the same offer. Check the exact terms shown in your account before depositing.'
-              : p.lang === 'ar'
-                ? 'العرض العام للمشغّل ورمز الشريك ليسا بالضرورة العرض نفسه. تحقق من الشروط الظاهرة في حسابك قبل الإيداع.'
-                : 'L’offre publique de l’opérateur et un code partenaire ne correspondent pas nécessairement à la même promotion. Vérifiez les conditions exactes affichées dans votre compte avant tout dépôt.'}</p>
-          </div>
         </section>
 
         <section className="bp-promo__steps" aria-labelledby="promo-steps-title">

@@ -26,10 +26,10 @@ describe('promo hubs — professional Glacier Data presentation', () => {
   it('keeps activation guidance while avoiding unverified universal bonus claims', () => {
     expect(fr).toContain('saisissez le code dans le champ promotionnel affiché')
     expect(en).toContain('enter the code in the displayed promo-code field')
-    expect(fr).toMatch(/partenariats globaux et non de programmes régionaux/)
-    expect(en).toMatch(/international affiliate partnerships, not regional-only partnerships/)
-    expect(fr).toMatch(/pays du compte/)
-    expect(en).toMatch(/account country/)
+    expect(fr).toMatch(/Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz/)
+    expect(en).toMatch(/Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz/)
+    expect(fr).toMatch(/varient selon le pays/)
+    expect(en).toMatch(/vary by country/)
     expect(fr).not.toMatch(/bonus de 300 %|cashback|free spins/i)
     expect(en).not.toMatch(/300% bonus|cashback|free spins/i)
     // Restent interdits : inventer un libellé de champ précis ou un « bonus sur les pertes ».

@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { getDakarDateString } from '@/lib/dakar-date'
 
 export type PromoLang = 'fr' | 'en' | 'ar'
 
@@ -93,11 +92,11 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
   if (bookmaker === '888starz-tutorial') {
     return lang === 'fr'
       ? [
-          { href: '/bonus-888starz', label: 'Code partenaire 888Starz btts221 : page générale et conditions à vérifier' },
+          { href: '/bonus-888starz', label: 'Code partenaire 888Starz btts221 : présentation de l’offre' },
           { href: HUB_FR, label: 'Tous les codes promo partenaires' },
         ]
       : [
-          { href: '/en/bonus-888starz', label: '888Starz partner code btts221: main page and terms to check' },
+          { href: '/en/bonus-888starz', label: '888Starz partner code btts221: offer overview' },
           { href: HUB_EN, label: 'All partner promo codes' },
         ]
   }
@@ -142,13 +141,6 @@ export default function PromoRelatedLinks({ bookmaker, lang }: { bookmaker: stri
             </li>
           ))}
         </ul>
-        <p className="mt-5 border-t border-[var(--at-line)] pt-4 text-xs leading-5 text-[var(--at-text-3)]">
-          {lang === 'fr'
-            ? `Page générée le ${getDakarDateString()} — l’acceptation du code et l’éligibilité dépendent du pays et du compte : vérifiez les conditions officielles avant tout dépôt. 18+.`
-            : lang === 'en'
-              ? `Page generated on ${getDakarDateString()} — code acceptance and eligibility depend on your country and account: always verify official terms before depositing. 18+.`
-              : `تاريخ إنشاء الصفحة ${getDakarDateString()} — قبول الرمز والأهلية يعتمدان على بلدك وحسابك: تحقق دائمًا من الشروط الرسمية قبل الإيداع. +18.`}
-        </p>
       </div>
     </nav>
   )

@@ -7,7 +7,7 @@ const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/codes-promo`
 const EN_URL = `${SITE_URL}/en/promo-codes`
 const TITLE = 'Codes promo bookmakers 2026 : 1xBet, Linebet, Melbet, 888Starz'
-const DESCRIPTION = 'Les quatre codes promo suivis par BTTSPredict : vipbtts (1xBet), VISION221 (Linebet), Bttswin (Melbet) et btts221 (888Starz). Où saisir chaque code, guides complets et vérifications avant dépôt. 18+.'
+const DESCRIPTION = 'Codes partenaires 1xBet Global, LineBet, MelBet et 888Starz : vipbtts, VISION221, Bttswin et btts221. Retrouvez les guides d’utilisation et les offres disponibles selon votre pays. 18+.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'code partenaire international suivi par BTTSPredict ; disponibilité et conditions à vérifier selon le pays du compte',
+    offer: 'Code partenaire vipbtts. Les offres et conditions sont celles affichées par 1xBet pour votre pays et votre compte.',
     guideHref: '/code-promo-1xbet',
     enHref: '/en/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'code partenaire VISION221 : bonus annoncé de 200 % ; dépôt minimum annoncé de 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum et délai annoncé de 30 jours ; le plafond et l’éligibilité sont à vérifier selon le pays et les conditions affichées par LineBet ; partenariat international ; disponibilité des services et promotions selon le pays',
+    offer: 'Code partenaire VISION221. Consultez les promotions LineBet disponibles dans votre pays et les conditions affichées dans votre compte.',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'code partenaire international suivi par BTTSPredict ; disponibilité et conditions à vérifier selon le pays du compte',
+    offer: 'Code partenaire Bttswin. Bonus de bienvenue de 200 % dans les douze pays détaillés sur la page dédiée ; dépôt minimum et plafonds selon le pays.',
     guideHref: '/code-promo-melbet',
     enHref: '/en/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'code partenaire international suivi par BTTSPredict ; disponibilité et conditions à vérifier selon le pays du compte',
+    offer: 'Code partenaire btts221. Consultez les offres 888Starz disponibles dans votre pays et leurs conditions.',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -104,22 +104,22 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Quel est le code promo 1xBet en 2026 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le code 1xBet communiqué par BTTSPredict est vipbtts (tout en minuscules). Le partenariat 1xBet de BTTSPredict est international. Le code et les promotions disponibles restent soumis aux règles applicables dans le pays du compte.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le code partenaire 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.' },
       },
       {
         '@type': 'Question',
         name: 'Quelles conditions s’appliquent au code Linebet VISION221 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict présente une offre annoncée de 200 %, avec dépôt minimum annoncé de 1 €, wagering x5, combiné d’au moins trois sélections à 1,40 minimum et délai annoncé de 30 jours. Le plafond exact, la disponibilité et l’éligibilité doivent être vérifiés dans les conditions LineBet applicables au pays du compte.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>VISION221</strong> est le code partenaire LineBet. Les offres et conditions disponibles dépendent du pays et sont précisées par LineBet dans votre compte.' },
       },
       {
         '@type': 'Question',
         name: 'Le code Melbet Bttswin fonctionne-t-il encore ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Le partenariat MelBet de BTTSPredict est international. L’éligibilité du code et les promotions disponibles doivent être vérifiées selon le pays du compte.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (B majuscule) est le code partenaire BTTSPredict pour MelBet. Il fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 % dans les douze pays détaillés sur la page MelBet.' },
       },
       {
         '@type': 'Question',
         name: 'Où saisir le code 888Starz btts221 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Copiez btts221 et saisissez-le dans le champ promotionnel proposé par 888Starz lors de l’inscription ou du dépôt. Le tutoriel de la page dédiée détaille chaque écran du parcours.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Copiez <strong>btts221</strong> et saisissez-le dans le champ promotionnel proposé par 888Starz lors de l’inscription.' },
       },
     ],
   }
@@ -136,18 +136,18 @@ export default function CodesPromoHubPage() {
       <main id="main-content" className={styles.main}>
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Espace partenaires · codes et accès directs</p>
-            <h1 className={styles.title}>Codes promo bookmakers 2026 : les 4 codes suivis par BTTSPredict</h1>
+            <p className={styles.eyebrow}>Codes partenaires · accès directs</p>
+            <h1 className={styles.title}>Codes promo bookmakers 2026 : les codes partenaires BTTSPredict</h1>
             <p className={styles.intro}>
-              BTTSPredict est affilié à quatre bookmakers internationaux, dans le cadre de partenariats globaux et non de programmes régionaux : 1xBet Global, LineBet, MelBet et 888Starz. Les codes suivis sont :
+              Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
-              <strong> btts221</strong> (888Starz). Ces partenariats ne sont pas limités au Sénégal ni à un marché régional. La disponibilité d’un site, d’un moyen de paiement ou d’une promotion peut toutefois varier selon le pays du compte. Les conditions commerciales doivent être vérifiées séparément pour chaque opérateur et chaque offre. 18+.
+              <strong> btts221</strong> (888Starz). La disponibilité des services, les moyens de paiement et les promotions varient selon le pays. Consultez les conditions affichées par chaque opérateur avant de vous inscrire ou de déposer. 18+.
             </p>
           </div>
           <div className={styles.heroAside} aria-label="Résumé des partenaires">
             <span className={styles.heroAsideLabel}>Répertoire partenaires</span>
             <strong>04</strong>
-            <span>codes suivis</span>
+            <span>codes partenaires</span>
             <div className={styles.heroRule} />
             <small>Code exact · guide dédié · accès opérateur</small>
           </div>
@@ -198,26 +198,26 @@ export default function CodesPromoHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le code promo 1xBet en 2026 ?</h3>
-              <p className={styles.faqAnswer}>Le code 1xBet communiqué par BTTSPredict est <strong>vipbtts</strong> (tout en minuscules). Le partenariat 1xBet de BTTSPredict est international. Le code et les promotions disponibles restent soumis aux règles applicables dans le pays du compte.</p>
+              <p className={styles.faqAnswer}>Le code partenaire 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.</p>
             </div>
             <div className={styles.faqItem}>
-              <h3 className={styles.faqQuestion}>Quel est le périmètre du partenariat LineBet ?</h3>
-              <p className={styles.faqAnswer}>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). Le partenariat LineBet de BTTSPredict est international et n’est pas limité au Sénégal. L’accès à LineBet et l’éligibilité à une offre restent soumis aux règles applicables dans le pays du compte.</p>
+              <h3 className={styles.faqQuestion}>Les offres LineBet ont-elles les mêmes conditions dans tous les pays ?</h3>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> est le code partenaire LineBet. Non, les conditions et les promotions disponibles peuvent varier selon le pays. Consultez les informations affichées dans votre compte avant de déposer.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Le partenariat MelBet de BTTSPredict est international. L’éligibilité du code et les promotions disponibles doivent être vérifiées selon le pays du compte.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code partenaire BTTSPredict pour MelBet. Il fonctionne dans les pays où MelBet est présent ; les offres et conditions varient selon le pays.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>
-              <p className={styles.faqAnswer}>Copiez <strong>btts221</strong> et saisissez-le dans le champ promotionnel proposé par 888Starz lors de l’inscription ou du dépôt. Le tutoriel de la page dédiée détaille chaque écran du parcours.</p>
+              <p className={styles.faqAnswer}>Copiez <strong>btts221</strong> et saisissez-le dans le champ promotionnel proposé par 888Starz lors de l’inscription.</p>
             </div>
           </div>
         </section>
 
         <p className={styles.disclaimer}>
           Jeu interdit aux moins de 18 ans. Les paris sportifs comportent des risques : misez uniquement ce que vous pouvez vous permettre de perdre.
-          BTTSPredict est un site d’information indépendant. Les partenariats de BTTSPredict avec 1xBet Global, LineBet, MelBet et 888Starz sont internationaux. Cela ne signifie pas que chaque promotion est disponible dans tous les pays : les règles locales de l’opérateur et l’éligibilité du compte déterminent les offres accessibles.
+          La disponibilité des services et des offres dépend du pays et des règles de chaque opérateur. Vérifiez les conditions affichées avant tout dépôt.
         </p>
       </main>
       <Footer />

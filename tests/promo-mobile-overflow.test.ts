@@ -2,13 +2,15 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 describe('promo pages stay inside the mobile viewport', () => {
-  it('keeps the conditions table inside a horizontally scrollable container', () => {
+  it('uses a responsive terms grid without a fixed-width horizontal table', () => {
     const value = readFileSync('src/components/bttsbet/PromoValueContent.tsx', 'utf8')
     expect(value).toContain('w-full min-w-0 max-w-4xl overflow-x-clip')
     expect(value).toContain('min-w-0')
     expect(value).toContain('overflow-x-clip')
-    expect(value).toContain('overflow-x-auto')
-    expect(value).toContain('min-w-[460px]')
+    expect(value).toContain('sm:grid-cols-2')
+    expect(value).toContain('data-site-card="true"')
+    expect(value).not.toContain('overflow-x-auto')
+    expect(value).not.toContain('min-w-[460px]')
   })
   it('keeps the shared promo shell clipped on narrow screens', () => {
     const shell = readFileSync('src/components/bttsbet/PromoLandingShell.tsx', 'utf8')

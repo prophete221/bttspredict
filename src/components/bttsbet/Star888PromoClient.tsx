@@ -6,7 +6,7 @@ import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
-import { promoSeoH1, promoSeoTitle, promoUpdatedLabel } from '@/lib/promo-seo'
+import { promoSeoH1, promoSeoTitle } from '@/lib/promo-seo'
 import PromoCodeFeedback from './PromoCodeFeedback'
 import styles from './PromoPageRedesign.module.css'
 
@@ -37,14 +37,14 @@ const COPY: Record<Lang, {
     dir: 'ltr',
     badge: 'CODE PARTENAIRE 888STARZ',
     title: promoSeoH1('888starz', 'fr'),
-    positioning: 'BTTSPredict présente btts221 comme code partenaire 888Starz. Les conditions exactes de l’offre au Sénégal et l’acceptation du code doivent être confirmées par 888Starz avant tout dépôt.',
-    status: 'Le bonus, le dépôt minimum, le wagering et le délai associés à btts221 ne sont pas confirmés pour le Sénégal.',
-    highlights: ['Code partenaire : btts221', 'Conditions Sénégal non confirmées', 'Vérification dans le compte requise'],
+    positioning: 'btts221 est le code partenaire BTTSPredict pour 888Starz. Consultez les offres disponibles et les conditions affichées pour votre pays dans votre compte.',
+    status: 'Offres et conditions selon le pays.',
+    highlights: ['Code partenaire : btts221', 'Offres disponibles selon le pays', 'Conditions selon le pays'],
     guideTitle: 'Activer le code en trois étapes',
     steps: [
       { title: 'Copier btts221', body: 'Recopiez le code en minuscules, sans espace.' },
-      { title: 'Saisir le code', body: 'Si un champ de code partenaire est proposé, saisissez btts221 avant de valider. Si le champ est absent, demandez au support la procédure officielle.' },
-      { title: 'Activer l’offre', body: 'Vérifiez dans votre compte si le code a été accepté et quelle offre précise lui est associée. Ne déposez pas avant cette confirmation.' },
+      { title: 'Saisir le code', body: 'Saisissez btts221 dans le champ promotionnel proposé pendant l’inscription.' },
+      { title: 'Activer l’offre', body: 'Avant de déposer, vérifiez le montant du bonus, le dépôt minimum, le plafond et les conditions de mise affichés dans votre compte.' },
     ],
     codeLabel: 'Code partenaire',
     copy: 'Copier le code',
@@ -60,14 +60,14 @@ const COPY: Record<Lang, {
     dir: 'ltr',
     badge: '888STARZ PARTNER CODE',
     title: promoSeoH1('888starz', 'en'),
-    positioning: 'BTTSPredict displays btts221 as a 888Starz partner code. The exact Senegal offer terms and code acceptance must be confirmed by 888Starz before any deposit.',
-    status: 'The bonus, minimum deposit, wagering and deadline linked to btts221 are not confirmed for Senegal.',
-    highlights: ['Partner code: btts221', 'Senegal terms unconfirmed', 'Account verification required'],
+    positioning: 'btts221 is BTTSPredict’s partner code for 888Starz. Check the offers available and the terms shown for your country in your account.',
+    status: 'Offers and terms vary by country.',
+    highlights: ['Partner code: btts221', 'Offers vary by country', 'Terms vary by country'],
     guideTitle: 'Activate the code in three steps',
     steps: [
       { title: 'Copy btts221', body: 'Copy the code in lowercase, with no added spaces.' },
-      { title: 'Enter the code', body: 'If a partner-code field is provided, enter btts221 before submitting. If no field appears, ask support for the official process.' },
-      { title: 'Activate the offer', body: 'Check your account to see whether the code was accepted and which exact offer is attached. Do not deposit before that confirmation.' },
+      { title: 'Enter the code', body: 'Enter btts221 in the promotional field provided during registration.' },
+      { title: 'Activate the offer', body: 'Before depositing, check the bonus amount, minimum deposit, cap and wagering terms shown in your account.' },
     ],
     codeLabel: 'Partner code',
     copy: 'Copy code',
@@ -83,14 +83,14 @@ const COPY: Record<Lang, {
     dir: 'rtl',
     badge: 'رمز شريك 888STARZ',
     title: promoSeoH1('888starz', 'ar'),
-    positioning: 'تعرض BTTSPredict الرمز btts221 كشيفرة شريك لـ 888Starz. يجب على 888Starz تأكيد شروط العرض في السنغال وقبول الرمز قبل أي إيداع.',
-    status: 'المكافأة والحد الأدنى للإيداع ومتطلبات الرهان والمهلة المرتبطة بالرمز btts221 غير مؤكدة في السنغال.',
-    highlights: ['رمز الشريك: btts221', 'شروط السنغال غير مؤكدة', 'يلزم التحقق داخل الحساب'],
+    positioning: 'btts221 هو رمز الشريك لدى BTTSPredict لـ 888Starz. راجع العروض المتاحة والشروط الظاهرة لبلدك في حسابك.',
+    status: 'تختلف العروض والشروط حسب البلد.',
+    highlights: ['رمز الشريك: btts221', 'تختلف العروض حسب البلد', 'تختلف الشروط حسب البلد'],
     guideTitle: 'فعّل الرمز في ثلاث خطوات',
     steps: [
       { title: 'انسخ btts221', body: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
-      { title: 'أدخل الرمز', body: 'إذا ظهرت خانة لرمز الشريك، فأدخل btts221 قبل التأكيد. وإذا لم تظهر، فاسأل الدعم عن الإجراء الرسمي.' },
-      { title: 'فعّل العرض', body: 'تحقق داخل حسابك مما إذا تم قبول الرمز وما العرض المحدد المرتبط به. لا تودع قبل هذا التأكيد.' },
+      { title: 'أدخل الرمز', body: 'أدخل btts221 في خانة الرمز الترويجي أثناء التسجيل.' },
+      { title: 'فعّل العرض', body: 'قبل الإيداع، تحقق من مبلغ المكافأة والحد الأدنى للإيداع والسقف وشروط الرهان الظاهرة في حسابك.' },
     ],
     codeLabel: 'رمز الشريك',
     copy: 'نسخ الرمز',
@@ -167,7 +167,7 @@ export default function Star888PromoClient({
               </span>
             </div>
             <h1 id="star888-title" className="mt-8 max-w-full break-words text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl [overflow-wrap:anywhere]">{titleWithCode(copy.title)}</h1>
-            <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8FCCEF]" data-promo-updated>{promoUpdatedLabel(lang)}</p>
+            
             <p className="mt-3 text-base leading-7 text-[#B9CDD2] sm:text-lg">{copy.positioning}</p>
             <div className="mt-5 grid gap-2 sm:grid-cols-3" data-promo-highlights>
               {copy.highlights.map((highlight, index) => (

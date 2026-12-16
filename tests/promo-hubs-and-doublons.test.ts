@@ -27,6 +27,12 @@ describe('hubs promotionnels FR/EN', () => {
     expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/codes-promo')).toBe(false)
   })
 
+  it('ne promet pas de bonus, cashback ou free spins non établis dans le bloc partagé', () => {
+    const source = readFileSync('src/components/bttsbet/PromoCodeSection.tsx', 'utf8')
+    expect(source).toContain('Consultez les offres et conditions disponibles dans votre pays')
+    expect(source).not.toMatch(/300 ?%|cashback|free spins|استرداد نقدي|لفات مجانية/i)
+  })
+
   it('affiche les quatre codes exacts et la casse verrouillée sur le hub FR', () => {
     const source = readFileSync('src/app/codes-promo/page.tsx', 'utf8')
     for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) {
@@ -34,11 +40,11 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Le hub doit présenter les quatre relations comme des partenariats internationaux.
-    expect(source).toMatch(/partenariats globaux et non de programmes régionaux/)
+    // Le hub doit présenter les quatre codes sans discours institutionnel.
+    expect(source).toMatch(/Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz/)
     expect(source).toMatch(/1xBet Global/)
     expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
-    expect(source).toMatch(/pays du compte/)
+    expect(source).toMatch(/varient selon le pays/)
     expect(source).not.toMatch(/garanti|guaranteed/i)
     expect(source).not.toMatch(/non confirmées|pas confirmées|n’ont pas été confirmées/)
   })
@@ -50,8 +56,8 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toMatch(/international affiliate partnerships, not regional-only partnerships/)
-    expect(source).toMatch(/vary by account country/)
+    expect(source).toMatch(/Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz/)
+    expect(source).toMatch(/vary by country/)
     expect(source).not.toMatch(/300% bonus|cashback|weekly bonuses|free spins every week|every country worldwide/i)
     expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
   })
@@ -64,7 +70,7 @@ describe('hubs promotionnels FR/EN', () => {
     expect(shell).not.toContain('bp-promo__other')
     expect(related).toContain('Tous les codes promo partenaires')
     expect(related).toContain('All partner promo codes')
-    expect(related).toContain('Page générée le')
+    expect(related).not.toContain('Page générée le')
     expect(related).not.toContain('Page vérifiée le')
     expect(related).not.toMatch(/300\s*%|cashback.{0,35}weekly bonus|bonus annoncé.{0,35}300|advertised bonus.{0,35}300|all countries/i)
     expect(related).not.toContain('emerald')
@@ -86,7 +92,7 @@ describe('conditions LineBet par pays', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const answers = getPromoFaq('linebet', lang).map((item) => item.a).join(' ')
       expect(answers).not.toMatch(/identique dans tous les pays|same in every country|موحد في جميع البلدان/i)
-      expect(answers).toMatch(/pays du compte|account country|بلد الحساب/i)
+      expect(answers).toMatch(/pays|country|البلد/i)
     }
   })
 })

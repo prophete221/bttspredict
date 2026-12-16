@@ -105,23 +105,28 @@ export function promoSeoTitle(
     return `برومو كود Melbet ${year}: Bttswin — بونص 200% حسب البلد`
   }
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet ${year} : VISION221 — bonus 200 %`
-    if (lang === 'en') return `Linebet Promo Code ${year}: VISION221 — 200% Bonus`
-    return `برومو كود Linebet ${year}: VISION221 — بونص 200%`
+    if (lang === 'fr') return `Code promo Linebet ${year} : VISION221`
+    if (lang === 'en') return `Linebet Promo Code ${year}: VISION221`
+    return `برومو كود Linebet ${year}: VISION221`
+  }
+  if (bookmaker === '1xbet') {
+    if (lang === 'fr') return `Code promo 1xBet ${year} : vipbtts`
+    if (lang === 'en') return `1xBet Promo Code ${year}: vipbtts`
+    return `برومو كود 1xBet ${year}: vipbtts`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 — bonus 200 %`
-    if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221 — 200% Bonus`
-    return `برومو كود Linebet السنغال ${year}: VISION221 — بونص 200%`
+    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221`
+    if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221`
+    return `برومو كود LineBet السنغال ${year}: VISION221`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
-  if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
-  return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
+  if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
+  return `برومو كود ${brand} ${year}: ${code}`
 }
 
 /**
- * Meta description qui vend le clic : code exact, avantages confirmés,
- * portée mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
+ * Meta description : code exact et avantages établis, sans promesse universelle
+ * ni conditions commerciales non vérifiées.
  * apparaissent en gras dans la SERP quand ils matchent la recherche.
  */
 export function promoSeoDescription(
@@ -133,19 +138,19 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 % jusqu’à 130 000 XOF, dépôt 1 €, wagering x5. Afrique, selon éligibilité locale. 18+.`
-    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus up to XOF 130,000, €1 deposit, x5 wagering. Africa, subject to local eligibility. 18+.`
-    return `برومو كود Linebet VISION221: بونص 200% حتى 130,000 XOF، إيداع 1 يورو، رهان x5. أفريقيا وفق الأهلية المحلية. +18.`
+    if (lang === 'fr') return `Code promo Linebet VISION221 : découvrez le code partenaire et les offres disponibles dans votre pays. 18+.`
+    if (lang === 'en') return `Linebet promo code VISION221: find the partner code and offers available in your country. 18+.`
+    return `برومو كود Linebet VISION221: تعرّف على رمز الشريك والعروض المتاحة في بلدك. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
-    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de 300 %, dépôt dès 1 €, wagering x5. Sénégal : plafond 78 000 XOF ; 130 € ailleurs selon le pays et l’éligibilité. 18+.`
-    if (lang === 'en') return `1xBet promo code vipbtts ${year}: 300% bonus, €1 minimum, x5 wagering. Senegal cap: XOF 78,000; €130 elsewhere, subject to local eligibility. 18+.`
-    return `برومو كود 1xBet vipbtts ${year}: بونص 300%، إيداع من 1 يورو، رهان x5. سقف السنغال 78,000 XOF و130 يورو للبلدان الأخرى وفق الأهلية. +18.`
+    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : code partenaire et guide d’utilisation. Consultez les offres disponibles dans votre compte. 18+.`
+    if (lang === 'en') return `1xBet promo code vipbtts ${year}: partner code and usage guide. Check the offers available in your account. 18+.`
+    return `برومو كود 1xBet vipbtts ${year}: رمز الشريك ودليل الاستخدام. اطّلع على العروض المتاحة في حسابك. +18.`
   }
   if (bookmaker === 'melbet') {
-    if (lang === 'fr') return `Code promo Melbet Bttswin : bonus annoncé de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. Sénégal confirmé ; Côte d’Ivoire et Royaume-Uni exclus. 18+.`
-    if (lang === 'en') return `Melbet promo code Bttswin: reported 200% bonus in 12 countries. Minimum deposit and caps vary by country. Senegal confirmed; Côte d’Ivoire and UK excluded. 18+.`
-    return `برومو كود Melbet Bttswin: بونص 200% في 12 دولة حسب الشروط المحلية. تعرّف على حد الإيداع وسقف المكافأة وتفعيل الرمز. السنغال مؤكدة؛ ساحل العاج وبريطانيا غير متاحتين. +18.`
+    if (lang === 'fr') return `Code promo MelBet Bttswin : bonus de bienvenue de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. 18+.`
+    if (lang === 'en') return `MelBet promo code Bttswin: 200% welcome bonus in 12 countries. Minimum deposits and caps vary by country. 18+.`
+    return `برومو كود MelBet Bttswin: يعمل في السنغال والبلدان التي تتوفر فيها MelBet. مكافأة ترحيب 200% في 12 دولة؛ وتختلف المبالغ والشروط حسب البلد. +18.`
   }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
@@ -153,13 +158,13 @@ export function promoSeoDescription(
     return `شرح خطوة بخطوة: أين تُدخل رمز 888Starz btts221 عند التسجيل أو الإيداع، وماذا تتحقق منه في حسابك. +18.`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221, bonus 200 % jusqu’à 130 000 XOF. 18+.`
-    if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+.`
-    return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18.`
+    if (lang === 'fr') return `Code promo LineBet Sénégal ${year} : VISION221 et guide d’utilisation. 18+.`
+    if (lang === 'en') return `LineBet Senegal promo code ${year}: VISION221 and usage guide. 18+.`
+    return `برومو كود LineBet السنغال ${year}: VISION221 ودليل الاستخدام. +18.`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} active le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins chaque semaine. Valable dans tous les pays. 18+.`
-  if (lang === 'en') return `${brand} promo code ${year}: ${code} unlocks the 300% bonus, cashback, weekly bonuses and free spins every week. Works in every country. 18+.`
-  return `برومو كود ${brand} ${year}: ${code} يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية كل أسبوع. صالح في جميع الدول. +18.`
+  if (lang === 'fr') return `Code promo 888Starz ${year} : btts221 et guide d’utilisation. 18+.`
+  if (lang === 'en') return `888Starz promo code ${year}: btts221 and usage guide. 18+.`
+  return `برومو كود 888Starz ${year}: btts221 ودليل الاستخدام. +18.`
 }
 
 /**

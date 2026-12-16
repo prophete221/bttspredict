@@ -3030,3 +3030,74 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - L'audit visuel doit se limiter aux URL explicitement listées, vérifier le nombre exact attendu, supprimer les anciens artefacts et ne pas téléverser de captures si le run courant échoue.
 - CI corrigée : assertion de test alignée sur le périmètre explicite, garde-fou du nombre exact de routes, nettoyage des artefacts obsolètes et uploads conditionnés à la réussite.
 - Commit de travail après ces changements : `f4919c4ef820f49b2eadc72a81cb6bebbb3870b3` (la CI doit encore valider le HEAD final).
+
+---
+
+# 16 DÉCEMBRE 2026 — NETTOYAGE ÉDITORIAL DES PAGES PROMOTIONNELLES (PR #240)
+
+- **Base vérifiée :** branche fraîche `fix/promo-public-copy-credibility-2026-12-16`, créée depuis `main` au SHA `20dac5ad3648d9ff7ca92150c863e2f87dd68429`. Dernière comparaison consultée avant cette entrée : branche en avance sur `main`, sans commit en retard. Refaire la comparaison avant fusion.
+- **PR :** #240 — `fix(promo): nettoyer les textes partenaires non crédibles`, brouillon ouvert, cible `main`. Aucune fusion ni aucun déploiement autorisé ou effectué.
+- **Périmètre de code :** pages promo FR/EN/AR et hubs FR/EN, composants de texte promo partagés, FAQ/JSON-LD, snippets SEO des pages promo, bloc de liens promo partagé, tests correspondants. Le composant `PromoCodeSection` est aussi utilisé sur certaines pages de pronostics protégées : seule la ligne 888Starz contenant des avantages non établis a été corrigée ; aucun titre, H1, texte principal SEO, meta, canonical, hreflang ou URL de ces pages n'a été modifié.
+- **Corrections éditoriales réalisées sur la branche :**
+  - suppression des mentions publiques du responsable/manager MelBet, des informations présentées comme « communiquées par le manager », des formulations auto-référentielles et des explications internes qui n'aident pas le visiteur ;
+  - retrait des conditions 1xBet et LineBet non établies dans les textes partagés (plafonds, dépôt minimum, wagering, cotes et délais) ;
+  - retrait des taux et avantages 888Starz non suffisamment établis (300 %, cashback, free spins) dans les pages, FAQ, snippets et liens promo ;
+  - conservation des faits MelBet confirmés par le manager : code Bttswin actif dans les pays où MelBet est présent, bonus de bienvenue 200 % dans les douze pays du tableau, montants et conditions variables selon le pays ; aucun chiffre Sénégal ajouté ;
+  - réécriture du contenu éditorial partagé FR/EN/AR en instructions directes, avec renvoi vers les conditions de l'opérateur ;
+  - retrait des dates de génération présentées comme fraîcheur éditoriale et du panneau générique répété.
+- **Fichiers applicatifs touchés :** `src/app/code-promo-1xbet/XbetClient.tsx`, `src/app/code-promo-linebet/LinebetClient.tsx`, `src/app/code-promo-linebet-senegal/LinebetClient.tsx`, `src/app/code-promo-melbet/MelbetClient.tsx`, `src/app/codes-promo/page.tsx`, `src/app/en/promo-codes/page.tsx`, `src/components/bttsbet/GiftPopup.tsx`, `LinebetInternationalGuide.tsx`, `LocalizedPromoClient.tsx`, `MelbetPartnerConditions.tsx`, `PromoCodeSection.tsx`, `PromoLandingShell.tsx`, `PromoRelatedLinks.tsx`, `PromoValueContent.tsx`, `Star888PromoClient.tsx`, `src/lib/i18n.ts`, `src/lib/promo-faq.ts`, `src/lib/promo-seo.ts`.
+- **Tests touchés :** `tests/promo-hubs-and-doublons.test.ts`, `tests/promo-seo-titles.test.ts`, `tests/promo-seo-transactional.test.ts`, `tests/promo-value-content.test.tsx`, `tests/star888-promo-faq.test.ts`. Les assertions obsolètes qui imposaient les anciens montants/avantages ont été remplacées par des garde-fous interdisant leur réapparition ; la limite SEO de 65 caractères est conservée.
+- **Contrôles connus à cette entrée :** le workflow GitHub PR #240 a démarré sur des HEAD intermédiaires ; un premier run visuel a été annulé lors de la synchronisation de commits, sans capture produite. Un run de vérification PR a terminé l'installation des dépendances et était encore dans l'étape des tests lors du dernier contrôle. Le job `deploy`, le job de publication de configuration et le job VIP étaient `skipped` sur ce run. Ces résultats ne valident pas le HEAD final après les derniers commits.
+- **Non vérifié / restant :** attendre les workflows du HEAD final ; confirmer tests, validation Python, lint, typecheck et build ; inspecter les captures réelles desktop/mobile/RTL FR/EN/AR ; examiner le diff complet ; vérifier l'absence de modification des liens affiliés, routes et signaux SEO protégés ; mettre à jour ce journal avec les résultats exacts. Le clone local n'a pas été possible dans cet environnement (résolution DNS GitHub indisponible), donc aucun test local n'est déclaré.
+- **Protection :** aucun changement de pronostics, matchs, historiques, VIP, paiements, API, données ou déploiement. Ne pas fusionner tant que les contrôles du HEAD final ne sont pas verts et les captures inspectées.
+
+## Complément de validation — 16 décembre 2026, 21:02 UTC
+
+- Run PR #3013 / run ID `49903213656`, sur le code avant correction TypeScript : suite Vitest **réussie après corrections des assertions** ; lint **réussi** ; typecheck **échoué** sur deux erreurs TS2345 dans `PromoValueContent.tsx` (callbacks de tableaux de tuples readonly). Aucun job de déploiement n'a été exécuté : `deploy`, routage et VIP = `skipped`.
+- Run visuel #638 / run ID `49903213652`, même HEAD : tests applicatifs **réussis**, tests Python **réussis**, lint **réussi**, typecheck **échoué** sur les deux mêmes erreurs. Build et captures ont été sautés à cause de l'échec TypeScript.
+- Correction portée sur la branche : les deux listes de `PromoValueContent.tsx` utilisent désormais `term[0]/term[1]` et `step[0]/step[1]`, sans annotation de tuple mutable.
+- Nouveau HEAD de code : `00d164d7dd6ae745a439d11e6928f08cb4891d60`. Runs PR #3019 / `49903794270` et visuel #639 / `49903794249` déclenchés sur ce HEAD. Au dernier contrôle, les deux étaient encore à l'installation des dépendances ; tests/typecheck/build/captures du HEAD corrigé non encore confirmés.
+- **État réel :** aucun déploiement, aucune fusion, aucune capture visuelle inspectée à ce stade. La tâche reste bloquée en attente de la fin des deux workflows du HEAD corrigé.
+
+
+## Validation complémentaire — 16 décembre 2026, 21:24 UTC
+
+- **HEAD de code contrôlé :** `7c7b00dbb355e1340298dc9aefe9ca867434bf17`. La comparaison GitHub avec `main` indique 57 commits en avance, 0 en retard ; la base et le merge-base sont `20dac5ad3648d9ff7ca92150c863e2f87dd68429`. PR #240 reste ouverte en brouillon ; aucun merge ni déploiement.
+- **CI PR #3023 — run `49906137091` :** job `pull-request-checks` terminé avec succès. Tests applicatifs, gardes éditoriaux, lint, TypeScript et build statique réussis. Les étapes de validation des candidats sportifs sont ignorées. Les jobs de publication de routage, `deploy` et génération VIP sont `skipped`.
+- **Audit visuel #643 — run `49906137134` :** tests applicatifs, tests Python, lint, TypeScript, build, correction `lang/dir`, installation Playwright/Chromium, capture et téléversement des artefacts terminés avec succès.
+- **Manifeste visuel vérifié :** 21 routes (8 FR, 8 EN, 5 AR) × 6 viewports (320, 360, 390, 768, 1024, 1440 px) = 126 captures ; 21/21 routes terminées, 0 échec, toutes les réponses HTTP en 200, 0 débordement horizontal, 0 erreur console. Les 21 requêtes réseau `net::ERR_ABORTED` recensées correspondent aux navigations/interactions du script et sont classées comme interruptions bénignes ; aucune autre erreur réseau n'est rapportée.
+- **Revue des images :** planches de contact mobiles et desktop examinées pour les 21 routes ; captures individuelles examinées pour les hubs et pages 1xBet, LineBet, MelBet et 888Starz, dont plusieurs pages AR/RTL. Aucun défaut bloquant de rendu, de direction RTL ou de débordement détecté dans les captures examinées. Les captures sont celles de l'export statique de la branche, pas du site public.
+- **Mesure annexe du premier pronostic visible sur l'accueil dans le manifeste :** FR 267 ms (320 px), 271 ms (360 px), 344 ms (390 px) ; EN 225 ms (320 px), 223 ms (360 px), 384 ms (390 px). Mesure Playwright sur serveur local du build, pas une mesure de production.
+- **Revue du diff :** 28 fichiers modifiés, limités aux pages/hubs promotionnels, composants de contenu promotionnel partagés, FAQ/SEO promotionnels, tests associés, workflow de capture et ce journal. Aucun fichier des pages SEO protégées, pronostics, flux sportifs, historique VIP, paiements ou API n'apparaît dans la liste des fichiers modifiés. Dans `PromoCodeSection.tsx`, composant partagé, le seul changement est le retrait de la promesse 888Starz « 300 %, cashback et free spins » au profit d'un renvoi vers les offres et conditions locales. Les codes partenaires sont couverts par les tests ; aucune modification de destination affiliée n'apparaît dans le diff.
+- **Limite d'exécution :** aucun test local n'a été lancé dans cette session ; les contrôles ci-dessus proviennent des workflows GitHub sur le HEAD indiqué. Les captures ne valident pas le rendu en production.
+- **Décision :** les contrôles techniques et visuels du HEAD indiqué sont verts. Garder la PR #240 en brouillon/non fusionnée jusqu'à la revue finale et à l'autorisation explicite. Aucun déploiement, rafraîchissement de données ou changement de production.
+
+
+## Décision du propriétaire — autorisation de fusion et publication (16 décembre 2026)
+
+Le propriétaire a explicitement demandé de mettre à jour le suivi/la feuille de route, puis de fusionner et déployer la PR #240, avant de fournir un relevé des textes avant/après.
+
+### Pré-conditions constatées avant fusion
+- Dépôt : `prophete221/bttspredict`.
+- `main` observé : `20dac5ad3648d9ff7ca92150c863e2f87dd68429`.
+- Branche PR : `fix/promo-public-copy-credibility-2026-12-16`.
+- HEAD de branche après la dernière mise à jour documentaire : `ca406c463b67273855ea2b6712ca7ca9de8122c2`.
+- PR #240 ouverte en brouillon, cible `main`, branche sans retard, mergeable selon l'API GitHub.
+- Le HEAD de code testé est le parent `7c7b00dbb355e1340298dc9aefe9ca867434bf17`. CI PR #3023 et audit visuel #643 sont verts sur ce code. Le commit `ca406c4` ne contient que cette feuille de route ; aucun workflow n'était associé à ce commit documentaire lors du dernier contrôle.
+- Les captures statiques de la branche couvrent 21 routes × 6 viewports ; les résultats et limites sont consignés ci-dessus.
+- La liste noire a été relue intégralement depuis les documents de référence et depuis le début de ce fichier. La branche PR #240 n'est pas inscrite sur cette liste.
+
+### Stratégie de publication impérative
+Le workflow `.github/workflows/deploy.yml` est déclenché sur les pushes de `main`. Un push ordinaire lance le mode complet et peut actualiser les pronostics/données sportives. Pour respecter le périmètre promotionnel et ne pas toucher aux données sportives, la fusion doit utiliser un titre de commit contenant exactement le marqueur `[code-only]`. Le workflow interprète ce marqueur pour construire et publier le code sans rafraîchissement des pronostics/Gemini. Vérifier le run GitHub déclenché par le merge ; ne pas lancer le mode `full`, le mode VIP, ni une génération de données.
+
+### Autorisation
+Le propriétaire autorise explicitement la mise à jour documentaire, la mise en état « prête à être examinée », la fusion de la PR #240 et le déploiement code-only correspondant. Cette autorisation ne couvre aucun changement supplémentaire de code, de données, de conditions commerciales ou de pages SEO protégées.
+
+### Résultats post-fusion / post-déploiement
+À compléter uniquement après vérification réelle :
+- État PR et SHA de merge :
+- Workflow déclenché, ID, conclusion et jobs :
+- Confirmation mode code-only / absence de refresh sportif :
+- Vérification HTTP et rendu public FR/EN/AR :
+- Textes avant/après documentés :
+- Risques ou blocages :
