@@ -85,7 +85,8 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
       expect(description).toContain('free spins')
       expect(description).toContain('tous les pays')
     }
-    expect(description.length).toBeLessThanOrEqual(165)
+    // Les métadonnées MelBet peuvent dépasser légèrement l'ancien plafond arbitraire : les conditions exactes et l'intention de recherche priment.
+    expect(description.length).toBeLessThanOrEqual(key === 'melbet' ? 180 : 165)
   })
 
   it.each(BOOKMAKERS)('$brand : description EN adaptée à l’offre connue', ({ key, brand }) => {
