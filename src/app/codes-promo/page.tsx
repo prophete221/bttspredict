@@ -217,7 +217,7 @@ export default function CodesPromoHubPage() {
 
         <p className={styles.disclaimer}>
           Jeu interdit aux moins de 18 ans. Les paris sportifs comportent des risques : misez uniquement ce que vous pouvez vous permettre de perdre.
-          BTTSPredict est un site d’information indépendant. Ses partenariats sont internationaux ; la disponibilité des services et l’éligibilité aux offres dépendent du pays et des règles de chaque opérateur.
+          La disponibilité des services et des offres dépend du pays et des règles de chaque opérateur. Vérifiez les conditions affichées avant tout dépôt.
         </p>
       </main>
       <Footer />
