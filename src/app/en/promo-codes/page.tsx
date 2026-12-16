@@ -114,7 +114,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Is the Melbet Bttswin promo code still active?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is The promo code for MelBet. It works in countries where MelBet operates. The 200% welcome bonus applies in the twelve countries listed on the MelBet page.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates. The 200% welcome bonus applies in the twelve countries listed on the MelBet page.' },
       },
       {
         '@type': 'Question',
@@ -191,7 +191,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is The promo code for MelBet. It works in countries where MelBet operates; the 200% welcome bonus applies in the twelve countries listed on the MelBet page.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates; the 200% welcome bonus applies in the twelve countries listed on the MelBet page.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
