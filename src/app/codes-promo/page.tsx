@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Code partenaire btts221. Bonus annoncé de 300 % ; plafond, conditions et éligibilité à vérifier dans le compte 888Starz.',
+    offer: 'Code partenaire btts221. Les conditions propres à ce code et son éligibilité doivent être confirmées dans votre compte 888Starz.',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -119,7 +119,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Où saisir le code 888Starz btts221 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Copiez btts221 et vérifiez où 888Starz accepte les codes partenaires. Le bonus annoncé par BTTSPredict est de 300 % ; consultez le récapitulatif du compte pour connaître le plafond et les conditions applicables.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Copiez btts221 et vérifiez où 888Starz accepte les codes partenaires. Les conditions propres au code et son éligibilité doivent être confirmées dans votre compte 888Starz.' },
       },
     ],
   }
