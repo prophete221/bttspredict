@@ -21,7 +21,7 @@ const copy = {
   fr: {
     eyebrow: 'OFFRE DE BIENVENUE · CONDITIONS PAR PAYS',
     title: 'Code partenaire MelBet Bttswin : conditions par pays',
-    intro: 'Bttswin fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 % dans les douze pays détaillés ci-dessous. Les montants et conditions varient selon le pays.',
+    intro: 'Les montants du tableau sont indiqués dans la devise locale. Les dépôts minimums et les plafonds varient selon le pays.',
     rate: 'Bonus de bienvenue', rateValue: '200 %', active: 'Statut du code', activeValue: 'Actif', scope: 'Portée', scopeValue: 'Marchés MelBet disponibles',
     tableTitle: 'Plafonds du bonus par pays',
     country: 'Pays', deposit: 'Dépôt minimum', standard: 'Bonus max. sans code', code: 'Bonus max. avec Bttswin',
@@ -38,7 +38,7 @@ const copy = {
   en: {
     eyebrow: 'WELCOME OFFER · COUNTRY TERMS',
     title: 'MelBet Bttswin partner code: country-specific terms',
-    intro: 'Bttswin works in countries where MelBet operates. The welcome bonus is 200% in the twelve countries listed below. Amounts and terms vary by country.',
+    intro: 'Amounts in the table are shown in each country’s local currency. Minimum deposits and bonus caps vary by country.',
     rate: 'Welcome bonus', rateValue: '200%', active: 'Code status', activeValue: 'Active', scope: 'Coverage', scopeValue: 'Available MelBet markets',
     tableTitle: 'Bonus caps by country',
     country: 'Country', deposit: 'Minimum deposit', standard: 'Max. bonus without code', code: 'Max. bonus with Bttswin',
@@ -55,7 +55,7 @@ const copy = {
   ar: {
     eyebrow: 'عرض الترحيب · الشروط حسب البلد',
     title: 'رمز شريك MelBet Bttswin: الشروط حسب البلد',
-    intro: 'يعمل Bttswin في البلدان التي تتوفر فيها MelBet. وتبلغ مكافأة الترحيب 200% في البلدان الاثني عشر المفصلة أدناه. وتختلف المبالغ والشروط حسب البلد.',
+    intro: 'تُعرض مبالغ الجدول بالعملة المحلية لكل بلد، وتختلف الحدود الدنيا للإيداع وسقوف المكافآت حسب البلد.',
     rate: 'نسبة المكافأة', rateValue: '200%', active: 'حالة الرمز', activeValue: 'نشط', scope: 'النطاق', scopeValue: 'الأسواق المتاحة لدى MelBet',
     tableTitle: 'حدود المكافأة حسب البلد',
     country: 'البلد', deposit: 'الحد الأدنى للإيداع', standard: 'أقصى مكافأة دون رمز', code: 'أقصى مكافأة مع Bttswin',
@@ -102,9 +102,9 @@ export default function MelbetPartnerConditions({ lang }: { lang: Lang }) {
                 {countries.map((row, index) => (
                   <tr key={row.fr} className={index % 2 ? 'bg-[var(--at-surface-1)]' : 'bg-[var(--at-surface-2)]'}>
                     <th scope="row" className="max-w-[220px] px-3 py-3 text-start font-semibold text-[var(--at-text-1)]">{row[lang]}</th>
-                    <td className="whitespace-nowrap px-3 py-3 text-[var(--at-text-2)]">{row.deposit}</td>
-                    <td className="whitespace-nowrap px-3 py-3 text-[var(--at-text-2)]">{row.standard}</td>
-                    <td className="whitespace-nowrap px-3 py-3 font-bold text-[var(--at-accent-bright)]">{row.code}</td>
+                    <td className="whitespace-nowrap px-3 py-3 text-[var(--at-text-2)]"><bdi dir="ltr" className="inline-block">{row.deposit}</bdi></td>
+                    <td className="whitespace-nowrap px-3 py-3 text-[var(--at-text-2)]"><bdi dir="ltr" className="inline-block">{row.standard}</bdi></td>
+                    <td className="whitespace-nowrap px-3 py-3 font-bold text-[var(--at-accent-bright)]"><bdi dir="ltr" className="inline-block">{row.code}</bdi></td>
                   </tr>
                 ))}
               </tbody>
