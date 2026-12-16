@@ -23,7 +23,7 @@ export default function XbetClient() {
         lang="fr"
         title={promoSeoH1('1xbet', 'fr')}
         badge="CODE PROMO 1XBET"
-        intro="Le code promo 1xBet est vipbtts. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer."
+        intro="Le code promo 1xBet est vipbtts en minuscules. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer."
         steps={[
           { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
           { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
