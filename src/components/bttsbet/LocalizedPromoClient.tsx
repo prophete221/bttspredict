@@ -73,7 +73,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Si le champ de code apparaît, saisissez VISION221 avant validation. S’il est absent, demandez au support comment enregistrer le code.' },
-        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si 1xBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
+        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si LineBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
       ],
     },
     en: {
@@ -83,7 +83,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'If the code field appears, enter VISION221 before submitting. If it is absent, ask support how to register the code.' },
-        { n: '03', title: 'Activate the offer', desc: 'Check whether 1xBet accepted the code and read the exact terms shown in your account before depositing.' },
+        { n: '03', title: 'Activate the offer', desc: 'Check whether LineBet accepted VISION221 and read the exact terms shown in your account before depositing.' },
       ],
     },
     ar: {
@@ -93,7 +93,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'إذا ظهرت خانة الرمز، فأدخل VISION221 قبل التأكيد. وإذا لم تظهر، فاسأل الدعم عن طريقة تسجيل الرمز.' },
-        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت 1xBet قد قبلت الرمز واقرأ الشروط الدقيقة الظاهرة في حسابك قبل الإيداع.' },
+        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت LineBet قد قبلت VISION221 واقرأ الشروط الدقيقة الظاهرة في حسابك قبل الإيداع.' },
       ],
     },
   },
