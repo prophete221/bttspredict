@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'partner code btts221. Advertised 300% bonus; check the cap, terms and eligibility in your 888Starz account',
+    offer: 'Partner code btts221. Confirm the code-specific terms and eligibility in your 888Starz account.',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -119,7 +119,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Where do I enter the 888Starz btts221 code?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Copy btts221 and check where 888Starz accepts partner codes. BTTSPredict advertises a 300% bonus; check the account summary for the applicable cap and terms.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Copy btts221 and check where 888Starz accepts partner codes. Confirm the code-specific terms and eligibility in your 888Starz account.' },
       },
     ],
   }
