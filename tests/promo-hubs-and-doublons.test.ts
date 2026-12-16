@@ -27,6 +27,12 @@ describe('hubs promotionnels FR/EN', () => {
     expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/codes-promo')).toBe(false)
   })
 
+  it('ne promet pas de bonus, cashback ou free spins non établis dans le bloc partagé', () => {
+    const source = readFileSync('src/components/bttsbet/PromoCodeSection.tsx', 'utf8')
+    expect(source).toContain('Consultez les offres et conditions disponibles dans votre pays')
+    expect(source).not.toMatch(/300 ?%|cashback|free spins|استرداد نقدي|لفات مجانية/i)
+  })
+
   it('affiche les quatre codes exacts et la casse verrouillée sur le hub FR', () => {
     const source = readFileSync('src/app/codes-promo/page.tsx', 'utf8')
     for (const code of ['vipbtts', 'VISION221', 'Bttswin', 'btts221']) {
