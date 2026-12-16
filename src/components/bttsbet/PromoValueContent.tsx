@@ -6,9 +6,9 @@ type Bookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 const FACTS = {
   linebet: {
     name: 'LineBet', code: 'VISION221',
-    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond 130 000 XOF', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours', codeStatus: 'Code partenaire VISION221 ; vérifier son acceptation dans le récapitulatif LineBet' },
-    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 130,000', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days', codeStatus: 'VISION221 partner code; confirm acceptance in the LineBet offer summary' },
-    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 130,000 XOF', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً', codeStatus: 'رمز الشريك VISION221؛ تحقق من قبوله في ملخص عرض LineBet' },
+    fr: { deposit: '1 € minimum (ou équivalent dans la devise locale)', bonus: '200 %, plafond de 78 000 XOF au Sénégal ; plafond de référence de 130 € dans les autres marchés', wagering: '5 fois le bonus crédité', bets: 'Combiné d’au moins 3 sélections ; chaque sélection à une cote minimale de 1,40', deadline: '30 jours', codeStatus: 'Code partenaire VISION221 ; vérifier son acceptation dans le récapitulatif LineBet' },
+    en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '200%, capped at XOF 78,000 in Senegal; €130 reference cap in other markets', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days', codeStatus: 'VISION221 partner code; confirm acceptance in the LineBet offer summary' },
+    ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '200%، بحد أقصى 78,000 XOF في السنغال؛ وسقف مرجعي 130 يورو في الأسواق الأخرى', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً', codeStatus: 'رمز الشريك VISION221؛ تحقق من قبوله في ملخص عرض LineBet' },
   },
   melbet: {
     name: 'MelBet', code: 'Bttswin',
@@ -94,19 +94,19 @@ const DETAILS = {
   linebet: {
     fr: [
       'BTTSPredict présente VISION221 comme code partenaire LineBet pour les marchés africains. Le Sénégal reste ciblé, mais la page s’adresse aussi aux internautes du Kenya, du Nigeria, de l’Ouganda, de l’Afrique du Sud et des marchés francophones. La disponibilité du site et de l’offre doit être vérifiée dans le pays de l’utilisateur.',
-      'L’offre annoncée avec VISION221 est un bonus de 200 % plafonné à 130 000 XOF. Le plafond communiqué est identique dans tous les pays. Le dépôt minimum annoncé est de 1 € ou son équivalent en monnaie locale, selon les moyens de paiement disponibles.',
+      'L’offre annoncée avec VISION221 est un bonus de 200 %, plafonné à 78 000 XOF au Sénégal et à un plafond de référence de 130 € dans les autres marchés. Le dépôt minimum annoncé est de 1 € ou son équivalent en monnaie locale, selon les moyens de paiement disponibles.',
       'Le wagering est de cinq fois le bonus effectivement crédité. Exemple : pour un bonus de 10 000 XOF, le volume de mises admissibles à réaliser est de 50 000 XOF. Le calcul porte sur le bonus reçu, pas sur le plafond maximal.',
       'Pour satisfaire la condition de pari, il faut un combiné d’au moins trois sélections et chaque sélection doit atteindre une cote minimale de 1,40. Le délai annoncé est de 30 jours. Vérifiez dans votre compte la date de départ, les marchés exclus et le statut final du code avant de déposer.',
     ],
     en: [
       'BTTSPredict presents VISION221 as a LineBet partner code for African markets. Senegal remains a target, but this page also addresses users in Kenya, Nigeria, Uganda, South Africa and Francophone markets. Check that the website and offer are available in your country.',
-      'The offer advertised with VISION221 is a 200% bonus capped at XOF 130,000. The stated cap is the same in every country. The advertised minimum deposit is €1 or its local-currency equivalent, subject to available payment methods.',
+      'The offer advertised with VISION221 is a 200% bonus capped at XOF 78,000 in Senegal, with a €130 reference cap in other markets. The advertised minimum deposit is €1 or its local-currency equivalent, subject to available payment methods.',
       'Wagering is five times the bonus actually credited. Example: a XOF 10,000 bonus requires XOF 50,000 in qualifying stakes. The calculation is based on the bonus received, not the maximum cap.',
       'To meet the bet requirement, place an accumulator with at least three selections, each at minimum odds of 1.40. The advertised period is 30 days. Check the start date, excluded markets and final code status in your account before depositing.',
     ],
     ar: [
       'تعرض BTTSPredict الرمز VISION221 كشيفرة شريك لـ LineBet في الأسواق الأفريقية. تظل السنغال سوقاً مستهدفاً، لكن الصفحة موجهة أيضاً إلى المستخدمين في كينيا ونيجيريا وأوغندا وجنوب أفريقيا والأسواق الناطقة بالفرنسية. تحقق من توفر الموقع والعرض في بلدك.',
-      'العرض المعلن مع VISION221 هو مكافأة بنسبة 200% بحد أقصى 130,000 XOF. السقف المعلن موحد في جميع البلدان. الحد الأدنى المعلن للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية، وفق وسائل الدفع المتاحة.',
+      'العرض المعلن مع VISION221 هو مكافأة بنسبة 200% بحد أقصى 78,000 XOF في السنغال، مع سقف مرجعي قدره 130 يورو في الأسواق الأخرى. الحد الأدنى المعلن للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية، وفق وسائل الدفع المتاحة.',
       'متطلبات الرهان تساوي خمسة أضعاف المكافأة التي تمت إضافتها فعلياً. مثال: مكافأة 10,000 XOF تتطلب رهانات مؤهلة بقيمة 50,000 XOF. يعتمد الحساب على المكافأة المستلمة وليس على الحد الأقصى.',
       'لاستيفاء شرط الرهان، يجب وضع رهان تجميعي من ثلاثة اختيارات على الأقل، ويجب أن يبلغ معامل كل اختيار 1.40 كحد أدنى. المدة المعلنة 30 يوماً. تحقق من تاريخ البداية والأسواق المستثناة وحالة قبول الرمز في حسابك قبل الإيداع.',
     ],
