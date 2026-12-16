@@ -7,9 +7,9 @@ const CODES: Record<PromoBookmakerId, string> = {
   '888starz': 'btts221',
 }
 const COPY = {
-  fr: { title: 'Vérifications avant dépôt', body: 'Les offres et leurs conditions diffèrent selon le bookmaker et le pays. Vérifiez que le code est accepté, le montant du bonus, le plafond, les exigences de mise et l’éligibilité directement dans votre compte avant tout dépôt.' },
-  en: { title: 'Checks before depositing', body: 'Offers and terms vary by bookmaker and country. Check code acceptance, bonus amount, cap, wagering requirements and eligibility directly in your account before depositing.' },
-  ar: { title: 'تحققات قبل الإيداع', body: 'تختلف العروض وشروطها حسب شركة المراهنات والبلد. تحقق من قبول الرمز ومبلغ المكافأة والسقف ومتطلبات الرهان والأهلية مباشرة في حسابك قبل الإيداع.' },
+  fr: { title: 'Vérifications avant dépôt', body: 'Le pourcentage du bonus varie selon le bookmaker ; le plafond dépend du marché. Vérifiez l’acceptation du code, le montant, le plafond local et l’éligibilité directement dans votre compte avant tout dépôt.' },
+  en: { title: 'Checks before depositing', body: 'The bonus percentage varies by bookmaker; the cap depends on the market. Check code acceptance, bonus amount, local cap and eligibility directly in your account before depositing.' },
+  ar: { title: 'تحققات قبل الإيداع', body: 'تختلف نسبة المكافأة حسب شركة المراهنات؛ ويعتمد السقف على السوق. تحقق من قبول الرمز ومبلغ المكافأة والسقف المحلي والأهلية مباشرة في حسابك قبل الإيداع.' },
 } as const
 
 export default function PromoVerificationGuide({ bookmaker, lang, variant = 'offer' }: {
