@@ -30,7 +30,7 @@ export type PromoSeoBookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 const BRAND: Record<PromoSeoBookmaker, string> = {
   linebet: 'Linebet',
   '1xbet': '1xBet',
-  melbet: 'Melbet',
+  melbet: 'MelBet',
   '888starz': '888Starz',
 }
 
@@ -121,7 +121,7 @@ export function promoSeoTitle(
 
 /**
  * Meta description qui vend le clic : code exact, avantages confirmés,
- * portée mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
+ * conditions connues, sans promesse de disponibilité mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
  * apparaissent en gras dans la SERP quand ils matchent la recherche.
  */
 export function promoSeoDescription(
@@ -162,9 +162,9 @@ export function promoSeoDescription(
     if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+.`
     return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18.`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} active le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins chaque semaine. Valable dans tous les pays. 18+.`
-  if (lang === 'en') return `${brand} promo code ${year}: ${code} unlocks the 300% bonus, cashback, weekly bonuses and free spins every week. Works in every country. 18+.`
-  return `برومو كود ${brand} ${year}: ${code} يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية كل أسبوع. صالح في جميع الدول. +18.`
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}, bonus sportif de 300 %, dépôt dès 1 €, wagering x5 et combiné de 3 sélections minimum à 1,40. 18+.`
+  if (lang === 'en') return `${brand} promo code ${year}: ${code}, 300% sports bonus, €1 minimum deposit, x5 wagering and 3 selections at 1.40 minimum odds. 18+.`
+  return `برومو كود ${brand} ${year}: ${code}، مكافأة رياضية 300%، إيداع 1 يورو، رهان x5 وتجميعي من 3 اختيارات بمعامل 1.40. +18.`
 }
 
 /**
