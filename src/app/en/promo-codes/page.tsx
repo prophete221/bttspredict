@@ -134,7 +134,7 @@ export default function PromoCodesHubPage() {
       <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
       <Navbar />
       <main id="main-content" className={styles.main}>
-        <p className={styles.eyebrow}>International bookmaker partnerships · partner codes</p>
+        <p className={styles.eyebrow}>Bookmaker partner promo codes</p>
         <h1 className={styles.title}>Bookmaker promo codes 2026: BTTSPredict partner codes</h1>
         <p className={styles.intro}>
           Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz:
