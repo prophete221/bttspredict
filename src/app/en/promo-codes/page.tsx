@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const BOOKMAKERS = [
   {
     id: '1xbet',
-    name: '1xBet',
+    name: '1xBet Global',
     code: 'vipbtts',
     offer: 'BTTSPredict international partnership; code vipbtts is associated with an advertised 300% sports bonus on the first eligible deposit, with terms varying by market',
     guideHref: '/en/code-promo-1xbet',
