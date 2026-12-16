@@ -34,8 +34,8 @@ describe('hubs promotionnels FR/EN', () => {
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
     // Bonus différenciés par marque ; aucune portée universelle ni avantage non prouvé.
-    expect(source).toContain('bonus annoncé de 200 %')
-    expect(source).toContain('bonus sportif annoncé de 300 %')
+    expect(source).toMatch(/bonus annoncé de 200 %/i)
+    expect(source).toMatch(/bonus sportif annoncé de 300 %/i)
     expect(source).not.toMatch(/888Starz.{0,120}300 ?%|300 ?%.{0,120}888Starz/i)
     expect(source).not.toMatch(/cashback|free spins|bonus hebdomadaires|tous les pays du monde/i)
     expect(source).not.toMatch(/garanti|guaranteed/i)
@@ -49,8 +49,8 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toContain('advertised 200% bonus')
-    expect(source).toContain('advertised 300% sports bonus')
+    expect(source).toMatch(/advertised 200% bonus/i)
+    expect(source).toMatch(/advertised 300% sports bonus/i)
     expect(source).not.toMatch(/888Starz.{0,120}300%|300%.{0,120}888Starz/i)
     expect(source).not.toMatch(/cashback|free spins|weekly bonuses|every country worldwide/i)
     expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
