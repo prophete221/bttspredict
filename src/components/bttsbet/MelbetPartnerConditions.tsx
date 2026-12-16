@@ -32,7 +32,7 @@ const copy = {
     conditionsTitle: 'Conditions qui peuvent varier',
     conditionsText: 'Le bonus de bienvenue concerne généralement le premier dépôt. Le dépôt minimum, la devise, les plafonds et les exigences de mise varient selon le pays. Les règles relatives aux paris, aux retraits, aux paiements et à la vérification du compte suivent les conditions locales.',
     caution: 'Avant de déposer, consultez les règles officielles du bonus et le récapitulatif affiché dans votre compte.',
-    rules: 'Règles officielles du bonus', partner: 'Règles officielles du bonus',
+    rules: 'Règles officielles du bonus',
     note: 'Tous les montants sont indiqués dans la devise locale.',
   },
   en: {
@@ -49,7 +49,7 @@ const copy = {
     conditionsTitle: 'Terms that may vary',
     conditionsText: 'The welcome bonus generally applies to the first deposit. Minimum deposit, currency, caps and wagering requirements vary by country. Rules for eligible bets, withdrawals, payments and account verification follow local terms.',
     caution: 'Before depositing, read the official bonus rules and the offer summary shown in your account.',
-    rules: 'Official bonus rules', partner: 'Additional operator information',
+    rules: 'Official bonus rules',
     note: 'All amounts are shown in local currency.',
   },
   ar: {
@@ -66,7 +66,7 @@ const copy = {
     conditionsTitle: 'شروط قد تختلف',
     conditionsText: 'تتعلق مكافأة الترحيب عادةً بالإيداع الأول. ويختلف الحد الأدنى للإيداع والعملة والسقوف ومتطلبات الرهان حسب البلد. وتخضع أنواع الرهانات والسحب ووسائل الدفع والتحقق من الحساب للشروط المحلية.',
     caution: 'قبل الإيداع، اقرأ القواعد الرسمية للمكافأة وملخص العرض الظاهر في حسابك.',
-    rules: 'القواعد الرسمية للمكافأة', partner: 'القواعد الرسمية للمكافأة',
+    rules: 'القواعد الرسمية للمكافأة',
     note: 'جميع المبالغ معروضة بالعملة المحلية.',
   },
 } as const
@@ -128,7 +128,6 @@ export default function MelbetPartnerConditions({ lang }: { lang: Lang }) {
           <p className="mt-4 rounded-xl border border-[var(--at-line)] bg-[var(--at-surface-2)] p-4 text-xs leading-6 text-[var(--at-text-3)]">{t.caution}</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <a href="https://melbet.org/bonus/rules/1st" target="_blank" rel="noopener noreferrer" className="text-[var(--at-accent-bright)] underline underline-offset-4">{t.rules}</a>
-            <a href="https://melbet.org/bonus/rules/1st" target="_blank" rel="noopener noreferrer" className="text-[var(--at-accent-bright)] underline underline-offset-4">{t.partner}</a>
           </div>
         </div>
       </div>
