@@ -54,7 +54,7 @@ const COPY = {
     stepsTitle: 'How to use the code',
     steps: [
       ['Open the official website', 'Visit the operator and make sure you are using the version available for your country.'],
-      ['Enter the code', 'If a partner-code or promo-code field is provided, enter the code exactly as shown above.'],
+      ['Enter the code', 'If a promo-code field is provided, enter the code exactly as shown above.'],
       ['Check the offer', 'Before confirming registration or a deposit, make sure the code is accepted and read the full offer summary.'],
     ],
     note: 'The terms shown by the operator for your account take priority. Do not deposit if the expected code or offer is not clearly displayed.',
