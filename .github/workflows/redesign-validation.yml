@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - redesign/bttspredict-rebuild-final-2026-11-15
+      - redesign/promo-experience-first-implementation-2026-12-16
 
 permissions:
   contents: read
