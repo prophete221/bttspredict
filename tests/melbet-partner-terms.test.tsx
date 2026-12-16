@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import MelbetPartnerConditions from '@/components/bttsbet/MelbetPartnerConditions'
+import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
 
 describe('Melbet Bttswin manager-confirmed terms', () => {
   it('renders all twelve country amounts exactly as supplied in French', () => {
@@ -48,4 +49,19 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
       expect(html).toContain('https://melbetpartners.com/ru/terms/')
     }
   })
+  it('uses MelBet-specific metadata aligned with Arabic Search Console intent', () => {
+    const title = promoSeoTitle('melbet', 'ar')
+    const description = promoSeoDescription('melbet', 'ar')
+    expect(title).toContain('برومو كود MelBet')
+    expect(title).toContain('Bttswin')
+    expect(title).toContain('200%')
+    expect(description).toContain('برومو كود MelBet Bttswin')
+    expect(description).toContain('12 دولة')
+    expect(description).toContain('السنغال')
+    expect(description).not.toContain('300%')
+    expect(description).not.toContain('جميع الدول')
+    expect(promoSeoTitle('melbet', 'fr')).not.toContain('300 %')
+    expect(promoSeoDescription('melbet', 'en')).not.toContain('every country')
+  })
+
 })
