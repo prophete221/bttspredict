@@ -43,7 +43,7 @@ BTTSPredict is an informational and affiliate website. It does not accept sports
 
 The website is intended for adults aged 18 and over. Sports betting involves a risk of loss. No selection or future outcome is guaranteed.
 
-## Search scope and partner promo-code guides
+## Search scope and promo-code guides
 
 BTTSPredict is a football prediction and analysis website focused on:
 - BTTS (Both Teams To Score): both teams score at least one goal.
