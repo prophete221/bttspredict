@@ -5,7 +5,7 @@ import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
-import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
+import { PROMO_PUBLISHED_DATE, PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'code-promo-linebet-senegal'
@@ -43,6 +43,7 @@ function articleJsonLd() {
     author: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'BTTSPredict', url: SITE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    datePublished: PROMO_PUBLISHED_DATE,
     dateModified: PROMO_REVIEW_DATE,
   }
 }

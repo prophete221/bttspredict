@@ -27,14 +27,16 @@ describe('mise à jour ciblée des dates promo', () => {
     expect(readFileSync(output, 'utf8')).toContain('export const PROMO_CURRENT_YEAR = 2027')
   })
 
-  it('conserve la date de revue existante pendant un build code-only', () => {
+  it('conserve la date dans la même journée et la renouvelle au prochain jour Dakar', () => {
     const root = mkdtempSync(path.join(tmpdir(), 'promo-date-code-only-'))
     tempRoots.push(root)
     const output = path.join(root, 'promo-build-date.generated.ts')
     run('2026-12-10', output)
     const before = readFileSync(output, 'utf8')
-    execFileSync(process.execPath, [script, `--output=${output}`], { cwd: path.resolve('.'), encoding: 'utf8', env: { ...process.env, BTTSP_CODE_ONLY_BUILD: 'true' } })
+    execFileSync(process.execPath, [script, '--date=2026-12-10', `--output=${output}`], { cwd: path.resolve('.'), encoding: 'utf8', env: { ...process.env, BTTSP_CODE_ONLY_BUILD: 'true' } })
     expect(readFileSync(output, 'utf8')).toBe(before)
+    execFileSync(process.execPath, [script, '--date=2026-12-11', `--output=${output}`], { cwd: path.resolve('.'), encoding: 'utf8' })
+    expect(readFileSync(output, 'utf8')).toContain("PROMO_REVIEW_DATE = '2026-12-11'")
   })
 
   it('refuse une date civile impossible sans écraser le module existant', () => {
