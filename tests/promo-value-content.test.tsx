@@ -38,7 +38,7 @@ describe('contenu éditorial promo par marque et langue', () => {
     const en = renderToStaticMarkup(createElement(PromoValueContent, { bookmaker: 'melbet', lang: 'en' }))
     const ar = renderToStaticMarkup(createElement(PromoValueContent, { bookmaker: 'melbet', lang: 'ar' }))
     expect(fr).toContain('dir="ltr"')
-    expect(fr).toContain('https://guidebook.melbet.com/bonus/')
+    expect(fr).toContain('https://melbet-sn.com/en/bonus/rules/1st')
     expect(en).toContain('Read official rules')
     expect(en).toContain('200%, capped at XOF 130,000')
     expect(ar).toContain('dir="rtl"')
