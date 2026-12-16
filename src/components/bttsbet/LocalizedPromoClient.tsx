@@ -20,80 +20,35 @@ const INFO: Record<BookmakerId, {
   accent: string
 }> = {
   '1xbet': { brand: '1xBet', code: 'vipbtts', signup: AFFILIATE.oneXbet, download: AFFILIATE.oneXbetDownload, logo: '/logos/1xbet-logo.png', logoBg: '#1a237e', accent: '#1B6EF3' },
-  linebet: { brand: 'Linebet', code: 'VISION221', signup: AFFILIATE.linebet, download: AFFILIATE.linebetDownload, logo: '/logos/linebet-logo.jpg', logoBg: '#0d1b2a', accent: '#2F7DFF' },
-  melbet: { brand: 'Melbet', code: 'Bttswin', signup: AFFILIATE.melbet, download: AFFILIATE.melbetDownload, logo: '/logos/melbet-logo.jpg', logoBg: '#1b1b1b', accent: '#F59E0B' },
-  '888starz': { brand: '888Starz', code: 'btts221', signup: AFFILIATE.star888, download: AFFILIATE.star888Download, logo: '/logos/888starz-logo.jpg', logoBg: '#1a0a0f', accent: '#FF4D6D' },
-}
-
-type PromoText = {
-  badge: string
-  title: string
-  intro: string
-  steps: { n: string; title: string; desc: string }[]
-}
-
-const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', PromoText>> = {
-  '1xbet': {
-    fr: {
-      badge: 'CODE PARTENAIRE 1XBET',
-      title: promoSeoH1('1xbet', 'fr'),
-      intro: 'Avec le code partenaire vipbtts, BTTSPredict présente une offre sportive de bienvenue de 300 % du premier dépôt éligible, avec plafonds adaptés au pays, wagering x5 et délai de 30 jours. Vérifiez le plafond local et le récapitulatif avant de déposer.',
-      steps: [
-        { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
-        { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
-        { n: '03', title: 'Contrôler le bonus', desc: 'Avant de miser, vérifiez les 300 %, le plafond de votre pays, le dépôt pris en compte, le wagering x5 et les 30 jours affichés dans votre compte.' },
-      ],
-    },
-    en: {
-      badge: '1XBET PARTNER CODE',
-      title: promoSeoH1('1xbet', 'en'),
-      intro: 'With partner code vipbtts, BTTSPredict describes a 300% sports welcome bonus on the first eligible deposit, with country-specific caps, x5 wagering and a 30-day period. Check the local cap and account summary before depositing.',
-      steps: [
-        { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
-        { n: '02', title: 'Enter the code', desc: 'Enter vipbtts in the partner or promotion field shown during registration, before submitting the form.' },
-        { n: '03', title: 'Check the bonus', desc: 'Before betting, confirm the 300% rate, your country cap, qualifying deposit, x5 wagering and 30-day period in your account.' },
-      ],
-    },
-    ar: {
-      badge: 'رمز شريك 1XBET',
-      title: promoSeoH1('1xbet', 'ar'),
-      intro: 'باستخدام رمز الشريك vipbtts تعرض BTTSPredict مكافأة ترحيبية رياضية بنسبة 300% من أول إيداع مؤهل، مع سقوف تختلف حسب البلد ومتطلبات رهان x5 ومدة 30 يوماً. تحقق من السقف المحلي وملخص الحساب قبل الإيداع.',
-      steps: [
-        { n: '01', title: 'انسخ vipbtts', desc: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
-        { n: '02', title: 'أدخل الرمز', desc: 'أدخل vipbtts في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل تأكيد النموذج.' },
-        { n: '03', title: 'تحقق من المكافأة', desc: 'قبل المراهنة، تأكد من نسبة 300% وسقف بلدك والإيداع المؤهل ومتطلبات x5 ومدة الثلاثين يوماً داخل حسابك.' },
-      ],
-    },
-  },
   linebet: {
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'BTTSPredict présente VISION221 comme code partenaire LineBet. Le champ promotionnel observé sur le formulaire public ne garantit pas l’acceptation du code ni l’attribution d’un bonus.',
+      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 % plafonné à 130 000 XOF dans les marchés africains ciblés. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
-        { n: '02', title: 'Saisir le code', desc: 'Si le champ de code apparaît, saisissez VISION221 avant validation. S’il est absent, demandez au support comment enregistrer le code.' },
-        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si LineBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
+        { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
+        { n: '03', title: 'Contrôler l’offre', desc: 'Vérifiez le bonus de 200 % (plafond 130 000 XOF), le dépôt minimum de 1 €, le wagering x5, les 3 sélections à 1,40 minimum et le délai de 30 jours dans votre compte.' },
       ],
     },
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'BTTSPredict displays VISION221 as a LineBet partner code. The promo field observed on the public form does not guarantee code acceptance or bonus credit.',
+      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 130,000 across the targeted African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days. Check local availability and code acceptance before depositing.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
-        { n: '02', title: 'Enter the code', desc: 'If the code field appears, enter VISION221 before submitting. If it is absent, ask support how to register the code.' },
-        { n: '03', title: 'Activate the offer', desc: 'Check whether LineBet accepted VISION221 and read the exact terms shown in your account before depositing.' },
+        { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
+        { n: '03', title: 'Check the offer', desc: 'Confirm the 200% bonus (XOF 130,000 cap), €1 minimum deposit, x5 wagering, 3 selections at minimum 1.40 odds and 30-day period in your account.' },
       ],
     },
     ar: {
       badge: 'رمز شريك LINEBET',
       title: promoSeoH1('linebet', 'ar'),
-      intro: 'تعرض BTTSPredict الرمز VISION221 كشيفرة شريك لـ LineBet. ظهور خانة ترويجية في النموذج العام لا يضمن قبول الرمز أو إضافة مكافأة.',
+      intro: 'باستخدام VISION221، تعلن BTTSPredict عن مكافأة LineBet بنسبة 200% وبحد أقصى 130,000 XOF في الأسواق الأفريقية المستهدفة. الحد الأدنى للإيداع 1 يورو؛ متطلبات الرهان x5؛ رهان تجميعي من 3 اختيارات على الأقل بمعامل 1.40 لكل منها؛ المدة 30 يوماً. تحقق من التوفر المحلي وقبول الرمز قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
-        { n: '02', title: 'أدخل الرمز', desc: 'إذا ظهرت خانة الرمز، فأدخل VISION221 قبل التأكيد. وإذا لم تظهر، فاسأل الدعم عن طريقة تسجيل الرمز.' },
-        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت LineBet قد قبلت VISION221 واقرأ الشروط الدقيقة الظاهرة في حسابك قبل الإيداع.' },
+        { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
+        { n: '03', title: 'تحقق من العرض', desc: 'تأكد من مكافأة 200% (سقف 130,000 XOF)، والحد الأدنى للإيداع 1 يورو، ومتطلبات x5، وثلاثة اختيارات بمعامل 1.40 على الأقل، ومدة 30 يوماً في حسابك.' },
       ],
     },
   },
