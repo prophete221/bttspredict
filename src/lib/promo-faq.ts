@@ -129,9 +129,8 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'هل تشمل المكافأة ألعاب الكازينو؟', a: 'يشمل هذا العرض المراهنات الرياضية. عروض الكازينو منفصلة.' },
     ],
   },
-}
 
-export function getPromoFaq}
+}
 
 export function getPromoFaq(bookmaker: PromoBookmakerId, lang: PromoLang): PromoFaqItem[] {
   return FAQ[bookmaker][lang]
