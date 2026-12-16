@@ -133,9 +133,9 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 % jusqu’à 130 000 XOF, dépôt 1 €, wagering x5. Afrique, selon éligibilité locale. 18+.`
-    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus up to XOF 130,000, €1 deposit, x5 wagering. Africa, subject to local eligibility. 18+.`
-    return `برومو كود Linebet VISION221: بونص 200% حتى 130,000 XOF، إيداع 1 يورو، رهان x5. أفريقيا وفق الأهلية المحلية. +18.`
+    if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 %, plafond Sénégal 78 000 XOF et référence 130 € ailleurs, dépôt 1 €, wagering x5. 18+. 18+.`
+    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus, XOF 78,000 Senegal cap and €130 reference elsewhere, €1 deposit, x5 wagering. 18+. 18+.`
+    return `برومو كود Linebet VISION221: بونص 200%، سقف السنغال 78,000 XOF ومرجع 130 يورو في الأسواق الأخرى، إيداع 1 يورو، رهان x5. +18.`
   }
   if (bookmaker === 'melbet' && variant === 'main') {
     if (lang === 'fr') return `Code promo MelBet Bttswin ${year} : bonus 200 %, plafond Sénégal 78 000 XOF. Dépôt 1 €, wagering x5, combiné 3 sélections à 1,40. 18+.`
@@ -158,9 +158,9 @@ export function promoSeoDescription(
     return `شرح خطوة بخطوة: أين تُدخل رمز 888Starz btts221 عند التسجيل أو الإيداع، وماذا تتحقق منه في حسابك. +18.`
   }
   if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221, bonus 200 % jusqu’à 130 000 XOF. 18+.`
-    if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+.`
-    return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18.`
+    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221, bonus 200 %, plafond Sénégal 78 000 XOF et référence 130 € ailleurs. 18+.`
+    if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus, XOF 78,000 Senegal cap and €130 reference elsewhere. 18+.`
+    return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200%، سقف السنغال 78,000 XOF ومرجع 130 يورو في الأسواق الأخرى. +18.`
   }
   if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}, bonus sportif de 300 %, dépôt dès 1 €, wagering x5 et combiné de 3 sélections minimum à 1,40. 18+.`
   if (lang === 'en') return `${brand} promo code ${year}: ${code}, 300% sports bonus, €1 minimum deposit, x5 wagering and 3 selections at 1.40 minimum odds. 18+.`
