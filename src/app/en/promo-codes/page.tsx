@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'BTTSPredict international partnership; code vipbtts is associated with an advertised 300% sports bonus on the first eligible deposit, with terms varying by market',
+    offer: 'MelBet international partnership; code Bttswin. The exact offer linked to the code must be confirmed with the operator',
     guideHref: '/en/code-promo-melbet',
     frHref: '/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'BTTSPredict international partnership; code vipbtts is associated with an advertised 300% sports bonus on the first eligible deposit, with terms varying by market',
+    offer: '888Starz international partnership; code btts221. The exact offer linked to the code must be confirmed with the operator',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -185,7 +185,7 @@ export default function PromoCodesHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>What is the 1xBet promo code in 2026?</h3>
-              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.</p>
+              <p className={styles.faqAnswer}>The 1xBet code tracked by BTTSPredict is <strong>vipbtts</strong> (all lowercase). The partnership is with the international 1xBet Global programme; the advertised sports offer is 300% of the first eligible deposit, with terms varying by market.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>What is the international LineBet partner code?</h3>
