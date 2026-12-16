@@ -185,6 +185,31 @@ export default function PromoValueContent({ bookmaker, lang }: { bookmaker: Book
           en: 'The terms shown are based on the information supplied for BTTSPredict partner codes. Bookmaker and offer availability depends on the country and account eligibility.',
           ar: 'تستند الشروط المعروضة إلى المعلومات المقدمة لرموز شركاء BTTSPredict. يعتمد توفر المشغّل والعرض على البلد وأهلية الحساب.',
         } as const)[lang],
+        notice: ({
+          fr: 'Les conditions du bonus, du dépôt, des paris admissibles et du délai sont récapitulées dans cette fiche.',
+          en: 'The bonus, deposit, qualifying bets and time limit are summarized in this guide.',
+          ar: 'يلخص هذا الدليل شروط المكافأة والإيداع والرهانات المؤهلة والمدة.',
+        } as const)[lang],
+        q: ({
+          fr: [
+            ['Quel bonus est associé au code partenaire ?', 'Le pourcentage et le plafond du bonus sportif sont indiqués dans le tableau des conditions.'],
+            ['Quel dépôt minimum est requis ?', 'Le dépôt minimum indiqué est de 1 € ou son équivalent dans la devise locale.'],
+            ['Quels paris sont admissibles ?', 'Un combiné d’au moins trois sélections est requis, avec une cote minimale de 1,40 pour chaque sélection.'],
+            ['Quel est le délai du wagering ?', 'Le délai indiqué est de 30 jours après activation du bonus.'],
+          ],
+          en: [
+            ['Which bonus is associated with the partner code?', 'The sports bonus percentage and cap are listed in the terms table.'],
+            ['What is the minimum deposit?', 'The stated minimum deposit is €1 or its local-currency equivalent.'],
+            ['Which bets qualify?', 'An accumulator with at least three selections is required, with minimum odds of 1.40 for each selection.'],
+            ['What is the wagering time limit?', 'The stated time limit is 30 days after bonus activation.'],
+          ],
+          ar: [
+            ['ما المكافأة المرتبطة برمز الشريك؟', 'ترد نسبة المكافأة الرياضية وسقفها في جدول الشروط.'],
+            ['ما الحد الأدنى للإيداع؟', 'الحد الأدنى المحدد للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية.'],
+            ['ما الرهانات المؤهلة؟', 'يلزم رهان تجميعي من ثلاثة اختيارات على الأقل، بمعامل لا يقل عن 1.40 لكل اختيار.'],
+            ['ما المهلة المحددة لمتطلبات الرهان؟', 'المدة المحددة هي 30 يوماً بعد تفعيل المكافأة.'],
+          ],
+        } as const)[lang],
       })
     : baseLabels
   const prefix = lang === 'fr' ? '' : '/' + lang
