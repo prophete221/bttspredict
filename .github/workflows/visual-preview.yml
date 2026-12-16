@@ -7,6 +7,7 @@ on:
       - refactor/unified-visual-system-2026-12-11
       - design/concept-c-universal-implementation-2026-12-14
       - feat/prediction-filters-vip-visuals-2026-12-14
+      - redesign/promo-experience-first-implementation-2026-12-16
     paths:
       - .github/workflows/visual-preview.yml
       - scripts/**
@@ -86,9 +87,11 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture complete screenshots of modified pages
+      - name: Capture all existing promotional pages
         run: node scripts/visual-audit-all-pages.mjs
-        # No route allowlist: discover every generated HTML route in out/.
+        env:
+          VISUAL_AUDIT_ROUTES: /codes-promo,/en/promo-codes,/code-promo-1xbet,/code-promo-linebet,/code-promo-linebet-senegal,/linebet-promo-code,/code-promo-melbet,/bonus-888starz,/bonus-888starz-btts221,/en/code-promo-1xbet,/en/code-promo-linebet,/en/code-promo-linebet-senegal,/en/code-promo-melbet,/en/bonus-888starz,/en/bonus-888starz-btts221,/ar/code-promo-1xbet,/ar/code-promo-linebet,/ar/code-promo-melbet,/ar/bonus-888starz,/ar/bonus-888starz-btts221
+
 
       - name: Prepare compact visual review evidence
         if: always()
@@ -103,21 +106,24 @@ jobs:
           await fs.copyFile(path.join(root, 'manifest.json'), path.join(dest, 'manifest.json'))
           await fs.cp(path.join(root, 'contact-sheets'), path.join(dest, 'contact-sheets'), { recursive: true })
           const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'))
-          const protectedRoutes = new Set([
-            '/', '/en',
-            '/en/btts-and-over-2-5-predictions-today',
-            '/en/over-2-5/predictions/today',
-            '/en/ai-correct-score-predictions'
+          const promotionalRoutes = new Set([
+            '/codes-promo', '/en/promo-codes',
+            '/code-promo-1xbet', '/code-promo-linebet', '/code-promo-linebet-senegal', '/linebet-promo-code',
+            '/code-promo-melbet', '/bonus-888starz', '/bonus-888starz-btts221',
+            '/en/code-promo-1xbet', '/en/code-promo-linebet', '/en/code-promo-linebet-senegal',
+            '/en/code-promo-melbet', '/en/bonus-888starz', '/en/bonus-888starz-btts221',
+            '/ar/code-promo-1xbet', '/ar/code-promo-linebet', '/ar/code-promo-melbet',
+            '/ar/bonus-888starz', '/ar/bonus-888starz-btts221'
           ])
           const viewports = ['mobile-320', 'mobile-360', 'mobile-390', 'tablet-768', 'desktop-1024', 'desktop-1440']
-          for (const page of manifest.pages.filter(item => protectedRoutes.has(item.route))) {
+          for (const page of manifest.pages.filter(item => promotionalRoutes.has(item.route))) {
             for (const viewport of viewports) {
               const file = page.captures?.[viewport]?.file
               if (!file) throw new Error(`Missing protected-page capture: ${page.route} / ${viewport}`)
               await fs.copyFile(path.join(root, file), path.join(dest, file))
             }
           }
-          console.log(`VISUAL_REVIEW_PACK routes=${protectedRoutes.size} protectedCaptures=${protectedRoutes.size * viewports.length} contactSheets=${(await fs.readdir(path.join(dest, 'contact-sheets'))).length}`)
+          console.log(`VISUAL_REVIEW_PACK routes=${promotionalRoutes.size} promotionalCaptures=${promotionalRoutes.size * viewports.length} contactSheets=${(await fs.readdir(path.join(dest, 'contact-sheets'))).length}`)
           NODE
 
       - name: Upload compact visual review evidence

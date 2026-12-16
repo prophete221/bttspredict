@@ -123,7 +123,10 @@ const generatedMatchRoutes = [
 if (missingRoutes.length) {
   throw new Error(`Requested visual-audit routes are missing from the build: ${missingRoutes.join(", ")}`);
 }
-const routes = requestedRoutes.length ? [...new Set([...requestedRoutes, ...generatedMatchRoutes])] : allRoutes;
+const includeGeneratedMatchRoutes = !requestedRoutes.length || process.env.VISUAL_AUDIT_INCLUDE_MATCH_ROUTES === "true";
+const routes = requestedRoutes.length
+  ? [...new Set([...requestedRoutes, ...(includeGeneratedMatchRoutes ? generatedMatchRoutes : [])])]
+  : allRoutes;
 console.log(requestedRoutes.length
   ? `VISUAL_AUDIT_SCOPE targeted ${routes.length}/${allRoutes.length} routes (${requestedRoutes.length} requested + ${generatedMatchRoutes.length} generated match pages): ${routes.join(", ")}`
   : `VISUAL_AUDIT_SCOPE full site: ${allRoutes.length} routes`);

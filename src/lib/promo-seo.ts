@@ -109,9 +109,15 @@ export function promoSeoTitle(
     if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221 — 200% Bonus`
     return `برومو كود Linebet السنغال ${year}: VISION221 — بونص 200%`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
-  if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
-  return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
+  if (bookmaker === '888starz') {
+    if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
+    if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
+    return `برومو كود ${brand} ${year}: ${code}`
+  }
+  const bonus = bookmaker === 'melbet' ? '200' : '300'
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de ${bonus} %`
+  if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — ${bonus}% Bonus`
+  return `برومو كود ${brand} ${year}: ${code} — بونص ${bonus}%`
 }
 
 /**
@@ -147,9 +153,15 @@ export function promoSeoDescription(
     if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+.`
     return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18.`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} active le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins chaque semaine. Valable dans tous les pays. 18+.`
-  if (lang === 'en') return `${brand} promo code ${year}: ${code} unlocks the 300% bonus, cashback, weekly bonuses and free spins every week. Works in every country. 18+.`
-  return `برومو كود ${brand} ${year}: ${code} يفعّل بونص 300% والاسترداد النقدي والمكافآت الأسبوعية واللفات المجانية كل أسبوع. صالح في جميع الدول. +18.`
+  if (bookmaker === '888starz') {
+    if (lang === 'fr') return `Code promo 888Starz ${year} : btts221. Vérifiez les conditions propres au code et son éligibilité dans votre compte. 18+.`
+    if (lang === 'en') return `888Starz promo code ${year}: btts221. Check the code-specific terms and eligibility in your account. 18+.`
+    return `برومو كود 888Starz ${year}: btts221. تحقق من الشروط الخاصة بالرمز وأهلية حسابك. +18.`
+  }
+  const bonus = '200'
+  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}, bonus annoncé de ${bonus} %. Consultez les conditions, le plafond et l’éligibilité de votre pays avant tout dépôt. 18+.`
+  if (lang === 'en') return `${brand} promo code ${year}: ${code}, advertised ${bonus}% bonus. Check the terms, cap and eligibility for your country before depositing. 18+.`
+  return `برومو كود ${brand} ${year}: ${code}، مكافأة معلنة ${bonus}%. تحقق من الشروط والسقف وأهلية بلدك قبل الإيداع. +18.`
 }
 
 /**
