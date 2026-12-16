@@ -21,14 +21,11 @@ export default function LinebetClient() {
         lang="fr"
         title={promoSeoH1('linebet', 'fr')}
         badge="CODE PARTENAIRE LINEBET"
-        intro="BTTSPredict présente VISION221 comme code partenaire Linebet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde."
-        offerHeadline="Avantages partenaires confirmés"
-        offerSub="Bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde."
-        benefits={['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine']}
+        intro="BTTSPredict présente VISION221 comme code partenaire LineBet. Son acceptation et les conditions de toute offre associée doivent être confirmées dans le compte LineBet avant un dépôt."
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
-          { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ promotionnel proposé par Linebet lors de l’inscription ou du dépôt.' },
-          { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
+          { n: '02', title: 'Saisir le code', desc: 'Si LineBet propose un champ de code, saisissez VISION221 avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
+          { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si LineBet a accepté VISION221 et quelles conditions exactes sont associées à l’offre avant tout dépôt.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
       />

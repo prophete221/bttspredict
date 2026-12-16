@@ -23,14 +23,11 @@ export default function XbetClient() {
         lang="fr"
         title={promoSeoH1('1xbet', 'fr')}
         badge="CODE PARTENAIRE 1XBET"
-        intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde."
-        offerHeadline="Avantages partenaires confirmés"
-        offerSub="Bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde."
-        benefits={['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine']}
+        intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Son acceptation et toute promotion associée doivent être confirmées dans le compte 1xBet avant un dépôt."
         steps={[
           { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
-          { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ promotionnel proposé par 1xBet lors de l’inscription ou du dépôt.' },
-          { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
+          { n: '02', title: 'Saisir le code', desc: 'Si 1xBet propose un champ de code, saisissez vipbtts avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
+          { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si 1xBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}
       />

@@ -29,49 +29,39 @@ type PromoText = {
   badge: string
   title: string
   intro: string
-  status: string
   steps: { n: string; title: string; desc: string }[]
 }
-
-const CONFIRMED_BENEFITS = {
-  fr: ['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine'],
-  en: ['300% bonus', 'Cashback', 'Weekly bonuses', 'Free spins every week'],
-  ar: ['مكافأة 300%', 'استرداد نقدي', 'مكافآت أسبوعية', 'لفات مجانية كل أسبوع'],
-} as const
 
 const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', PromoText>> = {
   '1xbet': {
     fr: {
       badge: 'CODE PARTENAIRE 1XBET',
       title: promoSeoH1('1xbet', 'fr'),
-      intro: 'BTTSPredict présente vipbtts comme code partenaire 1xBet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde.',
-      status: 'Avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde.',
+      intro: 'BTTSPredict présente vipbtts comme code partenaire 1xBet. Son acceptation et toute promotion associée doivent être confirmées dans le compte 1xBet avant un dépôt.',
       steps: [
         { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
-        { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ promotionnel proposé par 1xBet lors de l’inscription ou du dépôt.' },
-        { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
+        { n: '02', title: 'Saisir le code', desc: 'Si 1xBet propose un champ de code, saisissez vipbtts avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
+        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si 1xBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
       ],
     },
     en: {
       badge: '1XBET PARTNER CODE',
       title: promoSeoH1('1xbet', 'en'),
-      intro: 'BTTSPredict displays vipbtts as a 1xBet partner code. The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.',
-      status: 'Confirmed partner benefits: 300% bonus, cashback, weekly bonuses, free spins every week. Code usable in every country worldwide.',
+      intro: 'BTTSPredict displays vipbtts as a 1xBet partner code. Acceptance and any associated promotion must be confirmed in the 1xBet account before depositing.',
       steps: [
         { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
-        { n: '02', title: 'Enter the code', desc: 'Type vipbtts into the promo field offered by 1xBet during sign-up or deposit.' },
-        { n: '03', title: 'Activate the offer', desc: 'The 300% bonus, cashback and weekly benefits then show up in your account.' },
+        { n: '02', title: 'Enter the code', desc: 'If 1xBet provides a code field, enter vipbtts before submitting; otherwise ask support where partner codes are accepted.' },
+        { n: '03', title: 'Activate the offer', desc: 'Check whether 1xBet accepted the code and read the exact terms shown in your account before depositing.' },
       ],
     },
     ar: {
       badge: 'رمز شريك 1XBET',
       title: promoSeoH1('1xbet', 'ar'),
-      intro: 'تعرض BTTSPredict الرمز vipbtts كرمز شريك لـ 1xBet. تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مع رمز يصلح للاستخدام في جميع دول العالم.',
-      status: 'المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. رمز يصلح للاستخدام في جميع دول العالم.',
+      intro: 'تعرض BTTSPredict الرمز vipbtts كشيفرة شريك لـ 1xBet. يجب تأكيد قبول الرمز وأي عرض مرتبط به داخل حساب 1xBet قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ vipbtts', desc: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
-        { n: '02', title: 'أدخل الرمز', desc: 'اكتب vipbtts في خانة الرمز الترويجي التي توفرها 1xBet عند التسجيل أو الإيداع.' },
-        { n: '03', title: 'فعّل العرض', desc: 'ثم تظهر مكافأة 300% والاسترداد النقدي والمزايا الأسبوعية في حسابك.' },
+        { n: '02', title: 'أدخل الرمز', desc: 'إذا وفرت 1xBet خانة للرمز، فأدخل vipbtts قبل التأكيد؛ وإلا فاسأل الدعم أين تُقبل رموز الشركاء.' },
+        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت 1xBet قد قبلت الرمز واقرأ الشروط الدقيقة الظاهرة في حسابك قبل الإيداع.' },
       ],
     },
   },
@@ -79,34 +69,31 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'BTTSPredict présente VISION221 comme code partenaire Linebet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde.',
-      status: 'Avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde.',
+      intro: 'BTTSPredict présente VISION221 comme code partenaire LineBet. Le champ promotionnel observé sur le formulaire public ne garantit pas l’acceptation du code ni l’attribution d’un bonus.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
-        { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ promotionnel proposé par Linebet lors de l’inscription ou du dépôt.' },
-        { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
+        { n: '02', title: 'Saisir le code', desc: 'Si le champ de code apparaît, saisissez VISION221 avant validation. S’il est absent, demandez au support comment enregistrer le code.' },
+        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si LineBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
       ],
     },
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'BTTSPredict displays VISION221 as a Linebet partner code. The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.',
-      status: 'Confirmed partner benefits: 300% bonus, cashback, weekly bonuses, free spins every week. Code usable in every country worldwide.',
+      intro: 'BTTSPredict displays VISION221 as a LineBet partner code. The promo field observed on the public form does not guarantee code acceptance or bonus credit.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
-        { n: '02', title: 'Enter the code', desc: 'Type VISION221 into the promo field offered by Linebet during sign-up or deposit.' },
-        { n: '03', title: 'Activate the offer', desc: 'The 300% bonus, cashback and weekly benefits then show up in your account.' },
+        { n: '02', title: 'Enter the code', desc: 'If the code field appears, enter VISION221 before submitting. If it is absent, ask support how to register the code.' },
+        { n: '03', title: 'Activate the offer', desc: 'Check whether LineBet accepted VISION221 and read the exact terms shown in your account before depositing.' },
       ],
     },
     ar: {
       badge: 'رمز شريك LINEBET',
       title: promoSeoH1('linebet', 'ar'),
-      intro: 'تعرض BTTSPredict الرمز VISION221 كرمز شريك لـ Linebet. تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مع رمز يصلح للاستخدام في جميع دول العالم.',
-      status: 'المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. رمز يصلح للاستخدام في جميع دول العالم.',
+      intro: 'تعرض BTTSPredict الرمز VISION221 كشيفرة شريك لـ LineBet. ظهور خانة ترويجية في النموذج العام لا يضمن قبول الرمز أو إضافة مكافأة.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
-        { n: '02', title: 'أدخل الرمز', desc: 'اكتب VISION221 في خانة الرمز الترويجي التي توفرها Linebet عند التسجيل أو الإيداع.' },
-        { n: '03', title: 'فعّل العرض', desc: 'ثم تظهر مكافأة 300% والاسترداد النقدي والمزايا الأسبوعية في حسابك.' },
+        { n: '02', title: 'أدخل الرمز', desc: 'إذا ظهرت خانة الرمز، فأدخل VISION221 قبل التأكيد. وإذا لم تظهر، فاسأل الدعم عن طريقة تسجيل الرمز.' },
+        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت LineBet قد قبلت VISION221 واقرأ الشروط الدقيقة الظاهرة في حسابك قبل الإيداع.' },
       ],
     },
   },
@@ -114,34 +101,31 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE MELBET',
       title: promoSeoH1('melbet', 'fr'),
-      intro: 'BTTSPredict présente Bttswin comme code partenaire Melbet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde.',
-      status: 'Avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde.',
+      intro: 'BTTSPredict présente Bttswin comme code partenaire MelBet. Les conditions de l’offre publique observée au Sénégal sont détaillées plus bas ; leur attribution au code doit être confirmée par MelBet.',
       steps: [
         { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
-        { n: '02', title: 'Saisir le code', desc: 'Entrez Bttswin dans le champ promotionnel proposé par Melbet lors de l’inscription ou du dépôt.' },
-        { n: '03', title: 'Activer l’offre', desc: 'Le bonus de 300 %, le cashback et les avantages hebdomadaires s’affichent ensuite dans votre compte.' },
+        { n: '02', title: 'Saisir le code', desc: 'Si MelBet propose un champ de code, saisissez Bttswin avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
+        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si MelBet a accepté Bttswin et quelle offre précise apparaît dans votre compte avant tout dépôt.' },
       ],
     },
     en: {
       badge: 'MELBET PARTNER CODE',
       title: promoSeoH1('melbet', 'en'),
-      intro: 'BTTSPredict displays Bttswin as a Melbet partner code. The confirmed partner benefits apply: 300% bonus, cashback, weekly bonuses and free spins every week, with a code usable in every country worldwide.',
-      status: 'Confirmed partner benefits: 300% bonus, cashback, weekly bonuses, free spins every week. Code usable in every country worldwide.',
+      intro: 'BTTSPredict displays Bttswin as a MelBet partner code. The public offer terms observed in Senegal are detailed below; MelBet must confirm whether they apply to this code.',
       steps: [
         { n: '01', title: 'Copy Bttswin', desc: 'The first character is a capital B; do not add spaces.' },
-        { n: '02', title: 'Enter the code', desc: 'Type Bttswin into the promo field offered by Melbet during sign-up or deposit.' },
-        { n: '03', title: 'Activate the offer', desc: 'The 300% bonus, cashback and weekly benefits then show up in your account.' },
+        { n: '02', title: 'Enter the code', desc: 'If MelBet provides a code field, enter Bttswin before submitting; otherwise ask support where partner codes are accepted.' },
+        { n: '03', title: 'Activate the offer', desc: 'Check whether MelBet accepted Bttswin and which exact offer appears in your account before depositing.' },
       ],
     },
     ar: {
       badge: 'رمز شريك MELBET',
       title: promoSeoH1('melbet', 'ar'),
-      intro: 'تعرض BTTSPredict الرمز Bttswin كرمز شريك لـ Melbet. تنطبق المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع، مع رمز يصلح للاستخدام في جميع دول العالم.',
-      status: 'المزايا الشريكة المؤكدة: مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع. رمز يصلح للاستخدام في جميع دول العالم.',
+      intro: 'تعرض BTTSPredict الرمز Bttswin كشيفرة شريك لـ MelBet. تُعرض أدناه شروط العرض العام الذي ظهر في السنغال، ويجب على MelBet تأكيد ارتباطه بهذا الرمز.',
       steps: [
         { n: '01', title: 'انسخ Bttswin', desc: 'الحرف الأول B كبير؛ لا تضف مسافات.' },
-        { n: '02', title: 'أدخل الرمز', desc: 'اكتب Bttswin في خانة الرمز الترويجي التي توفرها Melbet عند التسجيل أو الإيداع.' },
-        { n: '03', title: 'فعّل العرض', desc: 'ثم تظهر مكافأة 300% والاسترداد النقدي والمزايا الأسبوعية في حسابك.' },
+        { n: '02', title: 'أدخل الرمز', desc: 'إذا وفرت MelBet خانة للرمز، فأدخل Bttswin قبل التأكيد؛ وإلا فاسأل الدعم أين تُقبل رموز الشركاء.' },
+        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت MelBet قد قبلت Bttswin وما العرض المحدد الظاهر في حسابك قبل الإيداع.' },
       ],
     },
   },
@@ -180,9 +164,6 @@ export default function LocalizedPromoClient({ bookmaker }: { bookmaker: Bookmak
           title={copy.title}
           badge={copy.badge}
           intro={copy.intro}
-          offerHeadline={langKey === 'fr' ? 'Avantages partenaires confirmés' : langKey === 'en' ? 'Confirmed partner benefits' : 'المزايا الشريكة المؤكدة'}
-          offerSub={copy.status}
-          benefits={[...CONFIRMED_BENEFITS[langKey]]}
           steps={copy.steps}
           faq={faq}
         />

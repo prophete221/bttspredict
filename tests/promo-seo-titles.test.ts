@@ -48,37 +48,18 @@ describe('Promo page integrity', () => {
     expect(readFileSync(resolve(ROOT, file), 'utf8')).toContain(code)
   })
 
-  it('states the owner-confirmed partner benefits on both shared promo clients', () => {
+  it('keeps shared promo clients free of unverified universal benefit claims', () => {
     const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
     const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
-    const source = [localized, star].join('\n')
-    expect(source).toMatch(/Avantages partenaires confirmés/)
-    expect(source).toMatch(/Confirmed partner benefits/)
-    expect(source).toMatch(/المزايا الشريكة المؤكدة/)
-    expect(source).toMatch(/bonus de 300 %|300% bonus|مكافأة 300%/)
-    expect(source).toMatch(/cashback/)
-    expect(source).toMatch(/bonus hebdomadaires|weekly bonuses|مكافآت أسبوعية/)
-    expect(source).toMatch(/free spins|لفات مجانية/)
-    expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
-  })
-
-  it('applies the owner-confirmed benefits uniformly in the three languages on every shared client', () => {
-    const localized = readFileSync(resolve(ROOT, 'src/components/bttsbet/LocalizedPromoClient.tsx'), 'utf8')
-    const star = readFileSync(resolve(ROOT, 'src/components/bttsbet/Star888PromoClient.tsx'), 'utf8')
-    const status = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoValueContent.tsx'), 'utf8')
-    for (const [source, fr, en, ar] of [
-      [localized, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
-      [star, 'Avantages partenaires confirmés : bonus de 300 %', 'Confirmed partner benefits: 300% bonus', 'المزايا الشريكة المؤكدة: مكافأة 300%'],
-      [status, 'Bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine', '300% bonus, cashback, weekly bonuses and free spins every week', 'مكافأة 300%، واسترداد نقدي، ومكافآت أسبوعية، ولفات مجانية كل أسبوع'],
-    ] as Array<[string, string, string, string]>) {
-      expect(source).toContain(fr)
-      expect(source).toContain(en)
-      expect(source).toContain(ar)
-    }
-    for (const source of [localized, star, status]) {
-      expect(source).toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم/)
-      expect(source).not.toMatch(/n’avons pas confirmé|not been independently confirmed|لم نؤكد|ne confirme pas|does not confirm|لا تؤكد/)
-    }
+    const shell = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoLandingShell.tsx'), 'utf8')
+    expect(localized).toContain('BTTSPredict présente VISION221')
+    expect(localized).toContain('BTTSPredict displays VISION221')
+    expect(localized).toContain('تعرض BTTSPredict الرمز VISION221')
+    expect(star).toContain('btts221')
+    expect(star).toContain('not confirmed for Senegal')
+    expect(star).toContain('غير مؤكدة في السنغال')
+    expect(shell).not.toContain('{p.offerSub}')
+    expect(shell).not.toContain('{p.benefits.map')
   })
 
   it('keeps Arabic content RTL and Latin partner codes isolated', () => {
@@ -88,7 +69,7 @@ describe('Promo page integrity', () => {
     expect(localized).toContain("dir={langKey === 'ar' ? 'rtl' : 'ltr'}")
     expect(star).toContain('dir={copy.dir}')
     expect(star).toContain('<bdi dir="ltr">')
-    expect(status).toContain('<bdi dir="ltr">')
+    expect(status).toContain('<bdi dir="ltr" className=')
   })
 
   it('publishes only the honest build date as freshness signal, never as offer verification', () => {
@@ -114,18 +95,18 @@ describe('Promo page integrity', () => {
     }
   })
 
-  it('keeps the Senegal Linebet page market-specific with the confirmed worldwide benefits', () => {
+  it('keeps the Senegal Linebet page market-specific without inventing partner terms', () => {
     const client = readFileSync(resolve(ROOT, 'src/app/code-promo-linebet-senegal/LinebetClient.tsx'), 'utf8')
-    // Le H1 visible provient du module SEO transactionnel, variante Sénégal.
+    const editorial = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoValueContent.tsx'), 'utf8')
     expect(client).toContain("promoSeoH1('linebet', 'fr', 'senegal')")
     const h1 = promoSeoH1('linebet', 'fr', 'senegal')
     expect(h1).toContain('Code promo Linebet Sénégal')
     expect(h1).toContain('VISION221')
     expect(client).toContain('SÉNÉGAL')
-    expect(client).toMatch(/les recherches liées au Sénégal/)
-    expect(client).toMatch(/bonus de 300 %/)
-    expect(client).toMatch(/tous les pays du monde, Sénégal inclus/)
-    expect(client).not.toMatch(/ne confirme|disponibilité.*non confirmée|éligibilité non confirmée/)
+    expect(editorial).toContain('100 %, plafond 65 597,74 XOF')
+    expect(editorial).toContain('5 fois le bonus')
+    expect(editorial).toContain('acceptation de VISION221 non testée')
+    expect(client).not.toMatch(/bonus de 300 %|tous les pays du monde/)
   })
 })
 

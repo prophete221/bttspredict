@@ -23,9 +23,10 @@ export type PromoLandingProps = {
   title: string
   badge: string
   intro: string
-  offerHeadline: string
-  offerSub: string
-  benefits: string[]
+  /** Legacy props retained for call-site compatibility; not rendered because claims require operator verification. */
+  offerHeadline?: string
+  offerSub?: string
+  benefits?: string[]
   steps: { n: string; title: string; desc: string }[]
   faq: { q: string; a: string }[]
   labels?: Partial<{
@@ -123,8 +124,15 @@ export default function PromoLandingShell(p: PromoLandingProps) {
         </section>
 
         <section className="bp-promo__offer" aria-labelledby="promo-offer-title">
-          <div><span>{p.brand}</span><h2 id="promo-offer-title">{p.offerHeadline}</h2><p>{p.offerSub}</p></div>
-          {p.benefits.length > 0 && <ul>{p.benefits.map(item => <li key={item}><i aria-hidden="true">✓</i>{item}</li>)}</ul>}
+          <div>
+            <span>{p.brand}</span>
+            <h2 id="promo-offer-title">{p.lang === 'en' ? 'Offer terms to verify' : p.lang === 'ar' ? 'شروط العرض التي يجب التحقق منها' : 'Conditions de l’offre à vérifier'}</h2>
+            <p>{p.lang === 'en'
+              ? 'The operator’s public promotion and a partner code are not necessarily the same offer. Check the exact terms shown in your account before depositing.'
+              : p.lang === 'ar'
+                ? 'العرض العام للمشغّل ورمز الشريك ليسا بالضرورة العرض نفسه. تحقق من الشروط الظاهرة في حسابك قبل الإيداع.'
+                : 'L’offre publique de l’opérateur et un code partenaire ne correspondent pas nécessairement à la même promotion. Vérifiez les conditions exactes affichées dans votre compte avant tout dépôt.'}</p>
+          </div>
         </section>
 
         <section className="bp-promo__steps" aria-labelledby="promo-steps-title">
