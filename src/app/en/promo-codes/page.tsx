@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'VISION221 partner code: advertised 200% bonus capped at XOF 130,000, €1 minimum deposit, x5 wagering, accumulator with at least 3 selections at minimum odds of 1.40 each, 30-day period; international partnership; service and promotion availability depends on account country',
+    offer: 'VISION221 partner code: advertised 200% bonus, €1 stated minimum deposit, x5 wagering, accumulator with at least 3 selections at minimum odds of 1.40 each, stated 30-day period; the cap and eligibility must be checked against Linebet terms for the account country; international partnership; service and promotion availability depends on account country',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -108,8 +108,8 @@ function faqJsonLd() {
       },
       {
         '@type': 'Question',
-        name: 'What Linebet bonus is advertised with VISION221 in Africa?',
-        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict advertises a 200% bonus capped at XOF 130,000, a €1 minimum deposit, x5 wagering, an accumulator with at least three selections at minimum odds of 1.40 each, and a 30-day period. Availability depends on the country and account eligibility.' },
+        name: 'What Linebet offer is advertised with VISION221?',
+        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict describes an advertised 200% offer, a stated €1 minimum deposit, x5 wagering, an accumulator with at least three selections at minimum odds of 1.40 each, and a stated 30-day period. The exact cap, availability and eligibility must be checked against Linebet terms for the account country.' },
       },
       {
         '@type': 'Question',
