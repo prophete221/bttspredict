@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'code partenaire suivi par BTTSPredict : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, utilisable dans tous les pays du monde',
+    offer: 'code partenaire international suivi par BTTSPredict ; disponibilité et conditions à vérifier selon le pays du compte',
     guideHref: '/code-promo-1xbet',
     enHref: '/en/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -108,7 +108,7 @@ function faqJsonLd() {
       },
       {
         '@type': 'Question',
-        name: 'Quel est le bonus Linebet avec VISION221 en Afrique ?',
+        name: 'Quelles conditions s’appliquent au code Linebet VISION221 ?',
         acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict annonce un bonus de 200 % plafonné à 130 000 XOF, un dépôt minimum de 1 €, un wagering x5, un combiné de trois sélections minimum à 1,40 chacune et un délai de 30 jours. La disponibilité dépend du pays et de l’éligibilité du compte.' },
       },
       {
