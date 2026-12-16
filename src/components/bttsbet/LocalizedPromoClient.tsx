@@ -19,7 +19,7 @@ const INFO: Record<BookmakerId, {
   logoBg: string
   accent: string
 }> = {
-  '1xbet': { brand: '1xBet', code: 'vipbtts', signup: AFFILIATE.oneXbet, download: AFFILIATE.oneXbetDownload, logo: '/logos/1xbet-logo.png', logoBg: '#1a237e', accent: '#1B6EF3' },
+  '1xbet': { brand: '1xBet Global', code: 'vipbtts', signup: AFFILIATE.oneXbet, download: AFFILIATE.oneXbetDownload, logo: '/logos/1xbet-logo.png', logoBg: '#1a237e', accent: '#1B6EF3' },
   linebet: { brand: 'Linebet', code: 'VISION221', signup: AFFILIATE.linebet, download: AFFILIATE.linebetDownload, logo: '/logos/linebet-logo.jpg', logoBg: '#0d1b2a', accent: '#2F7DFF' },
   melbet: { brand: 'Melbet', code: 'Bttswin', signup: AFFILIATE.melbet, download: AFFILIATE.melbetDownload, logo: '/logos/melbet-logo.jpg', logoBg: '#1b1b1b', accent: '#F59E0B' },
   '888starz': { brand: '888Starz', code: 'btts221', signup: AFFILIATE.star888, download: AFFILIATE.star888Download, logo: '/logos/888starz-logo.jpg', logoBg: '#1a0a0f', accent: '#FF4D6D' },
@@ -37,31 +37,31 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE 1XBET',
       title: promoSeoH1('1xbet', 'fr'),
-      intro: 'Avec le code partenaire vipbtts, BTTSPredict présente une offre sportive de bienvenue de 300 % du premier dépôt éligible, avec plafonds adaptés au pays, wagering x5 et délai de 30 jours. Vérifiez le plafond local et le récapitulatif avant de déposer.',
+      intro: 'BTTSPredict est partenaire de 1xBet Global dans le cadre de son programme international, et non d’un programme national sénégalais. Le code vipbtts est associé à une offre sportive annoncée à 300 % du premier dépôt éligible. Les plafonds et conditions varient selon le marché et doivent être vérifiés dans l’offre Global.',
       steps: [
         { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
-        { n: '03', title: 'Contrôler le bonus', desc: 'Avant de miser, vérifiez les 300 %, le plafond de votre pays, le dépôt pris en compte, le wagering x5 et les 30 jours affichés dans votre compte.' },
+        { n: '03', title: 'Contrôler le bonus', desc: 'Avant de miser, vérifiez l’offre 1xBet Global réellement affichée pour votre marché, notamment le plafond, le dépôt éligible, le wagering et le délai.' },
       ],
     },
     en: {
       badge: '1XBET PARTNER CODE',
       title: promoSeoH1('1xbet', 'en'),
-      intro: 'With partner code vipbtts, BTTSPredict describes a 300% sports welcome bonus on the first eligible deposit, with country-specific caps, x5 wagering and a 30-day period. Check the local cap and account summary before depositing.',
+      intro: 'BTTSPredict partners with 1xBet Global through its international programme, not a Senegal-specific programme. Partner code vipbtts is associated with an advertised 300% sports bonus on the first eligible deposit. Caps and terms vary by market and must be checked in the Global offer.',
       steps: [
         { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter vipbtts in the partner or promotion field shown during registration, before submitting the form.' },
-        { n: '03', title: 'Check the bonus', desc: 'Before betting, confirm the 300% rate, your country cap, qualifying deposit, x5 wagering and 30-day period in your account.' },
+        { n: '03', title: 'Check the bonus', desc: 'Before betting, check the 1xBet Global offer actually displayed for your market, including the cap, qualifying deposit, wagering and time limit.' },
       ],
     },
     ar: {
       badge: 'رمز شريك 1XBET',
       title: promoSeoH1('1xbet', 'ar'),
-      intro: 'باستخدام رمز الشريك vipbtts تعرض BTTSPredict مكافأة ترحيبية رياضية بنسبة 300% من أول إيداع مؤهل، مع سقوف تختلف حسب البلد ومتطلبات رهان x5 ومدة 30 يوماً. تحقق من السقف المحلي وملخص الحساب قبل الإيداع.',
+      intro: 'ترتبط شراكة BTTSPredict بـ 1xBet Global ضمن برنامجها الدولي، وليست برنامجاً خاصاً بالسنغال. يرتبط رمز الشريك vipbtts بمكافأة رياضية معلنة بنسبة 300% من أول إيداع مؤهل. تختلف السقوف والشروط حسب السوق ويجب التحقق منها في عرض Global.',
       steps: [
         { n: '01', title: 'انسخ vipbtts', desc: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل vipbtts في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل تأكيد النموذج.' },
-        { n: '03', title: 'تحقق من المكافأة', desc: 'قبل المراهنة، تأكد من نسبة 300% وسقف بلدك والإيداع المؤهل ومتطلبات x5 ومدة الثلاثين يوماً داخل حسابك.' },
+        { n: '03', title: 'تحقق من المكافأة', desc: 'قبل المراهنة، تحقق من عرض 1xBet Global الظاهر فعلياً لسوقك، بما في ذلك السقف والإيداع المؤهل ومتطلبات الرهان والمهلة.' },
       ],
     },
   },
@@ -69,7 +69,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 % plafonné à 130 000 XOF dans tous les pays. Cette page cible les marchés africains. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
+      intro: 'BTTSPredict est partenaire international de LineBet et suit le code VISION221. Le bonus de 200 % a été annoncé dans les informations précédentes ; le plafond, le dépôt minimum, le wagering, les cotes et les délais doivent être confirmés pour le marché et le compte concernés. L’accès reste soumis aux règles locales.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
@@ -79,7 +79,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 130,000 in every country. This page targets African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days. Check local availability and code acceptance before depositing.',
+      intro: 'BTTSPredict is an international LineBet partner and tracks code VISION221. A 200% bonus appeared in earlier information; the cap, minimum deposit, wagering, odds and deadlines must be confirmed for the relevant market and account. Access remains subject to local rules.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
@@ -89,7 +89,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك LINEBET',
       title: promoSeoH1('linebet', 'ar'),
-      intro: 'باستخدام الرمز VISION221 تعلن BTTSPredict عن مكافأة LineBet بنسبة 200% وبحد أقصى 130,000 XOF في جميع البلدان. تستهدف هذه الصفحة الأسواق الأفريقية. الحد الأدنى للإيداع 1 يورو؛ متطلبات الرهان x5؛ رهان تجميعي من 3 اختيارات على الأقل بمعامل 1.40 لكل منها؛ المدة 30 يوماً. تحقق من التوفر المحلي وقبول الرمز قبل الإيداع.',
+      intro: 'BTTSPredict شريك دولي لـ LineBet ويتابع الرمز VISION221. وردت مكافأة 200% في المعلومات السابقة؛ ويجب تأكيد السقف والحد الأدنى للإيداع ومتطلبات الرهان والمعاملات والمهل للسوق والحساب المعني. ويظل الوصول خاضعاً للقواعد المحلية.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
@@ -101,7 +101,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE MELBET',
       title: promoSeoH1('melbet', 'fr'),
-      intro: 'BTTSPredict présente Bttswin comme code partenaire MelBet. Les conditions de l’offre publique observée au Sénégal sont détaillées plus bas ; leur attribution au code doit être confirmée par MelBet.',
+      intro: 'BTTSPredict est partenaire international de MelBet et suit le code Bttswin. Les conditions d’une offre affichée sur un site national ne sont pas automatiquement celles du partenariat international. Le bonus et ses modalités propres au code restent à confirmer par MelBet.',
       steps: [
         { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Si MelBet propose un champ de code, saisissez Bttswin avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
@@ -111,7 +111,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'MELBET PARTNER CODE',
       title: promoSeoH1('melbet', 'en'),
-      intro: 'BTTSPredict displays Bttswin as a MelBet partner code. The public offer terms observed in Senegal are detailed below; MelBet must confirm whether they apply to this code.',
+      intro: 'BTTSPredict is an international MelBet partner and tracks code Bttswin. Terms shown on a national website are not automatically the terms of the international partnership. The bonus and code-specific conditions remain to be confirmed by MelBet.',
       steps: [
         { n: '01', title: 'Copy Bttswin', desc: 'The first character is a capital B; do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'If MelBet provides a code field, enter Bttswin before submitting; otherwise ask support where partner codes are accepted.' },
@@ -121,7 +121,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك MELBET',
       title: promoSeoH1('melbet', 'ar'),
-      intro: 'تعرض BTTSPredict الرمز Bttswin كشيفرة شريك لـ MelBet. تُعرض أدناه شروط العرض العام الذي ظهر في السنغال، ويجب على MelBet تأكيد ارتباطه بهذا الرمز.',
+      intro: 'BTTSPredict شريك دولي لـ MelBet ويتابع الرمز Bttswin. ولا تُعد الشروط المعروضة على موقع وطني شروطاً تلقائية للشراكة الدولية. ولا تزال المكافأة والشروط الخاصة بالرمز بانتظار تأكيد MelBet.',
       steps: [
         { n: '01', title: 'انسخ Bttswin', desc: 'الحرف الأول B كبير؛ لا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'إذا وفرت MelBet خانة للرمز، فأدخل Bttswin قبل التأكيد؛ وإلا فاسأل الدعم أين تُقبل رموز الشركاء.' },
