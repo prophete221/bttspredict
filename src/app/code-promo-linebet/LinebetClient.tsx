@@ -21,11 +21,11 @@ export default function LinebetClient() {
         lang="fr"
         title={promoSeoH1('linebet', 'fr')}
         badge="CODE PARTENAIRE LINEBET"
-        intro="Avec VISION221, BTTSPredict annonce un bonus LineBet de 200 % plafonné à 130 000 XOF dans tous les pays. Cette page cible les marchés africains. Dépôt minimum de 1 €, wagering x5, combiné de 3 sélections minimum à 1,40 chacune et délai de 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant tout dépôt."
+        intro="BTTSPredict est partenaire international de LineBet et suit le code VISION221. Le bonus de 200 % a été annoncé dans les informations précédentes ; le plafond, le dépôt minimum, le wagering, les cotes et les délais doivent être confirmés pour le marché et le compte concernés. L’accès reste soumis aux règles locales."
         steps={[
           { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
           { n: '02', title: 'Saisir le code', desc: 'Si LineBet propose un champ de code, saisissez VISION221 avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
-          { n: '03', title: 'Activer l’offre', desc: 'Confirmez le bonus de 200 % plafonné à 130 000 XOF, le dépôt de 1 €, le wagering x5, les 3 sélections à 1,40 minimum et les 30 jours dans votre compte.' },
+          { n: '03', title: 'Activer l’offre', desc: 'Vérifiez l’offre VISION221 réellement affichée dans votre compte, notamment le plafond, le dépôt, les exigences de mise et la date limite.' },
         ]}
         faq={getPromoFaq('linebet', 'fr')}
       />
