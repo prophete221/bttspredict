@@ -79,20 +79,20 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   '888starz': {
     fr: [
       { q: 'Quel est le code partenaire 888Starz ?', a: 'BTTSPredict affiche btts221, entièrement en minuscules. Son acceptation n’a pas été testée dans un compte.' },
-      { q: 'Quel bonus btts221 donne-t-il au Sénégal ?', a: 'Les pages officielles consultées ne confirment pas de bonus spécifique au Sénégal associé à btts221. Vérifiez l’offre dans votre compte.' },
+      { q: 'Quel bonus btts221 donne-t-il au Sénégal ?', a: 'Les pages officielles consultées ne confirment pas de bonus spécifique au Sénégal associé au code btts221 (en minuscules). Vérifiez l’offre dans votre compte.' },
       { q: 'Quel est le dépôt minimum et le wagering ?', a: 'Aucun minimum ni multiplicateur propre à btts221 n’a été confirmé. Le règlement de l’offre réellement proposée doit faire foi.' },
       { q: 'Le code peut-il être ajouté après inscription ?', a: 'Cela dépend du processus 888Starz. Demandez au support avant de créer un autre compte ou de déposer.' },
     ],
     en: [
       { q: 'What is the 888Starz partner code?', a: 'BTTSPredict displays btts221, all lowercase. Its acceptance has not been tested inside an account.' },
-      { q: 'What bonus does btts221 provide in Senegal?', a: 'The official pages reviewed do not confirm a Senegal-specific bonus linked to btts221. Check the offer in your account.' },
+      { q: 'What bonus does btts221 provide in Senegal?', a: 'The official pages reviewed do not confirm a Senegal-specific bonus linked to the code btts221 (lowercase). Check the offer in your account.' },
       { q: 'What are the minimum deposit and wagering?', a: 'No minimum or wagering multiplier specific to btts221 has been confirmed. The terms of the actual offer shown to you take priority.' },
       { q: 'Can the code be added after registration?', a: 'That depends on the 888Starz process. Ask support before creating another account or depositing.' },
     ],
     ar: [
       { q: 'ما رمز شريك 888Starz؟', a: 'تعرض BTTSPredict الرمز btts221 وجميع أحرفه صغيرة. ولم يتم اختبار قبوله داخل حساب.' },
-      { q: 'ما المكافأة التي يمنحها btts221 في السنغال؟', a: 'لا تؤكد الصفحات الرسمية التي تمت مراجعتها وجود مكافأة خاصة بالسنغال مرتبطة بالرمز btts221. تحقق من العرض داخل حسابك.' },
-      { q: 'ما الحد الأدنى للإيداع ومتطلبات الرهان؟', a: 'لم يتم تأكيد حد أدنى أو مضاعف رهان خاص بالرمز btts221. شروط العرض الفعلي الظاهر لك هي المرجع.' },
+      { q: 'ما المكافأة التي يمنحها btts221 في السنغال؟', a: 'لا تؤكد الصفحات الرسمية التي تمت مراجعتها وجود مكافأة خاصة بالسنغال مرتبطة بالرمز btts221 (بالأحرف الصغيرة). تحقق من العرض داخل حسابك.' },
+      { q: 'ما الحد الأدنى للإيداع ومتطلبات الرهان؟', a: 'لم يتم تأكيد حد أدنى أو مضاعف رهان خاص بالرمز btts221 (بالأحرف الصغيرة). شروط العرض الفعلي الظاهر لك هي المرجع.' },
       { q: 'هل يمكن إضافة الرمز بعد التسجيل؟', a: 'يعتمد ذلك على إجراءات 888Starz. اسأل الدعم قبل إنشاء حساب آخر أو الإيداع.' },
     ],
   },
