@@ -8,7 +8,6 @@ import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
 import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
-const SLUG = 'code-promo-linebet-senegal'
 const PAGE_URL = `${SITE_URL}/code-promo-linebet`
 const TITLE = promoSeoTitle('linebet', 'fr')
 const DESCRIPTION = promoSeoDescription('linebet', 'fr')
