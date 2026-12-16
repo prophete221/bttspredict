@@ -558,3 +558,13 @@ Aucune étape ne peut être déclarée terminée sans preuve. En cas d'incertitu
 - Les anomalies de copie AR et de métadonnées Twitter EN sur des pages protégées restent intactes faute de données GSC fraîches/autorisation éditoriale.
 - PR #224 ouverte, aucun merge ni déploiement. CI en cours ; une première tentative a révélé un test de contrat Concept C qui attendait encore l'ancienne horloge `useState(0)`. Assertion mise à jour pour vérifier l'horloge issue de la graine SSR ; nouvelle CI lancée.
 - Le workflow planifié de `main` est encore en transfert FTP. Aucun nouveau déploiement ne doit commencer avant sa fin.
+
+
+## 16 DÉCEMBRE 2026 — NOUVEAUX GARDE-FOUS DE REFONTE PROMOTIONNELLE
+- La refonte éditoriale et visuelle est autorisée pour les seules pages promotionnelles explicitement inscrites dans la liste blanche de la tâche/PR. Les interdictions globales de modifier tout texte ou tout SEO ne s'appliquent plus à ces pages autorisées.
+- Référence normative : `docs/PROMOTIONAL_REDESIGN_GUARDRAILS_2026-12-16.md`.
+- Les cinq pages SEO protégées, l'accueil, les pronostics, VIP, paiements, données, moteur, URLs et liens affiliés restent protégés hors autorisation distincte.
+- Les textes et métadonnées promotionnels peuvent être améliorés avec baseline GSC et comparaison avant/après. Les conditions commerciales doivent être prouvées par source opérateur/manager datée ; aucune extrapolation de disponibilité mondiale.
+- L'audit visuel doit se limiter aux URL explicitement listées, vérifier le nombre exact attendu, supprimer les anciens artefacts et ne pas téléverser de captures si le run courant échoue.
+- CI corrigée : assertion de test alignée sur le périmètre explicite, garde-fou du nombre exact de routes, nettoyage des artefacts obsolètes et uploads conditionnés à la réussite.
+- Commit de travail après ces changements : `f4919c4ef820f49b2eadc72a81cb6bebbb3870b3` (la CI doit encore valider le HEAD final).
