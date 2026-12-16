@@ -29,7 +29,7 @@ describe('contenu éditorial promo par marque et langue', () => {
     expect(xbet).toContain('Montant et plafond non confirmés')
     expect(xbet).toContain('Dépend de l’offre affichée dans le compte')
     expect(star).toContain('btts221')
-    expect(star).toContain('Montant et plafond non confirmés')
+    expect(star).toContain('up to USD/EUR 400, 200% on the first 4 deposits')
     expect(star).toContain('Non confirmé pour ce code')
   })
 
