@@ -100,7 +100,7 @@ export default function MelbetPartnerConditions({ lang }: { lang: Lang }) {
               </thead>
               <tbody>
                 {countries.map((row, index) => (
-                  <tr key={row.currency} className={index % 2 ? 'bg-[var(--at-surface-1)]' : 'bg-[var(--at-surface-2)]'}>
+                  <tr key={row.fr} className={index % 2 ? 'bg-[var(--at-surface-1)]' : 'bg-[var(--at-surface-2)]'}>
                     <th scope="row" className="max-w-[220px] px-3 py-3 text-start font-semibold text-[var(--at-text-1)]">{row[lang]}</th>
                     <td className="whitespace-nowrap px-3 py-3 text-[var(--at-text-2)]">{row.deposit}</td>
                     <td className="whitespace-nowrap px-3 py-3 text-[var(--at-text-2)]">{row.standard}</td>
