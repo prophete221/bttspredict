@@ -115,9 +115,8 @@ export function promoSeoTitle(
 }
 
 /**
- * Meta description qui vend le clic : code exact, avantages confirmés,
- * portée mondiale, 18+. Les mots de la requête (« code promo », « برومو كود »)
- * apparaissent en gras dans la SERP quand ils matchent la recherche.
+ * Meta descriptions : code exact, portée internationale du partenariat,
+ * conditions soumises au marché et 18+. Ne jamais suggérer une disponibilité mondiale garantie.
  */
 export function promoSeoDescription(
   bookmaker: PromoSeoBookmaker,
