@@ -139,9 +139,9 @@ export default function CodesPromoHubPage() {
             <p className={styles.eyebrow}>Espace partenaires · codes et accès directs</p>
             <h1 className={styles.title}>Codes promo bookmakers 2026 : les codes partenaires BTTSPredict</h1>
             <p className={styles.intro}>
-              BTTSPredict est affilié à quatre bookmakers internationaux, dans le cadre de partenariats globaux et non de programmes régionaux : 1xBet Global, LineBet, MelBet et 888Starz. Les codes partenaires sont :
+              Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
-              <strong> btts221</strong> (888Starz). Ces partenariats ne sont pas limités au Sénégal ni à un marché régional. La disponibilité d’un site, d’un moyen de paiement ou d’une promotion peut toutefois varier selon le pays du compte. Les conditions commerciales doivent être vérifiées séparément pour chaque opérateur et chaque offre. 18+.
+              <strong> btts221</strong> (888Starz). La disponibilité des services, les moyens de paiement et les promotions varient selon le pays. Consultez les conditions affichées par chaque opérateur avant de vous inscrire ou de déposer. 18+.
             </p>
           </div>
           <div className={styles.heroAside} aria-label="Résumé des partenaires">
@@ -201,8 +201,8 @@ export default function CodesPromoHubPage() {
               <p className={styles.faqAnswer}>Le code partenaire 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.</p>
             </div>
             <div className={styles.faqItem}>
-              <h3 className={styles.faqQuestion}>Quel est le périmètre du partenariat LineBet ?</h3>
-              <p className={styles.faqAnswer}>Le code partenaire LineBet est <strong>VISION221</strong> (respectez les majuscules). Le partenariat LineBet de BTTSPredict est international et n’est pas limité au Sénégal. L’accès à LineBet et l’éligibilité à une offre restent soumis aux règles applicables dans le pays du compte.</p>
+              <h3 className={styles.faqQuestion}>Les offres LineBet ont-elles les mêmes conditions dans tous les pays ?</h3>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> est le code partenaire LineBet. Non, les conditions et les promotions disponibles peuvent varier selon le pays. Consultez les informations affichées dans votre compte avant de déposer.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
