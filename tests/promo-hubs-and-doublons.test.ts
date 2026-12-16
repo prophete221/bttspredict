@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
 import { ARABIC_PROMO_PATHS } from '@/lib/arabic-promo-routes'
 import { buildPromoRelatedLinks } from '@/components/bttsbet/PromoRelatedLinks'
+import { getPromoFaq } from '@/lib/promo-faq'
 
 const HUB_FR = 'https://bttspredict.com/codes-promo'
 const HUB_EN = 'https://bttspredict.com/en/promo-codes'
@@ -72,6 +73,21 @@ describe('hubs promotionnels FR/EN', () => {
   it('expose les deux pages hub comme routes Next existantes', () => {
     expect(readFileSync('src/app/codes-promo/page.tsx', 'utf8')).toContain('export default function')
     expect(readFileSync('src/app/en/promo-codes/page.tsx', 'utf8')).toContain('export default function')
+  })
+})
+
+
+describe('conditions LineBet par pays', () => {
+  it('n’affirme pas que le plafond de 130 000 XOF est identique dans tous les pays', () => {
+    const frHub = readFileSync('src/app/codes-promo/page.tsx', 'utf8')
+    const enHub = readFileSync('src/app/en/promo-codes/page.tsx', 'utf8')
+    expect(frHub).not.toMatch(/130 000 XOF[^.]{0,100}identique dans tous les pays/i)
+    expect(enHub).not.toMatch(/XOF 130,000[^.]{0,100}same in every country/i)
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      const answers = getPromoFaq('linebet', lang).map((item) => item.a).join(' ')
+      expect(answers).not.toMatch(/identique dans tous les pays|same in every country|موحد في جميع البلدان/i)
+      expect(answers).toMatch(/pays du compte|account country|بلد الحساب/i)
+    }
   })
 })
 
