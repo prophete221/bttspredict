@@ -11,6 +11,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Quelles sont les conditions de mise ?', a: 'Les règles consultées indiquent 5 fois le bonus, des combinés d’au moins trois événements et une cote minimale indiquée de 1,40. Le dépôt minimum n’était pas lisible.' },
       { q: 'Quelle est la durée de l’offre ?', a: 'La durée affichée est de 30 jours. Vérifiez la date de départ et l’échéance exacte dans votre compte.' },
       { q: 'VISION221 fonctionne-t-il partout ?', a: 'La disponibilité mondiale du code n’est pas confirmée par les pages officielles consultées. Vérifiez l’éligibilité du Sénégal et l’acceptation du code avant de déposer.' },
+      { q: 'Faut-il activer le bonus avant le dépôt ?', a: 'Oui. Les règles consultées indiquent un opt-in via les paramètres du compte ou la page de dépôt avant le premier dépôt. L’offre ne se cumule pas avec une autre promotion.' },
     ],
     en: [
       { q: 'What is the LineBet partner code?', a: 'BTTSPredict displays VISION221 in capital letters. The public form inspected contains a promo field, but code acceptance was not tested inside an account.' },
@@ -18,6 +19,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'What are the wagering conditions?', a: 'The rules inspected state 5 times the bonus, accumulators with at least three events and a stated minimum odds threshold of 1.40. The minimum deposit was not readable.' },
       { q: 'How long does the offer last?', a: 'The displayed period is 30 days. Check the exact start and expiry dates in your account.' },
       { q: 'Does VISION221 work worldwide?', a: 'Worldwide availability is not confirmed by the official pages reviewed. Check Senegal eligibility and code acceptance before depositing.' },
+      { q: 'Must I opt in before depositing?', a: 'Yes. The inspected rules require opting in through Account Settings or the Deposit page before the first deposit. The offer cannot be combined with another promotion.' },
     ],
     ar: [
       { q: 'ما رمز شريك LineBet؟', a: 'تعرض BTTSPredict الرمز VISION221 بأحرف كبيرة. يحتوي النموذج العام الذي تمت معاينته على خانة ترويجية، لكن لم يتم اختبار قبول الرمز داخل حساب.' },
@@ -25,6 +27,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'ما شروط الرهان؟', a: 'تشير القواعد التي تمت معاينتها إلى خمسة أضعاف المكافأة ورهانات تجميعية من ثلاثة أحداث على الأقل وعتبة معامل أدنى معلنة 1.40. لم يكن الحد الأدنى للإيداع مقروءاً.' },
       { q: 'ما مدة العرض؟', a: 'المدة المعروضة 30 يوماً. تحقق من تاريخ البداية والانتهاء الدقيق في حسابك.' },
       { q: 'هل يعمل VISION221 في جميع الدول؟', a: 'لم تؤكد الصفحات الرسمية التي تمت مراجعتها التوفر العالمي. تحقق من أهلية السنغال وقبول الرمز قبل الإيداع.' },
+      { q: 'هل يجب تفعيل المكافأة قبل الإيداع؟', a: 'نعم. تشترط القواعد التي تمت معاينتها تفعيل الاشتراك عبر إعدادات الحساب أو صفحة الإيداع قبل أول إيداع. ولا يمكن جمع العرض مع عرض آخر.' },
     ],
   },
   '1xbet': {
@@ -54,6 +57,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Quel est le wagering ?', a: 'Les règles publiques consultées indiquent 8 fois le bonus et des combinés d’au moins trois événements avec le seuil de cote indiqué à 2,10.' },
       { q: 'Quelle est la durée de l’offre ?', a: 'La durée affichée est de 30 jours. Vérifiez la date de départ et l’échéance exacte dans votre compte.' },
       { q: 'Bttswin donne-t-il 300 % ?', a: 'Les pages officielles consultées ne confirment pas que Bttswin déclenche 300 %. Fiez-vous uniquement à l’offre affichée dans votre compte ou confirmée par écrit par MelBet.' },
+      { q: 'Quand puis-je retirer les fonds ?', a: 'Les retraits sont généralement bloqués avant la fin des conditions. MelBet prévoit des exceptions précises selon le solde restant et les paris non réglés ; consultez le règlement complet avant d’accepter.' },
     ],
     en: [
       { q: 'What is the MelBet partner code?', a: 'BTTSPredict displays Bttswin, with an initial capital B. MelBet has not confirmed that it is linked to the public offer inspected.' },
@@ -61,6 +65,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'What is the wagering requirement?', a: 'The public rules inspected state 8 times the bonus and accumulators with at least three events meeting the stated 2.10 odds threshold.' },
       { q: 'How long does the offer last?', a: 'The displayed period is 30 days. Check the exact start and expiry dates in your account.' },
       { q: 'Does Bttswin grant 300%?', a: 'The official pages reviewed do not confirm that Bttswin triggers 300%. Rely only on the offer shown in your account or confirmed in writing by MelBet.' },
+      { q: 'When can I withdraw funds?', a: 'Withdrawals are generally blocked until the offer conditions are met. MelBet lists specific exceptions based on the remaining balance and unsettled bets; read the full rules before accepting.' },
     ],
     ar: [
       { q: 'ما رمز شريك MelBet؟', a: 'تعرض BTTSPredict الرمز Bttswin بحرف B كبير في البداية. ولم تؤكد MelBet ارتباطه بالعرض العام الذي تمت معاينته.' },
@@ -68,6 +73,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'ما متطلبات الرهان؟', a: 'تشير القواعد العامة التي تمت معاينتها إلى ثمانية أضعاف المكافأة ورهانات تجميعية من ثلاثة أحداث على الأقل تحقق عتبة معامل 2.10.' },
       { q: 'ما مدة العرض؟', a: 'المدة المعروضة 30 يوماً. تحقق من تاريخ البداية والانتهاء الدقيق في حسابك.' },
       { q: 'هل يمنح Bttswin مكافأة 300%؟', a: 'لا تؤكد الصفحات الرسمية التي تمت مراجعتها أن Bttswin يفعّل 300%. اعتمد فقط على العرض الظاهر في حسابك أو المؤكد كتابةً من MelBet.' },
+      { q: 'متى يمكنني سحب الأموال؟', a: 'تُقيّد عمليات السحب عادةً حتى استيفاء شروط العرض. وتذكر MelBet استثناءات محددة حسب الرصيد المتبقي والرهانات غير المسوّاة؛ اقرأ القواعد الكاملة قبل القبول.' },
     ],
   },
   '888starz': {
