@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
     languages: {
       fr: PAGE_URL,
-      en: `${SITE_URL}/en/${SLUG}`,
+      en: `${SITE_URL}/en/code-promo-linebet`,
       // NB : pas d'alternate ar — l'arabe n'est publié que sur les cinq routes
       // promo autorisées et /ar/code-promo-linebet-senegal n'existe pas.
       'x-default': PAGE_URL,
