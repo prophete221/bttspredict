@@ -29,7 +29,7 @@ export type PromoSeoBookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 
 const BRAND: Record<PromoSeoBookmaker, string> = {
   linebet: 'Linebet',
-  '1xbet': '1xBet',
+  '1xbet': '1xBet Global',
   melbet: 'Melbet',
   '888starz': '888Starz',
 }
@@ -91,7 +91,7 @@ export function promoSeoTitle(
   lang: PromoSeoLang,
   variant: 'main' | 'senegal' | 'tutorial' = 'main',
 ): string {
-  const brand = bookmaker === '1xbet' ? '1xBet Global' : BRAND[bookmaker]
+  const brand = BRAND[bookmaker]
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (variant === 'tutorial') {
@@ -99,19 +99,19 @@ export function promoSeoTitle(
     if (lang === 'en') return `888Starz code tutorial ${year}: how to enter btts221`
     return `برومو كود 888Starz ${year}: شرح إدخال btts221 خطوة بخطوة`
   }
-  if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet ${year} : VISION221 — bonus 200 %`
-    if (lang === 'en') return `Linebet Promo Code ${year}: VISION221 — 200% Bonus`
-    return `برومو كود Linebet ${year}: VISION221 — بونص 200%`
+  if (lang === 'fr') {
+    if (bookmaker === '1xbet') return `Code promo ${brand} ${year} : ${code} — bonus 300 %`
+    if (bookmaker === 'linebet') return `Code promo ${brand} ${year} : ${code} — bonus 200 %`
+    return `Code promo ${brand} ${year} : ${code} — partenariat international`
   }
-  if (variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 — bonus 200 %`
-    if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221 — 200% Bonus`
-    return `برومو كود Linebet السنغال ${year}: VISION221 — بونص 200%`
+  if (lang === 'en') {
+    if (bookmaker === '1xbet') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
+    if (bookmaker === 'linebet') return `${brand} Promo Code ${year}: ${code} — 200% Bonus`
+    return `${brand} Promo Code ${year}: ${code} — International Partner`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
-  if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
-  return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
+  if (bookmaker === '1xbet') return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
+  if (bookmaker === 'linebet') return `برومو كود ${brand} ${year}: ${code} — بونص 200%`
+  return `برومو كود ${brand} ${year}: ${code} — شراكة دولية`
 }
 
 /**
