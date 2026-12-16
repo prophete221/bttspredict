@@ -49,6 +49,7 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
       expect(html).toContain('https://melbetpartners.com/ru/terms/')
     }
   })
+
   it('uses MelBet-specific metadata aligned with Arabic Search Console intent', () => {
     const title = promoSeoTitle('melbet', 'ar')
     const description = promoSeoDescription('melbet', 'ar')
@@ -63,5 +64,4 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
     expect(promoSeoTitle('melbet', 'fr')).not.toContain('300 %')
     expect(promoSeoDescription('melbet', 'en')).not.toContain('every country')
   })
-
 })
