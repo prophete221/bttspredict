@@ -3071,3 +3071,33 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - **Revue du diff :** 28 fichiers modifiés, limités aux pages/hubs promotionnels, composants de contenu promotionnel partagés, FAQ/SEO promotionnels, tests associés, workflow de capture et ce journal. Aucun fichier des pages SEO protégées, pronostics, flux sportifs, historique VIP, paiements ou API n'apparaît dans la liste des fichiers modifiés. Dans `PromoCodeSection.tsx`, composant partagé, le seul changement est le retrait de la promesse 888Starz « 300 %, cashback et free spins » au profit d'un renvoi vers les offres et conditions locales. Les codes partenaires sont couverts par les tests ; aucune modification de destination affiliée n'apparaît dans le diff.
 - **Limite d'exécution :** aucun test local n'a été lancé dans cette session ; les contrôles ci-dessus proviennent des workflows GitHub sur le HEAD indiqué. Les captures ne valident pas le rendu en production.
 - **Décision :** les contrôles techniques et visuels du HEAD indiqué sont verts. Garder la PR #240 en brouillon/non fusionnée jusqu'à la revue finale et à l'autorisation explicite. Aucun déploiement, rafraîchissement de données ou changement de production.
+
+
+## Décision du propriétaire — autorisation de fusion et publication (16 décembre 2026)
+
+Le propriétaire a explicitement demandé de mettre à jour le suivi/la feuille de route, puis de fusionner et déployer la PR #240, avant de fournir un relevé des textes avant/après.
+
+### Pré-conditions constatées avant fusion
+- Dépôt : `prophete221/bttspredict`.
+- `main` observé : `20dac5ad3648d9ff7ca92150c863e2f87dd68429`.
+- Branche PR : `fix/promo-public-copy-credibility-2026-12-16`.
+- HEAD de branche après la dernière mise à jour documentaire : `ca406c463b67273855ea2b6712ca7ca9de8122c2`.
+- PR #240 ouverte en brouillon, cible `main`, branche sans retard, mergeable selon l'API GitHub.
+- Le HEAD de code testé est le parent `7c7b00dbb355e1340298dc9aefe9ca867434bf17`. CI PR #3023 et audit visuel #643 sont verts sur ce code. Le commit `ca406c4` ne contient que cette feuille de route ; aucun workflow n'était associé à ce commit documentaire lors du dernier contrôle.
+- Les captures statiques de la branche couvrent 21 routes × 6 viewports ; les résultats et limites sont consignés ci-dessus.
+- La liste noire a été relue intégralement depuis les documents de référence et depuis le début de ce fichier. La branche PR #240 n'est pas inscrite sur cette liste.
+
+### Stratégie de publication impérative
+Le workflow `.github/workflows/deploy.yml` est déclenché sur les pushes de `main`. Un push ordinaire lance le mode complet et peut actualiser les pronostics/données sportives. Pour respecter le périmètre promotionnel et ne pas toucher aux données sportives, la fusion doit utiliser un titre de commit contenant exactement le marqueur `[code-only]`. Le workflow interprète ce marqueur pour construire et publier le code sans rafraîchissement des pronostics/Gemini. Vérifier le run GitHub déclenché par le merge ; ne pas lancer le mode `full`, le mode VIP, ni une génération de données.
+
+### Autorisation
+Le propriétaire autorise explicitement la mise à jour documentaire, la mise en état « prête à être examinée », la fusion de la PR #240 et le déploiement code-only correspondant. Cette autorisation ne couvre aucun changement supplémentaire de code, de données, de conditions commerciales ou de pages SEO protégées.
+
+### Résultats post-fusion / post-déploiement
+À compléter uniquement après vérification réelle :
+- État PR et SHA de merge :
+- Workflow déclenché, ID, conclusion et jobs :
+- Confirmation mode code-only / absence de refresh sportif :
+- Vérification HTTP et rendu public FR/EN/AR :
+- Textes avant/après documentés :
+- Risques ou blocages :
