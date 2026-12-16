@@ -7,7 +7,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   linebet: {
     fr: [
       { q: 'Quel est le code promo LineBet BTTSPredict ?', a: 'Le code partenaire est VISION221 : saisissez-le dans le champ prévu pendant l’inscription et vérifiez qu’il est accepté avant le premier dépôt.' },
-      { q: 'Quel bonus LineBet est annoncé avec VISION221 ?', a: 'BTTSPredict annonce un bonus de 200 %, plafonné à 78 000 XOF au Sénégal et à 130 € de référence dans les autres marchés. Les conditions de référence communes comprennent un dépôt minimum de 1 €, un wagering x5, un combiné d’au moins 3 sélections à 1,40 minimum et un délai de 30 jours après activation. Vérifiez l’éligibilité locale dans votre compte.' },
+      { q: 'Quel bonus LineBet est annoncé avec VISION221 ?', a: 'BTTSPredict annonce un bonus LineBet de 200 %, plafonné à 130 000 XOF dans tous les pays. Le dépôt minimum annoncé est de 1 €, le wagering x5, le combiné doit compter au moins 3 sélections à 1,40 minimum chacune, et le délai annoncé est de 30 jours. Vérifiez l’acceptation du code et l’échéance exacte dans votre compte.' },
       { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum annoncé pour cette offre est de 1 € ou son équivalent dans la devise locale, selon les moyens de paiement proposés.' },
       { q: 'Comment fonctionne le wagering x5 ?', a: 'Le volume de mises admissibles doit atteindre cinq fois le bonus crédité. Par exemple, un bonus de 10 000 XOF implique 50 000 XOF de mises admissibles.' },
       { q: 'Quels paris sont admissibles ?', a: 'Un combiné d’au moins trois sélections est requis. Chaque sélection doit atteindre une cote minimale de 1,40.' },
@@ -16,7 +16,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ],
     en: [
       { q: 'What is BTTSPredict’s LineBet promo code?', a: 'The partner code is VISION221, then enter it in the designated field during registration and make sure it is accepted before your first deposit.' },
-      { q: 'What LineBet bonus is advertised with VISION221?', a: 'BTTSPredict advertises a 200% bonus capped at XOF 78,000 in Senegal, with a €130 reference cap in other markets. Shared reference terms include a €1 minimum deposit, x5 wagering, an accumulator with at least 3 selections at minimum odds of 1.40, and 30 days after activation. Check local eligibility in your account.' },
+      { q: 'What LineBet bonus is advertised with VISION221?', a: 'BTTSPredict advertises a 200% LineBet bonus capped at XOF 130,000 in every country. The stated minimum deposit is €1, wagering is x5, the accumulator must contain at least 3 selections at minimum odds of 1.40 each, and the stated period is 30 days. Check code acceptance and the exact expiry in your account.' },
       { q: 'What is the minimum deposit?', a: 'The advertised minimum deposit is €1 or its local-currency equivalent, subject to the payment methods offered.' },
       { q: 'How does x5 wagering work?', a: 'Qualifying turnover must reach five times the credited bonus. For example, a XOF 10,000 bonus requires XOF 50,000 in qualifying stakes.' },
       { q: 'Which bets qualify?', a: 'An accumulator with at least three selections is required. Each selection must have minimum odds of 1.40.' },
@@ -25,7 +25,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ],
     ar: [
       { q: 'ما رمز LineBet الترويجي لدى BTTSPredict؟', a: 'رمز الشريك هو VISION221 ثم أدخله في الخانة المخصصة أثناء التسجيل وتأكد من قبوله قبل أول إيداع.' },
-      { q: 'ما مكافأة LineBet المعلنة مع VISION221؟', a: 'تعلن BTTSPredict عن مكافأة بنسبة 200% بحد أقصى 78,000 XOF في السنغال وسقف مرجعي 130 يورو في الأسواق الأخرى. وتشمل الشروط المرجعية المشتركة إيداعاً أدنى قدره 1 يورو، ومتطلبات رهان x5، ورهاناً تجميعياً من 3 اختيارات على الأقل بمعامل 1.40 كحد أدنى، ومدة 30 يوماً بعد التفعيل. تحقق من الأهلية المحلية في حسابك.' },
+      { q: 'ما مكافأة LineBet المعلنة مع VISION221؟', a: 'تعلن BTTSPredict عن مكافأة LineBet بنسبة 200% بحد أقصى 130,000 XOF في جميع البلدان. الحد الأدنى المعلن للإيداع هو 1 يورو، ومتطلبات الرهان x5، ويجب أن يضم الرهان التجميعي 3 اختيارات على الأقل بمعامل 1.40 كحد أدنى لكل اختيار، والمدة المعلنة 30 يوماً. تحقق من قبول الرمز وتاريخ الانتهاء الدقيق في حسابك.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'الحد الأدنى المعلن للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية، وفق وسائل الدفع المتاحة.' },
       { q: 'كيف تعمل متطلبات الرهان x5؟', a: 'يجب أن يبلغ حجم الرهانات المؤهلة خمسة أضعاف المكافأة المضافة. فمثلاً، مكافأة 10,000 XOF تتطلب رهانات مؤهلة بقيمة 50,000 XOF.' },
       { q: 'ما الرهانات المؤهلة؟', a: 'يلزم رهان تجميعي يضم ثلاثة اختيارات على الأقل، ويجب أن يبلغ معامل كل اختيار 1.40 كحد أدنى.' },
@@ -103,7 +103,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   '888starz': {
     fr: [
       { q: 'Quel est le code promo 888Starz ?', a: 'Le code partenaire BTTSPredict est btts221, entièrement en minuscules.' },
-      { q: 'Quel bonus donne le code btts221 ?', a: 'Le code btts221 donne accès à un bonus sportif de 300 %, plafonné à 78 000 XOF au Sénégal. Le plafond de référence dans les autres marchés est de 130 €.' },
+      { q: 'Quel bonus donne le code btts221 ?', a: 'BTTSPredict affiche btts221 comme code partenaire 888Starz. Les sources publiques consultées ne confirment pas l’offre précise associée à ce code ; vérifiez le bonus, le plafond et l’éligibilité dans votre compte avant tout dépôt.' },
       { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum est de 1 € ou son équivalent dans la devise locale.' },
       { q: 'Comment fonctionne le wagering ?', a: 'Le volume de mises admissibles doit atteindre cinq fois le bonus crédité.' },
       { q: 'Quels paris sont admissibles ?', a: 'Un combiné d’au moins trois sélections est requis. Chaque sélection doit atteindre une cote minimale de 1,40.' },
@@ -112,7 +112,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The BTTSPredict partner code is btts221, all lowercase.' },
-      { q: 'What bonus does btts221 provide?', a: 'btts221 provides a 300% sports bonus, capped at XOF 78,000 in Senegal. The reference cap in other markets is €130.' },
+      { q: 'What bonus does btts221 provide?', a: 'BTTSPredict lists btts221 as its 888Starz partner code. The public sources reviewed do not confirm the specific offer linked to this code; check the bonus, cap and eligibility in your account before depositing.' },
       { q: 'What is the minimum deposit?', a: 'The minimum deposit is €1 or its local-currency equivalent.' },
       { q: 'How does wagering work?', a: 'Qualifying turnover must reach five times the credited bonus.' },
       { q: 'Which bets qualify?', a: 'An accumulator with at least three selections is required. Each selection must have minimum odds of 1.40.' },
@@ -121,7 +121,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ],
     ar: [
       { q: 'ما رمز 888Starz الترويجي؟', a: 'رمز الشريك لدى BTTSPredict هو btts221 وجميع أحرفه صغيرة.' },
-      { q: 'ما المكافأة التي يمنحها btts221؟', a: 'يتيح btts221 مكافأة رياضية بنسبة 300%، بحد أقصى 78,000 XOF في السنغال. والسقف المرجعي في الأسواق الأخرى هو 130 يورو.' },
+      { q: 'ما المكافأة التي يمنحها btts221؟', a: 'تعرض BTTSPredict الرمز btts221 بوصفه رمز شريك 888Starz. لم تؤكد المصادر العامة التي تمت مراجعتها العرض المحدد المرتبط بهذا الرمز؛ تحقق من المكافأة والسقف والأهلية في حسابك قبل الإيداع.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية.' },
       { q: 'كيف تعمل متطلبات الرهان؟', a: 'يجب أن يبلغ حجم الرهانات المؤهلة خمسة أضعاف المكافأة المضافة.' },
       { q: 'ما الرهانات المؤهلة؟', a: 'يلزم رهان تجميعي يضم ثلاثة اختيارات على الأقل، ويجب أن يبلغ معامل كل اختيار 1.40 كحد أدنى.' },
