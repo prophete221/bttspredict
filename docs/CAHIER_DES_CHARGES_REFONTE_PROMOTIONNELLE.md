@@ -64,7 +64,21 @@ Périmètre prioritaire : français (FR), anglais (EN) et arabe (AR).
 
 Chaque version doit être une véritable localisation, pas une traduction automatique laissée sans contrôle. L'arabe doit être correctement écrit de droite à gauche, avec une interface RTL cohérente.
 
-Les versions espagnole, portugaise ou d'autres langues ne pourront être ajoutées qu'après étude de la demande de recherche, de la concurrence, des règles locales, de la disponibilité réelle des offres et de la capacité à produire un contenu de qualité. Aucune création massive de pages pays quasi identiques.
+#### Extension linguistique issue des recommandations Perplexity
+
+Les langues supplémentaires sont intégrées au cahier des charges comme pistes d'expansion, et non comme autorisation de publication immédiate :
+
+| Langue | Décision | Conditions préalables |
+|---|---|---|
+| Espagnol (ES) | À étudier pour un déploiement progressif | Volumes et intentions de recherche vérifiés, concurrence, marchés légalement accessibles, offres réellement disponibles et capacité de localisation/révision. |
+| Portugais (PT) | À étudier pour un déploiement progressif | Même validation, avec analyse distincte des marchés lusophones concernés ; ne pas traiter tous les pays comme un marché unique. |
+| Allemand (DE) | Non prioritaire ; aucun lancement à ce stade | Étude réglementaire, restrictions d'affiliation et de publicité, disponibilité des partenaires et potentiel commercial avant toute décision. |
+
+Pour ES et PT, commencer par une étude de faisabilité documentée, puis un pilote limité aux pages et marchés qui démontrent une demande réelle. Chaque page doit être rédigée et relue par une personne compétente dans la langue, adaptée au marché ciblé et fondée sur des conditions d'offre vérifiées. Ne pas publier de traduction automatique brute ni créer en masse des pages pays quasi identiques.
+
+Pour DE, ne créer ni route, ni contenu, ni hreflang tant que l'étude réglementaire et commerciale n'a pas reçu une validation explicite.
+
+Toute nouvelle langue devra disposer d'un inventaire de routes, d'une recherche de mots-clés et d'intentions par marché, d'une analyse de concurrence, d'une validation juridique/réglementaire des offres, d'une preuve de capacité éditoriale et d'un plan de suivi Search Console avant sa mise en production. Les hreflang ne doivent référencer que des variantes réellement publiées et accessibles.
 
 ### 2.4 Inventaire préalable obligatoire
 
