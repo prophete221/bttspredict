@@ -114,12 +114,12 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Is the Melbet Bttswin promo code still active?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (capital B) is the Melbet code currently tracked by BTTSPredict. It remains usable in every country worldwide with the confirmed benefits: 300% bonus, cashback, weekly bonuses and free spins every week.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Bttswin (capital B) is the MelBet partner code tracked by BTTSPredict. The advertised bonus is 200%. Check whether the code is accepted and which terms apply in your account.' },
       },
       {
         '@type': 'Question',
         name: 'Where do I enter the 888Starz btts221 code?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Copy btts221 and enter it in the promo-code field provided by 888Starz during sign-up or deposit. The dedicated tutorial walks through each screen of the flow.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Copy btts221 and check where 888Starz accepts partner codes. BTTSPredict advertises a 300% bonus; check the account summary for the applicable cap and terms.' },
       },
     ],
   }
