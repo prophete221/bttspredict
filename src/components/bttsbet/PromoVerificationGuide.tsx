@@ -7,8 +7,8 @@ const CODES: Record<PromoBookmakerId, string> = {
   '888starz': 'btts221',
 }
 const COPY = {
-  fr: { title: 'Avantages du code partenaire', body: 'BTTSPredict présente ce code partenaire avec les avantages confirmés pour tous ses partenaires bookmakers : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine. Le code est utilisable dans tous les pays du monde.' },
-  en: { title: 'Partner code benefits', body: 'BTTSPredict works with bookmakers through international, not regional-only, partnerships. Each offer's availability and terms depend on the account country and the operator's rules.' },
+  fr: { title: 'Avantages du code partenaire', body: 'BTTSPredict travaille avec 1xBet Global, LineBet, MelBet et 888Starz dans le cadre de partenariats internationaux, et non régionaux. La disponibilité du service, l’éligibilité au code et les conditions de chaque promotion dépendent du pays du compte et des règles de l’opérateur.' },
+  en: { title: 'Partner code benefits', body: 'BTTSPredict works with bookmakers through international, not regional-only, partnerships. Each offer\'s availability and terms depend on the account country and the operator\'s rules.' },
   ar: { title: 'مزايا رمز الشريك', body: 'تعمل BTTSPredict مع شركات مراهنات ضمن شراكات دولية وليست إقليمية فقط. ويعتمد توفر كل عرض وشروطه على بلد الحساب وقواعد المشغّل.' },
 } as const
 
