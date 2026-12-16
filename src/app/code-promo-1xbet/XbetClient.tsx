@@ -23,7 +23,7 @@ export default function XbetClient() {
         lang="fr"
         title={promoSeoH1('1xbet', 'fr')}
         badge="CODE PARTENAIRE 1XBET"
-        intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Les avantages partenaires confirmés s’appliquent : bonus de 300 %, cashback, bonus hebdomadaires et free spins gratuits chaque semaine, avec un code utilisable dans tous les pays du monde."
+        intro="BTTSPredict présente vipbtts comme code partenaire 1xBet. Son acceptation et toute promotion associée doivent être confirmées dans le compte 1xBet avant un dépôt."
         offerHeadline="Avantages partenaires confirmés"
         offerSub="Bonus de 300 %, cashback, bonus hebdomadaires, free spins gratuits chaque semaine. Code utilisable dans tous les pays du monde."
         benefits={['Bonus de 300 %', 'Cashback', 'Bonus hebdomadaires', 'Free spins gratuits chaque semaine']}
