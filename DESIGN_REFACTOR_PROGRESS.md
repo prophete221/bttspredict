@@ -1,3 +1,232 @@
+# NOUVELLE ORIENTATION — 16 DÉCEMBRE 2026 — VRAIE REFONTE PROMOTIONNELLE PILOTÉE PAR LES PREUVES
+
+> **Cette entrée remplace l'ordre de priorité des anciennes phases promotionnelles.** Les anciennes propositions, maquettes, PR et décisions de l'assistant ne constituent pas une autorité à reconduire automatiquement. Les travaux déjà réalisés restent dans l'historique et peuvent être réutilisés uniquement après vérification de leur utilité, de leur exactitude et de leurs résultats.
+
+## 1. Décision du propriétaire et changement de méthode
+
+Le propriétaire demande une véritable refonte des pages promotionnelles BTTSPredict, car les interventions précédentes n'ont pas produit le changement attendu. La mission ne consiste plus à enchaîner des retouches de titles, de meta descriptions, de CSS ou à valider mécaniquement les anciennes PR.
+
+La refonte doit repenser **l'expérience complète** : intention de recherche, pertinence de l'offre, architecture de la page, hiérarchie visuelle, compréhension immédiate, confiance, parcours d'activation, maillage interne et mesure des clics/conversions.
+
+Règles de décision obligatoires :
+- Les intérêts de BTTSPredict et les preuves priment sur les anciennes décisions de l'assistant.
+- L'assistant n'est pas l'unique arbitre : confronter les hypothèses aux sources officielles, aux SERP réels, aux concurrents, à une contre-expertise SEO/affiliation indépendante et à une seconde analyse IA.
+- Ni accepter aveuglément ni rejeter les recommandations externes : consigner chaque recommandation, sa source, les preuves pour/contre et la décision motivée.
+- Séparer systématiquement faits mesurés, déclarations des partenaires, hypothèses et propositions.
+- Aucune statistique, condition d'offre, disponibilité géographique, preuve sociale, identité d'expert, avis ou conversion inventée.
+- Ne pas multiplier les langues ou pages pays maintenant. FR/EN/AR restent le périmètre de travail ; ES/PT/DE et autres langues seront réévaluées plus tard à partir des données.
+- Aucune modification des cinq pages SEO protégées, de leurs textes/titres/meta/canonicals/signaux, ni des liens affiliés/codes/conditions validés sans autorisation explicite.
+- Aucune fusion dans `main`, aucun déploiement et aucune opération de données sans contrôles verts et autorisation correspondante.
+
+## 2. Baseline Search Console — fichier fourni le 16/12/2026
+
+Source primaire : `bttspredict.com-Performance-on-Search-2026-12-16.xlsx`, export Search Console, recherche Web, fenêtre des 28 derniers jours, série quotidienne du **17/11/2026 au 14/12/2026**.
+
+| Indicateur | Valeur |
+|---|---:|
+| Clics | 3 304 |
+| Impressions | 27 082 |
+| CTR global calculé sur la série quotidienne | 12,20 % |
+| Position moyenne pondérée par les impressions | 13,04 |
+| Lignes exportées | 564 requêtes, 307 URL, 172 pays |
+| Clics mobile | 2 999 (90,8 % des clics) |
+| Impressions mobile | 21 455 |
+
+Pages principales dans cet export :
+- `/en/btts-and-over-2-5-predictions-today` : 1 344 clics / 5 437 impressions / CTR 24,72 % / position 4,79.
+- `/en` : 1 028 / 10 084 / 10,19 % / position 12,46.
+- `/en/over-2-5/predictions/today` : 506 / 4 053 / 12,48 % / position 8,64.
+- `/` : 195 / 1 375 / 14,18 % / position 4,90.
+
+Pages promotionnelles présentes dans l'onglet Pages :
+| URL exportée | Clics | Impressions | CTR | Position moyenne |
+|---|---:|---:|---:|---:|
+| `/ar/code-promo-melbet` | 4 | 3 181 | 0,13 % | 25,48 |
+| `/code-promo-linebet-senegal` | 1 | 428 | 0,23 % | 25,46 |
+| `/bonus-888starz` | 0 | 316 | 0 % | 21,78 |
+| `/en/code-promo-1xbet` | 0 | 183 | 0 % | 26,29 |
+| `/en/code-promo-linebet` | 0 | 5 | 0 % | 27,20 |
+| `/ar/code-promo-linebet` | 0 | 3 | 0 % | 37,00 |
+| `/en/code-promo-melbet` | 0 | 2 | 0 % | 6,00 |
+| `/en/bonus-888starz` | 0 | 1 | 0 % | 8,00 |
+
+**Lecture correcte :** MelBet arabe a le volume d'impressions promotionnelles le plus important dans cet export, mais sa position moyenne est autour de 25. Il serait erroné d'attribuer tout son problème au seul snippet ou au seul design. LineBet FR est également autour de la position 25 ; 888Starz FR est autour de la position 22 ; 1xBet EN autour de la position 26. Il faut croiser chaque URL avec ses requêtes, pays, appareils et SERP avant de choisir le premier pilote.
+
+Le fait que 90,8 % des clics soient mobiles justifie une conception mobile-first, sans supprimer les contrôles desktop/tablette. Les données Search Console ne mesurent ni les clics sortants affiliés ni les dépôts/commissions : ces conversions nécessitent Analytics, événements correctement instrumentés et/ou données des partenaires.
+
+**Limites de cet export :** les onglets Requêtes et Pages sont des tableaux séparés ; ils ne donnent pas à eux seuls une matrice complète requête × URL × pays × appareil. Les requêtes anonymisées et les limites d'export peuvent créer des écarts. Ne pas additionner les lignes des tableaux pour reconstruire les totaux du site. La position moyenne est une moyenne agrégée, pas une position fixe garantie pour chaque recherche.
+
+## 3. Ce qui change par rapport à l'ancienne feuille de route
+
+Les étapes antérieures « valider d'abord PR #231 », « auditer ensuite LineBet/1xBet », puis « corriger les métadonnées » ne sont plus l'ordre directeur de la mission.
+
+- PR #231 n'est pas considérée comme la refonte globale ni comme une validation visuelle acquise. Son dernier état rapporté dans l'historique de travail était une PR ouverte avec un contrôle de capture visuelle en échec sur un périmètre de routes trop large ; les six captures promo annoncées n'ont pas encore fait l'objet d'une inspection visuelle indépendante confirmée. Recontrôler son état GitHub et ses artefacts avant toute reprise. Ne pas fusionner par inertie.
+- PR #229 / migration LineBet est un chantier distinct de migration/SEO. Elle ne prouve pas que l'expérience promotionnelle est refondue. Vérifier son état réel avant de la reprendre.
+- Les maquettes et composants déjà créés ne seront pas imposés comme direction finale. Ils seront évalués à l'aune des résultats de la recherche concurrentielle et des tests utilisateurs/visuels.
+- La refonte ne sera pas déclarée terminée parce que le build est vert, qu'une capture existe ou que les pages ont un nouveau style. Le HTML de production, l'expérience et les résultats mesurables devront être vérifiés.
+
+## 4. Références externes à confronter — pas à copier
+
+Les sources suivantes sont des références de méthode, pas des garanties de résultat pour BTTSPredict :
+
+1. **Google Search Central — contenu utile et fiable :** privilégier une information originale, utile, vérifiable, avec une vraie valeur ajoutée par rapport aux résultats concurrents ; demander aussi un regard honnête à des personnes indépendantes. Éviter la production de pages principalement conçues pour manipuler le classement.  
+   https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+2. **Google Search Console — analyse des performances :** filtrer une requête puis examiner les pages affichées ; comparer les périodes ; interpréter ensemble clics, impressions, CTR, pays et appareils ; Google recommande d'observer les tendances plutôt que de s'appuyer uniquement sur la position moyenne.  
+   https://support.google.com/webmasters/answer/17010961  
+   https://support.google.com/webmasters/answer/10268906
+3. **Omnia Agency — étude de cas d'un nouvel affilié sportif :** l'agence rapporte +236 % de clics et +262 % d'impressions en quatre mois, avec contenu optimisé, relations presse numériques et liens ciblés. Résultats déclarés par l'agence, non vérifiés indépendamment.  
+   https://www.vendry.io/case-study/clicks-up-236-since-launch-for-a-new-sports-betting-affiliate
+4. **MeUp — étude de cas betting tips :** l'agence rapporte +84 % de trafic organique au pic et une croissance ×11 de la section betting tips après 49 publications externes sur sept mois ; les pages de marchés ont reçu des liens ciblés. Le cas concerne un site déjà établi et ne permet pas d'isoler causalement l'effet des liens.  
+   https://meup.com/sports-betting-link-building-case-study/
+5. **Toucan / Pickswise — Digital PR dans l'affiliation sportive :** étude décrivant des campagnes éditoriales récurrentes et des liens vers des pages commerciales profondes. Les chiffres sont ceux de l'agence et doivent être contrôlés avant d'en tirer un budget ou une prévision.  
+   https://toucan.international/case-study-category/seo/
+
+Avant le choix final de la stratégie, obtenir une contre-expertise humaine indépendante spécialisée SEO/affiliation et une analyse distincte par une autre IA. Leurs conclusions devront être comparées aux données BTTSPredict, aux pages concurrentes réellement visibles et aux sources primaires. Si aucune contre-expertise n'a été obtenue, l'indiquer comme non réalisée, jamais comme accomplie.
+
+## 5. Nouvelle feuille de route — ordre obligatoire
+
+### Étape A — Reconstitution de la réalité actuelle (aucune modification de code)
+1. Confirmer les routes promo réellement publiées, les redirections, canonicals, hreflang, sitemap, titres, metas, contenus et liens affiliés.
+2. Comparer le HTML initial, le DOM rendu et les réponses navigateur/Googlebot sur chaque route.
+3. Vérifier les pages réellement servies en production, pas seulement les fichiers de branche ou une ancienne capture.
+4. Récupérer et analyser l'intégralité des données GSC disponibles : 28 jours, 3 mois et si possible 6 mois ; pages, requêtes, pays, appareils et filtres par URL. Construire une matrice URL × requête × pays × appareil lorsque les exports permettent ce croisement.
+5. Vérifier Analytics et les événements disponibles : sessions d'atterrissage, engagement, copie du code, clic affilié sortant, clic CTA et conversion partenaire si les postbacks/rapports existent.
+6. Établir une baseline datée et archiver les captures réelles mobile/tablette/desktop FR/EN/AR.
+
+**Livrable A :** inventaire vérifié des routes et des offres, matrice GSC, parcours de conversion, état production et liste de problèmes prouvés. Aucune correction spéculative.
+
+### Étape B — Recherche SERP et benchmark concurrentiel par intention
+1. Pour chaque requête commerciale importante, capturer Google réellement localisé par pays et appareil, avec date/heure, requête exacte, résultats et position observée.
+2. Identifier les concurrents réellement présents pour chaque page et marché ; distinguer bookmaker officiel, comparateur, affilié éditorial et forum.
+3. Examiner les pages concurrentes complètes : premier écran, présentation du code, conditions, preuve/source officielle, étapes d'activation, limites pays, FAQ, liens, expérience mobile, vitesse et signaux de confiance.
+4. Comparer BTTSPredict à ces pages et noter les éléments où le site est objectivement moins utile, moins clair ou moins crédible.
+5. Étudier les liens entrants et l'autorité des pages concurrentes ; ne pas acheter ni créer de liens avant d'avoir évalué pertinence, qualité, risque et coût.
+6. Documenter les recommandations des spécialistes et autres IA, puis les confronter aux faits.
+
+**Livrable B :** benchmark par requête et pays, captures examinées, matrice des avantages/faiblesses, contre-expertise et recommandations classées par preuve/impact/effort/risque.
+
+### Étape C — Concevoir la nouvelle expérience promotionnelle
+Concevoir un système de pages et un parcours cohérents, mais pas des copies identiques traduites mécaniquement.
+
+Chaque page doit répondre rapidement aux questions réelles du visiteur :
+- De quel bookmaker et de quelle offre s'agit-il ?
+- Quel code exact utiliser et comment le copier ?
+- Qui est éligible, dans quel pays et sous quelles conditions ?
+- Quelles étapes concrètes suivre pour activer l'offre ?
+- Quelles limites, exigences de mise, échéances et exclusions faut-il comprendre avant de s'inscrire ?
+- Quelle est la source de chaque condition et à quelle date a-t-elle été vérifiée ?
+- Pourquoi faire confiance à l'explication de BTTSPredict et où trouver une alternative pertinente ?
+
+La conception doit traiter :
+- premier écran réellement transactionnel et informatif, sans long préambule éditorial ;
+- code et offre mis en évidence, mais sans fausse urgence ni promesse ;
+- conditions essentielles visibles avant le clic affilié ;
+- étapes d'activation illustrées seulement si elles sont exactes et vérifiées ;
+- preuves, sources officielles, date de vérification et divulgation d'affiliation ;
+- comparaison/alternatives uniquement si elles aident vraiment et si les données sont vérifiées ;
+- FAQ issue des questions réelles observées ;
+- CTA clairs et mesurables, liens affiliés corrects et parcours de retour ;
+- contenu original et utile, non réécriture superficielle des concurrents ;
+- mobile-first, desktop/tablette, accessibilité et RTL arabe complets ;
+- cohérence visuelle de marque BTTSPredict, sans apparence de blog ni de bookmaker trompeur.
+
+**Livrable C :** wireframes et contenu cible FR/EN/AR, règles de composants, parcours de conversion et critères de validation. Faire examiner cette proposition par la contre-expertise avant le développement.
+
+### Étape D — Choisir un pilote par potentiel démontré
+Ne pas choisir le pilote selon la préférence de l'assistant. Classer les pages en fonction de :
+- demande réelle (impressions et requêtes pertinentes) ;
+- écart entre position et potentiel de clic ;
+- adéquation du pays/langue avec l'offre ;
+- faiblesse démontrée de la page par rapport à la SERP ;
+- faisabilité et risque SEO/URL ;
+- possibilité de mesurer les clics et conversions.
+
+Le volume d'impressions de MelBet AR (3 181) en fait un candidat à examiner en premier, pas un choix automatique : vérifier d'abord les requêtes et pays associés. LineBet FR, 888Starz FR et 1xBet EN doivent être évaluées avec la même méthode.
+
+**Livrable D :** scorecard sourcée et sélection justifiée d'un seul pilote initial.
+
+### Étape E — Implémentation sur branche dédiée
+1. Créer une branche exclusivement dédiée à la refonte promotionnelle.
+2. Modifier uniquement le périmètre autorisé ; conserver les URL utiles et leur historique.
+3. Préserver strictement les cinq pages SEO protégées, le moteur de pronostics, VIP, paiements, historiques et autres fonctions hors scope.
+4. Préserver les codes et URLs affiliées exacts ; vérifier toute condition d'offre contre la source officielle et les confirmations du propriétaire.
+5. Construire et tester les composants réutilisables sans imposer un modèle unique si les intentions ou les offres diffèrent.
+6. Tester le contenu exact dans les trois langues et le RTL ; aucune traduction automatique brute publiée sans relecture.
+7. Instrumenter les événements uniquement si le système de mesure réel le permet et sans envoyer de données personnelles inutiles.
+
+### Étape F — Contrôle indépendant, visuel et technique
+- Relecture du contenu par une personne indépendante.
+- Vérification des offres, codes, liens, claims et sources.
+- Tests unitaires/intégration, lint, TypeScript, build et garde-fous SEO.
+- Playwright sur toutes les routes modifiées, pas sur des routes hors périmètre ; corriger le périmètre du workflow si nécessaire.
+- Captures avant/après réellement récupérées et ouvertes, sur 360×800, 390×844, 768×1024 et 1440×900 ; FR, EN, AR/RTL.
+- Vérifier débordements, chevauchements, contenu masqué, lisibilité, CTA, copie du code, navigation, liens et erreurs console/réseau.
+- Comparer le HTML exporté au HTML servi en staging ou production selon l'étape.
+- Rejouer les contrôles de non-régression sur les pages SEO protégées.
+
+Aucun rapport visuel ne peut être déclaré terminé si les captures n'ont pas été effectivement examinées.
+
+### Étape G — Livraison et validation de production
+Avant toute fusion, fournir le résumé exhaustif des modifications, fichiers, routes, risques et résultats. Vérifier tous les contrôles verts. La fusion et le déploiement restent des étapes distinctes, conformément aux autorisations du propriétaire.
+
+Après publication :
+- vérifier HTTP, redirections, HTML initial, title, meta, H1, canonical, hreflang, robots, sitemap et liens affiliés ;
+- comparer le contenu visiteur et Googlebot ;
+- confirmer que le serveur sert bien le nouveau HTML et non une ancienne réponse de cache ;
+- tester l'inspection en direct Search Console pour chaque URL modifiée ;
+- conserver les preuves et le SHA exact déployé.
+
+La page n'est pas « terminée » simplement parce que le build est vert ou le déploiement réussi.
+
+### Étape H — Expérience mesurée et décision de croissance
+- Comparer les 28 jours suivant l'indexation avec une période de référence comparable, en tenant compte de la saisonnalité et du délai de recrawl.
+- Suivre séparément impressions, clics, CTR, requêtes, pays, appareils, clics sortants et conversions réellement attribuables.
+- Examiner les effets secondaires sur les autres pages et requêtes.
+- Continuer uniquement si des signaux mesurables progressent ; corriger ou arrêter les hypothèses qui échouent.
+- Ne pas attribuer une progression à la refonte si d'autres facteurs (saison, liens, évolution de l'offre, algorithme) peuvent l'expliquer.
+
+**Objectif :** augmenter les clics qualifiés et les conversions réelles, sans promettre de classement ni de revenu.
+
+## 6. Règles de protection commerciale et SEO
+
+- Codes confirmés : 1xBet `vipbtts`, LineBet `VISION221`, MelBet `Bttswin`, 888Starz `btts221`.
+- Ne pas harmoniser artificiellement les bonus/plafonds : chaque offre garde ses propres conditions confirmées et vérifiées.
+- Pour LineBet, la dernière confirmation propriétaire consignée dans le journal indique 200 % et plafond 130 000 XOF dans tous les pays, dépôt minimum 1 €, wagering x5, combiné de 3 sélections minimum avec cote de chaque sélection ≥ 1,40 et délai de 30 jours. Vérifier la source officielle et la version publiée avant affichage.
+- Pour MelBet, 888Starz et 1xBet, conserver les conditions propres à chaque offre selon les confirmations et preuves disponibles ; ne pas extrapoler une condition d'un bookmaker à un autre.
+- Ne pas réécrire les cinq pages SEO protégées ni modifier leurs signaux de classement.
+- Ne pas créer de nouvelles langues, pages pays, redirections, canonicals ou suppressions sans analyse et décision justifiée.
+- Conserver les URLs affiliées et paramètres ; tester destination finale et attributs `rel`.
+- Aucun avis, témoignage, note, nombre d'utilisateurs, taux de réussite ou garantie non prouvé.
+
+## 7. Critères de réussite de la refonte
+
+La refonte promotionnelle n'est acceptée que si les preuves montrent :
+1. Une expérience réellement différente et plus claire que l'ancienne page, et non un simple changement de couleurs.
+2. Une réponse immédiate à l'intention de recherche et aux questions du visiteur.
+3. Des offres et conditions exactes, sourcées et compréhensibles.
+4. Une comparaison concurrentielle et une contre-expertise documentées.
+5. Une expérience mobile/desktop/RTL examinée sur captures réelles.
+6. Des URL, métadonnées, canonicals, hreflang, indexabilité et liens affiliés conformes.
+7. Les tests techniques et les garde-fous SEO verts sans toucher aux pages protégées.
+8. Le HTML réellement servi en production conforme au commit.
+9. Des mesures de clics qualifiés et de conversion disponibles, ou une limite de mesure explicitement documentée.
+10. Un bilan post-publication fondé sur les données, sans attribuer abusivement les variations à la refonte.
+
+## 8. État de reprise
+
+- **Mission active :** redéfinition stratégique et refonte réelle des pages promotionnelles.
+- **Branche documentaire créée :** `seo/promo-refactor-roadmap-pivot-2026-12-16`.
+- **Fichier de référence :** `DESIGN_REFACTOR_PROGRESS.md` — cette entrée fait foi pour l'ordre de priorité promotionnel à partir du 16/12/2026.
+- **Code applicatif modifié dans cette mise à jour :** aucun.
+- **Tests applicatifs/CI exécutés dans cette mise à jour :** aucun ; il s'agit d'une mise à jour documentaire uniquement.
+- **Données primaires intégrées :** export Search Console fourni le 16/12/2026, onglets Graphique, Pages, Requêtes, Pays et Appareils.
+- **Recherche externe consultée :** documentation Google Search Central/Search Console et études de cas Omnia, MeUp et Toucan ; les chiffres des agences sont identifiés comme déclaratifs.
+- **Contre-expertise humaine indépendante et seconde IA :** à obtenir, non réalisées à la date de cette entrée.
+- **Prochaine action :** reconstituer l'état réel de toutes les pages promotionnelles et produire la matrice URL × requête × pays × appareil, puis lancer le benchmark SERP et la contre-expertise avant de figer les maquettes.
+- **Fusion dans main / déploiement :** non effectués et non autorisés par cette mise à jour documentaire.
+
+---
+
 # MISE À JOUR — 16 DÉCEMBRE 2026 — MIGRATION SEO LINEBET PANAFRICAINE (PR #229, VALIDATION EN COURS)
 
 ## Demande et conditions confirmées
