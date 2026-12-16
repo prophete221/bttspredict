@@ -65,7 +65,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Are the terms identical in every country?', a: 'No. Currency, minimum deposit, caps, wagering, odds, eligible bets, validity, payments and withdrawals may vary by country.' },
     ],
     ar: [
-      { q: 'هل رمز الشريك Bttswin نشط؟', a: 'نعم. يعمل Bttswin في البلدان التي تتوفر فيها MelBet، وفق توفر الخدمة محلياً.' },
+      { q: 'هل رمز Bttswin نشط؟', a: 'نعم. يعمل Bttswin في البلدان التي تتوفر فيها MelBet، وفق توفر الخدمة محلياً.' },
       { q: 'ما نسبة المكافأة؟', a: 'تبلغ مكافأة الترحيب 200% في البلدان الاثني عشر المدرجة في الجدول. ويختلف الحد الأدنى للإيداع وسقف المكافأة حسب البلد.' },
       { q: 'ما الشروط في السنغال؟', a: 'يعمل Bttswin في السنغال. راجع العرض الظاهر في حسابك لدى MelBet لمعرفة الحد الأدنى للإيداع وسقوف المكافأة المطبقة.' },
       { q: 'أين لا تتوفر الخدمة؟', a: 'لا تقبل MelBet حالياً الزيارات القادمة من ساحل العاج ولا تعمل في المملكة المتحدة.' },
