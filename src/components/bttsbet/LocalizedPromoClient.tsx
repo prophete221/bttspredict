@@ -51,7 +51,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copy vipbtts', desc: 'Copy the code in lowercase, with no added spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter vipbtts in the partner or promotion field shown during registration, before submitting the form.' },
-        { n: '03', title: 'Check the bonus', desc: 'Before betting, confirm the 300% rate, your country cap, qualifying deposit, x5 wagering and 30-day period in your account.' },
+        { n: '03', title: 'Check the bonus', desc: 'Before betting, confirm the 300% rate, your country cap, qualifying deposit, x5 wagering and 30-day period after bonus activation in your account.' },
       ],
     },
     ar: {
@@ -73,7 +73,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
-        { n: '03', title: 'Contrôler l’offre', desc: 'Vérifiez le bonus de 200 % (plafond Sénégal 78 000 XOF ; référence 130 € ailleurs), le dépôt minimum de 1 €, le wagering x5, les 3 sélections à 1,40 minimum et le délai de 30 jours dans votre compte.' },
+        { n: '03', title: 'Contrôler l’offre', desc: 'Vérifiez le bonus de 200 % (plafond Sénégal 78 000 XOF ; référence 130 € ailleurs), le dépôt minimum de 1 €, le wagering x5, les 3 sélections à 1,40 minimum et le délai de 30 jours après activation du bonus dans votre compte.' },
       ],
     },
     en: {
@@ -83,7 +83,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
-        { n: '03', title: 'Check the offer', desc: 'Confirm the 200% bonus (XOF 78,000 Senegal cap; €130 reference elsewhere), €1 minimum deposit, x5 wagering, 3 selections at minimum 1.40 odds and 30-day period in your account.' },
+        { n: '03', title: 'Check the offer', desc: 'Confirm the 200% bonus (XOF 78,000 Senegal cap; €130 reference elsewhere), €1 minimum deposit, x5 wagering, 3 selections at minimum 1.40 odds and 30-day period after bonus activation in your account.' },
       ],
     },
     ar: {
