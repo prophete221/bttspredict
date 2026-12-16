@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-16T05:34:01.262Z",
+  "generatedAt": "2026-12-16T18:52:17.258Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,17 +15,17 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1111,
-    "won": 809,
-    "lost": 302,
-    "pending": 96,
+    "total": 1115,
+    "won": 812,
+    "lost": 303,
+    "pending": 99,
     "unverifiable": 455,
-    "archivedTotal": 1662,
+    "archivedTotal": 1669,
     "rate": 72.8,
     "gold": {
-      "total": 906,
-      "won": 662,
-      "lost": 244,
+      "total": 910,
+      "won": 665,
+      "lost": 245,
       "rate": 73.1
     },
     "standard": {
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 764,
-        "won": 568,
-        "lost": 196,
+        "total": 766,
+        "won": 569,
+        "lost": 197,
         "rate": 74.3
       },
       "over25": {
-        "total": 347,
-        "won": 241,
+        "total": 349,
+        "won": 243,
         "lost": 106,
-        "rate": 69.5
+        "rate": 69.6
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-01",
-        "total": 2,
-        "won": 0,
-        "lost": 2,
-        "rate": 0
-      },
       {
         "date": "2026-12-02",
         "total": 21,
@@ -146,6 +139,13 @@
         "won": 8,
         "lost": 5,
         "rate": 61.5
+      },
+      {
+        "date": "2026-12-16",
+        "total": 4,
+        "won": 3,
+        "lost": 1,
+        "rate": 75
       }
     ],
     "period": {
@@ -155,6 +155,58 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-16",
+      "match": "Gamba Osaka vs Kashiwa Reysol",
+      "league": "Japanese J.League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-16",
+      "match": "Gamba Osaka vs Kashiwa Reysol",
+      "league": "Japanese J.League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.52,
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-16",
+      "match": "Kashima Antlers vs Machida Zelvia",
+      "league": "Japanese J.League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-16",
+      "match": "Kashima Antlers vs Machida Zelvia",
+      "league": "Japanese J.League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.55,
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
     {
       "date": "2026-12-14",
       "match": "Hull City vs Tottenham Hotspur",

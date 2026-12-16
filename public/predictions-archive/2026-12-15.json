@@ -38532,7 +38532,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z"
     },
     {
       "id": "gambaosa-vs-kashiwar-2026-12-16",
@@ -38843,7 +38845,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z"
     },
     {
       "id": "kashimaa-vs-machidaz-2026-12-16",
@@ -39183,7 +39187,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z"
     },
     {
       "id": "kashimaa-vs-machidaz-2026-12-16",
@@ -39522,7 +39528,9 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-16T18:49:17.239Z"
     },
     {
       "id": "bayernmu-vs-barcelon-2026-12-16",
