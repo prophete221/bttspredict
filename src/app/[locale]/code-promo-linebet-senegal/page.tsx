@@ -10,12 +10,9 @@ import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
 import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const SITE_URL = 'https://bttspredict.com'
-const SLUG = 'code-promo-linebet-senegal'
-const FR_URL = `${SITE_URL}/${SLUG}`
-const EN_URL = `${SITE_URL}/en/${SLUG}`
-const AR_URL = `${SITE_URL}/ar/${SLUG}`
-const TITLE_EN = promoSeoTitle('linebet', 'en', 'senegal')
-const TITLE_AR = promoSeoTitle('linebet', 'ar', 'senegal')
+const FR_URL = `${SITE_URL}/code-promo-linebet`
+const EN_URL = `${SITE_URL}/en/code-promo-linebet`
+const TITLE_EN = promoSeoTitle('linebet', 'en')
 
 export const dynamicParams = false
 
@@ -28,30 +25,28 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const isEnglish = locale === 'en'
   if (!isEnglish && locale !== 'ar') return {}
   const title = isEnglish ? TITLE_EN : TITLE_AR
-  const description = isEnglish ? promoSeoDescription('linebet', 'en', 'senegal') : promoSeoDescription('linebet', 'ar', 'senegal')
+  const description = isEnglish ? promoSeoDescription('linebet', 'en') : promoSeoDescription('linebet', 'ar')
   return {
     title,
     description,
     alternates: {
-      canonical: isEnglish ? EN_URL : AR_URL,
+      canonical: isEnglish ? EN_URL : FR_URL,
       // NB : pas d'alternate ar — /ar/code-promo-linebet-senegal n'est pas
       // publié (politique AR : cinq routes promo). L'ar affiché ci-dessous
       // reste pour le canonical de la branche morte jamais générée.
-      languages: isEnglish
-        ? { fr: FR_URL, en: EN_URL, 'x-default': FR_URL }
-        : { ar: AR_URL, 'x-default': FR_URL },
+      languages: { fr: FR_URL, en: EN_URL, 'x-default': FR_URL },
     },
     openGraph: {
       title,
       description,
-      url: isEnglish ? EN_URL : AR_URL,
+      url: isEnglish ? EN_URL : FR_URL,
       siteName: 'BTTSPredict',
       type: 'article',
       locale: isEnglish ? 'en_US' : 'ar',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
     },
     twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
-    robots: { index: true, follow: true },
+    robots: { index: false, follow: true },
   }
 }
 
@@ -60,7 +55,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
   if (!SUPPORTED_LOCALES.includes(locale as Locale) || locale === 'fr') notFound()
   const lang = locale === 'ar' ? 'ar' : 'en'
   const faqLd = buildPromoFaqJsonLd('linebet', lang)
-  const articleUrl = locale === 'en' ? EN_URL : AR_URL
+  const articleUrl = EN_URL
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -86,7 +81,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocalizedPromoClient bookmaker="linebet" />
       <PromoValueContent bookmaker="linebet" lang={lang} />
-      <PromoRelatedLinks bookmaker="linebet-senegal" lang={lang} />
+      <PromoRelatedLinks bookmaker="linebet" lang={lang} />
     </>
   )
 }
