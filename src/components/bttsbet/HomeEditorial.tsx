@@ -177,7 +177,7 @@ export function PartnerCard({ initialLocale }: { initialLocale?: Locale } = {}) 
               <span className="hp-partner__brand" aria-hidden="true">1XBET</span>
               {showCodes && <code dir="ltr" style={{ textTransform: 'none' }}>{primaryCode}</code>}
             </p>
-            <p className="hp-partner__text">{showCodes ? withDiscreetCode(t.home2.ptText, primaryCode) : lang === 'ar' ? 'راجع دليل الشريك للاطلاع على المعلومات والشروط الحالية.' : lang === 'fr' ? 'Consultez le guide partenaire pour connaître les informations et conditions actuelles.' : 'See the partner guide for current information and terms.'}</p>
+            <p className="hp-partner__text">{showCodes ? withDiscreetCode(t.home2.ptText, primaryCode) : lang === 'ar' ? 'راجع دليل الرمز الترويجي للاطلاع على المعلومات والشروط الحالية.' : lang === 'fr' ? 'Consultez le guide du code promo pour connaître les informations et conditions actuelles.' : 'See the promo code guide for current information and terms.'}</p>
             <p className="hp-partner__free">{t.home2.ptFree}</p>
           </div>
           <div className="hp-partner__actions">
