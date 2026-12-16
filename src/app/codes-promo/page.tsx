@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'code partenaire VISION221 : bonus annoncé de 200 % plafonné à 130 000 XOF, dépôt minimum 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum et délai de 30 jours ; partenariat international ; disponibilité des services et promotions selon le pays',
+    offer: 'code partenaire VISION221 : bonus annoncé de 200 % ; dépôt minimum annoncé de 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum et délai annoncé de 30 jours ; le plafond et l’éligibilité sont à vérifier selon le pays et les conditions affichées par LineBet ; partenariat international ; disponibilité des services et promotions selon le pays',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -109,7 +109,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Quelles conditions s’appliquent au code Linebet VISION221 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict annonce un bonus de 200 % plafonné à 130 000 XOF, un dépôt minimum de 1 €, un wagering x5, un combiné de trois sélections minimum à 1,40 chacune et un délai de 30 jours. La disponibilité dépend du pays et de l’éligibilité du compte.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict présente une offre annoncée de 200 %, avec dépôt minimum annoncé de 1 €, wagering x5, combiné d’au moins trois sélections à 1,40 minimum et délai annoncé de 30 jours. Le plafond exact, la disponibilité et l’éligibilité doivent être vérifiés dans les conditions LineBet applicables au pays du compte.' },
       },
       {
         '@type': 'Question',
