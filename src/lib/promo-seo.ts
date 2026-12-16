@@ -139,8 +139,8 @@ export function promoSeoDescription(
   }
   if (bookmaker === 'melbet' && variant === 'main') {
     if (lang === 'fr') return `Code promo MelBet Bttswin ${year} : bonus sportif de 200 %, plafond de 78 000 XOF au Sénégal. Dépôt dès 1 €, wagering x5, combinés de 3 sélections à 1,40 minimum, 30 jours. 18+.`
-    if (lang === 'en') return `MelBet promo code Bttswin ${year}: 200% sports bonus, capped at XOF 78,000 in Senegal. €1 minimum deposit, x5 wagering, 3-selection accumulators at 1.40 minimum, 30 days. 18+.`
-    return `برومو كود MelBet Bttswin ${year}: مكافأة رياضية 200% بحد أقصى 78,000 XOF في السنغال. إيداع من 1 يورو، رهان x5، تجميعي من 3 اختيارات بمعامل 1.40، ومدة 30 يوماً. +18.`
+    if (lang === 'en') return `MelBet promo code Bttswin: 200% bonus, XOF 78,000 Senegal cap, €1 deposit, x5 wagering. 3-selection accumulator, 1.40 minimum odds. 18+.`
+    return `برومو كود MelBet Bttswin: بونص 200%، سقف السنغال 78,000 XOF، إيداع 1 يورو، رهان x5. تجميعي 3 اختيارات، معامل 1.40. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
     if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de 300 %, dépôt dès 1 €, wagering x5. Sénégal : plafond 78 000 XOF ; 130 € ailleurs selon le pays et l’éligibilité. 18+.`
@@ -148,9 +148,9 @@ export function promoSeoDescription(
     return `برومو كود 1xBet vipbtts ${year}: بونص 300%، إيداع من 1 يورو، رهان x5. سقف السنغال 78,000 XOF و130 يورو للبلدان الأخرى وفق الأهلية. +18.`
   }
   if (bookmaker === '888starz' && variant === 'main') {
-    if (lang === 'fr') return `Code promo 888Starz btts221 ${year} : bonus sportif de 300 %, plafond de 78 000 XOF au Sénégal. Dépôt dès 1 €, wagering x5, combinés de 3 sélections à 1,40 minimum, 30 jours. 18+.`
-    if (lang === 'en') return `888Starz promo code btts221 ${year}: 300% sports bonus, capped at XOF 78,000 in Senegal. €1 minimum deposit, x5 wagering, 3-selection accumulators at 1.40 minimum, 30 days. 18+.`
-    return `برومو كود 888Starz btts221 ${year}: مكافأة رياضية 300% بحد أقصى 78,000 XOF في السنغال. إيداع من 1 يورو، رهان x5، تجميعي من 3 اختيارات بمعامل 1.40، ومدة 30 يوماً. +18.`
+    if (lang === 'fr') return `Code promo 888Starz btts221 : bonus de 300 %, plafond Sénégal 78 000 XOF, dépôt 1 €, wagering x5. Combiné 3 sélections, cote 1,40 minimum. 18+.`
+    if (lang === 'en') return `888Starz promo code btts221: 300% bonus, XOF 78,000 Senegal cap, €1 deposit, x5 wagering. 3-selection accumulator, 1.40 minimum odds. 18+.`
+    return `برومو كود 888Starz btts221: بونص 300%، سقف السنغال 78,000 XOF، إيداع 1 يورو، رهان x5. تجميعي 3 اختيارات، معامل 1.40. +18.`
   }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
