@@ -89,7 +89,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description EN adaptée à l’offre connue', ({ key, brand }) => {
     const description = promoSeoDescription(key, 'en')
     expect(description).toContain(`${brand} promo code`)
-    expect(description).toContain(key === 'linebet' ? '200% bonus' : '300% bonus')
+    expect(description).toContain(key === 'linebet' || key === 'melbet' ? '200% bonus' : '300% bonus')
     expect(description).toContain('18+')
     if (key === '1xbet') {
       expect(description).toContain('XOF 78,000')
