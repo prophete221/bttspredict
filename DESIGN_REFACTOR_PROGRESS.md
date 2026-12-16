@@ -3115,3 +3115,17 @@ Le propriétaire autorise explicitement la mise à jour documentaire, la mise en
 - Changements éditoriaux commencés sur les composants de codes promo, FAQ FR/EN/AR, hubs promo, liens associés, bloc d'accueil, contenus publics AI/LLM et conditions MelBet.
 - Aucun changement volontaire des codes, URLs affiliées, destinations, règles de suivi, pages SEO protégées, pronostics, historiques, VIP, paiements ou API.
 - État : implémentation partielle ; contrôles, tests, inspection des diff et audit des textes restants à effectuer. Aucune fusion ni aucun déploiement.
+
+
+---
+
+# CONTRÔLE AVANT FUSION — PR #241 — 16 DÉCEMBRE 2026
+
+- Dépôt : `prophete221/bttspredict`. `main` vérifié au SHA `06d391e075760c029a72e9f00036a4332b5c591a`.
+- PR #241 : `refactor(promo): retirer les formulations de partenariat des pages publiques`, branche `fix/remove-public-partnership-copy-global-2026-12-16`, HEAD contrôlé `cc6b9952efcdb16c5cf78410015886359a6006eb`. Comparaison GitHub : 42 commits en avance, 0 en retard ; base/merge-base = SHA main ci-dessus. Branche non inscrite dans la liste noire.
+- Liste noire : bloc initial de ce fichier et document de continuité/liste noire du pack relus avant décision.
+- CI PR run `49918466152` sur ce HEAD : tests Vitest réussis, gardes éditoriales réussies, lint réussi, typecheck réussi, build statique réussi. Les étapes de rafraîchissement des candidats sportifs sont ignorées ; jobs de routage, déploiement et génération VIP ignorés. Cela ne constitue pas une publication.
+- Audit visuel run `49918466130` sur le même HEAD : encore en cours au moment de cette entrée ; aucune conclusion visuelle n'est déclarée.
+- Revue du diff : 23 fichiers promotionnels/documentaires/tests. Aucun fichier de page SEO protégée, pronostics, flux sportifs, historique VIP, paiement ou API n'apparaît dans la liste des fichiers modifiés. Les codes visibles conservés sont `vipbtts`, `VISION221`, `Bttswin` et `btts221`. Le périmètre de liens affiliés et de tracking doit encore être contrôlé précisément avant fusion ; ne pas conclure sur la seule description de PR.
+- Défauts rédactionnels relevés dans le diff à corriger avant fusion : deux occurrences anglaises « is The promo code for MelBet » ; dans `MelbetPartnerConditions.tsx`, deux liens identiques vers les règles du bonus sont rendus sous des libellés différents après retrait du lien du programme d'affiliation. Ne pas conserver de lien dupliqué ni réintroduire un lien de programme partenaire sur une page visiteur.
+- Aucun merge ni déploiement effectué. La demande du propriétaire du 16 décembre autorise la mise à jour de la feuille de route, puis la fusion et le déploiement de cette PR ; l'exécution reste conditionnée à la correction des défauts, à la CI verte du HEAD final, à la fin de l'audit visuel et à la vérification des destinations/attributs affiliés.
