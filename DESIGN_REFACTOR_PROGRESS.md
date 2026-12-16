@@ -1,3 +1,12 @@
+# MISE À JOUR — 16 DÉCEMBRE 2026 — CORRECTION DU PÉRIMÈTRE INTERNATIONAL DES PARTENARIATS PROMO
+
+- Règle permanente : les partenariats BTTSPredict avec 1xBet Global, LineBet, MelBet et 888Starz sont internationaux/globaux, jamais régionaux.
+- 1xBet doit être désigné 1xBet Global, pas 1xBet Sénégal. Les pages ne doivent pas présenter les affiliations comme limitées au Sénégal ou à l'Afrique.
+- Séparation obligatoire entre partenariat international, disponibilité de l'opérateur dans un pays et éligibilité/conditions d'une promotion dans ce pays.
+- Les conditions commerciales non confirmées ne sont pas affirmées. Aucune extrapolation « valable partout dans le monde » sans preuve propre au code.
+- Branche de correction : `fix/global-bookmaker-partnership-scope-2026-12-16`, créée depuis `main`.
+- Aucune fusion ni aucun déploiement avant tests verts et audit des pages promotionnelles FR/EN/AR.
+
 # MISE À JOUR — 16 DÉCEMBRE 2026 — MIGRATION SEO LINEBET PANAFRICAINE (PR #229, VALIDATION EN COURS)
 
 ## Demande et conditions confirmées
