@@ -70,6 +70,10 @@ const CODE_ONLY_DATA_FILES = new Set([
   'predictions-day-feed.json.br', 'predictions-day-feed.json.gz',
 ])
 const CODE_ONLY_DATA_DIRS = ['predictions-archive/']
+const CODE_ONLY_RENDERED_EXCLUSION_PATHS = new Set([
+  'ar/code-promo-melbet.html',
+  'ar/code-promo-melbet.txt',
+])
 const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'ai-correct-score-predictions',
   'en/ai-correct-score-predictions',
@@ -135,6 +139,7 @@ function isInternalPath(rel) {
 }
 
 function isCodeOnlyRenderedPage(rel) {
+  if (CODE_ONLY_RENDERED_EXCLUSION_PATHS.has(rel)) return true
   return CODE_ONLY_RENDERED_PAGE_PREFIXES.some(prefix =>
     rel === `${prefix}.html` || rel === `${prefix}.txt` || rel.startsWith(`${prefix}/`),
   )
