@@ -86,6 +86,12 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'code-promo-linebet-senegal',
   'en/code-promo-linebet-senegal',
   'linebet-promo-code',
+  'code-promo-melbet',
+  'en/code-promo-melbet',
+  'ar/code-promo-melbet',
+  'bonus-888starz',
+  'en/bonus-888starz',
+  'ar/bonus-888starz',
 ]
 // (LOT 3 correctif) les variantes précompressées des deux JSON ciblés voyagent
 // avec eux en mode [history-json] : sinon un win-history.json nouveau serait
