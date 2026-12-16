@@ -24,7 +24,7 @@ describe('titles SEO transactionnels', () => {
     const title = promoSeoTitle(key, 'fr')
     expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title.length).toBeLessThanOrEqual(70)
+    expect(title.length).toBeLessThanOrEqual(65)
     if (key === 'melbet') expect(title).toContain('bonus 200 %')
     else expect(title).not.toMatch(/bonus de 300 ?%|bonus 200 ?%/)
   })
