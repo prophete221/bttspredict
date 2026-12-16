@@ -181,7 +181,7 @@ Le sitemap public contient 61 URL : 19 familles localisées en français, anglai
 • Scores exacts (/ai-correct-score-predictions).
 • Résultats vérifiés (/resultats-verifies) et historique/archive (/historique).
 • Espace VIP avec aperçu verrouillé (/vip).
-• Les pages partenaires séparées : 1xBet (/code-promo-1xbet), Linebet (/code-promo-linebet-senegal), MelBet (/code-promo-melbet), 888Starz générale (/bonus-888starz) et 888Starz dédiée au code btts221 (/bonus-888starz-btts221).
+• Les pages partenaires séparées : 1xBet (/code-promo-1xbet), Linebet (/code-promo-linebet), MelBet (/code-promo-melbet), 888Starz générale (/bonus-888starz) et 888Starz dédiée au code btts221 (/bonus-888starz-btts221).
 • Statistiques générales (/statistiques) et méthodologie (/methodologie).
 • Conditions (/cgu), confidentialité (/politique-confidentialite), mentions légales (/mentions-legales) et jeu responsable (/jouer-responsable).
 • Pages françaises seulement : guide BTTS (/btts-c-est-quoi), pronostics BTTS de demain (/btts/predictions/tomorrow), statistiques BTTS (/btts/statistics) et statistiques Over 2,5 (/over-2-5/statistics).

@@ -1,3 +1,27 @@
+# MISE À JOUR — 16 DÉCEMBRE 2026 — MIGRATION SEO LINEBET PANAFRICAINE (PR #229, VALIDATION EN COURS)
+
+## Demande et conditions confirmées
+- Le propriétaire confirme pour VISION221 : bonus 200 %, plafond 130 000 XOF dans tous les pays, dépôt minimum 1 €, wagering x5, combiné d'au moins 3 sélections avec une cote minimale de 1,40 par sélection, délai de 30 jours.
+- Cible d'acquisition : l'ensemble des marchés africains, sans limiter la page au Sénégal. Les marchés francophones et anglophones doivent être adressés dans les pages FR/EN/AR.
+- La demande de « nouveau lien » est traitée comme une migration d'URL éditoriale, pas comme un changement du lien affilié. Le code VISION221 et l'URL affiliée LineBet restent inchangés.
+
+## Modifications sur branche isolée
+- Branche : `seo/linebet-pan-africa-200-130k-2026-12-16`.
+- PR #229 : https://github.com/prophete221/bttspredict/pull/229
+- URL canonique internationale conservée : `/code-promo-linebet`, `/en/code-promo-linebet`, `/ar/code-promo-linebet`.
+- Anciennes URL FR/EN `/code-promo-linebet-senegal` et `/en/code-promo-linebet-senegal` : redirections serveur 301 vers leurs équivalents internationaux ; pages de secours conservées noindex/canonicalisées.
+- Anciennes URL retirées du sitemap, de l'IndexNow et du maillage interne. Les hubs FR/EN n'exposent plus une deuxième page Sénégal.
+- Titles/descriptions SEO, landing, tableau des conditions, FAQ et contenus éditoriaux mis à jour en FR/EN/AR. Le plafond 200 % / 130 000 XOF est distingué des conditions d'éligibilité locales.
+- Les autres bookmakers, pages SEO protégées, moteur et données de pronostics, paiements, VIP et historiques ne sont pas modifiés.
+
+## Validation et publication
+- PR checks : premières exécutions ont détecté 5 assertions obsolètes (ancien slug dans sitemap/maillage, ponctuation accolée au code, ancienne description AR). Les tests concernés ont été réalignés sur la nouvelle architecture et le contenu.
+- Dernière exécution connue : run #2918 sur le SHA `2bd291a6890c4a0f8e57285221999650933070de`, en cours au moment de cette entrée. Ne pas fusionner ni déployer tant que la dernière tête de branche n'a pas des tests, lint, typecheck et build verts.
+- Après validation, fusion prévue en squash avec marqueur `[code-only]` dans le titre du commit pour déclencher le déploiement code-only : aucun rafraîchissement ESPN/Gemini, aucune génération VIP, aucun pruning d'archives.
+- Contrôles production après transfert : status 301 des deux anciennes URL, status 200 des trois pages canoniques, canonicals/hreflang, snippet et présence du code/conditions.
+
+---
+
 # CONSOLIDATION FINALE — 15 DÉCEMBRE 2026 — LOT UNIQUE COHÉRENT ET VÉRIFIÉ (BRANCHE DÉDIÉE, AUCUN MERGE MAIN)
 
 ## Cadre de la session

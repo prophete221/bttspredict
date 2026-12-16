@@ -39,10 +39,9 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'partner code tracked by BTTSPredict: 300% bonus, cashback, weekly bonuses and free spins every week, usable in every country worldwide',
+    offer: 'VISION221 partner code: advertised 200% bonus capped at XOF 130,000, €1 minimum deposit, x5 wagering, accumulator with at least 3 selections at minimum odds of 1.40 each, 30-day period; African markets subject to local availability',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
-    senegalHref: '/en/code-promo-linebet-senegal',
     signup: AFFILIATE.linebet,
   },
   {
@@ -109,8 +108,8 @@ function faqJsonLd() {
       },
       {
         '@type': 'Question',
-        name: 'Does the Linebet VISION221 promo code work in Senegal?',
-        acceptedAnswer: { '@type': 'Answer', text: 'VISION221 (exact casing) is the Linebet code tracked by BTTSPredict. It is usable in every country worldwide, Senegal included, with the confirmed partner benefits: 300% bonus, cashback, weekly bonuses and free spins every week.' },
+        name: 'What Linebet bonus is advertised with VISION221 in Africa?',
+        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict advertises a 200% bonus capped at XOF 130,000, a €1 minimum deposit, x5 wagering, an accumulator with at least three selections at minimum odds of 1.40 each, and a 30-day period. Availability depends on the country and account eligibility.' },
       },
       {
         '@type': 'Question',
@@ -140,10 +139,9 @@ export default function PromoCodesHubPage() {
         <p className={styles.intro}>
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
-          <strong> btts221</strong> (888Starz). This hub lists the codes, the confirmed partner benefits and the
-          links to the usage guides. Confirmed benefits for every partner: 300% bonus, cashback,
-          weekly bonuses and free spins every week; the codes are usable in every country worldwide.
-          The activation rules shown by the operator in your account remain the reference. 18+.
+          <strong> btts221</strong> (888Starz). This hub lists the codes and links to each operator-specific guide.
+          Offers, caps, minimum deposits and wagering rules differ by brand. Check country availability, eligibility
+          and the offer summary displayed in your account before depositing. 18+.
         </p>
 
         <div className={styles.grid}>
@@ -156,9 +154,6 @@ export default function PromoCodesHubPage() {
               <ul className={styles.links}>
                 <li><a href={b.guideHref} className={styles.link}>Full {b.name} {b.code} guide (English)</a></li>
                 <li><a href={b.frHref} className={styles.link}>Guide {b.name} {b.code} en français</a></li>
-                {b.id === 'linebet' ? (
-                  <li><a href="/en/code-promo-linebet-senegal" className={styles.link}>Senegal version: VISION221 usable in every country worldwide</a></li>
-                ) : null}
                 {b.id === '888starz' ? (
                   <li><a href="/en/bonus-888starz-btts221" className={styles.link}>Where to enter the btts221 code — application tutorial</a></li>
                 ) : null}
@@ -180,7 +175,7 @@ export default function PromoCodesHubPage() {
           <ol className={styles.steps}>
             <li><strong>01 — Copy the exact code</strong>: respect the casing (vipbtts lowercase; VISION221, Bttswin, btts221 with their capitals).</li>
             <li><strong>02 — Open the sign-up flow</strong>: follow the process offered by the operator and enter the code in the displayed promo-code field.</li>
-            <li><strong>03 — Activate the offer</strong>: the 300% bonus, cashback, weekly bonuses and free spins show up in your account.</li>
+            <li><strong>03 — Activate the offer</strong>: the selected offer and its exact terms appear in your account.</li>
             <li><strong>04 — Read the details</strong>: the rules shown by the operator in your account detail the activation and use of the confirmed benefits.</li>
           </ol>
         </section>

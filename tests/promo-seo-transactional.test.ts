@@ -24,7 +24,7 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     const title = promoSeoTitle(key, 'fr')
     expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(/bonus de 300 %/)
+    expect(title).toMatch(key === 'linebet' ? /bonus 200 %/ : /bonus de 300 %/)
     expect(title.length).toBeLessThanOrEqual(65)
   })
 
@@ -32,7 +32,7 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     const title = promoSeoTitle(key, 'en')
     expect(title).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(/300% Bonus/)
+    expect(title).toMatch(key === 'linebet' ? /200% Bonus/ : /300% Bonus/)
     expect(title.length).toBeLessThanOrEqual(65)
   })
 
@@ -40,7 +40,7 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     const title = promoSeoTitle(key, 'ar')
     expect(title).toContain(`برومو كود ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(/بونص 300%/)
+    expect(title).toMatch(key === 'linebet' ? /بونص 200%/ : /بونص 300%/)
   })
 
   it('dérive l’année exclusivement du module de date de build', () => {
@@ -48,13 +48,12 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     expect(promoSeoTitle('linebet', 'fr')).toContain(String(PROMO_CURRENT_YEAR))
   })
 
-  it('garde la variante Sénégal distincte avec le code VISION221', () => {
+  it('harmonise l’ancien title Sénégal sur le title international LineBet', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
-      const title = promoSeoTitle('linebet', lang, 'senegal')
-      expect(title).toContain('VISION221')
-      expect(title).toContain(String(PROMO_CURRENT_YEAR))
+      expect(promoSeoTitle('linebet', lang, 'senegal')).toBe(promoSeoTitle('linebet', lang))
+      expect(promoSeoTitle('linebet', lang, 'senegal')).toContain('VISION221')
     }
-    expect(promoSeoTitle('linebet', 'fr', 'senegal')).toContain('Sénégal')
+    expect(promoSeoTitle('linebet', 'fr', 'senegal')).toContain('bonus 200 %')
   })
 
   it('garde la variante tutoriel 888Starz distincte de la page principale', () => {
@@ -69,12 +68,16 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description FR adaptée à l’offre connue, 18+', ({ key, code }) => {
     const description = promoSeoDescription(key, 'fr')
     expect(description).toContain(code)
-    expect(description).toContain('bonus de 300 %')
+    expect(description).toContain(key === 'linebet' ? 'bonus 200 %' : 'bonus de 300 %')
     expect(description).toContain('18+')
     if (key === '1xbet') {
       expect(description).toContain('78 000 XOF')
       expect(description).toContain('130 €')
       expect(description).toContain('éligibilité')
+      expect(description).not.toContain('cashback')
+    } else if (key === 'linebet') {
+      expect(description).toContain('130 000 XOF')
+      expect(description).toContain('wagering x5')
       expect(description).not.toContain('cashback')
     } else {
       expect(description).toContain('cashback')
@@ -88,12 +91,16 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description EN adaptée à l’offre connue', ({ key, brand }) => {
     const description = promoSeoDescription(key, 'en')
     expect(description).toContain(`${brand} promo code`)
-    expect(description).toContain('300% bonus')
+    expect(description).toContain(key === 'linebet' ? '200% bonus' : '300% bonus')
     expect(description).toContain('18+')
     if (key === '1xbet') {
       expect(description).toContain('XOF 78,000')
       expect(description).toContain('€130')
       expect(description).toContain('eligibility')
+      expect(description).not.toContain('every country')
+    } else if (key === 'linebet') {
+      expect(description).toContain('XOF 130,000')
+      expect(description).toContain('x5 wagering')
       expect(description).not.toContain('every country')
     } else {
       expect(description).toContain('every country')
@@ -104,7 +111,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description AR adaptée à l’offre connue', ({ key }) => {
     const description = promoSeoDescription(key, 'ar')
     expect(description).toContain('برومو كود')
-    expect(description).toContain('بونص 300%')
+    expect(description).toContain(key === 'linebet' ? 'بونص 200%' : 'بونص 300%')
     expect(description).toContain('+18')
     if (key === '1xbet') expect(description).toContain('130 يورو')
   })

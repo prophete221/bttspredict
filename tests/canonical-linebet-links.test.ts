@@ -17,17 +17,15 @@ describe('liens internes Linebet canoniques', () => {
     }
   })
 
-  it('garde le lien international depuis la page Sénégal, sans lien retour depuis la page internationale', () => {
+  it('consolide le maillage sur la page internationale et redirige les anciens slugs', () => {
     const related = readFileSync('src/components/bttsbet/PromoRelatedLinks.tsx', 'utf8')
     const page = readFileSync('src/app/code-promo-linebet-senegal/page.tsx', 'utf8')
-    const legacyClient = readFileSync('src/app/code-promo-linebet-senegal/LinebetClient.tsx', 'utf8')
-    const international = related.split("if (bookmaker === 'linebet')")[1]?.split("if (bookmaker === 'linebet-senegal')")[0] ?? ''
-    const senegal = related.split("if (bookmaker === 'linebet-senegal')")[1]?.split("if (bookmaker === '888starz')")[0] ?? ''
-    expect(page).toContain('PromoRelatedLinks bookmaker="linebet-senegal"')
-    expect(legacyClient).not.toContain('crossLinks')
-    expect(legacyClient).not.toContain('ALL_LINKS')
+    const international = related.split("if (bookmaker === 'linebet')")[1]?.split("if (bookmaker === '888starz')")[0] ?? ''
+    const htaccess = readFileSync('public/.htaccess', 'utf8')
+    expect(page).toContain('PromoRelatedLinks bookmaker="linebet"')
     expect(international).not.toContain('/code-promo-linebet-senegal')
-    expect(senegal).toContain("href: '/code-promo-linebet'")
-    expect(related).toContain("href: lang === 'fr' ? '/code-promo-linebet' : '/en/code-promo-linebet'")
+    expect(related).not.toContain("if (bookmaker === 'linebet-senegal')")
+    expect(htaccess).toContain('RewriteRule ^code-promo-linebet-senegal/?$ /code-promo-linebet [R=301,L]')
+    expect(htaccess).toContain('RewriteRule ^en/code-promo-linebet-senegal/?$ /en/code-promo-linebet [R=301,L]')
   })
 })

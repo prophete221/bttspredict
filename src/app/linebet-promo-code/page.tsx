@@ -5,13 +5,13 @@ import type { Metadata } from 'next'
  *
  * Historique : ancienne page de redirection noindex, devenue indexable pour
  * résoudre des erreurs Bing Webmaster Tools. La redirection .htaccess 301
- * serveur reste le mécanisme principal vers /code-promo-linebet-senegal.
+ * serveur reste le mécanisme principal vers /en/code-promo-linebet.
  *
  * Éditorial (2026-12) : la page cible désormais la requête EN "linebet promo
  * code". Le contenu visible est en anglais et le title est différencié du
  * title FR de la page principale, afin qu'aucun doublon de titre n'apparaisse
  * dans les SERP si la page est servie avant la redirection. Le canonical
- * continue de consolider les signaux SEO sur /code-promo-linebet-senegal
+ * continue de consolider les signaux SEO sur /en/code-promo-linebet
  * pour éviter le duplicate content.
  */
 

@@ -11,10 +11,11 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 # Ces règles doivent précéder le routage HTML : sinon une page générée
 # (par exemple /linebet-promo-code.html) est servie en 200 avant d'atteindre la 301.
 # Migration SEO Linebet : l'ancienne URL plate vers la page internationale.
-# NB (2026-12-10) : les 301 code-promo-linebet-senegal → code-promo-linebet
-# sont RETIRÉES — la page Sénégal est une page distincte à intention propre
-# (« code promo linebet sénégal »), publiée en FR et EN et listée dans le
-# sitemap. Résolution du doublon Linebet : deux intentions, pas une fusion.
+# Migration SEO LineBet (2026-12-16) : l'ancienne URL Sénégal est un alias
+# historique de la page internationale. Préserver la langue et transférer
+# les signaux vers l'URL canonique panafricaine avant résolution des fichiers.
+RewriteRule ^en/code-promo-linebet-senegal/?$ /en/code-promo-linebet [R=301,L]
+RewriteRule ^code-promo-linebet-senegal/?$ /code-promo-linebet [R=301,L]
 RewriteRule ^linebet-promo-code/?$ /en/code-promo-linebet [R=301,L]
 # Normalise la variante avec slash final qui renvoyait 403.
 RewriteRule ^code-promo-1xbet/$ /code-promo-1xbet [R=301,L]

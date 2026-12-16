@@ -39,10 +39,9 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'code partenaire suivi par BTTSPredict : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine, utilisable dans tous les pays du monde',
+    offer: 'code partenaire VISION221 : bonus annoncé de 200 % plafonné à 130 000 XOF, dépôt minimum 1 €, wagering x5, combiné de 3 sélections à 1,40 minimum et délai de 30 jours ; marchés africains sous réserve de disponibilité locale',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
-    senegalHref: '/code-promo-linebet-senegal',
     signup: AFFILIATE.linebet,
   },
   {
@@ -109,8 +108,8 @@ function faqJsonLd() {
       },
       {
         '@type': 'Question',
-        name: 'Quel code promo Linebet pour le Sénégal ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le code communiqué pour Linebet est VISION221 (casse exacte). Il est utilisable dans tous les pays du monde, Sénégal inclus, avec les avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine.' },
+        name: 'Quel est le bonus Linebet avec VISION221 en Afrique ?',
+        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict annonce un bonus de 200 % plafonné à 130 000 XOF, un dépôt minimum de 1 €, un wagering x5, un combiné de trois sélections minimum à 1,40 chacune et un délai de 30 jours. La disponibilité dépend du pays et de l’éligibilité du compte.' },
       },
       {
         '@type': 'Question',
@@ -142,10 +141,7 @@ export default function CodesPromoHubPage() {
             <p className={styles.intro}>
               BTTSPredict suit quatre partenaires bookmakers et publie pour chacun un code promo à casse exacte :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
-              <strong> btts221</strong> (888Starz). Cette page récapitule les codes, les avantages partenaires confirmés
-              et les guides d’utilisation. Avantages confirmés pour tous les partenaires : bonus de 300 %, cashback,
-              bonus hebdomadaires et free spins gratuits chaque semaine ; les codes sont utilisables dans tous les pays
-              du monde. Les modalités d’activation affichées par l’opérateur restent la référence dans votre compte. 18+.
+              <strong> btts221</strong> (888Starz). Cette page récapitule les codes et renvoie vers les conditions propres à chaque opérateur. Les offres, plafonds, dépôts minimums et règles de mise ne sont pas identiques d’une marque à l’autre. Vérifiez toujours le pays, l’éligibilité et le récapitulatif affiché dans votre compte avant de déposer. 18+.
             </p>
           </div>
           <div className={styles.heroAside} aria-label="Résumé des partenaires">
@@ -171,9 +167,6 @@ export default function CodesPromoHubPage() {
               <ul className={styles.links}>
                 <li><a href={b.guideHref} className={styles.link}>Guide complet {b.name} {b.code} (FR)</a></li>
                 <li><a href={b.enHref} className={styles.link}>{b.name} promo code {b.code} (English guide)</a></li>
-                {b.id === 'linebet' ? (
-                  <li><a href="/code-promo-linebet-senegal" className={styles.link}>Version Sénégal : VISION221 utilisable dans tous les pays du monde</a></li>
-                ) : null}
                 {b.id === '888starz' ? (
                   <li><a href="/bonus-888starz-btts221" className={styles.link}>Où saisir le code btts221 ? Tutoriel d’application</a></li>
                 ) : null}
@@ -195,7 +188,7 @@ export default function CodesPromoHubPage() {
           <ol className={styles.steps}>
             <li><strong>01 — Copier le code exact</strong> : respectez la casse (vipbtts en minuscules ; VISION221, Bttswin, btts221 avec leurs majuscules).</li>
             <li><strong>02 — Ouvrir l’inscription</strong> : suivez le parcours proposé par l’opérateur et saisissez le code dans le champ promotionnel affiché.</li>
-            <li><strong>03 — Activer l’offre</strong> : le bonus de 300 %, le cashback, les bonus hebdomadaires et les free spins s’affichent dans votre compte.</li>
+            <li><strong>03 — Activer l’offre</strong> : l’offre et ses conditions exactes apparaissent dans votre compte.</li>
             <li><strong>04 — Lire les modalités</strong> : les règles affichées par l’opérateur dans votre compte détaillent l’activation et l’usage des avantages confirmés.</li>
           </ol>
         </section>
