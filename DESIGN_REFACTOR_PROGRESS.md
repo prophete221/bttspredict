@@ -2719,3 +2719,20 @@ Branche : `fix/visual-home-mobile-qa-2026-12-11` (PR brouillon #188).
 - Tests de non-régression ajoutés : sélection SSR à plus de deux jours, affichage par défaut d'un match à J+4, maintien des critères de publication. Objectif : un futur changement réintroduisant une fenêtre fixe fera échouer la CI.
 - Aucune modification des données de pronostics, du moteur Gemini, des pages SEO protégées, des titres/meta/canonicals/JSON-LD, des URL, du VIP ou des résultats historiques.
 - État : correctifs committés sur la branche dédiée. CI complète, inspection du diff, PR et contrôle de production restent à exécuter. Aucun merge ni déploiement effectué à cette entrée.
+
+
+---
+
+# 16 DÉCEMBRE 2026 — RÈGLE PERMANENTE ET CORRECTION DES PARTENARIATS INTERNATIONAUX
+
+- Le propriétaire confirme que les quatre relations BTTSPredict avec 1xBet Global, LineBet, MelBet et 888Starz sont des partenariats internationaux, pas des affiliations régionales ou sénégalaises.
+- Distinction obligatoire : portée du partenariat internationale ≠ disponibilité légale universelle. Accès, réglementation, devises, moyens de paiement, offres et conditions restent variables selon le marché et le compte. Ne jamais écrire « disponible dans tous les pays » sans preuve officielle.
+- 1xBet : partenariat **1xBet Global**, code exact `vipbtts`, site international `1xbet.com`. Ne pas le confondre avec 1xBet Sénégal ni utiliser `1xbet.sn` pour décrire le programme Global.
+- LineBet : partenariat international, code exact `VISION221`. L’ancien slug `/code-promo-linebet-senegal` reste une route historique redirigée/canonique ; il ne définit pas la portée du partenariat.
+- MelBet : partenariat international, code exact `Bttswin`. Les conditions observées sur un site national ne sont pas automatiquement les conditions du code international.
+- 888Starz : partenariat international, code exact `btts221`. Une bannière générale ne prouve pas que ce code active une promotion précise.
+- Corrections réalisées sur la branche dédiée : composants promotionnels partagés FR/EN/AR, détails des quatre partenaires, FAQ, SEO title/meta/H1, hubs FR/EN, guide international LineBet, pages dédiées, liens officiels globaux 1xBet/MelBet, composants réutilisables et ancien contenu LineBet régional.
+- Les valeurs commerciales non confirmées sont maintenant signalées comme telles ; aucune réponse de responsable n'a été inventée. Les conditions 1xBet Global annoncées restent séparées des plafonds de marchés nationaux.
+- Règle centralisée dans `src/lib/constants.ts` via `PARTNER_SCOPE_POLICY`, documentée dans `docs/seo/PARTENARIATS_INTERNATIONAUX_REGLE_PERMANENTE.md`, verrouillée par `tests/international-partner-positioning.test.ts`.
+- Pages SEO protégées, URLs canoniques, redirections, flux de pronostics, archives, historique VIP et paiements : hors périmètre des modifications.
+- État : branche `fix/international-partner-positioning-all-bookmakers-2026-12-16`. CI complète, audit visuel et revue finale du diff restent obligatoires avant PR merge. Aucun merge ni déploiement à cette entrée.
