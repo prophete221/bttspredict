@@ -133,9 +133,9 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet' && variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221, bonus 200 % jusqu’à 130 000 XOF. 18+. 18+.`
-    if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+. 18+.`
-    return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18. +18.`
+    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221, bonus 200 % jusqu’à 130 000 XOF. 18+.`
+    if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+.`
+    return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18.`
   }
   if (bookmaker === 'linebet') {
     if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 % jusqu’à 130 000 XOF, dépôt 1 €, wagering x5. Afrique, selon éligibilité locale. 18+.`
