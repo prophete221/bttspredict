@@ -9,19 +9,19 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Quel est le code partenaire LineBet ?', a: 'Le code est VISION221. Copiez-le exactement et saisissez-le dans le champ prévu par LineBet lors de l’inscription.' },
       { q: 'Quelle offre est associée à VISION221 ?', a: 'Consultez les promotions LineBet disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.' },
       { q: 'Le dépôt minimum et les conditions de mise sont-ils fixes ?', a: 'Le dépôt minimum, le plafond et les exigences de mise dépendent de l’offre proposée par LineBet pour votre compte.' },
-      { q: 'VISION221 est-il réservé au Sénégal ?', a: 'Non. Le partenariat BTTSPredict–LineBet est international. L’accès au service et l’éligibilité à une promotion dépendent toutefois du pays du compte.' },
+      { q: 'Les offres LineBet ont-elles les mêmes conditions dans tous les pays ?', a: 'Non. La disponibilité du service, les promotions et l’éligibilité varient selon le pays. Consultez les conditions affichées par LineBet dans votre compte avant de déposer.' },
     ],
     en: [
       { q: 'What is the LineBet partner code?', a: 'The code is VISION221. Copy it exactly and enter it in the field provided by LineBet during registration.' },
       { q: 'Which offer is linked to VISION221?', a: 'Check the LineBet promotions available in your country and the terms displayed in your account before depositing.' },
       { q: 'Are the minimum deposit and wagering terms fixed?', a: 'The minimum deposit, cap and wagering requirements depend on the offer available to your account.' },
-      { q: 'Is VISION221 only for Senegal?', a: 'No. BTTSPredict’s partnership with LineBet is international. Service access and promotion eligibility still depend on the account country.' },
+      { q: 'Do LineBet offers have the same terms in every country?', a: 'No. Service availability, promotions and eligibility vary by country. Check the terms shown by LineBet for your account before depositing.' },
     ],
     ar: [
       { q: 'ما رمز الشريك لدى LineBet؟', a: 'الرمز هو VISION221. انسخه كما هو وأدخله في الخانة التي توفرها LineBet أثناء التسجيل.' },
       { q: 'ما العرض المرتبط بالرمز VISION221؟', a: 'اطّلع على عروض LineBet المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.' },
       { q: 'هل الحد الأدنى للإيداع وشروط الرهان ثابتة؟', a: 'يعتمد الحد الأدنى للإيداع وسقف المكافأة ومتطلبات الرهان على العرض المتاح لحسابك.' },
-      { q: 'هل يقتصر VISION221 على السنغال؟', a: 'لا. شراكة BTTSPredict مع LineBet دولية، لكن الوصول إلى الخدمة وأهلية العرض يعتمدان على بلد الحساب.' },
+      { q: 'هل شروط عروض LineBet متطابقة في جميع البلدان؟', a: 'لا. يختلف توفر الخدمة والعروض والأهلية حسب البلد. راجع الشروط الظاهرة في حسابك لدى LineBet قبل الإيداع.' },
     ],
   },
   '1xbet': {
