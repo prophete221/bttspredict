@@ -90,7 +90,7 @@ jobs:
       - name: Capture complete screenshots of promotional pages and hubs
         run: node scripts/visual-audit-all-pages.mjs
         env:
-          VISUAL_AUDIT_ROUTES: /codes-promo,/en/promo-codes,/code-promo-1xbet,/code-promo-linebet,/code-promo-melbet,/bonus-888starz,/bonus-888starz-btts221,/en/code-promo-1xbet,/en/code-promo-linebet,/en/code-promo-melbet,/en/bonus-888starz,/en/bonus-888starz-btts221,/ar/code-promo-1xbet,/ar/code-promo-linebet,/ar/code-promo-melbet,/ar/bonus-888starz,/ar/bonus-888starz-btts221
+          VISUAL_AUDIT_ROUTES: /,/en,/en/btts-and-over-2-5-predictions-today,/en/over-2-5/predictions/today,/en/ai-correct-score-predictions,/codes-promo,/en/promo-codes,/code-promo-1xbet,/code-promo-linebet,/code-promo-melbet,/bonus-888starz,/bonus-888starz-btts221,/en/code-promo-1xbet,/en/code-promo-linebet,/en/code-promo-melbet,/en/bonus-888starz,/en/bonus-888starz-btts221,/ar/code-promo-1xbet,/ar/code-promo-linebet,/ar/code-promo-melbet,/ar/bonus-888starz,/ar/bonus-888starz-btts221
 
 
       - name: Prepare compact visual review evidence
