@@ -173,7 +173,7 @@ export function PartnerCard({ initialLocale }: { initialLocale?: Locale } = {}) 
               {lang === 'en' ? 'Advertisement' : lang === 'ar' ? 'إعلان' : 'Publicité'}
             </span>
             <p className="hp-eyebrow hp-eyebrow--partner">{t.home2.ptEyebrow}</p>
-            <p className="hp-partner__title">
+            <p className="hp-promo__title">
               <span className="hp-partner__brand" aria-hidden="true">1XBET</span>
               {showCodes && <code dir="ltr" style={{ textTransform: 'none' }}>{primaryCode}</code>}
             </p>
@@ -252,7 +252,7 @@ export function PartnerCard({ initialLocale }: { initialLocale?: Locale } = {}) 
               href={localizedPath('/code-promo-1xbet', lang)}
               className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold underline decoration-dotted transition-colors"
               style={{ color: '#9CC6FF' }}
-              data-cta="home-partner-1xbet-link"
+              data-cta="home-promo-1xbet-link"
             >
               {showCodes
                 ? lang === 'fr'
