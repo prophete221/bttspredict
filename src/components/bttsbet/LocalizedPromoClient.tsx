@@ -69,7 +69,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 % plafonné à 130 000 XOF dans tous les pays. Cette page cible les marchés africains. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
+      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 %, plafonné à 78 000 XOF au Sénégal et à 130 € de référence dans les autres marchés. Cette page cible les marchés africains. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
@@ -79,7 +79,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 130,000 in every country. This page targets African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days. Check local availability and code acceptance before depositing.',
+      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 78,000 in Senegal, with a €130 reference cap in other markets. This page targets African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days. Check local availability and code acceptance before depositing.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
