@@ -28,8 +28,6 @@ const FACTS = {
     en: { deposit: '€1 minimum (or local-currency equivalent)', bonus: '300%, capped at XOF 78,000 in Senegal; €130 reference cap in other markets', wagering: '5 times the credited bonus', bets: 'Accumulator with at least 3 selections; each selection at minimum odds of 1.40', deadline: '30 days after bonus activation', codeStatus: 'btts221 partner code' },
     ar: { deposit: '1 يورو كحد أدنى (أو ما يعادله بالعملة المحلية)', bonus: '300%، بحد أقصى 78,000 XOF في السنغال؛ وسقف مرجعي 130 يورو في الأسواق الأخرى', wagering: 'خمسة أضعاف المكافأة المضافة', bets: 'رهان تجميعي من 3 اختيارات على الأقل؛ معامل كل اختيار 1.40 كحد أدنى', deadline: '30 يوماً بعد تفعيل المكافأة', codeStatus: 'رمز الشريك btts221' },
   },
-
-  },
 } as const
 
 const LABELS = {
@@ -151,8 +149,6 @@ const DETAILS = {
     fr: ['Le code partenaire 888Starz suivi par BTTSPredict est btts221. Il donne accès à un bonus sportif de 300 %, plafonné à 78 000 XOF au Sénégal et à un plafond de référence de 130 € dans les autres marchés.', 'Le dépôt minimum est de 1 € ou son équivalent en devise locale. Le wagering est de cinq fois le bonus crédité.', 'Les paris admissibles sont des combinés d’au moins trois sélections, chacune à une cote minimale de 1,40. Le délai est de 30 jours après activation du bonus.'],
     en: ['The 888Starz partner code tracked by BTTSPredict is btts221. It provides a 300% sports bonus, capped at XOF 78,000 in Senegal and at a €130 reference cap in other markets.', 'The minimum deposit is €1 or its local-currency equivalent. Wagering is five times the credited bonus.', 'Qualifying bets are accumulators with at least three selections, each at minimum odds of 1.40. The time limit is 30 days after bonus activation.'],
     ar: ['رمز شريك 888Starz الذي تتابعه BTTSPredict هو btts221. ويتيح مكافأة رياضية بنسبة 300%، بحد أقصى 78,000 XOF في السنغال وسقف مرجعي 130 يورو في الأسواق الأخرى.', 'الحد الأدنى للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية. ومتطلبات الرهان خمسة أضعاف المكافأة المضافة.', 'الرهانات المؤهلة هي رهانات تجميعية تضم ثلاثة اختيارات على الأقل، بمعامل 1.40 كحد أدنى لكل اختيار. والمدة 30 يوماً بعد تفعيل المكافأة.'],
-  },
-
   },
 } as const
 
