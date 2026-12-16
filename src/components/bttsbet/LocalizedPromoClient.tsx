@@ -105,7 +105,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Si MelBet propose un champ de code, saisissez Bttswin avant validation ; sinon, demandez au support où les codes partenaires sont acceptés.' },
-        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si 1xBet a accepté le code et lisez les conditions exactes affichées dans votre compte avant tout dépôt.' },
+        { n: '03', title: 'Activer l’offre', desc: 'Vérifiez si MelBet a accepté Bttswin et quelle offre précise apparaît dans votre compte avant tout dépôt.' },
       ],
     },
     en: {
@@ -115,7 +115,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'Copy Bttswin', desc: 'The first character is a capital B; do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'If MelBet provides a code field, enter Bttswin before submitting; otherwise ask support where partner codes are accepted.' },
-        { n: '03', title: 'Activate the offer', desc: 'Check whether 1xBet accepted the code and read the exact terms shown in your account before depositing.' },
+        { n: '03', title: 'Activate the offer', desc: 'Check whether MelBet accepted Bttswin and which exact offer appears in your account before depositing.' },
       ],
     },
     ar: {
@@ -125,7 +125,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       steps: [
         { n: '01', title: 'انسخ Bttswin', desc: 'الحرف الأول B كبير؛ لا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'إذا وفرت MelBet خانة للرمز، فأدخل Bttswin قبل التأكيد؛ وإلا فاسأل الدعم أين تُقبل رموز الشركاء.' },
-        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت 1xBet قد قبلت الرمز واقرأ الشروط الدقيقة الظاهرة في حسابك قبل الإيداع.' },
+        { n: '03', title: 'فعّل العرض', desc: 'تحقق مما إذا كانت MelBet قد قبلت Bttswin وما العرض المحدد الظاهر في حسابك قبل الإيداع.' },
       ],
     },
   },
