@@ -47,7 +47,7 @@ const LABELS = {
       ['Le bonus est-il immédiatement retirable ?', 'Pas nécessairement. Un solde promotionnel peut être soumis à un wagering, à des limites de retrait ou à des conditions de conversion.'],
       ['Que faire si le champ n’apparaît pas ?', 'Ne supposez pas que le code sera ajouté après coup. Demandez au support où et à quel moment un code partenaire peut être enregistré.'],
     ],
-    source: 'Conditions publiques consultées le 16 décembre 2026 lorsque les pages officielles étaient accessibles. Toute donnée non confirmée est explicitement signalée ; les règles affichées dans le compte prévalent sur ce résumé.',
+    source: 'Les partenariats sont internationaux ; les conditions commerciales doivent être confirmées dans le compte et selon le marché applicable.',
     official: 'Consulter le règlement officiel', registration: 'Formulaire d’inscription', resources: 'Ressources BTTSPredict', results: 'Résultats vérifiés', history: 'Historique', method: 'Méthodologie', hub: 'Tous les codes promo',
   },
   en: {
@@ -66,13 +66,13 @@ const LABELS = {
       ['Can I withdraw the bonus immediately?', 'Not necessarily. A promotional balance may be subject to wagering, withdrawal limits or conversion rules.'],
       ['What if the field does not appear?', 'Do not assume the code can be added later. Ask support where and when a partner code can be registered.'],
     ],
-    source: 'Public terms checked on 16 December 2026 where official pages were accessible. Unconfirmed data is labelled explicitly; the rules shown in the account take priority over this summary.',
+    source: 'The partnerships are international; commercial terms must be confirmed in the account and for the applicable market.',
     official: 'Read official rules', registration: 'Registration form', resources: 'BTTSPredict resources', results: 'Verified results', history: 'History', method: 'Methodology', hub: 'All promo codes',
   },
   ar: {
-    title: 'الشروط الخاصة بكل شركة', intro: 'يفصل هذا الدليل بين المعلومات العامة التي ينشرها المشغّل ورمز الشريك الذي تعرضه BTTSPredict. وتُذكر الشروط غير المؤكدة بصفتها غير مؤكدة؛ فلا ينبغي تخمينها أو نقلها من بلد آخر.',
+    title: 'الشراكة الدولية والشروط', intro: 'تعرض BTTSPredict هذه الشركات كشركاء دوليين، وليست شراكات محصورة بالسنغال أو بمنطقة واحدة. ومع ذلك قد يختلف الوصول والعروض والعملات والقواعد بحسب البلد والتنظيم والحساب. وتظل الشروط غير المؤكدة موضحة بجلاء.',
     bonus: 'العرض العام الذي تمت معاينته', deposit: 'الحد الأدنى للإيداع', wagering: 'متطلبات الرهان', bets: 'الرهانات المؤهلة', deadline: 'المهلة', code: 'حالة الرمز', guide: 'خطوات التحقق', steps: [
-      ['افتح الموقع الرسمي', 'استخدم رابط الشريك في BTTSPredict وتحقق من النطاق والبلد والعملة الظاهرة. الصفحة المخصصة لبلد آخر لا تثبت الشروط المتاحة في السنغال.'],
+      ['افتح الموقع الرسمي', 'استخدم رابط الشريك في BTTSPredict وتحقق من النطاق والبلد والعملة الظاهرة. الصفحة المخصصة لبلد معين لا تثبت الشروط المتاحة في الأسواق الأخرى.'],
       ['اعثر على خانة الرمز', 'ابحث عن خانة باسم promo code أو partner code أو referral code. قد يتغير موضعها حسب النموذج والتطبيق وإصدار الموقع.'],
       ['أدخل الرمز كما هو', 'انسخ الرمز المعروض في هذه الصفحة مع الحفاظ على الأحرف الكبيرة والصغيرة. لا تنشئ حساباً ثانياً إذا رُفض الرمز أو نسيت إدخاله.'],
       ['اقرأ العرض قبل الدفع', 'تحقق من النسبة والحد الأقصى والحد الأدنى للإيداع وطريقة حساب متطلبات الرهان والمعاملات والأسواق المستثناة وتاريخ الانتهاء. احتفظ بلقطة شاشة شخصية للملخص الظاهر فعلياً.'],
@@ -85,7 +85,7 @@ const LABELS = {
       ['هل يمكن سحب المكافأة فوراً؟', 'ليس بالضرورة. قد يخضع رصيد المكافأة لمتطلبات رهان أو حدود سحب أو قواعد تحويل.'],
       ['ماذا أفعل إذا لم تظهر الخانة؟', 'لا تفترض إمكانية إضافة الرمز لاحقاً. اسأل الدعم أين ومتى يمكن تسجيل رمز الشريك.'],
     ],
-    source: 'تمت مراجعة الشروط العامة في 16 ديسمبر 2026 عندما كانت الصفحات الرسمية متاحة. تم توضيح البيانات غير المؤكدة صراحةً؛ والقواعد الظاهرة في الحساب لها الأولوية على هذا الملخص.',
+    source: 'الشراكات دولية؛ ويجب تأكيد الشروط التجارية في الحساب وبحسب السوق المعني.',
     official: 'قراءة القواعد الرسمية', registration: 'نموذج التسجيل', resources: 'موارد BTTSPredict', results: 'النتائج الموثقة', history: 'السجل', method: 'المنهجية', hub: 'جميع الرموز الترويجية',
   },
 } as const
