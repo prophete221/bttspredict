@@ -33,8 +33,9 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    // Confiance : les avantages partenaires confirmés sont affichés sur le hub FR.
-    expect(source).toMatch(/Avantages confirmés pour tous les partenaires|avantages partenaires confirmés/)
+    // Le hub doit présenter les quatre relations comme des partenariats internationaux.
+    expect(source).toMatch(/partenariats globaux et non de programmes régionaux/)
+    expect(source).toMatch(/1xBet Global/)
     expect(source).toMatch(/bonus de 300 %/)
     expect(source).toMatch(/cashback/)
     expect(source).toMatch(/tous les pays\s*\n?\s*du monde|tous les pays du monde/)
