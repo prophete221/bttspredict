@@ -94,6 +94,11 @@ export function promoSeoTitle(
   const brand = BRAND[bookmaker]
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
+  if (bookmaker === '888starz' && variant === 'main') {
+    if (lang === 'fr') return `Code promo 888Starz btts221 ${year} : bonus sportif de 300 %, plafond de 78 000 XOF au Sénégal. Dépôt dès 1 €, wagering x5, combinés de 3 sélections à 1,40 minimum, 30 jours. 18+.`
+    if (lang === 'en') return `888Starz promo code btts221 ${year}: 300% sports bonus, capped at XOF 78,000 in Senegal. €1 minimum deposit, x5 wagering, 3-selection accumulators at 1.40 minimum, 30 days. 18+.`
+    return `برومو كود 888Starz btts221 ${year}: مكافأة رياضية 300% بحد أقصى 78,000 XOF في السنغال. إيداع من 1 يورو، رهان x5، تجميعي من 3 اختيارات بمعامل 1.40، ومدة 30 يوماً. +18.`
+  }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel 888Starz ${year} : comment saisir le code btts221`
     if (lang === 'en') return `888Starz code tutorial ${year}: how to enter btts221`
@@ -103,6 +108,11 @@ export function promoSeoTitle(
     if (lang === 'fr') return `Code promo Linebet ${year} : VISION221 — bonus 200 %`
     if (lang === 'en') return `Linebet Promo Code ${year}: VISION221 — 200% Bonus`
     return `برومو كود Linebet ${year}: VISION221 — بونص 200%`
+  }
+  if (bookmaker === 'melbet') {
+    if (lang === 'fr') return `Code promo MelBet ${year} : Bttswin — bonus 200 %`
+    if (lang === 'en') return `MelBet Promo Code ${year}: Bttswin — 200% Bonus`
+    return `برومو كود MelBet ${year}: Bttswin — بونص 200%`
   }
   if (variant === 'senegal') {
     if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221 — bonus 200 %`
@@ -131,6 +141,11 @@ export function promoSeoDescription(
     if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 % jusqu’à 130 000 XOF, dépôt 1 €, wagering x5. Afrique, selon éligibilité locale. 18+.`
     if (lang === 'en') return `Linebet promo code VISION221: 200% bonus up to XOF 130,000, €1 deposit, x5 wagering. Africa, subject to local eligibility. 18+.`
     return `برومو كود Linebet VISION221: بونص 200% حتى 130,000 XOF، إيداع 1 يورو، رهان x5. أفريقيا وفق الأهلية المحلية. +18.`
+  }
+  if (bookmaker === 'melbet' && variant === 'main') {
+    if (lang === 'fr') return `Code promo MelBet Bttswin ${year} : bonus sportif de 200 %, plafond de 78 000 XOF au Sénégal. Dépôt dès 1 €, wagering x5, combinés de 3 sélections à 1,40 minimum, 30 jours. 18+.`
+    if (lang === 'en') return `MelBet promo code Bttswin ${year}: 200% sports bonus, capped at XOF 78,000 in Senegal. €1 minimum deposit, x5 wagering, 3-selection accumulators at 1.40 minimum, 30 days. 18+.`
+    return `برومو كود MelBet Bttswin ${year}: مكافأة رياضية 200% بحد أقصى 78,000 XOF في السنغال. إيداع من 1 يورو، رهان x5، تجميعي من 3 اختيارات بمعامل 1.40، ومدة 30 يوماً. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
     if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de 300 %, dépôt dès 1 €, wagering x5. Sénégal : plafond 78 000 XOF ; 130 € ailleurs selon le pays et l’éligibilité. 18+.`
