@@ -24,7 +24,7 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     const title = promoSeoTitle(key, 'fr')
     expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
-    expect(title).toMatch(key === 'linebet' || key === 'melbet' ? /bonus 200 %/ : /bonus de 300 %/)
+    expect(title).toMatch(key === 'linebet' || key === 'melbet' ? /200 %/ : /bonus de 300 %/)
     expect(title.length).toBeLessThanOrEqual(65)
   })
 
@@ -68,7 +68,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
   it.each(BOOKMAKERS)('$brand : description FR adaptée à l’offre connue, 18+', ({ key, code }) => {
     const description = promoSeoDescription(key, 'fr')
     expect(description).toContain(code)
-    expect(description).toContain(key === 'linebet' || key === 'melbet' ? 'bonus 200 %' : 'bonus de 300 %')
+    expect(description).toMatch(key === 'linebet' ? /bonus 200 %/ : key === 'melbet' ? /bonus sportif de 200 %/ : /bonus de 300 %/)
     expect(description).toContain('18+')
     if (key === '1xbet') {
       expect(description).toContain('78 000 XOF')
@@ -79,11 +79,10 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
       expect(description).toContain('130 000 XOF')
       expect(description).toContain('wagering x5')
       expect(description).not.toContain('cashback')
-    } else {
-      expect(description).toContain('cashback')
-      expect(description).toContain('bonus hebdomadaires')
-      expect(description).toContain('free spins')
-      expect(description).toContain('tous les pays')
+    } else if (key === '888starz') {
+      expect(description).toContain('78 000 XOF')
+      expect(description).toContain('wagering x5')
+      expect(description).not.toMatch(/cashback|bonus hebdomadaires|free spins|tous les pays/)
     }
     expect(description.length).toBeLessThanOrEqual(165)
   })
@@ -102,8 +101,10 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
       expect(description).toContain('XOF 130,000')
       expect(description).toContain('x5 wagering')
       expect(description).not.toContain('every country')
-    } else {
-      expect(description).toContain('every country')
+    } else if (key === '888starz') {
+      expect(description).toContain('XOF 78,000')
+      expect(description).toContain('x5 wagering')
+      expect(description).not.toMatch(/cashback|weekly bonuses|free spins|every country/)
     }
     expect(description.length).toBeLessThanOrEqual(165)
   })
