@@ -6,7 +6,7 @@ type FAQSet = Record<PromoLang, PromoFaqItem[]>
 const FAQ: Record<PromoBookmakerId, FAQSet> = {
   linebet: {
     fr: [
-      { q: 'Quel est le code promo LineBet BTTSPredict ?', a: 'Le code partenaire est VISION221. Saisissez-le dans le champ prévu pendant l’inscription et vérifiez qu’il est accepté avant le premier dépôt.' },
+      { q: 'Quel est le code promo LineBet BTTSPredict ?', a: 'Le code partenaire est VISION221 : saisissez-le dans le champ prévu pendant l’inscription et vérifiez qu’il est accepté avant le premier dépôt.' },
       { q: 'Quel bonus LineBet est annoncé avec VISION221 ?', a: 'BTTSPredict annonce un bonus de 200 %, plafonné à 130 000 XOF. Le plafond communiqué est identique pour les marchés africains ciblés ; l’accès reste soumis à la disponibilité de LineBet dans le pays.' },
       { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum annoncé pour cette offre est de 1 € ou son équivalent dans la devise locale, selon les moyens de paiement proposés.' },
       { q: 'Comment fonctionne le wagering x5 ?', a: 'Le volume de mises admissibles doit atteindre cinq fois le bonus crédité. Par exemple, un bonus de 10 000 XOF implique 50 000 XOF de mises admissibles.' },
@@ -15,7 +15,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'VISION221 est-il réservé au Sénégal ?', a: 'Non. BTTSPredict cible les marchés africains, dont le Sénégal, le Kenya, le Nigeria, l’Ouganda, l’Afrique du Sud et les marchés francophones. L’inscription et l’offre restent soumises à la disponibilité locale de LineBet.' },
     ],
     en: [
-      { q: 'What is BTTSPredict’s LineBet promo code?', a: 'The partner code is VISION221. Enter it in the designated field during registration and make sure it is accepted before your first deposit.' },
+      { q: 'What is BTTSPredict’s LineBet promo code?', a: 'The partner code is VISION221, then enter it in the designated field during registration and make sure it is accepted before your first deposit.' },
       { q: 'What LineBet bonus is advertised with VISION221?', a: 'BTTSPredict advertises a 200% bonus capped at XOF 130,000. The stated cap is the same across the targeted African markets; access remains subject to LineBet availability in each country.' },
       { q: 'What is the minimum deposit?', a: 'The advertised minimum deposit is €1 or its local-currency equivalent, subject to the payment methods offered.' },
       { q: 'How does x5 wagering work?', a: 'Qualifying turnover must reach five times the credited bonus. For example, a XOF 10,000 bonus requires XOF 50,000 in qualifying stakes.' },
@@ -24,7 +24,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Is VISION221 only for Senegal?', a: 'No. BTTSPredict targets African markets, including Senegal, Kenya, Nigeria, Uganda, South Africa and Francophone markets. Registration and the offer remain subject to local LineBet availability.' },
     ],
     ar: [
-      { q: 'ما رمز LineBet الترويجي لدى BTTSPredict؟', a: 'رمز الشريك هو VISION221. أدخله في الخانة المخصصة أثناء التسجيل وتأكد من قبوله قبل أول إيداع.' },
+      { q: 'ما رمز LineBet الترويجي لدى BTTSPredict؟', a: 'رمز الشريك هو VISION221 ثم أدخله في الخانة المخصصة أثناء التسجيل وتأكد من قبوله قبل أول إيداع.' },
       { q: 'ما مكافأة LineBet المعلنة مع VISION221؟', a: 'تعلن BTTSPredict عن مكافأة بنسبة 200% بحد أقصى 130,000 XOF. السقف المعلن موحد في الأسواق الأفريقية المستهدفة، ويظل التوفر خاضعاً لإتاحة LineBet في كل بلد.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'الحد الأدنى المعلن للإيداع هو 1 يورو أو ما يعادله بالعملة المحلية، وفق وسائل الدفع المتاحة.' },
       { q: 'كيف تعمل متطلبات الرهان x5؟', a: 'يجب أن يبلغ حجم الرهانات المؤهلة خمسة أضعاف المكافأة المضافة. فمثلاً، مكافأة 10,000 XOF تتطلب رهانات مؤهلة بقيمة 50,000 XOF.' },
