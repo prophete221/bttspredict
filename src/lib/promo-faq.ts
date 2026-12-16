@@ -6,19 +6,19 @@ type FAQSet = Record<PromoLang, PromoFaqItem[]>
 const FAQ: Record<PromoBookmakerId, FAQSet> = {
   linebet: {
     fr: [
-      { q: 'Quel est le code partenaire LineBet ?', a: 'Le code suivi par BTTSPredict est VISION221. Le partenariat est international et n’est pas réservé au Sénégal.' },
+      { q: 'Quel est le code partenaire LineBet ?', a: 'Le code partenaire VISION221 est celui que suit BTTSPredict dans le cadre de son partenariat international avec LineBet.' },
       { q: 'Quel bonus est annoncé avec VISION221 ?', a: 'Un bonus de 200 % a été annoncé dans les informations précédentes. Le plafond et son attribution exacte au code restent à confirmer par LineBet.' },
       { q: 'Les conditions sont-elles identiques dans tous les pays ?', a: 'Non. Le partenariat est international, mais l’accès, les devises, les offres et les règles peuvent varier selon le pays et le compte.' },
       { q: 'Où vérifier les conditions définitives ?', a: 'Consultez le récapitulatif VISION221 et le règlement affichés dans votre compte LineBet avant tout dépôt.' },
     ],
     en: [
-      { q: 'What is the LineBet partner code?', a: 'The code tracked by BTTSPredict is VISION221. The partnership is international and is not limited to Senegal.' },
+      { q: 'What is the LineBet partner code?', a: 'The VISION221 partner code is tracked by BTTSPredict under its international LineBet partnership.' },
       { q: 'What bonus is advertised with VISION221?', a: 'A 200% bonus appeared in earlier information. Its cap and exact attribution to the code remain to be confirmed by LineBet.' },
       { q: 'Are the terms identical in every country?', a: 'No. The partnership is international, but access, currencies, offers and rules may vary by country and account.' },
       { q: 'Where can I check the final terms?', a: 'Review the VISION221 offer summary and rules shown in your LineBet account before depositing.' },
     ],
     ar: [
-      { q: 'ما رمز الشريك لدى LineBet؟', a: 'الرمز الذي تتابعه BTTSPredict هو VISION221. الشراكة دولية وليست مقتصرة على السنغال.' },
+      { q: 'ما رمز الشريك لدى LineBet؟', a: 'الرمز VISION221 هو الرمز الذي تتابعه BTTSPredict ضمن شراكتها الدولية مع LineBet.' },
       { q: 'ما المكافأة المعلنة مع VISION221؟', a: 'وردت مكافأة بنسبة 200% في المعلومات السابقة. ولا يزال السقف وربطها الدقيق بالرمز بحاجة إلى تأكيد LineBet.' },
       { q: 'هل الشروط متطابقة في جميع البلدان؟', a: 'لا. الشراكة دولية، لكن الوصول والعملات والعروض والقواعد قد تختلف بحسب البلد والحساب.' },
       { q: 'أين يمكن التحقق من الشروط النهائية؟', a: 'راجع ملخص عرض VISION221 والقواعد الظاهرة في حساب LineBet قبل الإيداع.' },
