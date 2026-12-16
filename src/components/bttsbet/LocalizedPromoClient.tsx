@@ -35,17 +35,17 @@ type PromoText = {
 const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', PromoText>> = {
   '1xbet': {
     fr: {
-      badge: 'CODE PARTENAIRE 1XBET',
+      badge: 'CODE PROMO 1XBET',
       title: promoSeoH1('1xbet', 'fr'),
       intro: 'Le code vipbtts est le code promo BTTSPredict pour 1xBet. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.',
       steps: [
         { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
-        { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
+        { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
         { n: '03', title: 'Contrôler le bonus', desc: 'Avant de déposer, vérifiez que le code est accepté et consultez les conditions complètes de l’offre affichée dans votre compte 1xBet.' },
       ],
     },
     en: {
-      badge: '1XBET PARTNER CODE',
+      badge: '1XBET PROMO CODE',
       title: promoSeoH1('1xbet', 'en'),
       intro: 'vipbtts is BTTSPredict’s promo code for 1xBet. Check the offers available in your country and the terms shown in your account before depositing.',
       steps: [
@@ -55,51 +55,51 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       ],
     },
     ar: {
-      badge: 'رمز شريك 1XBET',
+      badge: 'الرمز الترويجي 1XBET',
       title: promoSeoH1('1xbet', 'ar'),
       intro: 'vipbtts هو الرمز الترويجي لدى BTTSPredict لـ 1xBet. راجع العروض المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ vipbtts', desc: 'انسخ الرمز بالأحرف الصغيرة دون مسافات إضافية.' },
-        { n: '02', title: 'أدخل الرمز', desc: 'أدخل vipbtts في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل تأكيد النموذج.' },
+        { n: '02', title: 'أدخل الرمز', desc: 'أدخل vipbtts في خانة الرمز الترويجي أثناء التسجيل وقبل تأكيد النموذج.' },
         { n: '03', title: 'تحقق من المكافأة', desc: 'قبل الإيداع، تحقق من قبول الرمز واقرأ الشروط الكاملة للعرض الظاهر في حسابك لدى 1xBet.' },
       ],
     },
   },
   linebet: {
     fr: {
-      badge: 'CODE PARTENAIRE LINEBET',
+      badge: 'CODE PROMO LINEBET',
       title: promoSeoH1('linebet', 'fr'),
       intro: 'VISION221 est le code promo BTTSPredict pour LineBet. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
-        { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
+        { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ promotionnel proposé pendant l’inscription, avant de valider.' },
         { n: '03', title: 'Contrôler l’offre', desc: 'Vérifiez que le code est accepté et consultez les conditions complètes de l’offre affichée dans votre compte LineBet.' },
       ],
     },
     en: {
-      badge: 'LINEBET PARTNER CODE',
+      badge: 'LINEBET PROMO CODE',
       title: promoSeoH1('linebet', 'en'),
       intro: 'VISION221 is BTTSPredict’s promo code for LineBet. Check the offers available in your country and the terms shown in your account before depositing.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
-        { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
+        { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the promo field shown during registration, before submitting.' },
         { n: '03', title: 'Check the offer', desc: 'Check the offer and its minimum deposit, bonus cap and wagering terms in your Linebet account before depositing.' },
       ],
     },
     ar: {
-      badge: 'رمز شريك LINEBET',
+      badge: 'الرمز الترويجي LINEBET',
       title: promoSeoH1('linebet', 'ar'),
       intro: 'VISION221 هو الرمز الترويجي لدى BTTSPredict لـ LineBet. راجع العروض المتاحة في بلدك والشروط الظاهرة في حسابك قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
-        { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
+        { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
         { n: '03', title: 'تحقق من العرض', desc: 'راجع العرض والحد الأدنى للإيداع وسقف المكافأة وشروط الرهان الظاهرة في حسابك لدى LineBet قبل الإيداع.' },
       ],
     },
   },
   melbet: {
     fr: {
-      badge: 'CODE PARTENAIRE MELBET',
+      badge: 'CODE PROMO MELBET',
       title: promoSeoH1('melbet', 'fr'),
       intro: 'Bttswin fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 % dans les douze pays détaillés ci-dessous. Les montants et conditions varient selon le pays.',
       steps: [
@@ -109,7 +109,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       ],
     },
     en: {
-      badge: 'MELBET PARTNER CODE',
+      badge: 'MELBET PROMO CODE',
       title: promoSeoH1('melbet', 'en'),
       intro: 'Bttswin works in countries where MelBet operates. The welcome bonus is 200% in the twelve countries listed below. Amounts and terms vary by country.',
       steps: [
@@ -119,7 +119,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
       ],
     },
     ar: {
-      badge: 'رمز شريك MELBET',
+      badge: 'الرمز الترويجي MELBET',
       title: promoSeoH1('melbet', 'ar'),
       intro: 'يعمل Bttswin في البلدان التي تتوفر فيها MelBet. وتبلغ مكافأة الترحيب 200% في البلدان الاثني عشر المفصلة أدناه. وتختلف المبالغ والشروط حسب البلد.',
       steps: [
