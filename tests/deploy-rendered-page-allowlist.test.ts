@@ -12,6 +12,12 @@ const expectedPromoPrefixes = [
   'code-promo-linebet-senegal',
   'en/code-promo-linebet-senegal',
   'linebet-promo-code',
+  'code-promo-melbet',
+  'en/code-promo-melbet',
+  'ar/code-promo-melbet',
+  'bonus-888starz',
+  'en/bonus-888starz',
+  'ar/bonus-888starz',
 ]
 
 const scripts = [
@@ -20,7 +26,7 @@ const scripts = [
 ]
 
 describe('code-only rendered promo page allowlist', () => {
-  it('keeps the same explicit 1xBet and LineBet routes in diff and upload validation', () => {
+  it('keeps the same explicit bookmaker promo routes in diff and upload validation', () => {
     for (const scriptPath of scripts) {
       const source = readFileSync(resolve(process.cwd(), scriptPath), 'utf8')
       const block = source.match(/const CODE_ONLY_RENDERED_PAGE_PREFIXES = \[([\s\S]*?)\n\]/)?.[1]
