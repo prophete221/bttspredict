@@ -3173,3 +3173,31 @@ Le propriétaire autorise explicitement la mise à jour documentaire, la mise en
 4. Reprendre ensuite la prochaine tâche réellement inachevée dans cette feuille de route, après lecture complète de la liste noire et vérification de l'état GitHub courant.
 
 Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR #241. La PR #241 est une PR historique fusionnée, pas une base de travail à réutiliser.
+
+
+---
+
+# CORRECTION DE PUBLICATION — PAGES MELBET ET 888STARZ — 16 DÉCEMBRE 2026
+
+## Diagnostic vérifié
+- Référence de départ : `main` au SHA `f72cbcec99d67a54a1ef5939ab73ee13fa95e09c`.
+- PR #241 a bien été fusionnée et son workflow FTP #49926087794 a terminé en succès. Le workflow déclenché par la PR documentaire #242, run #49927739285, a également terminé en succès.
+- **Cause de l'écart public identifiée dans les logs du run #49927739285 :** `CODE_ONLY_MODE=true`, mais `SITE_WIDE_CODE_ONLY_MODE=false`; le rapport du plan FTP indique `renderedPages=false`. Le déploiement a envoyé 131 fichiers non-HTML / assets, sans inclure les pages HTML générées. Le succès FTP ne prouvait donc pas la mise à jour des pages visibles.
+- Le workflow ne force l'inclusion des pages HTML en mode code-only que lorsque le message de commit contient également `[site-wide-cards]`. Ce marqueur n'était pas présent sur les fusions précédentes.
+- Vérification publique après ces déploiements : les routes MelBet FR/EN/AR contenaient encore l'ancien texte de partenariat/manager ; les routes 888Starz FR/EN/AR affichaient encore l'ancien title/meta « 300 % » et un ancien long contenu de conditions non corroborées.
+- Vérification du `main` actuel : les sources de rendu corrigées existent déjà dans `MelbetClient.tsx`, `MelbetPartnerConditions.tsx`, `Star888Client.tsx`, `Star888PromoClient.tsx`, `PromoValueContent.tsx`, `promo-faq.ts` et `promo-seo.ts`. Les pages serveur FR utilisent ces composants corrigés. Les textes publics obsolètes ne correspondent pas à ces sources actuelles ; l'écart est donc la publication de HTML statique périmé, pas une raison de restaurer une branche ancienne.
+- La page MelBet doit conserver le code `Bttswin`, le bonus 200 % dans les 12 pays du tableau et les montants transmis par le manager. Le Sénégal est confirmé comme pays accepté, mais aucun dépôt minimum ni plafond Sénégal n'est fourni : aucun chiffre ne doit être ajouté.
+- Pour 888Starz, conserver uniquement le code affiché `btts221` et les formulations neutres de disponibilité/conditions selon le pays. Ne pas réintroduire 300 %, cashback, free spins, « tous les pays » ou des conditions non établies.
+
+## Correction de publication engagée
+- Branche fraîche : `fix/publish-rendered-promo-pages-2026-12-16`, créée depuis le SHA `f72cbcec99d67a54a1ef5939ab73ee13fa95e09c`.
+- Aucun code métier, texte SEO protégé, URL, canonical, hreflang, lien affilié, code promo, pronostic, historique, VIP, paiement ou API ne doit être modifié pour cette opération.
+- La fusion de publication devra utiliser le titre exact contenant les deux marqueurs `[code-only] [site-wide-cards]`. Cela active le transfert des HTML rendus tout en gardant le mode code-only : pas de refresh ESPN/Gemini, pas de mutation des pronostics/historiques et pas de purge distante générale.
+- Le plan de transfert devra prouver `codeOnly=true` et `renderedPages=true`. Si l'un manque, arrêter avant FTP.
+- Routes à vérifier après transfert : MelBet `/code-promo-melbet`, `/en/code-promo-melbet`, `/ar/code-promo-melbet`; 888Starz `/bonus-888starz`, `/en/bonus-888starz`, `/ar/bonus-888starz`, ainsi que les tutoriels `/bonus-888starz-btts221` et `/en/bonus-888starz-btts221` lorsqu'ils sont publiés.
+- Vérifier après publication les titles/descriptions, canonical, hreflang, code exact, divulgation d'affiliation, absence des formulations et promesses obsolètes, HTTP 200 et rendu HTML. Ne pas conclure sur le seul statut « workflow success ».
+
+## État à la création de cette entrée
+- Diagnostic établi par les logs du workflow et par lecture du code source du `main`.
+- La nouvelle branche a été créée ; aucun commit de correction ni PR n'est encore créé dans cette entrée.
+- Le travail reste en cours jusqu'à la vérification publique après le transfert HTML.
