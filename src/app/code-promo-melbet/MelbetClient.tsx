@@ -22,7 +22,7 @@ export default function MelbetClient() {
         downloadUrl={AFFILIATE.melbetDownload}
         lang="fr"
         title={promoSeoH1('melbet', 'fr')}
-        badge="CODE PARTENAIRE MELBET"
+        badge="CODE PROMO MELBET"
         intro="Bttswin fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 % dans les douze pays détaillés ci-dessous. Les montants et conditions varient selon le pays."
         steps={[
           { n: '01', title: 'Copier Bttswin', desc: 'Le premier caractère est un B majuscule ; n’ajoutez aucun espace.' },

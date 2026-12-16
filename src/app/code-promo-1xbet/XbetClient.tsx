@@ -22,11 +22,11 @@ export default function XbetClient() {
         downloadUrl={AFFILIATE.oneXbetDownload}
         lang="fr"
         title={promoSeoH1('1xbet', 'fr')}
-        badge="CODE PARTENAIRE 1XBET"
-        intro="vipbtts est le code partenaire BTTSPredict pour 1xBet. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer."
+        badge="CODE PROMO 1XBET"
+        intro="Le code promo 1xBet est vipbtts en minuscules. Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte avant de déposer."
         steps={[
           { n: '01', title: 'Copier vipbtts', desc: 'Recopiez le code en minuscules, sans espace.' },
-          { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
+          { n: '02', title: 'Saisir le code', desc: 'Entrez vipbtts dans le champ promotionnel proposé pendant l’inscription, avant de confirmer le formulaire.' },
           { n: '03', title: 'Contrôler le bonus', desc: 'Avant de déposer, consultez le bonus, le dépôt minimum et les conditions de mise affichés dans votre compte 1xBet.' },
         ]}
         faq={getPromoFaq('1xbet', 'fr')}

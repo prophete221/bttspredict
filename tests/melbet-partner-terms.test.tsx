@@ -52,7 +52,7 @@ describe('Melbet Bttswin country-specific terms', () => {
     expect(ar).toContain('تُعرض مبالغ الجدول بالعملة المحلية لكل بلد')
     for (const html of [en, ar]) {
       expect(html).toContain('https://melbet.org/bonus/rules/1st')
-      expect(html).toContain('https://melbetpartners.com/ru/terms/')
+      expect(html.match(/https:\/\/melbet\.org\/bonus\/rules\/1st/g)).toHaveLength(1)
     }
   })
 

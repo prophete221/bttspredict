@@ -10,9 +10,9 @@ const BOOKMAKERS: Record<Bookmaker, { name: string; code: string }> = {
 
 const COPY = {
   fr: {
-    title: 'Code partenaire et conditions de l’offre',
-    intro: 'Retrouvez le code partenaire et consultez les conditions affichées par l’opérateur pour votre pays avant toute inscription ou dépôt.',
-    code: 'Code partenaire',
+    title: 'Code promo et conditions de l’offre',
+    intro: 'Retrouvez le code promo et consultez les conditions affichées par l’opérateur pour votre pays avant toute inscription ou dépôt.',
+    code: 'Code promo',
     offerTitle: 'Offre disponible',
     offer: 'Les promotions, leur montant et leurs conditions dépendent du pays et du compte. Consultez l’offre officielle qui apparaît lors de votre inscription.',
     termsTitle: 'À vérifier avant de déposer',
@@ -25,7 +25,7 @@ const COPY = {
     stepsTitle: 'Comment utiliser le code',
     steps: [
       ['Ouvrir le site officiel', 'Accédez au site de l’opérateur et vérifiez que vous êtes sur la version correspondant à votre pays.'],
-      ['Saisir le code', 'Si un champ de code partenaire ou promotionnel est proposé, saisissez le code exactement comme indiqué ci-dessus.'],
+      ['Saisir le code', 'Si un champ de code promo ou promotionnel est proposé, saisissez le code exactement comme indiqué ci-dessus.'],
       ['Vérifier l’offre', 'Avant de confirmer l’inscription ou le dépôt, vérifiez que le code est accepté et lisez le récapitulatif complet de l’offre.'],
     ],
     note: 'Les conditions affichées par l’opérateur pour votre compte prévalent. N’effectuez pas de dépôt si le code ou l’offre attendue n’apparaît pas clairement.',
@@ -39,9 +39,9 @@ const COPY = {
     responsible: '18+. Les paris comportent un risque de perte. Jouez de manière responsable.',
   },
   en: {
-    title: 'Partner code and offer terms',
-    intro: 'Find the partner code and check the terms displayed by the operator for your country before registering or depositing.',
-    code: 'Partner code',
+    title: 'Promo code and offer terms',
+    intro: 'Find the promo code and check the terms displayed by the operator for your country before registering or depositing.',
+    code: 'Promo code',
     offerTitle: 'Available offer',
     offer: 'Promotions, amounts and terms depend on the country and account. Check the official offer shown during registration.',
     termsTitle: 'Check before depositing',
@@ -54,7 +54,7 @@ const COPY = {
     stepsTitle: 'How to use the code',
     steps: [
       ['Open the official website', 'Visit the operator and make sure you are using the version available for your country.'],
-      ['Enter the code', 'If a partner-code or promo-code field is provided, enter the code exactly as shown above.'],
+      ['Enter the code', 'If a promo-code field is provided, enter the code exactly as shown above.'],
       ['Check the offer', 'Before confirming registration or a deposit, make sure the code is accepted and read the full offer summary.'],
     ],
     note: 'The terms shown by the operator for your account take priority. Do not deposit if the expected code or offer is not clearly displayed.',
@@ -68,9 +68,9 @@ const COPY = {
     responsible: '18+. Betting involves the risk of loss. Please gamble responsibly.',
   },
   ar: {
-    title: 'رمز الشريك وشروط العرض',
-    intro: 'تعرّف على رمز الشريك وراجع الشروط التي يعرضها المشغّل لبلدك قبل التسجيل أو الإيداع.',
-    code: 'رمز الشريك',
+    title: 'الرمز الترويجي وشروط العرض',
+    intro: 'تعرّف على الرمز الترويجي وراجع الشروط التي يعرضها المشغّل لبلدك قبل التسجيل أو الإيداع.',
+    code: 'الرمز الترويجي',
     offerTitle: 'العرض المتاح',
     offer: 'تختلف العروض والمبالغ والشروط حسب البلد والحساب. راجع العرض الرسمي الظاهر أثناء التسجيل.',
     termsTitle: 'تحقق قبل الإيداع',
@@ -83,7 +83,7 @@ const COPY = {
     stepsTitle: 'كيفية استخدام الرمز',
     steps: [
       ['افتح الموقع الرسمي', 'انتقل إلى موقع المشغّل وتأكد من استخدام النسخة المتاحة في بلدك.'],
-      ['أدخل الرمز', 'إذا ظهرت خانة لرمز الشريك أو الرمز الترويجي، فأدخل الرمز كما هو موضح أعلاه.'],
+      ['أدخل الرمز', 'إذا ظهرت خانة لالرمز الترويجي أو الرمز الترويجي، فأدخل الرمز كما هو موضح أعلاه.'],
       ['تحقق من العرض', 'قبل تأكيد التسجيل أو الإيداع، تأكد من قبول الرمز واقرأ ملخص العرض كاملاً.'],
     ],
     note: 'تسري الشروط التي يعرضها المشغّل لحسابك. لا تودع الأموال إذا لم يظهر الرمز أو العرض المطلوب بوضوح.',

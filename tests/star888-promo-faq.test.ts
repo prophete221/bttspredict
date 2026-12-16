@@ -24,7 +24,7 @@ describe('hiérarchie mobile 888Starz', () => {
   it('place le titre principal avant le bloc code sur mobile', () => {
     const html = renderToStaticMarkup(createElement(Star888PromoClient, { lang: 'fr', variant: 'main' }))
     const title = html.indexOf('id="star888-title"')
-    const code = html.indexOf('Code partenaire</p>')
+    const code = html.indexOf('Code promo</p>')
     expect(title).toBeGreaterThan(-1)
     expect(code).toBeGreaterThan(title)
     expect(html).toContain('order-1')

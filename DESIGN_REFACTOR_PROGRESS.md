@@ -3101,3 +3101,42 @@ Le propriétaire autorise explicitement la mise à jour documentaire, la mise en
 - Vérification HTTP et rendu public FR/EN/AR :
 - Textes avant/après documentés :
 - Risques ou blocages :
+
+
+---
+
+# MISE À JOUR — 16 DÉCEMBRE 2026 — RÉDACTION PROMOTIONNELLE SANS MISE EN AVANT DES PARTENARIATS
+
+- Décision du propriétaire : les pages et blocs promotionnels ne doivent plus présenter les bookmakers comme des « partenaires » de BTTSPredict ni employer « code partenaire » comme argument commercial.
+- Portée internationale : contenu destiné aux visiteurs de tous les marchés ; ne pas prendre un pays unique comme marché par défaut. La disponibilité de chaque opérateur et de chaque promotion reste conditionnée aux règles effectivement applicables dans le pays de l'utilisateur.
+- Orientation éditoriale : parler de codes promo, d'utilisation, d'inscription, de disponibilité et de conditions locales. Ne pas exposer les communications internes avec les opérateurs.
+- Transparence conservée : les mentions factuelles de liens rémunérés/affiliation dans les emplacements de divulgation et les pages légales ne sont pas supprimées. Ne pas masquer la nature commerciale des liens ni retirer les attributs `rel="sponsored"`.
+- Branche de travail : `fix/remove-public-partnership-copy-global-2026-12-16`, créée depuis `main` au SHA `06d391e075760c029a72e9f00036a4332b5c591a`.
+- Changements éditoriaux commencés sur les composants de codes promo, FAQ FR/EN/AR, hubs promo, liens associés, bloc d'accueil, contenus publics AI/LLM et conditions MelBet.
+- Aucun changement volontaire des codes, URLs affiliées, destinations, règles de suivi, pages SEO protégées, pronostics, historiques, VIP, paiements ou API.
+- État : implémentation partielle ; contrôles, tests, inspection des diff et audit des textes restants à effectuer. Aucune fusion ni aucun déploiement.
+
+
+---
+
+# CONTRÔLE AVANT FUSION — PR #241 — 16 DÉCEMBRE 2026
+
+- Dépôt : `prophete221/bttspredict`. `main` vérifié au SHA `06d391e075760c029a72e9f00036a4332b5c591a`.
+- PR #241 : `refactor(promo): retirer les formulations de partenariat des pages publiques`, branche `fix/remove-public-partnership-copy-global-2026-12-16`, HEAD contrôlé `cc6b9952efcdb16c5cf78410015886359a6006eb`. Comparaison GitHub : 42 commits en avance, 0 en retard ; base/merge-base = SHA main ci-dessus. Branche non inscrite dans la liste noire.
+- Liste noire : bloc initial de ce fichier et document de continuité/liste noire du pack relus avant décision.
+- CI PR run `49918466152` sur ce HEAD : tests Vitest réussis, gardes éditoriales réussies, lint réussi, typecheck réussi, build statique réussi. Les étapes de rafraîchissement des candidats sportifs sont ignorées ; jobs de routage, déploiement et génération VIP ignorés. Cela ne constitue pas une publication.
+- Audit visuel run `49918466130` sur le même HEAD : encore en cours au moment de cette entrée ; aucune conclusion visuelle n'est déclarée.
+- Revue du diff : 23 fichiers promotionnels/documentaires/tests. Aucun fichier de page SEO protégée, pronostics, flux sportifs, historique VIP, paiement ou API n'apparaît dans la liste des fichiers modifiés. Les codes visibles conservés sont `vipbtts`, `VISION221`, `Bttswin` et `btts221`. Le périmètre de liens affiliés et de tracking doit encore être contrôlé précisément avant fusion ; ne pas conclure sur la seule description de PR.
+- Défauts rédactionnels relevés dans le diff à corriger avant fusion : deux occurrences anglaises « is The promo code for MelBet » ; dans `MelbetPartnerConditions.tsx`, deux liens identiques vers les règles du bonus sont rendus sous des libellés différents après retrait du lien du programme d'affiliation. Ne pas conserver de lien dupliqué ni réintroduire un lien de programme partenaire sur une page visiteur.
+- Aucun merge ni déploiement effectué. La demande du propriétaire du 16 décembre autorise la mise à jour de la feuille de route, puis la fusion et le déploiement de cette PR ; l'exécution reste conditionnée à la correction des défauts, à la CI verte du HEAD final, à la fin de l'audit visuel et à la vérification des destinations/attributs affiliés.
+
+
+### VALIDATION FINALE AVANT FUSION — PR #241 — 16 DÉCEMBRE 2026
+
+- HEAD de code contrôlé : `38d1a5014fd26f4641f75f10435edf3f12948d03` sur `fix/remove-public-partnership-copy-global-2026-12-16`; base `main` précédemment vérifiée : `06d391e075760c029a72e9f00036a4332b5c591a`. PR #241 toujours ouverte et mergeable au dernier contrôle.
+- Dernier contrôle CI : run `49922527783`, conclusion `success`. Tests, gardes éditoriales, lint, typecheck et build statique réussis. Jobs de déploiement, routage et génération VIP ignorés sur l'événement PR.
+- Dernier audit visuel : run `49922528075`, conclusion `success`. Playwright a capturé les pages promotionnelles corrigées, et les preuves ont été téléchargées puis ouvertes pour inspection. Inspection manuelle d'un échantillon FR/EN/AR : MelBet et hub promo en mobile 390 px et desktop 1440 px ; rendu sombre cohérent, contenus lisibles, cartes et sections visibles, RTL arabe respecté à l'échelle de ces captures. Artefact : `bttspredict-visual-review-evidence`, ID `17057013478`. L'ensemble comprend aussi d'autres pages et viewports ; ce contrôle visuel ne remplace pas une vérification publique après déploiement.
+- Une dernière occurrence de « partenaires » dans la FAQ du pied de page a été trouvée pendant la revue du contenu et remplacée par une formulation neutre « codes promo et conditions des bookmakers » dans `src/lib/constants.ts`. Commit correctif : `38d1a5014fd26f4641f75f10435edf3f12948d03`. Les deux workflows ci-dessus sont verts sur ce HEAD corrigé.
+- Contrôle du diff antérieur : 23 fichiers au périmètre promo/docs/tests ; aucun changement volontaire aux destinations affiliées, codes promo, tracking ou `rel="sponsored"`. La mention de divulgation d'affiliation reste présente. La suppression du lien vers les conditions du programme affilié MelBet concerne le lien de programme, et non le lien utilisateur vers le bonus. Pas de modification des pages SEO protégées, pronostics, historiques VIP, paiements ou API.
+- Les résultats verts sont attachés au HEAD ci-dessus. Toute nouvelle modification invaliderait cette validation et imposerait de relancer les contrôles.
+- Fusion autorisée par le propriétaire dans la conversation ; stratégie de publication code-only : utiliser le marqueur `[code-only]` dans le titre du commit de merge pour éviter le rafraîchissement des pronostics/données sportives. Aucun merge ni déploiement n'est encore déclaré dans cette entrée.

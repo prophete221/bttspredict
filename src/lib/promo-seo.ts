@@ -14,13 +14,13 @@
  *   - title/H1 alignés sur la requête exacte (« code promo {marque} ») ;
  *   - année courante injectée depuis la date de build Dakar (fraîcheur
  *     permanente sans prétendre à une vérification d'offre datée) ;
- *   - code partenaire exact dans le title, la description et le H1 ;
+ *   - code promo exact dans le title, la description et le H1 ;
  *   - conditions spécifiques à chaque bookmaker, sans transférer les offres
  *     d'une marque à une autre ;
  *   - date de mise à jour honnête (date de build) pour la fraîcheur.
  *
  * Les cinq pages SEO protégées, les URL, canonical, hreflang, redirections et
- * codes partenaires exacts restent inchangés.
+ * codes promo exacts restent inchangés.
  */
 import { PROMO_CURRENT_YEAR, PROMO_REVIEW_DATE } from './promo-build-date.generated'
 
@@ -138,14 +138,14 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet VISION221 : découvrez le code partenaire et les offres disponibles dans votre pays. 18+.`
-    if (lang === 'en') return `Linebet promo code VISION221: find the partner code and offers available in your country. 18+.`
-    return `برومو كود Linebet VISION221: تعرّف على رمز الشريك والعروض المتاحة في بلدك. +18.`
+    if (lang === 'fr') return `Code promo Linebet VISION221 : découvrez le code promo et les offres disponibles dans votre pays. 18+.`
+    if (lang === 'en') return `Linebet promo code VISION221: find the promo code and offers available in your country. 18+.`
+    return `برومو كود Linebet VISION221: تعرّف على الرمز الترويجي والعروض المتاحة في بلدك. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
-    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : code partenaire et guide d’utilisation. Consultez les offres disponibles dans votre compte. 18+.`
-    if (lang === 'en') return `1xBet promo code vipbtts ${year}: partner code and usage guide. Check the offers available in your account. 18+.`
-    return `برومو كود 1xBet vipbtts ${year}: رمز الشريك ودليل الاستخدام. اطّلع على العروض المتاحة في حسابك. +18.`
+    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : code promo et guide d’utilisation. Consultez les offres disponibles dans votre compte. 18+.`
+    if (lang === 'en') return `1xBet promo code vipbtts ${year}: promo code and usage guide. Check the offers available in your account. 18+.`
+    return `برومو كود 1xBet vipbtts ${year}: الرمز الترويجي ودليل الاستخدام. اطّلع على العروض المتاحة في حسابك. +18.`
   }
   if (bookmaker === 'melbet') {
     if (lang === 'fr') return `Code promo MelBet Bttswin : bonus de bienvenue de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. 18+.`

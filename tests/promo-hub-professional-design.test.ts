@@ -26,8 +26,8 @@ describe('promo hubs — professional Glacier Data presentation', () => {
   it('keeps activation guidance while avoiding unverified universal bonus claims', () => {
     expect(fr).toContain('saisissez le code dans le champ promotionnel affiché')
     expect(en).toContain('enter the code in the displayed promo-code field')
-    expect(fr).toMatch(/Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz/)
-    expect(en).toMatch(/Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz/)
+    expect(fr).toMatch(/Retrouvez les codes promo de 1xBet Global, LineBet, MelBet et 888Starz/)
+    expect(en).toMatch(/Find the promo codes for 1xBet Global, LineBet, MelBet and 888Starz/)
     expect(fr).toMatch(/varient selon le pays/)
     expect(en).toMatch(/vary by country/)
     expect(fr).not.toMatch(/bonus de 300 %|cashback|free spins/i)
@@ -40,7 +40,7 @@ describe('promo hubs — professional Glacier Data presentation', () => {
     expect(en).not.toContain('The 888Starz promo field appears during sign-up')
   })
 
-  it('keeps exact partner codes, canonical URLs, language alternates and structured data', () => {
+  it('keeps exact promo codes, canonical URLs, language alternates and structured data', () => {
     for (const [page, codes] of [[fr, ['VISION221', 'vipbtts', 'Bttswin', 'btts221']], [en, ['VISION221', 'vipbtts', 'Bttswin', 'btts221']]] as const) {
       for (const code of codes) expect(page).toContain(code)
       expect(page).toContain('canonical')

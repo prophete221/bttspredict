@@ -9,8 +9,8 @@ const HUB_EN = '/en/promo-codes'
 
 /**
  * Maillage interne contextuel des pages promotionnelles.
- * - Les quatre bookmakers (1xBet Global, LineBet, MelBet et 888Starz) sont des partenaires internationaux ; les pays d’accès et les offres disponibles sont des paramètres distincts.
- * - 888starz : page générale du code partenaire ↔ page tutoriel btts221.
+ * - Les quatre opérateurs sont présentés dans les guides de codes promo ; leur disponibilité et les offres proposées varient selon les pays.
+ * - 888starz : page générale du code promo ↔ page tutoriel btts221.
  * - hubs : /codes-promo (FR) et /en/promo-codes (EN) reliés depuis chaque page
  *   FR/EN. Aucun lien hub depuis l'arabe : l'arabe ne publie que les cinq
  *   routes promo autorisées (voir ARABIC_PROMO_PATHS), les liens AR restent
@@ -68,11 +68,11 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
     return lang === 'fr'
       ? [
           { href: '/en/code-promo-linebet', label: 'Linebet promo code VISION221 — English guide' },
-          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
+          { href: HUB_FR, label: 'Tous les codes promo' },
         ]
       : [
-          { href: '/code-promo-linebet', label: 'Guide général Linebet en français : code partenaire et vérification' },
-          { href: HUB_EN, label: 'All partner promo codes' },
+          { href: '/code-promo-linebet', label: 'Guide Linebet : code promo et vérification' },
+          { href: HUB_EN, label: 'All promo codes' },
         ]
   }
 
@@ -80,11 +80,11 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
     return lang === 'fr'
       ? [
           { href: '/bonus-888starz-btts221', label: 'Où saisir le code 888Starz btts221 ? Tutoriel d’application pas à pas' },
-          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
+          { href: HUB_FR, label: 'Tous les codes promo' },
         ]
       : [
           { href: '/en/bonus-888starz-btts221', label: 'Where to enter the 888Starz btts221 code — step-by-step tutorial' },
-          { href: HUB_EN, label: 'All partner promo codes' },
+          { href: HUB_EN, label: 'All promo codes' },
         ]
   }
 
@@ -92,12 +92,12 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
   if (bookmaker === '888starz-tutorial') {
     return lang === 'fr'
       ? [
-          { href: '/bonus-888starz', label: 'Code partenaire 888Starz btts221 : présentation de l’offre' },
-          { href: HUB_FR, label: 'Tous les codes promo partenaires' },
+          { href: '/bonus-888starz', label: 'Code promo 888Starz btts221 : présentation de l’offre' },
+          { href: HUB_FR, label: 'Tous les codes promo' },
         ]
       : [
-          { href: '/en/bonus-888starz', label: '888Starz partner code btts221: offer overview' },
-          { href: HUB_EN, label: 'All partner promo codes' },
+          { href: '/en/bonus-888starz', label: '888Starz promo code btts221: offer overview' },
+          { href: HUB_EN, label: 'All promo codes' },
         ]
   }
 
@@ -115,7 +115,7 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
       ]
   return [
     ...otherBase,
-    { href: lang === 'fr' ? HUB_FR : HUB_EN, label: lang === 'fr' ? 'Tous les codes promo partenaires' : 'All partner promo codes' },
+    { href: lang === 'fr' ? HUB_FR : HUB_EN, label: lang === 'fr' ? 'Tous les codes promo' : 'All promo codes' },
   ]
 }
 

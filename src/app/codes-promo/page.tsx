@@ -7,7 +7,7 @@ const SITE_URL = 'https://bttspredict.com'
 const PAGE_URL = `${SITE_URL}/codes-promo`
 const EN_URL = `${SITE_URL}/en/promo-codes`
 const TITLE = 'Codes promo bookmakers 2026 : 1xBet, Linebet, Melbet, 888Starz'
-const DESCRIPTION = 'Codes partenaires 1xBet Global, LineBet, MelBet et 888Starz : vipbtts, VISION221, Bttswin et btts221. Retrouvez les guides d’utilisation et les offres disponibles selon votre pays. 18+.'
+const DESCRIPTION = 'Codes promo 1xBet Global, LineBet, MelBet et 888Starz : vipbtts, VISION221, Bttswin et btts221. Retrouvez les guides d’utilisation et les offres disponibles selon votre pays. 18+.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'Code partenaire vipbtts. Les offres et conditions sont celles affichées par 1xBet pour votre pays et votre compte.',
+    offer: 'Code promo vipbtts. Les offres et conditions sont celles affichées par 1xBet pour votre pays et votre compte.',
     guideHref: '/code-promo-1xbet',
     enHref: '/en/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'Code partenaire VISION221. Consultez les promotions LineBet disponibles dans votre pays et les conditions affichées dans votre compte.',
+    offer: 'Code promo VISION221. Consultez les promotions LineBet disponibles dans votre pays et les conditions affichées dans votre compte.',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'Code partenaire Bttswin. Bonus de bienvenue de 200 % dans les douze pays détaillés sur la page dédiée ; dépôt minimum et plafonds selon le pays.',
+    offer: 'Code promo Bttswin. Bonus de bienvenue de 200 % dans les douze pays détaillés sur la page dédiée ; dépôt minimum et plafonds selon le pays.',
     guideHref: '/code-promo-melbet',
     enHref: '/en/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Code partenaire btts221. Consultez les offres 888Starz disponibles dans votre pays et leurs conditions.',
+    offer: 'Code promo btts221. Consultez les offres 888Starz disponibles dans votre pays et leurs conditions.',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -104,17 +104,17 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Quel est le code promo 1xBet en 2026 ?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Le code partenaire 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Le code promo 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.' },
       },
       {
         '@type': 'Question',
         name: 'Quelles conditions s’appliquent au code Linebet VISION221 ?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>VISION221</strong> est le code partenaire LineBet. Les offres et conditions disponibles dépendent du pays et sont précisées par LineBet dans votre compte.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>VISION221</strong> est le code promo LineBet. Les offres et conditions disponibles dépendent du pays et sont précisées par LineBet dans votre compte.' },
       },
       {
         '@type': 'Question',
         name: 'Le code Melbet Bttswin fonctionne-t-il encore ?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (B majuscule) est le code partenaire BTTSPredict pour MelBet. Il fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 % dans les douze pays détaillés sur la page MelBet.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 % dans les douze pays détaillés sur la page MelBet.' },
       },
       {
         '@type': 'Question',
@@ -136,18 +136,18 @@ export default function CodesPromoHubPage() {
       <main id="main-content" className={styles.main}>
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Codes partenaires · accès directs</p>
-            <h1 className={styles.title}>Codes promo bookmakers 2026 : les codes partenaires BTTSPredict</h1>
+            <p className={styles.eyebrow}>Codes promo · accès directs</p>
+            <h1 className={styles.title}>Codes promo bookmakers 2026 : les quatre codes à connaître</h1>
             <p className={styles.intro}>
-              Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz :
+              Retrouvez les codes promo de 1xBet Global, LineBet, MelBet et 888Starz :
               <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) et
               <strong> btts221</strong> (888Starz). La disponibilité des services, les moyens de paiement et les promotions varient selon le pays. Consultez les conditions affichées par chaque opérateur avant de vous inscrire ou de déposer. 18+.
             </p>
           </div>
-          <div className={styles.heroAside} aria-label="Résumé des partenaires">
-            <span className={styles.heroAsideLabel}>Répertoire partenaires</span>
+          <div className={styles.heroAside} aria-label="Résumé des codes promo">
+            <span className={styles.heroAsideLabel}>Répertoire des codes promo</span>
             <strong>04</strong>
-            <span>codes partenaires</span>
+            <span>codes promo</span>
             <div className={styles.heroRule} />
             <small>Code exact · guide dédié · accès opérateur</small>
           </div>
@@ -158,7 +158,7 @@ export default function CodesPromoHubPage() {
             <section key={b.id} className={styles.card} data-partner={b.id}>
               <div className={styles.cardTop}>
                 <span className={styles.cardBrand}>{b.name}</span>
-                <span className={styles.cardType}>Code partenaire</span>
+                <span className={styles.cardType}>Code promo</span>
               </div>
               <h2 className={styles.cardTitle}>
                 Code promo {b.name} <span className={styles.code}>{b.code}</span>
@@ -198,15 +198,15 @@ export default function CodesPromoHubPage() {
           <div className={styles.faq}>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le code promo 1xBet en 2026 ?</h3>
-              <p className={styles.faqAnswer}>Le code partenaire 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.</p>
+              <p className={styles.faqAnswer}>Le code promo 1xBet est <strong>vipbtts</strong> (tout en minuscules). Consultez les offres disponibles dans votre pays et les conditions affichées dans votre compte.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Les offres LineBet ont-elles les mêmes conditions dans tous les pays ?</h3>
-              <p className={styles.faqAnswer}><strong>VISION221</strong> est le code partenaire LineBet. Non, les conditions et les promotions disponibles peuvent varier selon le pays. Consultez les informations affichées dans votre compte avant de déposer.</p>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> est le code promo LineBet. Non, les conditions et les promotions disponibles peuvent varier selon le pays. Consultez les informations affichées dans votre compte avant de déposer.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code partenaire BTTSPredict pour MelBet. Il fonctionne dans les pays où MelBet est présent ; les offres et conditions varient selon le pays.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent ; les offres et conditions varient selon le pays.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>
