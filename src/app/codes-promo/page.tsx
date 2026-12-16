@@ -136,7 +136,7 @@ export default function CodesPromoHubPage() {
       <main id="main-content" className={styles.main}>
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Espace partenaires · codes et accès directs</p>
+            <p className={styles.eyebrow}>Codes partenaires · accès directs</p>
             <h1 className={styles.title}>Codes promo bookmakers 2026 : les codes partenaires BTTSPredict</h1>
             <p className={styles.intro}>
               Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz :
