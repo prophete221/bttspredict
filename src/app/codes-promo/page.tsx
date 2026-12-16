@@ -202,11 +202,11 @@ export default function CodesPromoHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Quel est le code partenaire international LineBet ?</h3>
-              <p className={styles.faqAnswer}>Le code communiqué pour Linebet est <strong>VISION221</strong> (casse exacte). Il est utilisable dans tous les pays du monde, Sénégal inclus, avec les avantages partenaires confirmés : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine.</p>
+              <p className={styles.faqAnswer}>Le code partenaire international LineBet suivi par BTTSPredict est <strong>VISION221</strong>. Le partenariat n’est pas limité à une région ; l’accès et les conditions commerciales dépendent toutefois du marché et du compte.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code Melbet actuellement suivi par BTTSPredict. Il reste utilisable dans tous les pays du monde avec les avantages confirmés : bonus de 300 %, cashback, bonus hebdomadaires et free spins chaque semaine.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code du partenariat international MelBet suivi par BTTSPredict. L’offre précise associée au code reste à confirmer par l’opérateur.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>
