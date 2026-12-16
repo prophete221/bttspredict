@@ -76,7 +76,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
       expect(description).toContain('éligibilité')
       expect(description).not.toContain('cashback')
     } else if (key === 'linebet') {
-      expect(description).toContain('130 000 XOF')
+      expect(description).toContain('78 000 XOF')
       expect(description).toContain('wagering x5')
       expect(description).not.toContain('cashback')
     } else if (key === '888starz') {
@@ -98,7 +98,7 @@ describe('descriptions qui vendent le clic sans inventer de conditions', () => {
       expect(description).toContain('eligibility')
       expect(description).not.toContain('every country')
     } else if (key === 'linebet') {
-      expect(description).toContain('XOF 130,000')
+      expect(description).toContain('XOF 78,000')
       expect(description).toContain('x5 wagering')
       expect(description).not.toContain('every country')
     } else if (key === '888starz') {
