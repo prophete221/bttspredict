@@ -12,7 +12,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Comment fonctionne le wagering x5 ?', a: 'Le volume de mises admissibles doit atteindre cinq fois le bonus crédité. Par exemple, un bonus de 10 000 XOF implique 50 000 XOF de mises admissibles.' },
       { q: 'Quels paris sont admissibles ?', a: 'Un combiné d’au moins trois sélections est requis. Chaque sélection doit atteindre une cote minimale de 1,40.' },
       { q: 'Combien de temps ai-je pour remplir les conditions ?', a: 'Le délai annoncé est de 30 jours. Vérifiez la date de départ et l’échéance exactes dans le récapitulatif LineBet.' },
-      { q: 'VISION221 est-il réservé au Sénégal ?', a: 'Non. BTTSPredict cible les marchés africains, dont le Sénégal, le Kenya, le Nigeria, l’Ouganda, l’Afrique du Sud et les marchés francophones. L’inscription et l’offre restent soumises à la disponibilité locale de LineBet.' },
+      { q: 'VISION221 est-il réservé au Sénégal ?', a: 'Non. VISION221 relève d’un partenariat international entre BTTSPredict et LineBet, et non d’un partenariat réservé au Sénégal ou à l’Afrique. L’accès au service et l’éligibilité à chaque offre restent soumis aux règles applicables dans le pays du compte.' },
     ],
     en: [
       { q: 'What is BTTSPredict’s LineBet promo code?', a: 'The partner code is VISION221, then enter it in the designated field during registration and make sure it is accepted before your first deposit.' },
@@ -21,7 +21,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'How does x5 wagering work?', a: 'Qualifying turnover must reach five times the credited bonus. For example, a XOF 10,000 bonus requires XOF 50,000 in qualifying stakes.' },
       { q: 'Which bets qualify?', a: 'An accumulator with at least three selections is required. Each selection must have minimum odds of 1.40.' },
       { q: 'How long do I have to complete the requirements?', a: 'The advertised period is 30 days. Check the exact start and expiry dates in the LineBet offer summary.' },
-      { q: 'Is VISION221 only for Senegal?', a: 'No. BTTSPredict targets African markets, including Senegal, Kenya, Nigeria, Uganda, South Africa and Francophone markets. Registration and the offer remain subject to local LineBet availability.' },
+      { q: 'Is VISION221 only for Senegal?', a: 'No. VISION221 belongs to BTTSPredict's international partnership with LineBet; it is not a Senegal-only or Africa-only partnership. Service access and offer eligibility remain subject to the rules applicable in the account country.' },
     ],
     ar: [
       { q: 'ما رمز LineBet الترويجي لدى BTTSPredict؟', a: 'رمز الشريك هو VISION221 ثم أدخله في الخانة المخصصة أثناء التسجيل وتأكد من قبوله قبل أول إيداع.' },
@@ -30,7 +30,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'كيف تعمل متطلبات الرهان x5؟', a: 'يجب أن يبلغ حجم الرهانات المؤهلة خمسة أضعاف المكافأة المضافة. فمثلاً، مكافأة 10,000 XOF تتطلب رهانات مؤهلة بقيمة 50,000 XOF.' },
       { q: 'ما الرهانات المؤهلة؟', a: 'يلزم رهان تجميعي يضم ثلاثة اختيارات على الأقل، ويجب أن يبلغ معامل كل اختيار 1.40 كحد أدنى.' },
       { q: 'ما المهلة لاستكمال الشروط؟', a: 'المدة المعلنة 30 يوماً. تحقق من تاريخ البداية والانتهاء الدقيقين في ملخص عرض LineBet.' },
-      { q: 'هل يقتصر VISION221 على السنغال؟', a: 'لا. تستهدف BTTSPredict الأسواق الأفريقية، ومنها السنغال وكينيا ونيجيريا وأوغندا وجنوب أفريقيا والأسواق الناطقة بالفرنسية. يظل التسجيل والعرض خاضعين لتوفر LineBet محلياً.' },
+      { q: 'هل يقتصر VISION221 على السنغال؟', a: 'لا. يندرج VISION221 ضمن شراكة BTTSPredict الدولية مع LineBet، وليس ضمن شراكة مقتصرة على السنغال أو أفريقيا. ويظل الوصول إلى الخدمة وأهلية كل عرض خاضعين للقواعد المعمول بها في بلد الحساب.' },
     ],
   },
   '1xbet': {
