@@ -403,10 +403,10 @@ describe('validated FTP upload allowlist', () => {
   })
 
   it('accepts rendered documents marked as code-only exclusions without crashing (régression 200.html)', () => {
+    // Les shells MelBet sont explicitement autorisés en code-only ;
+    // seuls le fallback générique et le JSON restent des exclusions data.
     const excluded = [
       '200.html',
-      'ar/code-promo-melbet.html',
-      'ar/code-promo-melbet.txt',
       'predictions.json',
     ]
     const plan = buildUploadPlan(manifest({
