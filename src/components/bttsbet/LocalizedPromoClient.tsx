@@ -69,7 +69,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     fr: {
       badge: 'CODE PARTENAIRE LINEBET',
       title: promoSeoH1('linebet', 'fr'),
-      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 %, plafonné à 78 000 XOF au Sénégal et à 130 € de référence dans les autres marchés. Cette page cible les marchés africains. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
+      intro: 'Avec VISION221, BTTSPredict présente un bonus LineBet de 200 %, plafonné à 78 000 XOF au Sénégal et à 130 € de référence dans les autres marchés. Cette page cible les marchés africains. Dépôt minimum : 1 € ; wagering : x5 ; combiné de 3 sélections minimum à 1,40 chacune ; délai : 30 jours après activation du bonus. Vérifiez la disponibilité locale et l’acceptation du code avant de déposer.',
       steps: [
         { n: '01', title: 'Copier VISION221', desc: 'Respectez les majuscules et ne rajoutez aucun espace.' },
         { n: '02', title: 'Saisir le code', desc: 'Entrez VISION221 dans le champ partenaire ou promotionnel proposé pendant l’inscription, avant de valider.' },
@@ -79,7 +79,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     en: {
       badge: 'LINEBET PARTNER CODE',
       title: promoSeoH1('linebet', 'en'),
-      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 78,000 in Senegal, with a €130 reference cap in other markets. This page targets African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days. Check local availability and code acceptance before depositing.',
+      intro: 'With VISION221, BTTSPredict advertises a 200% LineBet bonus capped at XOF 78,000 in Senegal, with a €130 reference cap in other markets. This page targets African markets. Minimum deposit: €1; wagering: x5; accumulator: at least 3 selections at minimum odds of 1.40 each; period: 30 days after bonus activation. Check local availability and code acceptance before depositing.',
       steps: [
         { n: '01', title: 'Copy VISION221', desc: 'Keep the capital letters and do not add spaces.' },
         { n: '02', title: 'Enter the code', desc: 'Enter VISION221 in the partner or promo field shown during registration, before submitting.' },
@@ -89,7 +89,7 @@ const COPY: Record<Exclude<BookmakerId, '888starz'>, Record<'fr' | 'en' | 'ar', 
     ar: {
       badge: 'رمز شريك LINEBET',
       title: promoSeoH1('linebet', 'ar'),
-      intro: 'باستخدام الرمز VISION221 تعلن BTTSPredict عن مكافأة LineBet بنسبة 200% وبحد أقصى 78,000 XOF في السنغال وسقف مرجعي 130 يورو في الأسواق الأخرى. تستهدف هذه الصفحة الأسواق الأفريقية. الحد الأدنى للإيداع 1 يورو؛ متطلبات الرهان x5؛ رهان تجميعي من 3 اختيارات على الأقل بمعامل 1.40 لكل منها؛ المدة 30 يوماً. تحقق من التوفر المحلي وقبول الرمز قبل الإيداع.',
+      intro: 'باستخدام الرمز VISION221 تعلن BTTSPredict عن مكافأة LineBet بنسبة 200% وبحد أقصى 78,000 XOF في السنغال وسقف مرجعي 130 يورو في الأسواق الأخرى. تستهدف هذه الصفحة الأسواق الأفريقية. الحد الأدنى للإيداع 1 يورو؛ متطلبات الرهان x5؛ رهان تجميعي من 3 اختيارات على الأقل بمعامل 1.40 لكل منها؛ المدة 30 يوماً بعد تفعيل المكافأة. تحقق من التوفر المحلي وقبول الرمز قبل الإيداع.',
       steps: [
         { n: '01', title: 'انسخ VISION221', desc: 'حافظ على الأحرف الكبيرة ولا تضف مسافات.' },
         { n: '02', title: 'أدخل الرمز', desc: 'أدخل VISION221 في خانة الشريك أو الرمز الترويجي أثناء التسجيل وقبل إرسال النموذج.' },
