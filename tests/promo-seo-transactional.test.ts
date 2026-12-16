@@ -48,13 +48,12 @@ describe('titles SEO transactionnels (requête exacte + année + code)', () => {
     expect(promoSeoTitle('linebet', 'fr')).toContain(String(PROMO_CURRENT_YEAR))
   })
 
-  it('garde la variante Sénégal distincte avec le code VISION221', () => {
+  it('harmonise l’ancien title Sénégal sur le title international LineBet', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
-      const title = promoSeoTitle('linebet', lang, 'senegal')
-      expect(title).toContain('VISION221')
-      expect(title).toContain(String(PROMO_CURRENT_YEAR))
+      expect(promoSeoTitle('linebet', lang, 'senegal')).toBe(promoSeoTitle('linebet', lang))
+      expect(promoSeoTitle('linebet', lang, 'senegal')).toContain('VISION221')
     }
-    expect(promoSeoTitle('linebet', 'fr', 'senegal')).toContain('Sénégal')
+    expect(promoSeoTitle('linebet', 'fr', 'senegal')).toContain('bonus 200 %')
   })
 
   it('garde la variante tutoriel 888Starz distincte de la page principale', () => {
