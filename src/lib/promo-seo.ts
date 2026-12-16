@@ -114,7 +114,7 @@ export function promoSeoTitle(
     if (lang === 'en') return `MelBet Promo Code ${year}: Bttswin — 200% Bonus`
     return `برومو كود MelBet ${year}: Bttswin — بونص 200%`
   }
-  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
+  if (bookmaker === '888starz') {\n    if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`\n    if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`\n    return `برومو كود ${brand} ${year}: ${code}`\n  }\n  if (lang === 'fr') return `Code promo ${brand} ${year} : ${code} — bonus de 300 %`
   if (lang === 'en') return `${brand} Promo Code ${year}: ${code} — 300% Bonus`
   return `برومو كود ${brand} ${year}: ${code} — بونص 300%`
 }
@@ -133,14 +133,14 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet' && variant === 'senegal') {
-    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221, bonus 200 %, plafond Sénégal 78 000 XOF et référence 130 € ailleurs. 18+.`
-    if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus, XOF 78,000 Senegal cap and €130 reference elsewhere. 18+.`
-    return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200%، سقف السنغال 78,000 XOF ومرجع 130 يورو في الأسواق الأخرى. +18.`
+    if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221, bonus 200 % jusqu’à 130 000 XOF. 18+. 18+.`
+    if (lang === 'en') return `Linebet Senegal promo code ${year}: VISION221, 200% bonus up to XOF 130,000. 18+. 18+.`
+    return `برومو كود Linebet السنغال ${year}: VISION221، بونص 200% حتى 130,000 XOF. +18. +18.`
   }
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 %, plafond Sénégal 78 000 XOF et référence 130 € ailleurs, dépôt 1 €, wagering x5. 18+.`
-    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus, XOF 78,000 Senegal cap and €130 reference elsewhere, €1 deposit, x5 wagering. 18+.`
-    return `برومو كود Linebet VISION221: بونص 200%، سقف السنغال 78,000 XOF ومرجع 130 يورو في الأسواق الأخرى، إيداع 1 يورو، رهان x5. +18.`
+    if (lang === 'fr') return `Code promo Linebet VISION221 : bonus 200 % jusqu’à 130 000 XOF, dépôt 1 €, wagering x5. Afrique, selon éligibilité locale. 18+.`
+    if (lang === 'en') return `Linebet promo code VISION221: 200% bonus up to XOF 130,000, €1 deposit, x5 wagering. Africa, subject to local eligibility. 18+.`
+    return `برومو كود Linebet VISION221: بونص 200% حتى 130,000 XOF، إيداع 1 يورو، رهان x5. أفريقيا وفق الأهلية المحلية. +18.`
   }
   if (bookmaker === 'melbet' && variant === 'main') {
     if (lang === 'fr') return `Code promo MelBet Bttswin ${year} : bonus 200 %, plafond Sénégal 78 000 XOF. Dépôt 1 €, wagering x5, combiné 3 sélections à 1,40. 18+.`
@@ -153,9 +153,9 @@ export function promoSeoDescription(
     return `برومو كود 1xBet vipbtts ${year}: بونص 300%، إيداع من 1 يورو، رهان x5. سقف السنغال 78,000 XOF و130 يورو للبلدان الأخرى وفق الأهلية. +18.`
   }
   if (bookmaker === '888starz' && variant === 'main') {
-    if (lang === 'fr') return `Code promo 888Starz btts221 : bonus de 300 %, plafond Sénégal 78 000 XOF, dépôt 1 €, wagering x5. Combiné 3 sélections, cote 1,40 minimum. 18+.`
-    if (lang === 'en') return `888Starz promo code btts221: 300% bonus, XOF 78,000 Senegal cap, €1 deposit, x5 wagering. 3-selection accumulator, 1.40 minimum odds. 18+.`
-    return `برومو كود 888Starz btts221: بونص 300%، سقف السنغال 78,000 XOF، إيداع 1 يورو، رهان x5. تجميعي 3 اختيارات، معامل 1.40. +18.`
+    if (lang === 'fr') return `Code promo 888Starz ${year} : btts221. Vérifiez l’offre associée au code et l’éligibilité dans votre compte avant tout dépôt. 18+.`
+    if (lang === 'en') return `888Starz promo code ${year}: btts221. Check the offer linked to the code and your eligibility in your account before depositing. 18+.`
+    return `برومو كود 888Starz ${year}: btts221. تحقق من العرض المرتبط بالرمز وأهلية حسابك قبل الإيداع. +18.`
   }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
