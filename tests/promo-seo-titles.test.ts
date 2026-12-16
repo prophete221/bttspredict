@@ -69,7 +69,7 @@ describe('Promo page integrity', () => {
     expect(localized).toContain("dir={langKey === 'ar' ? 'rtl' : 'ltr'}")
     expect(star).toContain('dir={copy.dir}')
     expect(star).toContain('<bdi dir="ltr">')
-    expect(status).toContain('<bdi dir="ltr">')
+    expect(status).toContain('<bdi dir="ltr" className=')
   })
 
   it('publishes only the honest build date as freshness signal, never as offer verification', () => {
