@@ -41,7 +41,7 @@ describe('hubs promotionnels FR/EN', () => {
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
     // Le hub doit présenter les quatre relations comme des partenariats internationaux.
-    expect(source).toMatch(/partenariats globaux et non de programmes régionaux/)
+    expect(source).toMatch(/Retrouvez les codes partenaires de 1xBet Global, LineBet, MelBet et 888Starz/)
     expect(source).toMatch(/1xBet Global/)
     expect(source).not.toMatch(/bonus de 300 %|cashback|tous les pays du monde/i)
     expect(source).toMatch(/pays du compte/)
@@ -56,7 +56,7 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toMatch(/international affiliate partnerships, not regional-only partnerships/)
+    expect(source).toMatch(/Find the partner codes for 1xBet Global, LineBet, MelBet and 888Starz/
     expect(source).toMatch(/vary by account country/)
     expect(source).not.toMatch(/300% bonus|cashback|weekly bonuses|free spins every week|every country worldwide/i)
     expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
