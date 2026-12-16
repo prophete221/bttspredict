@@ -21,7 +21,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'How does x5 wagering work?', a: 'Qualifying turnover must reach five times the credited bonus. For example, a XOF 10,000 bonus requires XOF 50,000 in qualifying stakes.' },
       { q: 'Which bets qualify?', a: 'An accumulator with at least three selections is required. Each selection must have minimum odds of 1.40.' },
       { q: 'How long do I have to complete the requirements?', a: 'The advertised period is 30 days. Check the exact start and expiry dates in the LineBet offer summary.' },
-      { q: 'Is VISION221 only for Senegal?', a: 'No. VISION221 belongs to BTTSPredict's international partnership with LineBet; it is not a Senegal-only or Africa-only partnership. Service access and offer eligibility remain subject to the rules applicable in the account country.' },
+      { q: 'Is VISION221 only for Senegal?', a: 'No. VISION221 belongs to BTTSPredict\'s international partnership with LineBet; it is not a Senegal-only or Africa-only partnership. Service access and offer eligibility remain subject to the rules applicable in the account country.' },
     ],
     ar: [
       { q: 'ما رمز LineBet الترويجي لدى BTTSPredict؟', a: 'رمز الشريك هو VISION221 ثم أدخله في الخانة المخصصة أثناء التسجيل وتأكد من قبوله قبل أول إيداع.' },
