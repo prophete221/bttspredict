@@ -40,7 +40,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Does the code work in every country?', a: '1xBet availability and promotion eligibility depend on the country. Check the official local site and the offers shown in your account.' },
     ],
     ar: [
-      { q: 'ما الرمز الترويجي لدى 1xBet؟', a: 'رمز 1xBet الترويجي هو vipbtts، أدخله بالأحرف الصغيرة في الخانة المخصصة لذلك.' },
+      { q: 'ما الرمز الترويجي لدى 1xBet؟', a: 'رمز 1xBet الترويجي هو vipbtts أدخله بالأحرف الصغيرة في الخانة المخصصة لذلك.' },
       { q: 'ما المكافأة التي يمنحها vipbtts؟', a: 'قد تختلف العروض وشروط الرمز. راجع ملخص العرض الظاهر في حسابك لدى 1xBet قبل الإيداع.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'يعتمد الحد الأدنى للإيداع وسقف المكافأة على العرض المتاح لبلدك وحسابك.' },
       { q: 'هل يمكن طلب التحقق من الهوية؟', a: 'نعم. قد تطلب 1xBet مستندات للتحقق من هويتك أو حسابك وفق قواعدها والمتطلبات المحلية.' },
