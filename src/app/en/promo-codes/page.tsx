@@ -30,7 +30,7 @@ const BOOKMAKERS = [
     id: '1xbet',
     name: '1xBet',
     code: 'vipbtts',
-    offer: 'Partner code vipbtts. Advertised 300% sports bonus; check the cap and eligibility for your account country.',
+    offer: 'Partner code vipbtts. Advertised 300% sports bonus; XOF 78,000 cap in Senegal and €130 reference cap elsewhere. €1 minimum deposit, x5 wagering, 3 selections at 1.40 minimum, 30 days.',
     guideHref: '/en/code-promo-1xbet',
     frHref: '/code-promo-1xbet',
     signup: AFFILIATE.oneXbet,
@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'VISION221 partner code: advertised 200% bonus capped at XOF 130,000, €1 minimum deposit, x5 wagering, accumulator with at least 3 selections at minimum odds of 1.40 each, 30-day period; African markets subject to local availability',
+    offer: 'VISION221 partner code: advertised 200% bonus, capped at XOF 78,000 in Senegal and €130 reference elsewhere. €1 minimum deposit, x5 wagering, accumulator with at least 3 selections at minimum odds of 1.40 each, 30 days.',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'Partner code Bttswin. Advertised 200% bonus; confirm the code-to-offer link and full terms in your MelBet account.',
+    offer: 'Partner code Bttswin. Advertised 200% bonus, capped at XOF 78,000 in Senegal and €130 reference elsewhere. €1 minimum deposit, x5 wagering, 3 selections at minimum odds of 1.40, 30 days.',
     guideHref: '/en/code-promo-melbet',
     frHref: '/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Partner code btts221. Confirm the code-specific terms and eligibility in your 888Starz account.',
+    offer: 'Partner code btts221. Advertised 300% sports bonus, capped at XOF 78,000 in Senegal and €130 reference elsewhere. €1 minimum deposit, x5 wagering, 3 selections at minimum odds of 1.40, 30 days.',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -118,8 +118,8 @@ function faqJsonLd() {
       },
       {
         '@type': 'Question',
-        name: 'Where do I enter the 888Starz btts221 code?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Copy btts221 and check where 888Starz accepts partner codes. Confirm the code-specific terms and eligibility in your 888Starz account.' },
+        name: 'What bonus is advertised with the 888Starz btts221 code?',
+        acceptedAnswer: { '@type': 'Answer', text: 'BTTSPredict advertises a 300% sports bonus with the shared reference terms: €1 minimum deposit, x5 wagering, an accumulator with at least 3 selections at minimum odds of 1.40 each, and 30 days. Reference cap: XOF 78,000 in Senegal and €130 elsewhere. Check eligibility in your account.' },
       },
     ],
   }
@@ -140,7 +140,7 @@ export default function PromoCodesHubPage() {
           BTTSPredict follows four bookmaker partners and publishes one exact-casing promo code for each:
           <strong> vipbtts</strong> (1xBet), <strong>VISION221</strong> (Linebet), <strong>Bttswin</strong> (Melbet) and
           <strong> btts221</strong> (888Starz). This hub lists the codes and links to each operator-specific guide.
-          Offers, caps, minimum deposits and wagering rules differ by brand. Check country availability, eligibility
+          The bonus percentage varies by bookmaker; reference terms are shared: €1 minimum deposit, x5 wagering, an accumulator with at least 3 selections at minimum odds of 1.40 each, and a 30-day period. The reference cap is XOF 78,000 in Senegal and €130 in other markets. Check the offer shown in your account
           and the offer summary displayed in your account before depositing. 18+.
         </p>
 
@@ -189,7 +189,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Does the Linebet VISION221 promo code work in Senegal?</h3>
-              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. BTTSPredict advertises a 200% bonus capped at XOF 130,000. Check local availability and the terms in your account.</p>
+              <p className={styles.faqAnswer}><strong>VISION221</strong> (exact casing) is the Linebet code tracked by BTTSPredict. BTTSPredict advertises a 200% bonus capped at XOF 78,000 in Senegal, with a €130 reference cap in other markets. Check the offer shown in your account.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
