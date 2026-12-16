@@ -29,7 +29,7 @@ describe('Melbet Bttswin manager-confirmed terms', () => {
     expect(html).toContain('Sénégal : code confirmé, montants à préciser')
     expect(html).toContain('Côte d’Ivoire')
     expect(html).toContain('Royaume-Uni')
-    expect(html).toContain('aucun montant')
+    expect(html).toContain('Aucun montant')
     expect(html).not.toContain('600 XOF')
     expect(html).not.toContain('130 000 XOF')
   })
