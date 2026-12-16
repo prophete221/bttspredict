@@ -3162,7 +3162,7 @@ Le propriétaire autorise explicitement la mise à jour documentaire, la mise en
 
 ## Publication : état non final
 - Workflow push : run `49926087794` — https://github.com/prophete221/bttspredict/actions/runs/49926087794.
-- Dernier état consulté : `in_progress`, job `deploy` ; l'étape `Install dependencies` était en cours. Aucun résultat final de transfert FTP ou de vérification du site public n'est encore confirmé dans cette entrée.
+- Dernier état consulté : run `in_progress`, job `deploy`. `Install dependencies` a réussi ; toutes les étapes ESPN/pronostics et Gemini ont été ignorées comme prévu en mode `[code-only]`. Les étapes de tests de régression étaient en cours ; FTP et vérifications publiques restent à attendre. Aucun résultat final de transfert FTP ou de vérification du site public n'est encore confirmé dans cette entrée.
 - Le workflow `deploy.yml` a été lu : le marqueur `[code-only]` saute les étapes ESPN/pronostics et Gemini, utilise le mode de build code-only, évite le pruning distant et laisse les données/archives intactes. La ligne de commande de merge contient bien ce marqueur.
 - Le job de déploiement doit être suivi jusqu'à sa conclusion. Vérifier ensuite les routes promo publiques FR/EN/AR, canonicals/hreflang et rendu ; ne pas déclarer la publication terminée avant ces preuves.
 
