@@ -49,8 +49,9 @@ describe('hubs promotionnels FR/EN', () => {
     }
     expect(source).toContain('canonical: PAGE_URL')
     expect(source).toContain('rel="sponsored nofollow noopener"')
-    expect(source).toMatch(/300% bonus, cashback, weekly bonuses and free spins every week/)
-    expect(source).toMatch(/every country worldwide/)
+    expect(source).toContain('advertised 200% bonus')
+    expect(source).toContain('advertised 300% sports bonus')
+    expect(source).not.toMatch(/cashback|free spins|weekly bonuses|every country worldwide/i)
     expect(source).not.toMatch(/guaranteed|not independently confirmed/i)
   })
 
