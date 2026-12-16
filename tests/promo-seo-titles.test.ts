@@ -103,7 +103,7 @@ describe('Promo page integrity', () => {
     const h1 = promoSeoH1('linebet', 'fr')
     expect(h1).toContain('Code promo Linebet')
     expect(h1).toContain('VISION221')
-    expect(editorial).toContain('Consultez les conditions officielles')
+    expect(editorial).toContain('Les conditions affichées par l’opérateur pour votre compte prévalent.')
     expect(editorial).not.toContain('5 fois le bonus crédité')
     expect(editorial).not.toContain('65 597,74 XOF')
     expect(client).not.toMatch(/bonus de 300 %|tous les pays du monde/)
