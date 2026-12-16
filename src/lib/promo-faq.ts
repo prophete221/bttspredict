@@ -76,19 +76,19 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   '888starz': {
     fr: [
       { q: 'Quel est le code partenaire 888Starz ?', a: 'Le code est btts221, entièrement en minuscules.' },
-      { q: 'Quel bonus est proposé ?', a: 'Une offre de bienvenue de 300 % est annoncée. Le plafond, le dépôt minimum et les conditions de mise dépendent de l’offre accessible dans votre pays et votre compte.' },
+      { q: 'Quel bonus est proposé ?', a: 'Les offres 888Starz et leurs conditions dépendent du pays et du compte. Consultez le récapitulatif affiché par l’opérateur avant tout dépôt.' },
       { q: 'Comment utiliser btts221 ?', a: 'Saisissez btts221 dans le champ promotionnel proposé pendant l’inscription. Vérifiez que le code et l’offre apparaissent dans votre compte avant de déposer.' },
       { q: 'Le code est-il disponible dans tous les pays ?', a: 'La disponibilité de 888Starz et l’éligibilité à l’offre dépendent du pays. Consultez les conditions locales avant toute inscription.' },
     ],
     en: [
       { q: 'What is the 888Starz partner code?', a: 'The code is btts221, all lowercase.' },
-      { q: 'Which bonus is offered?', a: 'A 300% welcome offer is advertised. The cap, minimum deposit and wagering terms depend on the offer available for your country and account.' },
+      { q: 'Which bonus is offered?', a: '888Starz offers and their terms depend on the country and account. Check the offer summary shown by the operator before depositing.' },
       { q: 'How do I use btts221?', a: 'Enter btts221 in the promotional field provided during registration. Check that the code and offer appear in your account before depositing.' },
       { q: 'Is the code available in every country?', a: '888Starz availability and offer eligibility depend on the country. Check the local terms before registering.' },
     ],
     ar: [
       { q: 'ما رمز الشريك لدى 888Starz؟', a: 'الرمز هو btts221 وجميع أحرفه صغيرة.' },
-      { q: 'ما المكافأة المتاحة؟', a: 'يُعلن عن عرض ترحيبي بنسبة 300%. ويعتمد السقف والحد الأدنى للإيداع وشروط الرهان على العرض المتاح لبلدك وحسابك.' },
+      { q: 'ما المكافأة المتاحة؟', a: 'تختلف عروض 888Starz وشروطها حسب البلد والحساب. راجع ملخص العرض الظاهر لدى المشغّل قبل الإيداع.' },
       { q: 'كيف أستخدم btts221؟', a: 'أدخل btts221 في خانة الرمز الترويجي التي تظهر أثناء التسجيل. تحقق من ظهور الرمز والعرض في حسابك قبل الإيداع.' },
       { q: 'هل الرمز متاح في جميع البلدان؟', a: 'يعتمد توفر 888Starz وأهلية العرض على البلد. راجع الشروط المحلية قبل التسجيل.' },
     ],
