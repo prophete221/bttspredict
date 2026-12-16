@@ -1,3 +1,30 @@
+# ⛔ LISTE NOIRE — ANCIENNES BRANCHES / PR À NE PAS RÉUTILISER NI FUSIONNER
+
+**RÈGLE PRIORITAIRE POUR TOUTE REPRISE DU PROJET :** la seule base de vérité est le `main` actuel. Les branches et PR ci-dessous sont barrées (✗). Ne pas les fusionner, ne pas les rebaser en bloc, ne pas restaurer leurs fichiers et ne pas reprendre leurs commits comme base d'une nouvelle refonte. Elles sont conservées uniquement comme archives historiques. Toute idée utile doit être réimplémentée proprement depuis le `main` actuel, après comparaison et validation.
+
+| Marque | Ancienne PR / branche | Motif de mise à l'écart |
+|---|---|---|
+| ✗ | PR #231 | Contient des conditions MelBet Sénégal non confirmées par le manager. |
+| ✗ | PR #232 | Ancienne version documentaire ; ses éléments utiles ont déjà été intégrés dans la feuille de route actuelle. Ne pas fusionner une seconde fois. |
+| ✗ | PR #233 | Ancien contenu promotionnel dépassé par les décisions et la refonte MelBet #236. |
+| ✗ | PR #234 | CI en échec sur son ancien HEAD ; branche divergente. |
+| ✗ | PR #208 / branche `design/full-site-visual-consistency-2026-12-13` | PR #208 déjà fusionnée ; HEAD de branche historique divergent de `main` sur plusieurs composants VIP et prédictions. |
+| ✗ | Branche `seo/promo-complete-perplexity-2026-12-16` | Réintroduit des conditions MelBet Sénégal non confirmées ; branche divergente et sans validation récente fiable. |
+| ✗ | PR #222 et PR #223 | Branches historiques très en retard sur `main`. |
+| ✗ | Anciennes branches Concept C / cartes universelles antérieures | Ne pas réintroduire leurs fichiers ou CSS en bloc ; l'état actuel de `main` prévaut. |
+
+**Interdiction de fusion automatique :** aucune ancienne branche ne devient acceptable parce qu'un ancien rapport disait « tests verts ». Les tests d'un ancien HEAD ne valident pas son intégration dans le `main` actuel.
+
+**Procédure obligatoire pour tout travail futur :**
+1. Lire ce bloc et le reste de `DESIGN_REFACTOR_PROGRESS.md` avant toute action.
+2. Partir d'une branche fraîche créée depuis le SHA courant de `main`.
+3. Ne jamais fusionner une branche barrée. Porter uniquement un changement isolé après vérification de sa pertinence, de ses sources et de ses effets sur les pages protégées.
+4. Vérifier le diff complet, tests adaptés, build et captures réelles desktop/mobile/RTL selon le périmètre.
+5. Mettre à jour ce fichier avec les résultats réellement obtenus.
+
+**Base publiée de référence MelBet :** PR #236, merge commit `dffc227c85d56279b0dfd6a9466478c4e6322355`, déploiement workflow #2998 réussi. La réponse écrite du manager conservée dans le contexte du projet reste la référence des conditions commerciales ; ne jamais réintroduire les chiffres Sénégal non fournis.
+
+---
 # 16 DÉCEMBRE 2026 — AUDIT DES BRANCHES ET ÉTAT DE FUSION
 
 - Référence vérifiée de `main` : `dffc227c85d56279b0dfd6a9466478c4e6322355`, issue de la fusion de la PR #236.
