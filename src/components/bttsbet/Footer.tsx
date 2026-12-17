@@ -172,7 +172,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
           </div>
 
           {/* Affiliation disclaimer */}
-          <p className="text-center text-xs text-cendre mb-2 leading-relaxed">
+          <p data-affiliate-disclosure="operator" className="text-center text-xs text-cendre mb-2 leading-relaxed">
             {t.common.affiliate} {lang === 'fr' ? 'Les liens vers les opérateurs sont des liens d’affiliation rémunérés. BTTSPredict n’est pas affilié aux sociétés de paris mentionnées.' : ''}
           </p>
 
