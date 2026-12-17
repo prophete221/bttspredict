@@ -165,27 +165,35 @@ def collect_private_matches(payload) -> list[dict]:
     return _merge_feed_rows(("fixtures",), {"fixtures": raw})
 
 
-def eligible_markets(row: dict) -> list[dict]:
+def eligible_markets(row: dict, diagnostics: dict | None = None) -> list[dict]:
     """Return empirically described Yes/No choices; Gemini alone estimates pick probability."""
+    def reject(reason: str) -> list[dict]:
+        if diagnostics is not None:
+            counts = diagnostics.setdefault("eligibility_rejections", {})
+            counts[reason] = counts.get(reason, 0) + 1
+        return []
+
     if not isinstance(row, dict):
-        return []
+        return reject("invalid_fixture_row")
     if row.get("dataQuality") != "HIGH" or row.get("dataSource") != "ESPN_TEAM_SCHEDULE":
-        return []
+        return reject("quality_or_source_gate")
     if (_positive_int(row.get("matchCountHome")) or 0) < MIN_TEAM_MATCHES:
-        return []
+        return reject("home_match_sample_below_minimum")
     if (_positive_int(row.get("matchCountAway")) or 0) < MIN_TEAM_MATCHES:
-        return []
+        return reject("away_match_sample_below_minimum")
     home, away = row.get("formHome"), row.get("formAway")
     if not isinstance(home, dict) or not isinstance(away, dict):
-        return []
+        return reject("team_form_missing")
     if (_positive_int(home.get("count")) or 0) < MIN_FORM_MATCHES:
-        return []
+        return reject("home_form_sample_below_minimum")
     if (_positive_int(away.get("count")) or 0) < MIN_FORM_MATCHES:
-        return []
+        return reject("away_form_sample_below_minimum")
     if _normalized_match_status(row) is None:
-        return []
-    if row.get("kickoffConflict") or not _timestamp_is_future(row):
-        return []
+        return reject("match_status_unknown_or_conflicting")
+    if row.get("kickoffConflict"):
+        return reject("kickoff_conflict")
+    if not _timestamp_is_future(row):
+        return reject("kickoff_invalid_or_not_future")
 
     choices = []
     for market, aggregate_key, form_key in (
@@ -195,8 +203,14 @@ def eligible_markets(row: dict) -> list[dict]:
         aggregate = _finite_rate(row.get(aggregate_key))
         home_rate, away_rate = _finite_rate(home.get(form_key)), _finite_rate(away.get(form_key))
         if aggregate is None or home_rate is None or away_rate is None:
+            if diagnostics is not None:
+                counts = diagnostics.setdefault("market_rejections", {})
+                counts[f"{market}:missing_or_invalid_rate"] = counts.get(f"{market}:missing_or_invalid_rate", 0) + 1
             continue
         if abs(aggregate - (home_rate + away_rate) / 2) > 0.01 + 1e-9:
+            if diagnostics is not None:
+                counts = diagnostics.setdefault("market_rejections", {})
+                counts[f"{market}:aggregate_team_rate_mismatch"] = counts.get(f"{market}:aggregate_team_rate_mismatch", 0) + 1
             continue
         for selection in ("Yes", "No"):
             rates = (aggregate, home_rate, away_rate)
@@ -299,45 +313,51 @@ def _current_free_pick(row: dict) -> tuple[str | None, str | None]:
     return market, "Yes" if selection in {"yes", "oui"} else "No"
 
 
-def _candidate_row(source: dict, result: dict) -> dict | None:
+def _candidate_row(source: dict, result: dict, diagnostics: dict | None = None) -> dict | None:
+    def reject(reason: str) -> None:
+        if diagnostics is not None:
+            counts = diagnostics.setdefault("candidate_rejections", {})
+            counts[reason] = counts.get(reason, 0) + 1
+        return None
+
     market = str(result.get("market") or "").strip().upper().replace("OVER25", "OVER_25")
     if market not in {"BTTS", "OVER_25"}:
-        return None
+        return reject("invalid_market")
     selection = str(result.get("selection") or "").strip().lower()
     selection = "Yes" if selection in {"yes", "oui"} else "No" if selection in {"no", "non"} else None
     if selection is None:
-        return None
+        return reject("invalid_selection")
     probability = _finite_rate(result.get("probability"))
     if probability is None or not 0 < probability < 1:
-        return None
+        return reject("invalid_model_probability")
     model_confidence = str(result.get("confidence") or "").strip().lower()
     if model_confidence not in {"low", "medium", "high"}:
-        return None
+        return reject("invalid_model_confidence")
     reasons = result.get("primary_reasons")
     risks = result.get("risks")
     locales = ("fr", "en", "ar")
     if not isinstance(reasons, dict) or set(reasons) != set(locales):
-        return None
+        return reject("invalid_reason_locales")
     if not isinstance(risks, dict) or set(risks) != set(locales):
-        return None
+        return reject("invalid_risk_locales")
     for locale in locales:
         locale_reasons = reasons.get(locale)
         locale_risks = risks.get(locale)
         if not isinstance(locale_reasons, list) or not 2 <= len([x for x in locale_reasons if isinstance(x, str) and x.strip()]) <= 4:
-            return None
+            return reject(f"invalid_reason_count_{locale}")
         if not isinstance(locale_risks, list) or not 1 <= len([x for x in locale_risks if isinstance(x, str) and x.strip()]) <= 2:
-            return None
+            return reject(f"invalid_risk_count_{locale}")
         if locale == "ar" and any(not re.search(r"[\u0600-\u06FF]", value) for value in locale_reasons + locale_risks if isinstance(value, str)):
-            return None
+            return reject("arabic_script_missing")
     choices = eligible_markets(source)
     choice = next((item for item in choices if item["market"] == market and item["selection"] == selection), None)
     if choice is None:
-        return None
+        return reject("market_selection_not_in_eligible_choices")
 
     free_market, free_selection = _current_free_pick(source)
     match_status = _normalized_match_status(source)
     if match_status is None:
-        return None
+        return reject("match_status_invalid_at_candidate_validation")
     model_market = "BTTS" if market == "BTTS" else "Over 2.5"
     confidence = int(round(probability * 100))
     nested = {
@@ -388,15 +408,37 @@ def _candidate_row(source: dict, result: dict) -> dict | None:
     }
 
 
-def evaluate_matches(matches: list[dict], client=None) -> tuple[list[dict], int, int]:
+def evaluate_matches(matches: list[dict], client=None, diagnostics: dict | None = None) -> tuple[list[dict], int, int]:
     """Return candidates and complete-evaluation counts; never mutate public rows."""
+    diagnostics = diagnostics if diagnostics is not None else {}
+    diagnostics["input_fixtures"] = len(matches)
+    diagnostics.setdefault("eligibility_rejections", {})
+    diagnostics.setdefault("market_rejections", {})
+    diagnostics.setdefault("candidate_rejections", {})
+    diagnostics.update({
+        "deterministically_eligible_fixtures": 0,
+        "eligible_market_choices": 0,
+        "gemini_batches_attempted": 0,
+        "gemini_batches_succeeded": 0,
+        "gemini_batches_failed": 0,
+        "gemini_empty_candidate_arrays": 0,
+        "gemini_candidates_proposed": 0,
+        "gemini_candidates_validated": 0,
+        "gemini_matches_missing_response": 0,
+        "gemini_matches_with_valid_candidate": 0,
+        "gemini_matches_without_valid_candidate": 0,
+        "gemini_invalid_response_items": 0,
+        "gemini_duplicate_response_ids": 0,
+    })
     expected = len(matches)
     completed = 0
     candidates: list[dict] = []
     pending: list[tuple[int, dict, list[dict]]] = []
     for index, row in enumerate(matches):
-        choices = eligible_markets(row)
+        choices = eligible_markets(row, diagnostics)
         if choices:
+            diagnostics["deterministically_eligible_fixtures"] += 1
+            diagnostics["eligible_market_choices"] += len(choices)
             free_market, free_selection = _current_free_pick(row)
             prompt_row = {
                 "id": index,
@@ -429,7 +471,9 @@ def evaluate_matches(matches: list[dict], client=None) -> tuple[list[dict], int,
         else:
             completed += 1  # All candidate markets fail the deterministic evidence gate.
 
+    diagnostics["gemini_matches_submitted"] = len(pending)
     if pending and client is None:
+        diagnostics["gemini_client_unavailable"] = True
         return candidates, completed, expected
 
     started = time.monotonic()
@@ -440,40 +484,69 @@ def evaluate_matches(matches: list[dict], client=None) -> tuple[list[dict], int,
             break
         batch_items = pending[offset:offset + CHUNK_SIZE]
         prompt_rows = [item[2][0] for item in batch_items]
+        diagnostics["gemini_batches_attempted"] += 1
         response = _request_batch(client, prompt_rows, deadline_at=deadline_at)
         if response is None:
+            diagnostics["gemini_batches_failed"] += 1
             continue
+        diagnostics["gemini_batches_succeeded"] += 1
         by_id: dict[int, dict] = {}
         duplicate_ids: set[int] = set()
         for item in response:
             if not isinstance(item, dict) or isinstance(item.get("id"), bool):
+                diagnostics["gemini_invalid_response_items"] += 1
                 continue
             try:
                 response_id = int(item.get("id"))
             except (TypeError, ValueError):
+                diagnostics["gemini_invalid_response_items"] += 1
                 continue
             if response_id in by_id:
                 duplicate_ids.add(response_id)
             else:
                 by_id[response_id] = item
+        diagnostics["gemini_duplicate_response_ids"] += len(duplicate_ids)
         for response_id in duplicate_ids:
             by_id.pop(response_id, None)
         for index, source, _ in batch_items:
+            candidates_before_fixture = len(candidates)
             item = by_id.get(index)
-            if item is None or not isinstance(item.get("vip_candidates"), list) or len(item["vip_candidates"]) > 2:
+            if item is None:
+                diagnostics["gemini_matches_missing_response"] += 1
+                continue
+            if not isinstance(item.get("vip_candidates"), list) or len(item["vip_candidates"]) > 2:
+                diagnostics["gemini_invalid_response_items"] += 1
                 continue
             completed += 1
+            proposed = item["vip_candidates"]
+            diagnostics["gemini_candidates_proposed"] += len(proposed)
+            if not proposed:
+                diagnostics["gemini_empty_candidate_arrays"] += 1
             allowed = {(choice["market"], choice["selection"]) for choice in eligible_markets(source)}
             seen_markets = set()
-            for result in item["vip_candidates"]:
-                row = _candidate_row(source, result) if isinstance(result, dict) else None
+            for result in proposed:
+                if not isinstance(result, dict):
+                    diagnostics["candidate_rejections"]["candidate_not_object"] = diagnostics["candidate_rejections"].get("candidate_not_object", 0) + 1
+                    continue
+                row = _candidate_row(source, result, diagnostics)
                 if row is None:
                     continue
                 identity = (row["ai_market"], "Yes" if row["prediction"] == "Oui" else "No")
-                if identity not in allowed or identity[0] in seen_markets:
+                if identity not in allowed:
+                    diagnostics["candidate_rejections"]["unsupported_market_selection"] = diagnostics["candidate_rejections"].get("unsupported_market_selection", 0) + 1
+                    continue
+                if identity[0] in seen_markets:
+                    diagnostics["candidate_rejections"]["duplicate_market_for_fixture"] = diagnostics["candidate_rejections"].get("duplicate_market_for_fixture", 0) + 1
                     continue
                 seen_markets.add(identity[0])
                 candidates.append(row)
+                diagnostics["gemini_candidates_validated"] += 1
+            if len(candidates) > candidates_before_fixture:
+                diagnostics["gemini_matches_with_valid_candidate"] += 1
+            else:
+                diagnostics["gemini_matches_without_valid_candidate"] += 1
+    diagnostics["evaluation_completed"] = completed
+    diagnostics["evaluation_expected"] = expected
     return candidates, completed, expected
 
 
@@ -519,7 +592,8 @@ def main() -> None:
     client = get_client() if choices_exist else None
     if choices_exist and client is None:
         print("[vip-analysis] eligible evidence exists but Gemini client is unavailable")
-    candidates, response_count, expected_count = evaluate_matches(matches, client)
+    diagnostics = {}
+    candidates, response_count, expected_count = evaluate_matches(matches, client, diagnostics=diagnostics)
     complete = response_count == expected_count
     analyzed_at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     source_updated = payload.get("lastUpdated") if isinstance(payload, dict) else None
@@ -536,9 +610,11 @@ def main() -> None:
         "privateFixtures": matches if private_input else [],
         "privateFixturesComplete": bool(private_input and isinstance(payload, dict)
                                          and payload.get("collectionComplete") is True),
+        "analysisDiagnostics": diagnostics,
     }
     write_sidecar(sidecar)
     print(f"[vip-analysis] evaluated={response_count}/{expected_count}; private variants={len(sidecar['vipCandidates'])}; public feed unchanged")
+    print(f"[vip-analysis-diagnostics] {json.dumps(diagnostics, sort_keys=True, separators=(',', ':'))}")
 
 
 if __name__ == "__main__":
