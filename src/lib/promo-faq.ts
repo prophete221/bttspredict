@@ -27,22 +27,22 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   '1xbet': {
     fr: [
       { q: 'Quel est le code promo 1xBet ?', a: 'Le code promo à saisir chez 1xBet est vipbtts en minuscules.' },
-      { q: 'Quel bonus donne le code vipbtts ?', a: 'Les offres et les conditions associées à un code peuvent varier. Consultez le récapitulatif affiché par 1xBet dans votre compte avant tout dépôt.' },
-      { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum et le plafond dépendent de l’offre disponible pour votre pays et votre compte.' },
+      { q: 'Quel bonus donne le code vipbtts ?', a: 'Selon le barème communiqué par le manager 1xBet le 17 décembre 2026, le bonus va de 100 % à 300 % selon le pays, avec un plafond propre à chaque marché. Le tableau de cette page donne le pourcentage et le plafond des 99 marchés communiqués. Vérifiez l’offre affichée dans votre compte avant tout dépôt.' },
+      { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum n’a pas été communiqué dans le barème du manager. Il est affiché par 1xBet lors de l’inscription, avec les conditions de mise et la durée de validité.' },
       { q: 'Une vérification d’identité peut-elle être demandée ?', a: 'Oui. 1xBet peut demander des justificatifs pour vérifier votre identité ou votre compte, conformément à ses règles et aux exigences locales.' },
       { q: 'Le code fonctionne-t-il dans tous les pays ?', a: 'La disponibilité de 1xBet et l’éligibilité aux promotions dépendent du pays. Consultez le site officiel local et les offres affichées dans votre compte.' },
     ],
     en: [
       { q: 'What is the 1xBet promo code?', a: 'Enter the promo code vipbtts in lowercase in the field provided by 1xBet.' },
-      { q: 'What bonus does vipbtts provide?', a: 'Offers and code conditions can vary. Check the offer summary shown by 1xBet in your account before depositing.' },
-      { q: 'What is the minimum deposit?', a: 'The minimum deposit and bonus cap depend on the offer available for your country and account.' },
+      { q: 'What bonus does vipbtts provide?', a: 'Under the schedule provided by the 1xBet manager on 17 December 2026, the bonus ranges from 100% to 300% depending on the country, with a cap for each market. The table on this page lists the percentage and cap for the 99 markets provided. Check the offer shown in your account before depositing.' },
+      { q: 'What is the minimum deposit?', a: 'The minimum deposit was not included in the manager schedule. It is shown by 1xBet during registration, together with the wagering requirements and validity period.' },
       { q: 'Can identity verification be required?', a: 'Yes. 1xBet may request documents to verify your identity or account under its rules and local requirements.' },
       { q: 'Does the code work in every country?', a: '1xBet availability and promotion eligibility depend on the country. Check the official local site and the offers shown in your account.' },
     ],
     ar: [
       { q: 'ما الرمز الترويجي لدى 1xBet؟', a: 'رمز 1xBet الترويجي هو vipbtts أدخله بالأحرف الصغيرة في الخانة المخصصة لذلك.' },
-      { q: 'ما المكافأة التي يمنحها vipbtts؟', a: 'قد تختلف العروض وشروط الرمز. راجع ملخص العرض الظاهر في حسابك لدى 1xBet قبل الإيداع.' },
-      { q: 'ما الحد الأدنى للإيداع؟', a: 'يعتمد الحد الأدنى للإيداع وسقف المكافأة على العرض المتاح لبلدك وحسابك.' },
+      { q: 'ما المكافأة التي يمنحها vipbtts؟', a: 'وفق الجدول الذي قدّمه مسؤول 1xBet في 17 ديسمبر 2026، تتراوح المكافأة بين 100% و300% حسب البلد، مع سقف خاص بكل سوق. ويعرض جدول هذه الصفحة النسبة والسقف للأسواق الـ99 المقدَّمة. تحقق من العرض الظاهر في حسابك قبل الإيداع.' },
+      { q: 'ما الحد الأدنى للإيداع؟', a: 'لم يرد الحد الأدنى للإيداع في جدول المسؤول. وهو يظهر لدى 1xBet أثناء التسجيل، مع متطلبات الرهان ومدة الصلاحية.' },
       { q: 'هل يمكن طلب التحقق من الهوية؟', a: 'نعم. قد تطلب 1xBet مستندات للتحقق من هويتك أو حسابك وفق قواعدها والمتطلبات المحلية.' },
       { q: 'هل يعمل الرمز في جميع البلدان؟', a: 'يعتمد توفر 1xBet وأهلية العروض على البلد. راجع الموقع الرسمي المحلي والعروض الظاهرة في حسابك.' },
     ],

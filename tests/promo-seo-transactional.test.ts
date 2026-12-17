@@ -26,6 +26,7 @@ describe('titles SEO transactionnels', () => {
     expect(title).toContain(code)
     expect(title.length).toBeLessThanOrEqual(65)
     if (key === 'melbet') expect(title).toContain('bonus 200 %')
+    else if (key === '1xbet') expect(title).toContain('bonus 100 à 300 % selon le pays')
     else expect(title).not.toMatch(/bonus de 300 ?%|bonus 200 ?%/)
   })
 
@@ -35,6 +36,7 @@ describe('titles SEO transactionnels', () => {
     expect(title).toContain(code)
     expect(title.length).toBeLessThanOrEqual(70)
     if (key === 'melbet') expect(title).toContain('200% bonus')
+    else if (key === '1xbet') expect(title).toContain('100% to 300% bonus by country')
     else expect(title).not.toMatch(/300% Bonus|200% bonus/)
   })
 
@@ -43,6 +45,7 @@ describe('titles SEO transactionnels', () => {
     expect(title).toContain(`برومو كود ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
     if (key === 'melbet') expect(title).toContain('بونص 200%')
+    else if (key === '1xbet') expect(title).toContain('بونص 100% إلى 300% حسب البلد')
     else expect(title).not.toMatch(/بونص 300%|بونص 200%/)
   })
 
@@ -73,7 +76,10 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain('18+')
     expect(description.length).toBeLessThanOrEqual(180)
     if (key === 'melbet') expect(description).toContain('200 %')
-    else expect(description).not.toMatch(/300 ?%|200 ?%|78 ?000|130 ?000|wagering x5|30 jours/)
+    else if (key === '1xbet') {
+      expect(description).toContain('100 % à 300 % selon le pays')
+      expect(description).not.toMatch(/78 ?000|wagering x5|30 jours/)
+    } else expect(description).not.toMatch(/300 ?%|200 ?%|78 ?000|130 ?000|wagering x5|30 jours/)
   })
 
   it.each(BOOKMAKERS)('$brand : description EN contient le code et 18+', ({ key, brand, code }) => {
@@ -83,7 +89,10 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain('18+')
     expect(description.length).toBeLessThanOrEqual(180)
     if (key === 'melbet') expect(description).toContain('200%')
-    else expect(description).not.toMatch(/300%|200%|78,000|130,000|x5 wagering|30 days/)
+    else if (key === '1xbet') {
+      expect(description).toContain('100% to 300% bonus depending on the country')
+      expect(description).not.toMatch(/78,000|x5 wagering|30 days/)
+    } else expect(description).not.toMatch(/300%|200%|78,000|130,000|x5 wagering|30 days/)
   })
 
   it.each(BOOKMAKERS)('$brand : description AR contient le code et +18', ({ key, code }) => {
@@ -92,11 +101,14 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain(code)
     expect(description).toContain('+18')
     if (key === 'melbet') expect(description).toContain('200%')
-    else expect(description).not.toMatch(/300%|200%|78,000|130,000/)
+    else if (key === '1xbet') {
+      expect(description).toContain('100% إلى 300% حسب البلد')
+      expect(description).not.toMatch(/78,000/)
+    } else expect(description).not.toMatch(/300%|200%|78,000|130,000/)
   })
 
   it('ne contient aucune promesse universelle ni condition commerciale ancienne', () => {
-    for (const key of ['linebet', '1xbet', '888starz'] as const) {
+    for (const key of ['linebet', '888starz'] as const) {
       for (const lang of ['fr', 'en', 'ar'] as const) {
         const text = `${promoSeoTitle(key, lang)} ${promoSeoDescription(key, lang)}`
         expect(text).not.toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم|300 ?%|bonus 200 ?%|78 ?000|130 ?000|wagering x5|x5 wagering|30 jours|30 days/)
