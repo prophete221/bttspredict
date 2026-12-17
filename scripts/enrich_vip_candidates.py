@@ -327,7 +327,7 @@ def _candidate_row(source: dict, result: dict) -> dict | None:
             return None
         if not isinstance(locale_risks, list) or not 1 <= len([x for x in locale_risks if isinstance(x, str) and x.strip()]) <= 2:
             return None
-        if locale == "ar" and any(not re.search(r"[\\u0600-\\u06FF]", value) for value in locale_reasons + locale_risks if isinstance(value, str)):
+        if locale == "ar" and any(not re.search(r"[\u0600-\u06FF]", value) for value in locale_reasons + locale_risks if isinstance(value, str)):
             return None
     choices = eligible_markets(source)
     choice = next((item for item in choices if item["market"] == market and item["selection"] == selection), None)
