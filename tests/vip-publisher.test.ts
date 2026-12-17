@@ -230,6 +230,15 @@ describe('VIP publication policy', () => {
     expect(calls.filter(call => call.includes('/sendMessage'))).toHaveLength(1)
   })
 
+  it('labels Over 2.5 YES/NO as Over/Under in all three languages', async () => {
+    const db = freshDb()
+    const candidate = await seedEligible(db, kickoffSameDay)
+    const formatted = formatVipBatchMessage([{ ...candidate, market: 'OVER_25', selection: 'NO' }])
+    expect(formatted?.message).toContain('Total de buts : Moins de 2,5')
+    expect(formatted?.message).toContain('Total goals : Under 2.5')
+    expect(formatted?.message).toContain('مجموع الأهداف : أقل من 2.5')
+  })
+
   it.each([1, 2, 5, 7])('sends one Telegram batch for %i eligible fixtures, capped at five with one durable row per pick', async requestedCount => {
     const db = freshDb()
     for (let index = 0; index < requestedCount; index += 1) {
