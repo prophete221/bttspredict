@@ -252,14 +252,14 @@ function formatLocalizedVipMessage(candidate, locale, index) {
   }
   const labels = {
     fr: { model: 'Gemini', confidence: 'confiance', rates: 'Taux observés', reasons: 'Arguments', risks: 'Risques' },
-    en: { model: 'Gemini', confidence: 'confidence', rates: 'Observed rates', reasons: 'Reasons', risks: 'Risks' },
-    ar: { model: 'Gemini', confidence: 'الثقة', rates: 'المعدلات المرصودة', reasons: 'الأسباب', risks: 'المخاطر' },
+    en: { model: 'Model', confidence: 'confidence', rates: 'Observed rates', reasons: 'Reasons', risks: 'Risks' },
+    ar: { model: 'النموذج', confidence: 'الثقة', rates: 'المعدلات المرصودة', reasons: 'الأسباب', risks: 'المخاطر' },
   }
   const numberLocale = locale === 'fr' ? 'fr-FR' : locale === 'ar' ? 'ar' : 'en'
-  const modelPercent = (candidate.probability < 0.0001 ? '<0.01'
-    : candidate.probability > 0.9999 ? '>99.99'
-      : new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 2 }).format(candidate.probability * 100)) + '%'
-  const observed = rate => new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 1 }).format(rate * 100) + '%'
+  const modelPercent = candidate.probability < 0.0001 ? (locale === 'fr' ? '<0,01 %' : '<0.01%')
+    : candidate.probability > 0.9999 ? (locale === 'fr' ? '>99,99 %' : '>99.99%')
+      : new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 2 }).format(candidate.probability)
+  const observed = rate => new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 1 }).format(rate)
   const market = marketLabels[locale][candidate.market]
   const selection = selectionLabels[locale][candidate.selection]
   const confidence = confidenceLabels[locale][candidate.aiConfidence]
