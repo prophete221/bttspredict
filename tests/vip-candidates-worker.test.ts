@@ -156,6 +156,16 @@ function candidateFixture() {
     empiricalSelectionRate: 0.72,
     reasons: ['Cohérence des taux observés', 'Échantillon récent suffisant'],
     risks: ['La forme récente peut évoluer'],
+    reasonsByLanguage: {
+      fr: ['Cohérence des taux observés', 'Échantillon récent suffisant'],
+      en: ['Observed rates are consistent', 'Recent sample is sufficient'],
+      ar: ['المعدلات المرصودة متسقة', 'العينة الحديثة كافية'],
+    },
+    risksByLanguage: {
+      fr: ['La forme récente peut évoluer'],
+      en: ['Recent form may change'],
+      ar: ['قد يتغير الأداء الأخير'],
+    },
     analyzedAt: stamp,
     status: 'pending_owner_approval',
   }
