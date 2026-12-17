@@ -221,8 +221,9 @@ export default function OneXbetRefonte({
   const titleIndex = title.indexOf(code)
 
   return (
-    <div className={styles.page} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-onexbet-refonte>
+    <div className={styles.page} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-onexbet-refonte data-brand="1xbet">
       <section className={styles.hero} aria-labelledby="onexbet-title">
+        <img className={styles.heroBanner} src="/promo-banners/1xbet-barca.svg" alt={lang === 'fr' ? '1xBet — univers football' : lang === 'en' ? '1xBet football identity' : 'الهوية الكروية 1xBet'} width={850} height={225} fetchPriority="high" />
         <header>
           <span className={styles.badge}>
             <i aria-hidden="true" />
@@ -429,6 +430,12 @@ export default function OneXbetRefonte({
       </section>
 
       <p className={styles.footerNote}>{c.responsible}</p>
+      <div className={styles.stickyBar}>
+        <button type="button" className={styles.stickyCode} onClick={handleCopy} data-cta="promo-sticky-copy-1xbet" aria-label={`${code} — ${c.copy}`}>
+          <bdi dir="ltr">{code}</bdi><span>{copied ? c.copied : c.copy}</span>
+        </button>
+        <a className={styles.stickyCta} href={signupUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="promo-sticky-signup-1xbet" onClick={() => trackAffiliateAction('1xbet', 'signup_cta_click', `promo-sticky-${lang}`)}>{c.signup}</a>
+      </div>
     </div>
   )
 }

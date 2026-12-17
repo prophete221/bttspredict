@@ -135,3 +135,124 @@ h1.title { margin-top: .75rem; font-size: clamp(1.7rem, 5vw, 2.7rem); line-heigh
 }
 .faqItem p { padding: 0 1rem 1rem; color: var(--at-text-2, #c7d2e0); line-height: 1.75; }
 .footerNote { margin-top: 2rem; text-align: center; color: var(--at-text-3, #93a4bb); font-size: .88rem; line-height: 1.7; }
+
+/* ===== Direction artistique landing produit (2026-12-17) ===== */
+.page[data-brand="1xbet"] { --xbt-accent:#2f7bff; --xbt-accent-2:#7c3aed; --xbt-glow:rgba(47,123,255,.45); }
+.page[data-brand="melbet"] { --xbt-accent:#f5b301; --xbt-accent-2:#ff7a00; --xbt-glow:rgba(245,179,1,.4); }
+.page[data-brand="linebet"] { --xbt-accent:#00b140; --xbt-accent-2:#7ac70c; --xbt-glow:rgba(0,177,64,.42); }
+.page[data-brand="888starz"] { --xbt-accent:#e63329; --xbt-accent-2:#8b5cf6; --xbt-glow:rgba(230,51,41,.42); }
+.page { max-width:76rem; padding:0 .75rem 6.5rem; }
+@media (min-width:900px){ .page{ padding:0 1rem 3.5rem; } }
+.hero{
+  position:relative; overflow:hidden; isolation:isolate;
+  border-radius:1.6rem; padding:0 1.25rem 1.6rem; gap:.35rem 1.5rem;
+  border:1px solid color-mix(in srgb, var(--xbt-accent) 45%, transparent);
+  background:
+    radial-gradient(90% 120% at 85% -10%, var(--xbt-glow), transparent 55%),
+    radial-gradient(70% 90% at 0% 110%, color-mix(in srgb, var(--xbt-accent-2) 32%, transparent), transparent 60%),
+    linear-gradient(160deg,#0b1220 0%,#0d1626 55%,#0a0f1c 100%);
+  box-shadow:0 24px 60px -24px var(--xbt-glow);
+  grid-template-areas:"banner" "badge" "logo" "title" "code" "intro" "facts";
+}
+@media (min-width:900px){
+  .hero{ padding:0 2.25rem 2.25rem; grid-template-areas:"banner banner" "badge code" "logo code" "title code" "intro code" "facts code"; }
+}
+.heroBanner{
+  grid-area:banner; width:calc(100% + 2.5rem); max-width:none; height:auto; aspect-ratio:850/225;
+  margin-inline:-1.25rem; object-fit:cover; object-position:center;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+}
+@media (min-width:900px){ .heroBanner{ width:calc(100% + 4.5rem); margin-inline:-2.25rem; } }
+.page[data-brand="melbet"] .heroBanner,.page[data-brand="linebet"] .heroBanner{ aspect-ratio:728/110; }
+.heroUniverse{
+  grid-area:banner; width:calc(100% + 2.5rem); margin-inline:-1.25rem; min-height:9rem;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  background:
+    radial-gradient(60% 140% at 20% 0%, rgba(230,51,41,.55), transparent 60%),
+    radial-gradient(60% 140% at 85% 100%, rgba(139,92,246,.5), transparent 60%),
+    linear-gradient(120deg,#160a12,#0d0a1c);
+  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 60%,transparent 100%);
+}
+.heroUniverse span{
+  font-family:var(--font-display),system-ui,sans-serif; font-size:clamp(5rem,18vw,10rem); line-height:1;
+  letter-spacing:.04em; color:transparent;
+  background:linear-gradient(100deg,#ff5a4e,#ffb199 45%,#b79cff);
+  -webkit-background-clip:text; background-clip:text; opacity:.9;
+}
+.badge{ margin-top:.4rem; color:#fff; background:color-mix(in srgb, var(--xbt-accent) 26%, transparent);
+  border:1px solid color-mix(in srgb, var(--xbt-accent) 55%, transparent);
+  border-radius:999px; padding:.45rem .85rem; width:fit-content; }
+.badge i{ background:var(--xbt-accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--xbt-accent) 25%, transparent); }
+.logo{ margin-top:.9rem; }
+.logo img{ max-width:200px; border-radius:.9rem; box-shadow:0 14px 34px -14px rgba(0,0,0,.7); }
+h1.title{ font-size:clamp(2rem,6.4vw,3.4rem); line-height:1.04; letter-spacing:.005em; text-transform:uppercase; }
+.intro{ font-size:1.05rem; color:#dbe6f5; max-width:38rem; }
+.facts li{ background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.16); color:#fff; padding:.55rem .95rem; }
+.codeCard{
+  position:relative; border:0; border-radius:1.3rem; padding:1.4rem 1.25rem 1.25rem;
+  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 26px 50px -22px rgba(0,0,0,.75);
+  backdrop-filter:blur(8px);
+}
+.codeCard::before,.codeCard::after{
+  content:""; position:absolute; top:52%; width:26px; height:26px; border-radius:50%;
+  background:#0b1220; transform:translateY(-50%);
+}
+.codeCard::before{ inset-inline-start:-13px; } .codeCard::after{ inset-inline-end:-13px; }
+.copyButton{ border:2px dashed color-mix(in srgb, var(--xbt-accent) 75%, #fff 10%); background:rgba(5,10,20,.72); border-radius:1rem; padding:1.15rem 1rem; }
+.copyButton bdi{ font-size:clamp(1.9rem,7vw,2.6rem); color:#fff; }
+.copyButton span{ color:var(--xbt-accent); }
+.page .cta{
+  min-height:58px; border-radius:1rem; font-size:1.02rem; letter-spacing:.01em; color:#fff;
+  background:linear-gradient(100deg,var(--xbt-accent),var(--xbt-accent-2));
+  box-shadow:0 16px 34px -14px var(--xbt-glow);
+}
+.page[data-brand="melbet"] .cta{ color:#1a1200; }
+.page .ctaSecondary{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.28); color:#fff; box-shadow:none; }
+.section{
+  margin-top:1.4rem; padding:1.4rem 1.15rem; border-radius:1.4rem;
+  border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+}
+@media (min-width:900px){ .section{ padding:1.9rem 1.8rem; } }
+.section > h2{ font-size:clamp(1.55rem,4.6vw,2.3rem); text-transform:uppercase; line-height:1.08; }
+.tier{ border:0; border-radius:1.2rem; padding:1.25rem 1.1rem;
+  background:linear-gradient(155deg,color-mix(in srgb, var(--xbt-accent) 30%, #0d1626),#0d1626 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16); }
+.tier strong{ font-size:2.3rem; color:#fff; }
+.tier p{ color:#dbe6f5; }
+.tableWrap{ border-radius:1.1rem; border-color:rgba(255,255,255,.14); background:rgba(5,10,20,.45); }
+.table thead th{ background:color-mix(in srgb, var(--xbt-accent) 24%, #0d1626); color:#fff; }
+.table tbody tr:hover{ background:color-mix(in srgb, var(--xbt-accent) 10%, transparent); }
+.search{ background:rgba(5,10,20,.6); border-radius:999px; padding-inline:1.2rem; }
+.filterBtn[aria-pressed="true"]{ background:linear-gradient(100deg,var(--xbt-accent),var(--xbt-accent-2)); border-color:transparent; }
+.step{ border:0; border-radius:1.2rem; background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)); }
+.step span{ display:inline-flex; width:2.4rem; height:2.4rem; align-items:center; justify-content:center;
+  border-radius:50%; color:#fff; font-size:1.05rem;
+  background:linear-gradient(120deg,var(--xbt-accent),var(--xbt-accent-2)); }
+.page[data-brand="melbet"] .step span{ color:#1a1200; }
+.check{ border-radius:1.1rem; }
+.faqItem{ border-radius:1.1rem; background:rgba(5,10,20,.4); }
+.stickyBar{
+  position:fixed; inset-inline:.75rem; bottom:calc(.75rem + env(safe-area-inset-bottom)); z-index:40;
+  display:flex; gap:.6rem; padding:.6rem; border-radius:1.15rem;
+  background:rgba(8,13,24,.92); border:1px solid color-mix(in srgb, var(--xbt-accent) 50%, transparent);
+  box-shadow:0 20px 44px -16px rgba(0,0,0,.8); backdrop-filter:blur(10px);
+}
+@media (min-width:900px){ .stickyBar{ display:none; } }
+.stickyCode{
+  flex:1 1 46%; min-height:52px; border-radius:.85rem; cursor:pointer; font:inherit; color:#fff;
+  display:flex; align-items:center; justify-content:center; gap:.6rem; flex-wrap:wrap;
+  border:2px dashed color-mix(in srgb, var(--xbt-accent) 75%, #fff 10%); background:rgba(255,255,255,.05);
+}
+.stickyCode bdi{ font-family:var(--font-mono),ui-monospace,monospace; font-weight:700; font-size:1.15rem; }
+.stickyCode span{ font-size:.8rem; font-weight:700; color:var(--xbt-accent); }
+.stickyCta{
+  flex:1 1 54%; min-height:52px; border-radius:.85rem; color:#fff; font-weight:700; text-decoration:none;
+  display:flex; align-items:center; justify-content:center; text-align:center; padding:.6rem .8rem;
+  background:linear-gradient(100deg,var(--xbt-accent),var(--xbt-accent-2));
+}
+.page[data-brand="melbet"] .stickyCta{ color:#1a1200; }
+.stickyCode:focus-visible,.stickyCta:focus-visible{ outline:3px solid var(--xbt-accent); outline-offset:2px; }

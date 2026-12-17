@@ -14,10 +14,16 @@ export type PromoRefonteLang = 'fr' | 'en' | 'ar'
 export type PromoRefonteBrand = 'melbet' | 'linebet' | '888starz'
 
 const BRANDS = {
-  melbet: { name: 'MelBet', code: 'Bttswin', logo: '/logos/melbet-logo.jpg', signup: AFFILIATE.melbet, download: AFFILIATE.melbetDownload },
-  linebet: { name: 'LineBet', code: 'VISION221', logo: '/logos/linebet-logo.jpg', signup: AFFILIATE.linebet, download: AFFILIATE.linebetDownload },
-  '888starz': { name: '888Starz', code: 'btts221', logo: '/logos/888starz-logo.jpg', signup: AFFILIATE.star888, download: AFFILIATE.star888Download },
+  melbet: { name: 'MelBet', code: 'Bttswin', logo: '/logos/melbet-logo.jpg', signup: AFFILIATE.melbet, download: AFFILIATE.melbetDownload, banner: { fr: '/promo-banners/melbet.svg', en: '/promo-banners/melbet.svg', ar: '/promo-banners/melbet.svg' }, bannerW: 728, bannerH: 90 },
+  linebet: { name: 'LineBet', code: 'VISION221', logo: '/logos/linebet-logo.jpg', signup: AFFILIATE.linebet, download: AFFILIATE.linebetDownload, banner: { fr: '/promo-banners/linebet-fr.svg', en: '/promo-banners/linebet-en.svg', ar: '/promo-banners/linebet-en.svg' }, bannerW: 600, bannerH: 94 },
+  '888starz': { name: '888Starz', code: 'btts221', logo: '/logos/888starz-logo.jpg', signup: AFFILIATE.star888, download: AFFILIATE.star888Download, banner: null, bannerW: 0, bannerH: 0 },
 } as const
+
+const BANNER_ALT: Record<PromoRefonteBrand, Record<PromoRefonteLang, string>> = {
+  melbet: { fr: 'Univers visuel MelBet', en: 'MelBet visual identity', ar: 'الهوية البصرية MelBet' },
+  linebet: { fr: 'LineBet — obtenir un bonus', en: 'LineBet — get bonus', ar: 'LineBet — احصل على مكافأة' },
+  '888starz': { fr: '', en: '', ar: '' },
+}
 
 type Copy = {
   badge: string; intro: string; facts: string[]; codeLabel: string; copy: string; copied: string; copyFailed: string
@@ -375,8 +381,13 @@ export default function PromoRefonte({ brand, lang, variant = 'main', showDownlo
   }
 
   return (
-    <div className={styles.page} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-refonte={brand}>
+    <div className={styles.page} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-promo-refonte={brand} data-brand={brand}>
       <section className={styles.hero}>
+        {b.banner ? (
+          <img className={styles.heroBanner} src={b.banner[lang]} alt={BANNER_ALT[brand][lang]} width={b.bannerW} height={b.bannerH} fetchPriority="high" />
+        ) : (
+          <div className={styles.heroUniverse} aria-hidden="true"><span>888</span></div>
+        )}
         <p className={styles.badge}>{t.badge} · {promoUpdatedLabel(lang)}</p>
         <img className={styles.logo} src={b.logo} alt={b.name} width={180} height={64} />
         <h1 className={styles.title}>{h1}</h1>
@@ -441,6 +452,12 @@ export default function PromoRefonte({ brand, lang, variant = 'main', showDownlo
         </div>
         <p className={styles.footerNote}>{t.responsible}</p>
       </section>
+      <div className={styles.stickyBar}>
+        <button type="button" className={styles.stickyCode} onClick={onCopy} data-cta={`promo-sticky-copy-${brand}-${lang}`} aria-label={`${b.code} — ${t.copy}`}>
+          <bdi dir="ltr">{b.code}</bdi><span>{copied === 'ok' ? t.copied : t.copy}</span>
+        </button>
+        <a className={styles.stickyCta} href={b.signup} target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta={`promo-sticky-signup-${brand}-${lang}`} onClick={() => trackAffiliateAction(brand, 'signup_cta_click', `promo-sticky-${lang}`)}>{t.signup}</a>
+      </div>
     </div>
   )
 }
