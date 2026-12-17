@@ -173,7 +173,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
 
           {/* Affiliation disclaimer */}
           <p className="text-center text-xs text-cendre mb-2 leading-relaxed">
-            {t.common.affiliate} {lang === 'fr' ? 'Les liens vers les bookmakers partenaires sont des liens d’affiliation rémunérés. BTTSPredict n’est pas affilié aux sociétés de paris mentionnées.' : ''}
+            {t.common.affiliate} {lang === 'fr' ? 'Les liens vers les opérateurs sont des liens d’affiliation rémunérés. BTTSPredict n’est pas affilié aux sociétés de paris mentionnées.' : ''}
           </p>
 
           {/* Identité éditeur */}
