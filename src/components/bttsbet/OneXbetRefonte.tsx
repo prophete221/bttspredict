@@ -287,7 +287,7 @@ export default function OneXbetRefonte({
               onClick={() => trackAffiliateAction('1xbet', 'download_click', `promo-apk-${lang}`)}
               data-cta="promo-apk-1xbet"
             >
-              {c.download}
+              <img className={styles.playIcon} src="/logos/google-play.svg" alt="" aria-hidden="true" width={22} height={22} /><span>{c.download}</span>
             </a>
           </div>
           <PromoCodeFeedback lang={lang} bookmaker="1xbet" />

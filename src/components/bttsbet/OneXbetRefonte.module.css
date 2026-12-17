@@ -76,6 +76,7 @@ h1.title { margin-top: .75rem; font-size: clamp(1.7rem, 5vw, 2.7rem); line-heigh
   background: var(--xbt-accent); color: #fff; min-height: 52px;
 }
 .page .ctaSecondary { background: transparent; color: var(--at-text-1, #f4f7fb); border: 1px solid var(--at-line-strong, rgba(255,255,255,.25)); }
+.playIcon { width: 22px; height: 22px; flex: 0 0 auto; }
 .disclosure { margin-top: .9rem; font-size: .8rem; line-height: 1.6; color: var(--at-text-3, #93a4bb); }
 .section { margin-top: 2rem; }
 .section > h2 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); font-weight: 700; }

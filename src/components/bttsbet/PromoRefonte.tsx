@@ -389,7 +389,7 @@ export default function PromoRefonte({ brand, lang, variant = 'main', showDownlo
           </button>
           <div className={styles.actions}>
             <a className={styles.cta} href={b.signup} target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta={`promo-signup-${brand}-${lang}`} onClick={() => trackAffiliateAction(brand, 'signup_cta_click', `promo-hero-${lang}`)}>{t.signup}</a>
-            {showDownload && <a className={`${styles.cta} ${styles.ctaSecondary}`} href={b.download} target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta={`promo-apk-${brand}-${lang}`} onClick={() => trackAffiliateAction(brand, 'download_click', `promo-apk-${lang}`)}>{t.download}</a>}
+            {showDownload && <a className={`${styles.cta} ${styles.ctaSecondary}`} href={b.download} target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta={`promo-apk-${brand}-${lang}`} onClick={() => trackAffiliateAction(brand, 'download_click', `promo-apk-${lang}`)}><img className={styles.playIcon} src="/logos/google-play.svg" alt="" aria-hidden="true" width={22} height={22} /><span>{t.download}</span></a>}
           </div>
           <PromoCodeFeedback lang={lang} bookmaker={brand} />
           <p className={styles.disclosure} data-affiliate-disclosure="operator">{t.disclosure}</p>
