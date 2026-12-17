@@ -22,30 +22,33 @@ const BOOKMAKERS = [
 describe('titles SEO transactionnels', () => {
   it.each(BOOKMAKERS)('$brand : title FR contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'fr')
-    expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
+    if (key === '1xbet') expect(title).toMatch(new RegExp(`^Code promo 1xBet [a-zéû]+ ${PROMO_CURRENT_YEAR} :`))
+    else expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
     expect(title.length).toBeLessThanOrEqual(65)
     if (key === 'melbet') expect(title).toContain('bonus 200 %')
-    else if (key === '1xbet') expect(title).toContain('bonus 100 à 300 % selon le pays')
+    else if (key === '1xbet') expect(title).toContain('vipbtts, bonus jusqu’à 300 %')
     else expect(title).not.toMatch(/bonus de 300 ?%|bonus 200 ?%/)
   })
 
   it.each(BOOKMAKERS)('$brand : title EN contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'en')
-    expect(title).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
+    if (key === '1xbet') expect(title).toMatch(new RegExp(`^1xBet Promo Code [A-Z][a-z]+ ${PROMO_CURRENT_YEAR}:`))
+    else expect(title).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
     expect(title.length).toBeLessThanOrEqual(70)
     if (key === 'melbet') expect(title).toContain('200% bonus')
-    else if (key === '1xbet') expect(title).toContain('100% to 300% bonus by country')
+    else if (key === '1xbet') expect(title).toContain('vipbtts, Welcome Bonus up to 300%')
     else expect(title).not.toMatch(/300% Bonus|200% bonus/)
   })
 
   it.each(BOOKMAKERS)('$brand : title AR contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'ar')
-    expect(title).toContain(`برومو كود ${brand} ${PROMO_CURRENT_YEAR}`)
+    if (key === '1xbet') expect(title).toContain(`برومو كود 1xBet`)
+    else expect(title).toContain(`برومو كود ${brand} ${PROMO_CURRENT_YEAR}`)
     expect(title).toContain(code)
     if (key === 'melbet') expect(title).toContain('بونص 200%')
-    else if (key === '1xbet') expect(title).toContain('بونص 100% إلى 300% حسب البلد')
+    else if (key === '1xbet') expect(title).toContain('vipbtts — مكافأة ترحيب حتى 300%')
     else expect(title).not.toMatch(/بونص 300%|بونص 200%/)
   })
 
@@ -77,7 +80,7 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description.length).toBeLessThanOrEqual(180)
     if (key === 'melbet') expect(description).toContain('200 %')
     else if (key === '1xbet') {
-      expect(description).toContain('100 % à 300 % selon le pays')
+      expect(description).toContain('bonus de bienvenue de 100 % à 300 % selon le pays')
       expect(description).not.toMatch(/78 ?000|wagering x5|30 jours/)
     } else expect(description).not.toMatch(/300 ?%|200 ?%|78 ?000|130 ?000|wagering x5|30 jours/)
   })
@@ -90,7 +93,7 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description.length).toBeLessThanOrEqual(180)
     if (key === 'melbet') expect(description).toContain('200%')
     else if (key === '1xbet') {
-      expect(description).toContain('100% to 300% bonus depending on the country')
+      expect(description).toContain('100% to 300% welcome bonus depending on the country')
       expect(description).not.toMatch(/78,000|x5 wagering|30 days/)
     } else expect(description).not.toMatch(/300%|200%|78,000|130,000|x5 wagering|30 days/)
   })
@@ -102,7 +105,7 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain('+18')
     if (key === 'melbet') expect(description).toContain('200%')
     else if (key === '1xbet') {
-      expect(description).toContain('100% إلى 300% حسب البلد')
+      expect(description).toContain('مكافأة ترحيب من 100% إلى 300% حسب البلد')
       expect(description).not.toMatch(/78,000/)
     } else expect(description).not.toMatch(/300%|200%|78,000|130,000/)
   })

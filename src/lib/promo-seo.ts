@@ -110,9 +110,10 @@ export function promoSeoTitle(
     return `برومو كود Linebet ${year}: VISION221`
   }
   if (bookmaker === '1xbet') {
-    if (lang === 'fr') return `Code promo 1xBet ${year} : vipbtts — bonus 100 à 300 % selon le pays`
-    if (lang === 'en') return `1xBet Promo Code ${year}: vipbtts — 100% to 300% bonus by country`
-    return `برومو كود 1xBet ${year}: vipbtts — بونص 100% إلى 300% حسب البلد`
+    const { month } = reviewParts()
+    if (lang === 'fr') return `Code promo 1xBet ${FR_MONTHS[month]} ${year} : vipbtts, bonus jusqu’à 300 %`
+    if (lang === 'en') return `1xBet Promo Code ${EN_MONTHS[month]} ${year}: vipbtts, Welcome Bonus up to 300%`
+    return `برومو كود 1xBet ${AR_MONTHS[month]} ${year}: vipbtts — مكافأة ترحيب حتى 300%`
   }
   if (variant === 'senegal') {
     if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221`
@@ -143,9 +144,9 @@ export function promoSeoDescription(
     return `برومو كود Linebet VISION221: تعرّف على الرمز الترويجي والعروض المتاحة في بلدك. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
-    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de 100 % à 300 % selon le pays, plafonds par marché dans le tableau. Guide d’utilisation et conditions à vérifier. 18+.`
-    if (lang === 'en') return `1xBet promo code vipbtts ${year}: 100% to 300% bonus depending on the country, with caps by market. Usage guide and terms to check. 18+.`
-    return `برومو كود 1xBet vipbtts ${year}: مكافأة من 100% إلى 300% حسب البلد، مع سقوف كل سوق في الجدول. دليل الاستخدام والشروط. +18.`
+    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de bienvenue de 100 % à 300 % selon le pays sur le premier dépôt. Code à saisir à l’inscription, plafonds par marché dans le tableau. 18+.`
+    if (lang === 'en') return `1xBet promo code vipbtts ${year}: 100% to 300% welcome bonus depending on the country on your first deposit. Enter the code at registration, caps by market in the table. 18+.`
+    return `برومو كود 1xBet vipbtts ${year}: مكافأة ترحيب من 100% إلى 300% حسب البلد على الإيداع الأول. أدخل الرمز عند التسجيل، وسقوف كل سوق في الجدول. +18.`
   }
   if (bookmaker === 'melbet') {
     if (lang === 'fr') return `Code promo MelBet Bttswin : bonus de bienvenue de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. 18+.`

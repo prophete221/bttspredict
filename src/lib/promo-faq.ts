@@ -27,6 +27,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   '1xbet': {
     fr: [
       { q: 'Quel est le code promo 1xBet ?', a: 'Le code promo à saisir chez 1xBet est vipbtts en minuscules.' },
+      { q: 'Où saisir le code promo 1xBet vipbtts ?', a: 'Dans le champ du code promotionnel du formulaire d’inscription 1xBet, avant de confirmer la création du compte. Copiez vipbtts en minuscules, sans espace.' },
       { q: 'Quel bonus donne le code vipbtts ?', a: 'Le bonus va de 100 % à 300 % selon le pays, avec un plafond propre à chaque marché. Le tableau de cette page donne le pourcentage et le plafond des 99 marchés. Vérifiez l’offre affichée dans votre compte avant tout dépôt.' },
       { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum est affiché par 1xBet lors de l’inscription, avec les conditions de mise et la durée de validité.' },
       { q: 'Une vérification d’identité peut-elle être demandée ?', a: 'Oui. 1xBet peut demander des justificatifs pour vérifier votre identité ou votre compte, conformément à ses règles et aux exigences locales.' },
@@ -34,6 +35,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ],
     en: [
       { q: 'What is the 1xBet promo code?', a: 'Enter the promo code vipbtts in lowercase in the field provided by 1xBet.' },
+      { q: 'Where do I enter the 1xBet promo code vipbtts?', a: 'In the promo-code field on the 1xBet registration form, before confirming your account. Copy vipbtts in lowercase, with no spaces.' },
       { q: 'What bonus does vipbtts provide?', a: 'The bonus ranges from 100% to 300% depending on the country, with a cap for each market. The table on this page lists the percentage and cap for 99 markets. Check the offer shown in your account before depositing.' },
       { q: 'What is the minimum deposit?', a: 'The minimum deposit is shown by 1xBet during registration, together with the wagering requirements and validity period.' },
       { q: 'Can identity verification be required?', a: 'Yes. 1xBet may request documents to verify your identity or account under its rules and local requirements.' },
@@ -41,6 +43,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ],
     ar: [
       { q: 'ما الرمز الترويجي لدى 1xBet؟', a: 'رمز 1xBet الترويجي هو vipbtts أدخله بالأحرف الصغيرة في الخانة المخصصة لذلك.' },
+      { q: 'أين أُدخل برومو كود 1xBet vipbtts؟', a: 'في خانة الرمز الترويجي بنموذج التسجيل لدى 1xBet، قبل تأكيد إنشاء الحساب. انسخ vipbtts بالأحرف الصغيرة دون مسافات.' },
       { q: 'ما المكافأة التي يمنحها vipbtts؟', a: 'تتراوح المكافأة بين 100% و300% حسب البلد، مع سقف خاص بكل سوق. ويعرض جدول هذه الصفحة النسبة والسقف لـ99 سوقاً. تحقق من العرض الظاهر في حسابك قبل الإيداع.' },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'يظهر الحد الأدنى للإيداع لدى 1xBet أثناء التسجيل، مع متطلبات الرهان ومدة الصلاحية.' },
       { q: 'هل يمكن طلب التحقق من الهوية؟', a: 'نعم. قد تطلب 1xBet مستندات للتحقق من هويتك أو حسابك وفق قواعدها والمتطلبات المحلية.' },

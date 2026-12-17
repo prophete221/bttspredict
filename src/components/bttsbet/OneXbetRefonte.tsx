@@ -19,7 +19,7 @@ const COPY = {
   fr: {
     badge: 'Code promo 1xBet Global',
     intro:
-      'Le code promo 1xBet est vipbtts, en minuscules. Le bonus va de 100 % à 300 % selon le pays, avec un plafond propre à chaque marché. Trouvez votre pays dans le tableau ci-dessous, copiez le code, puis vérifiez l’offre affichée dans votre compte avant tout dépôt.',
+      'Le code promo 1xBet est vipbtts, en minuscules. Le bonus de bienvenue va de 100 % à 300 % selon le pays sur le premier dépôt, avec un plafond propre à chaque marché. Trouvez votre pays dans le tableau ci-dessous, copiez le code, puis vérifiez l’offre affichée dans votre compte avant tout dépôt.',
     facts: ['Bonus 100 % à 300 % selon le pays', '99 marchés dans le tableau', 'Code exact : vipbtts'],
     codeLabel: 'Votre code promo 1xBet',
     copy: 'Copier le code',
@@ -65,7 +65,7 @@ const COPY = {
   en: {
     badge: '1xBet Global promo code',
     intro:
-      'The 1xBet promo code is vipbtts, in lowercase. The bonus ranges from 100% to 300% depending on the country, with a cap for each market. Find your country in the table below, copy the code, then check the offer shown in your account before depositing.',
+      'The 1xBet promo code is vipbtts, in lowercase. The welcome bonus ranges from 100% to 300% depending on the country on your first deposit, with a cap for each market. Find your country in the table below, copy the code, then check the offer shown in your account before depositing.',
     facts: ['100% to 300% bonus by country', '99 markets in the table', 'Exact code: vipbtts'],
     codeLabel: 'Your 1xBet promo code',
     copy: 'Copy code',
@@ -111,7 +111,7 @@ const COPY = {
   ar: {
     badge: 'الرمز الترويجي 1xBet العالمي',
     intro:
-      'الرمز الترويجي لدى 1xBet هو vipbtts بالأحرف الصغيرة. تتراوح المكافأة بين 100% و300% حسب البلد، مع سقف خاص بكل سوق. ابحث عن بلدك في الجدول أدناه، وانسخ الرمز، ثم تحقق من العرض الظاهر في حسابك قبل أي إيداع.',
+      'الرمز الترويجي لدى 1xBet هو vipbtts بالأحرف الصغيرة. تتراوح مكافأة الترحيب بين 100% و300% حسب البلد على الإيداع الأول، مع سقف خاص بكل سوق. ابحث عن بلدك في الجدول أدناه، وانسخ الرمز، ثم تحقق من العرض الظاهر في حسابك قبل أي إيداع.',
     facts: ['مكافأة من 100% إلى 300% حسب البلد', '99 سوقاً في الجدول', 'الرمز الدقيق: vipbtts'],
     codeLabel: 'رمزك الترويجي لدى 1xBet',
     copy: 'نسخ الرمز',
