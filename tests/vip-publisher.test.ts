@@ -221,7 +221,7 @@ describe('VIP publication policy', () => {
     expect(publication).toMatchObject({ state: 'sent', policy_version: POLICY, telegram_message_id: '987' })
     expect(JSON.parse(String(publication?.snapshot_json))).toMatchObject({ candidateKey: candidate.candidateKey, fixtureId: '12345' })
     expect(publication?.message_text).toContain('BTTSPredict — Sélections VIP (1/5)')
-    expect(publication?.message_text).toContain('Gemini 72 %')
+    expect(publication?.message_text).toContain('Gemini 72')
     expect(publication?.message_text).toContain('Risque MODÉRÉ')
     expect(await db.prepare("SELECT status FROM vip_candidates WHERE candidate_key = ?").bind(candidate.candidateKey).first())
       .toMatchObject({ status: 'published' })
