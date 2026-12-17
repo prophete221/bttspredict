@@ -13,41 +13,38 @@ import { PROMO_REVIEW_DATE, PROMO_CURRENT_YEAR } from '../src/lib/promo-build-da
 const ROOT = resolve(__dirname, '..')
 
 const BOOKMAKERS = [
-  { key: 'linebet', brand: 'Linebet', code: 'VISION221' },
+  { key: 'linebet', brand: 'LineBet', code: 'VISION221' },
   { key: '1xbet', brand: '1xBet', code: 'vipbtts' },
-  { key: 'melbet', brand: 'Melbet', code: 'Bttswin' },
+  { key: 'melbet', brand: 'MelBet', code: 'Bttswin' },
   { key: '888starz', brand: '888Starz', code: 'btts221' },
 ] as const
 
 describe('titles SEO transactionnels', () => {
   it.each(BOOKMAKERS)('$brand : title FR contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'fr')
-    if (key === '1xbet') expect(title).toMatch(new RegExp(`^Code promo 1xBet [a-zéû]+ ${PROMO_CURRENT_YEAR} :`))
-    else expect(title).toContain(`Code promo ${brand} ${PROMO_CURRENT_YEAR}`)
+    expect(title).toMatch(new RegExp(`^Code promo ${brand} [a-zéû]+ ${PROMO_CURRENT_YEAR} :`))
     expect(title).toContain(code)
     expect(title.length).toBeLessThanOrEqual(65)
-    if (key === 'melbet') expect(title).toContain('bonus 200 %')
+    if (key === 'melbet' || key === '888starz') expect(title).toContain('bonus 200 %')
     else if (key === '1xbet') expect(title).toContain('vipbtts, bonus jusqu’à 300 %')
     else expect(title).not.toMatch(/bonus de 300 ?%|bonus 200 ?%/)
   })
 
   it.each(BOOKMAKERS)('$brand : title EN contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'en')
-    if (key === '1xbet') expect(title).toMatch(new RegExp(`^1xBet Promo Code [A-Z][a-z]+ ${PROMO_CURRENT_YEAR}:`))
-    else expect(title).toContain(`${brand} Promo Code ${PROMO_CURRENT_YEAR}`)
+    expect(title).toMatch(new RegExp(`^${brand} Promo Code [A-Z][a-z]+ ${PROMO_CURRENT_YEAR}:`))
     expect(title).toContain(code)
     expect(title.length).toBeLessThanOrEqual(70)
-    if (key === 'melbet') expect(title).toContain('200% bonus')
+    if (key === 'melbet' || key === '888starz') expect(title).toContain('200% Bonus')
     else if (key === '1xbet') expect(title).toContain('vipbtts, Welcome Bonus up to 300%')
     else expect(title).not.toMatch(/300% Bonus|200% bonus/)
   })
 
   it.each(BOOKMAKERS)('$brand : title AR contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'ar')
-    if (key === '1xbet') expect(title).toContain(`برومو كود 1xBet`)
-    else expect(title).toContain(`برومو كود ${brand} ${PROMO_CURRENT_YEAR}`)
+    expect(title).toContain(`برومو كود ${brand}`)
     expect(title).toContain(code)
-    if (key === 'melbet') expect(title).toContain('بونص 200%')
+    if (key === 'melbet' || key === '888starz') expect(title).toContain('بونص 200%')
     else if (key === '1xbet') expect(title).toContain('vipbtts — مكافأة ترحيب حتى 300%')
     else expect(title).not.toMatch(/بونص 300%|بونص 200%/)
   })
@@ -78,7 +75,7 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain(code)
     expect(description).toContain('18+')
     expect(description.length).toBeLessThanOrEqual(180)
-    if (key === 'melbet') expect(description).toContain('200 %')
+    if (key === 'melbet' || key === '888starz') expect(description).toContain('200 %')
     else if (key === '1xbet') {
       expect(description).toContain('bonus de bienvenue de 100 % à 300 % selon le pays')
       expect(description).not.toMatch(/78 ?000|wagering x5|30 jours/)
@@ -91,7 +88,7 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain(code)
     expect(description).toContain('18+')
     expect(description.length).toBeLessThanOrEqual(180)
-    if (key === 'melbet') expect(description).toContain('200%')
+    if (key === 'melbet' || key === '888starz') expect(description).toContain('200%')
     else if (key === '1xbet') {
       expect(description).toContain('100% to 300% welcome bonus depending on the country')
       expect(description).not.toMatch(/78,000|x5 wagering|30 days/)
@@ -103,7 +100,7 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain('برومو كود')
     expect(description).toContain(code)
     expect(description).toContain('+18')
-    if (key === 'melbet') expect(description).toContain('200%')
+    if (key === 'melbet' || key === '888starz') expect(description).toContain('200%')
     else if (key === '1xbet') {
       expect(description).toContain('مكافأة ترحيب من 100% إلى 300% حسب البلد')
       expect(description).not.toMatch(/78,000/)
@@ -111,11 +108,19 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
   })
 
   it('ne contient aucune promesse universelle ni condition commerciale ancienne', () => {
-    for (const key of ['linebet', '888starz'] as const) {
+    for (const key of ['linebet'] as const) {
       for (const lang of ['fr', 'en', 'ar'] as const) {
         const text = `${promoSeoTitle(key, lang)} ${promoSeoDescription(key, lang)}`
         expect(text).not.toMatch(/tous les pays du monde|every country worldwide|جميع دول العالم|300 ?%|bonus 200 ?%|78 ?000|130 ?000|wagering x5|x5 wagering|30 jours|30 days/)
       }
+    }
+  })
+
+  it('888Starz : bonus 200 % établi, jamais 300 % ni cashback', () => {
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      const text = `${promoSeoTitle('888starz', lang)} ${promoSeoDescription('888starz', lang)}`
+      expect(text).toMatch(/200 ?%/)
+      expect(text).not.toMatch(/300 ?%|cashback|tours gratuits|free spins/i)
     }
   })
 

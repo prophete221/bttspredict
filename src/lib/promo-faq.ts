@@ -68,6 +68,8 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Are the terms identical in every country?', a: 'No. Currency, minimum deposit, caps, wagering, odds, eligible bets, validity, payments and withdrawals may vary by country.' },
     ],
     ar: [
+      { q: 'ما برومو كود MelBet؟', a: 'الرمز الترويجي لدى MelBet هو Bttswin بحرف B كبير. أدخله في خانة الرمز بنموذج التسجيل.' },
+      { q: 'هل توجد مكافأة رهان مجاني مع Bttswin؟', a: 'العرض الموضح في هذه الصفحة هو مكافأة الترحيب 200% في البلدان الاثني عشر المدرجة في الجدول. لا نعد برهان مجاني منفصل؛ تحقق من العرض الظاهر في حسابك.' },
       { q: 'هل رمز Bttswin نشط؟', a: 'نعم. يعمل Bttswin في البلدان التي تتوفر فيها MelBet، وفق توفر الخدمة محلياً.' },
       { q: 'ما نسبة المكافأة؟', a: 'تبلغ مكافأة الترحيب 200% في البلدان الاثني عشر المدرجة في الجدول. ويختلف الحد الأدنى للإيداع وسقف المكافأة حسب البلد.' },
       { q: 'ما الشروط في السنغال؟', a: 'يعمل Bttswin في السنغال. راجع العرض الظاهر في حسابك لدى MelBet لمعرفة الحد الأدنى للإيداع وسقوف المكافأة المطبقة.' },
@@ -79,19 +81,19 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
   '888starz': {
     fr: [
       { q: 'Quel est le code promo 888Starz ?', a: 'Le code est btts221, entièrement en minuscules.' },
-      { q: 'Quel bonus est proposé ?', a: 'Les offres 888Starz et leurs conditions dépendent du pays et du compte. Consultez le récapitulatif affiché par l’opérateur avant tout dépôt.' },
+      { q: 'Quel bonus donne le code btts221 ?', a: 'Le bonus de bienvenue est de 200 %. Le plafond, le dépôt minimum et les conditions sont affichés par 888Starz dans votre compte avant tout dépôt.' },
       { q: 'Comment utiliser btts221 ?', a: 'Saisissez btts221 dans le champ promotionnel proposé pendant l’inscription. Vérifiez que le code et l’offre apparaissent dans votre compte avant de déposer.' },
       { q: 'Le code est-il disponible dans tous les pays ?', a: 'La disponibilité de 888Starz et l’éligibilité à l’offre dépendent du pays. Consultez les conditions locales avant toute inscription.' },
     ],
     en: [
       { q: 'What is the 888Starz promo code?', a: 'The code is btts221, all lowercase.' },
-      { q: 'Which bonus is offered?', a: '888Starz offers and their terms depend on the country and account. Check the offer summary shown by the operator before depositing.' },
+      { q: 'What bonus does btts221 provide?', a: 'The welcome bonus is 200%. The cap, minimum deposit and terms are shown by 888Starz in your account before depositing.' },
       { q: 'How do I use btts221?', a: 'Enter btts221 in the promotional field provided during registration. Check that the code and offer appear in your account before depositing.' },
       { q: 'Is the code available in every country?', a: '888Starz availability and offer eligibility depend on the country. Check the local terms before registering.' },
     ],
     ar: [
       { q: 'ما الرمز الترويجي لدى 888Starz؟', a: 'الرمز هو btts221 وجميع أحرفه صغيرة.' },
-      { q: 'ما المكافأة المتاحة؟', a: 'تختلف عروض 888Starz وشروطها حسب البلد والحساب. راجع ملخص العرض الظاهر لدى المشغّل قبل الإيداع.' },
+      { q: 'ما المكافأة التي يمنحها btts221؟', a: 'مكافأة الترحيب 200%. ويظهر السقف والحد الأدنى للإيداع والشروط لدى 888Starz في حسابك قبل الإيداع.' },
       { q: 'كيف أستخدم btts221؟', a: 'أدخل btts221 في خانة الرمز الترويجي التي تظهر أثناء التسجيل. تحقق من ظهور الرمز والعرض في حسابك قبل الإيداع.' },
       { q: 'هل الرمز متاح في جميع البلدان؟', a: 'يعتمد توفر 888Starz وأهلية العرض على البلد. راجع الشروط المحلية قبل التسجيل.' },
     ],

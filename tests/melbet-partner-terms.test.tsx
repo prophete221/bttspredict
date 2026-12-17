@@ -59,7 +59,7 @@ describe('Melbet Bttswin country-specific terms', () => {
   it('uses MelBet-specific metadata aligned with Arabic Search Console intent', () => {
     const title = promoSeoTitle('melbet', 'ar')
     const description = promoSeoDescription('melbet', 'ar')
-    expect(title).toContain('برومو كود Melbet')
+    expect(title).toContain('برومو كود MelBet')
     expect(title).toContain('Bttswin')
     expect(title).toContain('200%')
     expect(description).toContain('برومو كود MelBet Bttswin')

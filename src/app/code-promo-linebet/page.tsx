@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
 import LinebetClient from './LinebetClient'
-import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
@@ -65,7 +64,6 @@ export default function CodePromoLinebetPage() {
       <Navbar />
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <LinebetClient />
-        <PromoValueContent bookmaker="linebet" lang="fr" />
         <PromoRelatedLinks bookmaker="linebet" lang="fr" />
       </main>
       <Footer />

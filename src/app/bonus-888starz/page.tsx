@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
 import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
@@ -72,7 +71,6 @@ export default function Bonus888StarzPage() {
       <ErrorBoundary><Navbar /></ErrorBoundary>
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <Star888Client />
-        <PromoValueContent bookmaker="888starz" lang="fr" />
         <PromoRelatedLinks bookmaker="888starz" lang="fr" />
       </main>
       <ErrorBoundary><Footer /></ErrorBoundary>

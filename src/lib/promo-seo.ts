@@ -28,9 +28,9 @@ export type PromoSeoLang = 'fr' | 'en' | 'ar'
 export type PromoSeoBookmaker = 'linebet' | '1xbet' | 'melbet' | '888starz'
 
 const BRAND: Record<PromoSeoBookmaker, string> = {
-  linebet: 'Linebet',
+  linebet: 'LineBet',
   '1xbet': '1xBet',
-  melbet: 'Melbet',
+  melbet: 'MelBet',
   '888starz': '888Starz',
 }
 
@@ -99,18 +99,23 @@ export function promoSeoTitle(
     if (lang === 'en') return `888Starz code tutorial ${year}: how to enter btts221`
     return `برومو كود 888Starz ${year}: شرح إدخال btts221 خطوة بخطوة`
   }
+  const { month } = reviewParts()
   if (bookmaker === 'melbet') {
-    if (lang === 'fr') return `Code promo Melbet ${year} : Bttswin — bonus 200 % selon le pays`
-    if (lang === 'en') return `Melbet Promo Code ${year}: Bttswin — 200% bonus by country`
-    return `برومو كود Melbet ${year}: Bttswin — بونص 200% حسب البلد`
+    if (lang === 'fr') return `Code promo MelBet ${FR_MONTHS[month]} ${year} : Bttswin, bonus 200 %`
+    if (lang === 'en') return `MelBet Promo Code ${EN_MONTHS[month]} ${year}: Bttswin, 200% Bonus`
+    return `برومو كود MelBet ${AR_MONTHS[month]} ${year}: Bttswin — بونص 200%`
   }
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet ${year} : VISION221`
-    if (lang === 'en') return `Linebet Promo Code ${year}: VISION221`
-    return `برومو كود Linebet ${year}: VISION221`
+    if (lang === 'fr') return `Code promo LineBet ${FR_MONTHS[month]} ${year} : VISION221`
+    if (lang === 'en') return `LineBet Promo Code ${EN_MONTHS[month]} ${year}: VISION221`
+    return `برومو كود LineBet ${AR_MONTHS[month]} ${year}: VISION221`
+  }
+  if (bookmaker === '888starz') {
+    if (lang === 'fr') return `Code promo 888Starz ${FR_MONTHS[month]} ${year} : btts221, bonus 200 %`
+    if (lang === 'en') return `888Starz Promo Code ${EN_MONTHS[month]} ${year}: btts221, 200% Bonus`
+    return `برومو كود 888Starz ${AR_MONTHS[month]} ${year}: btts221 — بونص 200%`
   }
   if (bookmaker === '1xbet') {
-    const { month } = reviewParts()
     if (lang === 'fr') return `Code promo 1xBet ${FR_MONTHS[month]} ${year} : vipbtts, bonus jusqu’à 300 %`
     if (lang === 'en') return `1xBet Promo Code ${EN_MONTHS[month]} ${year}: vipbtts, Welcome Bonus up to 300%`
     return `برومو كود 1xBet ${AR_MONTHS[month]} ${year}: vipbtts — مكافأة ترحيب حتى 300%`
@@ -139,8 +144,8 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo Linebet VISION221 : découvrez le code promo et les offres disponibles dans votre pays. 18+.`
-    if (lang === 'en') return `Linebet promo code VISION221: find the promo code and offers available in your country. 18+.`
+    if (lang === 'fr') return `Code promo LineBet VISION221 : code à saisir à l’inscription, offres disponibles dans votre pays et conditions à vérifier dans votre compte. 18+.`
+    if (lang === 'en') return `LineBet promo code VISION221: enter the code at registration, check offers in your country and terms in your account. 18+.`
     return `برومو كود Linebet VISION221: تعرّف على الرمز الترويجي والعروض المتاحة في بلدك. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
@@ -163,9 +168,9 @@ export function promoSeoDescription(
     if (lang === 'en') return `LineBet Senegal promo code ${year}: VISION221 and usage guide. 18+.`
     return `برومو كود LineBet السنغال ${year}: VISION221 ودليل الاستخدام. +18.`
   }
-  if (lang === 'fr') return `Code promo 888Starz ${year} : btts221 et guide d’utilisation. 18+.`
-  if (lang === 'en') return `888Starz promo code ${year}: btts221 and usage guide. 18+.`
-  return `برومو كود 888Starz ${year}: btts221 ودليل الاستخدام. +18.`
+  if (lang === 'fr') return `Code promo 888Starz btts221 : bonus de bienvenue de 200 %. Code à saisir à l’inscription, plafond et conditions à vérifier dans votre compte. 18+.`
+  if (lang === 'en') return `888Starz promo code btts221: 200% welcome bonus. Enter the code at registration, check the cap and terms in your account. 18+.`
+  return `برومو كود 888Starz btts221: مكافأة ترحيب 200%. أدخل الرمز عند التسجيل وتحقق من السقف والشروط في حسابك. +18.`
 }
 
 /**

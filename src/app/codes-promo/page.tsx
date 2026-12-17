@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Code promo btts221. Consultez les offres 888Starz disponibles dans votre pays et leurs conditions.',
+    offer: 'Code promo btts221 : bonus de bienvenue de 200 %. Vérifiez le plafond et les conditions dans votre compte.',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -186,7 +186,7 @@ export default function CodesPromoHubPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Comment utiliser un code promo : les 4 étapes</h2>
           <ol className={styles.steps}>
-            <li><strong>01 — Copier le code exact</strong> : respectez la casse (vipbtts en minuscules ; VISION221, Bttswin, btts221 avec leurs majuscules).</li>
+            <li><strong>01 — Copier le code exact</strong> : respectez la casse (vipbtts et btts221 en minuscules ; VISION221 en majuscules ; Bttswin avec un B majuscule).</li>
             <li><strong>02 — Ouvrir l’inscription</strong> : suivez le parcours proposé par l’opérateur et saisissez le code dans le champ promotionnel affiché.</li>
             <li><strong>03 — Activer l’offre</strong> : l’offre et ses conditions exactes apparaissent dans votre compte.</li>
             <li><strong>04 — Lire les modalités</strong> : les règles affichées par l’opérateur dans votre compte détaillent l’activation et l’usage des avantages confirmés.</li>
@@ -206,7 +206,7 @@ export default function CodesPromoHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent ; les offres et conditions varient selon le pays.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent ; bonus de bienvenue de 200 % dans les douze pays du tableau de la page MelBet, conditions selon le pays.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>
@@ -215,6 +215,9 @@ export default function CodesPromoHubPage() {
           </div>
         </section>
 
+        <p className={styles.disclaimer} data-affiliate-disclosure="operator">
+          Les liens vers les opérateurs sont affiliés. BTTSPredict peut percevoir une commission, sans modifier le prix payé.
+        </p>
         <p className={styles.disclaimer}>
           Jeu interdit aux moins de 18 ans. Les paris sportifs comportent des risques : misez uniquement ce que vous pouvez vous permettre de perdre.
           La disponibilité des services et des offres dépend du pays et des règles de chaque opérateur. Vérifiez les conditions affichées avant tout dépôt.

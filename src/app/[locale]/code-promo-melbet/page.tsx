@@ -1,7 +1,8 @@
 import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
+import Navbar from '@/components/bttsbet/Navbar'
+import PromoRefonte from '@/components/bttsbet/PromoRefonte'
 import MelbetPartnerConditions from '@/components/bttsbet/MelbetPartnerConditions'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
@@ -79,7 +80,8 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="melbet" />
+      <Navbar />
+      <main id="main-content"><PromoRefonte brand="melbet" lang={lang} /></main>
       <MelbetPartnerConditions lang={lang} />
       <PromoRelatedLinks bookmaker="melbet" lang={lang} />
     </>

@@ -43,7 +43,7 @@ const COPY = {
     colPercent: 'Bonus',
     colCap: 'Plafond du bonus',
     colWithCode: 'Plafond avec code promo',
-    empty: 'Aucun pays ne correspond à cette recherche dans le barème communiqué.',
+    empty: 'Aucun pays ne correspond à cette recherche dans le tableau.',
     sourceNote:
       'Les conditions complètes de l’offre sont affichées par 1xBet lors de l’inscription.',
     stepsTitle: 'Comment utiliser le code vipbtts',
