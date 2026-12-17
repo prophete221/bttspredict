@@ -3201,3 +3201,76 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Diagnostic établi par les logs du workflow et par lecture du code source du `main`.
 - La nouvelle branche a été créée ; aucun commit de correction ni PR n'est encore créé dans cette entrée.
 - Le travail reste en cours jusqu'à la vérification publique après le transfert HTML.
+
+
+---
+
+# CONTINUITÉ — PUBLICATION PROMOTIONNELLE CONTRÔLÉE ET MISSION 3 — 17 DÉCEMBRE 2026
+
+## 1. Référence GitHub vérifiée
+- Dépôt : `prophete221/bttspredict`.
+- Branche par défaut : `main`.
+- SHA de `main` vérifié avant création de cette branche : `ff30dedc350e84357384251929abaa5affe72674`.
+- Ce SHA est un commit automatique de mise à jour de données (`chore: auto-update data [skip ci]`), daté du 17/12/2026 à 04:07 UTC. Il touche les fichiers publics de pronostics, d'archives, de contexte équipes, de transferts et d'historique ; ces données ne sont pas modifiées par la présente mise à jour documentaire.
+- Branche documentaire neuve : `docs/roadmap-deployment-and-mission3-2026-12-17`, créée directement depuis ce SHA de `main`.
+- PR #243 : fusionnée le 16/12/2026 à 23:41:18 UTC ; merge SHA `9261cf4889ea45cd127a635116d6a590b2a85f9c`.
+- PR #242 : fusionnée ; merge SHA `f72cbcec99d67a54a1ef5939ab73ee13fa95e09c`.
+- Les anciennes PR/branches listées dans la liste noire initiale restent interdites. Les PR #231, #232, #233 et #234 ne deviennent pas des bases de travail parce qu'elles apparaissent encore ouvertes dans les résultats GitHub consultés.
+
+## 2. Publication de la PR #243 — résultat vérifié
+- Workflow de production : [run #49934010751](https://github.com/prophete221/bttspredict/actions/runs/49934010751), workflow `Build & Deploy to bttspredict.com`, déclenché par le push du merge SHA #243.
+- État GitHub : `completed / success`; job `deploy` terminé avec succès.
+- Plan FTP contrôlé dans les logs : `codeOnly=true`, `historyJsonMode=false`, `renderedPages=true`, `includeRenderedPages=true`; 1 886 fichiers autorisés, 65 881 552 octets. Les 477/477 enregistrements d'état distant ont été conservés.
+- Transfert FTP : `status=success`, 1 886 fichiers confirmés, code de sortie 0.
+- Protections de données observées dans les étapes du workflow : actualisation ESPN ignorée ; enrichissement Gemini ignoré ; validation/écriture des historiques ignorée ; pruning distant général ignoré ; aucun fichier de données protégé inclus dans le plan code-only (`dataExcluded=0` signifie zéro fichier de données envoyé).
+- Vérifications live du workflow : page de maintenance attendue en HTTP 200 ; allowlist arabe 37/37 routes conformes (24 routes promo, 13 routes non-promo bloquées) ; sitemap public HTTP 200, 79 URL, 15/15 pages promo contrôlées, 0 erreur. Les contrôles de canonical-host/redirections et de sitemap/hreflang ont terminé avec succès dans le job.
+- Artefact de preuve : [deploy-safe-plan-49934010751.zip](https://github.com/prophete221/bttspredict/actions/runs/49934010751/artifacts/17064752848).
+
+**Limite importante :** ces contrôles prouvent le transfert HTML autorisé et les vérifications techniques exécutées par le workflow. Ils ne remplacent pas une inspection manuelle exhaustive du contenu rendu, des balises meta/canonical/hreflang et des en-têtes HTTP de chacune des 19 pages promotionnelles. Ne pas déclarer cette inspection exhaustive terminée.
+
+## 3. Audit promotionnel Muse transmis le 17 décembre — observations à recontrôler
+Les éléments ci-dessous proviennent du rapport d'audit Muse communiqué par le propriétaire. Ils sont consignés comme résultats rapportés, et non comme une vérification indépendante effectuée par cette session.
+
+### Données Search Console rapportées
+- Période de trois mois : 5 929 impressions, 6 clics, CTR 0,10 %, position moyenne 23,9.
+- Fenêtre de 28 jours (18/11–15/12 selon le rapport) : 4 048 impressions, 5 clics, CTR 0,12 %, position moyenne 25,2.
+- Quatre pages représenteraient 99,1 % des impressions promotionnelles rapportées : MelBet arabe, LineBet Sénégal, 888Starz français et 1xBet anglais.
+- MelBet arabe est la page dominante en impressions, avec une forte présence de requêtes arabes au Maroc et en Égypte. Les impressions ne prouvent pas une conversion ni une position stable.
+- La majorité des impressions rapportées est mobile ; le rapport Muse n'a contrôlé que les pages en desktop 1920 px. L'audit mobile reste donc à faire.
+- Les données GSC s'arrêtent au 15/12 dans cet export et ne mesurent pas l'effet des publications du 16–17/12.
+
+### Défauts ou incertitudes rapportés
+- **MelBet — contradiction géographique bloquante :** la Côte d'Ivoire apparaît dans le tableau des 12 pays du contenu audité et dans une phrase d'exclusion. La source commerciale écrite du manager du 16/12 indique explicitement que MelBet n'accepte actuellement pas le trafic de Côte d'Ivoire. La Côte d'Ivoire ne doit pas être présentée comme pays éligible au bonus ; comparer le contenu source et le rendu public avant toute correction.
+- **LineBet Sénégal :** l'ancienne URL `/code-promo-linebet-senegal` redirige vers la page LineBet générique selon le rapport ; GSC continuait de montrer l'ancienne URL dans les données. Le transfert des signaux vers la destination n'est pas démontré. Surveiller après recrawl, sans recréer ou supprimer une URL avant audit des canonicals, hreflang, liens internes et performances.
+- **888Starz :** d'anciens extraits Google mentionneraient encore 300 % et cashback, malgré les corrections observées sur le contenu de production. Le recrawl Google n'est pas confirmé ; ne pas réintroduire ces avantages.
+- **Vocabulaire résiduel :** le rapport signale encore « bookmakers partenaires » dans certains footers FR et « code partenaire » dans un tutoriel 888Starz FR, malgré la PR #241. Rechercher les occurrences exactes dans le code et le rendu public avant de conclure à une régression.
+- **Métadonnées et transport :** le rapport n'a pas exposé les statuts HTTP numériques de chaque page, les en-têtes de réponse, le HTML brut du `head`, les canonicals, les hreflang et les `X-Robots-Tag` de toutes les routes. Ces points restent non vérifiés.
+- **RTL :** des défauts visuels arabes ont été rapportés (menu de langue rogné, titre H1 qui se replie mal, typo récurrente). Ils doivent être reproduits sur mobile et desktop avant toute modification.
+- **Contradiction de source à résoudre :** l'audit ne doit pas supposer que le tableau commercial est correct simplement parce qu'il apparaît sur la page. La réponse écrite du manager du 16/12 reste la source de référence disponible.
+
+## 4. Priorités actualisées — prochaine tâche : Mission 3, audit technique et mobile en lecture seule
+Aucune modification de code, de contenu, de SEO ou de production n'est autorisée par cette entrée. La prochaine intervention doit être un audit vérifiable, sans correction immédiate.
+
+1. **Inventaire des 19 URL promo FR/EN/AR :** vérifier URL finale, statut HTTP, chaîne de redirection, HTML initial, DOM rendu, title, meta description, robots, canonical, hreflang, `lang`/`dir`, données structurées et liens affiliés.
+2. **Contrôle mobile complet :** ouvrir les 19 routes aux largeurs 320/360/390/430 px lorsque la route est disponible ; compléter tablette et desktop. Inspecter réellement les captures, en particulier l'arabe RTL, les menus, les titres, les tableaux, les CTA et les débordements.
+3. **Vérification des headers :** relever les en-têtes HTTP et `X-Robots-Tag` sur les routes ; distinguer ce qui est servi par le serveur, présent dans le HTML et affiché après hydratation.
+4. **Migration LineBet Sénégal :** vérifier la 301, destination, canonical, hreflang, liens internes, sitemap, URL ancienne encore indexée et évolution GSC après recrawl. Ne pas recréer la page Sénégal ni modifier la redirection avant cette preuve.
+5. **MelBet :** comparer ligne par ligne le tableau publié aux douze pays et montants du fichier source commerciale ; corriger uniquement après confirmation du périmètre et autorisation. Maintenir le Sénégal comme accepté sans dépôt minimum/plafond inventé ; maintenir Côte d'Ivoire et Royaume-Uni comme exclus selon le message du manager.
+6. **888Starz et vocabulaire :** contrôler les pages/tutoriels, footers, snippets, FAQ et données structurées ; distinguer HTML public corrigé, cache Google ancien et texte réellement présent dans le site.
+7. **Mesure SEO :** conserver les exports GSC par URL, requête, pays, appareil et période ; suivre séparément ancienne/nouvelle URL LineBet. Ne pas interpréter le CTR sans requête, position, pays, appareil et type de SERP.
+8. **Décision après audit :** fournir un tableau FAIT VÉRIFIÉ / RAPPORTÉ PAR MUSE / NON VÉRIFIÉ / RISQUE / PROPOSITION. Aucun changement de code avant validation du diagnostic et du périmètre.
+
+### Ordre de priorité provisoire
+- P0 : résoudre la contradiction Côte d'Ivoire dans MelBet et vérifier le contenu réellement servi.
+- P1 : audit mobile des 19 pages, métadonnées/headers et RTL.
+- P1 : mesurer la migration LineBet Sénégal après recrawl.
+- P1 : vérifier les anciens snippets 888Starz et les textes résiduels.
+- P2 : améliorer le maillage interne et les hubs seulement après vérification des intentions, des liens entrants et des données GSC.
+- 1xBet reste en maintenance éditoriale tant que de nouvelles conditions vérifiables ou une opportunité mesurée ne justifient pas une refonte.
+
+## 5. Protections et statut de cette mise à jour
+- Modification documentaire uniquement : `DESIGN_REFACTOR_PROGRESS.md`.
+- Aucun fichier applicatif, aucune page SEO protégée, aucun code promo, lien affilié, canonical, hreflang, pronostic, match, historique, VIP, paiement, API ou donnée sportive modifié.
+- Aucun test applicatif ou audit visuel n'a été exécuté par cette mise à jour documentaire. Les résultats de déploiement ci-dessus proviennent des logs GitHub du run #49934010751.
+- Aucune fusion ni aucun déploiement supplémentaire effectué.
+- Cette mise à jour doit être proposée par PR depuis la branche documentaire ci-dessus ; ne pas pousser sur `main`.
