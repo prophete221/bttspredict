@@ -117,7 +117,7 @@ export function promoSeoTitle(
   if (variant === 'senegal') {
     if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221`
     if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221`
-    return `برومو كود Linebet السنغال ${year}: VISION221`
+    return `برومو كود LineBet السنغال ${year}: VISION221`
   }
   if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
   if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
@@ -183,7 +183,7 @@ export function promoSeoH1(
   if (variant === 'senegal') {
     if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221`
     if (lang === 'en') return `Linebet Promo Code Senegal ${year}: VISION221`
-    return `برومو كود LineBet السنغال ${year}: VISION221`
+    return `برومو كود Linebet السنغال ${year}: VISION221`
   }
   if (lang === 'fr') return `Code promo ${brand} ${year} : ${code}`
   if (lang === 'en') return `${brand} Promo Code ${year}: ${code}`
