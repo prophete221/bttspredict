@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'Code promo VISION221. Consultez les promotions LineBet disponibles dans votre pays et les conditions affichées dans votre compte.',
+    offer: 'Code promo VISION221 : bonus de bienvenue de 100 % à 300 % selon le pays, plafonds par marché sur la page dédiée.',
     guideHref: '/code-promo-linebet',
     enHref: '/en/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'Code promo Bttswin. Bonus de bienvenue de 200 % dans les douze pays détaillés sur la page dédiée ; dépôt minimum et plafonds selon le pays.',
+    offer: 'Code promo Bttswin : bonus de bienvenue de 100 % à 300 % selon le pays, plafonds par marché sur la page dédiée.',
     guideHref: '/code-promo-melbet',
     enHref: '/en/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Code promo btts221 : bonus de bienvenue de 200 %. Vérifiez le plafond et les conditions dans votre compte.',
+    offer: 'Code promo btts221 : bonus de bienvenue en quatre niveaux, de 100 % à 300 % selon le pays.',
     guideHref: '/bonus-888starz',
     enHref: '/en/bonus-888starz',
     tutorialHref: '/bonus-888starz-btts221',
@@ -114,7 +114,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Le code Melbet Bttswin fonctionne-t-il encore ?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue est de 200 % dans les douze pays détaillés sur la page MelBet.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent. Le bonus de bienvenue va de 100 % à 300 % selon le pays, plafonds détaillés sur la page MelBet.' },
       },
       {
         '@type': 'Question',
@@ -206,7 +206,7 @@ export default function CodesPromoHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Le code Melbet Bttswin fonctionne-t-il encore ?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent ; bonus de bienvenue de 200 % dans les douze pays du tableau de la page MelBet, conditions selon le pays.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (B majuscule) est le code promo indiqué pour MelBet. Il fonctionne dans les pays où MelBet est présent ; bonus de bienvenue de 100 % à 300 % selon le pays, plafonds dans le tableau de la page MelBet.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Où saisir le code 888Starz btts221 ?</h3>

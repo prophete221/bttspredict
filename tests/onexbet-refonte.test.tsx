@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import OneXbetRefonte from '@/components/bttsbet/OneXbetRefonte'
 import { AFFILIATE } from '@/lib/constants'
-import { ONEXBET_COUNTRY_BONUSES } from '@/lib/onexbet-country-data'
+import { ONEXBET_COUNTRY_BONUSES } from '@/lib/country-bonus-data'
 
 const ROOT = resolve(__dirname, '..')
 

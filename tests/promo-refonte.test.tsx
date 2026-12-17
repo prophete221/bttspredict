@@ -25,27 +25,31 @@ describe('refonte pages promotionnelles MelBet / LineBet / 888Starz', () => {
     }
   })
 
-  it('MelBet : 200 % borné, Sénégal sans montant, exclusions présentes', () => {
+  it('MelBet : 100 % à 300 % selon le pays, exclusions présentes', () => {
     const fr = renderToStaticMarkup(createElement(PromoRefonte, { brand: 'melbet', lang: 'fr' }))
-    expect(fr).toContain('200 %')
+    expect(fr).toContain('100 % à 300 %')
+    expect(fr).toContain('data-country-bonus-table="melbet"')
     expect(fr).toContain('Côte d’Ivoire')
     expect(fr).toContain('Royaume-Uni')
-    expect(fr).not.toMatch(/78 000|300 %|cashback/i)
+    expect(fr).not.toMatch(/78 000|wagering x5|cashback/i)
   })
 
-  it('LineBet : aucun pourcentage ni montant inventé', () => {
+  it('LineBet : bonus 100 % à 300 % selon le pays, tableau 99 marchés', () => {
     for (const lang of LANGS) {
       const html = renderToStaticMarkup(createElement(PromoRefonte, { brand: 'linebet', lang }))
-      expect(html).not.toMatch(/\d+\s?%/)
+      expect(html).toMatch(/100\s?%/)
+      expect(html).toMatch(/300\s?%/)
+      expect(html).toContain('data-country-bonus-table="linebet"')
       expect(html).not.toMatch(/cashback|free spins|tours gratuits/i)
     }
   })
 
-  it('888Starz : bonus 200 %, jamais 300 % ni cashback ni tours gratuits', () => {
+  it('888Starz : quatre niveaux 100 % à 300 %, jamais cashback ni tours gratuits', () => {
     for (const lang of LANGS) {
       const html = renderToStaticMarkup(createElement(PromoRefonte, { brand: '888starz', lang }))
-      expect(html).toMatch(/200\s?%/)
-      expect(html).not.toMatch(/300\s?%|cashback|free spins|tours gratuits/i)
+      expect(html).toMatch(/300\s?%/)
+      expect(html).toContain('data-country-bonus-table="888starz"')
+      expect(html).not.toMatch(/cashback|free spins|tours gratuits/i)
     }
   })
 })

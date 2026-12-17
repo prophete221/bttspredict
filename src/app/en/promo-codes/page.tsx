@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'Promo code VISION221. Check the LineBet offers available in your country and the terms shown in your account.',
+    offer: 'Promo code VISION221: 100% to 300% welcome bonus by country, caps per market on the dedicated page.',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'Promo code Bttswin. The 200% welcome bonus applies in the twelve countries listed on the MelBet page; amounts and terms vary by country.',
+    offer: 'Promo code Bttswin: 100% to 300% welcome bonus by country, caps per market on the dedicated page.',
     guideHref: '/en/code-promo-melbet',
     frHref: '/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Promo code btts221: 200% welcome bonus. Check the cap and terms in your account.',
+    offer: 'Promo code btts221: welcome bonus in four levels, 100% to 300% by country.',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -114,7 +114,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Is the Melbet Bttswin promo code still active?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates. The 200% welcome bonus applies in the twelve countries listed on the MelBet page.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates. The welcome bonus ranges from 100% to 300% by country, with caps listed on the MelBet page.' },
       },
       {
         '@type': 'Question',
@@ -191,7 +191,7 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates; the 200% welcome bonus applies in the twelve countries listed on the MelBet page.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates; the welcome bonus ranges from 100% to 300% by country, with caps in the MelBet page table.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>

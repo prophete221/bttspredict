@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/bttsbet/Navbar'
 import PromoRefonte from '@/components/bttsbet/PromoRefonte'
-import MelbetPartnerConditions from '@/components/bttsbet/MelbetPartnerConditions'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
@@ -82,7 +81,6 @@ export default async function LocalizedMelbetPage({ params }: { params: Promise<
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <Navbar />
       <main id="main-content"><PromoRefonte brand="melbet" lang={lang} /></main>
-      <MelbetPartnerConditions lang={lang} />
       <PromoRelatedLinks bookmaker="melbet" lang={lang} />
     </>
   )

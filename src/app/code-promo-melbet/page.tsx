@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Navbar, Footer } from '@/components/bttsbet'
 import MelbetClient from './MelbetClient'
-import MelbetPartnerConditions from '@/components/bttsbet/MelbetPartnerConditions'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
@@ -68,7 +67,6 @@ export default function CodePromoMelbetPage() {
       <Navbar />
       <main id="main-content" className="flex-1 relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <MelbetClient />
-        <MelbetPartnerConditions lang="fr" />
         <PromoRelatedLinks bookmaker="melbet" lang="fr" />
       </main>
       <Footer />

@@ -3222,3 +3222,10 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Positionnement international : aucune page cadrée sur un seul pays ; le Sénégal n'apparaît qu'en section quand les données l'établissent. LineBet : page internationale /code-promo-linebet canonique unique, ancienne URL Sénégal redirigée conservée, pas de page Sénégal séparée (requête générique très supérieure à la requête Sénégal dans Search Console).
 - Aucune nouvelle URL créée : les intentions démontrées sont servies par les pages existantes ; créer des pages pays minces cannibaliserait sans données par pays suffisantes.
 - Contrôles réels : typecheck, lint, tests promo ciblés, build complet avec vérifications post-build, captures desktop/mobile/RTL inspectées, zéro débordement horizontal.
+
+### Extension barème par pays aux quatre marques — 17/12/2026 (PR #249, non fusionnée)
+
+- Déclaration propriétaire du 17/12/2026 : LineBet, 888Starz et MelBet suivent le même barème par pays que 1xBet (99 marchés, 100/120/200/300 %, plafond et plafond avec code), exclusions MelBet Côte d'Ivoire et Royaume-Uni maintenues. Remplace les positionnements MelBet « 200 % dans 12 pays », 888Starz « 200 % » et LineBet sans chiffres.
+- Données partagées sans duplication : module neutre `src/lib/country-bonus-data.ts` importé par les quatre marques ; ancien tableau MelBet 12 pays retiré des pages.
+- Anti-duplication éditoriale : angles, ordres de sections, tris par défaut, colonnes, exemples chiffrés, FAQ et formulations propres à chaque marque et langue (1xBet niveaux + recherche/filtres ; LineBet Afrique d'abord ; 888Starz quatre niveaux d'abord ; MelBet A→Z plafond avec code d'abord, hors pays exclus). Les données du tableau sont des faits identiques assumés.
+- Interdits conservés : cashback, tours gratuits, disponibilité mondiale, mentions internes, dépôt minimum/conditions de mise/validité/éligibilité chiffrés sans source (affichés par l'opérateur à l'inscription). Codes et liens affiliés inchangés.

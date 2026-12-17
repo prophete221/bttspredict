@@ -6,7 +6,7 @@ import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTra
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
 import { promoSeoH1, promoUpdatedLabel } from '@/lib/promo-seo'
-import { ONEXBET_COUNTRY_BONUSES } from '@/lib/onexbet-country-data'
+import { ONEXBET_COUNTRY_BONUSES } from '@/lib/country-bonus-data'
 import PromoCodeFeedback from './PromoCodeFeedback'
 import styles from './OneXbetRefonte.module.css'
 
