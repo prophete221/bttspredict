@@ -35,7 +35,7 @@ const UI = {
 const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy' | 'copied' | 'copyFailed' | 'disclosure' | 'responsible'>>> = {
   melbet: {
     fr: {
-      badge: 'Code promo MelBet', codeLabel: 'Votre code promo MelBet', signup: 'Consulter MelBet', download: 'Télécharger l’APK',
+      badge: 'Code promo MelBet', codeLabel: 'Votre code promo MelBet', signup: 'Consulter MelBet', download: 'Télécharger l’application',
       intro: 'Bttswin, avec un B majuscule, est le code promo MelBet à saisir à l’inscription. Le bonus de bienvenue varie selon le pays, de 100 % à 300 % : 200 % au Sénégal avec un plafond de 130 000 XOF, porté à 169 000 XOF avec le code. Le tableau ci-dessous est classé par ordre alphabétique ; la Côte d’Ivoire et le Royaume-Uni ne sont pas acceptés.',
       facts: ['Bonus de 100 % à 300 % selon le pays', 'Sénégal : 200 %, plafond 130 000 XOF', 'Code exact : Bttswin'],
       summaryTitle: 'Le code Bttswin en résumé',
@@ -59,7 +59,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
       faqTitle: 'Questions fréquentes sur le code MelBet',
     },
     en: {
-      badge: 'MelBet promo code', codeLabel: 'Your MelBet promo code', signup: 'Visit MelBet', download: 'Download APK',
+      badge: 'MelBet promo code', codeLabel: 'Your MelBet promo code', signup: 'Visit MelBet', download: 'Download the app',
       intro: 'Bttswin, with a capital B, is the MelBet promo code to enter at registration. The welcome bonus varies by country, from 100% to 300%: 200% in Senegal with a 130,000 XOF cap, raised to 169,000 XOF with the code. The table below is alphabetical; Côte d’Ivoire and the United Kingdom are not accepted.',
       facts: ['100% to 300% bonus by country', 'Senegal: 200%, 130,000 XOF cap', 'Exact code: Bttswin'],
       summaryTitle: 'The Bttswin code at a glance',
@@ -109,7 +109,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
   },
   linebet: {
     fr: {
-      badge: 'Code promo LineBet', codeLabel: 'Votre code promo LineBet', signup: 'Consulter LineBet', download: 'Télécharger l’APK',
+      badge: 'Code promo LineBet', codeLabel: 'Votre code promo LineBet', signup: 'Consulter LineBet', download: 'Télécharger l’application',
       intro: 'VISION221 est le code promo LineBet à saisir en majuscules lors de l’inscription. Le bonus de bienvenue va de 100 % à 300 % selon le pays : 200 % au Sénégal, au Cameroun et au Maroc, 300 % au Ghana, au Nigeria, en Ouganda et en Zambie. Le tableau ci-dessous donne le pourcentage et le plafond des {count} marchés, marchés africains en premier.',
       facts: ['Bonus de 100 % à 300 % selon le pays', '200 % au Sénégal et au Cameroun', 'Code exact : VISION221'],
       summaryTitle: 'Le code VISION221 en résumé',
@@ -133,7 +133,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
       faqTitle: 'Questions fréquentes sur le code LineBet',
     },
     en: {
-      badge: 'LineBet promo code', codeLabel: 'Your LineBet promo code', signup: 'Visit LineBet', download: 'Download APK',
+      badge: 'LineBet promo code', codeLabel: 'Your LineBet promo code', signup: 'Visit LineBet', download: 'Download the app',
       intro: 'VISION221 is the LineBet promo code to enter in uppercase at registration. The welcome bonus ranges from 100% to 300% by country: 200% in Senegal, Cameroon and Morocco, 300% in Ghana, Nigeria, Uganda and Zambia. The table below lists the percentage and cap for {count} markets, African markets first.',
       facts: ['100% to 300% bonus by country', '200% in Senegal and Cameroon', 'Exact code: VISION221'],
       summaryTitle: 'The VISION221 code at a glance',
@@ -183,7 +183,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
   },
   '888starz': {
     fr: {
-      badge: 'Code promo 888Starz', codeLabel: 'Votre code promo 888Starz', signup: 'Consulter 888Starz', download: 'Télécharger l’APK',
+      badge: 'Code promo 888Starz', codeLabel: 'Votre code promo 888Starz', signup: 'Consulter 888Starz', download: 'Télécharger l’application',
       intro: 'Avec btts221, saisi en minuscules à l’inscription, le bonus de bienvenue 888Starz dépend de votre pays : quatre niveaux, de 100 % à 300 %. Quatre marchés sont à 300 %, vingt-sept à 200 %. Trouvez votre niveau dans le tableau, puis confirmez l’offre affichée dans votre compte avant le premier dépôt.',
       facts: ['Quatre niveaux : 100 % à 300 %', '{count} marchés dans le tableau', 'Code exact : btts221'],
       summaryTitle: 'Le code btts221 en résumé',
@@ -207,7 +207,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
       faqTitle: 'Questions fréquentes sur le code 888Starz',
     },
     en: {
-      badge: '888Starz promo code', codeLabel: 'Your 888Starz promo code', signup: 'Visit 888Starz', download: 'Download APK',
+      badge: '888Starz promo code', codeLabel: 'Your 888Starz promo code', signup: 'Visit 888Starz', download: 'Download the app',
       intro: 'With btts221, entered in lowercase at registration, the 888Starz welcome bonus depends on your country: four levels, from 100% to 300%. Four markets sit at 300%, twenty-seven at 200%. Find your level in the table, then confirm the offer shown in your account before your first deposit.',
       facts: ['Four levels: 100% to 300%', '{count} markets in the table', 'Exact code: btts221'],
       summaryTitle: 'The btts221 code at a glance',

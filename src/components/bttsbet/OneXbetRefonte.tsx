@@ -28,7 +28,7 @@ const COPY = {
     copied: 'Copié !',
     copyFailed: 'Copie échouée — sélectionnez le code',
     signup: 'Consulter 1xBet',
-    download: 'Télécharger l’APK',
+    download: 'Télécharger l’application',
     disclosure:
       'Les liens vers l’opérateur sont affiliés. BTTSPredict peut percevoir une commission, sans modifier le prix payé.',
     tiersTitle: 'Quatre niveaux de bonus selon le pays',
@@ -74,7 +74,7 @@ const COPY = {
     copied: 'Copied!',
     copyFailed: 'Copy failed — select the code',
     signup: 'Visit 1xBet',
-    download: 'Download APK',
+    download: 'Download the app',
     disclosure:
       'Operator links are affiliate links. BTTSPredict may receive a commission; this does not change the price you pay.',
     tiersTitle: 'Four bonus levels depending on the country',
@@ -120,7 +120,7 @@ const COPY = {
     copied: 'تم النسخ!',
     copyFailed: 'فشل النسخ — حدّد الرمز',
     signup: 'افتح 1xBet',
-    download: 'تحميل APK',
+    download: 'تنزيل التطبيق',
     disclosure: 'روابط المشغّل تابعة؛ قد تحصل BTTSPredict على عمولة، دون تغيير السعر الذي تدفعه.',
     tiersTitle: 'أربعة مستويات للمكافأة حسب البلد',
     tiersLead:
