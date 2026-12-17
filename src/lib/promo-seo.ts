@@ -150,7 +150,7 @@ export function promoSeoDescription(
   if (bookmaker === 'melbet') {
     if (lang === 'fr') return `Code promo MelBet Bttswin : bonus de bienvenue de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. 18+.`
     if (lang === 'en') return `MelBet promo code Bttswin: 200% welcome bonus in 12 countries. Minimum deposits and caps vary by country. 18+.`
-    return `برومو كود MelBet Bttswin: يعمل في السنغال والبلدان التي تتوفر فيها MelBet. مكافأة ترحيب 200% في 12 دولة؛ وتختلف المبالغ والشروط حسب البلد. +18.`
+    return `برومو كود MelBet Bttswin: الرمز يعمل في السنغال حيث تتوفر MelBet. مكافأة الترحيب 200% موضحة لـ12 دولة في الجدول؛ وتُحدد شروط السنغال حسب العرض المحلي. +18.`
   }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription ou du dépôt, et que vérifier dans votre compte. 18+.`
