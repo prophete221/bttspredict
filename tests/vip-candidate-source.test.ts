@@ -166,6 +166,23 @@ describe('VIP private candidate source', () => {
     expect(result.audit.rejected.incomplete_candidate_rationale).toBe(1)
   })
 
+  it('rejects Arabic rationale that is not actually written in Arabic script', () => {
+    const row = geminiRow({
+      ai_reasons_by_language: {
+        fr: ['Taux observé cohérent', 'Échantillon complet'],
+        en: ['Observed rate is consistent', 'Sample is complete'],
+        ar: ['Observed rate is consistent', 'Sample is complete'],
+      },
+    })
+    const result = buildVipCandidates({
+      analysisPayload: { ...payload([]), vipCandidates: [row] },
+      freePayload: payload([]),
+      now: NOW,
+    })
+    expect(result.candidates).toEqual([])
+    expect(result.audit.rejected.incomplete_candidate_rationale).toBe(1)
+  })
+
   it('always excludes a selection already present in the free feed', () => {
     const row = geminiRow()
     const result = buildVipCandidates({
