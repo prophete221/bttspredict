@@ -65,6 +65,8 @@ describe('Melbet Bttswin country-specific terms', () => {
     expect(description).toContain('برومو كود MelBet Bttswin')
     expect(description).toContain('12 دولة')
     expect(description).toContain('السنغال')
+    expect(description).toContain('مكافأة الترحيب 200% موضحة لـ12 دولة في الجدول')
+    expect(description).toContain('تُحدد شروط السنغال حسب العرض المحلي')
     expect(description).not.toContain('300%')
     expect(description).not.toContain('جميع الدول')
     expect(promoSeoTitle('melbet', 'fr')).not.toContain('300 %')
