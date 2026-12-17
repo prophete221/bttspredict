@@ -131,7 +131,7 @@ function NavigationContent() {
       ],
     },
     {
-      id: 'partners', label: { fr: 'Explorer & partenaires', en: 'Explore & partners', ar: 'استكشف والشركاء' }, links: [
+      id: 'partners', label: { fr: 'Explorer & opérateurs', en: 'Explore & operators', ar: 'استكشف والمشغّلون' }, links: [
         { id: 'stats', label: { fr: 'Statistiques', en: 'Statistics', ar: 'الإحصائيات' }, href: paths.stats, icon: 'stats' },
         { id: 'history', label: { fr: 'Historique', en: 'History', ar: 'السجل' }, href: paths.history, icon: 'history' },
         { id: 'method', label: { fr: 'Méthode', en: 'Method', ar: 'المنهجية' }, href: paths.method, icon: 'method' },

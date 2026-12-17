@@ -20,8 +20,8 @@ function detectLang(pathname: string): 'fr' | 'en' | 'ar' {
 
 const COPY = {
   fr: {
-    ad: 'Publicité · Lien partenaire',
-    label: 'Code partenaire 1xBet',
+    ad: 'Publicité · Lien affilié',
+    label: 'Code promo 1xBet',
     bonus: 'Code : vipbtts',
     cta: 'Découvrir 1xBet',
     legal: '18+ · Les paris comportent un risque de perte.',
@@ -29,8 +29,8 @@ const COPY = {
     logoAlt: 'Logo officiel 1xBet',
   },
   en: {
-    ad: 'Advertisement · Partner link',
-    label: '1xBet partner code',
+    ad: 'Advertisement · Affiliate link',
+    label: '1xBet promo code',
     bonus: 'Code: vipbtts',
     cta: 'Discover 1xBet',
     legal: '18+ · Betting involves a risk of loss.',
@@ -38,8 +38,8 @@ const COPY = {
     logoAlt: 'Official 1xBet logo',
   },
   ar: {
-    ad: 'إعلان · رابط الشريك',
-    label: 'رمز شريك 1xBet',
+    ad: 'إعلان · رابط تابع',
+    label: 'برومو كود 1xBet',
     bonus: 'الرمز: vipbtts',
     cta: 'اكتشف 1xBet',
     legal: '18+ · تنطوي المراهنات على خطر الخسارة.',

@@ -18,9 +18,9 @@ const VISIT_LABEL: Record<Locale, string> = {
 }
 
 const GROUP_LABEL: Record<Locale, string> = {
-  fr: 'Liens des bookmakers partenaires',
-  en: 'Partner bookmaker links',
-  ar: 'روابط شركات المراهنات الشريكة',
+  fr: 'Liens vers les opérateurs',
+  en: 'Operator links',
+  ar: 'روابط المشغّلين',
 }
 
 export default function BookmakerCardLinks({
