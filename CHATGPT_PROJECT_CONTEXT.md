@@ -80,11 +80,14 @@ Production D1 database was inspected read-only. At that time:
 - 22 candidate records were present, all `ineligible`.
 - Relevant tables included `vip_requests`, `vip_candidates`, `vip_publications`, `vip_publication_runs`, `vip_candidate_sync_state`, and `d1_migrations`.
 
-VIP publication audit — 2026-12-17:
-- Read-only production inspection confirmed the Worker binding was `VIP_PUBLICATION_POLICY=paused-trilingual-required`, while the publisher accepts only `verified-auto-v1`. The policy was intentionally paused because the Telegram digest did not yet satisfy the FR/EN/AR content requirement.
-- The 17 Dec GitHub VIP job logs showed Gemini 503/429/JSON decode failures; only a fraction of the 175 input fixtures were evaluated before the time budget, so no private candidate variants were produced and the sync accepted zero.
-- PR #250 (`fix/vip-telegram-trilingual-gemini-reliability-2026-12-17`) implements bounded Gemini retries/larger batches, mandatory localized rationales, a trilingual Telegram digest, and a matching Wrangler policy plus tests. Its CI is not yet certified green at this note.
-- The source configuration on that branch uses `verified-auto-v1`; the live Cloudflare Worker remains paused. No production binding, secret, D1 row, Telegram channel or deployment has been changed. Do not describe publication as restored until PR checks pass, the Worker is separately deployed with owner authorization, and a real D1/Telegram delivery is confirmed.
+VIP publication status — 2026-12-17 (post-activation):
+- PR #250 (`fix/vip-telegram-trilingual-gemini-reliability-2026-12-17`) was merged into `main` at `9748ba3898c8b01b66bd9ab741a4df1039e1c196`. Final PR CI run `50125662660` succeeded: regression tests, Python tests, lint, typecheck and static build.
+- Cloudflare Worker `bttspredict-vip-production-api` was deployed as version `e61b24b2-80d4-4bfc-bc2d-228650295657`, deployment `1a18496b-04f6-4091-839d-20c984b36f6a`, routed 100%. Live binding `VIP_PUBLICATION_POLICY=verified-auto-v1`; public `/health` returned `storageReady=true` and `vipPublicationConfigured=true`. Existing D1 and secret bindings were preserved; no secret values were read or changed.
+- Manual VIP workflow run `50126949995` (#3087, `workflow_dispatch`, mode `vip`) completed successfully. ESPN collection and Worker/Python regression checks succeeded. Gemini processed 142 of 173 fixture rows but produced 0 verified private variants. Candidate-source output was `eligible=0`; sync wrote D1 audit row `github:50126949995:1` with `accepted_count=0` and `shortfallReason=no_eligible_gemini_candidates`.
+- `vip_publications` remains empty and no `telegram_message_id` exists. No Telegram message was sent because there were no admissible candidates. Do not fabricate or weaken evidence thresholds to force publication.
+- Telegram channel bot posting permissions remain unverified: the publisher's readiness check is executed only when at least one eligible candidate reaches the send path. The next eligible sync will exercise that check before sending.
+- The automatic publication policy is active for future eligible candidates. The absence of a message on this run reflects zero Gemini-verified picks, not a paused publication policy.
+- No website FTP deployment or protected SEO-page change was made. Muse PR #249 remains untouched. `DESIGN_REFACTOR_PROGRESS.md` is still owned by Muse's open PR #249; defer its update until that work finishes.
 - Presence of Telegram secrets does not prove that Telegram notifications are successfully delivered.
 
 All Cloudflare observations above are time-stamped snapshots. Re-check current state before relying on them. Production resources and production D1 data must remain untouched unless separately authorized.
