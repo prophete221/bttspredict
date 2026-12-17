@@ -315,10 +315,18 @@ def _candidate_row(source: dict, result: dict) -> dict | None:
         return None
     reasons = result.get("primary_reasons")
     risks = result.get("risks")
-    if not isinstance(reasons, list) or not 2 <= len([x for x in reasons if isinstance(x, str) and x.strip()]) <= 4:
+    locales = ("fr", "en", "ar")
+    if not isinstance(reasons, dict) or set(reasons) != set(locales):
         return None
-    if not isinstance(risks, list) or not 1 <= len([x for x in risks if isinstance(x, str) and x.strip()]) <= 2:
+    if not isinstance(risks, dict) or set(risks) != set(locales):
         return None
+    for locale in locales:
+        locale_reasons = reasons.get(locale)
+        locale_risks = risks.get(locale)
+        if not isinstance(locale_reasons, list) or not 2 <= len([x for x in locale_reasons if isinstance(x, str) and x.strip()]) <= 4:
+            return None
+        if not isinstance(locale_risks, list) or not 1 <= len([x for x in locale_risks if isinstance(x, str) and x.strip()]) <= 2:
+            return None
     choices = eligible_markets(source)
     choice = next((item for item in choices if item["market"] == market and item["selection"] == selection), None)
     if choice is None:
@@ -370,8 +378,10 @@ def _candidate_row(source: dict, result: dict) -> dict | None:
         "ai_market": market,
         "ai_abstain": False,
         "ai_confidence": model_confidence,
-        "ai_reasons": [value.strip() for value in reasons if isinstance(value, str) and value.strip()][:4],
-        "ai_risks": [value.strip() for value in risks if isinstance(value, str) and value.strip()][:2],
+        "ai_reasons": [value.strip() for value in reasons["fr"] if isinstance(value, str) and value.strip()][:4],
+        "ai_risks": [value.strip() for value in risks["fr"] if isinstance(value, str) and value.strip()][:2],
+        "ai_reasons_by_language": {locale: [value.strip() for value in reasons[locale] if isinstance(value, str) and value.strip()][:4] for locale in locales},
+        "ai_risks_by_language": {locale: [value.strip() for value in risks[locale] if isinstance(value, str) and value.strip()][:2] for locale in locales},
         "modelEngine": "gemini-stats-v1",
     }
 
@@ -421,13 +431,14 @@ def evaluate_matches(matches: list[dict], client=None) -> tuple[list[dict], int,
         return candidates, completed, expected
 
     started = time.monotonic()
+    deadline_at = started + TIME_BUDGET_SECONDS
     for offset in range(0, len(pending), CHUNK_SIZE):
-        if time.monotonic() - started >= TIME_BUDGET_SECONDS:
+        if time.monotonic() >= deadline_at:
             print("[vip-analysis] time budget reached; remaining matches excluded")
             break
         batch_items = pending[offset:offset + CHUNK_SIZE]
         prompt_rows = [item[2][0] for item in batch_items]
-        response = _request_batch(client, prompt_rows)
+        response = _request_batch(client, prompt_rows, deadline_at=deadline_at)
         if response is None:
             continue
         by_id: dict[int, dict] = {}
