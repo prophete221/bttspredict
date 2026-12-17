@@ -242,7 +242,22 @@ def _response_code(error: Exception) -> int | None:
     return None
 
 
-def _request_batch(client, batch: list[dict]) -> list[dict] | None:
+def _retry_delay(error: Exception, attempt: int) -> float:
+    response = getattr(error, "response", None)
+    headers = getattr(response, "headers", None)
+    if headers is not None:
+        try:
+            retry_after = headers.get("Retry-After") or headers.get("retry-after")
+            if retry_after is not None:
+                seconds = float(retry_after)
+                if math.isfinite(seconds) and seconds > 0:
+                    return min(45.0, seconds) + random.uniform(0, 0.25)
+        except (TypeError, ValueError):
+            pass
+    return min(20.0, 2.0 * (2 ** attempt)) + random.uniform(0, 0.25)
+
+
+def _request_batch(client, batch: list[dict], deadline_at: float | None = None) -> list[dict] | None:
     prompt = build_prompt(batch)
     for attempt in range(MAX_RETRIES + 1):
         try:
@@ -257,14 +272,18 @@ def _request_batch(client, batch: list[dict]) -> list[dict] | None:
             )
             parsed = _extract_json(response.text)
             if not isinstance(parsed, list):
-                return None
+                raise ValueError("model_response_not_array")
             return parsed
         except Exception as error:  # Never log request content or provider messages.
             code = _response_code(error)
-            if attempt >= MAX_RETRIES or (code is not None and code not in {408, 429, 500, 502, 503, 504}):
+            retryable = code in {408, 429, 500, 502, 503, 504} or isinstance(error, (json.JSONDecodeError, ValueError))
+            if attempt >= MAX_RETRIES or not retryable:
                 print(f"[vip-analysis] batch failed; error={type(error).__name__}; code={code or 'unknown'}")
                 return None
-            delay = min(12.0, 1.0 * (2 ** attempt)) + random.uniform(0, 0.25)
+            delay = _retry_delay(error, attempt)
+            if deadline_at is not None and time.monotonic() + delay + 2 >= deadline_at:
+                print(f"[vip-analysis] retry budget exhausted; error={type(error).__name__}; code={code or 'unknown'}")
+                return None
             time.sleep(delay)
     return None
 
