@@ -109,8 +109,8 @@ class VipEligibilityTests(unittest.TestCase):
 
         gemini_no = {
             "market": "BTTS", "selection": "No", "probability": 0.75, "confidence": "high",
-            "primary_reasons": ["BTTS rate 0.2 observé chez les deux équipes", "Forme récente cohérente"],
-            "risks": ["Échantillon limité"],
+            "primary_reasons": {"fr": ["BTTS rate 0.2 observé chez les deux équipes", "Forme récente cohérente"], "en": ["BTTS rate 0.2 observed for both teams", "Recent form is consistent"], "ar": ["معدل BTTS البالغ 0.2 مرصود لدى الفريقين", "الأداء الأخير متسق"]},
+            "risks": {"fr": ["Échantillon limité"], "en": ["Limited sample"], "ar": ["عينة محدودة"]},
         }
         candidate = VIP._candidate_row(row, gemini_no)
         self.assertIsNotNone(candidate)
@@ -122,7 +122,7 @@ class VipEligibilityTests(unittest.TestCase):
 
     def test_gemini_probability_is_open_unit_interval_and_confidence_is_not_upgraded(self):
         row = eligible_row()
-        reasons = {"primary_reasons": ["Taux observé", "Forme récente"], "risks": ["Échantillon limité"]}
+        reasons = {"primary_reasons": {"fr": ["Taux observé", "Forme récente"], "en": ["Observed rate", "Recent form"], "ar": ["المعدل المرصود", "الأداء الأخير"]}, "risks": {"fr": ["Échantillon limité"], "en": ["Limited sample"], "ar": ["عينة محدودة"]}}
         for probability in (0, 1):
             with self.subTest(probability=probability):
                 candidate = VIP._candidate_row(row, {
@@ -241,7 +241,7 @@ class VipEligibilityTests(unittest.TestCase):
                     "awayTeamId": "456", "sourceKickoffAt": "2099-01-01T19:00:00.000Z",
                     "sourceStatus": "STATUS_SCHEDULED", "matchState": "STATUS_SCHEDULED"})
         result = VIP._candidate_row(row, {"market": "BTTS", "selection": "Yes", "probability": 0.74,
-                                         "confidence": "high", "primary_reasons": ["a", "b"], "risks": ["c"]})
+                                         "confidence": "high", "primary_reasons": {"fr": ["a", "b"], "en": ["a", "b"], "ar": ["أ", "ب"]}, "risks": {"fr": ["c"], "en": ["c"], "ar": ["ج"]}})
         self.assertEqual({key: result[key] for key in ("fixtureId", "leagueSlug", "homeTeamId", "awayTeamId", "sourceKickoffAt")}, {
             "fixtureId": "401234567", "leagueSlug": "ita.1", "homeTeamId": "123", "awayTeamId": "456",
             "sourceKickoffAt": "2099-01-01T19:00:00.000Z"})
