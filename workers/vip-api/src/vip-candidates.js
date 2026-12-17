@@ -240,6 +240,7 @@ function cleanLocalizedRationale(value, minimum, maximum) {
   for (const locale of locales) {
     const items = cleanRationale(value[locale], minimum, maximum)
     if (!items) return null
+    if (locale === 'ar' && items.some(item => !/[\u0600-\u06FF]/.test(item))) return null
     output[locale] = items
   }
   return output
