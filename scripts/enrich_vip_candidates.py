@@ -425,6 +425,8 @@ def evaluate_matches(matches: list[dict], client=None, diagnostics: dict | None 
         "gemini_candidates_proposed": 0,
         "gemini_candidates_validated": 0,
         "gemini_matches_missing_response": 0,
+        "gemini_matches_with_valid_candidate": 0,
+        "gemini_matches_without_valid_candidate": 0,
         "gemini_invalid_response_items": 0,
         "gemini_duplicate_response_ids": 0,
     })
@@ -507,6 +509,7 @@ def evaluate_matches(matches: list[dict], client=None, diagnostics: dict | None 
         for response_id in duplicate_ids:
             by_id.pop(response_id, None)
         for index, source, _ in batch_items:
+            candidates_before_fixture = len(candidates)
             item = by_id.get(index)
             if item is None:
                 diagnostics["gemini_matches_missing_response"] += 1
@@ -538,12 +541,12 @@ def evaluate_matches(matches: list[dict], client=None, diagnostics: dict | None 
                 seen_markets.add(identity[0])
                 candidates.append(row)
                 diagnostics["gemini_candidates_validated"] += 1
+            if len(candidates) > candidates_before_fixture:
+                diagnostics["gemini_matches_with_valid_candidate"] += 1
+            else:
+                diagnostics["gemini_matches_without_valid_candidate"] += 1
     diagnostics["evaluation_completed"] = completed
     diagnostics["evaluation_expected"] = expected
-    diagnostics["gemini_matches_without_pick"] = max(
-        0, diagnostics["gemini_matches_submitted"] - diagnostics["gemini_empty_candidate_arrays"]
-        - diagnostics["gemini_matches_missing_response"],
-    )
     return candidates, completed, expected
 
 
