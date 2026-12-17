@@ -1,0 +1,351 @@
+BTTSPredict - DIRECTION ARTISTIQUE COMPLETE EN TEXTE - A SOUMETTRE A GPT
+Version : 8 decembre 2026 - Pour evaluation critique par GPT, puis maquette et integration sans casser les fonctionnalites ni le SEO.
+Auteur : Directeur Artistique Meta AI - Proposition, ne modifie aucun code reel.
+
+================================================================
+PROMPT A COLLER DANS GPT AVEC CE DOSSIER
+================================================================
+Tu es directeur artistique principal et Product Designer senior, specialiste des plateformes football analytics (Opta, StatsBomb, FotMob, Sofascore) et du mobile-first pour l'Afrique de l'Ouest.
+Voici le dossier complet de refonte de BTTSPredict.
+Ta mission : evaluer, pas approuver.
+1. Coherence avec BTTSPredict et son positionnement international.
+2. Couleurs, typographies, icones, boutons, navigation.
+3. Experience mobile, tablette, PC.
+4. Versions FR, EN, AR RTL.
+5. Lisibilite des pronostics et parcours VIP.
+6. Faisabilite technique avec l'architecture actuelle (Next.js, Tailwind, VIP API, SEO).
+Pour chaque section, dis clairement : GARDER / CORRIGER / REJETER, avec la raison precise et la correction exacte (HEX, taille, espacement).
+A la fin, propose 3 corrections prioritaires avant maquette, et un plan d'integration qui ne casse ni les fonctionnalites, ni les URLs, ni le SEO.
+Ne propose aucune statistique inventee, aucune garantie de gain.
+
+================================================================
+1. AUDIT DE L'EXISTANT - D'APRES LES 5 CAPTURES RECUES
+================================================================
+Captures analysees :
+- Capture 1 : Page Code Promo 1xBet, code vipbtts, bonus jusqu'a 300%, FAQ, sommaire, tableaux bonus / conditions.
+- Capture 2 : Accueil mobile, hero Over 2.5 Master, Signal en vedette Barcelona vs Man City, Match Center, cartes AS Roma, Barcelona, Man Utd, Napoli, Vicenza, Ascoli, Sampdoria, Millwall.
+- Capture 3 : Cartes detaillees Vicenza, Ascoli, Sampdoria, Wrexham, West Bromwich, avec Analyse du match, Forme recente, Cotes Marche DraftKings, 2 marches VIP verrouilles.
+- Capture 4 : Page VIP, Essai 0$ 72h, Gold 10$ 30j, Diamond+ 30$ 30j, Historique VIP, footer.
+- Capture 5 : Page complete PC, hero Plateforme N1 Mondiale, grille 2 colonnes de cartes, Bilan archives, footer, FAQ.
+
+CONSTAT GLOBAL - TU AS RAISON :
+Le designer actuel est mal organise. Couleurs qui se battent, boutons cheap, cartes moches et vides.
+
+Problemes constates, preuves :
+1. Trop de couleurs concurrentes sur un seul ecran : fond noir-bleu #0A0F1E, bleu electrique #2563EB, jaune-or #D4AF37, beige sale #EDE6D6, vert menthe, blanc, gris. L'oeil ne sait pas ou regarder.
+2. Boutons : Bouton beige "Voir les matchs analyses" = aspect bouton desactive, sale. Bouton "Consulter l'historique" presque invisible, bordure fine. Bouton "Payer en crypto - Gold" = enorme bloc beige avec 5 icones crypto empilees verticalement a droite, on ne comprend pas si c'est un bouton ou une pub. Bouton bleu degrade "Ouvrir l'analyse" = style 2015, bookmaker, pas analytics.
+3. Cartes matchs : Enorme cercle 60% / 70% / 68% qui mange la moitie de la carte pour une seule info. Texte "PRONOSTIC PRINCIPAL / Les deux equipes marquent / OUI" en 3 lignes pour dire une chose. Puis 2 petites cases Over 2.5 / Cote, puis texte d'analyse colle, puis 4 cotes collees. 1 seul match visible par ecran sur mobile. Scroll interminable. Peu de details utiles : pas de pastilles de forme visuelles, pas de buts par match en visuel, pas de tendance.
+4. Hero trop long : "Plateforme N1 Mondiale BTTS & Over 2.5 Master" en 4 lignes geantes + 6 logos clubs + 2 boutons + 3 cases. Il faut scroller pour voir le premier vrai match. "N1 Mondiale" sans preuve tue la confiance.
+5. Page Code Promo 1xBet : Tableau "BONUS / CE QUE L'ANNONCE..." coupe a droite, texte tronque "APPOI", "de la s", "remboursee". Tableaux qui debordent sur mobile. FAQ : 12 questions en accordions identiques, sans hierarchie. Banniere cookie "Preferences de mesure d'audience" qui recouvre le hero et le titre "Jusqu'a 300% de bonus en decembre 2026" est coupe par la banniere.
+6. VIP : Carte Essai vide en bas, juste le prix. Texte generique "Un acces VIP de 30 jours" qui ne veut rien dire. Historique : Burgos vs Cadiz duplique 2 fois pour meme score 4-3 (BTTS puis Over 2.5), Fiorentina vs Cagliari duplique aussi. Tout est GAGNE, aucun PERDU. Pour un visiteur, ca fait fake instantanement.
+7. Footer : liens minuscules, texte "Les pronostics sont des analyses informatives" colle, pas de respiration.
+8. Desktop PC : Grille 2 colonnes correcte en idee, mais cartes trop hautes, trop d'air noir entre les sections, et bas de page avec FAQ + footer qui se repetent.
+
+================================================================
+2. POSITIONNEMENT - CE QUE DOIT ETRE BTTSPredict
+================================================================
+BTTSPredict = plateforme internationale d'intelligence et d'analyse footballistique.
+Pas un bookmaker. Pas un casino. Pas un blog.
+Vocabulaire dominant : Analyse, Archive, Verifie, Forme, Contexte, Marche, Tendance.
+Vocabulaire interdit : Gagnez, Jackpot, Bonus garanti, 100% sur, N1 Mondiale sans preuve, Argent facile.
+Hierarchie : D'abord les matchs et les donnees, puis le bilan, puis le VIP. Jamais l'inverse.
+Ton : factuel, calme, verifiable. Chaque pourcentage affiche son denominateur et sa periode.
+Mention obligatoire sur chaque ecran de chiffres : "Performances passees ne garantissent pas les resultats futurs." + 18+ Jeu responsable.
+
+Chiffres reels UNIQUEMENT, a utiliser partout, ne rien inventer :
+- Global : 75,7% - 673 W / 216 L / 889 resultats enregistres.
+- BTTS : 76,3% - 497 W / 154 L / 651 resultats.
+- Over 2.5 : 73,9% - 176 W / 62 L / 238 resultats.
+Les pourcentages par match affiches dans les captures (ex : Vicenza BTTS 60%, Ascoli 68%, Sampdoria 58%, Wrexham 60%, West Bromwich 70%) sont des exemples de mise en page issus du flux valide. Ne pas les recopier comme archive. L'archive, c'est les 3 chiffres ci-dessus.
+
+Contraintes absolues :
+- Marque : BTTSPredict a conserver.
+- VISION221 = exclusivement code promo Linebet. Ne jamais l'attribuer a 1xBet, MelBet, 888Starz.
+- vipbtts = code promo 1xBet (vu sur capture 1). Ne jamais l'attribuer a un autre operateur.
+- Ne supprimer aucune fonctionnalite existante.
+- Ne changer ni URLs, ni codes partenaires, ni parcours de paiement.
+- URLs a conserver : /code-promo-1xbet, /code-promo-linebet-senegal, /code-promo-melbet, /bonus-888starz-btts221, /vip, /pronostics, /historique, /statistiques.
+- Ne jamais inventer d'adresse wallet crypto. L'adresse vient de l'API uniquement.
+- Ne jamais inventer de statistique, de fonctionnalite, de garantie de gain.
+- Offres VIP reelles : Essai 0$ / 72h, Gold 10$ / 30j, Diamond+ 30$ / 30j. Crypto : USDT TRC20, TRX, BTC, SOL, DOGE. Canaux Telegram / WhatsApp.
+
+================================================================
+3. NOUVELLE DIRECTION - "STADE NUIT ACCROCHEUR"
+================================================================
+Concept : Le site devient un stade la nuit. Fond colore accrocheur, qui donne envie de rester, mais texte toujours sur cartes blanches lisibles.
+Le fond accroche. La carte fait lire. C'est la regle d'or.
+
+Pourquoi ce choix, pour mobile d'abord :
+- La plupart des visiteurs sont sur mobile, souvent en exterieur, en plein soleil.
+- Fond blanc partout = blog, pas d'identite, pas de wow, on oublie.
+- Fond noir + or partout = casino, on fuit.
+- Fond stade nuit + cartes blanches = identite forte + lecture sans effort. C'est le compromis qui fait revenir.
+
+PALETTE COMPLETE - HEX EXACTS A APPLIQUER PARTOUT :
+- Fond global : degrade vertical #071426 vers #0F2A4A. Halo projecteur subtil en haut, opacite 12%, jamais agressif. Lignes de pelouse tres subtiles en fond, opacite 4%.
+- Surface carte principale (match, stats, FAQ) : #FFFFFF pur.
+- Surface carte sombre (hero, VIP hero, code promo hero) : #0E1A2E.
+- Surface carte secondaire (sommaire, footer) : #0B1626.
+- Titres sur blanc : #0B1F3A navy profond.
+- Texte corps sur blanc : #1E293B, contraste 7:1.
+- Texte secondaire sur blanc : #475569, contraste 4.5:1 minimum.
+- Legendes uniquement : #64748B, jamais pour du texte important.
+- Texte sur fond sombre : #F4EFE3, jamais gris clair.
+- Texte secondaire sur sombre : #A8B3C7.
+- Bordures sur blanc : #E2E8F0, 1px.
+- Bordures sur sombre : rgba(255,255,255,0.12), 1px.
+- BTTS : #047857 vert fonce serieux. Pastille + texte "BTTS". Jamais vert neon.
+- Over 2.5 : #1D4ED8 bleu data. Pastille + texte "Over 2.5".
+- Succes / GAGNE : #047857, fond #ECFDF5.
+- Perdu : #B91C1C, fond #FEF2F2.
+- En attente / A venir : #B45309, fond #FFFBEB.
+- Info : #1D4ED8, fond #EFF6FF.
+- Or VIP : #B48A1F or terne, limite a 5% de la surface. Uniquement petit badge "VIP" et petit lisere Diamond+. Jamais en fond, jamais en gros bouton dore, jamais en degrade brillant.
+- Bouton principal : #0B1F3A navy, texte blanc. Hover #132E55.
+- Bouton secondaire : #FFFFFF, bordure #E2E8F0, texte #0B1F3A.
+- Bouton WhatsApp : #128C50, texte blanc.
+- Bouton Telegram : #0E7AC7, texte blanc.
+
+Regle de repartition : 55% fond nuit, 30% cartes blanches, 10% navy / texte, 4% bleu / vert data, 1% or VIP.
+
+TYPOGRAPHIES :
+- Titres : Sora / Inter, 700, letter-spacing -0.01em. Pas de 800 extra-bold agressif.
+- Corps : Inter, 16px minimum sur mobile, line-height 1.7, largeur max 68 caracteres.
+- Chiffres / scores / pourcentages : tabular-nums, taille moderee.
+- Hierarchie : H1 28-36px mobile, 36-44px tablette, 40-48px PC. H2 22-28px. H3 18-20px. Eyebrow 11px, uppercase, 0.18em, couleur #475569 sur blanc, #A8B3C7 sur sombre.
+- Code promo : JetBrains Mono, 28px, letter-spacing 0.08em, couleur #1D4ED8 sur carte claire, ou #7DD3FC sur carte sombre, toujours en minuscules exactes (vipbtts, VISION221 en majuscules pour Linebet, respecter la casse exacte du code).
+
+ICONES :
+- Style ligne fine, type FotMob / Opta, epaisseur 1.5px, taille 20px, couleur #475569 par defaut, #0B1F3A quand actif.
+- Jamais d'icones pleines lourdes, jamais d'icones casino (pieces, flammes, couronnes geantes).
+- BTTS = deux maillots / cible. Over 2.5 = ballon + "2.5". Historique = horloge + coche. Stats = barres. VIP = petit diamant discret, pas grosse medaille or.
+- Telegram / WhatsApp : vrais logos officiels, 20px, jamais agrandis comme pub.
+
+ESPACEMENTS ET RADIUS :
+- Echelle : 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64.
+- Radius cartes : 20px. Radius boutons : 12px. Radius pastilles : 999px. Radius petites cases cotes : 10px.
+- Ombre carte blanche sur fond nuit : 0 8px 30px rgba(0,0,0,0.35).
+- Ombre carte sur fond clair : 0 1px 3px rgba(15,23,42,0.08).
+- Padding interne carte : 16px mobile, 20px tablette, 24px PC.
+- Gap entre cartes : 12px mobile, 16px tablette, 20px PC.
+
+================================================================
+4. TOUS LES TYPES DE CARTES - ANATOMIE COMPLETE
+================================================================
+Regle commune a toutes les cartes : 1 seule action principale par carte. 1 seul titre. Pas de double bouton qui se bat. Image ou logo jamais decoratif seul, toujours avec texte.
+
+--- CARTE 1 : CARTE HERO / SIGNAL EN VEDETTE ---
+Usage : Accueil, en haut. 1 seule par page.
+Anatomie : Fond #0E1A2E, halo subtil. Eyebrow "SIGNAL EN VEDETTE - DONNEES REELLES". Titre 28px. Sous-titre 16px. 2 equipes + heure GMT + pastille BTTS / Over 2.5. 4 petits logos bookmakers en ligne, 48x28px chacun, fond blanc, jamais plus grands. 1 bouton principal "Ouvrir l'analyse" navy. 1 lien "Selection publique".
+Mobile : pleine largeur, padding 20px, equipes en colonne. Tablette : 2 colonnes, texte a gauche, match a droite. PC : 2 colonnes, max-width 1200px.
+Erreur actuelle a corriger : La carte actuelle met l'image d'un joueur en fond, texte blanc illisible dessus. Nouvelle regle : jamais de texte sur photo. Photo en fond floutee a 8% max, ou pas de photo du tout.
+
+--- CARTE 2 : CARTE MATCH PRONOSTIC - LA CARTE PRINCIPALE ---
+Usage : Accueil, Pronostics BTTS, Pronostics Over 2.5, Match Center. C'est la carte la plus importante.
+Anatomie, dans l'ordre fixe, jamais dans le desordre :
+1. Ligne haut : Ligue en 11px uppercase #475569 + heure "20:00 GMT" en gras + badge "A VENIR" orange ou "TERMINE" gris.
+2. Equipes : Logo 36px + Nom 17px gras + "VS" + Nom + Logo. Score si termine, en 24px tabular-nums.
+3. Barre marche : petite barre de 4px en haut de carte, verte si BTTS principal, bleue si Over 2.5 principal.
+4. Bloc pronostic : "PRONOSTIC PRINCIPAL" en 11px, puis "BTTS Oui" en 20px gras + jauge fine horizontale (pas un enorme cercle) avec pourcentage a droite en 16px gras. Exemple : Vicenza BTTS Oui - 60%. La jauge fait 100% de largeur, hauteur 6px, fond #E2E8F0, remplissage vert ou bleu selon marche. Le cercle 60% actuel est SUPPRIME, il mangeait la moitie de la carte.
+5. Bloc secondaire : 2 cases cote a cote. Case 1 : "OVER 2.5 - NON - 52,0%". Case 2 : "COTE OVER 2.5 - 1.80". Chaque case : fond #F8FAFC, radius 10px, padding 12px.
+6. Details utiles en 1 ligne visuelle : Forme en pastilles : Vicenza : N - N - D - N - D. Chaque pastille : 24px, V = fond vert, N = fond gris, D = fond rouge. Puis "Buts : 5 pour / 9 contre" en 13px.
+7. Bouton unique : "Voir l'analyse" - fond #0B1F3A, texte blanc, 48px, pleine largeur, radius 12px. Pas de degrade bleu.
+Mobile : 1 colonne, padding 16px, 2 matchs visibles par ecran minimum. Tablette : 2 colonnes, gap 16px. PC : 3 colonnes, gap 20px, max-width 1200px. Hauteur : cartes meme hauteur dans une ligne, boutons alignes en bas via flex.
+
+--- CARTE 3 : CARTE MATCH COMPACT - LISTE DENSE ---
+Usage : Listes longues, Historique, Resultats.
+Anatomie : 1 ligne : Heure + Equipes + Marche + Score + Statut. Hauteur 64px. Pas d'analyse, pas de cotes, pas de bouton. Clic = ouvre la carte detaillee.
+Mobile : pleine largeur, 8 cartes visibles par ecran. Tablette : 2 colonnes. PC : 3 colonnes ou tableau.
+
+--- CARTE 4 : CARTE ANALYSE DETAILLEE - PAGE MATCH ---
+Usage : Page /match/[id].
+Anatomie :
+- Header : Ligue, heure, equipes, score si termine.
+- Section "Analyse du match" : 2-3 phrases max, 16px, pas de pavé.
+- Section "Forme recente (5 derniers)" : Tableau, pas texte colle. Colonnes : Equipe | V-N-D | Buts pour | Buts contre | BTTS %. Exemple Vicenza : N-N-D-N-D | 5 | 9 | 60%. Pas de phrase "Vicenza : N-N-D-N-D (0W-3D-2L, 5 buts pour, 9 contre). Mantova : ..." en un seul bloc illisible.
+- Section "Cotes Marche - DraftKings" : 4 cases alignees : 1 / N / 2 / O2.5. Chaque case : label 11px + cote 18px gras. Exemple Vicenza : 3.35 / 3.55 / 2.1 / 1.8. La case O2.5 active a un fond bleu clair si c'est le marche principal.
+- Section "2 marches VIP verrouilles" : Bandeau sombre, 2 pastilles "BTTS avance" + "Score exact", bouton "Debloquer" navy, pas or.
+- Boutons : "Ouvrir la page du match" navy + "Partager l'analyse" secondaire. Jamais 2 boutons primaires.
+Mobile : sections en colonne, tableau forme en scroll horizontal propre avec en-tete sticky. Tablette / PC : 2 colonnes, Analyse a gauche, Cotes a droite.
+
+--- CARTE 5 : CARTE STATISTIQUE / BILAN ARCHIVES ---
+Usage : Accueil, page Statistiques.
+Anatomie : Titre "Bilan des archives". 3 cartes : Global, BTTS, Over 2.5. Chaque carte : Label 11px, Pourcentage 32px gras tabular-nums, Ligne "673 W / 216 L / 889 resultats" en 13px #475569, Barre de progression fine. Bouton "Explorer l'historique complet" secondaire.
+Mobile : 1 colonne. Tablette : 3 colonnes. PC : 3 colonnes + graphique barres en dessous, avec echelle et denominateur.
+Regle : Toujours afficher W / L / Total. Jamais un pourcentage seul.
+
+--- CARTE 6 : CARTE VIP - ESSAI / GOLD / DIAMOND+ ---
+Usage : Page VIP, /vip.
+Anatomie commune : Eyebrow "DECOUVERTE / GOLD ACCESS / DIAMOND ACCESS" + Numero 01 / 02 / 03 + Titre + Prix + 3-4 lignes de benefices reels + 1 bouton unique.
+- Essai : "Essai gratuit" - "0$ / 72 heures" - Benefices : "Acces 72h", "Selections publiques VIP", "Telegram ou WhatsApp", "Sans paiement". Bouton "Commencer gratuitement" secondaire.
+- Gold : "VIP Gold" - "$10 / 30 jours" - Benefices : "Acces 30 jours", "Telegram ou WhatsApp", "Activation apres verification du paiement". Bouton "Payer en crypto - Gold" NAVY, texte blanc, icones crypto en petit, en ligne horizontale : USDT, TRX, BTC, SOL, DOGE, 20px chacun, pas empilees verticalement.
+- Diamond+ : Meme structure + badge "CHOIX PREMIUM" petit, or terne #B48A1F, en haut a droite, pas de bandeau dore geant. Bouton "Payer en crypto - Diamond+" navy.
+Mobile : 1 colonne, pleine largeur, cartes meme hauteur. Tablette : 3 colonnes si largeur >= 768px, sinon 1 colonne. PC : 3 colonnes, gap 20px, boutons alignes en bas.
+Erreur a corriger : La carte actuelle a un enorme vide en bas pour Essai, et un bloc beige geant pour Gold. Nouvelle regle : hauteur fixe par ligne, pas de vide, pas de bloc beige.
+
+--- CARTE 7 : CARTE CODE PROMO - 1xBet / Linebet / MelBet / 888Starz ---
+Usage : Pages /code-promo-1xbet, /code-promo-linebet-senegal, etc.
+Anatomie, d'apres capture 1, a corriger :
+- Hero sombre #0E1A2E : Titre "Jusqu'a 300% de bonus en decembre 2026" en 2 lignes max, pas coupe par la banniere cookie. Sous-titre 16px avec disclaimer "La fiche exacte (plafond, rollover, depot) s'affiche chez l'operateur une fois le code reconnu."
+- Carte Code : Fond #FFFFFF ou #0E1A2E avec bordure. Label "VOTRE CODE PROMO" 11px. Code en JetBrains Mono 28px, couleur #1D4ED8 sur blanc. Bouton "COPIER LE CODE" navy, avec retour "Copie !" pendant 2 secondes. Boutons "Consulter 1xBet" blanc + "Telecharger l'APK" secondaire. Question "Le code a-t-il fonctionne ?" avec 2 petits boutons Oui / Non, 44px chacun.
+- Carte Avantages : 4 lignes avec coche verte, pas de pavé. Exemple 1xBet : Bonus depot jusqu'a 300% (annonce), Cashback, Bonus hebdomadaires, Code international : vipbtts.
+- Carte "Comment utiliser le code" : 4 etapes numerotees 01 / 02 / 03 / 04, en colonne, avec titre + 2 lignes max chacune. 01 Copier le code exact, 02 Choisir le mode d'inscription, 03 Saisir le code et cocher les offres bonus, 04 Effectuer le depot d'ouverture.
+- Carte FAQ : Accordions, 1 seul ouvert a la fois, question 16px gras, reponse 15px, icone + / - a droite, pas de bordure bleue epaisse.
+- Carte Sommaire : Liste de liens ancres, 15px, avec puce.
+- Tableaux Bonus / Conditions : Tableaux avec en-tete sticky, 2 colonnes : "BONUS" / "CE QUE L'ANNONCE DIT". Sur mobile, tableau en scroll horizontal propre, jamais de texte coupe "APPOI" ou "de la s". Chaque cellule a un padding 12px, pas de texte colle au bord.
+- Pour Linebet, meme structure, mais code = VISION221 en majuscules, et mention "VISION221 est exclusivement le code promo Linebet."
+Mobile : 1 colonne, tableaux en scroll horizontal avec indicateur "Faites defiler". Tablette : 2 colonnes pour Avantages + Etapes. PC : Contenu centre max-width 800px pour les articles, pour la lisibilite SEO.
+
+--- CARTE 8 : CARTE HISTORIQUE / RESULTAT VERIFIE ---
+Usage : Page Historique, section Historique VIP.
+Anatomie : Groupe par date : "lundi 7 decembre 2026" en 18px gras + bouton - / +. Chaque ligne : Equipes en 16px gras + Ligue en 13px + Marche + Selection + Badge GAGNE / PERDU + Score final en 18px tabular-nums.
+Regle anti-fake : Afficher W ET L. Si un match a 2 marches (ex : Burgos vs Cadiz BTTS Oui et Over 2.5 Oui, score 4-3), l'afficher en 1 SEULE ligne avec 2 badges, pas en 2 cartes dupliquees. C'est l'erreur actuelle a corriger absolument.
+Mobile : 1 colonne, lignes 72px. Tablette / PC : tableau avec colonnes Date / Match / Marche / Selection / Score / Statut.
+
+--- CARTE 9 : CARTE FAQ / SOMMAIRE / GUIDE ---
+Usage : Pages guides, code promo, methodologie.
+Anatomie FAQ : Question 16px gras, reponse 15px, fond blanc, bordure #E2E8F0, radius 16px, gap 8px. 1 seule ouverte a la fois.
+Anatomie Sommaire : Fond #0B1626 ou blanc, liste de liens 15px, puce bleue, espacement 12px.
+
+--- CARTE 10 : CARTE ETAT VIDE / ERREUR / MAINTENANCE / CHARGEMENT ---
+- Vide : Icone calendrier grise, titre "Aucun pronostic valide pour le moment.", sous-titre 15px, bouton "Actualiser" navy.
+- Erreur : Icone alerte, titre "Impossible de charger les matchs.", sous-titre "Verifie ta connexion.", bouton "Reessayer" navy.
+- Maintenance : Icone outil, titre "Maintenance en cours.", sous-titre "Retour prevu a [heure GMT].", bouton "Actualiser".
+- Chargement : Skeleton : 3 cartes grises #E2E8F0 avec animation douce, pas de spinner geant, pas de texte "Chargement..." qui saute.
+Mobile / Tablette / PC : meme carte, centree, max-width 400px.
+
+--- CARTE 11 : CARTE BOOKMAKER / PARTENAIRE ---
+Usage : Hero, page code promo, footer.
+Anatomie : Logo bookmaker sur fond blanc, 96x40px, radius 8px, bordure #E2E8F0. Nom en 13px. Jamais de logo agrandi comme pub. Jamais de logo sans texte "Lien affilie - BTTSPredict peut percevoir une commission, sans modifier le prix paye." en 12px #64748B.
+Ordre : 1xBet, Linebet, MelBet, 888Starz. VISION221 uniquement sur Linebet. vipbtts uniquement sur 1xBet.
+
+================================================================
+5. COMPOSANTS DETAILLES - COMMENT LES FAIRE
+================================================================
+BOUTONS - Tous les etats a dessiner :
+- Primaire navy : Fond #0B1F3A, texte blanc, 48px, radius 12px, padding 16px. Hover : #132E55 + soulevement 1px. Focus : anneau #1D4ED8 2px + offset 2px. Active : #0B1F3A + echelle 0.98. Desactive : opacite 50%, curseur not-allowed. Loading : spinner blanc 20px + texte "Chargement...".
+- Secondaire : Fond blanc, bordure #E2E8F0, texte #0B1F3A, meme taille.
+- Filtre : Fond #F1F5F9, texte #475569, actif : fond #1D4ED8 ou #047857 selon marche, texte blanc.
+- Petit bouton : 36px, texte 14px, pour "Copier", "Oui / Non", "Debloquer".
+- Regle : 1 seul bouton primaire par carte. Jamais 2 boutons primaires cote a cote.
+
+BADGES ET PASTILLES :
+- BTTS : fond #ECFDF5, texte #047857, bordure #A7F3D0, pastille 8px verte.
+- Over 2.5 : fond #EFF6FF, texte #1D4ED8, bordure #BFDBFE, pastille 8px bleue.
+- GAGNE : fond #ECFDF5, texte #047857.
+- PERDU : fond #FEF2F2, texte #B91C1C.
+- A VENIR : fond #FFFBEB, texte #B45309.
+- VIP : fond #FEF9E7, texte #B48A1F, bordure #FDE68A.
+- Taille : 11px, 700, uppercase, padding 4px 8px, radius 999px.
+
+JAUGES ET CERCLES :
+- Jauge fine horizontale : largeur 100%, hauteur 6px, fond #E2E8F0, remplissage vert ou bleu, radius 999px. Pourcentage a droite en 16px gras tabular-nums.
+- Cercle de pourcentage : INTERDIT dans la carte match, il mange trop de place. Autorise uniquement dans la page Statistiques, taille 72px max, avec denominateur en dessous.
+
+FORME RECENTE :
+- Pastilles 24px : V = fond #047857 texte blanc, N = fond #E2E8F0 texte #475569, D = fond #FECACA texte #B91C1C. Exemple : Vicenza N - N - D - N - D. Toujours 5 pastilles, dans l'ordre chronologique, avec legende "Les 5 derniers".
+
+COTES :
+- 4 cases : 1 / N / 2 / O2.5. Chaque case : fond #F8FAFC, radius 10px, padding 12px, label 11px #475569, cote 18px gras #0B1F3A. Case active : fond #EFF6FF + bordure #1D4ED8.
+
+NAVIGATION :
+- Header : Fond #071426, hauteur 64px, logo BTTSPredict a gauche (texte blanc + "PREDICT" en bleu #3B82F6), liens au centre, bouton VIP navy a droite, selecteur FR / EN / AR a droite. Sans contour autour de HOME.
+- Mobile : Header 64px + barre basse fixe 64px avec 4 entrees : Accueil / Pronostics / Historique / VIP. Icones 20px + texte 11px. Le reste dans menu hamburger.
+- Footer : Fond #071426, 3 colonnes : Plateforme / Legal / Transparence. Liens 14px #A8B3C7, hover blanc. Texte legal 12px.
+
+MODALES ET CHECKOUT CRYPTO :
+- Modale : Fond blanc, radius 20px, max-width 480px, padding 24px, centree, fond derriere floute noir 50%. Bouton fermer X en haut a droite, 44px.
+- Checkout : Etapes A / B. Etape A : Canal Telegram / WhatsApp + identifiant + choix crypto (5 options en grille 2 colonnes, chaque option : icone + nom + reseau). Etape B : Reference, Forfait, Reseau, Montant exact, Adresse (depuis API uniquement), bouton Copier, avertissement reseau en jaune clair, expiration, bouton "J'ai effectue le paiement" navy.
+- Etats : En attente / Envoye + Actualiser / Actif + Rejoindre canal / Expire / Rejete + Recommencer. Message d'attente masque avant confirmation de paiement.
+
+BANNER COOKIE / CONSENTEMENT :
+- Banniere en bas, fond #0E1A2E, texte 14px, 2 boutons : "Refuser" secondaire + "Accepter" blanc. Jamais elle ne doit recouvrir le hero ou le titre. Hauteur max 120px, bouton fermer X. Sur mobile, elle se replie en 1 ligne + bouton.
+
+================================================================
+6. ORGANISATION POUR MOBILE / TABLETTE / PC - COMMENT LE DESIGNER DOIT S'Y PRENDRE
+================================================================
+Breakpoints stricts :
+- Mobile : 0 - 767px. 1 colonne. Padding lateral 16px. Gap 12px. H1 28-32px. Cartes pleine largeur.
+- Tablette : 768 - 1023px. 2 colonnes pour les cartes matchs, 3 colonnes pour les stats. Padding lateral 24px. Gap 16px. H1 36px.
+- PC : 1024px et +. Max-width 1200px centre. 3 colonnes pour les cartes matchs, 4 colonnes pour les petites stats. Padding lateral 32px. Gap 20px. H1 40-44px.
+- Articles / Guides / Code Promo : max-width 800px centre sur PC, pour la lisibilite SEO. Jamais de texte sur toute la largeur 1200px.
+
+Grilles :
+- Grille 12 colonnes sur PC, 6 colonnes sur tablette, 4 colonnes sur mobile. Gouttiere 16px mobile, 24px PC.
+- Regle : Les cartes d'une meme ligne ont la meme hauteur. Boutons alignes en bas via flex column + margin-top auto. Jamais de bouton qui flotte a des hauteurs differentes.
+- Regle : Les tableaux ne doivent jamais deborder. Sur mobile, tableau en scroll horizontal avec indicateur "Faites defiler ->" et en-tete sticky. Sur PC, tableau pleine largeur.
+
+Figma / Design System - Comment organiser :
+- Creer des Variables Figma : colors / fond, carte, texte, BTTS, Over 2.5, or VIP, boutons. Pas de couleur en dur dans les composants.
+- Creer des Styles : H1, H2, H3, Corps, Legende, Code Promo, Bouton Primaire / Secondaire / Filtre.
+- Creer des Composants avec Variants : CardMatch / Principal / Secondaire / Compact / Detail, CardVIP / Essai / Gold / Diamond, CardCodePromo / 1xBet / Linebet / MelBet / 888Starz, Button / Primaire / Secondaire / Desactive / Loading, Badge / BTTS / Over 2.5 / Gagne / Perdu / A Venir.
+- Auto-Layout partout, padding et gap definis, jamais de position absolue pour du texte.
+- Chaque composant a 3 variants : Mobile / Tablette / PC. Tester chaque variant avec du vrai texte long (ex : "West Bromwich Albion" et "Commence dans 8 h 56 min") pour verifier que rien ne casse.
+
+Tests avant livraison :
+- Test 1 : Ouvrir sur Android 360px de large, verifier que le tableau Bonus ne deborde pas, que le code vipbtts ne coupe pas, que la banniere cookie ne recouvre pas le titre.
+- Test 2 : Ouvrir sur iPhone 390px, verifier que 2 cartes matchs sont visibles en scrollant 1 ecran, pas 1 seule.
+- Test 3 : Ouvrir sur PC 1440px, verifier que les cartes ont la meme hauteur, que les boutons sont alignes.
+- Test 4 : Passer en AR, verifier que tout est miroir, que les chiffres restent en latin, que les tableaux ne debordent pas en RTL.
+- Test 5 : Passer en mode sombre du navigateur, verifier que les cartes blanches restent blanches, pas de texte blanc sur blanc.
+
+================================================================
+7. VERSIONS FR / EN / AR - RTL
+================================================================
+Toutes les chaines traduites. Jamais de texte en dur en francais dans un composant anglais ou arabe.
+
+FR - Exemples :
+- Accueil : "Pronostics BTTS & Over 2.5 du jour." / "Voir les matchs du jour" / "Essai VIP 72h gratuit"
+- Carte match : "Pronostic principal" / "Les deux equipes marquent" / "Voir l'analyse" / "Commence dans 3 h 11 min"
+- VIP : "Choisis ton acces." / "Essai gratuit" / "Payer en crypto - Gold" / "Activation apres verification du paiement"
+- Code promo : "Votre code promo" / "Copier le code" / "Consulter 1xBet" / "Le code a-t-il fonctionne ? Oui / Non"
+
+EN - Examples :
+- Home : "BTTS & Over 2.5 Predictions Today." / "View today's matches" / "Free 72h VIP Trial"
+- Match card : "Main Prediction" / "Both Teams To Score" / "View analysis" / "Starts in 3 h 11 min"
+- VIP : "Choose your access." / "Free Trial" / "Pay in crypto - Gold" / "Activation after payment verification"
+- Promo code : "Your promo code" / "Copy the code" / "Visit 1xBet" / "Did the code work? Yes / No"
+
+AR - RTL - Exemples :
+- "توقعات BTTS وأكثر من 2.5 لليوم." / "عرض مباريات اليوم" / "تجربة VIP مجانية 72 ساعة"
+- "التوقع الرئيسي" / "كلا الفريقين يسجل" / "عرض التحليل" / "تبدأ بعد 3 س 11 د"
+- "اختر وصولك." / "تجربة مجانية" / "الدفع بالعملات المشفرة - Gold" / "التفعيل بعد التحقق من الدفع"
+Regles RTL : dir=rtl sur page et modales. Miroir complet : logo a droite, navigation miroir, stepper miroir, pastilles de forme miroir, tableaux miroir. Chiffres en latin (ex : 75,7% , 60%, 1.80). Code promo en latin, jamais traduit (vipbtts, VISION221). Icones fleche miroir.
+
+================================================================
+8. SEO ET PERFORMANCE - NE PAS CASSER
+================================================================
+- Structure H1 / H2 / H3 inchangee. 1 seul H1 par page. Textes existants conserves.
+- Pas de texte en image. Alt sur tous les logos et icones.
+- Tableaux en vrai <table>, pas en image. FAQ en accordions accessibles, avec contenu lisible par Google.
+- Temps de chargement : pas de grosses images, pas de JS lourd, pas d'animations lourdes. Ombres et degrades legers uniquement en CSS.
+- Banniere cookie ne doit jamais recouvrir le H1. Elle doit etre en bas, repliable.
+- Liens internes : garder les ancres du sommaire, les liens vers les 4 codes promo, les liens Historique / Statistiques / Methode.
+
+================================================================
+9. CHECKLIST POUR GPT - GARDER / CORRIGER / REJETER
+================================================================
+GPT doit rendre un tableau :
+| Element | Verdict | Raison | Correction exacte |
+| Fond Stade Nuit #071426 vers #0F2A4A | ? | ? | ? |
+| Cartes blanches #FFFFFF | ? | ? | ? |
+| BTTS #047857 / Over 2.5 #1D4ED8 | ? | ? | ? |
+| Or VIP #B48A1F limite a 5% | ? | ? | ? |
+| Boutons navy #0B1F3A | ? | ? | ? |
+| Jauge fine au lieu du cercle 60% | ? | ? | ? |
+| Pastilles de forme V / N / D | ? | ? | ? |
+| Tableaux en scroll horizontal propre | ? | ? | ? |
+| Historique sans doublon, W + L | ? | ? | ? |
+| Banniere cookie qui ne recouvre pas | ? | ? | ? |
+| RTL complet | ? | ? | ? |
+
+Questions finales pour GPT :
+1. Cette direction fait-elle vraiment plateforme analytics, ou ressemble-t-elle encore a un bookmaker / casino ?
+2. La distinction BTTS vert vs Over 2.5 bleu est-elle claire en 3 secondes ?
+3. Le fond nuit accrocheur nuit-il a la lisibilite en plein soleil ?
+4. L'or est-il bien dose a 5% ?
+5. Les cartes sont-elles lisibles sur petit Android 360px ?
+6. Que manque-t-il pour qu'un dev implemente sans deviner ?
+7. Propose 3 ameliorations prioritaires avant maquette.
+
+FIN DU DOSSIER - Ne pas modifier le code, valider d'abord, maquetter ensuite, integrer sans casser les fonctionnalites ni le SEO.
