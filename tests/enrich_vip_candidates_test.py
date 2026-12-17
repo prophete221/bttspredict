@@ -316,5 +316,58 @@ class VipEligibilityTests(unittest.TestCase):
         self.assertNotIn("unless the input explicitly", prompt)
 
 
+    def test_analysis_diagnostics_distinguish_gemini_abstention_from_rejected_candidates(self):
+        row = eligible_row()
+
+        class MockClient:
+            class Models:
+                def generate_content(self, **kwargs):
+                    return SimpleNamespace(text=json.dumps([{"id": 0, "vip_candidates": []}]))
+            models = Models()
+
+        fake_types = SimpleNamespace(GenerateContentConfig=lambda **kwargs: kwargs)
+        diagnostics = {}
+        with patch.object(VIP, "genai_types", fake_types):
+            candidates, completed, expected = VIP.evaluate_matches([row], MockClient(), diagnostics=diagnostics)
+
+        self.assertEqual(candidates, [])
+        self.assertEqual((completed, expected), (1, 1))
+        self.assertEqual(diagnostics["input_fixtures"], 1)
+        self.assertEqual(diagnostics["deterministically_eligible_fixtures"], 1)
+        self.assertEqual(diagnostics["eligible_market_choices"], 4)
+        self.assertEqual(diagnostics["gemini_batches_attempted"], 1)
+        self.assertEqual(diagnostics["gemini_batches_succeeded"], 1)
+        self.assertEqual(diagnostics["gemini_empty_candidate_arrays"], 1)
+        self.assertEqual(diagnostics["gemini_candidates_proposed"], 0)
+        self.assertEqual(diagnostics["gemini_matches_without_valid_candidate"], 1)
+        self.assertEqual(diagnostics["gemini_candidates_validated"], 0)
+
+    def test_analysis_diagnostics_count_specific_candidate_validation_failures(self):
+        row = eligible_row()
+        candidate = {
+            "market": "BTTS", "selection": "Yes", "probability": 0.74, "confidence": "high",
+            "primary_reasons": {
+                "fr": ["Taux observé", "Forme récente"],
+                "en": ["Observed rate", "Recent form"],
+                "ar": ["Observed rate", "Recent form"],
+            },
+            "risks": {
+                "fr": ["Échantillon limité"],
+                "en": ["Limited sample"],
+                "ar": ["عينة محدودة"],
+            },
+        }
+        diagnostics = {}
+        self.assertIsNone(VIP._candidate_row(row, candidate, diagnostics=diagnostics))
+        self.assertEqual(diagnostics["candidate_rejections"], {"arabic_script_missing": 1})
+
+    def test_eligibility_diagnostics_identify_the_exact_deterministic_gate(self):
+        row = eligible_row()
+        row["matchCountHome"] = 4
+        diagnostics = {}
+        self.assertEqual(VIP.eligible_markets(row, diagnostics=diagnostics), [])
+        self.assertEqual(diagnostics["eligibility_rejections"], {"home_match_sample_below_minimum": 1})
+
+
 if __name__ == "__main__":
     unittest.main()
