@@ -6,7 +6,9 @@ import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTra
 import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
 import { promoSeoH1, promoUpdatedLabel } from '@/lib/promo-seo'
-import { ONEXBET_COUNTRY_BONUSES } from '@/lib/country-bonus-data'
+import { localizedMarketName, marketCountForBookmaker, marketsForBookmaker } from '@/lib/country-bonus-data'
+
+const ONEXBET_COUNTRY_BONUSES = marketsForBookmaker('1xbet')
 import PromoCodeFeedback from './PromoCodeFeedback'
 import styles from './OneXbetRefonte.module.css'
 
@@ -20,7 +22,7 @@ const COPY = {
     badge: 'Code promo 1xBet Global',
     intro:
       'Le code promo 1xBet est vipbtts, en minuscules. Le bonus de bienvenue va de 100 % à 300 % selon le pays sur le premier dépôt, avec un plafond propre à chaque marché. Trouvez votre pays dans le tableau ci-dessous, copiez le code, puis vérifiez l’offre affichée dans votre compte avant tout dépôt.',
-    facts: ['Bonus 100 % à 300 % selon le pays', '99 marchés dans le tableau', 'Code exact : vipbtts'],
+    facts: ['Bonus 100 % à 300 % selon le pays', '{count} marchés dans le tableau', 'Code exact : vipbtts'],
     codeLabel: 'Votre code promo 1xBet',
     copy: 'Copier le code',
     copied: 'Copié !',
@@ -31,7 +33,7 @@ const COPY = {
       'Les liens vers l’opérateur sont affiliés. BTTSPredict peut percevoir une commission, sans modifier le prix payé.',
     tiersTitle: 'Quatre niveaux de bonus selon le pays',
     tiersLead:
-      'Le pourcentage n’est pas le même partout : il dépend du pays d’inscription. Voici la répartition des 99 marchés du tableau ci-dessous.',
+      'Le pourcentage n’est pas le même partout : il dépend du pays d’inscription. Voici la répartition des {count} marchés du tableau ci-dessous.',
     tierCountries: (n: number) => `${n} pays à ce niveau`,
     tableTitle: 'Bonus 1xBet par pays : pourcentage et plafond',
     tableLead:
@@ -66,7 +68,7 @@ const COPY = {
     badge: '1xBet Global promo code',
     intro:
       'The 1xBet promo code is vipbtts, in lowercase. The welcome bonus ranges from 100% to 300% depending on the country on your first deposit, with a cap for each market. Find your country in the table below, copy the code, then check the offer shown in your account before depositing.',
-    facts: ['100% to 300% bonus by country', '99 markets in the table', 'Exact code: vipbtts'],
+    facts: ['100% to 300% bonus by country', '{count} markets in the table', 'Exact code: vipbtts'],
     codeLabel: 'Your 1xBet promo code',
     copy: 'Copy code',
     copied: 'Copied!',
@@ -77,7 +79,7 @@ const COPY = {
       'Operator links are affiliate links. BTTSPredict may receive a commission; this does not change the price you pay.',
     tiersTitle: 'Four bonus levels depending on the country',
     tiersLead:
-      'The percentage is not the same everywhere: it depends on the registration country. Here is how the 99 markets in the table below are distributed.',
+      'The percentage is not the same everywhere: it depends on the registration country. Here is how the {count} markets in the table below are distributed.',
     tierCountries: (n: number) => `${n} countries at this level`,
     tableTitle: '1xBet bonus by country: percentage and cap',
     tableLead:
@@ -112,7 +114,7 @@ const COPY = {
     badge: 'الرمز الترويجي 1xBet العالمي',
     intro:
       'الرمز الترويجي لدى 1xBet هو vipbtts بالأحرف الصغيرة. تتراوح مكافأة الترحيب بين 100% و300% حسب البلد على الإيداع الأول، مع سقف خاص بكل سوق. ابحث عن بلدك في الجدول أدناه، وانسخ الرمز، ثم تحقق من العرض الظاهر في حسابك قبل أي إيداع.',
-    facts: ['مكافأة من 100% إلى 300% حسب البلد', '99 سوقاً في الجدول', 'الرمز الدقيق: vipbtts'],
+    facts: ['مكافأة من 100% إلى 300% حسب البلد', '{count} سوقاً في الجدول', 'الرمز الدقيق: vipbtts'],
     codeLabel: 'رمزك الترويجي لدى 1xBet',
     copy: 'نسخ الرمز',
     copied: 'تم النسخ!',
@@ -122,7 +124,7 @@ const COPY = {
     disclosure: 'روابط المشغّل تابعة؛ قد تحصل BTTSPredict على عمولة، دون تغيير السعر الذي تدفعه.',
     tiersTitle: 'أربعة مستويات للمكافأة حسب البلد',
     tiersLead:
-      'النسبة ليست واحدة في كل مكان: فهي تعتمد على بلد التسجيل. وفيما يلي توزيع الأسواق الـ99 الواردة في الجدول أدناه.',
+      'النسبة ليست واحدة في كل مكان: فهي تعتمد على بلد التسجيل. وفيما يلي توزيع الأسواق الـ{count} الواردة في الجدول أدناه.',
     tierCountries: (n: number) => `${n} بلداً في هذا المستوى`,
     tableTitle: 'مكافأة 1xBet حسب البلد: النسبة والسقف',
     tableLead:
@@ -172,7 +174,9 @@ export default function OneXbetRefonte({
   signupUrl?: string
   downloadUrl?: string
 }) {
-  const c = COPY[lang]
+  const rawCopy = COPY[lang]
+  const fill = (text: string) => text.replaceAll('{count}', String(marketCountForBookmaker('1xbet')))
+  const c = { ...rawCopy, facts: rawCopy.facts.map(fill), tiersLead: fill(rawCopy.tiersLead) }
   const faq = getPromoFaq('1xbet', lang)
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
@@ -195,7 +199,7 @@ export default function OneXbetRefonte({
     return ONEXBET_COUNTRY_BONUSES.filter(
       (row) =>
         (tier === null || row.percent === tier) &&
-        (q === '' || row.country.toLowerCase().includes(q) || row.currency.toLowerCase().includes(q)),
+        (q === '' || (localizedMarketName(row, lang).toLowerCase().includes(q) || row.country.toLowerCase().includes(q)) || row.currency.toLowerCase().includes(q)),
     )
   }, [query, tier])
 
@@ -349,8 +353,8 @@ export default function OneXbetRefonte({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={`${row.country}-${row.currency}`}>
-                  <td>{row.country}</td>
+                <tr key={row.code}>
+                  <td>{localizedMarketName(row, lang)}</td>
                   <td className={styles.percent}>
                     <bdi dir="ltr">{row.percent}%</bdi>
                   </td>

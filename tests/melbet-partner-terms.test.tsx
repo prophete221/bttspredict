@@ -11,7 +11,7 @@ describe('MelBet Bttswin — bonus par pays', () => {
   it('affiche le tableau des marchés sans la Côte d’Ivoire éligible', () => {
     const html = renderToStaticMarkup(createElement(PromoRefonte, { brand: 'melbet', lang: 'fr' }))
     expect(html).toContain('data-country-bonus-table="melbet"')
-    expect(html).toContain('Senegal')
+    expect(html).toContain('Sénégal')
     expect(html).toContain('169')
     expect(html).toContain('Côte d’Ivoire et le Royaume-Uni ne sont pas acceptés')
     expect(html).not.toContain("Côte d'Ivoire")

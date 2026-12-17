@@ -3229,3 +3229,12 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Données partagées sans duplication : module neutre `src/lib/country-bonus-data.ts` importé par les quatre marques ; ancien tableau MelBet 12 pays retiré des pages.
 - Anti-duplication éditoriale : angles, ordres de sections, tris par défaut, colonnes, exemples chiffrés, FAQ et formulations propres à chaque marque et langue (1xBet niveaux + recherche/filtres ; LineBet Afrique d'abord ; 888Starz quatre niveaux d'abord ; MelBet A→Z plafond avec code d'abord, hors pays exclus). Les données du tableau sont des faits identiques assumés.
 - Interdits conservés : cashback, tours gratuits, disponibilité mondiale, mentions internes, dépôt minimum/conditions de mise/validité/éligibilité chiffrés sans source (affichés par l'opérateur à l'inscription). Codes et liens affiliés inchangés.
+
+### Correction audit PR #249 — 17 décembre 2026
+- Couverture MelBet : exclusions explicites Côte d'Ivoire (CI) et Royaume-Uni (GB) dans `MELBET_EXCLUDED_MARKET_CODES`, appliquées FR/EN/AR ; compteurs de marchés calculés (`marketCountForBookmaker`), aucun compteur codé en dur dans les textes, résumés, FAQ ni descriptions. Marchés affichés : 1xBet 99, LineBet 99, 888Starz 99, MelBet 98.
+- Noms de marchés localisés FR/EN/AR via codes marché et `localizedMarketName` ; les noms sources incohérents ne sont plus affichés ; données commerciales inchangées.
+- Tests renforcés : `tests/country-bonus-data.test.tsx` (intégrité 99 entrées, pourcentages, devises, plafonds, montants avec code, exclusions, compteurs, tableaux FR/EN/AR, localisation, codes et liens exacts, title tutoriel).
+- RTL : montants, devises, pourcentages et codes isolés en `bdi dir="ltr"` dans les tableaux des quatre marques.
+- SEO : title tutoriel 888Starz avec mois et année dans les trois langues.
+- Contrôles réels : suite complète 1 246/1 246, lint et typecheck verts, build complet vert, captures 320/390/1440 px inspectées sans débordement ni erreur console. Similarité textuelle mesurée sur pages FR construites (shingles 8 mots, Jaccard) : 10,4 % à 12,5 % entre marques.
+- PR #249 non fusionnée, aucun déploiement.

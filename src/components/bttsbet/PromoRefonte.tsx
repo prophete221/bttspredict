@@ -7,7 +7,7 @@ import { copyTextToClipboard } from '@/lib/clipboard'
 import { getPromoFaq } from '@/lib/promo-faq'
 import { promoSeoH1, promoSeoTitle, promoUpdatedLabel } from '@/lib/promo-seo'
 import PromoCodeFeedback from './PromoCodeFeedback'
-import { COUNTRY_BONUSES } from '@/lib/country-bonus-data'
+import { localizedMarketName, marketCountForBookmaker, marketsForBookmaker } from '@/lib/country-bonus-data'
 import styles from './OneXbetRefonte.module.css'
 
 export type PromoRefonteLang = 'fr' | 'en' | 'ar'
@@ -39,7 +39,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
       intro: 'Bttswin, avec un B majuscule, est le code promo MelBet à saisir à l’inscription. Le bonus de bienvenue varie selon le pays, de 100 % à 300 % : 200 % au Sénégal avec un plafond de 130 000 XOF, porté à 169 000 XOF avec le code. Le tableau ci-dessous est classé par ordre alphabétique ; la Côte d’Ivoire et le Royaume-Uni ne sont pas acceptés.',
       facts: ['Bonus de 100 % à 300 % selon le pays', 'Sénégal : 200 %, plafond 130 000 XOF', 'Code exact : Bttswin'],
       summaryTitle: 'Le code Bttswin en résumé',
-      summary: [['Code promo', 'Bttswin'], ['Bonus de bienvenue', '100 % à 300 % selon le pays'], ['Sénégal', '200 %, plafond 130 000 XOF, 169 000 XOF avec le code'], ['Marchés du tableau', '99 marchés hors pays exclus'], ['Non disponible', 'Côte d’Ivoire et Royaume-Uni']],
+      summary: [['Code promo', 'Bttswin'], ['Bonus de bienvenue', '100 % à 300 % selon le pays'], ['Sénégal', '200 %, plafond 130 000 XOF, 169 000 XOF avec le code'], ['Marchés du tableau', '{count} marchés affichés, pays exclus non listés'], ['Non disponible', 'Côte d’Ivoire et Royaume-Uni']],
       intentsTitle: 'Questions avant de vous inscrire',
       intents: [
         ['Où saisir le code promo MelBet Bttswin ?', 'Dans le champ de code proposé pendant l’inscription, avant de confirmer le formulaire. Recopiez Bttswin exactement, avec un B majuscule et sans espace.'],
@@ -63,7 +63,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
       intro: 'Bttswin, with a capital B, is the MelBet promo code to enter at registration. The welcome bonus varies by country, from 100% to 300%: 200% in Senegal with a 130,000 XOF cap, raised to 169,000 XOF with the code. The table below is alphabetical; Côte d’Ivoire and the United Kingdom are not accepted.',
       facts: ['100% to 300% bonus by country', 'Senegal: 200%, 130,000 XOF cap', 'Exact code: Bttswin'],
       summaryTitle: 'The Bttswin code at a glance',
-      summary: [['Promo code', 'Bttswin'], ['Welcome bonus', '100% to 300% by country'], ['Senegal', '200%, 130,000 XOF cap, 169,000 XOF with the code'], ['Markets in the table', '99 markets excluding excluded countries'], ['Unavailable', 'Côte d’Ivoire and the United Kingdom']],
+      summary: [['Promo code', 'Bttswin'], ['Welcome bonus', '100% to 300% by country'], ['Senegal', '200%, 130,000 XOF cap, 169,000 XOF with the code'], ['Markets in the table', '{count} markets shown, excluded countries not listed'], ['Unavailable', 'Côte d’Ivoire and the United Kingdom']],
       intentsTitle: 'Questions before you register',
       intents: [
         ['Where do I enter the MelBet promo code Bttswin?', 'In the code field shown during registration, before confirming the form. Copy Bttswin exactly, with a capital B and no spaces.'],
@@ -87,7 +87,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
       intro: 'Bttswin بحرف B كبير هو رمز MelBet الترويجي الذي يُدخل عند التسجيل. تختلف مكافأة الترحيب حسب البلد من 100% إلى 300%: في مصر 200% بسقف 6,200 EGP يرتفع إلى 8,060 EGP مع الرمز، وفي المغرب 200% بسقف 2,000 MAD. الجدول أدناه مرتّب أبجدياً؛ ساحل العاج والمملكة المتحدة غير مقبولتين.',
       facts: ['مكافأة من 100% إلى 300% حسب البلد', 'مصر: 200%، سقف 6,200 EGP', 'الرمز بالضبط: Bttswin'],
       summaryTitle: 'رمز Bttswin باختصار',
-      summary: [['الرمز الترويجي', 'Bttswin'], ['مكافأة الترحيب', 'من 100% إلى 300% حسب البلد'], ['مصر', '200%، سقف 6,200 EGP، و8,060 EGP مع الرمز'], ['أسواق الجدول', '99 سوقاً باستثناء البلدان المستبعدة'], ['غير متاح', 'ساحل العاج والمملكة المتحدة']],
+      summary: [['الرمز الترويجي', 'Bttswin'], ['مكافأة الترحيب', 'من 100% إلى 300% حسب البلد'], ['مصر', '200%، سقف 6,200 EGP، و8,060 EGP مع الرمز'], ['أسواق الجدول', '{count} سوقاً معروضاً، دون البلدان المستبعدة'], ['غير متاح', 'ساحل العاج والمملكة المتحدة']],
       intentsTitle: 'أسئلة قبل التسجيل',
       intents: [
         ['أين أُدخل برومو كود MelBet Bttswin؟', 'في خانة الرمز الظاهرة أثناء التسجيل، قبل تأكيد النموذج. انسخ Bttswin كما هو بحرف B كبير ودون مسافات.'],
@@ -110,16 +110,16 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
   linebet: {
     fr: {
       badge: 'Code promo LineBet', codeLabel: 'Votre code promo LineBet', signup: 'Consulter LineBet', download: 'Télécharger l’APK',
-      intro: 'VISION221 est le code promo LineBet à saisir en majuscules lors de l’inscription. Le bonus de bienvenue va de 100 % à 300 % selon le pays : 200 % au Sénégal, au Cameroun et au Maroc, 300 % au Ghana, au Nigeria, en Ouganda et en Zambie. Le tableau ci-dessous donne le pourcentage et le plafond des 99 marchés, marchés africains en premier.',
+      intro: 'VISION221 est le code promo LineBet à saisir en majuscules lors de l’inscription. Le bonus de bienvenue va de 100 % à 300 % selon le pays : 200 % au Sénégal, au Cameroun et au Maroc, 300 % au Ghana, au Nigeria, en Ouganda et en Zambie. Le tableau ci-dessous donne le pourcentage et le plafond des {count} marchés, marchés africains en premier.',
       facts: ['Bonus de 100 % à 300 % selon le pays', '200 % au Sénégal et au Cameroun', 'Code exact : VISION221'],
       summaryTitle: 'Le code VISION221 en résumé',
-      summary: [['Code promo', 'VISION221'], ['Bonus de bienvenue', '100 % à 300 % selon le pays'], ['Marchés du tableau', '99 pays, Afrique en premier'], ['Plafond', 'Propre à chaque marché, voir le tableau'], ['Dépôt minimum', 'Affiché par LineBet à l’inscription']],
+      summary: [['Code promo', 'VISION221'], ['Bonus de bienvenue', '100 % à 300 % selon le pays'], ['Marchés du tableau', '{count} marchés, Afrique en premier'], ['Plafond', 'Propre à chaque marché, voir le tableau'], ['Dépôt minimum', 'Affiché par LineBet à l’inscription']],
       intentsTitle: 'Questions avant de vous inscrire',
       intents: [
         ['Où saisir le code promo LineBet VISION221 ?', 'Dans le champ de code proposé pendant l’inscription, avant de confirmer le formulaire. Recopiez VISION221 en majuscules, sans espace.'],
         ['Je suis déjà inscrit chez LineBet, puis-je utiliser VISION221 ?', 'Le code se saisit à l’inscription. Si votre compte existe déjà, consultez les promotions affichées dans votre compte : BTTSPredict ne peut pas garantir l’ajout du code après la création du compte.'],
         ['Existe-t-il un bonus LineBet sans dépôt avec VISION221 ?', 'Aucun bonus sans dépôt n’est promis sur cette page : VISION221 concerne le bonus de bienvenue de 100 % à 300 % sur le premier dépôt, selon le marché du tableau.'],
-        ['Pourquoi mon code LineBet ne fonctionne-t-il pas ?', 'Vérifiez les majuscules (VISION221), l’absence d’espace et le champ utilisé. Si votre pays n’apparaît pas dans le tableau des 99 marchés, l’offre peut ne pas y être proposée.'],
+        ['Pourquoi mon code LineBet ne fonctionne-t-il pas ?', 'Vérifiez les majuscules (VISION221), l’absence d’espace et le champ utilisé. Si votre pays n’apparaît pas dans le tableau des {count} marchés, l’offre peut ne pas y être proposée.'],
         ['Le code VISION221 fonctionne-t-il sur l’application ?', 'Si le formulaire d’inscription de l’application affiche un champ de code, saisissez VISION221 avant de confirmer, puis contrôlez l’offre dans votre compte.'],
       ],
       stepsTitle: 'Comment utiliser le code VISION221',
@@ -134,16 +134,16 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
     },
     en: {
       badge: 'LineBet promo code', codeLabel: 'Your LineBet promo code', signup: 'Visit LineBet', download: 'Download APK',
-      intro: 'VISION221 is the LineBet promo code to enter in uppercase at registration. The welcome bonus ranges from 100% to 300% by country: 200% in Senegal, Cameroon and Morocco, 300% in Ghana, Nigeria, Uganda and Zambia. The table below lists the percentage and cap for 99 markets, African markets first.',
+      intro: 'VISION221 is the LineBet promo code to enter in uppercase at registration. The welcome bonus ranges from 100% to 300% by country: 200% in Senegal, Cameroon and Morocco, 300% in Ghana, Nigeria, Uganda and Zambia. The table below lists the percentage and cap for {count} markets, African markets first.',
       facts: ['100% to 300% bonus by country', '200% in Senegal and Cameroon', 'Exact code: VISION221'],
       summaryTitle: 'The VISION221 code at a glance',
-      summary: [['Promo code', 'VISION221'], ['Welcome bonus', '100% to 300% by country'], ['Markets in the table', '99 countries, Africa first'], ['Cap', 'Specific to each market, see the table'], ['Minimum deposit', 'Shown by LineBet at registration']],
+      summary: [['Promo code', 'VISION221'], ['Welcome bonus', '100% to 300% by country'], ['Markets in the table', '{count} markets, Africa first'], ['Cap', 'Specific to each market, see the table'], ['Minimum deposit', 'Shown by LineBet at registration']],
       intentsTitle: 'Questions before you register',
       intents: [
         ['Where do I enter the LineBet promo code VISION221?', 'In the code field shown during registration, before confirming the form. Copy VISION221 in uppercase, with no spaces.'],
         ['I already have a LineBet account — can I use VISION221?', 'The code is entered at registration. If your account already exists, check the promotions shown in your account: BTTSPredict cannot guarantee adding the code after sign-up.'],
         ['Is there a LineBet no-deposit bonus with VISION221?', 'No no-deposit bonus is promised on this page: VISION221 is about the 100% to 300% welcome bonus on the first deposit, by market in the table.'],
-        ['Why is my LineBet code not working?', 'Check the uppercase spelling (VISION221), no spaces and the field used. If your country is not among the 99 markets in the table, the offer may not be available there.'],
+        ['Why is my LineBet code not working?', 'Check the uppercase spelling (VISION221), no spaces and the field used. If your country is not among the {count} markets in the table, the offer may not be available there.'],
         ['Does VISION221 work in the app?', 'If the app registration form shows a code field, enter VISION221 before confirming, then check the offer in your account.'],
       ],
       stepsTitle: 'How to use the VISION221 code',
@@ -158,16 +158,16 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
     },
     ar: {
       badge: 'برومو كود LineBet', codeLabel: 'رمز LineBet الترويجي', signup: 'زيارة LineBet', download: 'تنزيل التطبيق',
-      intro: 'VISION221 هو رمز LineBet الترويجي الذي يُدخل بالأحرف الكبيرة عند التسجيل. تتراوح مكافأة الترحيب بين 100% و300% حسب البلد: 200% في السنغال والكاميرون والمغرب، و300% في غانا ونيجيريا وأوغندا وزامبيا. ويعرض الجدول أدناه النسبة والسقف لـ99 سوقاً، الأسواق الإفريقية أولاً.',
+      intro: 'VISION221 هو رمز LineBet الترويجي الذي يُدخل بالأحرف الكبيرة عند التسجيل. تتراوح مكافأة الترحيب بين 100% و300% حسب البلد: 200% في السنغال والكاميرون والمغرب، و300% في غانا ونيجيريا وأوغندا وزامبيا. ويعرض الجدول أدناه النسبة والسقف لـ{count} سوقاً، الأسواق الإفريقية أولاً.',
       facts: ['مكافأة من 100% إلى 300% حسب البلد', '200% في السنغال والكاميرون', 'الرمز بالضبط: VISION221'],
       summaryTitle: 'رمز VISION221 باختصار',
-      summary: [['الرمز الترويجي', 'VISION221'], ['مكافأة الترحيب', 'من 100% إلى 300% حسب البلد'], ['أسواق الجدول', '99 بلداً، إفريقيا أولاً'], ['السقف', 'خاص بكل سوق، انظر الجدول'], ['الحد الأدنى للإيداع', 'يظهر لدى LineBet عند التسجيل']],
+      summary: [['الرمز الترويجي', 'VISION221'], ['مكافأة الترحيب', 'من 100% إلى 300% حسب البلد'], ['أسواق الجدول', '{count} سوقاً، إفريقيا أولاً'], ['السقف', 'خاص بكل سوق، انظر الجدول'], ['الحد الأدنى للإيداع', 'يظهر لدى LineBet عند التسجيل']],
       intentsTitle: 'أسئلة قبل التسجيل',
       intents: [
         ['أين أُدخل برومو كود LineBet VISION221؟', 'في خانة الرمز الظاهرة أثناء التسجيل، قبل تأكيد النموذج. انسخ VISION221 بالأحرف الكبيرة دون مسافات.'],
         ['لدي حساب LineBet بالفعل، هل يمكنني استخدام VISION221؟', 'يُدخل الرمز عند التسجيل. إذا كان حسابك موجوداً، راجع العروض الظاهرة فيه: لا يضمن BTTSPredict إضافة الرمز بعد إنشاء الحساب.'],
         ['هل توجد مكافأة LineBet دون إيداع مع VISION221؟', 'لا نعد بأي مكافأة دون إيداع في هذه الصفحة: يتعلق VISION221 بمكافأة الترحيب من 100% إلى 300% على الإيداع الأول حسب سوق الجدول.'],
-        ['لماذا لا يعمل رمز LineBet؟', 'تحقق من الأحرف الكبيرة (VISION221) دون مسافات ومن الخانة المستخدمة. إذا لم يظهر بلدك ضمن أسواق الجدول الـ99 فقد لا يتوفر العرض فيه.'],
+        ['لماذا لا يعمل رمز LineBet؟', 'تحقق من الأحرف الكبيرة (VISION221) دون مسافات ومن الخانة المستخدمة. إذا لم يظهر بلدك ضمن أسواق الجدول الـ{count} فقد لا يتوفر العرض فيه.'],
         ['هل يعمل VISION221 في التطبيق؟', 'إذا أظهر نموذج التسجيل في التطبيق خانة للرمز، أدخل VISION221 قبل التأكيد ثم تحقق من العرض في حسابك.'],
       ],
       stepsTitle: 'كيفية استخدام رمز VISION221',
@@ -185,7 +185,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
     fr: {
       badge: 'Code promo 888Starz', codeLabel: 'Votre code promo 888Starz', signup: 'Consulter 888Starz', download: 'Télécharger l’APK',
       intro: 'Avec btts221, saisi en minuscules à l’inscription, le bonus de bienvenue 888Starz dépend de votre pays : quatre niveaux, de 100 % à 300 %. Quatre marchés sont à 300 %, vingt-sept à 200 %. Trouvez votre niveau dans le tableau, puis confirmez l’offre affichée dans votre compte avant le premier dépôt.',
-      facts: ['Quatre niveaux : 100 % à 300 %', '99 marchés dans le tableau', 'Code exact : btts221'],
+      facts: ['Quatre niveaux : 100 % à 300 %', '{count} marchés dans le tableau', 'Code exact : btts221'],
       summaryTitle: 'Le code btts221 en résumé',
       summary: [['Code promo', 'btts221'], ['Bonus de bienvenue', '100 % à 300 % selon le pays'], ['Niveaux', '300 % ×4 · 200 % ×27 · 120 % ×5 · 100 % ×63'], ['Plafond avec le code', 'Indiqué par marché dans le tableau'], ['Dépôt minimum', 'Affiché par 888Starz à l’inscription']],
       intentsTitle: 'Questions avant de vous inscrire',
@@ -209,7 +209,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
     en: {
       badge: '888Starz promo code', codeLabel: 'Your 888Starz promo code', signup: 'Visit 888Starz', download: 'Download APK',
       intro: 'With btts221, entered in lowercase at registration, the 888Starz welcome bonus depends on your country: four levels, from 100% to 300%. Four markets sit at 300%, twenty-seven at 200%. Find your level in the table, then confirm the offer shown in your account before your first deposit.',
-      facts: ['Four levels: 100% to 300%', '99 markets in the table', 'Exact code: btts221'],
+      facts: ['Four levels: 100% to 300%', '{count} markets in the table', 'Exact code: btts221'],
       summaryTitle: 'The btts221 code at a glance',
       summary: [['Promo code', 'btts221'], ['Welcome bonus', '100% to 300% by country'], ['Levels', '300% ×4 · 200% ×27 · 120% ×5 · 100% ×63'], ['Cap with the code', 'Shown per market in the table'], ['Minimum deposit', 'Shown by 888Starz at registration']],
       intentsTitle: 'Questions before you register',
@@ -233,7 +233,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
     ar: {
       badge: 'برومو كود 888Starz', codeLabel: 'رمز 888Starz الترويجي', signup: 'زيارة 888Starz', download: 'تنزيل التطبيق',
       intro: 'مع btts221، الذي يُدخل بالأحرف الصغيرة عند التسجيل، تعتمد مكافأة ترحيب 888Starz على بلدك: أربعة مستويات من 100% إلى 300%. أربعة أسواق عند 300% وسبعة وعشرون عند 200%. اعثر على مستواك في الجدول، ثم أكّد العرض الظاهر في حسابك قبل إيداعك الأول.',
-      facts: ['أربعة مستويات: 100% إلى 300%', '99 سوقاً في الجدول', 'الرمز بالضبط: btts221'],
+      facts: ['أربعة مستويات: 100% إلى 300%', '{count} سوقاً في الجدول', 'الرمز بالضبط: btts221'],
       summaryTitle: 'رمز btts221 باختصار',
       summary: [['الرمز الترويجي', 'btts221'], ['مكافأة الترحيب', 'من 100% إلى 300% حسب البلد'], ['المستويات', '300% ×4 · 200% ×27 · 120% ×5 · 100% ×63'], ['السقف مع الرمز', 'مذكور لكل سوق في الجدول'], ['الحد الأدنى للإيداع', 'يظهر لدى 888Starz عند التسجيل']],
       intentsTitle: 'أسئلة قبل التسجيل',
@@ -258,7 +258,7 @@ const COPY: Record<PromoRefonteBrand, Record<PromoRefonteLang, Omit<Copy, 'copy'
 }
 
 
-const AFRICA = new Set(['Ghana','Nigeria','Uganda','Zambia','Algeria','Benin','Burkina Faso','Burundi','Cameroon','Chad','Congo (Kinshasa)','Egypt','Gabon','Guinea Ecuatorial','Guiné-Bissau','Gvineja Republic','Kenya','Mali','Marocco','Mozambique','Niger','Republic of the Congo/Brazzaville','Senegal','Somalia','Tanzania','Togo','Tunisia','Zimbabwe','ЦАР',"Côte d'Ivoire"])
+const AFRICA = new Set(['GH','NG','UG','ZM','DZ','BJ','BF','BI','CM','TD','CD','EG','GA','GQ','GW','GN','KE','ML','MA','MZ','NE','CG','SN','SO','TZ','TG','TN','ZW','CF','CI'])
 
 const TABLE_COPY = {
   melbet: {
@@ -287,17 +287,17 @@ function CountryBonusSection({ brand, lang }: { brand: PromoRefonteBrand; lang: 
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState<number | null>(null)
   const q = query.trim().toLowerCase()
-  const pool = brand === 'melbet' ? COUNTRY_BONUSES.filter((r) => r.country !== "Côte d'Ivoire") : COUNTRY_BONUSES
+  const pool = marketsForBookmaker(brand)
   const sorted = [...pool].sort((a, b) => {
-    if (brand === 'melbet') return a.country.localeCompare(b.country)
+    if (brand === 'melbet') return localizedMarketName(a, lang).localeCompare(localizedMarketName(b, lang), lang)
     if (brand === 'linebet') {
-      const d = Number(AFRICA.has(b.country)) - Number(AFRICA.has(a.country))
+      const d = Number(AFRICA.has(b.code)) - Number(AFRICA.has(a.code))
       if (d !== 0) return d
-      return a.country.localeCompare(b.country)
+      return localizedMarketName(a, lang).localeCompare(localizedMarketName(b, lang), lang)
     }
-    return b.percent - a.percent || a.country.localeCompare(b.country)
+    return b.percent - a.percent || localizedMarketName(a, lang).localeCompare(localizedMarketName(b, lang), lang)
   })
-  const rows = sorted.filter((r) => (level === null || r.percent === level) && (q === '' || r.country.toLowerCase().includes(q) || r.currency.toLowerCase().includes(q)))
+  const rows = sorted.filter((r) => (level === null || r.percent === level) && (q === '' || (localizedMarketName(r, lang).toLowerCase().includes(q) || r.country.toLowerCase().includes(q)) || r.currency.toLowerCase().includes(q)))
   return (
     <>
       <section className={styles.section}>
@@ -307,7 +307,7 @@ function CountryBonusSection({ brand, lang }: { brand: PromoRefonteBrand; lang: 
           <div className={styles.tiers}>
             {[300, 200, 120, 100].map((percent) => (
               <article key={percent} className={styles.tier}>
-                <strong>{percent}%</strong>
+                <strong><bdi dir="ltr">{percent}%</bdi></strong>
                 <p>{pool.filter((r) => r.percent === percent).length} {lang === 'ar' ? 'سوقاً' : lang === 'en' ? 'markets' : 'marchés'}</p>
               </article>
             ))}
@@ -330,11 +330,11 @@ function CountryBonusSection({ brand, lang }: { brand: PromoRefonteBrand; lang: 
             <thead><tr>{c.cols.map((col) => <th key={col} scope="col">{col}</th>)}</tr></thead>
             <tbody>
               {rows.map((r) => brand === 'linebet' ? (
-                <tr key={`${r.country}-${r.currency}`}><td className={styles.amount}>{fmt(r.maxBonus, lang)} {r.currency}</td><td>{r.country}</td><td className={styles.percent}>{r.percent}%</td><td className={styles.amount}>{fmt(r.maxWithPromoCode, lang)} {r.currency}</td></tr>
+                <tr key={r.code}><td className={styles.amount}><bdi dir="ltr">{fmt(r.maxBonus, lang)} {r.currency}</bdi></td><td>{localizedMarketName(r, lang)}</td><td className={styles.percent}><bdi dir="ltr">{r.percent}%</bdi></td><td className={styles.amount}><bdi dir="ltr">{fmt(r.maxWithPromoCode, lang)} {r.currency}</bdi></td></tr>
               ) : brand === 'melbet' ? (
-                <tr key={`${r.country}-${r.currency}`}><td>{r.country}</td><td className={styles.amount}>{fmt(r.maxWithPromoCode, lang)} {r.currency}</td><td className={styles.percent}>{r.percent}%</td><td className={styles.amount}>{fmt(r.maxBonus, lang)} {r.currency}</td></tr>
+                <tr key={r.code}><td>{localizedMarketName(r, lang)}</td><td className={styles.amount}><bdi dir="ltr">{fmt(r.maxWithPromoCode, lang)} {r.currency}</bdi></td><td className={styles.percent}><bdi dir="ltr">{r.percent}%</bdi></td><td className={styles.amount}><bdi dir="ltr">{fmt(r.maxBonus, lang)} {r.currency}</bdi></td></tr>
               ) : (
-                <tr key={`${r.country}-${r.currency}`}><td className={styles.percent}>{r.percent}%</td><td>{r.country}</td><td className={styles.amount}>{fmt(r.maxWithPromoCode, lang)} {r.currency}</td><td className={styles.amount}>{fmt(r.maxBonus, lang)} {r.currency}</td></tr>
+                <tr key={r.code}><td className={styles.percent}><bdi dir="ltr">{r.percent}%</bdi></td><td>{localizedMarketName(r, lang)}</td><td className={styles.amount}><bdi dir="ltr">{fmt(r.maxWithPromoCode, lang)} {r.currency}</bdi></td><td className={styles.amount}><bdi dir="ltr">{fmt(r.maxBonus, lang)} {r.currency}</bdi></td></tr>
               ))}
               {rows.length === 0 && <tr><td colSpan={4} className={styles.empty}>{c.empty}</td></tr>}
             </tbody>
@@ -358,7 +358,10 @@ export default function PromoRefonte({ brand, lang, variant = 'main', showDownlo
 }) {
   const base = BRANDS[brand]
   const b = { ...base, code: code ?? base.code, logo: logo ?? base.logo, signup: signupUrl ?? base.signup, download: downloadUrl ?? base.download }
-  const t = { ...COPY[brand][lang], ...UI[lang] }
+  const count = marketCountForBookmaker(brand)
+  const fill = (text: string) => text.replaceAll('{count}', String(count))
+  const raw = COPY[brand][lang]
+  const t = { ...raw, ...UI[lang], intro: fill(raw.intro), facts: raw.facts.map(fill), summary: raw.summary.map(([k, v]) => [k, fill(v)] as [string, string]), intents: raw.intents.map(([k, v]) => [k, fill(v)] as [string, string]) }
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle')
   const faq = getPromoFaq(brand, lang)
   const h1 = variant === 'tutorial' ? promoSeoTitle(brand, lang, 'tutorial') : promoSeoH1(brand, lang)

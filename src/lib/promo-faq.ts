@@ -1,3 +1,4 @@
+import { marketCountForBookmaker } from './country-bonus-data'
 export type PromoBookmakerId = 'linebet' | '1xbet' | 'melbet' | '888starz'
 export type PromoLang = 'fr' | 'en' | 'ar'
 export type PromoFaqItem = { q: string; a: string }
@@ -34,7 +35,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     fr: [
       { q: 'Quel est le code promo 1xBet ?', a: 'Le code promo à saisir chez 1xBet est vipbtts en minuscules.' },
       { q: 'Où saisir le code promo 1xBet vipbtts ?', a: 'Dans le champ du code promotionnel du formulaire d’inscription 1xBet, avant de confirmer la création du compte. Copiez vipbtts en minuscules, sans espace.' },
-      { q: 'Quel bonus donne le code vipbtts ?', a: 'Le bonus va de 100 % à 300 % selon le pays, avec un plafond propre à chaque marché. Le tableau de cette page donne le pourcentage et le plafond des 99 marchés. Vérifiez l’offre affichée dans votre compte avant tout dépôt.' },
+      { q: 'Quel bonus donne le code vipbtts ?', a: `Le bonus va de 100 % à 300 % selon le pays, avec un plafond propre à chaque marché. Le tableau de cette page donne le pourcentage et le plafond des ${marketCountForBookmaker('1xbet')} marchés. Vérifiez l’offre affichée dans votre compte avant tout dépôt.` },
       { q: 'Quel est le dépôt minimum ?', a: 'Le dépôt minimum est affiché par 1xBet lors de l’inscription, avec les conditions de mise et la durée de validité.' },
       { q: 'Une vérification d’identité peut-elle être demandée ?', a: 'Oui. 1xBet peut demander des justificatifs pour vérifier votre identité ou votre compte, conformément à ses règles et aux exigences locales.' },
       { q: 'Le code fonctionne-t-il dans tous les pays ?', a: 'La disponibilité de 1xBet et l’éligibilité aux promotions dépendent du pays. Consultez le site officiel local et les offres affichées dans votre compte.' },
@@ -42,7 +43,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     en: [
       { q: 'What is the 1xBet promo code?', a: 'Enter the promo code vipbtts in lowercase in the field provided by 1xBet.' },
       { q: 'Where do I enter the 1xBet promo code vipbtts?', a: 'In the promo-code field on the 1xBet registration form, before confirming your account. Copy vipbtts in lowercase, with no spaces.' },
-      { q: 'What bonus does vipbtts provide?', a: 'The bonus ranges from 100% to 300% depending on the country, with a cap for each market. The table on this page lists the percentage and cap for 99 markets. Check the offer shown in your account before depositing.' },
+      { q: 'What bonus does vipbtts provide?', a: `The bonus ranges from 100% to 300% depending on the country, with a cap for each market. The table on this page lists the percentage and cap for ${marketCountForBookmaker('1xbet')} markets. Check the offer shown in your account before depositing.` },
       { q: 'What is the minimum deposit?', a: 'The minimum deposit is shown by 1xBet during registration, together with the wagering requirements and validity period.' },
       { q: 'Can identity verification be required?', a: 'Yes. 1xBet may request documents to verify your identity or account under its rules and local requirements.' },
       { q: 'Does the code work in every country?', a: '1xBet availability and promotion eligibility depend on the country. Check the official local site and the offers shown in your account.' },
@@ -50,7 +51,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
     ar: [
       { q: 'ما الرمز الترويجي لدى 1xBet؟', a: 'رمز 1xBet الترويجي هو vipbtts أدخله بالأحرف الصغيرة في الخانة المخصصة لذلك.' },
       { q: 'أين أُدخل برومو كود 1xBet vipbtts؟', a: 'في خانة الرمز الترويجي بنموذج التسجيل لدى 1xBet، قبل تأكيد إنشاء الحساب. انسخ vipbtts بالأحرف الصغيرة دون مسافات.' },
-      { q: 'ما المكافأة التي يمنحها vipbtts؟', a: 'تتراوح المكافأة بين 100% و300% حسب البلد، مع سقف خاص بكل سوق. ويعرض جدول هذه الصفحة النسبة والسقف لـ99 سوقاً. تحقق من العرض الظاهر في حسابك قبل الإيداع.' },
+      { q: 'ما المكافأة التي يمنحها vipbtts؟', a: `تتراوح المكافأة بين 100% و300% حسب البلد، مع سقف خاص بكل سوق. ويعرض جدول هذه الصفحة النسبة والسقف لـ${marketCountForBookmaker('1xbet')} سوقاً. تحقق من العرض الظاهر في حسابك قبل الإيداع.` },
       { q: 'ما الحد الأدنى للإيداع؟', a: 'يظهر الحد الأدنى للإيداع لدى 1xBet أثناء التسجيل، مع متطلبات الرهان ومدة الصلاحية.' },
       { q: 'هل يمكن طلب التحقق من الهوية؟', a: 'نعم. قد تطلب 1xBet مستندات للتحقق من هويتك أو حسابك وفق قواعدها والمتطلبات المحلية.' },
       { q: 'هل يعمل الرمز في جميع البلدان؟', a: 'يعتمد توفر 1xBet وأهلية العروض على البلد. راجع الموقع الرسمي المحلي والعروض الظاهرة في حسابك.' },
@@ -62,7 +63,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Le code Bttswin est-il actif ?', a: 'Oui. Bttswin fonctionne dans les pays où MelBet est présent, sous réserve de la disponibilité du service local.' },
       { q: 'Quel est le pourcentage du bonus MelBet selon le pays ?', a: 'De 100 % à 300 % selon le marché : 200 % notamment au Sénégal, en Égypte, au Maroc et en Tunisie ; 300 % au Ghana, au Nigeria, en Ouganda et en Zambie. Le tableau donne le pourcentage et le plafond de chaque marché.' },
       { q: 'Quelles sont les conditions au Sénégal ?', a: 'Au Sénégal, le bonus est de 200 % avec un plafond de 130 000 XOF, porté à 169 000 XOF avec le code Bttswin saisi à l’inscription. Le dépôt minimum est affiché par MelBet à l’inscription.' },
-      { q: 'Dans quels pays le service n’est-il pas disponible ?', a: 'MelBet n’accepte actuellement pas le trafic provenant de Côte d’Ivoire et ne travaille pas avec le Royaume-Uni.' },
+      { q: 'Dans quels pays le service n’est-il pas disponible ?', a: 'Le service MelBet n’est actuellement pas disponible en Côte d’Ivoire ni au Royaume-Uni.' },
       { q: 'Le bonus concerne-t-il uniquement le premier dépôt ?', a: 'Le bonus de bienvenue concerne généralement le premier dépôt. D’autres promotions peuvent être proposées ensuite selon le pays.' },
       { q: 'Les conditions sont-elles identiques dans tous les pays ?', a: 'Non. La devise, le dépôt minimum, les plafonds, les exigences de mise, les cotes, les paris admissibles, la durée, les paiements et les retraits peuvent varier selon le pays.' },
     ],
@@ -71,7 +72,7 @@ const FAQ: Record<PromoBookmakerId, FAQSet> = {
       { q: 'Is the Bttswin code active?', a: 'Yes. Bttswin works in countries where MelBet operates, subject to local service availability.' },
       { q: 'What is the MelBet bonus percentage by country?', a: 'From 100% to 300% by market: 200% in Senegal, Egypt, Morocco and Tunisia among others; 300% in Ghana, Nigeria, Uganda and Zambia. The table shows each market percentage and cap.' },
       { q: 'What are the terms in Senegal?', a: 'In Senegal the bonus is 200% with a 130,000 XOF cap, raised to 169,000 XOF with the Bttswin code entered at registration. The minimum deposit is shown by MelBet at registration.' },
-      { q: 'Where is the service unavailable?', a: 'MelBet currently does not accept traffic from Côte d’Ivoire and does not work with the United Kingdom.' },
+      { q: 'Where is the service unavailable?', a: 'The MelBet service is currently unavailable in Côte d’Ivoire and the United Kingdom.' },
       { q: 'Does the bonus apply only to the first deposit?', a: 'The welcome bonus generally applies to the first deposit. Further promotions may be offered depending on the country.' },
       { q: 'Are the terms identical in every country?', a: 'No. Currency, minimum deposit, caps, wagering, odds, eligible bets, validity, payments and withdrawals may vary by country.' },
     ],
