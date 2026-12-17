@@ -80,12 +80,14 @@ Production D1 database was inspected read-only. At that time:
 - 22 candidate records were present, all `ineligible`.
 - Relevant tables included `vip_requests`, `vip_candidates`, `vip_publications`, `vip_publication_runs`, `vip_candidate_sync_state`, and `d1_migrations`.
 
-Important discrepancy previously observed:
-- VIP auto-publication policy was `paused-trilingual-required`, while the Worker code expected `verified-auto-v1`.
-- Do not enable publication or change this policy without a fresh security/logic audit and explicit owner approval.
+VIP publication audit — 2026-12-17:
+- Read-only production inspection confirmed the Worker binding was `VIP_PUBLICATION_POLICY=paused-trilingual-required`, while the publisher accepts only `verified-auto-v1`. The policy was intentionally paused because the Telegram digest did not yet satisfy the FR/EN/AR content requirement.
+- The 17 Dec GitHub VIP job logs showed Gemini 503/429/JSON decode failures; only a fraction of the 175 input fixtures were evaluated before the time budget, so no private candidate variants were produced and the sync accepted zero.
+- PR #250 (`fix/vip-telegram-trilingual-gemini-reliability-2026-12-17`) implements bounded Gemini retries/larger batches, mandatory localized rationales, a trilingual Telegram digest, and a matching Wrangler policy plus tests. Its CI is not yet certified green at this note.
+- The source configuration on that branch uses `verified-auto-v1`; the live Cloudflare Worker remains paused. No production binding, secret, D1 row, Telegram channel or deployment has been changed. Do not describe publication as restored until PR checks pass, the Worker is separately deployed with owner authorization, and a real D1/Telegram delivery is confirmed.
 - Presence of Telegram secrets does not prove that Telegram notifications are successfully delivered.
 
-All Cloudflare observations above are historical snapshots. Re-check current state before relying on them. Production resources and production D1 data must remain untouched unless separately authorized.
+All Cloudflare observations above are time-stamped snapshots. Re-check current state before relying on them. Production resources and production D1 data must remain untouched unless separately authorized.
 
 ## 5. Product and business direction
 
