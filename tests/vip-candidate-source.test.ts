@@ -49,6 +49,16 @@ function geminiRow(overrides: Record<string, unknown> = {}) {
     ai_abstain: false,
     ai_reasons: ['Taux observé cohérent', 'Échantillon complet'],
     ai_risks: ['La forme peut varier'],
+    ai_reasons_by_language: {
+      fr: ['Taux observé cohérent', 'Échantillon complet'],
+      en: ['Observed rate is consistent', 'Sample is complete'],
+      ar: ['معدل الرصد متسق', 'العينة مكتملة'],
+    },
+    ai_risks_by_language: {
+      fr: ['La forme peut varier'],
+      en: ['Form can vary'],
+      ar: ['قد يتغير الأداء'],
+    },
     ai_confidence: 'high',
     modelEngine: 'gemini-stats-v1',
     type: 'BTTS',
@@ -143,6 +153,34 @@ describe('VIP private candidate source', () => {
       sourceKickoffAt: '2026-11-08T23:00:00.000Z',
     })
     expect(result.candidates[0].candidateKey).toMatch(/^[a-f0-9]{64}$/)
+  })
+
+  it('rejects a candidate missing any of the three localized rationales', () => {
+    const row = geminiRow({ ai_reasons_by_language: { fr: ['Raison un', 'Raison deux'], en: ['Reason one', 'Reason two'] } })
+    const result = buildVipCandidates({
+      analysisPayload: { ...payload([]), vipCandidates: [row] },
+      freePayload: payload([]),
+      now: NOW,
+    })
+    expect(result.candidates).toEqual([])
+    expect(result.audit.rejected.incomplete_candidate_rationale).toBe(1)
+  })
+
+  it('rejects Arabic rationale that is not actually written in Arabic script', () => {
+    const row = geminiRow({
+      ai_reasons_by_language: {
+        fr: ['Taux observé cohérent', 'Échantillon complet'],
+        en: ['Observed rate is consistent', 'Sample is complete'],
+        ar: ['Observed rate is consistent', 'Sample is complete'],
+      },
+    })
+    const result = buildVipCandidates({
+      analysisPayload: { ...payload([]), vipCandidates: [row] },
+      freePayload: payload([]),
+      now: NOW,
+    })
+    expect(result.candidates).toEqual([])
+    expect(result.audit.rejected.incomplete_candidate_rationale).toBe(1)
   })
 
   it('always excludes a selection already present in the free feed', () => {
@@ -290,6 +328,11 @@ describe('VIP private candidate source', () => {
       ai_market: 'BTTS', type: 'BTTS', prediction: 'Non', proba: 0.75, confidence: 75,
       ai_confidence: 'high', freeMarket: null, freeSelection: null,
       ai_reasons: ['BTTS rate 0.2 observé chez domicile et extérieur', 'Forme récente cohérente'],
+      ai_reasons_by_language: {
+        fr: ['BTTS rate 0.2 observé chez domicile et extérieur', 'Forme récente cohérente'],
+        en: ['BTTS rate 0.2 observed for both teams', 'Recent form is consistent'],
+        ar: ['معدل BTTS البالغ 0.2 مرصود لدى الفريقين', 'الأداء الأخير متسق'],
+      },
       empiricalBttsRate: 0.2,
       formHome: { count: 5, bttsRate: 0.2, over25Rate: 0.7 },
       formAway: { count: 5, bttsRate: 0.2, over25Rate: 0.7 },

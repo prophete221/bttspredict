@@ -15,10 +15,10 @@ from pathlib import Path
 MODEL_NAME = "gemini-3.5-flash-lite"
 MIN_TEAM_MATCHES = 8
 MIN_FORM_MATCHES = 5
-MAX_RETRIES = 3
-TIME_BUDGET_SECONDS = 180
-REQUEST_TIMEOUT_MS = 45_000
-CHUNK_SIZE = 2
+MAX_RETRIES = 4
+TIME_BUDGET_SECONDS = 300
+REQUEST_TIMEOUT_MS = 30_000
+CHUNK_SIZE = 8
 ROOT = Path(__file__).resolve().parent.parent
 PREDICTIONS_FILE = ROOT / "public" / "predictions.json"
 VIP_CANDIDATES_FILE = ROOT / ".private" / "vip-gemini-candidates.json"
@@ -217,7 +217,7 @@ def build_prompt(records: list[dict]) -> str:
 Return only a JSON array with one object per input id: {{"id": integer, "vip_candidates": array, "exact_score": null}}.
 Evaluate BTTS and Over 2.5 separately and independently, only among the market/selection choices listed in eligible_choices and using only evidence actually available for each market. In each choice, aggregate_rate, home_rate, and away_rate are observed Yes rates; selection_rates contains the rates for that choice's selected outcome, in aggregate/home/away order. For a No choice, assess support only against selection_rates (the complements of the Yes rates), never against the raw Yes rates. Return zero to two candidates per match, at most one per market. Use the recent form, goals scored/conceded, last-five results, standings, odds, and head-to-head data only when those fields are actually present. Do not invent injuries, lineups, H2H, or historical market performance. Return only a genuine Gemini model estimate strictly between 0 and 1; never substitute or derive the model probability from empirical rates. A probability is only a model estimate, not a historical success rate or guarantee.
 Exact score is not empirically validated in this pipeline: abstention is mandatory with no exceptions. Always return exact_score as null; never generate, include, or publish an exact-score pick.
-For each candidate use exactly: market, selection, probability, confidence, primary_reasons, risks. Confidence must be the model's actual low, medium, or high label, never upgraded; probability must be strictly between 0 and 1 and must be a model estimate, not a transformation of empirical rates. The empirical selection_rates are evidence for the choice, not a substitute probability or a hard threshold. Use 2–4 concise reasons and 1–2 concise risks. If nothing is well-supported, return an empty array. Never copy the free pick; if the same market is considered, choose only the opposite outcome and evaluate it independently.
+For each candidate use exactly: market, selection, probability, confidence, primary_reasons, risks. Confidence must be the model's actual low, medium, or high label, never upgraded; probability must be strictly between 0 and 1 and must be a model estimate, not a transformation of empirical rates. The empirical selection_rates are evidence for the choice, not a substitute probability or a hard threshold. Return reasons and risks as locale maps with exactly fr, en, ar keys. fr must be French, en must be English, and ar must be Modern Standard Arabic. Each locale needs 2–4 concise reasons and 1–2 concise risks, with identical factual meaning and no invented evidence. If nothing is well-supported, return an empty array. Never copy the free pick; if the same market is considered, choose only the opposite outcome and evaluate it independently.
 
 INPUT:
 {json.dumps(records, ensure_ascii=False, separators=(',', ':'))}
@@ -242,7 +242,22 @@ def _response_code(error: Exception) -> int | None:
     return None
 
 
-def _request_batch(client, batch: list[dict]) -> list[dict] | None:
+def _retry_delay(error: Exception, attempt: int) -> float:
+    response = getattr(error, "response", None)
+    headers = getattr(response, "headers", None)
+    if headers is not None:
+        try:
+            retry_after = headers.get("Retry-After") or headers.get("retry-after")
+            if retry_after is not None:
+                seconds = float(retry_after)
+                if math.isfinite(seconds) and seconds > 0:
+                    return min(45.0, seconds) + random.uniform(0, 0.25)
+        except (TypeError, ValueError):
+            pass
+    return min(20.0, 2.0 * (2 ** attempt)) + random.uniform(0, 0.25)
+
+
+def _request_batch(client, batch: list[dict], deadline_at: float | None = None) -> list[dict] | None:
     prompt = build_prompt(batch)
     for attempt in range(MAX_RETRIES + 1):
         try:
@@ -257,14 +272,18 @@ def _request_batch(client, batch: list[dict]) -> list[dict] | None:
             )
             parsed = _extract_json(response.text)
             if not isinstance(parsed, list):
-                return None
+                raise ValueError("model_response_not_array")
             return parsed
         except Exception as error:  # Never log request content or provider messages.
             code = _response_code(error)
-            if attempt >= MAX_RETRIES or (code is not None and code not in {408, 429, 500, 502, 503, 504}):
+            retryable = code in {408, 429, 500, 502, 503, 504} or isinstance(error, (json.JSONDecodeError, ValueError))
+            if attempt >= MAX_RETRIES or not retryable:
                 print(f"[vip-analysis] batch failed; error={type(error).__name__}; code={code or 'unknown'}")
                 return None
-            delay = min(12.0, 1.0 * (2 ** attempt)) + random.uniform(0, 0.25)
+            delay = _retry_delay(error, attempt)
+            if deadline_at is not None and time.monotonic() + delay + 2 >= deadline_at:
+                print(f"[vip-analysis] retry budget exhausted; error={type(error).__name__}; code={code or 'unknown'}")
+                return None
             time.sleep(delay)
     return None
 
@@ -296,10 +315,20 @@ def _candidate_row(source: dict, result: dict) -> dict | None:
         return None
     reasons = result.get("primary_reasons")
     risks = result.get("risks")
-    if not isinstance(reasons, list) or not 2 <= len([x for x in reasons if isinstance(x, str) and x.strip()]) <= 4:
+    locales = ("fr", "en", "ar")
+    if not isinstance(reasons, dict) or set(reasons) != set(locales):
         return None
-    if not isinstance(risks, list) or not 1 <= len([x for x in risks if isinstance(x, str) and x.strip()]) <= 2:
+    if not isinstance(risks, dict) or set(risks) != set(locales):
         return None
+    for locale in locales:
+        locale_reasons = reasons.get(locale)
+        locale_risks = risks.get(locale)
+        if not isinstance(locale_reasons, list) or not 2 <= len([x for x in locale_reasons if isinstance(x, str) and x.strip()]) <= 4:
+            return None
+        if not isinstance(locale_risks, list) or not 1 <= len([x for x in locale_risks if isinstance(x, str) and x.strip()]) <= 2:
+            return None
+        if locale == "ar" and any(not re.search(r"[\u0600-\u06FF]", value) for value in locale_reasons + locale_risks if isinstance(value, str)):
+            return None
     choices = eligible_markets(source)
     choice = next((item for item in choices if item["market"] == market and item["selection"] == selection), None)
     if choice is None:
@@ -351,8 +380,10 @@ def _candidate_row(source: dict, result: dict) -> dict | None:
         "ai_market": market,
         "ai_abstain": False,
         "ai_confidence": model_confidence,
-        "ai_reasons": [value.strip() for value in reasons if isinstance(value, str) and value.strip()][:4],
-        "ai_risks": [value.strip() for value in risks if isinstance(value, str) and value.strip()][:2],
+        "ai_reasons": [value.strip() for value in reasons["fr"] if isinstance(value, str) and value.strip()][:4],
+        "ai_risks": [value.strip() for value in risks["fr"] if isinstance(value, str) and value.strip()][:2],
+        "ai_reasons_by_language": {locale: [value.strip() for value in reasons[locale] if isinstance(value, str) and value.strip()][:4] for locale in locales},
+        "ai_risks_by_language": {locale: [value.strip() for value in risks[locale] if isinstance(value, str) and value.strip()][:2] for locale in locales},
         "modelEngine": "gemini-stats-v1",
     }
 
@@ -402,13 +433,14 @@ def evaluate_matches(matches: list[dict], client=None) -> tuple[list[dict], int,
         return candidates, completed, expected
 
     started = time.monotonic()
+    deadline_at = started + TIME_BUDGET_SECONDS
     for offset in range(0, len(pending), CHUNK_SIZE):
-        if time.monotonic() - started >= TIME_BUDGET_SECONDS:
+        if time.monotonic() >= deadline_at:
             print("[vip-analysis] time budget reached; remaining matches excluded")
             break
         batch_items = pending[offset:offset + CHUNK_SIZE]
         prompt_rows = [item[2][0] for item in batch_items]
-        response = _request_batch(client, prompt_rows)
+        response = _request_batch(client, prompt_rows, deadline_at=deadline_at)
         if response is None:
             continue
         by_id: dict[int, dict] = {}

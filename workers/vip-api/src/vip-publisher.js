@@ -225,31 +225,92 @@ export function formatVipMessage(candidate) {
   ].filter(Boolean).join('\n')
 }
 
+function formatLocalizedVipMessage(candidate, locale, index) {
+  const localizedReasons = candidate.reasonsByLanguage?.[locale]
+  const localizedRisks = candidate.risksByLanguage?.[locale]
+  if (!Array.isArray(localizedReasons) || localizedReasons.length < 2
+    || !Array.isArray(localizedRisks) || localizedRisks.length < 1) return null
+  const marketLabels = {
+    fr: { BTTS: 'Les deux équipes marquent', OVER_25: 'Total de buts' },
+    en: { BTTS: 'Both teams to score', OVER_25: 'Total goals' },
+    ar: { BTTS: 'يسجل الفريقان', OVER_25: 'مجموع الأهداف' },
+  }
+  const selectionLabels = {
+    fr: { BTTS: { YES: 'Oui', NO: 'Non' }, OVER_25: { YES: 'Plus de 2,5', NO: 'Moins de 2,5' } },
+    en: { BTTS: { YES: 'Yes', NO: 'No' }, OVER_25: { YES: 'Over 2.5', NO: 'Under 2.5' } },
+    ar: { BTTS: { YES: 'نعم', NO: 'لا' }, OVER_25: { YES: 'أكثر من 2.5', NO: 'أقل من 2.5' } },
+  }
+  const confidenceLabels = {
+    fr: { low: 'faible', medium: 'moyenne', high: 'élevée' },
+    en: { low: 'low', medium: 'medium', high: 'high' },
+    ar: { low: 'منخفضة', medium: 'متوسطة', high: 'مرتفعة' },
+  }
+  const riskLabels = {
+    fr: { FAIBLE: 'FAIBLE', MODÉRÉ: 'MODÉRÉ', ÉLEVÉ: 'ÉLEVÉ' },
+    en: { FAIBLE: 'LOW', MODÉRÉ: 'MODERATE', ÉLEVÉ: 'HIGH' },
+    ar: { FAIBLE: 'منخفض', MODÉRÉ: 'متوسط', ÉLEVÉ: 'مرتفع' },
+  }
+  const labels = {
+    fr: { model: 'Gemini', confidence: 'confiance', rates: 'Taux observés', reasons: 'Arguments', risks: 'Risques' },
+    en: { model: 'Model', confidence: 'confidence', rates: 'Observed rates', reasons: 'Reasons', risks: 'Risks' },
+    ar: { model: 'النموذج', confidence: 'الثقة', rates: 'المعدلات المرصودة', reasons: 'الأسباب', risks: 'المخاطر' },
+  }
+  const numberLocale = locale === 'fr' ? 'fr-FR' : locale === 'ar' ? 'ar' : 'en'
+  const modelPercent = candidate.probability < 0.0001 ? (locale === 'fr' ? '<0,01 %' : '<0.01%')
+    : candidate.probability > 0.9999 ? (locale === 'fr' ? '>99,99 %' : '>99.99%')
+      : new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 2 }).format(candidate.probability)
+  const observed = rate => new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 1 }).format(rate)
+  const market = marketLabels[locale][candidate.market]
+  const selection = selectionLabels[locale][candidate.market]?.[candidate.selection]
+  const confidence = confidenceLabels[locale][candidate.aiConfidence]
+  const risk = riskLabels[locale][candidate.riskLevel]
+  if (!market || !selection || !confidence || !risk) return null
+  const riskText = localizedRisks.slice(0, 1).map(value => String(value).replace(/[<>]/g, '').replace(/\s+/g, ' ').slice(0, 90)).join('; ')
+  const reasonText = localizedReasons.slice(0, 2).map(value => String(value).replace(/[<>]/g, '').replace(/\s+/g, ' ').slice(0, 90)).join('; ')
+  return [
+    String(index) + '. ' + candidate.home + ' — ' + candidate.away + ' · ' + candidate.league,
+    candidate.date + ' · ' + candidate.time + ' Dakar | ' + market + ' : ' + selection,
+    labels[locale].model + ' ' + modelPercent + ' · ' + labels[locale].confidence + ' ' + confidence,
+    labels[locale].rates + ' : ' + observed(candidate.empiricalSelectionRate) + ' / ' + observed(candidate.homeSelectionRate) + ' / ' + observed(candidate.awaySelectionRate),
+    labels[locale].reasons + ' : ' + reasonText,
+    labels[locale].risks + ' (' + risk + ') : ' + riskText,
+  ].join('\n')
+}
+
 export function formatVipBatchMessage(candidates) {
   if (!Array.isArray(candidates) || candidates.length < 1 || candidates.length > 5) return null
-  const included = []
-  for (const candidate of candidates) {
-    let section
-    try { section = formatVipMessage(candidate) } catch { continue }
-    const tentative = [...included, { candidate, section }]
-    const prefix = `BTTSPredict — Sélections VIP (${tentative.length}/5)${tentative.length === 1
-      ? '\nUn seul match a passé les contrôles du lot.' : '\nLot partiel ou complet, selon les matchs revalidés.'}`
-    const message = `${prefix}\n\n${tentative.map(item => item.section).join('\n\n──────────\n\n')}`
-    if (message.length <= 4096) included.push({ candidate, section })
+  const locales = ['fr', 'en', 'ar']
+  const headings = {
+    fr: 'BTTSPredict — Sélections VIP',
+    en: 'BTTSPredict — VIP Picks',
+    ar: 'BTTSPredict — اختيارات VIP',
   }
+  const footers = {
+    fr: 'Estimation, pas une garantie. 18+ · Jeu responsable.',
+    en: 'Model estimate, not a guarantee. 18+ · Play responsibly.',
+    ar: 'تقدير نموذجي وليس ضماناً. +18 · العب بمسؤولية.',
+  }
+  const included = candidates.filter(candidate => locales.every(locale =>
+    Array.isArray(candidate.reasonsByLanguage?.[locale])
+    && candidate.reasonsByLanguage[locale].length >= 2
+    && Array.isArray(candidate.risksByLanguage?.[locale])
+    && candidate.risksByLanguage[locale].length >= 1))
   if (!included.length) return null
-  const prefix = `BTTSPredict — Sélections VIP (${included.length}/5)${included.length === 1
-    ? '\nUn seul match a passé les contrôles du lot.' : '\nLot partiel ou complet, selon les matchs revalidés.'}`
-  const footer = '\n\nEstimation, pas une garantie. 18+ · Jeu responsable.'
-  let message = `${prefix}\n\n${included.map(item => item.section).join('\n\n──────────\n\n')}${footer}`
-  while (included.length && message.length > 4096) {
-    included.pop()
-    const revisedPrefix = `BTTSPredict — Sélections VIP (${included.length}/5)${included.length === 1
-      ? '\nUn seul match a passé les contrôles du lot.' : '\nLot partiel ou complet, selon les matchs revalidés.'}`
-    message = included.length
-      ? `${revisedPrefix}\n\n${included.map(item => item.section).join('\n\n──────────\n\n')}${footer}` : ''
+  const render = items => {
+    const languageSections = locales.map(locale => {
+      const heading = headings[locale] + ' (' + items.length + '/5)'
+      const entries = items.map((candidate, index) => formatLocalizedVipMessage(candidate, locale, index + 1))
+      if (entries.some(entry => !entry)) return null
+      return heading + '\n\n' + entries.join('\n\n') + '\n\n' + footers[locale]
+    })
+    return languageSections.some(section => !section) ? '' : languageSections.join('\n\n──────────\n\n')
   }
-  return included.length ? { message, count: included.length, candidates: included.map(item => item.candidate) } : null
+  let message = render(included)
+  while (included.length > 0 && message.length > 4096) {
+    included.pop()
+    message = included.length ? render(included) : ''
+  }
+  return message ? { message, count: included.length, candidates: included } : null
 }
 
 // Each candidate gets a durable atomic claim; fixture-level exclusion spans all

@@ -29,7 +29,7 @@ const MATERIAL_FIELDS = Object.freeze([
   'qualityTier', 'probabilitySource',
   'dataQuality', 'dataSource', 'matchCountHome', 'matchCountAway', 'formCountHome',
   'formCountAway', 'sourceModel', 'homeSelectionRate', 'awaySelectionRate',
-  'empiricalSelectionRate', 'reasons', 'risks',
+  'empiricalSelectionRate', 'reasons', 'risks', 'reasonsByLanguage', 'risksByLanguage',
   'fixtureId', 'leagueSlug', 'homeTeamId', 'awayTeamId', 'sourceKickoffAt',
 ])
 
@@ -232,6 +232,20 @@ function cleanRationale(value, minimum, maximum) {
   return value.map(item => item.trim())
 }
 
+function cleanLocalizedRationale(value, minimum, maximum) {
+  const locales = ['fr', 'en', 'ar']
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || Object.keys(value).sort().join('|') !== [...locales].sort().join('|')) return null
+  const output = {}
+  for (const locale of locales) {
+    const items = cleanRationale(value[locale], minimum, maximum)
+    if (!items) return null
+    if (locale === 'ar' && items.some(item => !/[\u0600-\u06FF]/.test(item))) return null
+    output[locale] = items
+  }
+  return output
+}
+
 export async function validateCandidate(candidate, nowMs) {
   if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) fail(422, 'invalid_candidate')
   const candidateKey = candidate.candidateKey
@@ -250,6 +264,8 @@ export async function validateCandidate(candidate, nowMs) {
   const expectedConfidence = Math.round(Number(probability) * 100)
   const reasons = cleanRationale(candidate.reasons, 2, 4)
   const risks = cleanRationale(candidate.risks, 1, 2)
+  const reasonsByLanguage = cleanLocalizedRationale(candidate.reasonsByLanguage, 2, 4)
+  const risksByLanguage = cleanLocalizedRationale(candidate.risksByLanguage, 1, 2)
   const matchState = normalizedMatchState(candidate.matchState)
   const sourceStates = ['sourceMatchStatus', 'sourceStatus'].map(field => candidate[field]).filter(value => value != null)
   const stateEvidenceValid = matchState === 'PENDING' && sourceStates.length > 0
@@ -286,7 +302,10 @@ export async function validateCandidate(candidate, nowMs) {
     && Number.isInteger(candidate.formCountHome) && candidate.formCountHome >= 5
     && Number.isInteger(candidate.formCountAway) && candidate.formCountAway >= 5
     && ratesValid && averageRateConsistent
-    && reasons && risks && freeReferenceValid
+    && reasons && risks && reasonsByLanguage && risksByLanguage
+    && JSON.stringify(reasonsByLanguage.fr) === JSON.stringify(reasons)
+    && JSON.stringify(risksByLanguage.fr) === JSON.stringify(risks)
+    && freeReferenceValid
   if (!supported) fail(422, 'candidate_failed_validation')
   const computedKey = await expectedCandidateKey(candidate)
   if (computedKey !== candidateKey) fail(422, 'candidate_key_mismatch')
@@ -341,6 +360,8 @@ export async function validateCandidate(candidate, nowMs) {
     empiricalSelectionRate,
     reasons,
     risks,
+    reasonsByLanguage,
+    risksByLanguage,
     analyzedAt: new Date(analyzedMs).toISOString(),
     status: 'pending_owner_approval',
     ...fixture,

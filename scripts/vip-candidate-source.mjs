@@ -210,9 +210,29 @@ function checkedCandidate(row, analyzedAt, now) {
     typeof pick.confidence !== 'number' || pick.confidence !== expectedConfidence ||
     !['low', 'medium', 'high'].includes(row.ai_confidence)
   ) return { reason: 'incomplete_confidence' }
+  const reasonsByLanguage = row.ai_reasons_by_language
+  const risksByLanguage = row.ai_risks_by_language
+  const locales = ['fr', 'en', 'ar']
+  const validLocalized = (value, minimum, maximum) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)
+      || Object.keys(value).sort().join('|') !== [...locales].sort().join('|')) return null
+    const output = {}
+    for (const locale of locales) {
+      const items = value[locale]
+      if (!Array.isArray(items) || items.length < minimum || items.length > maximum
+        || items.some(item => typeof item !== 'string' || !item.trim() || item.length > 300)) return null
+      if (locale === 'ar' && items.some(item => !/[\u0600-\u06FF]/.test(item))) return null
+      output[locale] = items.map(item => item.trim())
+    }
+    return output
+  }
+  const localizedReasons = validLocalized(reasonsByLanguage, 2, 4)
+  const localizedRisks = validLocalized(risksByLanguage, 1, 2)
   const reasons = Array.isArray(row.ai_reasons) ? row.ai_reasons.filter(value => typeof value === 'string' && value.trim()) : []
   const risks = Array.isArray(row.ai_risks) ? row.ai_risks.filter(value => typeof value === 'string' && value.trim()) : []
-  if (reasons.length < 2 || reasons.length > 4 || risks.length < 1 || risks.length > 2) {
+  if (!localizedReasons || !localizedRisks || reasons.length < 2 || reasons.length > 4 || risks.length < 1 || risks.length > 2
+    || JSON.stringify(reasons.slice(0, 4)) !== JSON.stringify(localizedReasons.fr)
+    || JSON.stringify(risks.slice(0, 2)) !== JSON.stringify(localizedRisks.fr)) {
     return { reason: 'incomplete_candidate_rationale' }
   }
   const freeMarket = normalizeMarket(row.freeMarket)
@@ -319,6 +339,8 @@ function checkedCandidate(row, analyzedAt, now) {
       awaySelectionRate,
       reasons: reasons.slice(0, 4),
       risks: risks.slice(0, 2),
+      reasonsByLanguage: localizedReasons,
+      risksByLanguage: localizedRisks,
       empiricalSelectionRate,
       analyzedAt,
       status: 'pending_owner_approval',

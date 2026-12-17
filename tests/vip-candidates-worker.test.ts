@@ -156,6 +156,16 @@ function candidateFixture() {
     empiricalSelectionRate: 0.72,
     reasons: ['Cohérence des taux observés', 'Échantillon récent suffisant'],
     risks: ['La forme récente peut évoluer'],
+    reasonsByLanguage: {
+      fr: ['Cohérence des taux observés', 'Échantillon récent suffisant'],
+      en: ['Observed rates are consistent', 'Recent sample is sufficient'],
+      ar: ['المعدلات المرصودة متسقة', 'العينة الحديثة كافية'],
+    },
+    risksByLanguage: {
+      fr: ['La forme récente peut évoluer'],
+      en: ['Recent form may change'],
+      ar: ['قد يتغير الأداء الأخير'],
+    },
     analyzedAt: stamp,
     status: 'pending_owner_approval',
   }
@@ -208,6 +218,12 @@ describe('private VIP candidate Worker service', () => {
     expect(batches).toHaveLength(1)
     expect(batches[0].some(statement => statement.sql.includes('INSERT INTO vip_candidates'))).toBe(true)
     expect(vi.mocked(fetch).mock.calls.every(([input]) => String(input).includes('token.actions.githubusercontent.com'))).toBe(true)
+  })
+
+  it('rejects Arabic rationale that contains no Arabic-script text', async () => {
+    const candidate = candidateFixture()
+    candidate.reasonsByLanguage.ar = ['Observed rate is consistent', 'Recent sample is sufficient']
+    await expect(validateCandidate(candidate, Date.now())).rejects.toThrow('candidate_failed_validation')
   })
 
   it('rejects empirical fallback candidates even when recent-form evidence is complete', async () => {

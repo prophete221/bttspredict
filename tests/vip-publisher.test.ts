@@ -86,7 +86,18 @@ async function seedEligible(db: ReturnType<typeof localD1>, kickoffAt: string, o
     matchCountHome: 8, matchCountAway: 8, formCountHome: 5, formCountAway: 5,
     sourceModel: 'gemini-3.5-flash-lite', homeSelectionRate: 0.72, awaySelectionRate: 0.72,
     empiricalSelectionRate: 0.72, reasons: ['Forme récente cohérente', 'Échantillon vérifié'],
-    risks: ['La dynamique peut évoluer'], analyzedAt: '2026-11-08T15:55:00.000Z', status: 'pending_owner_approval',
+    risks: ['La dynamique peut évoluer'],
+    reasonsByLanguage: {
+      fr: ['Forme récente cohérente', 'Échantillon vérifié'],
+      en: ['Recent form is consistent', 'Sample is verified'],
+      ar: ['الأداء الأخير متسق', 'العينة موثقة'],
+    },
+    risksByLanguage: {
+      fr: ['La dynamique peut évoluer'],
+      en: ['The trend may change'],
+      ar: ['قد يتغير الاتجاه'],
+    },
+    analyzedAt: '2026-11-08T15:55:00.000Z', status: 'pending_owner_approval',
   }
   const validated = await validateCandidate(candidate, now)
   const syncId = 'github:123456:1'
@@ -210,13 +221,22 @@ describe('VIP publication policy', () => {
     expect(publication).toMatchObject({ state: 'sent', policy_version: POLICY, telegram_message_id: '987' })
     expect(JSON.parse(String(publication?.snapshot_json))).toMatchObject({ candidateKey: candidate.candidateKey, fixtureId: '12345' })
     expect(publication?.message_text).toContain('BTTSPredict — Sélections VIP (1/5)')
-    expect(publication?.message_text).toContain('Gemini 72 %')
-    expect(publication?.message_text).toContain('Risque MODÉRÉ')
+    expect(publication?.message_text).toContain('Gemini 72')
+    expect(publication?.message_text).toContain('Risques (MODÉRÉ)')
     expect(await db.prepare("SELECT status FROM vip_candidates WHERE candidate_key = ?").bind(candidate.candidateKey).first())
       .toMatchObject({ status: 'published' })
     const duplicate = await publishVipWindow({ ...CONFIG, DB: db }, { scheduledTime: Date.parse(scheduledAt), clock, fetcher })
     expect(duplicate.outcome).toBe('duplicate_window')
     expect(calls.filter(call => call.includes('/sendMessage'))).toHaveLength(1)
+  })
+
+  it('labels Over 2.5 YES/NO as Over/Under in all three languages', async () => {
+    const db = freshDb()
+    const candidate = await seedEligible(db, kickoffSameDay)
+    const formatted = formatVipBatchMessage([{ ...candidate, market: 'OVER_25', selection: 'NO' }])
+    expect(formatted?.message).toContain('Total de buts : Moins de 2,5')
+    expect(formatted?.message).toContain('Total goals : Under 2.5')
+    expect(formatted?.message).toContain('مجموع الأهداف : أقل من 2.5')
   })
 
   it.each([1, 2, 5, 7])('sends one Telegram batch for %i eligible fixtures, capped at five with one durable row per pick', async requestedCount => {
@@ -236,6 +256,10 @@ describe('VIP publication policy', () => {
     expect(sentMessages).toHaveLength(1)
     expect(sentMessages[0].length).toBeLessThanOrEqual(4096)
     expect(sentMessages[0]).toContain(`(${expected}/5)`)
+    expect(sentMessages[0]).toContain('BTTSPredict — VIP Picks')
+    expect(sentMessages[0]).toContain('BTTSPredict — اختيارات VIP')
+    expect(sentMessages[0]).toContain('Observed rates')
+    expect(sentMessages[0]).toContain('المعدلات المرصودة')
     expect(await db.prepare('SELECT COUNT(*) AS count FROM vip_publications').first()).toMatchObject({ count: expected })
     expect(await db.prepare("SELECT COUNT(*) AS count FROM vip_publications WHERE state = 'sent' AND telegram_message_id = '987'").first())
       .toMatchObject({ count: expected })
@@ -263,7 +287,7 @@ describe('VIP publication policy', () => {
     expect(sentMessages).toHaveLength(1)
     expect(sentMessages[0].length).toBeLessThanOrEqual(4096)
     expect((sentMessages[0].match(/Gemini /g) || []).length).toBe(5)
-    expect((sentMessages[0].match(/Risque /g) || []).length).toBe(5)
+    expect((sentMessages[0].match(/Risques \(/g) || []).length).toBe(5)
     expect(sentMessages[0].indexOf('Home FC 4')).toBeLessThan(sentMessages[0].indexOf('Home FC 3'))
   })
 
@@ -320,7 +344,7 @@ describe('VIP publication policy', () => {
     })
     expect(result).toMatchObject({ outcome: 'sent', claimed: 1, sent: 1 })
     expect(sentMessages).toHaveLength(1)
-    expect(sentMessages[0].match(/Home FC 0 — Away FC 0/g)).toHaveLength(1)
+    expect(sentMessages[0].match(/Home FC 0 — Away FC 0/g)).toHaveLength(3)
     expect(await db.prepare('SELECT COUNT(*) AS count FROM vip_publications').first()).toMatchObject({ count: 1 })
     expect(calls.filter(call => call.includes('/sendMessage'))).toHaveLength(1)
   })
