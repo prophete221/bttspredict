@@ -215,7 +215,7 @@ function checkedCandidate(row, analyzedAt, now) {
   const locales = ['fr', 'en', 'ar']
   const validLocalized = (value, minimum, maximum) => {
     if (!value || typeof value !== 'object' || Array.isArray(value)
-      || Object.keys(value).sort().join('|') !== locales.join('|')) return null
+      || Object.keys(value).sort().join('|') !== [...locales].sort().join('|')) return null
     const output = {}
     for (const locale of locales) {
       const items = value[locale]
