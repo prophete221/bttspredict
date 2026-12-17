@@ -220,6 +220,12 @@ describe('private VIP candidate Worker service', () => {
     expect(vi.mocked(fetch).mock.calls.every(([input]) => String(input).includes('token.actions.githubusercontent.com'))).toBe(true)
   })
 
+  it('rejects Arabic rationale that contains no Arabic-script text', async () => {
+    const candidate = candidateFixture()
+    candidate.reasonsByLanguage.ar = ['Observed rate is consistent', 'Recent sample is sufficient']
+    await expect(validateCandidate(candidate, Date.now())).rejects.toThrow('candidate_failed_validation')
+  })
+
   it('rejects empirical fallback candidates even when recent-form evidence is complete', async () => {
     await expect(validateCandidate(fallbackCandidateFixture(), Date.now()))
       .rejects.toThrow('candidate_failed_validation')
