@@ -3201,3 +3201,78 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Diagnostic établi par les logs du workflow et par lecture du code source du `main`.
 - La nouvelle branche a été créée ; aucun commit de correction ni PR n'est encore créé dans cette entrée.
 - Le travail reste en cours jusqu'à la vérification publique après le transfert HTML.
+
+
+---
+
+# AUDIT INDÉPENDANT DES 26 PR OUVERTES — 17 DÉCEMBRE 2026
+
+## 1. Référence vérifiée
+- Dépôt : `prophete221/bttspredict`.
+- `main` : `9236dcbc0ccd84d539e9e006568311bfb19fcb07` (17/12/2026 12:20:40 UTC).
+- 26 PR ouvertes au relevé ; 11 drafts.
+- Audit GitHub en lecture seule des 26 PR : métadonnées, branches, bases, fichiers/diffs, check-runs des HEAD et comparaison de chaque HEAD avec le `main` ci-dessus.
+- Aucun commentaire, fermeture, merge, changement de code ni déploiement effectué.
+- Les résultats CI ci-dessous sont les résultats attachés aux HEAD historiques des PR ; ils ne prouvent pas leur compatibilité avec le `main` courant.
+
+## 2. Décisions d'audit PR par PR
+
+| PR | État / divergence vs main | Vérification du diff et CI | Verdict |
+|---|---|---|---|
+| #247 | clean ; +4 / -0 | 2 fichiers (description SEO arabe + test) ; 2 succès, 3 jobs ignorés. Aucun montant ajouté. | **Candidate à décision du propriétaire.** Le texte distingue Sénégal et tableau des 12 pays. Pas de fusion sans autorisation. |
+| #244 | base `ff30ded`, +1 / -3 ; branche documentaire | 1 fichier ; 2 succès, 3 ignorés. Le nouveau texte affirme à tort que la Côte d'Ivoire figure dans le tableau des 12 pays. | **Ne pas fusionner en l'état.** Corriger la documentation depuis le main courant et selon la source manager. |
+| #234 | dirty ; +55 / -68 | 25 fichiers ; 2 checks en échec. PR/branche inscrite sur la liste noire. | **Bloquée.** Ne pas réutiliser ni fusionner. |
+| #233 | dirty ; +33 / -68 ; draft | 12 fichiers ; checks réussis sur l'ancien HEAD. Ajoute notamment un plafond LineBet de 130 000 XOF, 1 €, x5 et 30 jours sans preuve commerciale jointe. Branche inscrite sur liste noire. | **Bloquée.** Ne pas réutiliser ni fusionner. |
+| #232 | dirty ; +1 / -68 ; draft | 1 fichier documentaire ; 1 échec de build/capture. Branche inscrite sur liste noire ; ancienne version de roadmap. | **À fermer après décision.** Ne pas fusionner. |
+| #231 | dirty ; +31 / -68 | 17 fichiers ; checks verts sur ancien HEAD. Réintroduit pour MelBet 78 000 XOF Sénégal, dépôt 1 €, x5 et 30 jours, non confirmés par la source manager. Branche inscrite sur liste noire. | **Bloquée.** Ne pas réutiliser ni fusionner. |
+| #226 | dirty ; +17 / -141 | 15 fichiers ; checks verts sur ancien HEAD. Génère `datePublished` à partir de la date de revue et la fait avancer au changement de jour, sans preuve d'une nouvelle publication réelle. | **À bloquer.** Risque de fraîcheur éditoriale artificielle ; ne pas fusionner. |
+| #223 | dirty ; +35 / -181 ; draft | 26 fichiers ; 1 échec de capture/build. Touche MatchCenter, page d'accueil, `VipPlans.tsx` et `vip.css`. | **Obsolète et sensible.** Ne pas fusionner ; toute idée utile doit être réévaluée depuis main. |
+| #222 | dirty ; +65 / -181 | 31 fichiers ; 1 échec de capture/build. Ajoute « tous les pays », 300 %, cashback, avantages hebdomadaires et free spins dans le contenu promotionnel. Branche inscrite sur liste noire. | **Bloquée.** Ne pas réutiliser ni fusionner. |
+| #221 | dirty ; +5 / -181 ; draft | 3 fichiers ; 1 échec de capture/build. Modification de `VipPlans.tsx` et test VIP. Doublon de #220. | **Obsolète / zone VIP protégée.** Ne pas fusionner. |
+| #220 | dirty ; +3 / -181 ; draft | 3 fichiers ; checks verts sur ancien HEAD. Même objectif de suppression du visuel Motion du hero VIP que #221. | **Doublon obsolète / zone VIP protégée.** Ne pas fusionner. |
+| #217 | +2 / -183 ; GitHub indique mergeable | 2 fichiers ; checks verts. Le `main` contient déjà `noindex,nofollow,noarchive` dans `public/maintenance.html`. | **Redondante.** La correction est déjà présente dans main ; ne pas fusionner une seconde fois. |
+| #216 | dirty ; +4 / -183 | 3 fichiers ; checks verts sur ancien HEAD. Le patch importe directement `public/predictions.json` dans MatchCenter côté client. | **Supersédée.** #224 et le main courant utilisent une graine SSR transmise par `initialFeed`, sans cet import client. Ne pas fusionner. |
+| #215 | dirty ; +57 / -183 | 13 fichiers documentaires ; checks verts sur ancien HEAD. README, rapports et roadmap datés de l'ancien état. | **Obsolète.** Ne pas fusionner ; fermer après archivage utile. |
+| #212 | dirty ; +2 / -184 ; draft | 1 fichier documentaire ; checks verts sur ancien HEAD. Audit Concept C historique. | **Référence historique seulement.** Ne pas fusionner tel quel. |
+| #210 | dirty ; +4 / -186 ; draft | 2 fichiers (workflow visuel et roadmap) ; 1 échec de capture/build. Aucun refactor applicatif dans le diff actuel. | **À garer ou fermer.** Reprendre l'outillage depuis main si nécessaire. |
+| #202 | dirty ; +17 / -197 ; draft | 4 fichiers ; 1 898 suppressions dans `DESIGN_REFACTOR_PROGRESS.md`, plus CSS et composant de carte ancien. | **Risque élevé.** Ne pas fusionner ni restaurer en bloc. |
+| #193 | dirty ; +19 / -208 ; draft | 4 fichiers ; checks verts sur ancien HEAD. Le découplage VIP/public est déjà présent dans main : les jobs `vip-candidates-only` et `deploy-routing-config-only` comparés sont identiques ; le test `workflow-public-vip-decoupling.test.ts` est identique au blob main. | **Supersédée.** Ne pas fusionner ; les différences restantes sont historiques et la branche workflow est moins récente. |
+| #192 | dirty ; +4 / -208 ; draft | 3 fichiers ; checks verts sur ancien HEAD. Ajustements CSS/test Score Exact de l'ancien système de cartes. | **Obsolète.** Réimplémenter depuis main uniquement si le défaut est encore reproduit. |
+| #187 | dirty ; +21 / -212 | 8 fichiers ; checks verts sur ancien HEAD. Refactor visuel large touchant CSS global, layout, VIP et styles promo ; ancien système Glacier. | **Conflit de direction / zone VIP.** Ne pas fusionner. |
+| #183 | unstable ; +5 / -435 ; draft | 1 workflow de captures ; checks verts sur ancien HEAD. Capture 6 routes à 390/1440 px seulement ; ne couvre pas l'audit exhaustif mobile/RTL demandé. | **Outillage potentiellement réutilisable, pas la branche.** Reconcevoir depuis main si retenu. |
+| #164 | +1 / -537 | 1 document de direction artistique historique ; checks verts sur ancien HEAD. Contient des exemples commerciaux obsolètes (dont 300 %) et des hypothèses VIP anciennes. | **Archive documentaire.** Ne pas fusionner comme source de vérité. |
+| #140 | +1 / -699 | 1 mandat GLM historique ; checks verts sur ancien HEAD. | **Archive historique.** Ne pas fusionner. |
+| #139 | +1 / -699 | 9 fichiers d'audit GLM du 15/11 ; checks verts sur ancien HEAD. Les constats sont datés et plusieurs ne décrivent plus main. | **Archive historique.** Ne pas fusionner. |
+| #86 | dirty ; +1 / -1 543 | 3 fichiers VIP ; checks verts sur ancien HEAD. Ancienne page VIP, styles globaux et modal de déverrouillage ; contient un mapping de code partenaire historique. | **Très obsolète et zone protégée.** Ne pas fusionner. |
+| #56 | dirty ; +1 / -1 704 | 1 README ancien ; checks verts sur ancien HEAD. | **Archive obsolète.** Ne pas fusionner. |
+
+## 3. Corrections factuelles au rapport Muse
+
+### MelBet — Côte d'Ivoire
+- La source commerciale écrite du manager du 16/12 contient exactement 12 pays : Kenya, Nigéria, Ouganda, Tanzanie, Cameroun, Ghana, Maroc, Guinée, Éthiopie, RDC, République centrafricaine et Burundi.
+- La Côte d'Ivoire **n'est pas dans le tableau**. Elle est explicitement exclue dans le texte de disponibilité, tout comme le Royaume-Uni.
+- Le composant courant `src/components/bttsbet/MelbetPartnerConditions.tsx` reproduit ces 12 lignes et indique séparément que MelBet n'accepte pas actuellement le trafic de Côte d'Ivoire.
+- La contradiction décrite dans le rapport Muse n'est donc pas établie. En revanche, la PR #244 ajoute cette affirmation erronée à la documentation ; elle doit être corrigée avant toute fusion.
+
+### PR #245 et #246 — divulgation affiliée
+- #245 fusionnée le 17/12 à 10:59:38 UTC, merge SHA `5077a53dddd97560bda33d92053e75fdf1ca6a80`.
+- #246 fusionnée le 17/12 à 11:24:51 UTC, merge SHA `0597809ecdc13d15c418b48e05ecdd784d812437`.
+- Contrôle public HTML effectué sur MelBet FR, EN et AR : `data-affiliate-disclosure` est présent dans les trois locales et le texte est localisé. Le footer FR contient également `data-affiliate-disclosure="operator"`.
+- Ce contrôle confirme la divulgation sur ces trois pages MelBet ; il ne constitue pas un audit exhaustif de toutes les pages promotionnelles.
+
+### Protection de main
+- La lecture de l'endpoint GitHub « branch protection » a retourné HTTP 403 « Resource not accessible by integration ». L'état des protections de branche et des règles de dépôt est donc **non vérifié** dans cette session.
+- Ne pas affirmer que main est non protégée, ni que les checks obligatoires sont absents, tant qu'une source autorisée ne l'a pas confirmé.
+
+## 4. Priorités opérationnelles
+1. Ne fusionner aucune des branches barrées (#231, #232, #233, #234, #222, #223) ni aucune branche obsolète listée ci-dessus.
+2. Garder #247 comme candidate soumise à décision explicite du propriétaire ; ses checks verts n'autorisent pas à eux seuls la fusion.
+3. Ne pas fusionner #244 avant correction de l'erreur Côte d'Ivoire et actualisation depuis le main courant.
+4. Les PR redondantes ou archivables peuvent être fermées seulement après autorisation explicite ; aucune fermeture n'a été effectuée par cet audit.
+5. Reprendre la tâche projet réellement suivante en lecture seule : Mission 3, audit technique/mobile des 19 URL promotionnelles FR/EN/AR. Vérifier statut HTTP et redirections, HTML/DOM, title/meta, robots, canonical, hreflang, `lang`/`dir`, données structurées, liens affiliés, en-têtes HTTP et captures mobile/desktop/RTL. Aucun changement de contenu ou SEO avant diagnostic complet et autorisation.
+
+## 5. Périmètre et limites
+- Sources utilisées : GitHub API du dépôt officiel, diffs PR, commits, check-runs, `DESIGN_REFACTOR_PROGRESS.md`, `MelbetPartnerConditions.tsx`, workflow `deploy.yml`, source commerciale manager du 16/12 et HTML public des trois locales MelBet.
+- Les checks PR sont des résultats historiques des HEAD indiqués ; aucun test local, lint, typecheck ou build local n'a été exécuté pendant cet audit.
+- Aucun audit visuel des 26 PR n'est revendiqué ; les captures ne sont pas nécessaires pour statuer sur ces diffs documentaires/workflow, et les PR d'interface doivent recevoir un audit navigateur séparé avant toute reprise.
+- Aucun changement de code, de données sportives, de VIP, paiement, API, liens affiliés, codes promo, pages SEO ou production n'a été effectué.
