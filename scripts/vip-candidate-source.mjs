@@ -221,6 +221,7 @@ function checkedCandidate(row, analyzedAt, now) {
       const items = value[locale]
       if (!Array.isArray(items) || items.length < minimum || items.length > maximum
         || items.some(item => typeof item !== 'string' || !item.trim() || item.length > 300)) return null
+      if (locale === 'ar' && items.some(item => !/[\u0600-\u06FF]/.test(item))) return null
       output[locale] = items.map(item => item.trim())
     }
     return output
