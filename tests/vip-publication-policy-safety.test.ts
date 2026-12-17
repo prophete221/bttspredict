@@ -6,17 +6,19 @@ import { publicationConfigured } from '../workers/vip-api/src/vip-publication-co
 const wrangler = JSON.parse(readFileSync(resolve(process.cwd(), 'workers/vip-api/wrangler.jsonc'), 'utf8'))
 
 describe('VIP publication safety defaults', () => {
-  it('keeps the production Worker policy paused until explicit approval', () => {
-    expect(wrangler.vars.VIP_PUBLICATION_POLICY).toBe('paused-trilingual-required')
+  it('uses the exact policy version required by the trilingual production publisher', () => {
+    expect(wrangler.vars.VIP_PUBLICATION_POLICY).toBe('verified-auto-v1')
     expect(wrangler.vars.UI_ORIGIN_WWW).toBe('https://www.bttspredict.com')
   })
 
-  it('does not treat the paused policy as automatic publication approval', () => {
-    expect(publicationConfigured({
+  it('enables only the verified policy and rejects the former paused value', () => {
+    const bindings = {
       UI_ORIGIN: 'https://bttspredict.com',
-      VIP_PUBLICATION_POLICY: 'paused-trilingual-required',
       TELEGRAM_BOT_TOKEN: '1234567890:abcdefghijklmnopqrstuvwxyzABCDEFG',
       TELEGRAM_CHANNEL_ID: '-10012345678',
-    })).toBe(false)
+    }
+    expect(publicationConfigured({ ...bindings, VIP_PUBLICATION_POLICY: 'verified-auto-v1' })).toBe(true)
+    expect(publicationConfigured({ ...bindings, VIP_PUBLICATION_POLICY: 'paused-trilingual-required' })).toBe(false)
+    expect(publicationConfigured({ ...bindings, VIP_PUBLICATION_POLICY: 'disabled' })).toBe(false)
   })
 })
