@@ -1,8 +1,8 @@
 import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
-import PromoValueContent from '@/components/bttsbet/PromoValueContent'
+import Navbar from '@/components/bttsbet/Navbar'
+import OneXbetRefonte from '@/components/bttsbet/OneXbetRefonte'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
@@ -79,8 +79,10 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="1xbet" />
-      <PromoValueContent bookmaker="1xbet" lang={lang} />
+      <Navbar />
+      <main id="main-content">
+        <OneXbetRefonte lang={lang} />
+      </main>
       <PromoRelatedLinks bookmaker="1xbet" lang={lang} />
     </>
   )

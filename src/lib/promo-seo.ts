@@ -110,9 +110,9 @@ export function promoSeoTitle(
     return `برومو كود Linebet ${year}: VISION221`
   }
   if (bookmaker === '1xbet') {
-    if (lang === 'fr') return `Code promo 1xBet ${year} : vipbtts`
-    if (lang === 'en') return `1xBet Promo Code ${year}: vipbtts`
-    return `برومو كود 1xBet ${year}: vipbtts`
+    if (lang === 'fr') return `Code promo 1xBet ${year} : vipbtts — bonus 100 à 300 % selon le pays`
+    if (lang === 'en') return `1xBet Promo Code ${year}: vipbtts — 100% to 300% bonus by country`
+    return `برومو كود 1xBet ${year}: vipbtts — بونص 100% إلى 300% حسب البلد`
   }
   if (variant === 'senegal') {
     if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221`
@@ -143,9 +143,9 @@ export function promoSeoDescription(
     return `برومو كود Linebet VISION221: تعرّف على الرمز الترويجي والعروض المتاحة في بلدك. +18.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
-    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : code promo et guide d’utilisation. Consultez les offres disponibles dans votre compte. 18+.`
-    if (lang === 'en') return `1xBet promo code vipbtts ${year}: promo code and usage guide. Check the offers available in your account. 18+.`
-    return `برومو كود 1xBet vipbtts ${year}: الرمز الترويجي ودليل الاستخدام. اطّلع على العروض المتاحة في حسابك. +18.`
+    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de 100 % à 300 % selon le pays, plafonds par marché dans le tableau. Guide d’utilisation et conditions à vérifier. 18+.`
+    if (lang === 'en') return `1xBet promo code vipbtts ${year}: 100% to 300% bonus depending on the country, with caps by market. Usage guide and terms to check. 18+.`
+    return `برومو كود 1xBet vipbtts ${year}: مكافأة من 100% إلى 300% حسب البلد، مع سقوف كل سوق في الجدول. دليل الاستخدام والشروط. +18.`
   }
   if (bookmaker === 'melbet') {
     if (lang === 'fr') return `Code promo MelBet Bttswin : bonus de bienvenue de 200 % dans 12 pays. Dépôt minimum et plafonds selon le pays. 18+.`

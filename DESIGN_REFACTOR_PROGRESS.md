@@ -3201,3 +3201,15 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Diagnostic établi par les logs du workflow et par lecture du code source du `main`.
 - La nouvelle branche a été créée ; aucun commit de correction ni PR n'est encore créé dans cette entrée.
 - Le travail reste en cours jusqu'à la vérification publique après le transfert HTML.
+
+---
+
+# 17 DÉCEMBRE 2026 — REFONTE PAGES 1XBET FR/EN/AR (BRANCHE, NON FUSIONNÉE)
+
+- Mission propriétaire : refonte intégrale des pages 1xBet FR/EN/AR (RTL), branche neuve depuis `main` `9236dcbc0ccd84d539e9e006568311bfb19fcb07`, branche `refonte/1xbet-pages-fr-en-ar-2026-12-17`. Aucune fusion, aucun déploiement, aucune modification de production.
+- Données commerciales 1xBet validées par le propriétaire (99 marchés : pourcentage 100/120/200/300, devise, plafond, plafond avec code promo). Aucune mention publique de la source interne, conformément à la règle de suppression des mentions manager. Dépôt minimum, wagering, validité et éligibilité : affichés comme à vérifier dans le compte, jamais inventés.
+- Réalisation isolée : nouveau composant `OneXbetRefonte` (+ CSS module) et données `src/lib/onexbet-country-data.ts`, utilisés uniquement par `/code-promo-1xbet`, `/en/code-promo-1xbet`, `/ar/code-promo-1xbet`. Aucun composant partagé modifié ; `PromoValueContent` et `LocalizedPromoClient` ne sont plus utilisés par 1xBet mais restent inchangés pour les autres marques. Ancien composant inutilisé `OneXbetCountryCaps` (anciennes valeurs 300 % / 78 000 non établies) supprimé.
+- Code `vipbtts` et liens affiliés `AFFILIATE.oneXbet` / `AFFILIATE.oneXbetDownload` strictement inchangés, `rel="sponsored nofollow noopener noreferrer"` conservé, divulgation d'affiliation conservée.
+- SEO : titles/descriptions 1xBet FR/EN/AR alignés sur le barème (« bonus 100 à 300 % selon le pays »), canonicals et hreflang inchangés, FAQ 1xBet mise à jour, sans mention de source interne.
+- Contrôles réellement exécutés le 17/12/2026 : `tsc --noEmit` OK, lint OK, build complet + vérifications post-build OK (SEO, JSON-LD, alt, lang/dir AR, liens AR, liens match), captures Playwright desktop 1440 / mobile 390 pour FR, EN, AR RTL inspectées, 0 débordement horizontal, 0 erreur console, 99 lignes de tableau rendues.
+- État : proposition en PR uniquement. Fusion et déploiement restent soumis à autorisation explicite du propriétaire, avec vérification production du HTML servi (double marqueur `[code-only] [site-wide-cards]` si publication code-only retenue).
