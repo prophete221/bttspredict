@@ -231,14 +231,14 @@ function formatLocalizedVipMessage(candidate, locale, index) {
   if (!Array.isArray(localizedReasons) || localizedReasons.length < 2
     || !Array.isArray(localizedRisks) || localizedRisks.length < 1) return null
   const marketLabels = {
-    fr: { BTTS: 'Les deux équipes marquent', OVER_25: 'Plus de 2,5 buts' },
-    en: { BTTS: 'Both teams to score', OVER_25: 'Over 2.5 goals' },
-    ar: { BTTS: 'يسجل الفريقان', OVER_25: 'أكثر من 2.5 هدف' },
+    fr: { BTTS: 'Les deux équipes marquent', OVER_25: 'Total de buts' },
+    en: { BTTS: 'Both teams to score', OVER_25: 'Total goals' },
+    ar: { BTTS: 'يسجل الفريقان', OVER_25: 'مجموع الأهداف' },
   }
   const selectionLabels = {
-    fr: { YES: 'Oui', NO: 'Non' },
-    en: { YES: 'Yes', NO: 'No' },
-    ar: { YES: 'نعم', NO: 'لا' },
+    fr: { BTTS: { YES: 'Oui', NO: 'Non' }, OVER_25: { YES: 'Plus de 2,5', NO: 'Moins de 2,5' } },
+    en: { BTTS: { YES: 'Yes', NO: 'No' }, OVER_25: { YES: 'Over 2.5', NO: 'Under 2.5' } },
+    ar: { BTTS: { YES: 'نعم', NO: 'لا' }, OVER_25: { YES: 'أكثر من 2.5', NO: 'أقل من 2.5' } },
   }
   const confidenceLabels = {
     fr: { low: 'faible', medium: 'moyenne', high: 'élevée' },
@@ -261,7 +261,7 @@ function formatLocalizedVipMessage(candidate, locale, index) {
       : new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 2 }).format(candidate.probability)
   const observed = rate => new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 1 }).format(rate)
   const market = marketLabels[locale][candidate.market]
-  const selection = selectionLabels[locale][candidate.selection]
+  const selection = selectionLabels[locale][candidate.market]?.[candidate.selection]
   const confidence = confidenceLabels[locale][candidate.aiConfidence]
   const risk = riskLabels[locale][candidate.riskLevel]
   if (!market || !selection || !confidence || !risk) return null
