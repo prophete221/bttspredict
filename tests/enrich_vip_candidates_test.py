@@ -70,7 +70,7 @@ class VipEligibilityTests(unittest.TestCase):
     def test_model_estimate_confidence_and_explanation_are_revalidated(self):
         row = eligible_row()
         good = {"market": "BTTS", "selection": "Yes", "probability": 0.74, "confidence": "high",
-                "primary_reasons": ["Taux observé", "Forme récente"], "risks": ["Échantillon limité"]}
+                "primary_reasons": {"fr": ["Taux observé", "Forme récente"], "en": ["Observed rate", "Recent form"], "ar": ["المعدل المرصود", "الأداء الأخير"]}, "risks": {"fr": ["Échantillon limité"], "en": ["Limited sample"], "ar": ["عينة محدودة"]}}
         output = VIP._candidate_row(row, good)
         self.assertIsNotNone(output)
         self.assertEqual(output["ai_market"], "BTTS")
@@ -84,7 +84,7 @@ class VipEligibilityTests(unittest.TestCase):
 
     def test_any_open_gemini_probability_keeps_its_original_confidence_label(self):
         row = eligible_row()
-        reasons = {"primary_reasons": ["Analyse du modèle", "Forme observée"], "risks": ["Incertitude"]}
+        reasons = {"primary_reasons": {"fr": ["Analyse du modèle", "Forme observée"], "en": ["Model analysis", "Observed form"], "ar": ["تحليل النموذج", "الأداء المرصود"]}, "risks": {"fr": ["Incertitude"], "en": ["Uncertainty"], "ar": ["عدم اليقين"]}}
         for probability, confidence in ((0.12, "low"), (0.5, "medium"), (0.99, "high")):
             with self.subTest(probability=probability, confidence=confidence):
                 candidate = VIP._candidate_row(row, {
@@ -144,8 +144,8 @@ class VipEligibilityTests(unittest.TestCase):
         original = json.dumps(row, sort_keys=True)
         result = [{"id": 0, "vip_candidates": [{
             "market": "BTTS", "selection": "Yes", "probability": 0.74, "confidence": "high",
-            "primary_reasons": ["Taux empirique élevé", "Forme récente cohérente"],
-            "risks": ["Échantillon limité"],
+            "primary_reasons": {"fr": ["Taux empirique élevé", "Forme récente cohérente"], "en": ["High empirical rate", "Recent form is consistent"], "ar": ["معدل تجريبي مرتفع", "الأداء الأخير متسق"]},
+            "risks": {"fr": ["Échantillon limité"], "en": ["Limited sample"], "ar": ["عينة محدودة"]},
         }]}]
 
         class MockClient:
@@ -163,6 +163,34 @@ class VipEligibilityTests(unittest.TestCase):
         self.assertEqual(json.dumps(row, sort_keys=True), original)
         self.assertEqual(candidates[0]["ai_confidence"], "high")
         self.assertEqual(candidates[0]["proba"], 0.74)
+
+    def test_transient_provider_errors_and_malformed_json_are_retried_without_logging_payloads(self):
+        valid = [{"id": 0, "vip_candidates": []}]
+        class TransientError(Exception):
+            code = 503
+        class Models:
+            def __init__(self, first_error):
+                self.calls = 0
+                self.first_error = first_error
+            def generate_content(self, **kwargs):
+                self.calls += 1
+                if self.calls == 1:
+                    if self.first_error == "json":
+                        return SimpleNamespace(text="{malformed")
+                    raise TransientError("provider unavailable")
+                return SimpleNamespace(text=json.dumps(valid))
+        class MockClient:
+            pass
+        for failure in ("503", "json"):
+            with self.subTest(failure=failure):
+                client = MockClient()
+                client.models = Models(failure)
+                fake_types = SimpleNamespace(GenerateContentConfig=lambda **kwargs: kwargs)
+                with patch.object(VIP, "genai_types", fake_types), patch.object(VIP.time, "sleep") as sleep:
+                    result = VIP._request_batch(client, [{"id": 0}], deadline_at=VIP.time.monotonic() + 60)
+                self.assertEqual(result, valid)
+                self.assertEqual(client.models.calls, 2)
+                sleep.assert_called_once()
 
     def test_no_eligible_market_makes_no_provider_call_and_returns_no_fake_pick(self):
         row = eligible_row()
@@ -266,6 +294,8 @@ class VipEligibilityTests(unittest.TestCase):
         self.assertIn("strictly between 0 and 1", prompt)
         self.assertIn("never upgraded", prompt)
         self.assertIn("selection_rates", prompt)
+        self.assertIn("exactly fr, en, ar keys", prompt)
+        self.assertIn("Modern Standard Arabic", prompt)
         self.assertNotIn("unless the input explicitly", prompt)
 
 
