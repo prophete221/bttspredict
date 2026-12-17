@@ -82,6 +82,23 @@ class VipEligibilityTests(unittest.TestCase):
                 candidate[field] = value
                 self.assertIsNone(VIP._candidate_row(row, candidate))
 
+    def test_candidate_requires_real_arabic_script_in_arabic_rationale(self):
+        row = eligible_row()
+        result = {
+            "market": "BTTS", "selection": "Yes", "probability": 0.74, "confidence": "high",
+            "primary_reasons": {
+                "fr": ["Taux observé", "Forme récente"],
+                "en": ["Observed rate", "Recent form"],
+                "ar": ["Observed rate", "Recent form"],
+            },
+            "risks": {
+                "fr": ["Échantillon limité"],
+                "en": ["Limited sample"],
+                "ar": ["Limited sample"],
+            },
+        }
+        self.assertIsNone(VIP._candidate_row(row, result))
+
     def test_any_open_gemini_probability_keeps_its_original_confidence_label(self):
         row = eligible_row()
         reasons = {"primary_reasons": {"fr": ["Analyse du modèle", "Forme observée"], "en": ["Model analysis", "Observed form"], "ar": ["تحليل النموذج", "الأداء المرصود"]}, "risks": {"fr": ["Incertitude"], "en": ["Uncertainty"], "ar": ["عدم اليقين"]}}
