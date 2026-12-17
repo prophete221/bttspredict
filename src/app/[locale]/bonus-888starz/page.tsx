@@ -1,8 +1,8 @@
 import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import LocalizedPromoClient from '@/components/bttsbet/LocalizedPromoClient'
-import PromoValueContent from '@/components/bttsbet/PromoValueContent'
+import Navbar from '@/components/bttsbet/Navbar'
+import PromoRefonte from '@/components/bttsbet/PromoRefonte'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
@@ -79,8 +79,8 @@ export default async function Localized888StarzPage({ params }: { params: Promis
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <LocalizedPromoClient bookmaker="888starz" />
-      <PromoValueContent bookmaker="888starz" lang={lang} />
+      <Navbar />
+      <main id="main-content"><PromoRefonte brand="888starz" lang={lang} /></main>
       <PromoRelatedLinks bookmaker="888starz" lang={lang} />
     </>
   )

@@ -101,7 +101,7 @@ describe('Promo page integrity', () => {
     const editorial = readFileSync(resolve(ROOT, 'src/components/bttsbet/PromoValueContent.tsx'), 'utf8')
     expect(client).toContain("promoSeoH1('linebet', 'fr')")
     const h1 = promoSeoH1('linebet', 'fr')
-    expect(h1).toContain('Code promo Linebet')
+    expect(h1).toContain('Code promo LineBet')
     expect(h1).toContain('VISION221')
     expect(editorial).toContain('Les conditions affichées par l’opérateur pour votre compte prévalent.')
     expect(editorial).not.toContain('5 fois le bonus crédité')

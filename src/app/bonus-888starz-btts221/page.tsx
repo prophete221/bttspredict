@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
-import PromoValueContent from '@/components/bttsbet/PromoValueContent'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
 import { promoSeoTitle, promoSeoDescription } from '@/lib/promo-seo'
 import { PROMO_REVIEW_DATE } from '@/lib/promo-build-date.generated'
 
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
-const Btts221PromoClient = dynamic(() => import('@/components/bttsbet/Btts221PromoClient'), { loading: () => null })
+const PromoRefonte = dynamic(() => import('@/components/bttsbet/PromoRefonte'), { loading: () => null })
 
 const SITE_URL = 'https://bttspredict.com'
 const SLUG = 'bonus-888starz-btts221'
@@ -69,10 +68,9 @@ export default function Bonus888StarzBtts221Page() {
       <a href="#star888-title" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-emerald focus:text-dark-900 focus:font-bold focus:rounded-lg">Aller directement au code 888Starz btts221</a>
       <main id="main-content">
       <nav aria-label="Navigation de cette page" className="mx-auto max-w-5xl px-5 pt-5">
-        <a href="/bonus-888starz" className="text-emerald underline underline-offset-4">Vous cherchez la page 888Starz ? Consultez la fiche du code partenaire et ses conditions de vérification.</a>
+        <a href="/bonus-888starz" className="text-emerald underline underline-offset-4">Vous cherchez la page 888Starz ? Consultez la fiche du code promo et ses conditions de vérification.</a>
       </nav>
-      <Btts221PromoClient lang="fr" />
-      <PromoValueContent bookmaker="888starz" lang="fr" />
+      <PromoRefonte brand="888starz" lang="fr" variant="tutorial" showDownload={false} />
       <PromoRelatedLinks bookmaker="888starz-tutorial" lang="fr" />
       </main>
       <Footer />

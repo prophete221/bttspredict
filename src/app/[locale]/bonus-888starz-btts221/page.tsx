@@ -1,8 +1,7 @@
 import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Btts221PromoClient from '@/components/bttsbet/Btts221PromoClient'
-import PromoValueContent from '@/components/bttsbet/PromoValueContent'
+import PromoRefonte from '@/components/bttsbet/PromoRefonte'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
 import PromoRelatedLinks from '@/components/bttsbet/PromoRelatedLinks'
@@ -85,8 +84,7 @@ export default async function LocalizedBtts221Page({ params }: { params: Promise
   return (
     <>
       {localizedStructuredData(lang).map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}
-      <Btts221PromoClient lang={lang} />
-      <PromoValueContent bookmaker="888starz" lang={lang} />
+      <PromoRefonte brand="888starz" lang={lang} variant="tutorial" showDownload={false} />
       <PromoRelatedLinks bookmaker="888starz-tutorial" lang={lang} />
     </>
   )

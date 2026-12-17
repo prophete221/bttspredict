@@ -39,7 +39,7 @@ const BOOKMAKERS = [
     id: 'linebet',
     name: 'Linebet',
     code: 'VISION221',
-    offer: 'Promo code VISION221. Check the LineBet offers available in your country and the terms shown in your account.',
+    offer: 'Promo code VISION221: 100% to 300% welcome bonus by country, caps per market on the dedicated page.',
     guideHref: '/en/code-promo-linebet',
     frHref: '/code-promo-linebet',
     signup: AFFILIATE.linebet,
@@ -48,7 +48,7 @@ const BOOKMAKERS = [
     id: 'melbet',
     name: 'Melbet',
     code: 'Bttswin',
-    offer: 'Promo code Bttswin. The 200% welcome bonus applies in the twelve countries listed on the MelBet page; amounts and terms vary by country.',
+    offer: 'Promo code Bttswin: 100% to 300% welcome bonus by country, caps per market on the dedicated page.',
     guideHref: '/en/code-promo-melbet',
     frHref: '/code-promo-melbet',
     signup: AFFILIATE.melbet,
@@ -57,7 +57,7 @@ const BOOKMAKERS = [
     id: '888starz',
     name: '888Starz',
     code: 'btts221',
-    offer: 'Promo code btts221. Check the 888Starz offers available in your country and their terms.',
+    offer: 'Promo code btts221: welcome bonus in four levels, 100% to 300% by country.',
     guideHref: '/en/bonus-888starz',
     frHref: '/bonus-888starz',
     tutorialHref: '/en/bonus-888starz-btts221',
@@ -114,7 +114,7 @@ function faqJsonLd() {
       {
         '@type': 'Question',
         name: 'Is the Melbet Bttswin promo code still active?',
-        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates. The 200% welcome bonus applies in the twelve countries listed on the MelBet page.' },
+        acceptedAnswer: { '@type': 'Answer', text: '<strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates. The welcome bonus ranges from 100% to 300% by country, with caps listed on the MelBet page.' },
       },
       {
         '@type': 'Question',
@@ -171,7 +171,7 @@ export default function PromoCodesHubPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>How to use a promo code: the 4 steps</h2>
           <ol className={styles.steps}>
-            <li><strong>01 — Copy the exact code</strong>: respect the casing (vipbtts lowercase; VISION221, Bttswin, btts221 with their capitals).</li>
+            <li><strong>01 — Copy the exact code</strong>: respect the casing (vipbtts and btts221 lowercase; VISION221 uppercase; Bttswin with a capital B).</li>
             <li><strong>02 — Open the sign-up flow</strong>: follow the process offered by the operator and enter the code in the displayed promo-code field.</li>
             <li><strong>03 — Activate the offer</strong>: the selected offer and its exact terms appear in your account.</li>
             <li><strong>04 — Read the details</strong>: the rules shown by the operator in your account detail the activation and use of the confirmed benefits.</li>
@@ -191,15 +191,18 @@ export default function PromoCodesHubPage() {
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Is the Melbet Bttswin promo code still active?</h3>
-              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates; the 200% welcome bonus applies in the twelve countries listed on the MelBet page.</p>
+              <p className={styles.faqAnswer}><strong>Bttswin</strong> (capital B) is the promo code for MelBet. It works in countries where MelBet operates; the welcome bonus ranges from 100% to 300% by country, with caps in the MelBet page table.</p>
             </div>
             <div className={styles.faqItem}>
               <h3 className={styles.faqQuestion}>Where do I enter the 888Starz btts221 code?</h3>
-              <p className={styles.faqAnswer}>Copy <strong>btts221</strong> and enter it in the promo-code field provided by 888Starz during sign-up or deposit. The dedicated tutorial walks through each screen of the flow.</p>
+              <p className={styles.faqAnswer}>Copy <strong>btts221</strong> and enter it in the promotional field provided by 888Starz during registration.</p>
             </div>
           </div>
         </section>
 
+        <p className={styles.disclaimer} data-affiliate-disclosure="operator">
+          Operator links are affiliate links. BTTSPredict may receive a commission; this does not change the price you pay.
+        </p>
         <p className={styles.disclaimer}>
           Betting is prohibited for under-18s. Sports betting carries risk: only stake what you can afford to lose.
           Service availability and offer eligibility depend on the country and each operator’s rules. Check the terms shown before depositing.

@@ -3201,3 +3201,40 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Diagnostic établi par les logs du workflow et par lecture du code source du `main`.
 - La nouvelle branche a été créée ; aucun commit de correction ni PR n'est encore créé dans cette entrée.
 - Le travail reste en cours jusqu'à la vérification publique après le transfert HTML.
+
+---
+
+# 17 DÉCEMBRE 2026 — REFONTE PAGES 1XBET FR/EN/AR (BRANCHE, NON FUSIONNÉE)
+
+- Mission propriétaire : refonte intégrale des pages 1xBet FR/EN/AR (RTL), branche neuve depuis `main` `9236dcbc0ccd84d539e9e006568311bfb19fcb07`, branche `refonte/1xbet-pages-fr-en-ar-2026-12-17`. Aucune fusion, aucun déploiement, aucune modification de production.
+- Données commerciales 1xBet validées par le propriétaire (99 marchés : pourcentage 100/120/200/300, devise, plafond, plafond avec code promo). Aucune mention publique de la source interne, conformément à la règle de suppression des mentions manager. Dépôt minimum, wagering, validité et éligibilité : affichés comme à vérifier dans le compte, jamais inventés.
+- Réalisation isolée : nouveau composant `OneXbetRefonte` (+ CSS module) et données `src/lib/onexbet-country-data.ts`, utilisés uniquement par `/code-promo-1xbet`, `/en/code-promo-1xbet`, `/ar/code-promo-1xbet`. Aucun composant partagé modifié ; `PromoValueContent` et `LocalizedPromoClient` ne sont plus utilisés par 1xBet mais restent inchangés pour les autres marques. Ancien composant inutilisé `OneXbetCountryCaps` (anciennes valeurs 300 % / 78 000 non établies) supprimé.
+- Code `vipbtts` et liens affiliés `AFFILIATE.oneXbet` / `AFFILIATE.oneXbetDownload` strictement inchangés, `rel="sponsored nofollow noopener noreferrer"` conservé, divulgation d'affiliation conservée.
+- SEO : titles/descriptions 1xBet FR/EN/AR alignés sur le barème (« bonus 100 à 300 % selon le pays »), canonicals et hreflang inchangés, FAQ 1xBet mise à jour, sans mention de source interne.
+- Contrôles réellement exécutés le 17/12/2026 : `tsc --noEmit` OK, lint OK, build complet + vérifications post-build OK (SEO, JSON-LD, alt, lang/dir AR, liens AR, liens match), captures Playwright desktop 1440 / mobile 390 pour FR, EN, AR RTL inspectées, 0 débordement horizontal, 0 erreur console, 99 lignes de tableau rendues.
+- État : proposition en PR uniquement. Fusion et déploiement restent soumis à autorisation explicite du propriétaire, avec vérification production du HTML servi (double marqueur `[code-only] [site-wide-cards]` si publication code-only retenue).
+
+### Refonte pages promotionnelles complète — 17/12/2026 (branche refonte/1xbet-pages-fr-en-ar-v2, PR #249, non fusionnée)
+
+- Périmètre : pages promotionnelles uniquement (1xBet, MelBet, LineBet, 888Starz + tutoriel, hub FR/EN), FR/EN/AR RTL. Pages protégées, pronostics, historiques, VIP, paiements, API et données sportives intacts. Aucune fusion, aucun déploiement.
+- Méthode : réponse directe citable sous le H1 (code + bonus établi + où saisir), titles requête + code + bénéfice + mois, tableau résumé, sections intentions (où saisir, déjà inscrit, sans dépôt, code refusé, application) avec réponses établies seulement, FAQ statique synchronisée JSON-LD, divulgation affiliée, maillage promo existant conservé.
+- Données : MelBet 200 % dans les 12 pays du tableau existant, Sénégal actif sans montant, Côte d'Ivoire et Royaume-Uni exclus (cohérent tableau/FAQ) ; 888Starz bonus de bienvenue 200 % sans plafond inventé, jamais 300 %/cashback/tours gratuits ; LineBet aucun chiffre inventé ; 1xBet tableau 99 marchés. Aucune mention publique de source interne. Codes et liens affiliés inchangés.
+- Positionnement international : aucune page cadrée sur un seul pays ; le Sénégal n'apparaît qu'en section quand les données l'établissent. LineBet : page internationale /code-promo-linebet canonique unique, ancienne URL Sénégal redirigée conservée, pas de page Sénégal séparée (requête générique très supérieure à la requête Sénégal dans Search Console).
+- Aucune nouvelle URL créée : les intentions démontrées sont servies par les pages existantes ; créer des pages pays minces cannibaliserait sans données par pays suffisantes.
+- Contrôles réels : typecheck, lint, tests promo ciblés, build complet avec vérifications post-build, captures desktop/mobile/RTL inspectées, zéro débordement horizontal.
+
+### Extension barème par pays aux quatre marques — 17/12/2026 (PR #249, non fusionnée)
+
+- Déclaration propriétaire du 17/12/2026 : LineBet, 888Starz et MelBet suivent le même barème par pays que 1xBet (99 marchés, 100/120/200/300 %, plafond et plafond avec code), exclusions MelBet Côte d'Ivoire et Royaume-Uni maintenues. Remplace les positionnements MelBet « 200 % dans 12 pays », 888Starz « 200 % » et LineBet sans chiffres.
+- Données partagées sans duplication : module neutre `src/lib/country-bonus-data.ts` importé par les quatre marques ; ancien tableau MelBet 12 pays retiré des pages.
+- Anti-duplication éditoriale : angles, ordres de sections, tris par défaut, colonnes, exemples chiffrés, FAQ et formulations propres à chaque marque et langue (1xBet niveaux + recherche/filtres ; LineBet Afrique d'abord ; 888Starz quatre niveaux d'abord ; MelBet A→Z plafond avec code d'abord, hors pays exclus). Les données du tableau sont des faits identiques assumés.
+- Interdits conservés : cashback, tours gratuits, disponibilité mondiale, mentions internes, dépôt minimum/conditions de mise/validité/éligibilité chiffrés sans source (affichés par l'opérateur à l'inscription). Codes et liens affiliés inchangés.
+
+### Correction audit PR #249 — 17 décembre 2026
+- Couverture MelBet : exclusions explicites Côte d'Ivoire (CI) et Royaume-Uni (GB) dans `MELBET_EXCLUDED_MARKET_CODES`, appliquées FR/EN/AR ; compteurs de marchés calculés (`marketCountForBookmaker`), aucun compteur codé en dur dans les textes, résumés, FAQ ni descriptions. Marchés affichés : 1xBet 99, LineBet 99, 888Starz 99, MelBet 98.
+- Noms de marchés localisés FR/EN/AR via codes marché et `localizedMarketName` ; les noms sources incohérents ne sont plus affichés ; données commerciales inchangées.
+- Tests renforcés : `tests/country-bonus-data.test.tsx` (intégrité 99 entrées, pourcentages, devises, plafonds, montants avec code, exclusions, compteurs, tableaux FR/EN/AR, localisation, codes et liens exacts, title tutoriel).
+- RTL : montants, devises, pourcentages et codes isolés en `bdi dir="ltr"` dans les tableaux des quatre marques.
+- SEO : title tutoriel 888Starz avec mois et année dans les trois langues.
+- Contrôles réels : suite complète 1 246/1 246, lint et typecheck verts, build complet vert, captures 320/390/1440 px inspectées sans débordement ni erreur console. Similarité textuelle mesurée sur pages FR construites (shingles 8 mots, Jaccard) : 10,4 % à 12,5 % entre marques.
+- PR #249 non fusionnée, aucun déploiement.
