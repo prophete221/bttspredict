@@ -86,7 +86,18 @@ async function seedEligible(db: ReturnType<typeof localD1>, kickoffAt: string, o
     matchCountHome: 8, matchCountAway: 8, formCountHome: 5, formCountAway: 5,
     sourceModel: 'gemini-3.5-flash-lite', homeSelectionRate: 0.72, awaySelectionRate: 0.72,
     empiricalSelectionRate: 0.72, reasons: ['Forme récente cohérente', 'Échantillon vérifié'],
-    risks: ['La dynamique peut évoluer'], analyzedAt: '2026-11-08T15:55:00.000Z', status: 'pending_owner_approval',
+    risks: ['La dynamique peut évoluer'],
+    reasonsByLanguage: {
+      fr: ['Forme récente cohérente', 'Échantillon vérifié'],
+      en: ['Recent form is consistent', 'Sample is verified'],
+      ar: ['الأداء الأخير متسق', 'العينة موثقة'],
+    },
+    risksByLanguage: {
+      fr: ['La dynamique peut évoluer'],
+      en: ['The trend may change'],
+      ar: ['قد يتغير الاتجاه'],
+    },
+    analyzedAt: '2026-11-08T15:55:00.000Z', status: 'pending_owner_approval',
   }
   const validated = await validateCandidate(candidate, now)
   const syncId = 'github:123456:1'
@@ -236,6 +247,10 @@ describe('VIP publication policy', () => {
     expect(sentMessages).toHaveLength(1)
     expect(sentMessages[0].length).toBeLessThanOrEqual(4096)
     expect(sentMessages[0]).toContain(`(${expected}/5)`)
+    expect(sentMessages[0]).toContain('BTTSPredict — VIP Picks')
+    expect(sentMessages[0]).toContain('BTTSPredict — اختيارات VIP')
+    expect(sentMessages[0]).toContain('Observed rates')
+    expect(sentMessages[0]).toContain('المعدلات المرصودة')
     expect(await db.prepare('SELECT COUNT(*) AS count FROM vip_publications').first()).toMatchObject({ count: expected })
     expect(await db.prepare("SELECT COUNT(*) AS count FROM vip_publications WHERE state = 'sent' AND telegram_message_id = '987'").first())
       .toMatchObject({ count: expected })
@@ -263,7 +278,7 @@ describe('VIP publication policy', () => {
     expect(sentMessages).toHaveLength(1)
     expect(sentMessages[0].length).toBeLessThanOrEqual(4096)
     expect((sentMessages[0].match(/Gemini /g) || []).length).toBe(5)
-    expect((sentMessages[0].match(/Risque /g) || []).length).toBe(5)
+    expect((sentMessages[0].match(/Risques \(/g) || []).length).toBe(5)
     expect(sentMessages[0].indexOf('Home FC 4')).toBeLessThan(sentMessages[0].indexOf('Home FC 3'))
   })
 
