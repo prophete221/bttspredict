@@ -45,7 +45,7 @@ describe("PredictionCardCompact (Server Component pur)", () => {
     const byAction = Object.fromEntries(
       Array.from(actions).map((el) => [el.getAttribute("data-cc3-action"), el.tagName])
     );
-    expect(byAction).toEqual({ match: "A", analyse: "A" });
+    expect(byAction).toEqual({ match: "A", analyse: "A", copy: "BUTTON" });
     const matchLink = container.querySelector('a[data-cc3-action="match"]') as HTMLAnchorElement;
     expect(matchLink.getAttribute("href")).toBe("/match/arsenal-chelsea");
   });

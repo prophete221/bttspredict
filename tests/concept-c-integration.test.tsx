@@ -60,8 +60,8 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     const bars = Array.from(container.querySelectorAll('.cc3-bar')).map(el => el.getAttribute('aria-valuenow'))
     expect(bars).toEqual(['68', '71'])
     const names = Array.from(container.querySelectorAll('.cc3-mname')).map(el => el.textContent)
-    expect(names).toEqual(['BTTS', 'Over 2.5'])
-    expect(container.querySelectorAll('.cc3-mname svg')).toHaveLength(2)
+    expect(names).toEqual(['⚽BTTS', '⚽Over 2.5'])
+    expect(container.querySelectorAll('.cc3-mname .cc3-ball')).toHaveLength(2)
   })
 
   it('affiche les cotes réelles uniquement (tuiles 1/N/2/O2.5 du provider publié)', () => {
@@ -248,7 +248,7 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     expect(share!.textContent).toContain('Partager')
   })
 
-  it('sans texte d’analyse : pas de panneau, pas de bouton Analyse mort', () => {
+  it('sans texte d’analyse : panneau secondaire cotes seulement, pas de bouton Analyse mort', () => {
     const { container } = render(
       <ConceptCMatchCard
         match={{
@@ -265,7 +265,8 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
         now={NOW}
       />,
     )
-    expect(container.querySelector('.cc3-details')).toBeNull()
+    expect(container.querySelector('.cc3-details summary')?.textContent).toContain('Pinnacle')
+    expect(container.querySelector('.cc3-details-body')?.textContent).toContain('1.85')
     expect(container.querySelector('[data-cc3-action="analyse"]')).toBeNull()
   })
 

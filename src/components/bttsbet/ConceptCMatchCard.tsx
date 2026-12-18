@@ -27,13 +27,14 @@
  * l'interactif (partage, logos réels, teaser VIP) arrive en ReactNode slots.
  */
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
 import type { BttsTodayMatchData as MatchData, BttsTodayExtendedMarkets } from '@/lib/btts-today-dashboard-data'
 import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
 import ShareAnalysisButton from './ShareAnalysisButton'
+import { copyTextToClipboard } from '@/lib/clipboard'
 import TeamLogo from './TeamLogo'
 import VipMarketTeaser from './VipMarketTeaser'
 import MissingMarketVipLink, { type MissingMarket } from './MissingMarketVipLink'
@@ -108,6 +109,9 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     noMarkets: 'Marchés en préparation — aucune donnée disponible',
     unavailable: 'Action indisponible — lien non configuré',
     extraMarketsAria: 'Marchés complémentaires du match',
+    copy: 'Copier',
+    copied: 'Copié',
+    odds: 'Cote',
   },
   en: {
     matchSheet: '📋 Match sheet',
@@ -120,6 +124,9 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     noMarkets: 'Markets in preparation — no data available',
     unavailable: 'Action unavailable — link not configured',
     extraMarketsAria: 'Additional match markets',
+    copy: 'Copy',
+    copied: 'Copied',
+    odds: 'Odds',
   },
   ar: {
     matchSheet: '📋 بطاقة المباراة',
@@ -132,6 +139,9 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     noMarkets: 'الأسواق قيد الإعداد — لا توجد بيانات متاحة',
     unavailable: 'الإجراء غير متوفر — لم يتم تكوين الرابط',
     extraMarketsAria: 'أسواق إضافية للمباراة',
+    copy: 'نسخ',
+    copied: 'تم النسخ',
+    odds: 'الأودز',
   },
 }
 
@@ -297,6 +307,31 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
   }
 }
 
+/* Forme réelle publiée (last5String "V-N-D") → lettres localisées.
+   Aucune forme inventée : chaîne absente ou illisible → undefined. */
+function localizedForm(value: string | undefined, lang: Locale): Array<{ letter: string; kind: 'win' | 'draw' | 'loss' }> | undefined {
+  if (!value) return undefined
+  const letters = value.split(/[^A-Za-z]/).filter(Boolean).map(letter => letter.toUpperCase())
+  if (letters.length === 0 || letters.some(letter => !['V', 'N', 'D', 'W', 'L'].includes(letter))) return undefined
+  const map: Record<string, { kind: 'win' | 'draw' | 'loss'; label: Record<Locale, string> }> = {
+    V: { kind: 'win', label: { fr: 'V', en: 'W', ar: 'ف' } },
+    W: { kind: 'win', label: { fr: 'V', en: 'W', ar: 'ف' } },
+    N: { kind: 'draw', label: { fr: 'N', en: 'D', ar: 'ت' } },
+    D: { kind: 'loss', label: { fr: 'D', en: 'L', ar: 'خ' } },
+    L: { kind: 'loss', label: { fr: 'D', en: 'L', ar: 'خ' } },
+  }
+  return letters.slice(-5).map(letter => ({ letter: map[letter].label[lang], kind: map[letter].kind }))
+}
+
+/* Cote principale réelle d'un marché : seul Over 2.5 est publié dans
+   match.odds (over25/under25). BTTS n'a pas de cote publiée → undefined,
+   la carte affiche « — » honnêtement, jamais une cote inventée. */
+function marketMainOdds(match: MatchData, market: 'BTTS' | 'O2.5', prediction: string): string | undefined {
+  if (market !== 'O2.5' || !match.odds) return undefined
+  const value = prediction === 'Oui' ? match.odds.over25 : match.odds.under25
+  return typeof value === 'number' && Number.isFinite(value) && value > 1 ? String(value) : undefined
+}
+
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
 export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket, resultBadgeOverride, dimmed, countdownLabelOverride, showMissingMarketLink = true }: {
@@ -323,6 +358,8 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   // Use a deterministic first render on both server and browser. The live clock
   // starts after hydration, avoiding a server/client timestamp mismatch.
   const [clientNow, setClientNow] = useState(0)
+  const [selectedMarketId, setSelectedMarketId] = useState<string | undefined>(undefined)
+  const [copied, setCopied] = useState(false)
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setClientNow(Date.now()))
     return () => window.cancelAnimationFrame(frame)
@@ -451,6 +488,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
       otherLabel: bttsPick.prediction === 'Oui'
         ? (cardLabels.no ?? 'Non')
         : (cardLabels.yes ?? 'Oui'),
+      odds: marketMainOdds(match, 'BTTS', bttsPick.prediction),
     }] : []),
     ...(over25Pick ? [{
       id: 'O2.5',
@@ -462,6 +500,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
       otherLabel: over25Pick.prediction === 'Oui'
         ? (cardLabels.no ?? 'Non')
         : (cardLabels.yes ?? 'Oui'),
+      odds: marketMainOdds(match, 'O2.5', over25Pick.prediction),
     }] : []),
   ]
   const primaryMarketId = primaryMarket ?? (bttsPick ? 'BTTS' : over25Pick ? 'O2.5' : undefined)
@@ -484,12 +523,42 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     odds: oddsTiles.length > 0 ? oddsTiles : undefined,
     homeScore: displayResult?.homeScore,
     awayScore: displayResult?.awayScore,
+    homeForm: localizedForm(match.homeForm, lang),
+    awayForm: localizedForm(match.awayForm, lang),
     results: displayResult?.results,
     matchUrl: matchPath,
   }
 
+  const effectiveSelectedMarketId = markedMarketRows.some(row => row.id === selectedMarketId)
+    ? selectedMarketId
+    : primaryMarketId
+  const handleCardClick = async (event: MouseEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement
+    const marketButton = target.closest<HTMLElement>('[data-cc3-market]')
+    if (marketButton?.dataset.cc3Market) {
+      setSelectedMarketId(marketButton.dataset.cc3Market)
+      setCopied(false)
+      return
+    }
+    if (!target.closest('[data-cc3-action="copy"]')) return
+    const row = markedMarketRows.find(item => item.id === effectiveSelectedMarketId) ?? markedMarketRows[0]
+    if (!row) return
+    const pickLabel = row.pick === 'oui' ? (cardLabels.yes ?? 'Oui') : (cardLabels.no ?? 'Non')
+    const marketLabel = row.id === 'BTTS' ? 'BTTS' : 'Over 2.5'
+    const text = [
+      `${match.home} vs ${match.away} — BTTSPredict`,
+      `${match.league} · ${match.date} · ${match.time} GMT`,
+      `${marketLabel} : ${pickLabel} · ${Math.round(row.prob)}%${row.odds ? ` · ${cardLabels.odds ?? 'Cote'} ${row.odds}` : ''}`,
+      typeof window !== 'undefined' ? `${window.location.origin}${matchPath}` : matchPath,
+    ].join('\n')
+    if (await copyTextToClipboard(text)) {
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    }
+  }
+
   return (
-    <div className="btx-rev" style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms`, opacity: dimmed ? 0.85 : undefined }}>
+    <div className="btx-rev" onClick={handleCardClick} style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms`, opacity: dimmed ? 0.85 : undefined }}>
       <PredictionCardCompact
         data={cc3Data}
         labels={cardLabels}
@@ -510,6 +579,8 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
         extraMarkets={buildExtraMarketRows(match.aiExtendedMarkets, match.home, match.away, lang, includeExtraMarketIcons)}
         showIdBadge={false}
         dataAttributes={dataAttributes}
+        selectedMarketId={effectiveSelectedMarketId}
+        copied={copied}
       />
     </div>
   )

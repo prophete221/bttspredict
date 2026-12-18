@@ -411,6 +411,8 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
       aiAbsencesEn: match.aiAbsencesEn, aiOddsInsightEn: match.aiOddsInsightEn,
       odds: match.odds, matchCountHome: match.matchCountHome, matchCountAway: match.matchCountAway,
       aiExtendedMarkets: match.aiExtendedMarkets as BttsTodayExtendedMarkets | undefined,
+      homeForm: match.formHome?.last5String || undefined,
+      awayForm: match.formAway?.last5String || undefined,
     }
     const reasonRows = (lang === 'en' ? match.aiReasonsEn : match.aiReasons) || []
     const marketNotes: Array<{ key: string; label: string; note: string; pending?: boolean }> = []
