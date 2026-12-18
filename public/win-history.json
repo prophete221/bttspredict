@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-17T21:49:18.282Z",
+  "generatedAt": "2026-12-18T03:13:27.416Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,47 +15,40 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1115,
-    "won": 812,
-    "lost": 303,
-    "pending": 124,
+    "total": 1138,
+    "won": 819,
+    "lost": 319,
+    "pending": 101,
     "unverifiable": 467,
     "archivedTotal": 1706,
-    "rate": 72.8,
+    "rate": 72,
     "gold": {
-      "total": 910,
-      "won": 665,
+      "total": 911,
+      "won": 666,
       "lost": 245,
       "rate": 73.1
     },
     "standard": {
-      "total": 205,
-      "won": 147,
-      "lost": 58,
-      "rate": 71.7
+      "total": 227,
+      "won": 153,
+      "lost": 74,
+      "rate": 67.4
     },
     "byType": {
       "btts": {
-        "total": 766,
-        "won": 569,
-        "lost": 197,
-        "rate": 74.3
+        "total": 778,
+        "won": 571,
+        "lost": 207,
+        "rate": 73.4
       },
       "over25": {
-        "total": 349,
-        "won": 243,
-        "lost": 106,
-        "rate": 69.6
+        "total": 360,
+        "won": 248,
+        "lost": 112,
+        "rate": 68.9
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-02",
-        "total": 21,
-        "won": 16,
-        "lost": 5,
-        "rate": 76.2
-      },
       {
         "date": "2026-12-03",
         "total": 5,
@@ -146,15 +139,321 @@
         "won": 3,
         "lost": 1,
         "rate": 75
+      },
+      {
+        "date": "2026-12-17",
+        "total": 23,
+        "won": 7,
+        "lost": 16,
+        "rate": 30.4
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-17",
-      "days": 119
+      "to": "2026-12-18",
+      "days": 120
     }
   },
   "history": [
+    {
+      "date": "2026-12-17",
+      "match": "FC Nordsjælland vs KuPS Kuopio",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "5-1",
+      "verifiedAt": "2026-12-18T03:08:49.158Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Midtjylland vs Hajduk Split",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:49.157Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Midtjylland vs Hajduk Split",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:49.157Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Nordsjælland vs KuPS Kuopio",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "5-1",
+      "verifiedAt": "2026-12-18T03:08:49.157Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Inter D'Escaldes vs AGF",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Inter D'Escaldes vs AGF",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Jablonec vs Iberia 1999",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "KAA Gent vs SK Brann",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "KAA Gent vs SK Brann",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Ajax Amsterdam vs Getafe",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Ajax Amsterdam vs Getafe",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "AS Monaco vs Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "6-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Atalanta vs Mjällby AIF",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Atalanta vs Mjällby AIF",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Borac Banja Luka vs Riga FC",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Braga vs Egnatia",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Twente vs Kairat Almaty",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Twente vs Kairat Almaty",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Braga vs Egnatia",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:38.365Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Universitatea Craiova vs F.C. København",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-18T03:08:38.365Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Universitatea Craiova vs F.C. København",
+      "league": "UEFA Conference League",
+      "market": "over25",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-18T03:08:38.365Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "AS Monaco vs Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "6-0",
+      "verifiedAt": "2026-12-18T03:08:38.364Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Borac Banja Luka vs Riga FC",
+      "league": "UEFA Conference League",
+      "market": "btts",
+      "tier": "STANDARD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-18T03:08:38.364Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-16",
       "match": "Gamba Osaka vs Kashiwa Reysol",

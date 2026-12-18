@@ -29326,7 +29326,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-18T03:08:38.364Z"
     },
     {
       "id": "boracban-vs-rigafc-2026-12-17",
@@ -29690,7 +29692,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "braga-vs-egnatia-2026-12-17",
@@ -30079,7 +30083,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:38.365Z"
     },
     {
       "id": "braga-vs-egnatia-2026-12-17",
@@ -30467,7 +30473,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "westbrom-vs-sheffiel-2026-12-18",

@@ -32862,7 +32862,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "6-0",
+      "verifiedAt": "2026-12-18T03:08:38.364Z"
     },
     {
       "id": "boracban-vs-rigafc-2026-12-17",
@@ -33219,7 +33221,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-18T03:08:38.364Z"
     },
     {
       "id": "braga-vs-egnatia-2026-12-17",
@@ -33592,7 +33596,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:38.365Z"
     },
     {
       "id": "universi-vs-fckbenha-2026-12-17",
@@ -33923,7 +33929,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-18T03:08:38.365Z"
     },
     {
       "id": "universi-vs-fckbenha-2026-12-17",
@@ -34254,7 +34262,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-18T03:08:38.365Z"
     },
     {
       "id": "westbrom-vs-sheffiel-2026-12-18",
@@ -46899,7 +46909,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "ajaxamst-vs-getafe-2026-12-17",
@@ -47256,7 +47268,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "asmonaco-vs-lincolnr-2026-12-17",
@@ -47630,7 +47644,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "6-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "atalanta-vs-mjllbyai-2026-12-17",
@@ -48001,7 +48017,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "atalanta-vs-mjllbyai-2026-12-17",
@@ -48372,7 +48390,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "boracban-vs-rigafc-2026-12-17",
@@ -48729,7 +48749,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-6",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "braga-vs-egnatia-2026-12-17",
@@ -49102,7 +49124,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "fctwente-vs-kairatal-2026-12-17",
@@ -49467,7 +49491,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "fctwente-vs-kairatal-2026-12-17",
@@ -49832,7 +49858,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "interdes-vs-agf-2026-12-17",
@@ -50205,7 +50233,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z"
     },
     {
       "id": "interdes-vs-agf-2026-12-17",
@@ -50578,7 +50608,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z"
     },
     {
       "id": "jablonec-vs-iberia-2026-12-17",
@@ -50884,7 +50916,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z"
     },
     {
       "id": "kaagent-vs-skbrann-2026-12-17",
@@ -51232,7 +51266,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z"
     },
     {
       "id": "kaagent-vs-skbrann-2026-12-17",
@@ -51580,7 +51616,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T03:08:43.640Z"
     },
     {
       "id": "lecce-vs-internaz-2026-12-18",
@@ -60220,7 +60258,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:49.157Z"
     },
     {
       "id": "fcmidtjy-vs-hajduksp-2026-12-17",
@@ -60566,7 +60606,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-18T03:08:49.157Z"
     },
     {
       "id": "fcnordsj-vs-kupskuop-2026-12-17",
@@ -60911,7 +60953,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "5-1",
+      "verifiedAt": "2026-12-18T03:08:49.157Z"
     },
     {
       "id": "fcnordsj-vs-kupskuop-2026-12-17",
@@ -61256,7 +61300,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "5-1",
+      "verifiedAt": "2026-12-18T03:08:49.158Z"
     },
     {
       "id": "mansfiel-vs-leytonor-2026-12-22",

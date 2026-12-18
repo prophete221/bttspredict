@@ -26127,7 +26127,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:38.365Z"
     },
     {
       "id": "braga-vs-egnatia-2026-12-17",
@@ -26470,7 +26472,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "westbrom-vs-sheffiel-2026-12-18",
@@ -33075,7 +33079,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "ajaxamst-vs-getafe-2026-12-17",
@@ -33432,7 +33438,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-18T03:08:43.639Z"
     },
     {
       "id": "liverpoo-vs-tottenha-2026-12-19",
