@@ -129,6 +129,68 @@ async function inspectPage(page, item, viewport) {
     const leagues = [...document.querySelectorAll(".cc3-league")].map(el => el.textContent?.trim() || "");
     const odds = [...document.querySelectorAll(".cc3-modds")].map(el => el.textContent?.trim() || "");
     const forms = [...document.querySelectorAll(".cc3-form")];
+    const longNameCandidates = visibleCards.map(card => ({
+      cardIndex: cards.indexOf(card),
+      teamNames: [...card.querySelectorAll(".cc3-tname")].map(el => el.textContent?.trim() || "").filter(text => text.length >= 18),
+      leagueNames: [...card.querySelectorAll(".cc3-league")].map(el => el.textContent?.trim() || "").filter(text => text.length >= 18),
+    })).filter(candidate => candidate.teamNames.length || candidate.leagueNames.length);
+    const scoreLongNameCard = candidate => Number(candidate.teamNames.length > 0) + Number(candidate.leagueNames.length > 0);
+    const longestInCard = candidate => Math.max(0, ...candidate.teamNames.map(text => text.length), ...candidate.leagueNames.map(text => text.length));
+    longNameCandidates.sort((a, b) => scoreLongNameCard(b) - scoreLongNameCard(a) || longestInCard(b) - longestInCard(a));
+    const longNameCardIndex = longNameCandidates[0]?.cardIndex ?? null;
+    const longNameCardRect = longNameCardIndex === null ? null : (() => {
+      const rect = cards[longNameCardIndex]?.getBoundingClientRect();
+      return rect ? { left: rect.left, right: rect.right, width: rect.width, height: rect.height } : null;
+    })();
+    const longTeamChecks = visibleCards.flatMap(card => {
+      const cardIndex = cards.indexOf(card);
+      const cardRect = card.getBoundingClientRect();
+      return [...card.querySelectorAll(".cc3-tname")]
+        .map(el => {
+          const text = el.textContent?.trim() || "";
+          const rect = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          const lineClamp = style.webkitLineClamp || "none";
+          const clippedByOverflow = el.scrollWidth > el.clientWidth + 1
+            && (style.overflowX === "hidden" || style.overflow === "hidden" || style.textOverflow === "ellipsis" || style.whiteSpace === "nowrap");
+          const clippedByLineClamp = !["none", "unset", "0"].includes(lineClamp) && el.scrollHeight > el.clientHeight + 1;
+          const truncated = clippedByOverflow || clippedByLineClamp;
+          const clipped = rect.left < cardRect.left - 1 || rect.right > cardRect.right + 1
+            || rect.left < -1 || rect.right > innerWidth + 1;
+          const fontSize = Number.parseFloat(style.fontSize) || 0;
+          return {
+            cardIndex, text, length: text.length, width: rect.width, height: rect.height,
+            scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, scrollHeight: el.scrollHeight, clientHeight: el.clientHeight,
+            whiteSpace: style.whiteSpace, overflowX: style.overflowX, textOverflow: style.textOverflow,
+            lineClamp, fontSize, truncated, clipped,
+            readable: rect.width > 0 && rect.height > 0 && fontSize >= 11 && !truncated && !clipped,
+          };
+        })
+        .filter(check => check.length >= 18);
+    });
+    const longLeagueChecks = visibleCards.flatMap(card => {
+      const cardIndex = cards.indexOf(card);
+      const cardRect = card.getBoundingClientRect();
+      return [...card.querySelectorAll(".cc3-league")]
+        .map(el => {
+          const text = el.textContent?.trim() || "";
+          const rect = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          const truncated = el.scrollWidth > el.clientWidth + 1
+            && (style.overflowX === "hidden" || style.textOverflow === "ellipsis" || style.whiteSpace === "nowrap");
+          const clipped = rect.left < cardRect.left - 1 || rect.right > cardRect.right + 1
+            || rect.left < -1 || rect.right > innerWidth + 1;
+          const fontSize = Number.parseFloat(style.fontSize) || 0;
+          return {
+            cardIndex, text, length: text.length, width: rect.width, height: rect.height,
+            scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+            whiteSpace: style.whiteSpace, overflowX: style.overflowX,
+            textOverflow: style.textOverflow, fontSize, truncated, clipped,
+            readable: rect.width > 0 && rect.height > 0 && fontSize >= 11 && !truncated && !clipped,
+          };
+        })
+        .filter(check => check.length >= 18);
+    });
     return {
       url: location.href,
       title: document.title,
@@ -143,28 +205,10 @@ async function inspectPage(page, item, viewport) {
       horizontalOverflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth + 1,
       longestTeamName: teamNames.sort((a, b) => b.length - a.length)[0] || "",
       longestLeagueName: leagues.sort((a, b) => b.length - a.length)[0] || "",
-      longLeagueChecks: visibleCards.flatMap(card => {
-        const cardRect = card.getBoundingClientRect();
-        return [...card.querySelectorAll(".cc3-league")]
-          .map(el => {
-            const text = el.textContent?.trim() || "";
-            const rect = el.getBoundingClientRect();
-            const style = getComputedStyle(el);
-            const truncated = el.scrollWidth > el.clientWidth + 1
-              && (style.overflowX === "hidden" || style.textOverflow === "ellipsis" || style.whiteSpace === "nowrap");
-            const clipped = rect.left < cardRect.left - 1 || rect.right > cardRect.right + 1
-              || rect.left < -1 || rect.right > innerWidth + 1;
-            const fontSize = Number.parseFloat(style.fontSize) || 0;
-            return {
-              text, length: text.length, width: rect.width, height: rect.height,
-              scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
-              whiteSpace: style.whiteSpace, overflowX: style.overflowX,
-              textOverflow: style.textOverflow, fontSize, truncated, clipped,
-              readable: rect.width > 0 && rect.height > 0 && fontSize >= 11 && !truncated && !clipped,
-            };
-          })
-          .filter(check => check.length >= 18);
-      }),
+      longNameCardIndex,
+      longNameCardRect,
+      longTeamChecks,
+      longLeagueChecks,
       missingOddsCount: odds.filter(value => value === "—" || value === "-").length,
       formCount: forms.length,
       cardsWithoutForm: visibleCards.filter(card => !card.querySelector(".cc3-form")).length,
@@ -203,6 +247,11 @@ async function recordCapture(page, item, viewport, state, target, details, extra
     cardCount: details.cardCount,
     visibleCardCount: details.visibleCardCount,
     horizontalOverflow: details.horizontalOverflow,
+    longestTeamName: details.longestTeamName,
+    longestLeagueName: details.longestLeagueName,
+    longNameCardIndex: details.longNameCardIndex,
+    longTeamChecks: details.longTeamChecks,
+    longLeagueChecks: details.longLeagueChecks,
     ...extra,
   });
 }
@@ -295,7 +344,15 @@ try {
         if (details.horizontalOverflow) {
           throw new Error(`Horizontal overflow: document ${details.documentWidth}px, viewport ${details.viewportWidth}px`);
         }
-        manifest.specialStates.longTeamNames ||= details.longestTeamName.length >= 18;
+        const longTeamFailures = (details.longTeamChecks || []).filter(check => !check.readable);
+        if (longTeamFailures.length) {
+          throw new Error(`Long team name not readable (truncation/clipping/small font): ${JSON.stringify(longTeamFailures.slice(0, 3))}`);
+        }
+        manifest.specialStates.longTeamNames ||= (details.longTeamChecks || []).some(check => check.readable);
+        if (details.longNameCardIndex !== null && (!details.longNameCardRect || details.longNameCardRect.width < 240
+          || details.longNameCardRect.left < -1 || details.longNameCardRect.right > viewport.width + 1)) {
+          throw new Error(`Long-name prediction card collapsed/outside viewport: ${JSON.stringify(details.longNameCardRect)}`);
+        }
         const longLeagueFailures = (details.longLeagueChecks || []).filter(check => !check.readable);
         if (longLeagueFailures.length) {
           throw new Error(`Long league name not readable (truncation/clipping/small font): ${JSON.stringify(longLeagueFailures.slice(0, 3))}`);
@@ -308,15 +365,18 @@ try {
 
         const baseName = `${slug(item.route)}-${viewport.name}`;
         const normalFile = path.join(DEST, `${baseName}-normal.png`);
-        await firstCard.screenshot({ path: normalFile, timeout: 30000 });
+        const normalCard = Number.isInteger(details.longNameCardIndex)
+          ? page.locator(".cc3-card").nth(details.longNameCardIndex)
+          : firstCard;
+        await normalCard.scrollIntoViewIfNeeded();
+        await normalCard.screenshot({ path: normalFile, timeout: 30000 });
         await recordCapture(page, item, viewport, "normal", normalFile, details, {
-          longestTeamName: details.longestTeamName,
-          longestLeagueName: details.longestLeagueName,
-          longLeagueChecks: details.longLeagueChecks,
           missingOddsCount: details.missingOddsCount,
           formCount: details.formCount,
           vipVisible: details.vipVisible,
         });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(150);
         const pageFile = path.join(DEST, `${baseName}-page-top.png`);
         await page.screenshot({ path: pageFile, fullPage: false, timeout: 30000 });
         await recordCapture(page, item, viewport, "page-top", pageFile, details);
@@ -461,9 +521,13 @@ const inventory = [
   `- Échecs : ${manifest.failures.length}`,
   `- États spéciaux : ${JSON.stringify(manifest.specialStates)}`,
   "",
-  "| Route | Langue | Viewport | État | Fichier | Dimensions image | Cartes visibles | Débordement |",
-  "|---|---|---|---|---|---:|---:|---|",
-  ...manifest.captures.map(c => `| \`${c.route}\` | ${c.language} | ${c.viewport} ${c.viewportWidth}x${c.viewportHeight} | ${c.state} | \`${c.file}\` | ${c.imageWidth}x${c.imageHeight} | ${c.visibleCardCount} | ${c.horizontalOverflow ? "OUI" : "non"} |`),
+  "| Route | Langue | Viewport | État | Fichier | Dimensions image | Cartes visibles | Débordement | Équipes longues lisibles | Ligues longues lisibles |",
+  "|---|---|---|---|---|---:|---:|---|---|---|",
+  ...manifest.captures.map(c => {
+    const teams = c.longTeamChecks?.length ? (c.longTeamChecks.every(check => check.readable) ? "oui" : "NON") : "—";
+    const leagues = c.longLeagueChecks?.length ? (c.longLeagueChecks.every(check => check.readable) ? "oui" : "NON") : "—";
+    return `| \`${c.route}\` | ${c.language} | ${c.viewport} ${c.viewportWidth}x${c.viewportHeight} | ${c.state} | \`${c.file}\` | ${c.imageWidth}x${c.imageHeight} | ${c.visibleCardCount} | ${c.horizontalOverflow ? "OUI" : "non"} | ${teams} | ${leagues} |`;
+  }),
   "",
   "## Échecs",
   ...(manifest.failures.length ? manifest.failures.map(f => `- ${f.route} ${f.viewport} : ${f.message}`) : ["- Aucun."]),
