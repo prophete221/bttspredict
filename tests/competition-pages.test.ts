@@ -66,13 +66,13 @@ describe('compétitions alimentées par le flux public courant', () => {
       const competition = competitionMeta('serie-a', locale)!
       const index = competitionIndexMeta(locale)
       const expectedCompetition = {
-        fr: { title: 'Serie A : prochains matchs et sélections', description: 'Pronostics BTTS et Over 2.5 pour les prochains matchs de Serie A, avec probabilités et résultats vérifiés.' },
-        en: { title: 'Serie A: upcoming matches and picks', description: 'BTTS and Over 2.5 predictions for upcoming Serie A matches, with probabilities and checked results.' },
+        fr: { title: 'Serie A : prochains matchs et sélections', description: 'Prochains matchs de Serie A avec un pronostic BTTS ou Over 2.5 publié : dates, heures et probabilités affichées.' },
+        en: { title: 'Serie A: upcoming matches and picks', description: 'Upcoming Serie A matches with a published BTTS or Over 2.5 prediction: dates, kick-off times and displayed probabilities.' },
         ar: { title: 'الدوري الإيطالي: المباريات المقبلة والاختيارات', description: 'مباريات الدوري الإيطالي المقبلة المتاحة في بيانات BTTSPredict العامة؛ هذا ليس جدولاً كاملاً للبطولة.' },
       }[locale]
       const expectedIndex = {
-        fr: { title: 'Prochains matchs par compétition', description: 'Pronostics BTTS et Over 2.5 pour les prochains matchs de onze compétitions : dates, probabilités et sélections du jour.' },
-        en: { title: 'Upcoming football matches by competition', description: 'BTTS and Over 2.5 predictions for upcoming matches across eleven competitions: dates, probabilities and today’s selections.' },
+        fr: { title: 'Prochains matchs par compétition', description: 'Prochains matchs avec un pronostic BTTS ou Over 2.5 publié dans onze compétitions : dates, heures et probabilités affichées.' },
+        en: { title: 'Upcoming football matches by competition', description: 'Upcoming matches with a published BTTS or Over 2.5 prediction across eleven competitions: dates, kick-off times and displayed probabilities.' },
         ar: { title: 'مباريات كرة القدم المقبلة حسب البطولة', description: 'تصفح المباريات المقبلة في بيانات BTTSPredict العامة لإحدى عشرة بطولة، مع التواريخ وروابط جداول ESPN.' },
       }[locale]
       expect(competition.title).toBe(expectedCompetition.title)
@@ -85,6 +85,16 @@ describe('compétitions alimentées par le flux public courant', () => {
       expect(competition.alternates.languages).not.toHaveProperty('ar')
       expect(competition.alternates.languages['x-default']).toBe('https://bttspredict.com/competitions/serie-a')
       expect(`${competition.title} ${competition.description} ${index.title} ${index.description}`).not.toMatch(/Gemini|Dakar|داكار/i)
+    }
+    const arCompetition = competitionMeta('serie-a', 'ar')!
+    const arIndex = competitionIndexMeta('ar')
+    expect(arCompetition.description).toBe('مباريات الدوري الإيطالي المقبلة التي نُشر لها توقع BTTS أو Over 2.5: التواريخ وأوقات الانطلاق والاحتمالات المعروضة.')
+    expect(arIndex.description).toBe('المباريات المقبلة التي نُشر لها توقع BTTS أو Over 2.5 في إحدى عشرة بطولة: التواريخ وأوقات الانطلاق والاحتمالات المعروضة.')
+    expect(arCompetition.alternates.canonical).toBe('https://bttspredict.com/ar/competitions/serie-a')
+    expect(arCompetition.alternates.languages.ar).toBe('https://bttspredict.com/ar/competitions/serie-a')
+    for (const locale of ['fr', 'en', 'ar'] as const) {
+      const texts = `${competitionMeta('serie-a', locale)!.description} ${competitionIndexMeta(locale).description}`
+      expect(texts).not.toMatch(/résultats vérifiés|checked results|النتائج الموثقة|sélections du jour|today’s selections|اختيارات اليوم/i)
     }
     expect(getCompetitionPage('unknown')).toBeUndefined()
     expect(competitionMeta('unknown', 'fr')).toBeNull()

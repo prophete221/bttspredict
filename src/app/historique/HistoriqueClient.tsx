@@ -300,13 +300,13 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
                       <td className="py-2 px-3 text-center text-[#9DABBB]">{h.finalScore}</td>
                       <td className="py-2 px-3 text-center">
                         {isWon ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold tracking-win-badge"
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold whitespace-nowrap tracking-win-badge"
                             style={{ backgroundColor: 'rgba(52, 211, 153, 0.13)', color: '#4CC38A' }}>
                             <span className="inline-block w-1.5 h-1.5 rounded-full tracking-win-dot" style={{ backgroundColor: '#4CC38A' }} aria-hidden="true" />
                             {t.wonBadge}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold"
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold whitespace-nowrap"
                             style={{ backgroundColor: 'rgba(248, 113, 113, 0.13)', color: '#F87171' }}>
                             <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#F87171' }} aria-hidden="true" />
                             {t.lostBadge}

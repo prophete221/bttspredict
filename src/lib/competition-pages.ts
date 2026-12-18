@@ -118,11 +118,11 @@ export function competitionMeta(slug: string, locale: Locale) {
   if (!competition) return null
   const name = competition.displayName[locale]
   const title = locale === 'fr' ? `${name} : prochains matchs et sélections` : locale === 'en' ? `${name}: upcoming matches and picks` : `${name}: المباريات المقبلة والاختيارات`
-  const description = locale === 'fr' ? `Pronostics BTTS et Over 2.5 pour les prochains matchs de ${name}, avec probabilités et résultats vérifiés.` : locale === 'en' ? `BTTS and Over 2.5 predictions for upcoming ${name} matches, with probabilities and checked results.` : `توقعات BTTS وOver 2.5 لمباريات ${name} المقبلة، مع الاحتمالات والنتائج الموثقة.`
+  const description = locale === 'fr' ? `Prochains matchs de ${name} avec un pronostic BTTS ou Over 2.5 publié : dates, heures et probabilités affichées.` : locale === 'en' ? `Upcoming ${name} matches with a published BTTS or Over 2.5 prediction: dates, kick-off times and displayed probabilities.` : `مباريات ${name} المقبلة التي نُشر لها توقع BTTS أو Over 2.5: التواريخ وأوقات الانطلاق والاحتمالات المعروضة.`
   return metadata(`/competitions/${slug}`, locale, title, description)
 }
 export function competitionIndexMeta(locale: Locale) {
   const title = locale === 'fr' ? 'Prochains matchs par compétition' : locale === 'en' ? 'Upcoming football matches by competition' : 'مباريات كرة القدم المقبلة حسب البطولة'
-  const description = locale === 'fr' ? 'Pronostics BTTS et Over 2.5 pour les prochains matchs de onze compétitions : dates, probabilités et sélections du jour.' : locale === 'en' ? 'BTTS and Over 2.5 predictions for upcoming matches across eleven competitions: dates, probabilities and today’s selections.' : 'توقعات BTTS وOver 2.5 للمباريات المقبلة في إحدى عشرة بطولة: التواريخ والاحتمالات واختيارات اليوم.'
+  const description = locale === 'fr' ? 'Prochains matchs avec un pronostic BTTS ou Over 2.5 publié dans onze compétitions : dates, heures et probabilités affichées.' : locale === 'en' ? 'Upcoming matches with a published BTTS or Over 2.5 prediction across eleven competitions: dates, kick-off times and displayed probabilities.' : 'المباريات المقبلة التي نُشر لها توقع BTTS أو Over 2.5 في إحدى عشرة بطولة: التواريخ وأوقات الانطلاق والاحتمالات المعروضة.'
   return metadata('/competitions', locale, title, description)
 }
