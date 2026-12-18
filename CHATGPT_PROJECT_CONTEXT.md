@@ -573,3 +573,11 @@ Aucune étape ne peut être déclarée terminée sans preuve. En cas d'incertitu
 
 ## Correction PR #256 Décision claire — 2026-12-18
 Branche `design/cartes-decision-claire-2026-12-18`, base main `f35c41e`, head audité `186e69b`. Presse-papiers localisé succès/échec honnête et contenu copié localisé selon marché sélectionné ; tests interactions BTTS/Over, aria-pressed, copie exacte, échec, analyse ; noms longs sans césure disgracieuse ni ligue tronquée. Audit visuel réel 40 captures Chromium pages pronostics FR/EN/AR mobile/desktop/RTL, zéro débordement, ZIP + inventaire hors dépôt. Tests cartes 48/48, pertinente 109/109, suite complète 1257/1257, typecheck/lint/build verts. Workflow visuel GitHub encore 21 routes promo dans le dépôt ; patch 32 routes préparé hors dépôt, non déclaré appliqué. Aucune fusion, aucun déploiement, production intacte ; publication future propriétaire avec `[code-only] [site-wide-cards]`, plan `codeOnly=true` et `renderedPages=true`, données/archives exclues.
+
+
+## PR #256 — workflow visuel appliqué, run encore requis (2026-12-18)
+- Branche `design/cartes-decision-claire-2026-12-18`, base main `f35c41edccff77b72166092721718ef119ebf262`.
+- Le head demandé initialement `057e6137293cdd433fb39a678af65999f17dc2b8` a été vérifié exact avant toute modification. Le workflow a ensuite été appliqué sur cette branche uniquement ; l'écriture a réussi, permission workflow confirmée. Commits workflow : `196d11a95ef7fe7d4a73c731a5e21019328c44b5` et `e705098507f59fd1665b0063d8ffbb39dbeb561d`.
+- Workflow : audit cartes 16 routes / 88 captures, sortie isolée `visual-card-audit/`; audit de toutes les routes du build avec attendu 35 ; manifeste + inventaire + captures cartes intégrés au pack ; artefact `bttspredict-prediction-cards-visual-audit` avec `if: always()`, 14 jours, `if-no-files-found: error`.
+- Aucun run n'a été déclenché sur le nouveau head par l'intégration GitHub ; aucun outil `workflow_dispatch` n'est exposé dans la connexion. Le run visuel #716 est ancien et ne prouve pas le nouveau workflow. Statut combiné du nouveau head sans checks. Le propriétaire doit lancer manuellement le workflow et vérifier l'artefact.
+- Aucun test local, build ou capture nouvelle dans cette session ; ne pas réutiliser les anciens résultats comme preuve du nouveau head. PR non fusionnée, aucun déploiement, aucun push main.
