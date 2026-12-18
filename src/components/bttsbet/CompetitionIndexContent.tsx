@@ -26,10 +26,10 @@ const COPY = {
   },
   ar: {
     eyebrow: 'المباريات حسب البطولة', title: 'المباريات المقبلة حسب البطولة',
-    intro: 'تصفح المباريات المقبلة المتاحة في بيانات BTTSPredict العامة الحالية.',
+    intro: 'المباريات المقبلة التي نُشر لها توقع BTTS أو Over 2.5، بطولةً بطولة.',
     count: (n: number) => `${n} مباريات مقبلة`, updated: 'نُشرت البيانات في', open: 'عرض المباريات',
     note: 'هذا ليس الجدول الكامل للبطولات. يُوضح عدم توفر مباراة عند غيابها، وتُحذف المباريات التي مر موعدها تلقائياً.',
-    loading: 'جار التحميل…', error: 'البيانات العامة غير متاحة',
+    loading: 'جار التحميل…', error: 'التوقعات غير متاحة مؤقتاً',
   },
 }
 export default function CompetitionIndexContent({ locale, initialFeed }: { locale: Locale; initialFeed?: CompetitionFeedSnapshot }) {
