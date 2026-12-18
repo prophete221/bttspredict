@@ -4472,6 +4472,91 @@
       "match": "FC Dallas vs St. Louis CITY SC",
       "market": "over25",
       "excludedAt": "2026-12-07"
+    },
+    {
+      "key": "2026-12-17|FC Nordsjælland vs KuPS Kuopio|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Inter D'Escaldes vs AGF|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|KAA Gent vs SK Brann|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|KAA Gent vs SK Brann|over25",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Ajax Amsterdam vs Getafe|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Ajax Amsterdam vs Getafe|over25",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Atalanta vs Mjällby AIF|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Atalanta vs Mjällby AIF|over25",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Borac Banja Luka vs Riga FC|over25",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Braga vs Egnatia|over25",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|FC Twente vs Kairat Almaty|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|FC Twente vs Kairat Almaty|over25",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Braga vs Egnatia|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Universitatea Craiova vs F.C. København|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|AS Monaco vs Lincoln Red Imps|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-17|Borac Banja Luka vs Riga FC|btts",
+      "reason": "manual-remove-all-lost-2026-12-17",
+      "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-16|Kashima Antlers vs Machida Zelvia|btts",
+      "reason": "manual-remove-all-lost-2026-12-16",
+      "removedAt": "2026-12-18T06:09:27Z"
     }
   ]
 }
