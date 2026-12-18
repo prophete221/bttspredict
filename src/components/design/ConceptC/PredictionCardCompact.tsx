@@ -43,10 +43,15 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
 import type { ReactNode } from "react";
-import { Banknote, BrainCircuit, Check, ClipboardList, Clock3, Flame, Flag, Gem, Hourglass, LockKeyhole, Star, Target, Trophy, X, Zap, ChartNoAxesCombined } from "lucide-react";
+import { Banknote, BrainCircuit, Check, ClipboardList, Clock3, Copy, Flame, Flag, Gem, Hourglass, LockKeyhole, Star, Trophy, X, Zap, ChartNoAxesCombined } from "lucide-react";
 
 export type ConceptCStatus = "upcoming" | "live" | "finished";
 export type ConceptCSide = "oui" | "non";
+
+export interface ConceptCFormLetter {
+  letter: string;
+  kind: "win" | "draw" | "loss";
+}
 
 export interface ConceptCLogo {
   /** 2–4 lettres affichées dans la pastille (ex. "ARS") */
@@ -73,6 +78,8 @@ export interface ConceptCMarketRow {
   probOther: number;
   /** libellé du côté adverse, ex. "Non" */
   otherLabel?: string;
+  /** cote principale réelle du marché, si publiée (jamais inventée) */
+  odds?: string;
 }
 
 export interface ConceptCOddsTile {
@@ -129,6 +136,9 @@ export interface ConceptCPrediction {
   awayLogo?: ConceptCLogo;
   homeScore?: number | string;
   awayScore?: number | string;
+  /** forme réelle localisée — omise si absente des données */
+  homeForm?: ConceptCFormLetter[];
+  awayForm?: ConceptCFormLetter[];
   markets: ConceptCMarketRow[];
   /** libellé oddsline, ex. "💰 Cotes · Pinnacle" */
   oddsLabel?: string;
@@ -180,6 +190,10 @@ export interface ConceptCLabels {
   no: string;
   /** aria-label du bandeau de marchés étendus */
   extraMarketsAria: string;
+  copy: string;
+  copied: string;
+  copyFailed?: string;
+  odds: string;
   /** Optional source label for the primary market probability. */
   probabilityLabel?: string;
 }
@@ -203,6 +217,10 @@ const DEFAULT_LABELS: ConceptCLabels = {
   yes: "Oui",
   no: "Non",
   extraMarketsAria: "Marchés complémentaires du match",
+  copy: "Copier",
+  copied: "Copié",
+  copyFailed: "Échec de la copie",
+  odds: "Cote",
 };
 
 export interface ConceptCAnalysisPanel {
@@ -247,6 +265,13 @@ export interface PredictionCardCompactProps {
   /** false → masque le badge « #id » (défaut : true, maquettes de démo) */
   showIdBadge?: boolean;
   dataAttributes?: { 'data-match'?: string; 'data-match-date'?: string; 'data-match-league'?: string; 'data-kickoff'?: string }
+  /** Marché sélectionné (décision claire) — état porté par le parent client,
+   *  la carte reste sans handler : clic délégué via [data-cc3-market]. */
+  selectedMarketId?: string;
+  /** Retour visuel du bouton Copier, porté par le parent client. */
+  copied?: boolean;
+  /** Échec honnête du presse-papiers, porté par le parent client. */
+  copyFailed?: boolean;
 }
 
 function Logo({ logo, alt }: { logo?: ConceptCLogo; alt: string }) {
@@ -268,6 +293,7 @@ function Team({
   logo,
   logoSlot,
   score,
+  form,
   away,
 }: {
   name: string;
@@ -275,14 +301,26 @@ function Team({
   /** Logo réel fourni par le parent (ex. TeamLogo du site) — prioritaire */
   logoSlot?: ReactNode;
   score?: number | string;
+  /** forme réelle localisée (V/N/D, W/D/L…) — pastilles sous le nom */
+  form?: ConceptCFormLetter[];
   away?: boolean;
 }) {
   const badge = logoSlot ?? <Logo logo={logo} alt={name} />;
+  const formPills = form && form.length > 0 ? (
+    <span className="cc3-form" aria-hidden="true">
+      {form.slice(-5).map((item, i) => (
+        <i key={`${i}-${item.letter}`} data-form={item.kind}>{item.letter}</i>
+      ))}
+    </span>
+  ) : null;
   return (
     <div className={`cc3-team${away ? " cc3-team--away" : ""}`}>
       {!away && badge}
       {!away && score !== undefined && <span className="cc3-score">{score}</span>}
-      <span className="cc3-tname">{name}</span>
+      <span className="cc3-tcol">
+        <span className="cc3-tname" title={name}>{name}</span>
+        {formPills}
+      </span>
       {away && score !== undefined && <span className="cc3-score">{score}</span>}
       {away && badge}
     </div>
@@ -292,16 +330,25 @@ function Team({
 function MarketRow({
   market,
   labels,
+  selected,
 }: {
   market: ConceptCMarketRow;
   labels: ConceptCLabels;
+  selected?: boolean;
 }) {
   const other = market.otherLabel ?? (market.pick === "oui" ? labels.no : labels.yes);
   const probClamped = Math.max(0, Math.min(100, market.prob));
   return (
-    <div className="cc3-mkt" data-market={market.id}>
+    <button
+      type="button"
+      className={`cc3-mkt${selected ? " cc3-mkt--selected" : ""}`}
+      data-market={market.id}
+      data-cc3-market={market.id}
+      aria-pressed={selected ? true : false}
+      aria-label={`${market.ariaName ?? stripCardEmoji(market.name)} · ${market.pick === "oui" ? labels.yes : labels.no} ${Math.round(probClamped)}%${market.odds ? ` · ${labels.odds} ${market.odds}` : ""}`}
+    >
       <span className="cc3-market-heading">
-        <span className="cc3-mname"><Target size={13} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(market.name)}</span>
+        <span className="cc3-mname"><span className="cc3-ball" aria-hidden="true">⚽</span>{stripCardEmoji(market.name)}</span>
         {market.primary && labels.probabilityLabel && <span className="cc3-prob-label">{stripCardEmoji(labels.probabilityLabel)}</span>}
       </span>
       <span className={`cc3-side cc3-side--on cc3-side--${market.pick}`} data-pick={market.pick}>
@@ -320,10 +367,12 @@ function MarketRow({
         <i style={{ width: `${probClamped}%` }} />
       </div>
       <span className="cc3-pct">{Math.round(probClamped)}%</span>
-      <span className="cc3-side">
+      <span className="cc3-modds" aria-hidden="true">{market.odds ?? "—"}</span>
+      {selected && <span className="cc3-mcheck" aria-hidden="true"><Check size={12} strokeWidth={3} /></span>}
+      <span className={`cc3-side cc3-side--other cc3-side--${market.pick === "oui" ? "non" : "oui"}`}>
         {stripCardEmoji(other)} {Math.round(Math.max(0, Math.min(100, market.probOther)))}%
       </span>
-    </div>
+    </button>
   );
 }
 
@@ -415,6 +464,9 @@ export function PredictionCardCompact({
   extraMarkets,
   showIdBadge = true,
   dataAttributes,
+  selectedMarketId,
+  copied,
+  copyFailed,
 }: PredictionCardCompactProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsOverride };
   const {
@@ -450,6 +502,60 @@ export function PredictionCardCompact({
     ? false
     : !!data.analysisUrl || !!liveActions?.includes("analyse");
 
+  /* Décision claire : le secondaire (marchés étendus, cotes 1·N·2, confiance)
+     vit dans l'analyse dépliable quand elle existe ; sans panneau, il reste
+     visible — aucune donnée n'est cachée sans affordance pour l'ouvrir. */
+  const extraStrip = hasExtraMarkets ? (
+    <div className="cc3-xstrip" aria-label={labels.extraMarketsAria}>
+      {extraMarkets!.map((row) => (
+        <div className="cc3-xchip" key={row.id}>
+          <span className="cc3-xchip-label">{stripCardEmoji(row.label)}</span>
+          <strong className={stripCardEmoji(row.selection) === stripCardEmoji(labels.yes) ? "cc3-yn cc3-yn--oui" : stripCardEmoji(row.selection) === stripCardEmoji(labels.no) ? "cc3-yn cc3-yn--non" : undefined}>{row.selection}</strong>
+          {typeof row.prob === "number" && Number.isFinite(row.prob) && (
+            <span className="cc3-xchip-prob">{Math.round(Math.max(0, Math.min(100, row.prob)))}%</span>
+          )}
+        </div>
+      ))}
+    </div>
+  ) : null;
+  const oddsDetail = !vipLocked && !(isFinished && verdict) ? (
+    <>
+      {(data.oddsLabel || data.oddsUpdatedAt) && (
+        <div className="cc3-oddsline">
+          <b><Banknote size={13} aria-hidden="true" />{stripCardEmoji(data.oddsLabel ?? "Cotes")}</b>
+          {data.oddsUpdatedAt && <span>{data.oddsUpdatedAt}</span>}
+        </div>
+      )}
+      {data.odds && data.odds.length > 0 && (
+        <div className="cc3-otiles">
+          {data.odds.map((t, i) => (
+            <OddsTile key={`${i}-${t.label}`} tile={t} />
+          ))}
+        </div>
+      )}
+      {oddsBestLabel && oddsBestTiles && oddsBestTiles.length > 0 && (
+        <>
+          <div className="cc3-oddsline">
+            <b><Star size={12} fill="currentColor" aria-hidden="true" />{stripCardEmoji(oddsBestLabel)}</b>
+          </div>
+          <div className="cc3-otiles">
+            {oddsBestTiles.map((t, i) => (
+              <OddsTile key={`${i}-${t.label}`} tile={t} />
+            ))}
+          </div>
+        </>
+      )}
+      {data.confidenceLabel && (
+        <div className="cc3-oddsline">
+          <span><ChartNoAxesCombined size={13} aria-hidden="true" />{stripCardEmoji(data.confidenceLabel)}</span>
+          {data.confidenceValue && <b>{data.confidenceValue}</b>}
+        </div>
+      )}
+    </>
+  ) : null;
+
+  const hasSecondaryDetail = !analysisPanel && !vipLocked && !(isFinished && verdict) && Boolean(extraStrip || data.odds?.length || oddsBestTiles?.length || data.confidenceLabel);
+
   return (
     <article
       className={`cc3-card${cardVariant ? ` ${cardVariant}` : ""}${className ? ` ${className}` : ""}`}
@@ -468,6 +574,9 @@ export function PredictionCardCompact({
             <span className="cc3-sep">·</span>
             <span className="cc3-day">{data.dayLabel}</span>
           </>
+        )}
+        {countdownLabel && (
+          <span className="cc3-countdown" role="status"><Hourglass size={12} aria-hidden="true" />{stripCardEmoji(countdownLabel)}</span>
         )}
         <span className="cc3-grow" />
         {data.stats && data.stats.length > 0 ? (
@@ -495,17 +604,13 @@ export function PredictionCardCompact({
         {showIdBadge && <span className="cc3-mnum">#{data.id}</span>}
       </div>
 
-      {countdownLabel && (
-        <p className="cc3-countdown" role="status"><Hourglass size={13} aria-hidden="true" />{stripCardEmoji(countdownLabel)}</p>
-      )}
-
       {/* Corps 3 colonnes */}
       <div className="cc3-main">
         {/* Équipes */}
         <div className="cc3-teams">
-          <Team name={data.home} logo={data.homeLogo} logoSlot={homeLogoSlot} score={homeScore} />
+          <Team name={data.home} logo={data.homeLogo} logoSlot={homeLogoSlot} score={homeScore} form={data.homeForm} />
           <span className="cc3-vs">VS</span>
-          <Team name={data.away} logo={data.awayLogo} logoSlot={awayLogoSlot} score={awayScore} away />
+          <Team name={data.away} logo={data.awayLogo} logoSlot={awayLogoSlot} score={awayScore} form={data.awayForm} away />
         </div>
 
         {/* Marchés / résultats / comparateur */}
@@ -532,22 +637,10 @@ export function PredictionCardCompact({
           )}
           {hasMarkets &&
             data.markets.map((m) => (
-              <MarketRow key={`${m.id}-${m.name}`} market={m} labels={labels} />
+              <MarketRow key={`${m.id}-${m.name}`} market={m} labels={labels} selected={selectedMarketId === m.id} />
             ))}
           {missingMarketSlot && <div className="cc3-mmrow">{missingMarketSlot}</div>}
-          {hasExtraMarkets && (
-            <div className="cc3-xstrip" aria-label={labels.extraMarketsAria}>
-              {extraMarkets!.map((row) => (
-                <div className="cc3-xchip" key={row.id}>
-                  <span className="cc3-xchip-label">{stripCardEmoji(row.label)}</span>
-                  <strong>{row.selection}</strong>
-                  {typeof row.prob === "number" && Number.isFinite(row.prob) && (
-                    <span className="cc3-xchip-prob">{Math.round(Math.max(0, Math.min(100, row.prob)))}%</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
+          {!analysisPanel && !hasSecondaryDetail && extraStrip}
           {!hasResults && !hasMarkets && !hasSources && !missingMarketSlot && !hasExtraMarkets && (
             <div className="cc3-empty">{labels.noMarkets}</div>
           )}
@@ -560,7 +653,7 @@ export function PredictionCardCompact({
               <Check size={13} aria-hidden="true" />{stripCardEmoji(verdict.label)}
               {verdict.note && <small>{verdict.note}</small>}
             </div>
-          ) : (
+          ) : vipLocked ? (
             <>
               {(data.oddsLabel || data.oddsUpdatedAt) && (
                 <div className="cc3-oddsline">
@@ -568,60 +661,48 @@ export function PredictionCardCompact({
                   {data.oddsUpdatedAt && <span>{data.oddsUpdatedAt}</span>}
                 </div>
               )}
-              {vipLocked ? (
-                <div className="cc3-otiles cc3-otiles--viplock">
-                  {(data.odds ?? []).map((t, i) => (
-                    <OddsTile key={`${i}-${t.label}`} tile={t} />
-                  ))}
-                  <div className="cc3-vipcover">
-                    <span><Gem size={13} aria-hidden="true" />{stripCardEmoji(labels.vipLockedOdds)}</span>
-                    <ActionButton
-                      variant="vip"
-                      label={labels.unlock}
-                      href={data.unlockUrl}
-                      action="unlock"
-                      liveActions={liveActions}
-                      unavailableTitle={labels.unavailable}
-                    />
-                  </div>
+              <div className="cc3-otiles cc3-otiles--viplock">
+                {(data.odds ?? []).map((t, i) => (
+                  <OddsTile key={`${i}-${t.label}`} tile={t} />
+                ))}
+                <div className="cc3-vipcover">
+                  <span><Gem size={13} aria-hidden="true" />{stripCardEmoji(labels.vipLockedOdds)}</span>
+                  <ActionButton
+                    variant="vip"
+                    label={labels.unlock}
+                    href={data.unlockUrl}
+                    action="unlock"
+                    liveActions={liveActions}
+                    unavailableTitle={labels.unavailable}
+                  />
                 </div>
-              ) : (
-                data.odds &&
-                data.odds.length > 0 && (
-                  <div className="cc3-otiles">
-                    {data.odds.map((t, i) => (
-                      <OddsTile key={`${i}-${t.label}`} tile={t} />
-                    ))}
-                  </div>
-                )
-              )}
-              {oddsBestLabel && oddsBestTiles && oddsBestTiles.length > 0 && (
-                <>
-                  <div className="cc3-oddsline">
-                    <b><Star size={12} fill="currentColor" aria-hidden="true" />{stripCardEmoji(oddsBestLabel)}</b>
-                  </div>
-                  <div className="cc3-otiles">
-                    {oddsBestTiles.map((t, i) => (
-                      <OddsTile key={`${i}-${t.label}`} tile={t} />
-                    ))}
-                  </div>
-                </>
-              )}
-              {data.confidenceLabel && (
-                <div className="cc3-oddsline">
-                  <span><ChartNoAxesCombined size={13} aria-hidden="true" />{stripCardEmoji(data.confidenceLabel)}</span>
-                  {data.confidenceValue && <b>{data.confidenceValue}</b>}
-                </div>
-              )}
+              </div>
             </>
+          ) : (
+            !analysisPanel && !hasSecondaryDetail && oddsDetail
           )}
           {vipTeaserSlot && <div className="cc3-vipslot">{vipTeaserSlot}</div>}
-          {provenanceLabel && (
+          {provenanceLabel && !analysisPanel && !hasSecondaryDetail && (
             <div className="cc3-prov" dir="ltr">
               <span>{provenanceLabel}</span>
             </div>
           )}
           <div className="cc3-arow">
+            {hasMarkets && !isFinished && (
+              <button
+                type="button"
+                className={`cc3-btn cc3-btn--ghost cc3-btn--copy${copyFailed ? " cc3-btn--copy-failed" : ""}`}
+                data-cc3-action="copy"
+                data-copy-state={copied ? "success" : copyFailed ? "failed" : "idle"}
+                aria-live="polite"
+              >
+                {copied
+                  ? <><Check size={14} strokeWidth={2.4} aria-hidden="true" />{stripCardEmoji(labels.copied)}</>
+                  : copyFailed
+                    ? <><X size={14} strokeWidth={2.4} aria-hidden="true" />{stripCardEmoji(labels.copyFailed ?? "Échec de la copie")}</>
+                    : <><Copy size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(labels.copy)}</>}
+              </button>
+            )}
             {showAnalyseAction && (
               <ActionButton
                 variant={vipUnlocked ? "vip" : "ghost"}
@@ -645,15 +726,24 @@ export function PredictionCardCompact({
       </div>
 
       {/* Panneau d'analyse repliable — <details> natif, zéro JS, RTL OK */}
-      {analysisPanel && (
-        <details className="cc3-details" onToggle={event => analysisPanel.onToggle?.(event.currentTarget.open)}>
+      {(analysisPanel || hasSecondaryDetail) && (
+        <details className="cc3-details" onToggle={event => analysisPanel?.onToggle?.(event.currentTarget.open)}>
           <summary>
-            <span className="cc3-analysis-summary"><BrainCircuit size={14} aria-hidden="true" />{stripCardEmoji(analysisPanel.summary)}</span>
+            <span className="cc3-analysis-summary"><BrainCircuit size={14} aria-hidden="true" />{stripCardEmoji(analysisPanel?.summary ?? data.oddsLabel ?? labels.odds)}</span>
             <svg className="cc3-details-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
               <path d="M6 9l6 6 6-6" />
             </svg>
           </summary>
-          <div className="cc3-details-body">{analysisPanel.content}</div>
+          <div className="cc3-details-body">
+            {extraStrip}
+            {oddsDetail}
+            {analysisPanel?.content}
+            {provenanceLabel && (
+              <div className="cc3-prov" dir="ltr">
+                <span>{provenanceLabel}</span>
+              </div>
+            )}
+          </div>
         </details>
       )}
     </article>

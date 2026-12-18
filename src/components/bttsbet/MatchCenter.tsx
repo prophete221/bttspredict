@@ -68,6 +68,8 @@ interface FeedItem {
   prediction?: string
   ai_source?: string
   ai_abstain?: boolean
+  formHome?: { last5String?: string }
+  formAway?: { last5String?: string }
 }
 
 interface HistoryRecord {
@@ -378,6 +380,21 @@ function MatchCard({ m, lang, results, nowTs }: {
     aiPicks,
     odds: m.odds ?? null,
     aiExtendedMarkets: m.aiExtendedMarkets,
+    dataSource: m.dataSource,
+    matchCountHome: m.matchCountHome,
+    matchCountAway: m.matchCountAway,
+    aiKeyFact: m.ai_key_fact,
+    aiAnalysis: m.ai_analysis,
+    aiFormSummary: m.ai_form_summary,
+    aiAbsences: m.ai_absences,
+    aiOddsInsight: m.ai_odds_insight,
+    aiKeyFactEn: m.ai_key_fact_en,
+    aiAnalysisEn: m.ai_analysis_en,
+    aiFormSummaryEn: m.ai_form_summary_en,
+    aiAbsencesEn: m.ai_absences_en,
+    aiOddsInsightEn: m.ai_odds_insight_en,
+    homeForm: m.formHome?.last5String || undefined,
+    awayForm: m.formAway?.last5String || undefined,
   }
   return (
     <ConceptCMatchCard

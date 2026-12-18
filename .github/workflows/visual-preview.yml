@@ -89,14 +89,25 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture only corrected promotional pages
+      - name: Capture prediction-card visual audit (16 routes, 88 captures)
+        env:
+          VISUAL_CARD_EXPECTED_ROUTE_COUNT: '16'
+          VISUAL_CARD_EXPECTED_CAPTURE_COUNT: '88'
+          VISUAL_CARD_AUDIT_DEST: visual-card-audit
+          VISUAL_AUDIT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/visual-audit-prediction-cards.mjs
+
+      - name: Capture only corrected promotional pages (21 routes)
         env:
           VISUAL_AUDIT_EXPECTED_ROUTE_COUNT: '21'
           VISUAL_AUDIT_ROUTES: /,/en,/codes-promo,/en/promo-codes,/code-promo-1xbet,/en/code-promo-1xbet,/ar/code-promo-1xbet,/code-promo-linebet,/en/code-promo-linebet,/ar/code-promo-linebet,/code-promo-linebet-senegal,/en/code-promo-linebet-senegal,/code-promo-melbet,/en/code-promo-melbet,/ar/code-promo-melbet,/bonus-888starz,/en/bonus-888starz,/ar/bonus-888starz,/bonus-888starz-btts221,/en/bonus-888starz-btts221,/ar/bonus-888starz-btts221
+          VISUAL_AUDIT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/visual-audit-all-pages.mjs
 
       - name: Prepare compact visual review evidence
         if: success()
+        env:
+          VISUAL_AUDIT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs/promises'
@@ -119,7 +130,25 @@ jobs:
           for (const file of Object.values(manifest.consentCaptures || {})) {
             await fs.copyFile(path.join(root, file), path.join(dest, file))
           }
-          console.log(`VISUAL_REVIEW_PACK routes=${manifest.pages.length} captures=${captureCount} contactSheets=${(await fs.readdir(path.join(dest, 'contact-sheets'))).length}`)
+          await fs.cp('visual-card-audit', path.join(dest, 'prediction-cards'), { recursive: true })
+          const cardManifest = JSON.parse(await fs.readFile(path.join('visual-card-audit', 'manifest.json'), 'utf8'))
+          const expectedHead = process.env.VISUAL_AUDIT_HEAD_SHA
+          if (!expectedHead || manifest.headSha !== expectedHead || cardManifest.headSha !== expectedHead) {
+            throw new Error("Audit manifest head mismatch: expected=" + expectedHead + ", pages=" + manifest.headSha + ", cards=" + cardManifest.headSha)
+          }
+          if (manifest.routeCount !== 21 || manifest.pages.length !== 21 || manifest.captureCount !== 126 || manifest.completed !== 21 || manifest.failures.length !== 0 || captureCount !== 126) {
+            throw new Error("Promotional audit incomplete: routes=" + manifest.routeCount + "/" + manifest.pages.length + ", captures=" + manifest.captureCount + "/" + captureCount + ", completed=" + manifest.completed + ", failures=" + manifest.failures.length)
+          }
+          if (cardManifest.routeCount !== 16 || cardManifest.expectedRouteCount !== 16 || cardManifest.captureCount !== 88 || cardManifest.expectedCaptureCount !== 88 || cardManifest.failures.length !== 0 || !Object.values(cardManifest.specialStates || {}).every(Boolean)) {
+            throw new Error("Card audit incomplete: routes=" + cardManifest.routeCount + ", captures=" + cardManifest.captureCount + "/" + cardManifest.expectedCaptureCount + ", failures=" + cardManifest.failures.length + ", states=" + JSON.stringify(cardManifest.specialStates))
+          }
+          const longTeams = cardManifest.captures.flatMap(capture => capture.longTeamChecks || [])
+          const longLeagues = cardManifest.captures.flatMap(capture => capture.longLeagueChecks || [])
+          if (!longTeams.length || longTeams.some(check => !check.readable) || !longLeagues.length || longLeagues.some(check => !check.readable)) {
+            throw new Error("Long-name checks missing or unreadable: teams=" + longTeams.length + ", leagues=" + longLeagues.length)
+          }
+          await fs.access(path.join(dest, 'prediction-cards', 'INVENTAIRE_CAPTURES.md'))
+          console.log("VISUAL_REVIEW_PACK head=" + expectedHead + " routes=" + manifest.routeCount + " captures=" + captureCount + " cardRoutes=" + cardManifest.routeCount + " cardCaptures=" + cardManifest.captureCount + " longTeams=" + longTeams.length + " longLeagues=" + longLeagues.length)
           NODE
 
       - name: Upload compact visual review evidence
@@ -131,7 +160,16 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload modified-pages visual audit
+      - name: Upload prediction-cards visual audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bttspredict-prediction-cards-visual-audit
+          path: visual-card-audit/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload all-pages visual audit
         if: success()
         uses: actions/upload-artifact@v4
         with:

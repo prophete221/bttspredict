@@ -44,6 +44,8 @@ interface RawPrediction extends PublicCalendarItem {
   ai_odds_insight_en?: string
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
   aiExtendedMarkets?: BttsTodayExtendedMarkets
+  formHome?: { last5String?: string }
+  formAway?: { last5String?: string }
 }
 
 export interface BttsTodayMatchData {
@@ -75,6 +77,9 @@ export interface BttsTodayMatchData {
   aiOddsInsightEn?: string
   odds?: { provider?: string; home?: number | null; draw?: number | null; away?: number | null; over25?: number | null; under25?: number | null } | null
   aiExtendedMarkets?: BttsTodayExtendedMarkets
+  /** Forme réelle publiée (ex. "V-N-D-V-V"), telle quelle — présentation seulement. */
+  homeForm?: string
+  awayForm?: string
 }
 
 export interface BttsTodayScheduleFixture {
@@ -154,6 +159,8 @@ export function buildBttsTodayDashboardData(payload: unknown, now = new Date()):
         aiOddsInsightEn: isGeminiResponse ? p.ai_odds_insight_en : undefined,
         odds: p.odds || null,
         aiExtendedMarkets: isGeminiResponse ? p.aiExtendedMarkets : undefined,
+        homeForm: typeof p.formHome?.last5String === 'string' && p.formHome.last5String ? p.formHome.last5String : undefined,
+        awayForm: typeof p.formAway?.last5String === 'string' && p.formAway.last5String ? p.formAway.last5String : undefined,
       })
     } else {
       // Merge only Gemini markets from sibling rows; empirical/local rate fields stay ignored.
@@ -177,6 +184,8 @@ export function buildBttsTodayDashboardData(payload: unknown, now = new Date()):
       if (isGeminiResponse && existing.aiAbsencesEn == null && p.ai_absences_en != null) existing.aiAbsencesEn = p.ai_absences_en
       if (isGeminiResponse && existing.aiOddsInsightEn == null && p.ai_odds_insight_en != null) existing.aiOddsInsightEn = p.ai_odds_insight_en
       if (existing.odds == null && p.odds != null) existing.odds = p.odds
+      if (existing.homeForm == null && p.formHome?.last5String) existing.homeForm = p.formHome.last5String
+      if (existing.awayForm == null && p.formAway?.last5String) existing.awayForm = p.formAway.last5String
       if (isGeminiResponse && existing.aiExtendedMarkets == null && p.aiExtendedMarkets != null) existing.aiExtendedMarkets = p.aiExtendedMarkets
     }
   }

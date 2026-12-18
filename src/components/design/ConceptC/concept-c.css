@@ -289,3 +289,290 @@
 
 /* Marqueur rouge des marchés complémentaires et icônes de tous les pronostics. */
 .cc3-xchip-label::before{content:'🔴';display:inline-block;margin-inline-end:5px;font-size:9px;vertical-align:1px}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   DÉCISION CLAIRE (2026-12-18, local) — présentation seulement.
+   Diagnostic : carte empilée, hiérarchie inversée, marchés inégaux.
+   Correction : équipes + forme réelle, deux lignes marchés égales et
+   sélectionnables, probabilité héros à droite, cote principale intégrée
+   (ou « — » honnête), secondaire dans l'analyse dépliable, Copier + Fiche.
+   Aucun texte, aucune donnée, aucun lien modifié. RTL : propriétés logiques.
+   ════════════════════════════════════════════════════════════════════════════ */
+.cc3-top{padding:8px 12px;gap:6px}
+.cc3-countdown{display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;border:0;font-size:11px;font-weight:600;color:var(--cc3-accent);white-space:nowrap}
+.cc3-main{padding:10px 12px;gap:8px}
+.cc3-teams{gap:8px}
+.cc3-tcol{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cc3-team--away .cc3-tcol{align-items:flex-end;text-align:end}
+.cc3-tname{font-size:13px;font-weight:700}
+.cc3-form{display:inline-flex;gap:3px}
+.cc3-form i{font-style:normal;width:16px;height:16px;border-radius:5px;display:grid;place-items:center;font-size:9.5px;font-weight:800;line-height:1;background:rgba(219,230,234,.08);color:var(--cc3-txt2)}
+.cc3-form i[data-form="win"]{background:rgba(76,195,138,.16);color:#5BD69B}
+.cc3-form i[data-form="draw"]{background:rgba(255,184,107,.14);color:var(--cc3-live)}
+.cc3-form i[data-form="loss"]{background:rgba(248,113,113,.13);color:#FCA5A5}
+.cc3-markets{gap:6px;padding-top:8px}
+button.cc3-mkt{appearance:none;-webkit-appearance:none;width:100%;font:inherit;color:inherit;text-align:start;background:rgba(219,230,234,.035);border:1px solid var(--cc3-line-soft);border-radius:10px;padding:7px 10px;min-height:46px;cursor:pointer;position:relative;transition:border-color .15s ease,background-color .15s ease}
+button.cc3-mkt:hover{border-color:var(--cc3-line-strong)}
+button.cc3-mkt:focus-visible{outline:2px solid var(--cc3-accent);outline-offset:2px}
+.cc3-mkt{grid-template-columns:minmax(72px,1fr) auto minmax(34px,1fr) auto auto}
+.cc3-mkt--selected{border-color:rgba(99,198,215,.55);background:rgba(99,198,215,.08)}
+.cc3-mkt[data-market="O2.5"].cc3-mkt--selected{border-color:rgba(139,141,214,.6);background:rgba(139,141,214,.1)}
+.cc3-mkt[data-market="O2.5"] .cc3-mname svg{color:var(--cc3-vip)}
+.cc3-mkt[data-market="O2.5"] .cc3-bar i{background:linear-gradient(90deg,var(--cc3-vip),#B9BBEA)}
+[dir="rtl"] .cc3-mkt[data-market="O2.5"] .cc3-bar i{background:linear-gradient(270deg,var(--cc3-vip),#B9BBEA)}
+.cc3-mkt[data-market="O2.5"] .cc3-pct{color:#B9BBEA}
+.cc3-mname{font-size:12.5px}
+.cc3-bar{height:6px;border-radius:3px}
+.cc3-bar i{border-radius:3px}
+.cc3-pct{font-size:19px;font-weight:850;letter-spacing:-.02em;min-width:52px}
+.cc3-modds{font-size:12px;font-weight:750;color:var(--cc3-txt);background:rgba(219,230,234,.07);border:1px solid var(--cc3-line);border-radius:7px;padding:3px 7px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center;min-width:44px}
+.cc3-mcheck{position:absolute;top:-7px;inset-inline-end:-5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:#35C98A;color:#07130C;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.cc3-act{gap:6px;padding-top:8px}
+.cc3-arow{gap:8px;flex-wrap:nowrap}
+.cc3-arow .cc3-btn{min-height:42px;justify-content:center;font-size:12.5px;padding:8px 12px}
+.cc3-details summary{min-height:42px;padding:9px 12px;font-size:12.5px}
+.cc3-details-body{padding:2px 12px 12px;font-size:12.5px}
+.cc3-details-body .cc3-xstrip{border-top:0;padding-top:2px}
+.cc3-prov{font-size:10.5px}
+@container cc3card (min-width:700px){
+  .cc3-main{padding:12px 16px}
+  .cc3-mkt{grid-template-columns:minmax(104px,1.1fr) auto minmax(64px,1fr) auto auto auto}
+  .cc3-pct{font-size:20px}
+  .cc3-arow{flex-wrap:wrap}
+}
+@media (max-width:380px){
+  .cc3-mkt{grid-template-columns:minmax(64px,1fr) auto minmax(28px,1fr) auto auto;gap:6px;padding:7px 8px}
+  .cc3-pct{font-size:17px;min-width:46px}
+  .cc3-modds{min-width:40px;padding:3px 5px}
+  .cc3-tname{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  button.cc3-mkt{transition:none}
+}
+
+/* Décision claire — neutralise les surcharges globales qui regonflaient la
+   carte (panneaux 58 px, côté Oui en boîte noire) : spécificité carte. */
+.cc3-card .cc3-markets > *{min-height:46px}
+.cc3-card .cc3-side{min-height:0;background:transparent;border:0;border-radius:0;padding:0}
+.cc3-card .cc3-side--on{border:0}
+.cc3-card .cc3-top{flex-wrap:nowrap;overflow:hidden}
+.cc3-card .cc3-league{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc3-card .cc3-day{display:none}
+.cc3-card .cc3-countdown{overflow:hidden;text-overflow:ellipsis}
+.cc3-card .cc3-badge{padding:3px 8px}
+.cc3-card .cc3-logoslot{overflow:hidden;border-radius:50%}
+.cc3-card .cc3-logoslot .btx-team__logo{width:30px;height:30px;display:grid;place-items:center;overflow:hidden}
+.cc3-card .cc3-vipslot section{margin-top:0}
+.cc3-card .cc3-mname{overflow-wrap:normal;word-break:normal}
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-prob-label{display:none}
+  .cc3-card .cc3-mkt{grid-template-columns:minmax(96px,1.25fr) auto minmax(30px,.8fr) auto auto}
+}
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-mkt{grid-template-columns:minmax(128px,1.5fr) auto minmax(22px,.55fr) auto auto;gap:6px}
+  .cc3-card .cc3-mname{font-size:12px;line-height:1.15}
+  .cc3-card .cc3-pct{min-width:48px}
+  .cc3-card .cc3-modds{min-width:40px}
+}
+/* Décision claire — bandeau lisible sans troncature, barre visible, écusson
+   de secours centré quand l'image distante ne charge pas. */
+.cc3-card .cc3-top{flex-wrap:wrap;overflow:visible;row-gap:2px;padding-top:7px;padding-bottom:7px}
+.cc3-card .cc3-league{overflow:visible;text-overflow:clip}
+.cc3-card .cc3-countdown{overflow:visible;text-overflow:clip}
+.cc3-card .cc3-logoslot .btx-team__logo{position:relative}
+.cc3-card .cc3-logoslot .btx-team__logo > *{grid-area:1/1}
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-mkt{grid-template-columns:minmax(112px,1.35fr) auto minmax(42px,.8fr) auto auto}
+}
+@container cc3card (max-width:520px){
+  /* Bandeau une ligne : le compte à rebours dit déjà « à venir »,
+     le badge redondant s'efface en étroit (texte conservé dans le DOM). */
+  .cc3-card .cc3-top{flex-wrap:nowrap;overflow:hidden}
+  .cc3-card .cc3-badge--soon{display:none}
+  .cc3-card .cc3-league{overflow:hidden;text-overflow:ellipsis}
+  .cc3-card .cc3-countdown{overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Ajustement propriétaire : émote ballon par marché, Oui vert / Non rouge francs. */
+.cc3-ball{flex:none;font-size:13px;line-height:1}
+.cc3-card .cc3-side--oui{color:#4ADE80}
+.cc3-card .cc3-side--non{color:#F87171}
+.cc3-card .cc3-side--on{font-weight:800;justify-content:center}
+.cc3-card .cc3-side--on.cc3-side--oui{background:rgba(74,222,128,.13);border:1px solid rgba(74,222,128,.38);border-radius:999px;padding:2px 8px}
+.cc3-card .cc3-side--on.cc3-side--non{background:rgba(248,113,113,.13);border:1px solid rgba(248,113,113,.4);border-radius:999px;padding:2px 8px}
+.cc3-card .cc3-side--other{opacity:.82;font-weight:650}
+.cc3-card .cc3-yn--oui{color:#4ADE80}
+.cc3-card .cc3-yn--non{color:#F87171}
+
+/* Passe lisibilité forte (propriétaire, 2026-12-18) : tailles minimales
+   relevées, hiérarchie renforcée, contrastes secondaires éclaircis,
+   zones tactiles 44 px, barres épaissies pour le plein soleil.
+   Présentation seulement, aucun texte modifié, ballons et Oui vert /
+   Non rouge conservés. */
+.cc3-card{--cc3-txt2:#c3ccd1;--cc3-txt3:#9fb0ba}
+.cc3-card .cc3-top{font-size:13px;padding:9px 12px}
+.cc3-card .cc3-countdown{font-size:12.5px;font-weight:700}
+.cc3-card .cc3-badge{font-size:11.5px;padding:4px 10px}
+.cc3-card .cc3-main{padding:12px;gap:10px}
+.cc3-card .cc3-tname{font-size:15px;font-weight:750;line-height:1.25}
+.cc3-card .cc3-vs{font-size:10.5px}
+.cc3-card .cc3-form i{width:19px;height:19px;font-size:10.5px;border-radius:6px}
+.cc3-card .cc3-logoslot .btx-team__logo{width:34px;height:34px}
+.cc3-card .cc3-markets{gap:8px;padding-top:10px}
+.cc3-card .cc3-markets > *{min-height:52px}
+.cc3-card button.cc3-mkt{padding:9px 11px}
+.cc3-card .cc3-mname{font-size:13.5px;font-weight:750;line-height:1.25}
+.cc3-card .cc3-ball{font-size:15px}
+.cc3-card .cc3-side{font-size:13px;font-weight:700}
+.cc3-card .cc3-side--on{padding:4px 10px}
+.cc3-card .cc3-bar{height:8px;border-radius:4px}
+.cc3-card .cc3-bar i{border-radius:4px}
+.cc3-card .cc3-pct{font-size:23px;min-width:58px}
+.cc3-card .cc3-modds{font-size:13.5px;padding:5px 9px;min-width:50px;border-radius:8px}
+.cc3-card .cc3-mcheck{width:20px;height:20px}
+.cc3-card .cc3-act{gap:8px;padding-top:10px}
+.cc3-card .cc3-arow .cc3-btn{min-height:44px;font-size:13.5px;padding:9px 14px}
+.cc3-card .cc3-details summary{min-height:44px;font-size:13.5px;padding:10px 12px}
+.cc3-card .cc3-details-body{font-size:13.5px;line-height:1.65}
+.cc3-card .cc3-otile b{font-size:15px}
+.cc3-card .cc3-otile .cc3-olabel{font-size:11.5px}
+.cc3-card .cc3-oddsline{font-size:12.5px}
+.cc3-card .cc3-prov{font-size:11.5px}
+.cc3-card .cc3-rrow{font-size:13.5px}
+.cc3-card .cc3-res{font-size:12.5px;padding:4px 10px}
+.cc3-card .cc3-vipcover span{font-size:13px}
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-mname{font-size:13px}
+  .cc3-card .cc3-pct{font-size:21px;min-width:54px}
+  .cc3-card .cc3-modds{min-width:46px}
+}
+@media (max-width:380px){
+  .cc3-card .cc3-tname{font-size:14px}
+  .cc3-card .cc3-pct{font-size:20px;min-width:50px}
+  .cc3-card .cc3-mname{font-size:12.5px}
+}
+/* Lisibilité : grille marché sans chevauchement pastille/barre, noms longs
+   sur 3 lignes plutôt que tronqués, bandeau qui passe à la ligne. */
+.cc3-card .cc3-tname{font-size:14.5px;-webkit-line-clamp:3}
+.cc3-card .cc3-top{flex-wrap:wrap;overflow:visible}
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-side--other{display:none}
+  .cc3-card .cc3-mkt{grid-template-columns:minmax(104px,1.3fr) auto minmax(44px,.7fr) auto auto;gap:7px}
+  .cc3-card .cc3-top{flex-wrap:wrap;overflow:visible}
+  .cc3-card .cc3-badge--soon{display:inline-flex}
+}
+/* Lisibilité sans regonfler : espacements resserrés, badge redondant
+   masqué en étroit, ligue tronquée seule si besoin. */
+.cc3-card .cc3-top{padding-top:7px;padding-bottom:7px}
+.cc3-card .cc3-main{padding:10px 12px;gap:8px}
+.cc3-card .cc3-markets{gap:6px;padding-top:8px}
+.cc3-card .cc3-markets > *{min-height:48px}
+.cc3-card button.cc3-mkt{padding:7px 10px}
+.cc3-card .cc3-act{padding-top:8px}
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-top{flex-wrap:nowrap;overflow:hidden}
+  .cc3-card .cc3-badge--soon{display:none}
+  .cc3-card .cc3-league{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .cc3-card .cc3-countdown{white-space:nowrap;flex:none}
+}
+/* Lisibilité : pastille Oui/Non centrée dans sa colonne, bandeau ajusté. */
+.cc3-card .cc3-top{font-size:12.5px;gap:5px}
+.cc3-card .cc3-countdown{font-size:12px}
+.cc3-card .cc3-side--on{min-width:62px}
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-mkt{grid-template-columns:minmax(98px,1.25fr) 62px minmax(36px,.65fr) auto auto}
+}
+
+/* Propriétaire 2026-12-18 : bouton « Débloquer » VIP mis en valeur.
+   Premium ambre sur ADN lavande, libellé existant inchangé, aucun prix
+   ni condition touchés. Couvre le cover cotes verrouillées et le lien
+   du teaser VIP dans la carte. Présentation seulement. */
+.cc3-card .cc3-btn--vip,
+.cc3-card .prediction-match-card__vip-teaser a,
+.cc3-card .vip-teaser a{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:10px 18px;border-radius:10px;
+  background:linear-gradient(135deg,#FFD166 0%,#FFC24D 45%,#FF9E3D 100%);
+  color:#241300;font-size:14.5px;font-weight:850;letter-spacing:.01em;
+  text-decoration:none;white-space:nowrap;flex:none;
+  border:1px solid rgba(255,209,102,.85);
+  box-shadow:0 6px 18px rgba(255,158,61,.38),0 0 0 3px rgba(155,157,235,.22),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:filter .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.cc3-card .cc3-btn--vip:hover,
+.cc3-card .prediction-match-card__vip-teaser a:hover,
+.cc3-card .vip-teaser a:hover{
+  filter:brightness(1.07);transform:translateY(-1px);
+  box-shadow:0 9px 24px rgba(255,158,61,.48),0 0 0 3px rgba(155,157,235,.3),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.cc3-card .cc3-btn--vip:active,
+.cc3-card .prediction-match-card__vip-teaser a:active,
+.cc3-card .vip-teaser a:active{transform:translateY(0) scale(.98);filter:brightness(.98)}
+.cc3-card .cc3-btn--vip:focus-visible,
+.cc3-card .prediction-match-card__vip-teaser a:focus-visible,
+.cc3-card .vip-teaser a:focus-visible{outline:3px solid #B7B8F3;outline-offset:2px}
+/* Conteneur teaser : bordure lavande renforcée, fond premium discret,
+   le bouton ambre reste le point focal unique. */
+.cc3-card .prediction-match-card__vip-teaser,
+.cc3-card .vip-teaser{
+  border:1px solid rgba(155,157,235,.5);
+  background:linear-gradient(135deg,rgba(155,157,235,.16),rgba(255,194,77,.08));
+  border-radius:11px;padding:8px 10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.cc3-card .cc3-otiles--viplock{min-height:58px}
+.cc3-card .cc3-vipcover{padding:7px 12px;border-color:rgba(155,157,235,.55);background:rgba(10,17,26,.55)}
+@media (prefers-reduced-motion:reduce){
+  .cc3-card .cc3-btn--vip,
+  .cc3-card .prediction-match-card__vip-teaser a,
+  .cc3-card .vip-teaser a{transition:none}
+  .cc3-card .cc3-btn--vip:hover,
+  .cc3-card .prediction-match-card__vip-teaser a:hover,
+  .cc3-card .vip-teaser a:hover{transform:none}
+}
+
+/* Correction PR #256 — noms longs complets et échec presse-papiers honnête. */
+.cc3-card .cc3-team,.cc3-card .cc3-tcol{min-width:0}
+.cc3-card .cc3-tname{display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:pretty}
+.cc3-card .cc3-btn--copy-failed{color:#f87171;border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.10)}
+@media (max-width:480px){
+  .cc3-card .cc3-teams{align-items:flex-start}
+  .cc3-card .cc3-team{gap:7px}
+  .cc3-card .cc3-vs{padding-top:10px}
+}
+
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-top{flex-wrap:wrap;overflow:visible}
+  .cc3-card .cc3-league{overflow:visible;text-overflow:clip;white-space:normal}
+  .cc3-card .cc3-countdown{white-space:normal;flex:0 1 auto}
+}
+
+/* Finalisation PR #256 — preuves visuelles sur routes réelles.
+   Les pages Over/combiné rendent la carte dans une colonne plus étroite
+   (326 px à 390 px) : la grille marché ne doit jamais déborder de la carte.
+   La grille score exact Concept C ne doit pas s'effondrer sous l'effet de
+   la containment de la carte. Présentation seulement. */
+.cc3-card{width:100%;min-width:0;box-sizing:border-box}
+.correct-score-feed__grid--concept-c{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}
+.correct-score-feed__grid--concept-c > .cc3-card{width:100%;min-width:0}
+@media (min-width:900px){
+  .correct-score-feed__grid--concept-c{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@container cc3card (max-width:360px){
+  .cc3-card .cc3-main{padding:10px}
+  .cc3-card .cc3-mkt{grid-template-columns:minmax(68px,1fr) 54px minmax(18px,.45fr) auto auto;gap:5px;padding:7px 8px}
+  .cc3-card .cc3-side--on{min-width:54px;padding:3px 6px}
+  .cc3-card .cc3-pct{font-size:19px;min-width:46px}
+  .cc3-card .cc3-modds{font-size:12.5px;min-width:40px;padding:4px 6px}
+  .cc3-card .cc3-mname{font-size:12px}
+}
+.page-design--score-exact .correct-score-feed__grid--concept-c .cc3-btn--vip,
+.page-design--score-exact .correct-score-feed__grid--concept-c .vip-teaser a,
+.page-design--score-exact .correct-score-feed__grid--concept-c .prediction-match-card__vip-teaser a{
+  background:linear-gradient(135deg,#FFD166 0%,#FFC24D 45%,#FF9E3D 100%)!important;
+  color:#241300!important;border-color:rgba(255,209,102,.85)!important;
+}
+.correct-score-feed__grid--concept-c .cc3-arow .cc3-btn{
+  background:rgba(99,198,215,.16)!important;color:#dff6fb!important;
+  border-color:rgba(99,198,215,.45)!important;
+}

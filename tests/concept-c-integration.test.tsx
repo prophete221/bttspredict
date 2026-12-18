@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest'
-import { render } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, waitFor } from '@testing-library/react'
 import ConceptCMatchCard from '@/components/bttsbet/ConceptCMatchCard'
 import type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
+
+const copyTextToClipboard = vi.hoisted(() => vi.fn())
+vi.mock('@/lib/clipboard', () => ({ copyTextToClipboard }))
 
 /**
  * Tests d'intégration Concept C ↔ BttsTodayDashboard.
@@ -53,6 +56,11 @@ const baseMatch: BttsTodayMatchData = {
 const NOW = Date.parse('2099-12-14T10:00:00Z')
 
 describe('ConceptCMatchCard — mapping données réelles', () => {
+  beforeEach(() => {
+    copyTextToClipboard.mockReset()
+    copyTextToClipboard.mockResolvedValue(true)
+  })
+
   it('rend les deux marchés avec les probabilités aiPicks exactes (0..1 → %)', () => {
     const { container } = render(<ConceptCMatchCard match={baseMatch} index={0} status="scheduled" lang="fr" now={NOW} />)
     const pcts = Array.from(container.querySelectorAll('.cc3-pct')).map(el => el.textContent)
@@ -60,8 +68,8 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     const bars = Array.from(container.querySelectorAll('.cc3-bar')).map(el => el.getAttribute('aria-valuenow'))
     expect(bars).toEqual(['68', '71'])
     const names = Array.from(container.querySelectorAll('.cc3-mname')).map(el => el.textContent)
-    expect(names).toEqual(['BTTS', 'Over 2.5'])
-    expect(container.querySelectorAll('.cc3-mname svg')).toHaveLength(2)
+    expect(names).toEqual(['⚽BTTS', '⚽Over 2.5'])
+    expect(container.querySelectorAll('.cc3-mname .cc3-ball')).toHaveLength(2)
   })
 
   it('affiche les cotes réelles uniquement (tuiles 1/N/2/O2.5 du provider publié)', () => {
@@ -248,7 +256,7 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     expect(share!.textContent).toContain('Partager')
   })
 
-  it('sans texte d’analyse : pas de panneau, pas de bouton Analyse mort', () => {
+  it('sans texte d’analyse : panneau secondaire cotes seulement, pas de bouton Analyse mort', () => {
     const { container } = render(
       <ConceptCMatchCard
         match={{
@@ -265,7 +273,8 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
         now={NOW}
       />,
     )
-    expect(container.querySelector('.cc3-details')).toBeNull()
+    expect(container.querySelector('.cc3-details summary')?.textContent).toContain('Pinnacle')
+    expect(container.querySelector('.cc3-details-body')?.textContent).toContain('1.85')
     expect(container.querySelector('[data-cc3-action="analyse"]')).toBeNull()
   })
 
@@ -332,6 +341,109 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     const barAria = container.querySelector('.cc3-bar')!.getAttribute('aria-label')!
     expect(barAria).toContain('كلا الفريقين يسجلان')
     expect(container.querySelector('.cc3-prov')!.textContent).toContain('مباريات حديثة')
+  })
+
+
+  it('interactions : sélection BTTS/Over, aria-pressed, copie exacte du marché choisi et analyse', async () => {
+    const { container } = render(<ConceptCMatchCard match={baseMatch} index={0} status="scheduled" lang="fr" now={NOW} />)
+    const markets = () => Array.from(container.querySelectorAll('[data-cc3-market]')) as HTMLButtonElement[]
+    expect(markets().map(el => [el.dataset.cc3Market, el.getAttribute('aria-pressed')])).toEqual([
+      ['BTTS', 'true'],
+      ['O2.5', 'false'],
+    ])
+
+    fireEvent.click(markets()[1])
+    expect(markets().map(el => [el.dataset.cc3Market, el.getAttribute('aria-pressed')])).toEqual([
+      ['BTTS', 'false'],
+      ['O2.5', 'true'],
+    ])
+
+    fireEvent.click(container.querySelector('[data-cc3-action="copy"]')!)
+    await waitFor(() => expect(copyTextToClipboard).toHaveBeenCalledTimes(1))
+    expect(copyTextToClipboard).toHaveBeenCalledWith([
+      'Arsenal contre Chelsea — BTTSPredict',
+      'Premier League · 14/12/2099 · 18:30 GMT',
+      'Over 2.5 : Oui · 71\u00a0% · Cote 1.72',
+      `${window.location.origin}/match/arsenal-vs-chelsea-2099-12-14`,
+    ].join('\n'))
+    await waitFor(() => expect(container.querySelector('[data-cc3-action="copy"]')?.textContent).toContain('Copié'))
+    expect(container.querySelector('[data-cc3-action="copy"]')?.getAttribute('data-copy-state')).toBe('success')
+
+    fireEvent.click(markets()[0])
+    expect(markets().map(el => el.getAttribute('aria-pressed'))).toEqual(['true', 'false'])
+    expect(container.querySelector('[data-cc3-action="copy"]')?.textContent).toContain('Copier')
+    fireEvent.click(container.querySelector('[data-cc3-action="copy"]')!)
+    await waitFor(() => expect(copyTextToClipboard).toHaveBeenCalledTimes(2))
+    expect(copyTextToClipboard).toHaveBeenLastCalledWith([
+      'Arsenal contre Chelsea — BTTSPredict',
+      'Premier League · 14/12/2099 · 18:30 GMT',
+      'BTTS — Les deux équipes marquent : Oui · 68\u00a0%',
+      `${window.location.origin}/match/arsenal-vs-chelsea-2099-12-14`,
+    ].join('\n'))
+
+    const details = container.querySelector('.cc3-details') as HTMLDetailsElement
+    const summary = details.querySelector('summary')!
+    expect(details.open).toBe(false)
+    fireEvent.click(summary)
+    expect(details.open).toBe(true)
+    fireEvent.click(summary)
+    expect(details.open).toBe(false)
+    expect(container.querySelector('a[data-cc3-action="match"]')?.getAttribute('href')).toBe('/match/arsenal-vs-chelsea-2099-12-14')
+    expect(container.querySelector('[data-testid="vip-market-teaser"]')).not.toBeNull()
+  })
+
+  it('presse-papiers en échec : retour localisé honnête, jamais « Copié »', async () => {
+    copyTextToClipboard.mockResolvedValue(false)
+    const { container } = render(<ConceptCMatchCard match={baseMatch} index={0} status="scheduled" lang="fr" now={NOW} />)
+    fireEvent.click(container.querySelector('[data-cc3-action="copy"]')!)
+    await waitFor(() => expect(container.querySelector('[data-cc3-action="copy"]')?.textContent).toContain('Échec de la copie'))
+    const copy = container.querySelector('[data-cc3-action="copy"]')!
+    expect(copy.getAttribute('data-copy-state')).toBe('failed')
+    expect(copy.textContent).not.toContain('Copié')
+  })
+
+  it('contenu copié localisé EN et AR selon le marché sélectionné', async () => {
+    const en = render(<ConceptCMatchCard match={baseMatch} index={0} status="scheduled" lang="en" now={NOW} />)
+    fireEvent.click(en.container.querySelectorAll('[data-cc3-market]')[1])
+    fireEvent.click(en.container.querySelector('[data-cc3-action="copy"]')!)
+    await waitFor(() => expect(copyTextToClipboard).toHaveBeenCalledTimes(1))
+    expect(copyTextToClipboard).toHaveBeenLastCalledWith([
+      'Arsenal vs Chelsea — BTTSPredict',
+      'Premier League · 14/12/2099 · 18:30 GMT',
+      'Over 2.5 : Yes · 71% · Odds 1.72',
+      `${window.location.origin}/en/match/arsenal-vs-chelsea-2099-12-14`,
+    ].join('\n'))
+    await waitFor(() => expect(en.container.querySelector('[data-cc3-action="copy"]')?.textContent).toContain('Copied'))
+
+    const ar = render(<ConceptCMatchCard match={baseMatch} index={0} status="scheduled" lang="ar" now={NOW} />)
+    fireEvent.click(ar.container.querySelectorAll('[data-cc3-market]')[1])
+    fireEvent.click(ar.container.querySelector('[data-cc3-action="copy"]')!)
+    await waitFor(() => expect(copyTextToClipboard).toHaveBeenCalledTimes(2))
+    const arabicText = copyTextToClipboard.mock.calls[1][0] as string
+    expect(arabicText).toContain('Arsenal ضد Chelsea — BTTSPredict')
+    expect(arabicText).toContain('أكثر من 2.5 هدف : نعم')
+    expect(arabicText).toContain('الأودز 1.72')
+    expect(arabicText).toContain(`${window.location.origin}/match/arsenal-vs-chelsea-2099-12-14`)
+    await waitFor(() => expect(ar.container.querySelector('[data-cc3-action="copy"]')?.textContent).toContain('تم النسخ'))
+  })
+
+  it('échec de copie localisé EN et AR', async () => {
+    copyTextToClipboard.mockResolvedValue(false)
+    for (const [lang, expected] of [['en', 'Copy failed'], ['ar', 'فشل النسخ']] as const) {
+      const { container } = render(<ConceptCMatchCard match={baseMatch} index={0} status="scheduled" lang={lang} now={NOW} />)
+      fireEvent.click(container.querySelector('[data-cc3-action="copy"]')!)
+      await waitFor(() => expect(container.querySelector('[data-cc3-action="copy"]')?.textContent).toContain(expected))
+      expect(container.querySelector('[data-cc3-action="copy"]')?.getAttribute('data-copy-state')).toBe('failed')
+    }
+  })
+
+  it('noms très longs réels : complets dans le DOM, sans donnée modifiée', () => {
+    const match = { ...baseMatch, home: 'Brighton & Hove Albion', away: 'West Bromwich Albion' }
+    const { container } = render(<ConceptCMatchCard match={match} index={0} status="scheduled" lang="ar" now={NOW} />)
+    expect(Array.from(container.querySelectorAll('.cc3-tname')).map(el => el.textContent)).toEqual([
+      'Brighton & Hove Albion',
+      'West Bromwich Albion',
+    ])
   })
 
   it('aucun handler inline dans le rendu de la carte (server-safe)', () => {
