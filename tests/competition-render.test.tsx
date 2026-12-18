@@ -51,7 +51,7 @@ describe('rendu des nouvelles pages depuis le flux courant', () => {
   })
   it('indique honnêtement une compétition sans pick courant', async () => {
     const { container } = render(<CompetitionPageContent competition={getCompetitionPage('liga-portugal')!} locale="fr" />)
-    await waitFor(() => expect(container.textContent).toContain('Aucune prochaine rencontre avec pronostic disponible'))
+    await waitFor(() => expect(container.textContent).toContain('Aucun pronostic publié pour les prochains matchs'))
     expect(container.querySelectorAll('.cc3-card')).toHaveLength(0)
     expect(container.textContent).not.toMatch(/Gemini|Dakar|داكار/i)
   })

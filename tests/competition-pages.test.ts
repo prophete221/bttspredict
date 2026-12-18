@@ -66,13 +66,13 @@ describe('compétitions alimentées par le flux public courant', () => {
       const competition = competitionMeta('serie-a', locale)!
       const index = competitionIndexMeta(locale)
       const expectedCompetition = {
-        fr: { title: 'Serie A : prochains matchs et sélections', description: 'Les prochaines rencontres de Serie A disponibles dans le flux public BTTSPredict. Le calendrier n’est pas exhaustif.' },
-        en: { title: 'Serie A: upcoming matches and picks', description: 'Upcoming Serie A matches available in BTTSPredict’s public feed. This is not a complete league schedule.' },
+        fr: { title: 'Serie A : prochains matchs et sélections', description: 'Pronostics BTTS et Over 2.5 pour les prochains matchs de Serie A, avec probabilités et résultats vérifiés.' },
+        en: { title: 'Serie A: upcoming matches and picks', description: 'BTTS and Over 2.5 predictions for upcoming Serie A matches, with probabilities and checked results.' },
         ar: { title: 'الدوري الإيطالي: المباريات المقبلة والاختيارات', description: 'مباريات الدوري الإيطالي المقبلة المتاحة في بيانات BTTSPredict العامة؛ هذا ليس جدولاً كاملاً للبطولة.' },
       }[locale]
       const expectedIndex = {
-        fr: { title: 'Prochains matchs par compétition', description: 'Parcours les prochains matchs disponibles dans le flux public BTTSPredict pour onze compétitions, avec les dates et les liens vers les calendriers ESPN.' },
-        en: { title: 'Upcoming football matches by competition', description: 'Browse upcoming matches in BTTSPredict’s public feed across eleven competitions, with match dates and links to ESPN schedules.' },
+        fr: { title: 'Prochains matchs par compétition', description: 'Pronostics BTTS et Over 2.5 pour les prochains matchs de onze compétitions : dates, probabilités et sélections du jour.' },
+        en: { title: 'Upcoming football matches by competition', description: 'BTTS and Over 2.5 predictions for upcoming matches across eleven competitions: dates, probabilities and today’s selections.' },
         ar: { title: 'مباريات كرة القدم المقبلة حسب البطولة', description: 'تصفح المباريات المقبلة في بيانات BTTSPredict العامة لإحدى عشرة بطولة، مع التواريخ وروابط جداول ESPN.' },
       }[locale]
       expect(competition.title).toBe(expectedCompetition.title)

@@ -36,8 +36,8 @@ describe('public trust and reference consistency', () => {
   })
 
   it('describes publication and verification without inventing a local prediction engine', () => {
-    expect(methodology).toContain('flux public')
-    expect(methodology).toContain('Les probabilités affichées correspondent à la sélection validée.')
+    expect(methodology).not.toContain('flux public')
+    expect(methodology).toContain('Cette probabilité est une estimation')
     expect(methodology).not.toMatch(/moteur IA nouvelle génération|calibration continue/i)
   })
 
@@ -91,8 +91,8 @@ describe('public source files contain no fabricated authority or technical claim
   })
 
   it('uses the documented publication process instead of unsupported AI-engine marketing', () => {
-    expect(howItWorks).toContain('flux public')
-    expect(howItWorks).toContain('aucun pronostic')
+    expect(howItWorks).not.toContain('flux public')
+    expect(howItWorks).toContain('n’invente pas de pronostic')
     expect(howItWorks).not.toMatch(/Moteur IA|IA BTTSPredict|Poisson|200\+|50 000|calibration/i)
     expect(terms).not.toMatch(/analyse IA|algorithme d&apos;analyse|indice de confiance plus élevé|aucun fonds/i)
   })

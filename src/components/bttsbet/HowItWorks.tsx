@@ -22,8 +22,8 @@ const CARDS = [
   {
     step: '02',
     title: 'Sélections validées',
-    subtitle: 'PUBLIC SELECTIONS',
-    description: 'Les marchés BTTS et Over 2.5 sont affichés lorsqu’une sélection valide est présente dans le flux public. En l’absence de sélection valide, aucun pronostic n’est fabriqué localement.',
+    subtitle: 'SELECTIONS',
+    description: 'Pour chaque match retenu, une sélection BTTS ou Over 2.5 est publiée avec sa probabilité estimée. Quand aucune sélection ne se dégage, le site n’invente pas de pronostic pour remplir la page.',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 12l2 2 4-4" />
@@ -32,13 +32,13 @@ const CARDS = [
     ),
     stats: [
       { label: 'Marchés', value: 'BTTS · Over 2.5' },
-      { label: 'Publication', value: 'Flux validé' },
+      { label: 'Publication', value: 'Avant le match' },
     ],
   },
   {
     step: '03',
     title: 'Résultats vérifiés',
-    subtitle: 'PUBLIC TRACK RECORD',
+    subtitle: 'TRACK RECORD',
     description: 'Après les rencontres, les scores finaux sont contrôlés et les sélections terminées sont classées comme gagnées ou perdues. Les éléments en attente et non vérifiables restent distincts.',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

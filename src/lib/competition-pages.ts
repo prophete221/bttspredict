@@ -118,11 +118,11 @@ export function competitionMeta(slug: string, locale: Locale) {
   if (!competition) return null
   const name = competition.displayName[locale]
   const title = locale === 'fr' ? `${name} : prochains matchs et sélections` : locale === 'en' ? `${name}: upcoming matches and picks` : `${name}: المباريات المقبلة والاختيارات`
-  const description = locale === 'fr' ? `Les prochaines rencontres de ${name} disponibles dans le flux public BTTSPredict. Le calendrier n’est pas exhaustif.` : locale === 'en' ? `Upcoming ${name} matches available in BTTSPredict’s public feed. This is not a complete league schedule.` : `مباريات ${name} المقبلة المتاحة في بيانات BTTSPredict العامة؛ هذا ليس جدولاً كاملاً للبطولة.`
+  const description = locale === 'fr' ? `Pronostics BTTS et Over 2.5 pour les prochains matchs de ${name}, avec probabilités et résultats vérifiés.` : locale === 'en' ? `BTTS and Over 2.5 predictions for upcoming ${name} matches, with probabilities and checked results.` : `توقعات BTTS وOver 2.5 لمباريات ${name} المقبلة، مع الاحتمالات والنتائج الموثقة.`
   return metadata(`/competitions/${slug}`, locale, title, description)
 }
 export function competitionIndexMeta(locale: Locale) {
   const title = locale === 'fr' ? 'Prochains matchs par compétition' : locale === 'en' ? 'Upcoming football matches by competition' : 'مباريات كرة القدم المقبلة حسب البطولة'
-  const description = locale === 'fr' ? 'Parcours les prochains matchs disponibles dans le flux public BTTSPredict pour onze compétitions, avec les dates et les liens vers les calendriers ESPN.' : locale === 'en' ? 'Browse upcoming matches in BTTSPredict’s public feed across eleven competitions, with match dates and links to ESPN schedules.' : 'تصفح المباريات المقبلة في بيانات BTTSPredict العامة لإحدى عشرة بطولة، مع التواريخ وروابط جداول ESPN.'
+  const description = locale === 'fr' ? 'Pronostics BTTS et Over 2.5 pour les prochains matchs de onze compétitions : dates, probabilités et sélections du jour.' : locale === 'en' ? 'BTTS and Over 2.5 predictions for upcoming matches across eleven competitions: dates, probabilities and today’s selections.' : 'توقعات BTTS وOver 2.5 للمباريات المقبلة في إحدى عشرة بطولة: التواريخ والاحتمالات واختيارات اليوم.'
   return metadata('/competitions', locale, title, description)
 }

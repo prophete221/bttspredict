@@ -6,7 +6,7 @@ import { frEnAlternates } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Statistiques',
-  description: "Statistiques vérifiées du suivi public : taux avec dénominateurs explicites, évolution des résultats, répartition par marché et par compétition. Aucune donnée inventée, aucune projection.",
+  description: "Les résultats des pronostics BTTS et Over 2.5 en chiffres : taux de réussite, évolution et répartition par marché, calculés sur les matchs terminés.",
   alternates: frEnAlternates('/statistiques', 'fr'),
 }
 

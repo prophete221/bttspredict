@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  if (locale === 'en') return { title: 'Verified history — New public tracking', description: 'BTTSPredict public history: recorded picks and results checked after matches. No future result is guaranteed. 18+.', alternates: frEnAlternates('/historique', 'en') }
+  if (locale === 'en') return { title: 'BTTS and Over 2.5 Prediction History', description: 'See the BTTS and Over 2.5 predictions already published and how each one finished: won, lost or pending. 18+.', alternates: frEnAlternates('/historique', 'en') }
   return {}
 }
 
