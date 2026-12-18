@@ -3290,3 +3290,28 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Contrôles de cette session : fichiers de workflow et de script relus depuis GitHub ; `longLeagueNames` est présent dans `requiredSpecialStates` et le script calcule bien 88 captures attendues pour 16 routes et 2 viewports. Aucun nouveau test local, build ou contrôle visuel n'a été exécuté par cette session. Les résultats historiques documentés plus haut ne sont pas présentés comme des contrôles de ce nouveau head.
 - Sécurité : aucun push sur `main`, aucune fusion, aucun déploiement. Le run #3123 consulté avait les jobs de déploiement en état `skipped` ; aucun déploiement de production n'a été lancé par cette session.
 - Décision provisoire : PR à bloquer jusqu'à l'exécution réussie du workflow corrigé, disponibilité de l'artefact, inspection réelle des captures et réévaluation indépendante du diff complet.
+
+
+---
+
+# REVALIDATION INDÉPENDANTE ET PRÉPARATION DÉPLOIEMENT CODE-ONLY — PR #256 — 18/12/2026
+
+- Dépôt : `prophete221/bttspredict`. PR #256 : `https://github.com/prophete221/bttspredict/pull/256`. Branche : `design/cartes-decision-claire-2026-12-18`. Base main vérifiée : `f35c41edccff77b72166092721718ef119ebf262`. SHA code/workflow vérifié par les runs ci-dessous : `92365491e77b18348cefb4975d7764748bd16852`. À ce point, PR ouverte, non fusionnée ; main inchangée.
+- Cause de l'échec initial du workflow #719 : le patch avait mis `VISUAL_AUDIT_EXPECTED_ROUTE_COUNT=35` sans fournir la liste des routes, alors que `visual-audit-all-pages.mjs` découvrait 179 routes du build. La source de vérité `main` ciblait explicitement 21 routes promotionnelles. Le workflow a été corrigé pour restaurer exactement cette liste de 21 routes, après l'audit cartes indépendant 16 routes / 88 captures.
+- Correction complémentaire de l'audit cartes : vérification réelle des noms d'équipes de 18 caractères et plus (font-size, dimensions, troncature, clipping carte/viewport), capture normale ciblant une carte avec nom long ; les vérifications de ligues longues restent obligatoires. Les manifestes des deux audits portent maintenant le SHA de la tête de PR, pas le SHA synthétique de merge GitHub. Le pack bloque si le SHA, les routes, le nombre de captures, les états ou les fichiers attendus ne correspondent pas.
+- Run visuel GitHub #722, terminé avec succès le 18/12/2026 : `https://github.com/prophete221/bttspredict/actions/runs/50392032152`.
+  - Cartes : 16/16 routes, 88/88 captures, 5 planches, zéro échec ; états spéciaux tous vrais (noms d'équipes longs, ligues longues, cotes manquantes, forme présente/absente, VIP).
+  - Contrôles mesurés : 76/76 vérifications de noms d'équipes longs lisibles ; 56/56 vérifications de ligues longues lisibles. Exemple réel : « Brighton & Hove Albion » rendu sur 2 lignes à 14,5 px ; « English League Two » à 12,5 px ; aucune troncature ni clipping.
+  - Audit pages promotionnelles : 21/21 routes, 126/126 captures, 6 dimensions/tailles de viewport, 0 échec ; langues FR 8, EN 8, AR 5.
+  - Les deux manifestes portent le head exact `92365491e77b18348cefb4975d7764748bd16852`. Pack et artefacts vérifiés/téléchargés, captures FR/EN/AR et RTL inspectées.
+- Artefacts GitHub du run #722 (rétention 14 jours, expiration 01/01/2027) :
+  - `bttspredict-visual-review-evidence` — ID `17270430108`, pack combiné (manifestes, inventaire, captures et planches).
+  - `bttspredict-prediction-cards-visual-audit` — ID `17269378795`.
+  - `bttspredict-modified-pages-visual-audit` — ID `17269976921`.
+- Run CI GitHub #3130, terminé avec succès : `https://github.com/prophete221/bttspredict/actions/runs/50392032114`. Tests : 162 fichiers, 1 257 tests passés ; Python 54/54 ; lint, typecheck et build statique réussis. Les étapes ESPN/Gemini de génération/enrichissement et le job deploy sont `skipped` sur l'événement PR, comme attendu ; aucun déploiement n'a eu lieu.
+- Diff vérifié : composants de cartes Concept C, présentation/CSS, transmission de champs de forme déjà présents dans les données, tests, scripts/workflow d'audit et documentation. Aucun fichier SEO de page, route, metadata, canonical, hreflang, JSON-LD, code promo, lien affilié, offre, condition VIP, calcul/probabilité, match/historique, API, paiement, archive ou fichier de données publiques modifié.
+- Contrôle presse-papiers : helper local vérifié ; succès/échec FR/EN/AR, le message de succès n'est affiché qu'après copie réelle. Tests vérifient sélection de marché, `aria-pressed`, contenu exact et échec honnête.
+- Protections : aucun push sur `main`, aucune fusion, aucun déploiement à ce stade. L'autorisation du propriétaire dans cette conversation couvre maintenant la publication code-only via PR, sous réserve du contrôle final du nouveau head après cette mise à jour documentaire.
+- Publication autorisée à préparer : fusion PR uniquement, titre de commit contenant exactement les marqueurs `[code-only] [site-wide-cards]`. Le workflow de production doit prouver `codeOnly=true` et `renderedPages=true` dans le plan d'upload avant FTP ; données et archives exclues ; aucun prune, rafraîchissement sportif, VIP ou génération de données. Vérifier ensuite les 16 routes en production et les écussons ESPN.
+- Réserve connue hors périmètre : certains libellés du teaser VIP restent en anglais sur la page arabe, comportement préexistant ; aucune condition VIP n'a été modifiée. À traiter séparément si autorisé.
+- État à la fin de cette étape : PR #256 prête pour dernier contrôle de tête et publication code-only, mais non fusionnée et non déployée.

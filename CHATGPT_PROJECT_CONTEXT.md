@@ -581,3 +581,13 @@ Branche `design/cartes-decision-claire-2026-12-18`, base main `f35c41e`, head au
 - Workflow : audit cartes 16 routes / 88 captures, sortie isolée `visual-card-audit/`; audit de toutes les routes du build avec attendu 35 ; manifeste + inventaire + captures cartes intégrés au pack ; artefact `bttspredict-prediction-cards-visual-audit` avec `if: always()`, 14 jours, `if-no-files-found: error`.
 - Aucun run n'a été déclenché sur le nouveau head par l'intégration GitHub ; aucun outil `workflow_dispatch` n'est exposé dans la connexion. Le run visuel #716 est ancien et ne prouve pas le nouveau workflow. Statut combiné du nouveau head sans checks. Le propriétaire doit lancer manuellement le workflow et vérifier l'artefact.
 - Aucun test local, build ou capture nouvelle dans cette session ; ne pas réutiliser les anciens résultats comme preuve du nouveau head. PR non fusionnée, aucun déploiement, aucun push main.
+
+
+## 2026-12-18 — PR #256 : workflow visuel corrigé et prêt pour décision code-only
+- Branche `design/cartes-decision-claire-2026-12-18`, base main `f35c41edccff77b72166092721718ef119ebf262`, SHA testé `92365491e77b18348cefb4975d7764748bd16852`. PR #256 ouverte, pas fusionnée.
+- Cause du run #719 : attendu 35 sans liste explicite alors que le script découvrait 179 routes. Le workflow a été réaligné sur la liste réelle de 21 pages promotionnelles de main, en gardant l'audit cartes 16 routes / 88 captures séparé.
+- Run #722 succès : 16/16 routes cartes, 88/88 captures ; 21/21 pages promotionnelles, 126/126 captures ; manifestes head SHA exact ; artefacts dédiés et pack combiné publiés. 76 contrôles de noms d'équipes longs et 56 contrôles de ligues longues, tous lisibles.
+- Run CI #3130 succès : 1 257 tests, Python 54 tests, lint, typecheck et build verts ; job deploy skipped sur PR.
+- Le pack visuel a été inspecté (FR/EN/AR/RTL, mobile 390 et desktop 1440). Aucun changement SEO, commercial, sportif, VIP, paiement, API ou données publiques dans le diff.
+- Le propriétaire a autorisé le déploiement code-only dans la conversation. Publication uniquement par fusion PR avec marqueurs `[code-only] [site-wide-cards]`; exiger `codeOnly=true` et `renderedPages=true` avant FTP, données/archives exclues, puis contrôler la production page par page et les écussons ESPN. Aucune fusion ni aucun déploiement effectué à ce stade.
+- Réserve hors scope : libellés teaser VIP encore en anglais sur pages AR, conditions inchangées.
