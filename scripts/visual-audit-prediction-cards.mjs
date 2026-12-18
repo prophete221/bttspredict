@@ -39,6 +39,24 @@ const ROUTES = [
   { route: "/ar/ai-correct-score-predictions", lang: "ar", kind: "correct-score" },
 ];
 const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT || ROUTES.length);
+// Deterministic rendering clock: competition/today cards filter out matches
+// whose kickoff has passed, so an evening CI run would find empty pages for
+// competitions that played earlier that day (observed 2026-12-18 20:49 GMT:
+// Serie A 17:30/19:45 kickoffs, zero cards, audit correctly failed).
+// Freeze the browser clock to the morning of the real feed date so the audit
+// always renders the published day's real cards. Timers stay real; only
+// Date/Date.now are fixed, and only on competition routes: freezing every
+// route caused React hydration error #418 on Over/combined pages whose SSR
+// countdown text is rendered at build time (observed 2026-12-18 evening).
+// Competition cards arrive after a client fetch, so no SSR mismatch there.
+// This does not weaken any assertion.
+let AUDIT_CLOCK_ISO = process.env.VISUAL_CARD_AUDIT_CLOCK || null;
+if (!AUDIT_CLOCK_ISO) {
+  try {
+    const feed = JSON.parse(await fs.readFile(path.resolve("public/predictions.json"), "utf8"));
+    if (/^\d{4}-\d{2}-\d{2}$/.test(feed.date || "")) AUDIT_CLOCK_ISO = `${feed.date}T08:00:00.000Z`;
+  } catch { /* manifest records null; routes then depend on wall clock */ }
+}
 
 function buildFiles(route) {
   if (route === "/") return [path.join(OUT, "index.html")];
@@ -82,6 +100,7 @@ const manifest = {
   headSha: process.env.GITHUB_SHA || null,
   workflowRunId: process.env.GITHUB_RUN_ID || null,
   source: "Chromium, built branch static export, real repository data",
+  auditClockISO: AUDIT_CLOCK_ISO,
   expectedRouteCount: EXPECTED_ROUTE_COUNT,
   routeCount: ROUTES.length,
   viewports: VIEWPORTS.map(({ name, width, height }) => ({ name, width, height })),
@@ -124,6 +143,28 @@ async function inspectPage(page, item, viewport) {
       horizontalOverflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth + 1,
       longestTeamName: teamNames.sort((a, b) => b.length - a.length)[0] || "",
       longestLeagueName: leagues.sort((a, b) => b.length - a.length)[0] || "",
+      longLeagueChecks: visibleCards.flatMap(card => {
+        const cardRect = card.getBoundingClientRect();
+        return [...card.querySelectorAll(".cc3-league")]
+          .map(el => {
+            const text = el.textContent?.trim() || "";
+            const rect = el.getBoundingClientRect();
+            const style = getComputedStyle(el);
+            const truncated = el.scrollWidth > el.clientWidth + 1
+              && (style.overflowX === "hidden" || style.textOverflow === "ellipsis" || style.whiteSpace === "nowrap");
+            const clipped = rect.left < cardRect.left - 1 || rect.right > cardRect.right + 1
+              || rect.left < -1 || rect.right > innerWidth + 1;
+            const fontSize = Number.parseFloat(style.fontSize) || 0;
+            return {
+              text, length: text.length, width: rect.width, height: rect.height,
+              scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+              whiteSpace: style.whiteSpace, overflowX: style.overflowX,
+              textOverflow: style.textOverflow, fontSize, truncated, clipped,
+              readable: rect.width > 0 && rect.height > 0 && fontSize >= 11 && !truncated && !clipped,
+            };
+          })
+          .filter(check => check.length >= 18);
+      }),
       missingOddsCount: odds.filter(value => value === "—" || value === "-").length,
       formCount: forms.length,
       cardsWithoutForm: visibleCards.filter(card => !card.querySelector(".cc3-form")).length,
@@ -178,11 +219,20 @@ try {
         hasTouch: viewport.hasTouch,
         permissions: ["clipboard-read", "clipboard-write"],
       });
-      await context.addInitScript(() => {
+      await context.addInitScript((clockIso) => {
         localStorage.setItem("bttsbet_cookie_consent", JSON.stringify({
           status: "accepted", preferences: { analytics: false }, timestamp: "visual-card-audit",
         }));
-      });
+        if (clockIso) {
+          const fixed = new Date(clockIso).getTime();
+          const RealDate = Date;
+          class AuditDate extends RealDate {
+            constructor(...args) { super(...(args.length ? args : [fixed])); }
+            static now() { return fixed; }
+          }
+          window.Date = AuditDate;
+        }
+      }, item.kind === "competition" ? AUDIT_CLOCK_ISO : null);
       const page = await context.newPage();
       page.setDefaultNavigationTimeout(30000);
       page.setDefaultTimeout(15000);
@@ -246,7 +296,11 @@ try {
           throw new Error(`Horizontal overflow: document ${details.documentWidth}px, viewport ${details.viewportWidth}px`);
         }
         manifest.specialStates.longTeamNames ||= details.longestTeamName.length >= 18;
-        manifest.specialStates.longLeagueNames ||= details.longestLeagueName.length >= 18;
+        const longLeagueFailures = (details.longLeagueChecks || []).filter(check => !check.readable);
+        if (longLeagueFailures.length) {
+          throw new Error(`Long league name not readable (truncation/clipping/small font): ${JSON.stringify(longLeagueFailures.slice(0, 3))}`);
+        }
+        manifest.specialStates.longLeagueNames ||= (details.longLeagueChecks || []).some(check => check.readable);
         manifest.specialStates.missingOdds ||= details.missingOddsCount > 0;
         manifest.specialStates.formAvailable ||= details.formCount > 0;
         manifest.specialStates.formUnavailable ||= details.cardsWithoutForm > 0;
@@ -258,6 +312,7 @@ try {
         await recordCapture(page, item, viewport, "normal", normalFile, details, {
           longestTeamName: details.longestTeamName,
           longestLeagueName: details.longestLeagueName,
+          longLeagueChecks: details.longLeagueChecks,
           missingOddsCount: details.missingOddsCount,
           formCount: details.formCount,
           vipVisible: details.vipVisible,
@@ -343,7 +398,7 @@ try {
   await browser.close();
 }
 
-const requiredSpecialStates = ["longTeamNames", "missingOdds", "formAvailable", "formUnavailable", "vipVisible"];
+const requiredSpecialStates = ["longTeamNames", "longLeagueNames", "missingOdds", "formAvailable", "formUnavailable", "vipVisible"];
 for (const key of requiredSpecialStates) {
   if (!manifest.specialStates[key]) {
     manifest.failures.push({ route: "special-states", viewport: "all", message: `Mandatory special state not observed in real data: ${key}` });
@@ -351,6 +406,10 @@ for (const key of requiredSpecialStates) {
 }
 const expectedCaptures = ROUTES.length * VIEWPORTS.length * 2
   + ROUTES.filter(item => item.interactions).length * VIEWPORTS.length * 4;
+const envExpectedCaptures = Number(process.env.VISUAL_CARD_EXPECTED_CAPTURE_COUNT || expectedCaptures);
+if (envExpectedCaptures !== expectedCaptures) {
+  manifest.failures.push({ route: "manifest", viewport: "all", message: `Configured expected capture count ${envExpectedCaptures} != computed ${expectedCaptures}` });
+}
 manifest.expectedCaptureCount = expectedCaptures;
 manifest.captureCount = manifest.captures.length;
 if (manifest.captureCount !== expectedCaptures) {
