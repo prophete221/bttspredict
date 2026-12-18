@@ -12,24 +12,24 @@ const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: (
 const COPY = {
   fr: {
     eyebrow: 'Matchs classés par compétition', title: 'Prochains matchs par compétition',
-    intro: 'Parcours les prochaines rencontres disponibles dans le flux public BTTSPredict.',
+    intro: 'Les prochains matchs avec un pronostic BTTS ou Over 2.5, compétition par compétition.',
     count: (n: number) => `${n} rencontre${n > 1 ? 's' : ''} à venir`, updated: 'Données publiées le', open: 'Voir les matchs',
     note: 'Ce n’est pas le calendrier exhaustif des ligues. Une compétition sans rencontre disponible est signalée comme telle. Les coups d’envoi passés sont retirés automatiquement.',
-    loading: 'Chargement…', error: 'Flux public indisponible',
+    loading: 'Chargement…', error: 'Pronostics temporairement indisponibles',
   },
   en: {
     eyebrow: 'Matches grouped by competition', title: 'Upcoming matches by competition',
-    intro: 'Browse upcoming matches available in BTTSPredict’s current public feed.',
+    intro: 'Upcoming matches with a BTTS or Over 2.5 prediction, competition by competition.',
     count: (n: number) => `${n} upcoming ${n === 1 ? 'match' : 'matches'}`, updated: 'Data published on', open: 'View matches',
     note: 'This is not a complete league schedule. Competitions with no available match are identified honestly. Past kickoffs are removed automatically.',
-    loading: 'Loading…', error: 'Public feed unavailable',
+    loading: 'Loading…', error: 'Predictions temporarily unavailable',
   },
   ar: {
     eyebrow: 'المباريات حسب البطولة', title: 'المباريات المقبلة حسب البطولة',
-    intro: 'تصفح المباريات المقبلة المتاحة في بيانات BTTSPredict العامة الحالية.',
+    intro: 'المباريات المقبلة التي نُشر لها توقع BTTS أو Over 2.5، بطولةً بطولة.',
     count: (n: number) => `${n} مباريات مقبلة`, updated: 'نُشرت البيانات في', open: 'عرض المباريات',
     note: 'هذا ليس الجدول الكامل للبطولات. يُوضح عدم توفر مباراة عند غيابها، وتُحذف المباريات التي مر موعدها تلقائياً.',
-    loading: 'جار التحميل…', error: 'البيانات العامة غير متاحة',
+    loading: 'جار التحميل…', error: 'التوقعات غير متاحة مؤقتاً',
   },
 }
 export default function CompetitionIndexContent({ locale, initialFeed }: { locale: Locale; initialFeed?: CompetitionFeedSnapshot }) {

@@ -5,13 +5,13 @@ import { getArchiveSummary } from './getArchiveSummary'
 import { frEnAlternates } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Historique vérifié — Nouveau suivi public',
-  description: 'Historique public des sélections BTTS et Over 2.5 : résultats vérifiés après les matchs, avec éléments en attente et non vérifiables séparés. 18+.',
+  title: 'Historique des pronostics BTTS et Over 2.5',
+  description: 'Retrouvez les pronostics BTTS et Over 2.5 déjà publiés et leur résultat après le match : gagné, perdu ou en attente. 18+.',
   alternates: frEnAlternates('/historique', 'fr'),
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Historique vérifié',
-    description: "Suivi public des sélections BTTS et Over 2.5. Les résultats sont vérifiés après les matchs ; les éléments en attente et non vérifiables restent distincts. Aucun résultat futur n'est garanti.",
+    title: 'Historique des pronostics',
+    description: "Les pronostics BTTS et Over 2.5 publiés, avec leur résultat vérifié après le match. Les résultats passés ne garantissent pas les résultats futurs.",
     url: 'https://bttspredict.com/historique',
     type: 'website',
   },

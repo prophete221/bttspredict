@@ -15,28 +15,28 @@ const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: (
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
 const COPY = {
   fr: {
-    eyebrow: 'Prochains matchs · Flux public', subtitle: 'Les prochaines rencontres disponibles sur BTTSPredict pour cette compétition.',
+    eyebrow: 'Prochains matchs', subtitle: 'Les prochaines rencontres disponibles sur BTTSPredict pour cette compétition.',
     updated: 'Données publiées le', count: (n: number) => `${n} rencontre${n > 1 ? 's' : ''} à venir`, time: 'GMT', scheduled: 'À venir', source: 'Calendrier ESPN',
     h1Qualifier: 'Pronostics et prochains matchs',
-    note: 'Cette liste reprend le flux public actuel, pas l’intégralité du calendrier de la ligue. Les coups d’envoi passés et les analyses non validées sont retirés. Les sélections affichées sont celles déjà publiées sur BTTSPredict (Pronostics du jour) ; aucun pronostic n’est calculé localement sur cette page.',
-    index: 'Toutes les compétitions', center: 'Voir les pronostics', loading: 'Chargement du flux public…', error: 'Le flux public est temporairement indisponible. Aucun ancien calendrier n’est affiché à sa place.',
-    empty: 'Aucune prochaine rencontre avec pronostic disponible dans le flux public pour cette compétition. Consulte le calendrier ESPN pour les autres rencontres.', yes: 'Oui', no: 'Non',
+    note: 'Cette liste ne contient que les rencontres de la compétition pour lesquelles un pronostic est publié, pas l’intégralité du calendrier de la ligue.',
+    index: 'Toutes les compétitions', center: 'Voir les pronostics', loading: 'Chargement des pronostics…', error: 'Les pronostics sont temporairement indisponibles.',
+    empty: 'Aucun pronostic publié pour les prochains matchs de cette compétition pour le moment.', yes: 'Oui', no: 'Non',
   },
   en: {
-    eyebrow: 'Upcoming matches · Public feed', subtitle: 'Upcoming matches available on BTTSPredict for this competition.',
+    eyebrow: 'Upcoming matches', subtitle: 'Upcoming matches available on BTTSPredict for this competition.',
     updated: 'Data published on', count: (n: number) => `${n} upcoming ${n === 1 ? 'match' : 'matches'}`, time: 'GMT', scheduled: 'Upcoming', source: 'ESPN fixtures',
     h1Qualifier: 'Predictions and upcoming matches',
-    note: 'This list reads the current public feed, not the complete league schedule. Past kickoffs and unvalidated analyses are removed. Picks shown here are the ones already published on BTTSPredict (today’s predictions); none are calculated on this page.',
-    index: 'All competitions', center: 'View predictions', loading: 'Loading the public feed…', error: 'The public feed is temporarily unavailable. No old schedule is displayed in its place.',
-    empty: 'No upcoming match with a prediction is available in the public feed for this competition. See ESPN for other fixtures.', yes: 'Yes', no: 'No',
+    note: 'This list only contains matches in this competition for which a prediction is published, not the complete league schedule.',
+    index: 'All competitions', center: 'View predictions', loading: 'Loading predictions…', error: 'Predictions are temporarily unavailable.',
+    empty: 'No prediction is published for upcoming matches in this competition yet.', yes: 'Yes', no: 'No',
   },
   ar: {
-    eyebrow: 'المباريات المقبلة · البيانات العامة', subtitle: 'المباريات المقبلة المتاحة على BTTSPredict لهذه البطولة.',
+    eyebrow: 'المباريات المقبلة', subtitle: 'المباريات المقبلة المتاحة على BTTSPredict لهذه البطولة.',
     updated: 'نُشرت البيانات في', count: (n: number) => `${n} مباريات مقبلة`, time: 'GMT', scheduled: 'مقبلة', source: 'جدول مباريات ESPN',
     h1Qualifier: 'التوقعات والمباريات المقبلة',
-    note: 'تعرض القائمة البيانات العامة الحالية وليس الجدول الكامل للبطولة. تُحذف المباريات التي مر موعدها والتحليلات غير المعتمدة. الاختيارات المعروضة هي نفسها المنشورة على BTTSPredict (توقعات اليوم)، ولا تُحسب التوقعات محلياً في هذه الصفحة.',
-    index: 'جميع البطولات', center: 'عرض التوقعات', loading: 'جار تحميل البيانات العامة…', error: 'البيانات العامة غير متاحة مؤقتاً. لن يُعرض جدول قديم بدلاً منها.',
-    empty: 'لا توجد مباراة مقبلة مع توقع متاح في البيانات العامة لهذه البطولة. راجع ESPN للمباريات الأخرى.', yes: 'نعم', no: 'لا',
+    note: 'تضم هذه القائمة فقط مباريات البطولة التي نُشر لها توقع، وليست جدول البطولة الكامل. تُحذف المباريات التي مرّ موعدها تلقائياً.',
+    index: 'جميع البطولات', center: 'عرض التوقعات', loading: 'جار تحميل التوقعات…', error: 'التوقعات غير متاحة مؤقتاً.',
+    empty: 'لا يوجد توقع منشور لمباريات هذه البطولة المقبلة حتى الآن. راجع ESPN لبقية المباريات.', yes: 'نعم', no: 'لا',
   },
 }
 

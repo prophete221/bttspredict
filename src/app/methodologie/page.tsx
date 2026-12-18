@@ -38,20 +38,20 @@ export default function MethodologiePage() {
               style={{ fontFamily: 'Poppins, sans-serif' }}
             />
             <p className="text-base text-[#9DABBB] leading-relaxed">
-              BTTSPredict publie des sélections BTTS (Both Teams To Score) et Over 2.5 publiées uniquement après validation par le flux public. Cette page présente les marchés, les contrôles de publication, les sources de données et leurs limites.
+              Sur BTTSPredict, chaque pronostic porte sur l'un de deux marchés : BTTS, les deux équipes marquent, ou Over 2.5, au moins trois buts dans le match. Cette page explique comment lire ces pronostics, d'où viennent les informations affichées et ce qu'elles ne permettent pas de conclure.
             </p>
           </header>
 
           {/* Section 1 — Approche générale */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              1. Source des pronostics
+              1. Ce que vous voyez sur le site
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-              Chaque sélection BTTS ou Over 2.5 publiée sur BTTSPredict a passé les contrôles prévus avant sa mise en ligne. Les probabilités affichées correspondent à la sélection validée.
+              Chaque carte de pronostic présente le match, le marché choisi, la sélection retenue et la probabilité qui lui est associée. Cette probabilité est une estimation : elle aide à comparer les matchs entre eux, elle ne dit pas ce qui va se passer sur le terrain.
             </p>
             <p className="text-sm text-[#9DABBB] leading-relaxed">
-              Le calendrier et les scores permettent d’identifier les rencontres et de suivre leur résultat. Un match apparaît dans les pronostics uniquement lorsqu’une sélection valide est disponible.
+              Tous les matchs du calendrier ne donnent pas lieu à un pronostic. Seules les rencontres pour lesquelles une sélection a été retenue apparaissent dans les listes, ce qui explique qu'un match connu puisse ne pas y figurer.
             </p>
           </section>
 
@@ -61,24 +61,24 @@ export default function MethodologiePage() {
               2. Sources de données
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-4">
-              BTTSPredict utilise deux sources de données publiques :
+              Les calendriers, scores et logos d'équipes proviennent de sources sportives publiques :
             </p>
             <div className="space-y-3">
               <div className="p-4 rounded-xl" style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
                 <h3 className="text-base font-bold mb-2 text-[#F2F6FA]">ESPN</h3>
                 <p className="text-xs text-[#9DABBB] leading-relaxed">
-                  Source publique gratuite. Utilisée pour récupérer le calendrier des matchs, les scores finaux et les logos d'équipes. Couvre les principales ligues européennes et nord-américaines.
+                  Calendrier des matchs, scores et logos d'équipes, pour les principales ligues européennes et nord-américaines.
                 </p>
               </div>
               <div className="p-4 rounded-xl" style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
                 <h3 className="text-base font-bold mb-2 text-[#F2F6FA]">TheSportsDB</h3>
                 <p className="text-xs text-[#9DABBB] leading-relaxed">
-                  Source publique gratuite, utilisée en complément d'ESPN pour la vérification des scores finaux sur les matchs non couverts par la source principale.
+                  Source complémentaire, utilisée pour confirmer certains scores finaux.
                 </p>
               </div>
             </div>
             <p className="text-xs text-[#9DABBB] mt-4 leading-relaxed">
-              Ces sources fournissent du contexte de calendrier et de vérification. Les actualités et photos de contexte utilisent des sources distinctes, avec leurs dates et attributions ; elles ne créent ni ne remplacent les sélections publiées.
+              Ces informations servent de contexte : identifier le match, suivre son score, vérifier son résultat. Elles ne constituent pas, à elles seules, un pronostic.
             </p>
           </section>
 
@@ -95,7 +95,7 @@ export default function MethodologiePage() {
                 <div>
                   <h3 className="text-sm font-bold text-[#F2F6FA] mb-1">BTTS (Both Teams To Score)</h3>
                   <p className="text-xs text-[#9DABBB] leading-relaxed">
-                    Pronostic : les deux équipes marquent au moins un but pendant le match.
+                    Les deux équipes marquent au moins un but chacune. Un score de 1-1, 2-1 ou 3-2 valide ce marché ; un 1-0 ou un 0-0 le fait échouer.
                   </p>
                 </div>
               </div>
@@ -106,13 +106,13 @@ export default function MethodologiePage() {
                 <div>
                   <h3 className="text-sm font-bold text-[#F2F6FA] mb-1">Over 2.5 goals</h3>
                   <p className="text-xs text-[#9DABBB] leading-relaxed">
-                    Pronostic : le total des buts du match est supérieur ou égal à 3.
+                    Le match compte au moins trois buts au total, peu importe qui les marque. Un 2-1 valide ce marché, un 1-1 non.
                   </p>
                 </div>
               </div>
             </div>
             <p className="text-xs text-[#9DABBB] mt-3 leading-relaxed">
-              Le flux public validé ne publie actuellement que les marchés BTTS et Over 2.5. Aucun score exact ni combiné calculé localement n&apos;est ajouté à ces sélections.
+              Les pronostics gratuits du site portent sur ces deux marchés. Lorsqu'un score exact ou un marché complémentaire est affiché, il est présenté séparément, avec sa propre estimation.
             </p>
           </section>
 
@@ -122,41 +122,41 @@ export default function MethodologiePage() {
               4. Ligues couvertes
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-              Le flux peut présenter des éléments de contexte comme la forme récente, les cotes, la compétition ou le nombre de matchs disponibles. Ces informations complètent l’analyse, mais seules les sélections validées sont publiées comme pronostics.
+              Autour de chaque pronostic, vous pouvez trouver des éléments de contexte lorsqu'ils sont disponibles : forme récente des équipes, cotes, compétition. Ils aident à lire la rencontre, sans remplacer la sélection affichée.
             </p>
             <p className="text-sm text-[#9DABBB] leading-relaxed">
-              Onze compétitions sont configurées avec des pages dédiées. Le flux public ne représente pas le calendrier complet des championnats. Une rencontre n&apos;apparaît comme pronostic que si un pick valide existe ; les dates et marchés visibles dépendent donc des données effectivement publiées.
+              Onze compétitions disposent de pages dédiées sur le site. La liste des pronostics ne reprend pas le calendrier complet des championnats : elle ne contient que les rencontres pour lesquelles une sélection est publiée.
             </p>
           </section>
 
           {/* Section 5 — Contrôles avant publication */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              5. Contrôles avant publication
+              5. Avant la publication d'un pronostic
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-              Les contrôles du flux public portent notamment sur :
+              Avant d'apparaître sur le site, chaque pronostic est vérifié sur des points simples :
             </p>
             <ul className="space-y-2 text-sm text-[#9DABBB]">
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Contrôle de validation et marché pris en charge (BTTS ou Over 2.5).</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Identité du match, date et heure de coup d&apos;envoi vérifiables.</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Doublons et marchés contradictoires écartés lors de la fusion des flux.</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Rencontres déjà commencées retirées des listes de pronostics à venir.</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Tous les picks valides à venir sont affichés, sans coupure fixe à J+7.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Le marché est bien BTTS ou Over 2.5, avec une sélection claire.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Le match, sa date et son heure de coup d&apos;envoi sont identifiés sans ambiguïté.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Aucun doublon, et aucune sélection contradictoire pour le même match.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Les matchs déjà commencés ne figurent plus parmi les pronostics à venir.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Les pronostics à venir restent visibles jusqu'au coup d&apos;envoi.</span></li>
             </ul>
           </section>
 
           {/* Section 6 — Couverture et robustesse */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              6. Couverture et robustesse
+              6. Ce que les chiffres ne disent pas
             </h2>
             <div className="p-4 rounded-xl" style={{ backgroundColor: 'rgba(47, 125, 255, 0.06)', border: '1px solid rgba(47, 125, 255, 0.2)' }}>
               <ul className="space-y-2 text-sm text-[#9DABBB]">
-                <li>• La liste publiée contient les sélections validées, pas un calendrier exhaustif des ligues.</li>
-                <li>• Les statistiques d&apos;équipe, les cotes et la forme récente restent des données de contexte.</li>
-                <li>• Un score de qualité des données n&apos;est pas une probabilité de gain.</li>
-                <li>• Les marchés non pris en charge et les matchs sans pick valide ne sont pas complétés par un calcul local.</li>
+                <li>• La liste des pronostics n'est pas le calendrier complet des championnats.</li>
+                <li>• Forme récente, cotes et statistiques d&apos;équipe sont des éléments de contexte, pas des certitudes.</li>
+                <li>• Une probabilité élevée ne transforme jamais un match en résultat acquis.</li>
+                <li>• Quand aucune sélection n'est retenue pour un match, le site n'invente pas de pronostic pour remplir la page.</li>
               </ul>
             </div>
           </section>
@@ -164,42 +164,42 @@ export default function MethodologiePage() {
           {/* Section 7 - Sélections publiques */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              7. Sélections publiques
+              7. Lire les listes de pronostics
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-              Par défaut, la page affiche tous les picks valides du flux public, marché par marché : elle ne choisit pas un « top 3 » et ne calcule pas de combiné. Les filtres facultatifs peuvent réduire la liste affichée, mais ils ne créent ni ne modifient les picks.
+              Les listes présentent les pronostics marché par marché, sans classement artificiel. Les filtres proposés servent uniquement à réduire l'affichage, par exemple pour ne voir que le BTTS ou qu'une compétition.
             </p>
             <ul className="space-y-2 text-sm text-[#9DABBB]">
-              <li>• Les sélections BTTS et Over 2.5 sont affichées séparément.</li>
-              <li>• Les valeurs visibles proviennent des sélections publiées ; le site ne crée pas de sélection à partir des statistiques de contexte.</li>
-              <li>• Les coups d&apos;envoi passés, doublons et marchés contradictoires ne sont pas affichés comme picks à venir.</li>
+              <li>• BTTS et Over 2.5 sont affichés séparément, chacun avec sa probabilité.</li>
+              <li>• Comparez les probabilités entre matchs du même marché plutôt qu'entre marchés différents.</li>
+              <li>• Un pronostic dont le match a commencé bascule dans le suivi des résultats.</li>
             </ul>
           </section>
 
-          {/* Section 8 — Suivi public */}
+          {/* Section 8 — Historique */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              8. Suivi public vérifiable
+              8. L'historique des résultats
             </h2>
             <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-              Une nouvelle période de suivi public a été lancée le <strong className="text-[#F2F6FA]">8 août 2026</strong>. Tous les pronostics publiés à partir de cette date sont :
+              Depuis le <strong className="text-[#F2F6FA]">8 août 2026</strong>, chaque pronostic publié est conservé tel quel et son résultat est ajouté après le match :
             </p>
             <ul className="space-y-2 text-sm text-[#9DABBB]">
-              <li>• Enregistrés dans une archive quotidienne horodatée et immuable.</li>
-              <li>• Comparés au score final à partir des sources sportives disponibles.</li>
-              <li>• Comptabilisés en temps réel dans les statistiques publiques (taux, tendance 14 jours).</li>
-              <li>• Conservés sans modification rétroactive — un pronostic publié ne change jamais.</li>
+              <li>• Le pronostic publié ne change jamais après coup.</li>
+              <li>• Le résultat est établi à partir du score final du match.</li>
+              <li>• Gagnés, perdus et en attente sont comptés séparément dans l'historique.</li>
+              <li>• Vous pouvez consulter cet historique à tout moment pour juger sur pièces.</li>
             </ul>
           </section>
 
           {/* Section 9 — Probabilité et transparence */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              9. Probabilité et transparence
+              9. Probabilité, pas certitude
             </h2>
             <div className="p-4 rounded-xl" style={{ backgroundColor: 'rgba(47, 125, 255, 0.06)', border: '1px solid rgba(47, 125, 255, 0.2)' }}>
               <p className="text-sm text-[#9DABBB] leading-relaxed mb-3">
-                La probabilité affichée correspond à l’estimation associée au marché sélectionné. Elle ne doit pas être interprétée comme un taux de réussite historique ni comme une certitude.
+                La probabilité affichée est l'estimation associée à la sélection. Ce n'est ni un taux de réussite passé, ni une promesse : un pronostic estimé à 70 % échoue, en moyenne, environ trois fois sur dix.
               </p>
               <p className="text-sm text-[#9DABBB] leading-relaxed">
                 <strong className="text-[#2F7DFF]">Aucun résultat futur n'est garanti.</strong> Les paris sportifs comportent un risque de perte. Ne pariez jamais plus que ce que vous pouvez vous permettre de perdre. 18+.

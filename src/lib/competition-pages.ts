@@ -118,11 +118,11 @@ export function competitionMeta(slug: string, locale: Locale) {
   if (!competition) return null
   const name = competition.displayName[locale]
   const title = locale === 'fr' ? `${name} : prochains matchs et sélections` : locale === 'en' ? `${name}: upcoming matches and picks` : `${name}: المباريات المقبلة والاختيارات`
-  const description = locale === 'fr' ? `Les prochaines rencontres de ${name} disponibles dans le flux public BTTSPredict. Le calendrier n’est pas exhaustif.` : locale === 'en' ? `Upcoming ${name} matches available in BTTSPredict’s public feed. This is not a complete league schedule.` : `مباريات ${name} المقبلة المتاحة في بيانات BTTSPredict العامة؛ هذا ليس جدولاً كاملاً للبطولة.`
+  const description = locale === 'fr' ? `Prochains matchs de ${name} avec un pronostic BTTS ou Over 2.5 publié : dates, heures et probabilités affichées.` : locale === 'en' ? `Upcoming ${name} matches with a published BTTS or Over 2.5 prediction: dates, kick-off times and displayed probabilities.` : `مباريات ${name} المقبلة التي نُشر لها توقع BTTS أو Over 2.5: التواريخ وأوقات الانطلاق والاحتمالات المعروضة.`
   return metadata(`/competitions/${slug}`, locale, title, description)
 }
 export function competitionIndexMeta(locale: Locale) {
   const title = locale === 'fr' ? 'Prochains matchs par compétition' : locale === 'en' ? 'Upcoming football matches by competition' : 'مباريات كرة القدم المقبلة حسب البطولة'
-  const description = locale === 'fr' ? 'Parcours les prochains matchs disponibles dans le flux public BTTSPredict pour onze compétitions, avec les dates et les liens vers les calendriers ESPN.' : locale === 'en' ? 'Browse upcoming matches in BTTSPredict’s public feed across eleven competitions, with match dates and links to ESPN schedules.' : 'تصفح المباريات المقبلة في بيانات BTTSPredict العامة لإحدى عشرة بطولة، مع التواريخ وروابط جداول ESPN.'
+  const description = locale === 'fr' ? 'Prochains matchs avec un pronostic BTTS ou Over 2.5 publié dans onze compétitions : dates, heures et probabilités affichées.' : locale === 'en' ? 'Upcoming matches with a published BTTS or Over 2.5 prediction across eleven competitions: dates, kick-off times and displayed probabilities.' : 'المباريات المقبلة التي نُشر لها توقع BTTS أو Over 2.5 في إحدى عشرة بطولة: التواريخ وأوقات الانطلاق والاحتمالات المعروضة.'
   return metadata('/competitions', locale, title, description)
 }

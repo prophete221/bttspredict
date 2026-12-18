@@ -88,30 +88,42 @@ export interface WinHistory {
   }
 }
 
+
+// Présentation localisée de la sélection (les données sources restent intactes).
+function localizePrediction(value: string | undefined, lang: string): string {
+  if (!value) return '—'
+  const v = value.trim()
+  const yes = ['Oui', 'Yes', 'نعم']
+  const no = ['Non', 'No', 'لا']
+  if (yes.includes(v)) return lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui'
+  if (no.includes(v)) return lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non'
+  return v
+}
+
 export default function HistoriqueClient({ initialData, archiveSummary }: { initialData: WinHistory | null; archiveSummary: ArchiveSummary | null }) {
   const { lang } = useLanguage()
-  const copy = lang === 'fr' ? { loading: 'Chargement de l’historique vérifié…', error: 'Erreur de récupération des données', retry: 'Réessayer', newTracking: 'Nouveau suivi public', title: 'Historique vérifié', intro: 'Consultez les résultats vérifiés des sélections BTTS et Over 2.5 publiées.', launch: 'Nouvelle période de suivi publique' } : lang === 'en' ? { loading: 'Loading verified history…', error: 'Unable to retrieve the data', retry: 'Try again', newTracking: 'New public tracking period', title: 'Verified history', intro: 'Browse verified results for published BTTS and Over 2.5 selections.', launch: 'New public tracking period' } : { loading: 'جار تحميل السجل الموثق…', error: 'تعذر استرجاع البيانات', retry: 'إعادة المحاولة', newTracking: 'فترة تتبع عامة جديدة', title: 'السجل الموثق', intro: 'اطّلع على النتائج الموثقة لاختيارات BTTS وOver 2.5 المنشورة.', launch: 'فترة تتبع عامة جديدة' }
+  const copy = lang === 'fr' ? { loading: 'Chargement de l’historique vérifié…', error: 'Erreur de récupération des données', retry: 'Réessayer', newTracking: 'Résultats vérifiés', title: 'Historique des pronostics', intro: 'Chaque pronostic BTTS et Over 2.5 publié, avec son résultat une fois le match terminé.', launch: 'Un historique qui se construit match après match' } : lang === 'en' ? { loading: 'Loading verified history…', error: 'Unable to retrieve the data', retry: 'Try again', newTracking: 'Checked results', title: 'Prediction history', intro: 'Every published BTTS and Over 2.5 prediction, with its result once the match is over.', launch: 'A record built match after match' } : { loading: 'جار تحميل السجل الموثق…', error: 'تعذر استرجاع البيانات', retry: 'إعادة المحاولة', newTracking: 'نتائج موثقة', title: 'سجل التوقعات', intro: 'كل توقعات BTTS وOver 2.5 المنشورة، مع نتيجتها بعد انتهاء المباراة.', launch: 'سجل يُبنى مباراة بعد مباراة' }
   const [data, setData] = useState<WinHistory | null>(initialData)
   const [loading, setLoading] = useState(!initialData)
   const [error, setError] = useState<string | null>(null)
 
   // Chaînes complémentaires (historiquement codées en dur en FR — corrigé Vague 2)
   const t = lang === 'fr' ? {
-    trendTitle: 'Tendance des résultats vérifiés sur 14 jours', tableTitle: 'Historique des pronostics BTTS', methodLink: 'Méthodologie du modèle',
+    trendTitle: 'Résultats des 14 derniers jours', tableTitle: 'Pronostics BTTS terminés', methodLink: 'Comment lire nos pronostics',
     thDate: 'Date', thMatch: 'Match', thMarket: 'Marché', thPred: 'Prévision', thScore: 'Score', thResult: 'Résultat',
     rateGlobal: 'Taux global', winShort: 'W', loseShort: 'L', verifiedWord: 'vérifiés', goldRateLabel: 'Taux Gold',
-    wonBadge: 'Gagné', lostBadge: 'Perdu', pendingBadge: 'En attente', emptyTable: 'Aucun pronostic vérifié pour le moment.',
+    wonBadge: 'Gagné', lostBadge: 'Perdu', pendingBadge: 'En attente', emptyTable: 'Aucun pronostic terminé pour le moment.',
     emptyTableHint: (d: string) => `Les pronostics publiés à partir du ${d} seront vérifiés après les matchs, à partir des scores finaux disponibles.`,
     verifiedCountLabel: (n: number) => `${n} vérifiés`, todayLink: 'Voir les pronostics du jour',
   } : lang === 'en' ? {
-    trendTitle: '14-day verified-results trend', tableTitle: 'BTTS prediction history', methodLink: 'Model methodology',
+    trendTitle: 'Results over the last 14 days', tableTitle: 'Finished BTTS predictions', methodLink: 'How to read our predictions',
     thDate: 'Date', thMatch: 'Match', thMarket: 'Market', thPred: 'Prediction', thScore: 'Score', thResult: 'Result',
     rateGlobal: 'Overall rate', winShort: 'W', loseShort: 'L', verifiedWord: 'verified', goldRateLabel: 'Gold rate',
-    wonBadge: 'Won', lostBadge: 'Lost', pendingBadge: 'Pending', emptyTable: 'No verified prediction yet.',
+    wonBadge: 'Won', lostBadge: 'Lost', pendingBadge: 'Pending', emptyTable: 'No finished prediction yet.',
     emptyTableHint: (d: string) => `Predictions published from ${d} will be checked after the matches using available final scores.`,
     verifiedCountLabel: (n: number) => `${n} verified`, todayLink: 'View today’s predictions',
   } : {
-    trendTitle: 'اتجاه 14 يوماً', tableTitle: 'سجل توقعات BTTS', methodLink: 'منهجية النموذج',
+    trendTitle: 'نتائج آخر 14 يوماً', tableTitle: 'توقعات BTTS المنتهية', methodLink: 'كيف تقرأ توقعاتنا',
     thDate: 'التاريخ', thMatch: 'المباراة', thMarket: 'السوق', thPred: 'التوقع', thScore: 'النتيجة', thResult: 'الحالة',
     rateGlobal: 'المعدل الإجمالي', winShort: 'ف', loseShort: 'خ', verifiedWord: 'موثق', goldRateLabel: 'معدل Gold',
     wonBadge: 'فاز', lostBadge: 'خسر', pendingBadge: 'قيد الانتظار', emptyTable: 'لا توجد توقعات موثقة بعد.',
@@ -284,17 +296,17 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
                           {h.market === 'btts' ? 'BTTS' : 'Over 2.5'}
                         </span>
                       </td>
-                      <td className="py-2 px-3 text-right text-[#9DABBB]">{h.prediction || '—'}</td>
+                      <td className="py-2 px-3 text-right text-[#9DABBB]">{localizePrediction(h.prediction, lang)}</td>
                       <td className="py-2 px-3 text-center text-[#9DABBB]">{h.finalScore}</td>
                       <td className="py-2 px-3 text-center">
                         {isWon ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold tracking-win-badge"
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold whitespace-nowrap tracking-win-badge"
                             style={{ backgroundColor: 'rgba(52, 211, 153, 0.13)', color: '#4CC38A' }}>
                             <span className="inline-block w-1.5 h-1.5 rounded-full tracking-win-dot" style={{ backgroundColor: '#4CC38A' }} aria-hidden="true" />
                             {t.wonBadge}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold"
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold whitespace-nowrap"
                             style={{ backgroundColor: 'rgba(248, 113, 113, 0.13)', color: '#F87171' }}>
                             <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#F87171' }} aria-hidden="true" />
                             {t.lostBadge}
