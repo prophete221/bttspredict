@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-18T06:09:27.425Z",
+  "generatedAt": "2026-12-18T06:23:08.991Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -18,9 +18,9 @@
     "total": 1121,
     "won": 819,
     "lost": 302,
-    "pending": 101,
+    "pending": 103,
     "unverifiable": 484,
-    "archivedTotal": 1706,
+    "archivedTotal": 1708,
     "rate": 73.1,
     "gold": {
       "total": 910,
@@ -54,14 +54,14 @@
         "total": 5,
         "won": 4,
         "lost": 1,
-        "rate": 80.0
+        "rate": 80
       },
       {
         "date": "2026-12-04",
         "total": 22,
         "won": 11,
         "lost": 11,
-        "rate": 50.0
+        "rate": 50
       },
       {
         "date": "2026-12-05",
@@ -75,7 +75,7 @@
         "total": 31,
         "won": 31,
         "lost": 0,
-        "rate": 100.0
+        "rate": 100
       },
       {
         "date": "2026-12-07",
@@ -110,7 +110,7 @@
         "total": 30,
         "won": 18,
         "lost": 12,
-        "rate": 60.0
+        "rate": 60
       },
       {
         "date": "2026-12-12",
@@ -138,20 +138,20 @@
         "total": 3,
         "won": 3,
         "lost": 0,
-        "rate": 100.0
+        "rate": 100
       },
       {
         "date": "2026-12-17",
         "total": 7,
         "won": 7,
         "lost": 0,
-        "rate": 100.0
+        "rate": 100
       }
     ],
     "period": {
-      "from": "2026-08-20",
-      "to": "2026-12-17",
-      "days": 93
+      "from": "2026-08-19",
+      "to": "2026-12-18",
+      "days": 120
     }
   },
   "history": [
