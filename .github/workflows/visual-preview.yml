@@ -106,6 +106,8 @@ jobs:
 
       - name: Prepare compact visual review evidence
         if: success()
+        env:
+          VISUAL_AUDIT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs/promises'
@@ -130,7 +132,23 @@ jobs:
           }
           await fs.cp('visual-card-audit', path.join(dest, 'prediction-cards'), { recursive: true })
           const cardManifest = JSON.parse(await fs.readFile(path.join('visual-card-audit', 'manifest.json'), 'utf8'))
-          console.log(`VISUAL_REVIEW_PACK routes=${manifest.pages.length} captures=${captureCount} cardRoutes=${cardManifest.routeCount} cardCaptures=${cardManifest.captureCount}`)
+          const expectedHead = process.env.VISUAL_AUDIT_HEAD_SHA
+          if (!expectedHead || manifest.headSha !== expectedHead || cardManifest.headSha !== expectedHead) {
+            throw new Error("Audit manifest head mismatch: expected=" + expectedHead + ", pages=" + manifest.headSha + ", cards=" + cardManifest.headSha)
+          }
+          if (manifest.routeCount !== 21 || manifest.pages.length !== 21 || manifest.captureCount !== 126 || manifest.completed !== 21 || manifest.failures.length !== 0 || captureCount !== 126) {
+            throw new Error("Promotional audit incomplete: routes=" + manifest.routeCount + "/" + manifest.pages.length + ", captures=" + manifest.captureCount + "/" + captureCount + ", completed=" + manifest.completed + ", failures=" + manifest.failures.length)
+          }
+          if (cardManifest.routeCount !== 16 || cardManifest.expectedRouteCount !== 16 || cardManifest.captureCount !== 88 || cardManifest.expectedCaptureCount !== 88 || cardManifest.failures.length !== 0 || !Object.values(cardManifest.specialStates || {}).every(Boolean)) {
+            throw new Error("Card audit incomplete: routes=" + cardManifest.routeCount + ", captures=" + cardManifest.captureCount + "/" + cardManifest.expectedCaptureCount + ", failures=" + cardManifest.failures.length + ", states=" + JSON.stringify(cardManifest.specialStates))
+          }
+          const longTeams = cardManifest.captures.flatMap(capture => capture.longTeamChecks || [])
+          const longLeagues = cardManifest.captures.flatMap(capture => capture.longLeagueChecks || [])
+          if (!longTeams.length || longTeams.some(check => !check.readable) || !longLeagues.length || longLeagues.some(check => !check.readable)) {
+            throw new Error("Long-name checks missing or unreadable: teams=" + longTeams.length + ", leagues=" + longLeagues.length)
+          }
+          await fs.access(path.join(dest, 'prediction-cards', 'INVENTAIRE_CAPTURES.md'))
+          console.log("VISUAL_REVIEW_PACK head=" + expectedHead + " routes=" + manifest.routeCount + " captures=" + captureCount + " cardRoutes=" + cardManifest.routeCount + " cardCaptures=" + cardManifest.captureCount + " longTeams=" + longTeams.length + " longLeagues=" + longLeagues.length)
           NODE
 
       - name: Upload compact visual review evidence
