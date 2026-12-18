@@ -14,15 +14,15 @@ const layout = readFileSync('src/app/layout.tsx', 'utf8')
 const css = readFileSync('src/app/refonte-final-2026.css', 'utf8')
 
 describe('LOT 5 — chargement de la couche finale', () => {
-  it('se charge après art-2026.css et avant site-card-system.css (dernière importation intacte)', () => {
+  it('se charge après art-2026.css et avant site-card-system.css, Signal Noir en dernier', () => {
     const refonteIndex = layout.indexOf('./refonte-final-2026.css')
     const artIndex = layout.indexOf('./art-2026.css')
     const siteCardIndex = layout.indexOf('./site-card-system.css')
     expect(refonteIndex).toBeGreaterThan(artIndex)
     expect(siteCardIndex).toBeGreaterThan(refonteIndex)
-    // Garde art-system : site-card-system reste la dernière importation CSS.
+    // Signal Noir (18/12/2026) est la dernière importation CSS.
     const lastImport = layout.lastIndexOf('import "./')
-    expect(layout.slice(lastImport)).toContain('site-card-system.css')
+    expect(layout.slice(lastImport)).toContain('identite-signal-noir-2026.css')
   })
 })
 

@@ -1,0 +1,397 @@
+/* ════════════════════════════════════════════════════════════════════════
+   BTTSPredict — IDENTITÉ « SIGNAL NOIR » (18/12/2026)
+   Refonte artistique globale, strictement visuelle : aucun texte, titre,
+   traduction, URL, métadonnée, lien, code, offre ou donnée modifié.
+   Chargée EN DERNIER dans layout.tsx : remappe les tokens hérités des
+   couches précédentes et restyle les familles de composants existantes
+   (navigation, cartes de pronostics, boutons, VIP, promotions, tableaux).
+   Palette : noir graphite verdâtre, signal lime, sarcelle, champagne VIP.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* — Tokens Signal Noir — */
+  --sn-bg: #06090a;
+  --sn-bg-2: #090d0f;
+  --sn-surface-1: #0e1417;
+  --sn-surface-2: #141d21;
+  --sn-surface-3: #1c282e;
+  --sn-inset: #090e10;
+  --sn-text-1: #f2f6f1;
+  --sn-text-2: #b9c6bd;
+  --sn-text-3: #8fa198;
+  --sn-line: rgba(185, 198, 189, 0.13);
+  --sn-line-strong: rgba(185, 198, 189, 0.28);
+  --sn-signal: #b7e332;          /* accent principal / BTTS */
+  --sn-signal-bright: #d2f45c;
+  --sn-signal-deep: #86b31c;
+  --sn-signal-soft: rgba(183, 227, 50, 0.12);
+  --sn-signal-line: rgba(183, 227, 50, 0.38);
+  --sn-teal: #2dd4bf;            /* marché Over 2.5 */
+  --sn-teal-bright: #5eead4;
+  --sn-teal-soft: rgba(45, 212, 191, 0.12);
+  --sn-teal-line: rgba(45, 212, 191, 0.38);
+  --sn-champagne: #e6bc5a;       /* VIP */
+  --sn-champagne-bright: #f4d488;
+  --sn-champagne-deep: #b98f2e;
+  --sn-champagne-soft: rgba(230, 188, 90, 0.12);
+  --sn-champagne-line: rgba(230, 188, 90, 0.42);
+  --sn-win: #3ddc97;
+  --sn-lost: #f26d6d;
+  --sn-pending: #e8b34b;
+  --sn-r-sm: 8px;
+  --sn-r-md: 12px;
+  --sn-r-lg: 18px;
+  --sn-r-xl: 24px;
+  --sn-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 28px rgba(0, 0, 0, 0.42);
+  --sn-shadow-pop: 0 2px 8px rgba(0, 0, 0, 0.45), 0 22px 54px rgba(0, 0, 0, 0.5);
+  --sn-shadow-signal: 0 10px 30px rgba(183, 227, 50, 0.16);
+  --sn-shadow-champagne: 0 12px 34px rgba(230, 188, 90, 0.18);
+
+  /* — Remap des tokens hérités (toutes couches précédentes) — */
+  --at-bg: var(--sn-bg);
+  --at-surface-1: var(--sn-surface-1);
+  --at-surface-2: var(--sn-surface-2);
+  --at-surface-3: var(--sn-surface-3);
+  --at-inset: var(--sn-inset);
+  --at-text-1: var(--sn-text-1);
+  --at-text-2: var(--sn-text-2);
+  --at-text-3: var(--sn-text-3);
+  --at-line: var(--sn-line);
+  --at-line-strong: var(--sn-line-strong);
+  --at-accent: var(--sn-signal);
+  --at-accent-bright: var(--sn-signal-bright);
+  --at-accent-deep: var(--sn-signal-deep);
+  --at-accent-soft: var(--sn-signal-soft);
+  --at-accent-line: var(--sn-signal-line);
+  --at-lav: var(--sn-teal);
+  --at-lav-bright: var(--sn-teal-bright);
+  --at-lav-soft: var(--sn-teal-soft);
+  --at-lav-line: var(--sn-teal-line);
+  --at-win: var(--sn-win);
+  --at-lost: var(--sn-lost);
+  --at-pending: var(--sn-pending);
+  --at-shadow-1: var(--sn-shadow-card);
+  --at-shadow-2: var(--sn-shadow-pop);
+  --at-focus-ring: 0 0 0 2px var(--sn-bg), 0 0 0 4px var(--sn-signal);
+  --at-r-sm: var(--sn-r-sm);
+  --at-r-md: var(--sn-r-md);
+  --at-r-lg: var(--sn-r-lg);
+
+  --id-ink-0: var(--sn-bg);
+  --id-ink-1: var(--sn-surface-1);
+  --id-ink-2: var(--sn-surface-2);
+  --id-ink-3: var(--sn-surface-3);
+  --id-ink-glass: rgba(9, 13, 15, 0.82);
+  --id-royal: var(--sn-signal);
+  --id-volt: var(--sn-signal);
+  --id-volt-bright: var(--sn-signal-bright);
+  --id-volt-deep: var(--sn-signal-deep);
+  --id-volt-soft: var(--sn-signal-soft);
+  --id-volt-line: var(--sn-signal-line);
+  --id-btts: var(--sn-signal);
+  --id-over: var(--sn-teal);
+  --id-win: var(--sn-win);
+  --id-lose: var(--sn-lost);
+  --id-vip-gold: var(--sn-champagne);
+  --id-cta-gold: var(--sn-champagne);
+  --id-cta-gold-bright: var(--sn-champagne-bright);
+  --id-cta-gold-deep: var(--sn-champagne-deep);
+  --id-ice: var(--sn-text-1);
+  --id-mist: var(--sn-text-2);
+  --id-dim: var(--sn-text-3);
+  --id-line: var(--sn-line);
+  --id-line-strong: var(--sn-line-strong);
+  --id-shadow-card: var(--sn-shadow-card);
+  --id-shadow-pop: var(--sn-shadow-pop);
+  --id-shadow-volt: var(--sn-shadow-signal);
+
+  --bg-page: var(--sn-bg);
+  --bg-main: var(--sn-bg);
+  --bg-secondary: var(--sn-surface-1);
+  --bg-tertiary: var(--sn-surface-2);
+  --background: var(--sn-bg);
+  --card: var(--sn-surface-1);
+  --border: var(--sn-line);
+  --accent: var(--sn-signal);
+  --accent-soft: var(--sn-signal-soft);
+  --success: var(--sn-win);
+  --warning: var(--sn-pending);
+  --vip: var(--sn-champagne);
+  --vip-accent: var(--sn-champagne);
+  --vip-page-bg: var(--sn-bg);
+  --vip-page-surface: var(--sn-surface-1);
+  --vip-page-surface-2: var(--sn-surface-2);
+  --vip-page-line: var(--sn-champagne-line);
+  --vip-page-muted: var(--sn-text-2);
+  --vipx-bg: var(--sn-bg);
+  --vipx-bg-2: var(--sn-bg-2);
+  --vipx-card: var(--sn-surface-1);
+  --vipx-card-2: var(--sn-surface-2);
+  --vipx-gold: var(--sn-champagne);
+  --vipx-gold-hi: var(--sn-champagne-bright);
+  --vipx-gold-deep: var(--sn-champagne-deep);
+  --vipx-gold-soft: var(--sn-champagne-soft);
+  --vipx-line: var(--sn-line);
+  --vipx-line-faint: var(--sn-line);
+  --vipx-muted: var(--sn-text-2);
+  --vipx-text: var(--sn-text-1);
+  --vipx-shadow: var(--sn-shadow-card);
+  --vipx-shadow-gold: var(--sn-shadow-champagne);
+  --rf-bg-0: var(--sn-bg);
+  --rf-bg-1: var(--sn-bg-2);
+  --rf-surface: var(--sn-surface-1);
+  --rf-inset: var(--sn-inset);
+  --rf-text-1: var(--sn-text-1);
+  --rf-text-2: var(--sn-text-2);
+  --rf-text-3: var(--sn-text-3);
+  --rf-line: var(--sn-line);
+  --rf-line-strong: var(--sn-line-strong);
+  --rf-accent: var(--sn-signal);
+  --rf-accent-2: var(--sn-teal);
+  --rf-accent-bright: var(--sn-signal-bright);
+  --rf-gold: var(--sn-champagne);
+  --rf-win: var(--sn-win);
+  --rf-loss: var(--sn-lost);
+  --rf-pending: var(--sn-pending);
+  --bp-bg: var(--sn-bg);
+  --bp-panel: var(--sn-surface-1);
+  --bp-panel-raised: var(--sn-surface-2);
+  --bp-panel-hover: var(--sn-surface-3);
+  --bp-line: var(--sn-line);
+  --bp-line-strong: var(--sn-line-strong);
+  --bp-text: var(--sn-text-1);
+  --bp-muted: var(--sn-text-2);
+  --bp-dim: var(--sn-text-3);
+  --bp-accent: var(--sn-signal);
+  --bp-accent-soft: var(--sn-signal-soft);
+  --bp-blue: var(--sn-teal);
+  --bp-green: var(--sn-win);
+  --bp-gold: var(--sn-champagne);
+  --bp-red: var(--sn-lost);
+  --bp-warning: var(--sn-pending);
+  --btp-bg: var(--sn-bg);
+  --btp-surface: var(--sn-surface-1);
+  --btp-surface-2: var(--sn-surface-2);
+  --btp-surface-raised: var(--sn-surface-3);
+  --btp-line: var(--sn-line);
+  --btp-text: var(--sn-text-1);
+  --btp-muted: var(--sn-text-2);
+  --btp-accent: var(--sn-signal);
+  --btp-green: var(--sn-win);
+  --brand-cyan: var(--sn-teal);
+  --brand-indigo: var(--sn-signal-deep);
+  --brand-violet: var(--sn-champagne-deep);
+  --site-card-surface: linear-gradient(180deg, var(--sn-surface-2), var(--sn-surface-1));
+  --site-card-inset: var(--sn-inset);
+  --site-card-line: var(--sn-line);
+  --site-card-radius: var(--sn-r-lg);
+  --site-card-shadow: var(--sn-shadow-card);
+  --site-card-shadow-hover: var(--sn-shadow-pop);
+}
+
+/* — Fond global : noir graphite, halo signal discret en tête — */
+html { background: var(--sn-bg); }
+body {
+  background:
+    radial-gradient(1100px 480px at 85% -120px, rgba(183, 227, 50, 0.07), transparent 62%),
+    radial-gradient(900px 520px at -10% 0, rgba(45, 212, 191, 0.05), transparent 60%),
+    var(--sn-bg) !important;
+  color: var(--sn-text-1);
+}
+::selection { background: var(--sn-signal); color: #0a0f05; }
+* { scrollbar-color: var(--sn-surface-3) transparent; }
+::-webkit-scrollbar-thumb { background: var(--sn-surface-3); border-radius: 999px; }
+:focus-visible { outline: 2px solid var(--sn-signal) !important; outline-offset: 3px; }
+
+/* — Typographie : display condensée, chiffres tabulaires — */
+h1, h2, .btx-title, .btx-hero__heading, .hp-hero__title {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 { line-height: 1.04; }
+[dir="rtl"] h1, [dir="rtl"] h2 { letter-spacing: 0; }
+time, .pcv2, .btx-prob__value, .btx-cote__v, table td, table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* — Navigation : verre noir, liseré signal sur l'actif — */
+.fi-sidebar, .fi-topbar, .fi-nav-drawer, .bottomnav-shell {
+  background: rgba(8, 12, 13, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border-color: var(--sn-line) !important;
+}
+.fi-sidebar { box-shadow: 1px 0 0 var(--sn-line), 24px 0 60px rgba(0,0,0,.35); }
+.fi-topbar { box-shadow: 0 1px 0 var(--sn-line), 0 18px 44px rgba(0,0,0,.32); }
+.fi-nav-link { border-radius: 12px; transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+.fi-nav-link:hover { background: var(--sn-signal-soft) !important; }
+.fi-nav-link[aria-current="page"] {
+  background: linear-gradient(90deg, var(--sn-signal-soft), transparent 78%) !important;
+  box-shadow: inset 3px 0 0 var(--sn-signal);
+  color: var(--sn-text-1) !important;
+}
+[dir="rtl"] .fi-nav-link[aria-current="page"] {
+  background: linear-gradient(-90deg, var(--sn-signal-soft), transparent 78%) !important;
+  box-shadow: inset -3px 0 0 var(--sn-signal);
+}
+.fi-desktop-links a[aria-current="page"] { color: var(--sn-signal) !important; }
+.fi-topbar__vip {
+  background: linear-gradient(135deg, var(--sn-champagne-bright), var(--sn-champagne-deep)) !important;
+  color: #1a1305 !important;
+  border-radius: 999px !important;
+  box-shadow: var(--sn-shadow-champagne);
+  font-weight: 700;
+}
+.fi-topbar__promo {
+  border: 1px dashed var(--sn-signal-line) !important;
+  color: var(--sn-signal-bright) !important;
+  background: var(--sn-signal-soft) !important;
+  border-radius: 999px !important;
+  font-family: var(--font-mono), monospace;
+}
+.fi-status-dot { background: var(--sn-signal) !important; box-shadow: 0 0 0 4px var(--sn-signal-soft); }
+.bottomnav-tab.is-active { color: var(--sn-signal) !important; }
+.bottomnav-shell { box-shadow: 0 -1px 0 var(--sn-line), 0 -18px 44px rgba(0,0,0,.4); }
+
+/* — Boutons : signal plein, secondaire verre, états nets — */
+button, a[class*="btn"], a[class*="cta"], [role="button"] {
+  transition: transform .16s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, filter .2s ease;
+}
+button:active, a[class*="btn"]:active, a[class*="cta"]:active { transform: translateY(1px) scale(.995); }
+.btx-link--primary, .hp-cta-primary, a[data-variant="primary"], button[data-variant="primary"] {
+  background: linear-gradient(135deg, var(--sn-signal-bright), var(--sn-signal-deep)) !important;
+  color: #0a0f05 !important;
+  border-color: transparent !important;
+  box-shadow: var(--sn-shadow-signal);
+  font-weight: 750;
+}
+.btx-link--primary:hover, .hp-cta-primary:hover { filter: brightness(1.06); }
+
+/* — Cartes universelles : stratifiées, liseré supérieur signal — */
+:where([data-site-card], .card, .cc3-card, .prediction-match-card, .btp-match-card,
+  .pcv2, .hp-mc-card, .fi-match-card, .correct-score-card, .competition-match-card,
+  .btx-card, .btx-combo, .btx-stat, .btx-score, .rv-card, .result-card, .stats-card,
+  .match-dashboard-panel, .glass-card, .over25-info-card, .vip-plans__card) {
+  background: linear-gradient(180deg, var(--sn-surface-2), var(--sn-surface-1)) !important;
+  border: 1px solid var(--sn-line) !important;
+  border-radius: var(--sn-r-lg) !important;
+  box-shadow: var(--sn-shadow-card) !important;
+  position: relative;
+}
+:where(.pcv2, .prediction-match-card, .btp-match-card, .fi-match-card, .hp-mc-card, .btx-card)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  border-radius: var(--sn-r-lg) var(--sn-r-lg) 0 0;
+  background: linear-gradient(90deg, var(--sn-signal), var(--sn-teal) 58%, transparent 92%);
+  opacity: .85;
+  pointer-events: none;
+}
+:where(a[data-site-card], button[data-site-card], .btx-card, .pcv2):hover {
+  border-color: var(--sn-signal-line) !important;
+  box-shadow: var(--sn-shadow-pop) !important;
+}
+
+/* — Marchés : BTTS signal, Over sarcelle — */
+.btx-hero__market--btts, .btx-market-chip--btts { border-color: var(--sn-signal-line) !important; }
+.btx-hero__market--over, .btx-market-chip--over { border-color: var(--sn-teal-line) !important; }
+.btx-prob__value { color: var(--sn-signal-bright); }
+.btx-eyebrow-dot { background: var(--sn-signal) !important; box-shadow: 0 0 0 4px var(--sn-signal-soft); }
+.btx-vip-chip {
+  background: var(--sn-champagne-soft) !important;
+  border: 1px solid var(--sn-champagne-line) !important;
+  color: var(--sn-champagne-bright) !important;
+}
+
+/* — VIP : champagne sur noir, halo premium — */
+.vipx, [class*="vip-page"], .vip-plans {
+  background:
+    radial-gradient(900px 420px at 50% -140px, rgba(230, 188, 90, 0.13), transparent 64%),
+    transparent !important;
+}
+:where(.vipx .vipx-plan, .vipx .vipx-card, .vipx .vipx-member, .vip-plans__card) {
+  border: 1px solid var(--sn-champagne-line) !important;
+  background: linear-gradient(180deg, #171410, var(--sn-surface-1)) !important;
+  box-shadow: var(--sn-shadow-card), var(--sn-shadow-champagne) !important;
+  border-radius: var(--sn-r-xl) !important;
+}
+.vipx .vipx-faq-item, .vipx .vipx-history-card, .vipx .vipx-step, .vipx .vipx-stat {
+  border-color: var(--sn-line) !important;
+  background: var(--sn-surface-1) !important;
+  border-radius: var(--sn-r-lg) !important;
+}
+
+/* — Tableaux, historique, statistiques — */
+table { border-color: var(--sn-line); }
+thead th {
+  background: var(--sn-inset) !important;
+  color: var(--sn-text-2) !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-size: .72rem;
+}
+tbody tr { border-color: var(--sn-line) !important; }
+tbody tr:hover { background: rgba(183, 227, 50, 0.045) !important; }
+
+/* — Formulaires et filtres — */
+input, select, textarea {
+  background: var(--sn-inset) !important;
+  border-color: var(--sn-line-strong) !important;
+  color: var(--sn-text-1) !important;
+  border-radius: var(--sn-r-md) !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--sn-signal-line) !important;
+  box-shadow: 0 0 0 3px var(--sn-signal-soft) !important;
+  outline: none !important;
+}
+.btx-filter[aria-pressed="true"], .btx-filter.is-active {
+  background: var(--sn-signal) !important;
+  color: #0a0f05 !important;
+  border-color: transparent !important;
+  font-weight: 700;
+}
+
+/* — Pied de page — */
+footer, .fi-footer {
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.42)) !important;
+  border-top: 1px solid var(--sn-line) !important;
+}
+footer a:hover, .fi-footer a:hover { color: var(--sn-signal-bright) !important; }
+
+/* — Logo — */
+.brand-mark { filter: drop-shadow(0 6px 16px rgba(183, 227, 50, 0.22)); }
+.fi-brand-copy strong, .fi-mobile-brand strong { letter-spacing: -0.02em; }
+
+/* — Mobile : densité maîtrisée, aucun débordement ajouté — */
+@media (max-width: 640px) {
+  :where(.pcv2, .btx-card, .prediction-match-card, .fi-match-card, .hp-mc-card) {
+    border-radius: 16px !important;
+  }
+  body { background-size: auto; }
+}
+
+/* — Mouvement réduit — */
+@media (prefers-reduced-motion: reduce) {
+  button, a[class*="btn"], .fi-nav-link { transition: none !important; }
+}
+
+/* — Corrections relevées sur captures réelles (accueil EN mobile) — */
+.pcv2__more, .cc3-card__more, a[class*="match-sheet"], .hp-mc-card__cta {
+  background: linear-gradient(135deg, var(--sn-signal-bright), var(--sn-signal-deep)) !important;
+  color: #0a0f05 !important;
+  border-color: transparent !important;
+  font-weight: 750;
+  box-shadow: var(--sn-shadow-signal);
+}
+.hp-hero__title em, .hp-hero__title span, h1 .text-primary, h1 [class*="accent"] {
+  color: var(--sn-signal) !important;
+}
+.hp-footer-brand__id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.hp-footer-brand__id .nav-brand-name, .hp-footer-brand__id .nav-brand-sub {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.hp-footer-brand { min-width: 0; }
