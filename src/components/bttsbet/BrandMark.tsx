@@ -1,9 +1,10 @@
 'use client'
 
 /**
- * BrandMark — symbole BTTSPredict Glacier Data.
- * Deux buts face à face et un ballon central : le principe BTTS en un signe.
- * SVG autonome, palette alignée sur les tokens globaux, sans dépendance externe.
+ * BrandMark — symbole BTTSPredict « Signal Noir » (18/12/2026).
+ * Deux arcs de but face à face, signal central en losange : les deux
+ * équipes marquent, le signal le dit. SVG autonome, palette Signal Noir,
+ * sans dépendance externe. Purement visuel (aria-hidden).
  */
 export default function BrandMark({ size = 40, withBadge = true }: { size?: number; withBadge?: boolean }) {
   return (
@@ -17,20 +18,28 @@ export default function BrandMark({ size = 40, withBadge = true }: { size?: numb
       focusable="false"
       style={{ display: 'block', flexShrink: 0 }}
     >
+      <defs>
+        <linearGradient id="sn-badge" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#141d21" />
+          <stop offset="1" stopColor="#06090a" />
+        </linearGradient>
+        <linearGradient id="sn-signal" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#d2f45c" />
+          <stop offset="0.55" stopColor="#b7e332" />
+          <stop offset="1" stopColor="#2dd4bf" />
+        </linearGradient>
+      </defs>
       {withBadge && (
         <>
-          <rect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="#111A24" />
-          <rect x="1.5" y="1.5" width="45" height="45" rx="13.5" stroke="#65B9E8" strokeOpacity=".38" strokeWidth="1.5" />
+          <rect x="1.5" y="1.5" width="45" height="45" rx="14" fill="url(#sn-badge)" />
+          <rect x="1.5" y="1.5" width="45" height="45" rx="14" stroke="#b7e332" strokeOpacity=".45" strokeWidth="1.5" />
         </>
       )}
-      <path d="M24 9v30" stroke="#65B9E8" strokeOpacity=".32" strokeWidth="1.5" strokeDasharray="2.5 3.5" strokeLinecap="round" />
-      <path d="M12.5 15.5V30Q12.5 32.5 15 32.5H19" stroke="#65B9E8" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M35.5 15.5V30Q35.5 32.5 33 32.5H29" stroke="#65B9E8" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-      <g className="brand-mark__ball">
-        <circle cx="24" cy="24" r="6.2" fill="#9B9DEB" />
-        <path d="M24 20.6 26.5 22.5 25.5 25.6h-3L21.5 22.5 24 20.6Z" fill="#0B1017" />
-        <path d="M24 20.6v-2.7m2.5 4.6 2.9-.9m-3.9 4 1.8 2.6m-6.3-2.6-1.8 2.6m1.8-6.6-2.9-.9" stroke="#0B1017" strokeWidth="1.1" strokeLinecap="round" opacity=".6" />
-      </g>
+      <path d="M24 8v32" stroke="#b7e332" strokeOpacity=".28" strokeWidth="1.5" strokeDasharray="2.5 3.5" strokeLinecap="round" />
+      <path d="M11 14v16q0 5 5 5h3.5" stroke="url(#sn-signal)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M37 14v16q0 5-5 5h-3.5" stroke="#2dd4bf" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M24 16.5 31 24l-7 7.5L17 24l7-7.5Z" fill="url(#sn-signal)" />
+      <circle cx="24" cy="24" r="2.4" fill="#06090a" />
     </svg>
   )
 }

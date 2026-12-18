@@ -48,9 +48,9 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     expect(artCss).toContain('.vip-emblem__premium { display: none; }')
     expect(artCss).toContain('.bottomnav-tab.is-active .vip-emblem .vip-emblem__premium')
     expect(artCss).toContain('.fi-topbar__vip .vip-emblem .vip-emblem__premium')
-    // Gradient lavande du système (pas d'or).
-    expect(emblemSrc).toContain('#9B9DEB')
-    expect(emblemSrc).toContain('#6E70C9')
+    // Gradient champagne Signal Noir (identité du 18/12/2026).
+    expect(emblemSrc).toContain('#e6bc5a')
+    expect(emblemSrc).toContain('#b98f2e')
   })
 
   it('est réellement utilisé dans la navigation mobile, la barre desktop et l\'espace VIP', () => {
@@ -106,11 +106,11 @@ describe('emblème VIP exclusif BTTSPredict', () => {
   })
 
 
-  it('présente les offres VIP en « Glacier Premium » : graphite + bleu glacier, hiérarchie Découverte < Gold < Diamond+', () => {
+  it('présente les offres VIP en « Signal Noir » : noir graphite + champagne, hiérarchie Découverte < Gold < Diamond+', () => {
     expect(vipPlansSrc).toContain('REFONTE VIP « Glacier Premium »')
     expect(vipPlansSrc).toContain('grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr)')
-    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{border-color:rgba(101,185,232,.62)!important')
-    expect(vipPlansSrc).toContain('background:linear-gradient(135deg,#65B9E8,#3E86D4)')
+    expect(vipPlansSrc).toContain('.vip-plans__card--diamond{border-color:rgba(230,188,90,.62)!important')
+    expect(vipPlansSrc).toContain('background:linear-gradient(135deg,#e6bc5a,#b98f2e)')
     expect(vipPlansSrc).toContain('.vip-plans__how{display:grid;grid-template-columns:.62fr 1.38fr')
     // Diamond+ passe en premier sur mobile (ordre de conversion conservé).
     expect(vipPlansSrc).toContain('.vip-plans__card--diamond{order:1}')

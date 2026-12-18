@@ -25,6 +25,10 @@ import "./art-2026.css";
    règles métier inchangés. Chargée après art-2026, avant site-card-system. */
 import "./refonte-final-2026.css";
 import "./site-card-system.css";
+/* IDENTITÉ « SIGNAL NOIR » (18/12/2026) — refonte artistique globale,
+   strictement visuelle, chargée EN DERNIER : tokens, navigation, cartes,
+   boutons, VIP. Textes, routes, métadonnées et données inchangés. */
+import "./identite-signal-noir-2026.css";
 import ApplicationNavigationShell from "@/components/bttsbet/ApplicationNavigationShell";
 import SITE_ENTITY_JSON_LD from "@/lib/site-structured-data";
 import LegacyCredentialCleanup from "@/components/bttsbet/LegacyCredentialCleanup";

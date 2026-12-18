@@ -33,7 +33,8 @@ function scanDir(dir: string, exts: string[]): string[] {
 describe('art-2026 — palette Glacier Data (§3)', () => {
   it('loads the global Concept C card system after the art system', () => {
     const lastImport = layout.lastIndexOf('import "./')
-    expect(layout.slice(lastImport)).toContain('site-card-system.css')
+    expect(layout.slice(lastImport)).toContain('identite-signal-noir-2026.css')
+    expect(layout.indexOf('./identite-signal-noir-2026.css')).toBeGreaterThan(layout.indexOf('./site-card-system.css'))
     expect(layout.indexOf('./art-2026.css')).toBeGreaterThan(layout.indexOf('./hologram-2026.css'))
     expect(layout.indexOf('./site-card-system.css')).toBeGreaterThan(layout.indexOf('./art-2026.css'))
   })

@@ -5,12 +5,12 @@ import { resolve } from 'node:path'
 const ROOT = resolve(__dirname, '..')
 
 describe('Glacier Data identity', () => {
-  it('uses the two-goals and central-ball mark in the glacier/lavender palette', () => {
+  it('uses the two-goals and central signal mark in the Signal Noir palette', () => {
     const mark = readFileSync(resolve(ROOT, 'src/components/bttsbet/BrandMark.tsx'), 'utf8')
-    expect(mark).toContain('className="brand-mark__ball"')
-    expect(mark).toContain('stroke="#65B9E8"')
-    expect(mark).toContain('fill="#9B9DEB"')
-    expect(mark).not.toContain('linearGradient')
+    expect(mark).toContain('Signal Noir')
+    expect(mark).toContain('#b7e332')
+    expect(mark).toContain('#2dd4bf')
+    expect(mark).toContain('linearGradient')
     expect(mark).not.toContain('#D29312')
   })
 

@@ -77,24 +77,24 @@ export default function PromoCodeSection({ lang }: { lang: Lang }) {
       data-promo-section={lang}
       className="max-w-5xl mx-auto px-4 pb-10"
     >
-      <div data-site-card="true" className="rounded-xl p-5" style={{ backgroundColor: '#141C25', border: '1px solid #6B7A8C' }}>
-        <h2 className="text-lg font-bold text-[#F2F6FA]" style={{ fontFamily: 'Poppins, sans-serif' }}>{copy.heading}</h2>
-        <p className="mt-2 text-sm text-[#9DABBB] leading-relaxed max-w-3xl">{copy.intro}</p>
+      <div data-site-card="true" className="rounded-xl p-5" style={{ backgroundColor: '#0e1417', border: '1px solid rgba(183,227,50,0.38)' }}>
+        <h2 className="text-lg font-bold text-[#f2f6f1]" style={{ fontFamily: 'Poppins, sans-serif' }}>{copy.heading}</h2>
+        <p className="mt-2 text-sm text-[#b9c6bd] leading-relaxed max-w-3xl">{copy.intro}</p>
         <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0 m-0">
           {LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={`${prefix}${link.href}`}
-                data-site-card="sub" className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7DFF]"
-                style={{ backgroundColor: '#0B0F14', border: '1px solid #6B7A8C' }}
+                data-site-card="sub" className="block p-4 rounded-xl transition-all hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b7e332]"
+                style={{ backgroundColor: '#090e10', border: '1px solid rgba(183,227,50,0.38)' }}
               >
-                <div className="text-sm font-bold text-[#F2F6FA]">{link.label[lang]} →</div>
-                <div className="text-xs text-[#9DABBB] mt-1">{link.sub[lang]}</div>
+                <div className="text-sm font-bold text-[#f2f6f1]">{link.label[lang]} →</div>
+                <div className="text-xs text-[#b9c6bd] mt-1">{link.sub[lang]}</div>
               </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-[#9DABBB]">{copy.note}</p>
+        <p className="mt-4 text-xs text-[#b9c6bd]">{copy.note}</p>
       </div>
     </section>
   )

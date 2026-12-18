@@ -11,7 +11,7 @@ export default function HowToGetVip() {
           <li>Pour l’accès découverte de 72 heures, complète le parcours de demande et les informations demandées. Le dépôt de 3 $ s’effectue auprès du bookmaker.</li>
           <li>Attends la validation manuelle avant de rejoindre l’espace privé.</li>
         </ol>
-        <a href="/vip" className="inline-flex mt-5 rounded-lg px-5 py-3 text-sm font-bold bg-[#D7B75A] text-[#151515]">Accéder à la page VIP</a>
+        <a href="/vip" className="inline-flex mt-5 rounded-lg px-5 py-3 text-sm font-bold bg-[#e6bc5a] text-[#151515]">Accéder à la page VIP</a>
       </div>
     </section>
   )
