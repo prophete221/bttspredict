@@ -89,10 +89,15 @@ jobs:
           cat /tmp/bttspredict-preview.log
           exit 1
 
-      - name: Capture only corrected promotional pages
+      - name: Capture prediction-card visual audit (16 routes, 88 captures)
         env:
-          VISUAL_AUDIT_EXPECTED_ROUTE_COUNT: '21'
-          VISUAL_AUDIT_ROUTES: /,/en,/codes-promo,/en/promo-codes,/code-promo-1xbet,/en/code-promo-1xbet,/ar/code-promo-1xbet,/code-promo-linebet,/en/code-promo-linebet,/ar/code-promo-linebet,/code-promo-linebet-senegal,/en/code-promo-linebet-senegal,/code-promo-melbet,/en/code-promo-melbet,/ar/code-promo-melbet,/bonus-888starz,/en/bonus-888starz,/ar/bonus-888starz,/bonus-888starz-btts221,/en/bonus-888starz-btts221,/ar/bonus-888starz-btts221
+          VISUAL_CARD_EXPECTED_ROUTE_COUNT: '16'
+          VISUAL_CARD_EXPECTED_CAPTURE_COUNT: '88'
+        run: node scripts/visual-audit-prediction-cards.mjs
+
+      - name: Capture all 35 built site routes
+        env:
+          VISUAL_AUDIT_EXPECTED_ROUTE_COUNT: '35'
         run: node scripts/visual-audit-all-pages.mjs
 
       - name: Prepare compact visual review evidence
@@ -119,7 +124,9 @@ jobs:
           for (const file of Object.values(manifest.consentCaptures || {})) {
             await fs.copyFile(path.join(root, file), path.join(dest, file))
           }
-          console.log(`VISUAL_REVIEW_PACK routes=${manifest.pages.length} captures=${captureCount} contactSheets=${(await fs.readdir(path.join(dest, 'contact-sheets'))).length}`)
+          await fs.cp(path.join(root, 'prediction-cards'), path.join(dest, 'prediction-cards'), { recursive: true })
+          const cardManifest = JSON.parse(await fs.readFile(path.join(root, 'prediction-cards', 'manifest.json'), 'utf8'))
+          console.log(`VISUAL_REVIEW_PACK routes=${manifest.pages.length} captures=${captureCount} cardRoutes=${cardManifest.routeCount} cardCaptures=${cardManifest.captureCount}`)
           NODE
 
       - name: Upload compact visual review evidence
@@ -131,7 +138,16 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload modified-pages visual audit
+      - name: Upload prediction-cards visual audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bttspredict-prediction-cards-visual-audit
+          path: visual-audit/prediction-cards/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload all-pages visual audit
         if: success()
         uses: actions/upload-artifact@v4
         with:
