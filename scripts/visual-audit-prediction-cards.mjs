@@ -97,7 +97,7 @@ const browser = await chromium.launch({
 });
 const manifest = {
   generatedAt: new Date().toISOString(),
-  headSha: process.env.GITHUB_SHA || null,
+  headSha: process.env.VISUAL_AUDIT_HEAD_SHA || process.env.GITHUB_SHA || null,
   workflowRunId: process.env.GITHUB_RUN_ID || null,
   source: "Chromium, built branch static export, real repository data",
   auditClockISO: AUDIT_CLOCK_ISO,
