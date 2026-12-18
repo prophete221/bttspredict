@@ -400,6 +400,7 @@ const languageCounts = manifest.reduce((acc, item) => {
 }, {});
 await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify({
   generatedAt: new Date().toISOString(),
+  headSha: process.env.VISUAL_AUDIT_HEAD_SHA || process.env.GITHUB_SHA || null,
   source: "built branch static export",
   routeCount: routes.length,
   viewportCount: viewports.length,
