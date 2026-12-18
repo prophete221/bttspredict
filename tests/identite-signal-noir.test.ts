@@ -27,6 +27,24 @@ describe('identité Signal Noir — couche artistique globale', () => {
       expect(existsSync(resolve(root, 'public/brand', file))).toBe(true)
     }
   })
+  it('uniformise VIP, promo et consentement (corrections PR #255)', () => {
+    // vip.css chargé au niveau page : sélecteurs renforcés body …
+    expect(css).toContain('body .vipx .vipx-btn--gold')
+    expect(css).toContain('body .cookie-consent-panel')
+    expect(css).toContain('body .hp-gift-card--1xbet')
+    expect(css).toContain('button:disabled')
+    const vipPlans = readFileSync(resolve(root, 'src/app/vip/VipPlans.tsx'), 'utf8')
+    const consent = readFileSync(resolve(root, 'src/components/bttsbet/CookieConsent.tsx'), 'utf8')
+    const promo = readFileSync(resolve(root, 'src/components/bttsbet/OneXbetRefonte.module.css'), 'utf8')
+    // Anciennes identités bleues/lavande éliminées des composants corrigés.
+    for (const src of [vipPlans, consent, promo]) {
+      expect(src).not.toContain('#65B9E8')
+      expect(src).not.toContain('#2F7DFF')
+      expect(src).not.toContain('#9B9DEB')
+    }
+    expect(consent).toContain('#b7e332')
+    expect(promo).toContain('--xbt-accent:#b7e332')
+  })
   it('respecte le mouvement réduit et le RTL', () => {
     expect(css).toContain('prefers-reduced-motion')
     expect(css).toContain('[dir="rtl"]')

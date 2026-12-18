@@ -83,7 +83,7 @@ export default function CookieConsent() {
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="cookie-consent-panel fixed inset-x-0 bottom-0 z-[11000] p-3 sm:p-5"
-          style={{ backgroundColor: 'rgba(7, 16, 24, 0.97)', backdropFilter: 'blur(18px)', borderTop: '1px solid rgba(91, 169, 255, 0.28)', maxHeight: 'min(45vh, 280px)', overflowY: 'auto', paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+          style={{ backgroundColor: 'rgba(6, 9, 10, 0.97)', backdropFilter: 'blur(18px)', borderTop: '1px solid rgba(183, 227, 50, 0.28)', maxHeight: 'min(45vh, 280px)', overflowY: 'auto', paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
           role="dialog"
           aria-labelledby="cookie-consent-title"
           aria-describedby="cookie-consent-description"
@@ -91,8 +91,8 @@ export default function CookieConsent() {
           <div className="w-full max-w-[440px] sm:max-w-2xl mx-auto">
             <div className="flex flex-row items-start gap-3 mb-3 sm:gap-4 sm:mb-4">
               <div className="flex items-start gap-3 flex-1">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(156, 196, 244, 0.14)' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7DFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(183, 227, 50, 0.14)' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b7e332" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
                   </svg>
                 </div>
@@ -106,15 +106,15 @@ export default function CookieConsent() {
             <AnimatePresence>
               {customize && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                  <div className="rounded-xl p-3 sm:p-4 mb-3 sm:mb-4 space-y-3" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
+                  <div className="rounded-xl p-3 sm:p-4 mb-3 sm:mb-4 space-y-3" style={{ backgroundColor: '#0e1417', border: '1px solid rgba(185,198,189,0.22)' }}>
                     {cookieTypes.map((cookie) => (
                       <label key={cookie.id} className="flex items-start gap-3 cursor-pointer group">
                         <div className="pt-0.5">
                           <input type="checkbox" checked={preferences[cookie.id as keyof typeof preferences]} onChange={() => togglePreference(cookie.id)} className="sr-only peer" />
                           <div className="w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all"
                             style={{
-                              backgroundColor: preferences[cookie.id as keyof typeof preferences] ? '#2F7DFF' : 'transparent',
-                              borderColor: preferences[cookie.id as keyof typeof preferences] ? '#2F7DFF' : 'rgba(244, 247, 251,0.2)',
+                              backgroundColor: preferences[cookie.id as keyof typeof preferences] ? '#b7e332' : 'transparent',
+                              borderColor: preferences[cookie.id as keyof typeof preferences] ? '#b7e332' : 'rgba(244, 247, 251,0.2)',
                               opacity: 1,
                             }}>
                             {preferences[cookie.id as keyof typeof preferences] && (
@@ -143,16 +143,16 @@ export default function CookieConsent() {
               <div className="flex gap-2 sm:gap-3 sm:ml-auto order-1 sm:order-2 w-full sm:w-auto">
                 <button onClick={handleRefuse}
                   className="flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl font-medium transition-all"
-                  style={{ border: '1px solid #35485C', color: '#9DABBB', backgroundColor: 'transparent' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1A242F'; e.currentTarget.style.color = '#F2F6FA' }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#9DABBB' }}
+                  style={{ border: '1px solid rgba(185,198,189,0.35)', color: '#b9c6bd', backgroundColor: 'transparent' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#141d21'; e.currentTarget.style.color = '#f2f6f1' }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#b9c6bd' }}
                 >
                   {lang === 'fr' ? 'Refuser' : lang === 'en' ? 'Reject' : 'رفض'}
                 </button>
                 {customize && (
                   <button onClick={handleSavePreferences}
                     className="flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl font-medium transition-all"
-                    style={{ border: '1px solid #2F7DFF', color: '#2F7DFF', backgroundColor: 'transparent' }}
+                    style={{ border: '1px solid #b7e332', color: '#b7e332', backgroundColor: 'transparent' }}
                   >
                     {lang === 'fr' ? 'Enregistrer' : lang === 'en' ? 'Save' : 'حفظ'}
                   </button>
@@ -160,12 +160,12 @@ export default function CookieConsent() {
                 <button onClick={handleAccept}
                   className="flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl font-bold transition-all"
                   style={{
-                    backgroundColor: '#2F7DFF',
-                    color: '#FFFFFF',
-                    boxShadow: '0 4px 16px rgba(47, 125, 255, 0.28)',
+                    backgroundColor: '#b7e332',
+                    color: '#0a0f05',
+                    boxShadow: '0 4px 16px rgba(183, 227, 50, 0.28)',
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(47, 125, 255, 0.38)'}
-                  onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 4px 16px rgba(47, 125, 255, 0.28)'}
+                  onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(183, 227, 50, 0.38)'}
+                  onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 4px 16px rgba(183, 227, 50, 0.28)'}
                 >
                   {lang === 'fr' ? 'Accepter' : lang === 'en' ? 'Accept' : 'قبول'}
                 </button>

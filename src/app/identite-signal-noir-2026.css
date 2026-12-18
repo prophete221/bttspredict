@@ -395,3 +395,157 @@ footer a:hover, .fi-footer a:hover { color: var(--sn-signal-bright) !important; 
   word-break: normal;
 }
 .hp-footer-brand { min-width: 0; }
+
+/* ═══ Corrections PR #255 : uniformisation VIP / promo / consentement ═══
+   vip.css (chargé au niveau page, après cette couche) contient des phases
+   monochrome, lavande puis bleu ciel en !important : sélecteurs renforcés
+   (body …) pour que Signal Noir gagne sans toucher aux textes ni offres. */
+body .vipx {
+  --vipx-bg: var(--sn-bg); --vipx-bg-2: var(--sn-bg-2);
+  --vipx-card: var(--sn-surface-1); --vipx-card-2: var(--sn-surface-2);
+  --vipx-gold: var(--sn-champagne); --vipx-gold-hi: var(--sn-champagne-bright);
+  --vipx-gold-deep: var(--sn-champagne-deep); --vipx-gold-soft: var(--sn-champagne-soft);
+  --vipx-line: var(--sn-champagne-line); --vipx-line-faint: var(--sn-line);
+  --vipx-text: var(--sn-text-1); --vipx-muted: var(--sn-text-2);
+  --vipx-shadow: var(--sn-shadow-card); --vipx-shadow-gold: var(--sn-shadow-champagne);
+  background: radial-gradient(900px 420px at 50% -140px, rgba(230,188,90,.13), transparent 64%), linear-gradient(180deg, var(--sn-bg-2), var(--sn-bg) 62%, var(--sn-bg)) !important;
+  color: var(--sn-text-1) !important;
+}
+body .vipx .vipx-btn--gold, body .vipx .vipx-card__badge, body .vipx .vipx-member__crown,
+body .vipx .vipx-step.is-done .vipx-step__num, body .vipx .vipx-bookmaker__state.is-on,
+body .vipx .vipx-code__copy, body .vipx .vipx-member__chip {
+  background: linear-gradient(135deg, var(--sn-champagne-bright), var(--sn-champagne-deep)) !important;
+  color: #1a1305 !important; border-color: var(--sn-champagne-line) !important;
+  box-shadow: var(--sn-shadow-champagne) !important;
+}
+body .vipx .vipx-btn--gold:hover { filter: brightness(1.07); }
+body .vipx .vipx-btn--gold:active { transform: translateY(1px); }
+body .vipx .vipx-btn--ghost {
+  color: var(--sn-text-1) !important; background: rgba(20,29,33,.72) !important;
+  border-color: var(--sn-line-strong) !important; box-shadow: none !important;
+}
+body .vipx .vipx-btn--ghost:hover { border-color: var(--sn-champagne-line) !important; color: var(--sn-champagne-bright) !important; }
+body .vipx .vipx-hero__copy h1, body .vipx .vipx-hero__copy h1 * {
+  color: var(--sn-text-1) !important; -webkit-text-fill-color: var(--sn-text-1) !important;
+}
+body .vipx .vipx-hero__copy h1 .aw-w--em {
+  color: transparent !important; -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(115deg, var(--sn-champagne-bright), var(--sn-champagne-deep)) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+}
+body .vipx .vipx-member, body .vipx .vipx-card, body .vipx .vipx-modal__panel {
+  background: linear-gradient(155deg, #171410, var(--sn-surface-1) 52%, var(--sn-bg-2)) !important;
+  border-color: var(--sn-champagne-line) !important; box-shadow: var(--sn-shadow-card) !important;
+}
+body .vipx .vipx-step, body .vipx .vipx-bookmaker {
+  color: var(--sn-text-1) !important; background: var(--sn-surface-1) !important; border-color: var(--sn-line) !important;
+}
+body .vipx .vipx-step.is-done, body .vipx .vipx-bookmaker.is-selected, body .vipx .vipx-code,
+body .vipx .vipx-card__matches, body .vipx .vipx-modal__ok, body .vipx .vipx-modal__alt {
+  background: var(--sn-champagne-soft) !important; border-color: var(--sn-champagne-line) !important; box-shadow: none !important;
+}
+body .vipx .vipx-card__bar i { background: var(--sn-champagne) !important; }
+body .vipx .vipx-member__stars, body .vipx .vipx-faq summary:hover { color: var(--sn-champagne) !important; }
+body .vipx .vipx-toast { color: var(--sn-text-1) !important; background: var(--sn-surface-2) !important; border-color: var(--sn-champagne-line) !important; }
+body .vipx .vipx-modal__close { color: var(--sn-text-2) !important; }
+body .vipx .vipx-modal__close:hover { color: var(--sn-text-1) !important; }
+body .vipx .vipx-muted, body .vipx .vipx-section-head p, body .vipx .vipx-hero__sub,
+body .vipx .vipx-hero__trust li, body .vipx .vipx-step__body small, body .vipx .vipx-card__progress span,
+body .vipx .vipx-matches__teams small, body .vipx .vipx-matches__right time, body .vipx .vipx-matches__hidden,
+body .vipx .vipx-matches__empty, body .vipx .vipx-card__hint, body .vipx .vipx-modal__body p,
+body .vipx .vipx-deposit__note, body .vipx .vipx-bookmaker__state, body .vipx .vipx-code__body span {
+  color: var(--sn-text-2) !important;
+}
+body .vipx :focus-visible { outline-color: var(--sn-champagne) !important; }
+
+/* Plans VIP (style inline du composant) : états complets */
+body .vip-plans__button:hover { filter: brightness(1.07); }
+body .vip-plans__button:active { transform: translateY(1px); }
+body .vip-plans__button:disabled, body .vipx-btn:disabled, button:disabled, a[aria-disabled="true"] {
+  opacity: .55; filter: saturate(.45); cursor: not-allowed; box-shadow: none !important;
+}
+body .vip-plans__card--gold { border-color: var(--sn-champagne-line) !important; box-shadow: var(--sn-shadow-card), var(--sn-shadow-champagne) !important; }
+
+/* Bannière de consentement : lisible, sans masquer l'essentiel, RTL sûr.
+   Texte, choix et mécanisme inchangés ; seule la présentation suit Signal Noir. */
+body .cookie-consent-panel {
+  background-color: rgba(6, 9, 10, 0.97) !important;
+  border-top: 1px solid var(--sn-signal-line) !important;
+  box-shadow: 0 -18px 44px rgba(0,0,0,.5);
+  max-height: min(45vh, 280px);
+}
+body .cookie-consent-panel svg { stroke: var(--sn-signal); }
+body .cookie-consent-panel button:hover { filter: brightness(1.08); }
+[dir="rtl"] .cookie-consent-panel { text-align: right; }
+
+/* Popup cadeau promo : ancienne identité bleue -> signal */
+body .hp-gift-card--1xbet {
+  border-color: var(--sn-signal-line) !important;
+  background: radial-gradient(120% 100% at 0% 0%, rgba(183,227,50,.14), transparent 58%), linear-gradient(150deg, rgba(14,20,23,.98), rgba(6,9,10,.98)) !important;
+  box-shadow: var(--sn-shadow-pop) !important;
+}
+body .hp-gift-1xbet__cta {
+  background: linear-gradient(120deg, var(--sn-signal-bright), var(--sn-signal-deep)) !important;
+  color: #0a0f05 !important; box-shadow: var(--sn-shadow-signal) !important;
+}
+body .hp-gift-1xbet__cta:hover, body .hp-gift-1xbet__cta:focus-visible { filter: brightness(1.07); }
+body .hp-gift-1xbet__ad, body .hp-gift-1xbet__legal { color: var(--sn-text-3) !important; }
+body .hp-gift-1xbet__label, body .hp-gift-1xbet__bonus { color: var(--sn-text-1) !important; }
+body .hp-gift-1xbet__code { border-color: var(--sn-signal-line) !important; background: var(--sn-signal-soft) !important; }
+body .hp-gift--1xbet :focus-visible { outline-color: var(--sn-signal) !important; }
+/* Consentement : battre les sélecteurs attribut monochromes de globals.css */
+body [role="dialog"][aria-labelledby="cookie-consent-title"] {
+  background-color: rgba(6, 9, 10, 0.97) !important;
+  border-top: 1px solid var(--sn-signal-line) !important;
+  backdrop-filter: blur(18px) !important;
+}
+body [role="dialog"][aria-labelledby="cookie-consent-title"] svg { stroke: var(--sn-signal) !important; }
+body [role="dialog"][aria-labelledby="cookie-consent-title"] button {
+  color: var(--sn-text-1) !important; border-color: var(--sn-line-strong) !important;
+}
+body [role="dialog"][aria-labelledby="cookie-consent-title"] button:last-child {
+  background-color: var(--sn-signal) !important; color: #0a0f05 !important;
+  border-color: transparent !important; box-shadow: var(--sn-shadow-signal) !important;
+}
+body [role="dialog"][aria-labelledby="cookie-consent-title"] button:last-child:hover { filter: brightness(1.07); }
+/* Promo : battre la phase monochrome [data-promo-shell] de globals.css */
+body [data-promo-shell] { background: var(--sn-bg) !important; color: var(--sn-text-1) !important; }
+body [data-promo-shell] a[data-cta^="promo-signup-"],
+body [data-promo-shell] a[data-cta^="promo-sticky-signup-"] {
+  background: linear-gradient(120deg, var(--sn-signal-bright), var(--sn-signal-deep)) !important;
+  color: #0a0f05 !important; border-color: transparent !important; box-shadow: var(--sn-shadow-signal) !important;
+}
+body [data-promo-shell] a[data-cta^="promo-signup-"]:hover { filter: brightness(1.07); }
+body [data-promo-shell] a[data-cta^="promo-apk-"] {
+  background: rgba(255,255,255,.06) !important; color: var(--sn-text-1) !important;
+  border: 1px solid var(--sn-line-strong) !important; box-shadow: none !important;
+}
+body [data-promo-shell] a[data-cta^="promo-apk-"]:hover { border-color: var(--sn-signal-line) !important; }
+body [data-promo-shell] button[data-cta^="promo-copy-"],
+body [data-promo-shell] button[data-cta^="promo-sticky-copy-"] {
+  background: rgba(6,9,10,.72) !important; color: var(--sn-text-1) !important;
+  border-color: var(--sn-signal-line) !important; box-shadow: none !important;
+}
+body [data-promo-shell] button[data-cta^="promo-copy-"] span { color: var(--sn-signal-bright) !important; }
+/* Promo : --promo-accent hérité (blanc cassé) -> signal ; APK secondaire verre */
+body [data-promo-shell] { --promo-accent: var(--sn-signal) !important; --promo-accent-2: var(--sn-teal) !important; }
+body [data-promo-shell][data-bookmaker][lang][dir].promo-shell a[data-cta^="promo-apk-"] {
+  background: rgba(255,255,255,.06) !important; color: var(--sn-text-1) !important;
+  border: 1px solid var(--sn-line-strong) !important; box-shadow: none !important;
+}
+body [data-promo-shell][data-bookmaker][lang][dir].promo-shell a[data-cta^="promo-signup-"] {
+  background: linear-gradient(120deg, var(--sn-signal-bright), var(--sn-signal-deep)) !important;
+  color: #0a0f05 !important; box-shadow: var(--sn-shadow-signal) !important;
+}
+/* Promo refonte (sans promo-shell) : battre .min-h-screen main a[data-cta*=signup] */
+body .min-h-screen main a[data-cta*="promo-signup-"],
+body .min-h-screen main a[data-cta*="promo-sticky-signup-"] {
+  background: linear-gradient(120deg, var(--sn-signal-bright), var(--sn-signal-deep)) !important;
+  color: #0a0f05 !important; border-color: transparent !important; box-shadow: var(--sn-shadow-signal) !important;
+}
+body .min-h-screen main a[data-cta*="promo-signup-"]:hover { filter: brightness(1.07); }
+body .min-h-screen main a[data-cta*="promo-apk-"] {
+  background: rgba(255,255,255,.06) !important; color: var(--sn-text-1) !important;
+  border: 1px solid var(--sn-line-strong) !important; box-shadow: none !important;
+}
+body .min-h-screen main a[data-cta*="promo-apk-"]:hover { border-color: var(--sn-signal-line) !important; }

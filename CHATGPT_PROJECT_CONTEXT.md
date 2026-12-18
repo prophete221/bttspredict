@@ -570,3 +570,7 @@ Aucune étape ne peut être déclarée terminée sans preuve. En cas d'incertitu
 - L'audit visuel doit se limiter aux URL explicitement listées, vérifier le nombre exact attendu, supprimer les anciens artefacts et ne pas téléverser de captures si le run courant échoue.
 - CI corrigée : assertion de test alignée sur le périmètre explicite, garde-fou du nombre exact de routes, nettoyage des artefacts obsolètes et uploads conditionnés à la réussite.
 - Commit de travail après ces changements : `f4919c4ef820f49b2eadc72a81cb6bebbb3870b3` (la CI doit encore valider le HEAD final).
+
+## 18 DÉCEMBRE 2026 — SIGNAL NOIR, CORRECTIONS PR #255
+- Branche `refonte/artistique-globale-2026-12-18`, PR #255 ouverte non fusionnée, aucun déploiement. Corrections strictement visuelles : VIP champagne uniforme (battre les phases monochrome/lavande/bleu de `vip.css` chargé au niveau page), promo accents Signal Noir et CTA signal (battre la phase monochrome de `globals.css`), bannière de consentement Signal Noir lisible mobile/desktop/RTL sans modifier texte, choix ni mécanisme.
+- Preuves : typecheck/lint verts, suite 1 256/1 256, build vert, captures 390 px pleine page 175/175 (FR 82, EN 69, AR 24), 0 débordement, ZIP + inventaire hors dépôt. Textes, SEO, codes, offres, prix, conditions et fonctionnalités intacts ; mots-clés stratégiques à occurrences égales.

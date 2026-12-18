@@ -565,7 +565,7 @@ export default function VipUnlockModal({
           className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-5"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={(event) => { if (event.target === event.currentTarget) onCloseRef.current() }}
-          style={{ backgroundColor: 'rgba(5, 10, 17, 0.88)', backdropFilter: 'blur(8px)' }}
+          style={{ backgroundColor: 'rgba(6, 9, 10, 0.88)', backdropFilter: 'blur(8px)' }}
         >
           <motion.section
             ref={modalRef}
@@ -579,7 +579,7 @@ export default function VipUnlockModal({
             initial={{ scale: 0.97, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.97, y: 12 }}
             transition={{ duration: 0.18 }}
             className="vip-access-flow relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl"
-            style={{ background: 'linear-gradient(155deg, #182331 0%, #0d141d 100%)', border: '1px solid rgba(127,162,198,.3)', boxShadow: '0 24px 80px rgba(0,0,0,.65)', color: '#F2F6FA' }}
+            style={{ background: 'linear-gradient(155deg, #1c282e 0%, #090e10 100%)', border: '1px solid rgba(230,188,90,.3)', boxShadow: '0 24px 80px rgba(0,0,0,.65)', color: '#f2f6f1' }}
             onClick={(event) => event.stopPropagation()}
           >
             <button type="button" onClick={() => onCloseRef.current()} aria-label={copy.close} className="vip-access-flow__close">×</button>
@@ -590,17 +590,17 @@ export default function VipUnlockModal({
                 </span>
                 <div>
                   <h2 id="vip-access-title" className="text-lg sm:text-xl font-bold">{title || copy.title}</h2>
-                  <p id="vip-access-intro" className="mt-1 text-xs leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.intro}</p>
+                  <p id="vip-access-intro" className="mt-1 text-xs leading-relaxed" style={{ color: '#b9c6bd' }}>{copy.intro}</p>
                 </div>
               </div>
 
               <div className="mt-5" aria-label={copy.step.replace('{current}', String(step))}>
-                <div className="flex items-center justify-between text-[11px] font-semibold" style={{ color: '#B9C6D4' }}>
+                <div className="flex items-center justify-between text-[11px] font-semibold" style={{ color: '#b9c6bd' }}>
                   <span>{copy.step.replace('{current}', String(step))}</span>
                   <span>{Math.round((step / 4) * 100)}%</span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,.09)' }}>
-                  <div className="h-full rounded-full transition-all" style={{ width: `${(step / 4) * 100}%`, background: 'linear-gradient(90deg,#6FA8FF,#4CC38A)' }} />
+                  <div className="h-full rounded-full transition-all" style={{ width: `${(step / 4) * 100}%`, background: 'linear-gradient(90deg,#e6bc5a,#b7e332)' }} />
                 </div>
               </div>
 
@@ -614,7 +614,7 @@ export default function VipUnlockModal({
                           key={item.id} type="button" aria-pressed={selectedBookmaker === item.id}
                           onClick={() => selectPartner(item.id)}
                           className="vip-access-flow__partner"
-                          style={{ borderColor: selectedBookmaker === item.id ? '#7DB5FF' : 'rgba(255,255,255,.12)', background: selectedBookmaker === item.id ? 'rgba(125,181,255,.12)' : 'rgba(255,255,255,.035)' }}
+                          style={{ borderColor: selectedBookmaker === item.id ? '#e6bc5a' : 'rgba(255,255,255,.12)', background: selectedBookmaker === item.id ? 'rgba(230,188,90,.12)' : 'rgba(255,255,255,.035)' }}
                         >
                           <img src={item.logoFull} alt="" width={48} height={34} />
                           <span className="vip-access-flow__partner-name">{copy.partnerNames[item.id]}</span>
@@ -629,7 +629,7 @@ export default function VipUnlockModal({
                 {step === 2 && partner && (
                   <div>
                     <h3 className="text-sm font-bold">2. {copy.copyCode}</h3>
-                    <p className="mt-1 text-xs" style={{ color: '#AAB7C5' }}>{copy.partnerNames[partner.id]}</p>
+                    <p className="mt-1 text-xs" style={{ color: '#b9c6bd' }}>{copy.partnerNames[partner.id]}</p>
                     <button type="button" onClick={copyCode} className="vip-access-flow__code">
                       <span className="font-mono text-xl font-black tracking-wider">{partner.promoCode}</span>
                       <span className="text-xs font-bold">{copied ? copy.copied : copy.copyCode}</span>
@@ -650,7 +650,7 @@ export default function VipUnlockModal({
                       value={depositUsd} placeholder="3.00" onChange={(event) => setDepositUsd(event.target.value)}
                       className="vip-access-flow__input"
                     />
-                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.depositNote}</p>
+                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#b9c6bd' }}>{copy.depositNote}</p>
                     <label className="vip-access-flow__checkrow"><input type="checkbox" checked={depositConfirmed} onChange={(event) => setDepositConfirmed(event.target.checked)} /> <span>{copy.depositCheck}</span></label>
                   </div>
                 )}
@@ -664,7 +664,7 @@ export default function VipUnlockModal({
                       minLength={1} maxLength={80} required value={accountId} placeholder={copy.accountPlaceholder}
                       onChange={(event) => setAccountId(event.target.value)} className="vip-access-flow__input"
                     />
-                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.accountHelp}</p>
+                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#b9c6bd' }}>{copy.accountHelp}</p>
 
                     <strong className="vip-access-flow__field-label">{copy.deliveryTitle}</strong>
                     <div className="grid grid-cols-2 gap-2">
@@ -678,11 +678,11 @@ export default function VipUnlockModal({
                     {contactChannel === 'telegram' ? <>
                       <label htmlFor="vip-telegram-username" className="vip-access-flow__field-label">{copy.telegramTitle}</label>
                       <input id="vip-telegram-username" name="telegramUsername" type="text" autoComplete="off" spellCheck={false} minLength={5} maxLength={33} pattern="@?[A-Za-z0-9_]{5,32}" required value={telegramUsername} placeholder="@ton_nom" onChange={(event) => setTelegramUsername(event.target.value)} className="vip-access-flow__input" />
-                      <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.telegramHelp}</p>
+                      <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#b9c6bd' }}>{copy.telegramHelp}</p>
                     </> : <>
                       <label htmlFor="vip-whatsapp-phone" className="vip-access-flow__field-label">{copy.whatsappTitle}</label>
                       <input id="vip-whatsapp-phone" name="whatsappPhone" type="tel" inputMode="tel" autoComplete="tel" required value={whatsappPhone} placeholder="+221771234567" onChange={(event) => setWhatsappPhone(event.target.value)} className="vip-access-flow__input" />
-                      <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.whatsappHelp}</p>
+                      <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#b9c6bd' }}>{copy.whatsappHelp}</p>
                     </>}
 
                     <label htmlFor="vip-proof-file" className="vip-access-flow__field-label">{copy.proofTitle}</label>
@@ -691,7 +691,7 @@ export default function VipUnlockModal({
                       onChange={(event) => handleProofChange(event.currentTarget.files?.[0] || null)}
                       className="vip-access-flow__file"
                     />
-                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.proofHelp}</p>
+                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#b9c6bd' }}>{copy.proofHelp}</p>
                     {proofFile && proofPreviewUrl && (
                       <div className="vip-access-flow__proof" data-testid="vip-proof-preview">
                         <img src={proofPreviewUrl} alt={lang === 'en' ? 'Local preview of deposit screenshot' : lang === 'ar' ? 'معاينة محلية لصورة الإيداع' : 'Aperçu local de la capture du dépôt'} onError={() => setProofError(copy.proofDecodeError)} />
@@ -710,7 +710,7 @@ export default function VipUnlockModal({
                     )}
                     {proofError && <p className="vip-access-flow__message" role="alert">{proofError}</p>}
                     <label className="vip-access-flow__checkrow"><input type="checkbox" required checked={contactConsent} onChange={(event) => setContactConsent(event.target.checked)} /> <span>{copy.consent}</span></label>
-                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#AAB7C5' }}>{copy.privacy}</p>
+                    <p className="mt-2 text-[11px] leading-relaxed" style={{ color: '#b9c6bd' }}>{copy.privacy}</p>
                     {statusMessage && !isSubmitting && <p className="vip-access-flow__message" role="alert" data-error={String(statusError)}>{statusMessage}</p>}
                   </form>
                 )}
@@ -718,7 +718,7 @@ export default function VipUnlockModal({
                 {step === 4 && receipt && (
                   <section className="vip-access-flow__status" aria-labelledby="vip-request-status-title">
                     <h3 id="vip-request-status-title" className="text-sm font-bold">{copy.requestSummary}</h3>
-                    <p className="mt-2 text-xs leading-relaxed" style={{ color: '#AAB7C5' }}>{statusCopy}</p>
+                    <p className="mt-2 text-xs leading-relaxed" style={{ color: '#b9c6bd' }}>{statusCopy}</p>
                     <dl className="vip-access-flow__receipt">
                       <div><dt>{lang === 'en' ? 'Reference' : lang === 'ar' ? 'المرجع' : 'Référence'}</dt><dd>{receipt.requestId}</dd></div>
                       <div><dt>{lang === 'en' ? 'Status' : lang === 'ar' ? 'الحالة' : 'Statut'}</dt><dd>{statusLabel}</dd></div>

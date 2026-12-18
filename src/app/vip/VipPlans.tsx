@@ -242,10 +242,10 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         .vip-plans{padding-top:24px;padding-bottom:28px;color:var(--at-text-1)}
 
         /* Hero compact : copie + emblème en flux, halo glacier statique. */
-        .vip-plans__hero{position:relative;display:flex;align-items:center;gap:28px;padding:30px 34px;border:1px solid rgba(101,185,232,.26);border-radius:18px;overflow:hidden;background:radial-gradient(620px 260px at 84% 12%,rgba(77,168,218,.16),transparent 62%),linear-gradient(120deg,#0B1119 0%,#0D1622 52%,#12233B 100%);box-shadow:0 18px 44px rgba(0,0,0,.32)}
-        .vip-plans__hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(101,185,232,.06) 54%,transparent 68%)}
+        .vip-plans__hero{position:relative;display:flex;align-items:center;gap:28px;padding:30px 34px;border:1px solid rgba(230,188,90,.26);border-radius:18px;overflow:hidden;background:radial-gradient(620px 260px at 84% 12%,rgba(230,188,90,.16),transparent 62%),linear-gradient(120deg,#0e1417 0%,#090d0f 52%,#171410 100%);box-shadow:0 18px 44px rgba(0,0,0,.32)}
+        .vip-plans__hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(230,188,90,.06) 54%,transparent 68%)}
         .vip-plans__hero-copy{position:relative;z-index:1;min-width:0;max-width:660px}
-        .vip-plans__hero h1{margin:14px 0 10px;font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:850;line-height:1.06;letter-spacing:-.045em;color:#F5F9FD}
+        .vip-plans__hero h1{margin:14px 0 10px;font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:850;line-height:1.06;letter-spacing:-.045em;color:#f2f6f1}
         .vip-plans__subtitle{margin:0;color:var(--at-text-2);font-size:clamp(.9rem,1.6vw,1.02rem);line-height:1.6}
         .vip-plans__trust{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:20px}
         .vip-plans__trust span{display:inline-flex;align-items:center;gap:7px;color:var(--at-text-2);font-size:.76rem;font-weight:650}
@@ -253,12 +253,12 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
 
         /* Emblème premium statique — en flux, jamais au-dessus du texte. */
         .vip-plans__hero-mark{position:relative;z-index:1;flex:0 0 auto;display:grid;justify-items:center;gap:10px;margin-inline-start:auto;padding-inline-end:6px}
-        .vip-plans__hero-mark-ring{display:grid;place-items:center;width:116px;height:116px;border-radius:50%;border:1px solid rgba(101,185,232,.32);box-shadow:0 0 0 7px rgba(101,185,232,.06),inset 0 0 26px rgba(77,168,218,.14);background:radial-gradient(circle at 32% 24%,rgba(101,185,232,.18),rgba(11,16,23,.45) 72%);color:var(--at-accent)}
-        .vip-plans__hero-mark small{font-size:.56rem;font-weight:800;letter-spacing:.26em;color:#9FC7EA;text-align:center}
+        .vip-plans__hero-mark-ring{display:grid;place-items:center;width:116px;height:116px;border-radius:50%;border:1px solid rgba(230,188,90,.32);box-shadow:0 0 0 7px rgba(230,188,90,.06),inset 0 0 26px rgba(230,188,90,.14);background:radial-gradient(circle at 32% 24%,rgba(230,188,90,.18),rgba(11,16,23,.45) 72%);color:var(--at-accent)}
+        .vip-plans__hero-mark small{font-size:.56rem;font-weight:800;letter-spacing:.26em;color:#f4d488;text-align:center}
 
         /* Tête de section formules. */
         .vip-plans__section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:30px 0 16px}
-        .vip-plans__section-head h2{margin:8px 0 0;font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;letter-spacing:-.04em;color:#F4F8FC}
+        .vip-plans__section-head h2{margin:8px 0 0;font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;letter-spacing:-.04em;color:#f2f6f1}
         .vip-plans__billing{color:var(--at-text-3);font-size:.74rem;text-align:end}
 
         /* Grille des formules : Découverte < Gold < Diamond+ (largeurs croissantes). */
@@ -267,46 +267,46 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         /* Carte commune : surface système, filet glacier, accent supérieur. */
         .vip-plans__card{position:relative;display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:16px!important;border:1px solid var(--at-line);background:var(--site-card-surface)!important;box-shadow:var(--site-card-shadow)!important;overflow:hidden}
         .vip-plans__card:before{content:'';position:absolute;top:0;inset-inline:0;height:2px;background:linear-gradient(90deg,transparent,var(--at-accent),transparent);opacity:.5;pointer-events:none}
-        .vip-plans__card--gold{border-color:rgba(101,185,232,.34)!important}
+        .vip-plans__card--gold{border-color:rgba(230,188,90,.34)!important}
         .vip-plans__card--gold:before{opacity:.85}
-        .vip-plans__card--diamond{border-color:rgba(101,185,232,.62)!important;background:radial-gradient(360px 150px at 50% 0%,rgba(77,168,218,.17),transparent 62%),var(--site-card-surface)!important;box-shadow:0 16px 40px rgba(0,0,0,.36),0 0 0 1px rgba(101,185,232,.16)!important}
+        .vip-plans__card--diamond{border-color:rgba(230,188,90,.62)!important;background:radial-gradient(360px 150px at 50% 0%,rgba(230,188,90,.17),transparent 62%),var(--site-card-surface)!important;box-shadow:0 16px 40px rgba(0,0,0,.36),0 0 0 1px rgba(230,188,90,.16)!important}
         .vip-plans__card--diamond:before{opacity:1;height:3px}
 
-        .vip-plans__popular{position:absolute;top:0;inset-inline-end:0;padding:7px 13px;border-radius:0 0 0 12px;background:linear-gradient(110deg,#79C3F2,#3E86D4);color:#07131F;font-size:.6rem;font-weight:900;letter-spacing:.12em}
+        .vip-plans__popular{position:absolute;top:0;inset-inline-end:0;padding:7px 13px;border-radius:0 0 0 12px;background:linear-gradient(110deg,#f4d488,#b98f2e);color:#1a1305;font-size:.6rem;font-weight:900;letter-spacing:.12em}
         /* Le badge « choix premium » occupe le coin inline-end : le numéro de
            formule se décale sous lui pour ne jamais affleurer (FR/EN/AR). */
         .vip-plans__card--diamond .vip-plans__card-top{padding-inline-end:112px}
         .vip-plans__card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-        .vip-plans__tag{font-size:.62rem;font-weight:850;letter-spacing:.15em;color:#9FC7EA;text-transform:uppercase}
+        .vip-plans__tag{font-size:.62rem;font-weight:850;letter-spacing:.15em;color:#f4d488;text-transform:uppercase}
         .vip-plans__plan-mark{font-size:.72rem;font-weight:800;color:var(--at-text-3);font-variant-numeric:tabular-nums}
-        .vip-plans__card h3{margin:20px 0 8px;font-size:1.18rem;font-weight:800;letter-spacing:-.02em;color:#F4F8FC}
+        .vip-plans__card h3{margin:20px 0 8px;font-size:1.18rem;font-weight:800;letter-spacing:-.02em;color:#f2f6f1}
         .vip-plans__price{display:flex;align-items:baseline;gap:8px;font-size:2.7rem;font-weight:900;letter-spacing:-.06em;color:#FFFFFF;font-variant-numeric:tabular-nums}
         .vip-plans__price small{font-size:.72rem;font-weight:550;letter-spacing:0;color:var(--at-text-2)}
         .vip-plans__description{min-height:44px;margin:8px 0 14px;color:var(--at-text-2);font-size:.81rem;line-height:1.55}
-        .vip-plans__features{list-style:none;display:grid;gap:10px;margin:0;padding:14px 0;border-top:1px solid rgba(151,180,210,.13)}
+        .vip-plans__features{list-style:none;display:grid;gap:10px;margin:0;padding:14px 0;border-top:1px solid rgba(185,198,189,.13)}
         .vip-plans__features li{display:flex;align-items:flex-start;gap:8px;color:var(--at-text-2);font-size:.75rem;line-height:1.45}
         .vip-plans__features :global(svg){width:15px;height:15px;flex:0 0 15px;color:var(--at-accent)}
-        .vip-plans__payment{display:grid;gap:6px;margin-top:auto;padding:12px 12px 11px;margin-inline:0;border:1px solid rgba(151,180,210,.1);border-radius:11px;background:rgba(11,17,26,.55)}
-        .vip-plans__payment strong{font-size:.7rem;color:#9FC7EA}
+        .vip-plans__payment{display:grid;gap:6px;margin-top:auto;padding:12px 12px 11px;margin-inline:0;border:1px solid rgba(185,198,189,.1);border-radius:11px;background:rgba(9,14,16,.55)}
+        .vip-plans__payment strong{font-size:.7rem;color:#f4d488}
         .vip-plans__payment span{font-size:.67rem;line-height:1.5;color:var(--at-text-3);overflow-wrap:anywhere}
 
         /* CTA : glacier plein (primaire) / contour (découverte). */
-        .vip-plans__button{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:100%;margin-top:12px;padding:13px 15px;border:1px solid rgba(151,200,240,.75);border-radius:11px;background:linear-gradient(135deg,#65B9E8,#3E86D4);color:#07131F;font-size:.78rem;font-weight:850;cursor:pointer;transition:filter .18s,box-shadow .18s;box-shadow:0 6px 18px rgba(62,134,212,.22)}
+        .vip-plans__button{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:100%;margin-top:12px;padding:13px 15px;border:1px solid rgba(244,212,136,.75);border-radius:11px;background:linear-gradient(135deg,#e6bc5a,#b98f2e);color:#1a1305;font-size:.78rem;font-weight:850;cursor:pointer;transition:filter .18s,box-shadow .18s;box-shadow:0 6px 18px rgba(185,143,46,.22)}
         .vip-plans__button:hover{filter:brightness(1.07)}
-        .vip-plans__button--outline{background:rgba(101,185,232,.08);border:1px solid rgba(101,185,232,.4);color:#CDE4F7;box-shadow:none}
-        .vip-plans__button--outline:hover{background:rgba(101,185,232,.14);filter:none}
+        .vip-plans__button--outline{background:rgba(230,188,90,.08);border:1px solid rgba(230,188,90,.4);color:#f4d488;box-shadow:none}
+        .vip-plans__button--outline:hover{background:rgba(230,188,90,.14);filter:none}
 
         /* Parcours 3 étapes. */
         .vip-plans__how{display:grid;grid-template-columns:.62fr 1.38fr;gap:24px;align-items:center;margin-top:26px;padding:20px 22px;border:1px solid var(--at-line)!important;border-radius:16px!important;background:var(--site-card-inset)!important;box-shadow:none!important}
-        .vip-plans__how h2{margin:8px 0 0;font-size:1.28rem;font-weight:800;letter-spacing:-.03em;color:#EAF1F8}
+        .vip-plans__how h2{margin:8px 0 0;font-size:1.28rem;font-weight:800;letter-spacing:-.03em;color:#f2f6f1}
         .vip-plans__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
         .vip-plans__steps article{display:flex;gap:10px;align-items:flex-start}
-        .vip-plans__steps article>span{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid rgba(101,185,232,.4);border-radius:9px;color:var(--at-accent);font-size:.65rem;font-weight:850;background:rgba(101,185,232,.08);font-variant-numeric:tabular-nums}
+        .vip-plans__steps article>span{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid rgba(230,188,90,.4);border-radius:9px;color:var(--at-accent);font-size:.65rem;font-weight:850;background:rgba(230,188,90,.08);font-variant-numeric:tabular-nums}
         .vip-plans__steps strong{display:block;font-size:.76rem;color:var(--at-text-1)}
         .vip-plans__steps p{margin:5px 0 0;color:var(--at-text-3);font-size:.69rem;line-height:1.5}
 
         /* Mention légale : sémantique ambre conservée. */
-        .vip-plans__disclaimer{display:flex;gap:11px;align-items:flex-start;margin-top:16px;padding:13px 16px;border:1px solid rgba(151,180,210,.12)!important;border-radius:13px!important;background:rgba(11,17,26,.6)!important;box-shadow:none!important;color:var(--at-text-3)}
+        .vip-plans__disclaimer{display:flex;gap:11px;align-items:flex-start;margin-top:16px;padding:13px 16px;border:1px solid rgba(185,198,189,.12)!important;border-radius:13px!important;background:rgba(9,14,16,.6)!important;box-shadow:none!important;color:var(--at-text-3)}
         .vip-plans__disclaimer>span{color:var(--at-pending);font-size:1rem}
         .vip-plans__disclaimer p{margin:0;font-size:.69rem;line-height:1.6;color:var(--rf-text-2,#A7B1BD)}
         .vip-plans__disclaimer strong{color:var(--at-text-2);font-weight:650}

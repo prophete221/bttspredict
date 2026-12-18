@@ -58,9 +58,9 @@ export default function VipEmblem({ active = false, size = 22, className, title 
       <g className="vip-emblem__premium" style={{ display: 'none' }}>
         <defs>
           <linearGradient id={gradientId} x1="4" y1="4.5" x2="20" y2="21" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#C8C9F7" />
-            <stop offset="0.55" stopColor="#9B9DEB" />
-            <stop offset="1" stopColor="#6E70C9" />
+            <stop stopColor="#f4d488" />
+            <stop offset="0.55" stopColor="#e6bc5a" />
+            <stop offset="1" stopColor="#b98f2e" />
           </linearGradient>
         </defs>
         {/* V facetté */}
@@ -69,8 +69,8 @@ export default function VipEmblem({ active = false, size = 22, className, title 
         <path d="M8.3 5.2 12 14.6 15.7 5.2" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M5.9 5.2 12 19.2M18.1 5.2 12 19.2" stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="0.9" strokeLinecap="round" />
         {/* Éclat */}
-        <path d="M12 .7l.95 2.4L12 5.5l-.95-2.4Z" fill="#E9EAFF" />
-        <path d="M9.6 3.1 12 2.15l2.4.95L12 4.05Z" fill="#B7B8F3" />
+        <path d="M12 .7l.95 2.4L12 5.5l-.95-2.4Z" fill="#f7e7bd" />
+        <path d="M9.6 3.1 12 2.15l2.4.95L12 4.05Z" fill="#f4d488" />
       </g>
     </svg>
   )
