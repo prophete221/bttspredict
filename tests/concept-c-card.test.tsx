@@ -188,6 +188,42 @@ describe("PredictionCardCompact (Server Component pur)", () => {
     expect(oddslineTexts.some((t) => t!.includes("Meilleure cote"))).toBe(true);
   });
 
+
+  it("état sélectionné et échec de copie sont explicites, sans faux « Copié »", () => {
+    const { container } = render(
+      <PredictionCardCompact
+        data={{
+          ...baseData,
+          markets: [
+            { id: "BTTS", name: "⚽ BTTS", ariaName: "BTTS — Les deux équipes marquent", pick: "oui", prob: 68, probOther: 32 },
+            { id: "O2.5", name: "⚽ Over 2.5", ariaName: "Over 2.5 buts", pick: "non", prob: 57, probOther: 43 },
+          ],
+        }}
+        selectedMarketId="O2.5"
+        copyFailed
+        labels={{ copyFailed: "Échec de la copie" }}
+      />
+    );
+    const markets = Array.from(container.querySelectorAll("[data-cc3-market]"));
+    expect(markets.map((el) => [el.getAttribute("data-cc3-market"), el.getAttribute("aria-pressed")])).toEqual([
+      ["BTTS", "false"],
+      ["O2.5", "true"],
+    ]);
+    const copy = container.querySelector('[data-cc3-action="copy"]')!;
+    expect(copy.getAttribute("data-copy-state")).toBe("failed");
+    expect(copy.textContent).toContain("Échec de la copie");
+    expect(copy.textContent).not.toContain("Copié");
+  });
+
+  it("noms très longs : texte complet accessible et title, aucune troncature DOM", () => {
+    const home = "Brighton & Hove Albion Football Club";
+    const away = "West Bromwich Albion Football Club";
+    const { container } = render(<PredictionCardCompact data={{ ...baseData, home, away }} />);
+    const names = Array.from(container.querySelectorAll(".cc3-tname"));
+    expect(names.map((el) => el.textContent)).toEqual([home, away]);
+    expect(names.map((el) => el.getAttribute("title"))).toEqual([home, away]);
+  });
+
   it("variante LIVE : badge live avec minute et scores", () => {
     const { container } = render(
       <PredictionCardCompact

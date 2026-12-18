@@ -27,7 +27,7 @@
  * l'interactif (partage, logos réels, teaser VIP) arrive en ReactNode slots.
  */
 
-import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
@@ -111,6 +111,7 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     extraMarketsAria: 'Marchés complémentaires du match',
     copy: 'Copier',
     copied: 'Copié',
+    copyFailed: 'Échec de la copie',
     odds: 'Cote',
   },
   en: {
@@ -126,6 +127,7 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     extraMarketsAria: 'Additional match markets',
     copy: 'Copy',
     copied: 'Copied',
+    copyFailed: 'Copy failed',
     odds: 'Odds',
   },
   ar: {
@@ -141,6 +143,7 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     extraMarketsAria: 'أسواق إضافية للمباراة',
     copy: 'نسخ',
     copied: 'تم النسخ',
+    copyFailed: 'فشل النسخ',
     odds: 'الأودز',
   },
 }
@@ -332,6 +335,53 @@ function marketMainOdds(match: MatchData, market: 'BTTS' | 'O2.5', prediction: s
   return typeof value === 'number' && Number.isFinite(value) && value > 1 ? String(value) : undefined
 }
 
+
+function localizedCopyText({
+  match,
+  marketId,
+  marketName,
+  pickLabel,
+  probability,
+  odds,
+  oddsLabel,
+  matchPath,
+  lang,
+}: {
+  match: MatchData
+  marketId: string
+  marketName: string
+  pickLabel: string
+  probability: number
+  odds?: string
+  oddsLabel: string
+  matchPath: string
+  lang: Locale
+}): string {
+  const locale = lang === 'en' ? 'en-GB' : lang === 'ar' ? 'ar' : 'fr-FR'
+  const versus = lang === 'en' ? 'vs' : lang === 'ar' ? 'ضد' : 'contre'
+  const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(match.date)
+    ? new Date(`${match.date}T00:00:00Z`)
+    : null
+  const localizedDate = parsedDate && Number.isFinite(parsedDate.getTime())
+    ? new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(parsedDate)
+    : match.date
+  const localizedProbability = new Intl.NumberFormat(locale, {
+    style: 'percent',
+    maximumFractionDigits: 0,
+  }).format(Math.max(0, Math.min(100, probability)) / 100)
+  const localizedMarket = marketId === 'BTTS'
+    ? marketName
+    : lang === 'ar'
+      ? 'أكثر من 2.5 هدف'
+      : 'Over 2.5'
+  return [
+    `${match.home} ${versus} ${match.away} — BTTSPredict`,
+    `${match.league} · ${localizedDate} · ${match.time} GMT`,
+    `${localizedMarket} : ${pickLabel} · ${localizedProbability}${odds ? ` · ${oddsLabel} ${odds}` : ''}`,
+    typeof window !== 'undefined' ? `${window.location.origin}${matchPath}` : matchPath,
+  ].join('\n')
+}
+
 /* ── Composant ──────────────────────────────────────────────────────────── */
 
 export default function ConceptCMatchCard({ match, index, status, lang, now, additionalAnalysis, statusLabel, dataAttributes, onAnalysisOpen, labelsOverride, marketNamesOverride, marketAriaNamesOverride, includeExtraMarketIcons = true, oddsHeadingOverride, primaryMarket, resultBadgeOverride, dimmed, countdownLabelOverride, showMissingMarketLink = true }: {
@@ -359,10 +409,14 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   // starts after hydration, avoiding a server/client timestamp mismatch.
   const [clientNow, setClientNow] = useState(0)
   const [selectedMarketId, setSelectedMarketId] = useState<string | undefined>(undefined)
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'success' | 'failed'>('idle')
+  const copyTimer = useRef<number | undefined>(undefined)
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setClientNow(Date.now()))
     return () => window.cancelAnimationFrame(frame)
+  }, [])
+  useEffect(() => () => {
+    if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current)
   }, [])
   const effectiveNow = typeof now === 'number' && Number.isFinite(now) && now > 0 && Number.isFinite(new Date(now).getTime()) ? now : clientNow
   const cardLabels: Partial<ConceptCLabels> = {
@@ -537,24 +591,30 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     const marketButton = target.closest<HTMLElement>('[data-cc3-market]')
     if (marketButton?.dataset.cc3Market) {
       setSelectedMarketId(marketButton.dataset.cc3Market)
-      setCopied(false)
+      setCopyState('idle')
       return
     }
     if (!target.closest('[data-cc3-action="copy"]')) return
     const row = markedMarketRows.find(item => item.id === effectiveSelectedMarketId) ?? markedMarketRows[0]
     if (!row) return
-    const pickLabel = row.pick === 'oui' ? (cardLabels.yes ?? 'Oui') : (cardLabels.no ?? 'Non')
-    const marketLabel = row.id === 'BTTS' ? 'BTTS' : 'Over 2.5'
-    const text = [
-      `${match.home} vs ${match.away} — BTTSPredict`,
-      `${match.league} · ${match.date} · ${match.time} GMT`,
-      `${marketLabel} : ${pickLabel} · ${Math.round(row.prob)}%${row.odds ? ` · ${cardLabels.odds ?? 'Cote'} ${row.odds}` : ''}`,
-      typeof window !== 'undefined' ? `${window.location.origin}${matchPath}` : matchPath,
-    ].join('\n')
-    if (await copyTextToClipboard(text)) {
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    }
+    const pickLabel = row.pick === 'oui'
+      ? (cardLabels.yes ?? (lang === 'en' ? 'Yes' : lang === 'ar' ? 'نعم' : 'Oui'))
+      : (cardLabels.no ?? (lang === 'en' ? 'No' : lang === 'ar' ? 'لا' : 'Non'))
+    const text = localizedCopyText({
+      match,
+      marketId: row.id,
+      marketName: row.ariaName ?? row.name.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, ''),
+      pickLabel,
+      probability: row.prob,
+      odds: row.odds,
+      oddsLabel: cardLabels.odds ?? (lang === 'en' ? 'Odds' : lang === 'ar' ? 'الأودز' : 'Cote'),
+      matchPath,
+      lang,
+    })
+    const copied = await copyTextToClipboard(text)
+    setCopyState(copied ? 'success' : 'failed')
+    if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current)
+    copyTimer.current = window.setTimeout(() => setCopyState('idle'), 2400)
   }
 
   return (
@@ -580,7 +640,8 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
         showIdBadge={false}
         dataAttributes={dataAttributes}
         selectedMarketId={effectiveSelectedMarketId}
-        copied={copied}
+        copied={copyState === 'success'}
+        copyFailed={copyState === 'failed'}
       />
     </div>
   )

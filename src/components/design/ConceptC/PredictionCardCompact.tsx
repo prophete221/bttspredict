@@ -192,6 +192,7 @@ export interface ConceptCLabels {
   extraMarketsAria: string;
   copy: string;
   copied: string;
+  copyFailed?: string;
   odds: string;
   /** Optional source label for the primary market probability. */
   probabilityLabel?: string;
@@ -218,6 +219,7 @@ const DEFAULT_LABELS: ConceptCLabels = {
   extraMarketsAria: "Marchés complémentaires du match",
   copy: "Copier",
   copied: "Copié",
+  copyFailed: "Échec de la copie",
   odds: "Cote",
 };
 
@@ -268,6 +270,8 @@ export interface PredictionCardCompactProps {
   selectedMarketId?: string;
   /** Retour visuel du bouton Copier, porté par le parent client. */
   copied?: boolean;
+  /** Échec honnête du presse-papiers, porté par le parent client. */
+  copyFailed?: boolean;
 }
 
 function Logo({ logo, alt }: { logo?: ConceptCLogo; alt: string }) {
@@ -314,7 +318,7 @@ function Team({
       {!away && badge}
       {!away && score !== undefined && <span className="cc3-score">{score}</span>}
       <span className="cc3-tcol">
-        <span className="cc3-tname">{name}</span>
+        <span className="cc3-tname" title={name}>{name}</span>
         {formPills}
       </span>
       {away && score !== undefined && <span className="cc3-score">{score}</span>}
@@ -462,6 +466,7 @@ export function PredictionCardCompact({
   dataAttributes,
   selectedMarketId,
   copied,
+  copyFailed,
 }: PredictionCardCompactProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsOverride };
   const {
@@ -684,10 +689,18 @@ export function PredictionCardCompact({
           )}
           <div className="cc3-arow">
             {hasMarkets && !isFinished && (
-              <button type="button" className="cc3-btn cc3-btn--ghost cc3-btn--copy" data-cc3-action="copy" aria-live="polite">
+              <button
+                type="button"
+                className={`cc3-btn cc3-btn--ghost cc3-btn--copy${copyFailed ? " cc3-btn--copy-failed" : ""}`}
+                data-cc3-action="copy"
+                data-copy-state={copied ? "success" : copyFailed ? "failed" : "idle"}
+                aria-live="polite"
+              >
                 {copied
                   ? <><Check size={14} strokeWidth={2.4} aria-hidden="true" />{stripCardEmoji(labels.copied)}</>
-                  : <><Copy size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(labels.copy)}</>}
+                  : copyFailed
+                    ? <><X size={14} strokeWidth={2.4} aria-hidden="true" />{stripCardEmoji(labels.copyFailed ?? "Échec de la copie")}</>
+                    : <><Copy size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(labels.copy)}</>}
               </button>
             )}
             {showAnalyseAction && (

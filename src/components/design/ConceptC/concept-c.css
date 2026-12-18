@@ -530,3 +530,19 @@ button.cc3-mkt:focus-visible{outline:2px solid var(--cc3-accent);outline-offset:
   .cc3-card .prediction-match-card__vip-teaser a:hover,
   .cc3-card .vip-teaser a:hover{transform:none}
 }
+
+/* Correction PR #256 — noms longs complets et échec presse-papiers honnête. */
+.cc3-card .cc3-team,.cc3-card .cc3-tcol{min-width:0}
+.cc3-card .cc3-tname{display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:pretty}
+.cc3-card .cc3-btn--copy-failed{color:#f87171;border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.10)}
+@media (max-width:480px){
+  .cc3-card .cc3-teams{align-items:flex-start}
+  .cc3-card .cc3-team{gap:7px}
+  .cc3-card .cc3-vs{padding-top:10px}
+}
+
+@container cc3card (max-width:520px){
+  .cc3-card .cc3-top{flex-wrap:wrap;overflow:visible}
+  .cc3-card .cc3-league{overflow:visible;text-overflow:clip;white-space:normal}
+  .cc3-card .cc3-countdown{white-space:normal;flex:0 1 auto}
+}

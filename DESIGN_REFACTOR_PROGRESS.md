@@ -3238,3 +3238,16 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - SEO : title tutoriel 888Starz avec mois et année dans les trois langues.
 - Contrôles réels : suite complète 1 246/1 246, lint et typecheck verts, build complet vert, captures 320/390/1440 px inspectées sans débordement ni erreur console. Similarité textuelle mesurée sur pages FR construites (shingles 8 mots, Jaccard) : 10,4 % à 12,5 % entre marques.
 - PR #249 non fusionnée, aucun déploiement.
+
+---
+
+# CORRECTION PR #256 « DÉCISION CLAIRE » — 18 DÉCEMBRE 2026
+
+- Branche : `design/cartes-decision-claire-2026-12-18`, base main `f35c41edccff77b72166092721718ef119ebf262`, head audité `186e69b05a4717af0efd1244617e3bbb98f18706`. Direction validée conservée, aucune fusion, aucun déploiement, production intacte.
+- Presse-papiers : résultat de `copyTextToClipboard` exploité, succès et échec localisés FR/EN/AR, jamais « Copié » en échec, contenu copié localisé selon le marché réellement sélectionné.
+- Tests interactions ajoutés sans affaiblir les assertions : sélection BTTS/Over, `aria-pressed`, contenu copié exact, succès/échec, analyse ouverture/fermeture, fonctionnalités existantes. Tests ciblés cartes 48/48, suite pertinente 109/109, suite complète 1257/1257, typecheck et lint des fichiers touchés verts, build complet vert avec postbuild SEO/JSON-LD/alt/liens.
+- Audit visuel réel : 40 captures Chromium du build local servi avec données réelles, pages pronostics BTTS et Over FR/EN/AR, accueil FR/EN/AR, compétition Serie A FR/EN/AR, mobile 390 px et desktop 1440 px, fermée, BTTS/Over sélectionnés, analyse dépliée, VIP visible, noms très longs, cote absente, forme disponible/indisponible, RTL arabe réel. Zéro débordement horizontal. ZIP et inventaire produits hors dépôt.
+- Noms longs : suppression de la coupure par césure disgracieuse et de la troncature de ligue en étroit ; noms complets accessibles avec `title`, aucune donnée modifiée.
+- Workflow visuel GitHub : le workflow actuel cible encore principalement les pages promotionnelles (21 routes). Patch préparé hors dépôt pour passer à 32 routes en ajoutant les pages pronostics ; ne pas déclarer le workflow corrigé tant qu'il n'est pas poussé par un compte avec permission workflows.
+- Protections : aucun titre, texte éditorial, traduction de page, mot-clé SEO, URL, métadonnée, canonical, hreflang, donnée structurée, code promo, lien affilié, offre, prix/condition VIP, calcul, probabilité, match, historique, donnée sportive, API, paiement, abonnement, authentification ou page protégée modifié. Seuls messages techniques de retour presse-papiers ajoutés.
+- Publication future uniquement sur décision propriétaire : marqueurs `[code-only] [site-wide-cards]`, plan devant prouver `codeOnly=true` et `renderedPages=true` avant FTP, données et archives exclues, vérification production page par page après déploiement.
