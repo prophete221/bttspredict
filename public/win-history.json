@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-18T09:23:47.824Z",
+  "generatedAt": "2026-12-18T21:37:36.050Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1121,
-    "won": 819,
-    "lost": 302,
-    "pending": 103,
-    "unverifiable": 484,
-    "archivedTotal": 1708,
-    "rate": 73.1,
+    "total": 1131,
+    "won": 825,
+    "lost": 306,
+    "pending": 63,
+    "unverifiable": 515,
+    "archivedTotal": 1709,
+    "rate": 72.9,
     "gold": {
-      "total": 910,
-      "won": 666,
-      "lost": 244,
-      "rate": 73.2
+      "total": 920,
+      "won": 672,
+      "lost": 248,
+      "rate": 73
     },
     "standard": {
       "total": 211,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 767,
-        "won": 571,
-        "lost": 196,
-        "rate": 74.4
+        "total": 772,
+        "won": 575,
+        "lost": 197,
+        "rate": 74.5
       },
       "over25": {
-        "total": 354,
-        "won": 248,
-        "lost": 106,
-        "rate": 70.1
+        "total": 359,
+        "won": 250,
+        "lost": 109,
+        "rate": 69.6
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-03",
-        "total": 5,
-        "won": 4,
-        "lost": 1,
-        "rate": 80
-      },
       {
         "date": "2026-12-04",
         "total": 22,
@@ -146,6 +139,13 @@
         "won": 7,
         "lost": 0,
         "rate": 100
+      },
+      {
+        "date": "2026-12-18",
+        "total": 10,
+        "won": 6,
+        "lost": 4,
+        "rate": 60
       }
     ],
     "period": {
@@ -155,6 +155,136 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-18",
+      "match": "1. FC Nürnberg vs VfL Osnabruck",
+      "league": "2. Bundesliga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "1. FC Nürnberg vs VfL Osnabruck",
+      "league": "2. Bundesliga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Bayern Munich vs Werder Bremen",
+      "league": "Bundesliga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Bayern Munich vs Werder Bremen",
+      "league": "Bundesliga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Energie Cottbus vs Holstein Kiel",
+      "league": "2. Bundesliga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Energie Cottbus vs Holstein Kiel",
+      "league": "2. Bundesliga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Hellas Verona vs Cremonese",
+      "league": "Serie B",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Hellas Verona vs Cremonese",
+      "league": "Serie B",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Frosinone vs Lazio",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "2-6",
+      "verifiedAt": "2026-12-18T21:32:55.032Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Frosinone vs Lazio",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-6",
+      "verifiedAt": "2026-12-18T21:32:55.031Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-17",
       "match": "FC Nordsjælland vs KuPS Kuopio",

@@ -32694,7 +32694,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-6",
+      "verifiedAt": "2026-12-18T21:32:55.031Z"
     },
     {
       "id": "lecce-vs-internaz-2026-12-18",
@@ -33775,7 +33777,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "hellasve-vs-cremones-2026-12-18",
@@ -34111,7 +34115,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "bayernmu-vs-werderbr-2026-12-18",
@@ -34484,7 +34490,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "bayernmu-vs-werderbr-2026-12-18",
@@ -34857,7 +34865,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "fcnrnber-vs-vflosnab-2026-12-18",
@@ -35162,7 +35172,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "fcnrnber-vs-vflosnab-2026-12-18",
@@ -35467,7 +35479,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "energiec-vs-holstein-2026-12-18",
@@ -35807,7 +35821,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "energiec-vs-holstein-2026-12-18",
@@ -36154,7 +36170,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-18T21:32:59.682Z"
     },
     {
       "id": "brentfor-vs-newcastl-2026-12-19",
