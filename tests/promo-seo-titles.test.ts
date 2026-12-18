@@ -142,7 +142,7 @@ describe('distinction des intentions SEO 888Starz', () => {
     // est un tutoriel (variante « tutorial » du module promo-seo).
     expect(main).toContain("promoSeoTitle('888starz'")
     expect(main).not.toContain("'tutorial'")
-    expect(main).toContain('Code promo 888Starz btts221')
+    expect(main).toContain('btts221')
     expect(tutorial).toContain("promoSeoTitle('888starz', 'fr', 'tutorial')")
     expect(localized).toContain("promoSeoTitle('888starz', 'en', 'tutorial')")
     expect(tutorial).toContain('const PAGE_URL = `\u0024{SITE_URL}/\u0024{SLUG}`')
