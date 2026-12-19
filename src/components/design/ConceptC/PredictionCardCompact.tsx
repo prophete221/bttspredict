@@ -109,10 +109,13 @@ export interface ConceptCExtraMarketRow {
   id: string;
   /** ex. "Corners · Total du match" */
   label: string;
-  /** ex. "Over 9.5" */
-  selection: string;
+  /** ex. "Over 9.5" — absent pour un marché verrouillé */
+  selection?: string;
   /** probabilité réelle publiée, 0–100 (omise si absente des données) */
   prob?: number;
+  /** Marché verrouillé : jamais de sélection ni de probabilité rendues,
+   *  même si l'appelant en fournissait par erreur. */
+  locked?: boolean;
 }
 
 export interface ConceptCVerdict {
@@ -510,9 +513,15 @@ export function PredictionCardCompact({
       {extraMarkets!.map((row) => (
         <div className="cc3-xchip" key={row.id}>
           <span className="cc3-xchip-label">{stripCardEmoji(row.label)}</span>
-          <strong className={stripCardEmoji(row.selection) === stripCardEmoji(labels.yes) ? "cc3-yn cc3-yn--oui" : stripCardEmoji(row.selection) === stripCardEmoji(labels.no) ? "cc3-yn cc3-yn--non" : undefined}>{row.selection}</strong>
-          {typeof row.prob === "number" && Number.isFinite(row.prob) && (
-            <span className="cc3-xchip-prob">{Math.round(Math.max(0, Math.min(100, row.prob)))}%</span>
+          {row.locked ? (
+            <strong style={{ display: "inline-flex", alignItems: "center", gap: 3 }} aria-label={`${stripCardEmoji(row.label)} · ${stripCardEmoji(labels.vipBadge)}`}><LockKeyhole size={12} aria-hidden="true" />•-•</strong>
+          ) : (
+            <>
+              <strong className={stripCardEmoji(row.selection ?? "") === stripCardEmoji(labels.yes) ? "cc3-yn cc3-yn--oui" : stripCardEmoji(row.selection ?? "") === stripCardEmoji(labels.no) ? "cc3-yn cc3-yn--non" : undefined}>{row.selection}</strong>
+              {typeof row.prob === "number" && Number.isFinite(row.prob) && (
+                <span className="cc3-xchip-prob">{Math.round(Math.max(0, Math.min(100, row.prob)))}%</span>
+              )}
+            </>
           )}
         </div>
       ))}
@@ -554,7 +563,10 @@ export function PredictionCardCompact({
     </>
   ) : null;
 
-  const hasSecondaryDetail = !analysisPanel && !vipLocked && !(isFinished && verdict) && Boolean(extraStrip || data.odds?.length || oddsBestTiles?.length || data.confidenceLabel);
+  // Un marché verrouillé seul ne crée jamais de panneau dépliable : il reste
+  // visible en chip cadenassé, sans affordance qui dévoilerait quoi que ce soit.
+  const hasUnlockedExtra = !!extraMarkets?.some((row) => !row.locked);
+  const hasSecondaryDetail = !analysisPanel && !vipLocked && !(isFinished && verdict) && Boolean(hasUnlockedExtra || data.odds?.length || oddsBestTiles?.length || data.confidenceLabel);
 
   return (
     <article

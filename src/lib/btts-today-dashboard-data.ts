@@ -15,7 +15,7 @@ export interface BttsTodayExtendedMarkets {
   corners?: { home?: RawExtendedMarketPick; away?: RawExtendedMarketPick; total?: RawExtendedMarketPick }
   cards?: { home?: RawExtendedMarketPick; away?: RawExtendedMarketPick; total?: RawExtendedMarketPick }
   possible_scorers?: Array<{ name: string; team: string; goals_recent: number; probability: number; confidence?: string; reason?: string; lineup_confirmed?: boolean }>
-  exact_score?: { score: string; probability: number; confidence?: string; reason?: string; sample_size?: number }
+  exact_score?: { locked?: boolean; score?: string; probability?: number; confidence?: string; reason?: string; sample_size?: number }
 }
 
 interface RawPrediction extends PublicCalendarItem {

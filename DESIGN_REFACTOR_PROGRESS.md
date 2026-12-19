@@ -25,6 +25,14 @@
 **Base publiée de référence MelBet :** PR #236, merge commit `dffc227c85d56279b0dfd6a9466478c4e6322355`, déploiement workflow #2998 réussi. La réponse écrite du manager conservée dans le contexte du projet reste la référence des conditions commerciales ; ne jamais réintroduire les chiffres Sénégal non fournis.
 
 ---
+# 19 DÉCEMBRE 2026 — CORRECTION FUITE SCORE EXACT (BRANCHE DÉDIÉE, AUCUN MERGE MAIN)
+
+- Fuite confirmée en local sur données réelles du 19/12 : FR/AR, le score exact prédit était présent dans le DOM et s'affichait au clic sur le panneau « Cote » ; EN, il était affiché en clair en permanence ; `correct-score-feed.json` et les flux publics contenaient les scores en clair.
+- Correction code-only : le score exact prédit ne quitte plus le serveur. Flux courant sanitisé en marqueur `{ locked: true }` (sélection, probabilité et raison retirées, uniquement si le pick passait les contrôles de publication ; sinon marché retiré), projection compacte/SSR sanitisée en défense en profondeur, flux score exact sans champ score, cartes FR/EN/AR en marché verrouillé sans panneau dépliable créé par le seul marché verrouillé, consommateurs d'analyse verrouillés même sur donnée brute.
+- Archives historiques et historique VIP inchangés ; aucun titre, texte SEO, URL, métadonnée, canonical, hreflang, offre, code promo, lien affilié, parcours de déblocage ni paiement modifié.
+- Branche + PR en attente d'audit et de décision du propriétaire ; aucune fusion ni déploiement effectués par cette mission.
+
+---
 # 16 DÉCEMBRE 2026 — AUDIT DES BRANCHES ET ÉTAT DE FUSION
 
 - Référence vérifiée de `main` : `dffc227c85d56279b0dfd6a9466478c4e6322355`, issue de la fusion de la PR #236.

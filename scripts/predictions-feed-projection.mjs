@@ -47,12 +47,29 @@ export const PUBLIC_FEED_FIXTURE_KEYS = [
 const ROW_KEY_SET = new Set(PUBLIC_FEED_ROW_KEYS)
 const FIXTURE_KEY_SET = new Set(PUBLIC_FEED_FIXTURE_KEYS)
 
+// Score exact : jamais de sélection/probabilité/raison dans un flux public ni
+// une graine SSR. Marqueur verrouillé uniquement si le pick d'origine passait
+// les contrôles de publication du flux score exact.
+function projectExtendedMarkets(markets) {
+  if (!markets || typeof markets !== 'object') return markets
+  const exact = markets.exact_score
+  if (!exact || typeof exact !== 'object') return markets
+  if (exact.locked === true && !('score' in exact)) return markets
+  const valid = typeof exact.score === 'string' && /^\d{1,2}-\d{1,2}$/.test(exact.score) &&
+    typeof exact.probability === 'number' && Number.isFinite(exact.probability) &&
+    exact.probability >= 0.4 && exact.probability <= 0.9 &&
+    typeof exact.sample_size === 'number' && Number.isInteger(exact.sample_size) && exact.sample_size >= 5
+  const { exact_score: _dropped, ...rest } = markets
+  return valid ? { ...rest, exact_score: { locked: true } } : rest
+}
+
 /** Projection d'une ligne du flux public : garde uniquement les champs de la liste blanche. */
 export function projectRow(row) {
   if (!row || typeof row !== 'object') return row
   const out = {}
   for (const key of Object.keys(row)) {
-    if (ROW_KEY_SET.has(key)) out[key] = row[key]
+    if (!ROW_KEY_SET.has(key)) continue
+    out[key] = key === 'ai_extended_markets' ? projectExtendedMarkets(row[key]) : row[key]
   }
   return out
 }

@@ -128,10 +128,11 @@ describe('frontière publique des données VIP', () => {
     expect(serialized.ai_analysis_en).toBe('Gemini validated English analysis.')
     expect(serialized.ai_extended_markets).toMatchObject({
       corners: row.ai_extended_markets.corners,
-      exact_score: { score: '2-1', probability: 0.52, reason: 'Recent observed goals', sample_size: 5 },
+      exact_score: { locked: true },
     })
-    expect(serialized.ai_extended_markets.exact_score).not.toHaveProperty('confidence')
-    expect(serialized.ai_extended_markets.exact_score).toMatchObject({ score: '2-1', probability: 0.52, sample_size: 5 })
+    expect(serialized.ai_extended_markets.exact_score).toEqual({ locked: true })
+    expect(JSON.stringify(serialized.ai_extended_markets)).not.toContain('2-1')
+    expect(JSON.stringify(serialized.ai_extended_markets)).not.toContain('Recent observed goals')
     expect(serialized.ai_prompt_version).toBe('gemini-market-expansion-v2')
     expect(serialized.predictions[0].ai_analysis).toBe('Nested Gemini analysis.')
     expect(serialized.predictions[0].ai_analysis_en).toBe('Nested Gemini English analysis.')

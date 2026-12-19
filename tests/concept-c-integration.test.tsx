@@ -125,8 +125,10 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     expect(chips).toHaveLength(2)
     expect(chips[0]).toContain('9.5')
     expect(chips[0]).toContain('64%')
-    expect(chips[1]).toContain('2-1')
-    expect(chips[1]).toContain('11%')
+    expect(chips[1]).toContain('Score exact')
+    expect(chips[1]).toContain('•-•')
+    expect(chips[1]).not.toContain('2-1')
+    expect(chips[1]).not.toContain('11%')
   })
 
   it('une sélection Non affiche Oui comme côté opposé, dans les trois langues', () => {

@@ -43,7 +43,7 @@ export interface PredictionCardV2ExtendedMarkets {
   corners?: { home?: PredictionCardV2ExtendedPick; away?: PredictionCardV2ExtendedPick; total?: PredictionCardV2ExtendedPick }
   cards?: { home?: PredictionCardV2ExtendedPick; away?: PredictionCardV2ExtendedPick; total?: PredictionCardV2ExtendedPick }
   possible_scorers?: Array<{ name: string; team: string; goals_recent?: number; probability: number; lineup_confirmed?: boolean }>
-  exact_score?: { score: string; probability: number; reason?: string; sample_size?: number }
+  exact_score?: { locked?: boolean; score?: string; probability?: number; reason?: string; sample_size?: number }
 }
 export interface PredictionCardV2Props {
   home: string
@@ -190,8 +190,8 @@ export default function PredictionCardV2({
     }
   }
   const exact = extendedMarkets?.exact_score
-  if (exact?.score && validProbability(exact.probability)) {
-    compactMarketRows.push({ key: 'exact-score', icon: '🎯', label: lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact', selection: exact.score, probability: exact.probability })
+  if (exact && (exact.locked === true || (exact.score && validProbability(exact.probability)))) {
+    compactMarketRows.push({ key: 'exact-score', icon: '🎯', label: lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact', selection: '🔒 •-•' })
   }
   const scorer = (extendedMarkets?.possible_scorers || []).find(player => player?.name && player?.team && validProbability(player.probability))
   if (scorer) compactMarketRows.push({ key: 'scorer', icon: '🥅', label: lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible', selection: scorer.name, probability: scorer.probability })

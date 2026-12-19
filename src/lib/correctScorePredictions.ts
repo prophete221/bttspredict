@@ -7,15 +7,16 @@ export interface CorrectScorePick {
   league: string
   date: string
   time: string
-  score: string
-  reason?: string
+  /** Le score exact prédit ne quitte jamais le serveur : aucun champ score. */
+  locked: true
 }
 
 type RawRow = {
+  vip?: unknown; isVip?: unknown; tier?: unknown
   id?: unknown; home?: unknown; away?: unknown; homeLogo?: unknown; awayLogo?: unknown; league?: unknown; date?: unknown; time?: unknown
   matchCountHome?: unknown; matchCountAway?: unknown; dataSource?: unknown
   ai_source?: unknown; ai_model?: unknown; ai_prompt_version?: unknown; ai_response_status?: unknown; ai_abstain?: unknown
-  ai_extended_markets?: { exact_score?: { score?: unknown; probability?: unknown; sample_size?: unknown } }
+  ai_extended_markets?: { exact_score?: { locked?: unknown; score?: unknown; probability?: unknown; sample_size?: unknown } }
 }
 
 function dakarDateTime(now = new Date()) {
@@ -44,17 +45,24 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
 
   for (const row of rows) {
     const exact = row?.ai_extended_markets?.exact_score
+    // Deux formes acceptées : pick brut validé ici (dev/tests), ou marqueur
+    // { locked: true } émis par la sanitisation publique après les mêmes
+    // contrôles. Dans les deux cas la sortie ne contient aucun score.
+    const exactPublishable = exact?.locked === true || (
+      typeof exact?.score === 'string' && /^\d{1,2}-\d{1,2}$/.test(exact.score) &&
+      typeof exact.probability === 'number' && Number.isFinite(exact.probability) &&
+      exact.probability >= 0.4 && exact.probability <= 0.9 &&
+      typeof exact.sample_size === 'number' && Number.isInteger(exact.sample_size) && exact.sample_size >= 5
+    )
     if (
+      row?.vip === true || row?.isVip === true || String(row?.tier || '').toUpperCase() === 'VIP' ||
       row?.ai_source !== 'gemini-stats-v1' ||
       row?.ai_model !== 'gemini-3.5-flash-lite' ||
       typeof row?.ai_prompt_version !== 'string' ||
       !row.ai_prompt_version.startsWith('gemini-market-expansion-') ||
       row?.ai_response_status !== 'pick' || row?.ai_abstain !== false ||
       row?.dataSource !== 'ESPN_TEAM_SCHEDULE' ||
-      !exact || typeof exact.score !== 'string' || !/^\d{1,2}-\d{1,2}$/.test(exact.score) ||
-      typeof exact.probability !== 'number' || !Number.isFinite(exact.probability) ||
-      exact.probability < 0.4 || exact.probability > 0.9 ||
-      typeof exact.sample_size !== 'number' || !Number.isInteger(exact.sample_size) || exact.sample_size < 5 ||
+      !exactPublishable ||
       typeof row.matchCountHome !== 'number' || !Number.isInteger(row.matchCountHome) || row.matchCountHome < 4 ||
       typeof row.matchCountAway !== 'number' || !Number.isInteger(row.matchCountAway) || row.matchCountAway < 4 ||
       typeof row.home !== 'string' || !row.home || typeof row.away !== 'string' || !row.away || typeof row.league !== 'string' || !row.league ||
@@ -71,7 +79,7 @@ export function extractCorrectScorePicks(payload: unknown, now = new Date()): Co
       homeLogo: typeof row.homeLogo === 'string' && /^https:\/\//.test(row.homeLogo) ? row.homeLogo : undefined,
       awayLogo: typeof row.awayLogo === 'string' && /^https:\/\//.test(row.awayLogo) ? row.awayLogo : undefined,
       league: row.league,
-      date: row.date, time: row.time, score: exact.score,
+      date: row.date, time: row.time, locked: true,
     })
   }
 

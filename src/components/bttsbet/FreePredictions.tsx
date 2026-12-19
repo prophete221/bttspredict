@@ -90,7 +90,7 @@ interface ExtendedMarketAnalysis {
   corners?: { home?: ExtraMarketPick; away?: ExtraMarketPick; total?: ExtraMarketPick }
   cards?: { home?: ExtraMarketPick; away?: ExtraMarketPick; total?: ExtraMarketPick }
   possible_scorers?: Array<{ name: string; team: string; goals_recent: number; probability: number; confidence?: string; reason?: string; lineup_confirmed?: boolean }>
-  exact_score?: { score: string; probability: number; confidence?: string; reason?: string; sample_size?: number }
+  exact_score?: { locked?: boolean; score?: string; probability?: number; confidence?: string; reason?: string; sample_size?: number }
 }
 
 interface MatchData {
@@ -136,6 +136,24 @@ interface FixtureData {
  * identique, contenu HTML statique inchangé) et le client rafraîchit via le flux
  * compact /predictions-day-feed.json. */
 
+
+/** Score exact verrouillé dès l'entrée du parseur : sélection, probabilité et
+ * raison ne survivent jamais côté visiteur, même sur un flux brut. Marqueur
+ * uniquement si le pick passait les contrôles de publication du flux dédié. */
+function sanitizeExtendedMarkets(value: unknown): ExtendedMarketAnalysis | undefined {
+  if (!value || typeof value !== 'object') return undefined
+  const markets = value as ExtendedMarketAnalysis
+  const exact = markets.exact_score
+  if (!exact || typeof exact !== 'object') return markets
+  if (exact.locked === true && !exact.score) return markets
+  const valid = typeof exact.score === 'string' && /^\d{1,2}-\d{1,2}$/.test(exact.score) &&
+    typeof exact.probability === 'number' && Number.isFinite(exact.probability) &&
+    exact.probability >= 0.4 && exact.probability <= 0.9 &&
+    typeof exact.sample_size === 'number' && Number.isInteger(exact.sample_size) && exact.sample_size >= 5
+  const { exact_score: _dropped, ...rest } = markets
+  return valid ? { ...rest, exact_score: { locked: true } } : rest
+}
+
 /** Parse payload → MatchData[] (shared by SSR seed + client refresh). */
 export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unknown[]; date?: string; fixtures?: unknown[] } | null | undefined, now = new Date(), dayOffset = 0): MatchData[] {
   const rawPredictions = [
@@ -154,7 +172,7 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
     if (existing) {
       existing.predictions = mergeGeminiMarketPicks(existing.predictions as GeminiPrediction[], preds)
       if (!existing.aiExtendedMarkets && isGeminiResponse && p.ai_extended_markets && typeof p.ai_extended_markets === 'object') {
-        existing.aiExtendedMarkets = p.ai_extended_markets as ExtendedMarketAnalysis
+        existing.aiExtendedMarkets = sanitizeExtendedMarkets(p.ai_extended_markets)
       }
       continue
     }
@@ -174,9 +192,7 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
       formAway: p.formAway && typeof p.formAway === 'object' ? p.formAway as MatchData['formAway'] : undefined,
       aiReasons: Array.isArray(p.ai_reasons) ? p.ai_reasons.filter((value): value is string => typeof value === 'string') : undefined,
       aiReasonsEn: Array.isArray(p.ai_reasons_en) ? p.ai_reasons_en.filter((value): value is string => typeof value === 'string') : undefined,
-      aiExtendedMarkets: isGeminiResponse && p.ai_extended_markets && typeof p.ai_extended_markets === 'object'
-        ? p.ai_extended_markets as ExtendedMarketAnalysis
-        : undefined,
+      aiExtendedMarkets: isGeminiResponse ? sanitizeExtendedMarkets(p.ai_extended_markets) : undefined,
       aiKeyFact: isGeminiResponse ? projectGeminiKeyFact(p, 'fr') : undefined,
       aiAnalysis: isGeminiResponse ? p.ai_analysis as string | undefined : undefined,
       aiFormSummary: isGeminiResponse ? p.ai_form_summary as string | undefined : undefined,
@@ -332,15 +348,16 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
   }
   const scorers = (data?.possible_scorers || []).filter(player => player?.name && player?.team)
   const exact = data?.exact_score
-  if (!rows.length && !scorers.length && !exact?.score) return null
+  const exactLocked = Boolean(exact && (exact.locked === true || exact.score))
+  if (!rows.length && !scorers.length && !exactLocked) return null
 
   return (
     <section className="mt-3 rounded-xl border border-white/10 bg-[#0B1420] p-3 sm:p-4" aria-label={labels.title}>
       <h4 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--at-lav-bright)]">{labels.title}</h4>
-      {exact?.score && (
+      {exactLocked && (
         <div className="mb-2 flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[var(--at-lav-line)] bg-[var(--at-lav-soft)] p-3">
-          <div className="min-w-0"><p className="text-xs font-bold text-[var(--at-lav-bright)]">🎯 {labels.score}</p>{exact.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#91A2B5]">{exact.reason}</p>}</div>
-          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]">{exact.score}</strong><p className="text-[10px] text-[#AAB7C6]">{Math.round(exact.probability * 100)}%</p></div>
+          <div className="min-w-0"><p className="text-xs font-bold text-[var(--at-lav-bright)]">🎯 {labels.score}</p></div>
+          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]" aria-label={`${labels.score} · VIP`}><span aria-hidden="true">🔒 •-•</span></strong></div>
         </div>
       )}
       {rows.length > 0 && <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{rows.map(row => (
@@ -438,9 +455,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
         if (pick) addMarketNote(`${market}-${side}`, `${market} · ${owner} · ${pick.selection} ${pick.line ?? ''}`, pick)
       }
     }
-    if (match.aiExtendedMarkets?.exact_score?.reason) {
-      marketNotes.push({ key: 'exact-score', label: match.aiExtendedMarkets.exact_score.score, note: match.aiExtendedMarkets.exact_score.reason })
-    }
+    // Score exact verrouillé : ni sélection ni justification côté visiteur.
     for (const player of match.aiExtendedMarkets?.possible_scorers || []) {
       const details = [
         typeof player.goals_recent === 'number' ? `${player.goals_recent} ${lang === 'en' ? 'recent goals' : lang === 'ar' ? 'أهداف حديثة' : 'buts récents'}` : undefined,
