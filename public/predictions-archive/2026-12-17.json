@@ -38071,7 +38071,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-19T14:57:26.339Z"
     },
     {
       "id": "birmingh-vs-westhamu-2026-12-19",
@@ -38419,7 +38421,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-19T14:57:08.477Z"
     },
     {
       "id": "bristolc-vs-cardiffc-2026-12-19",
@@ -38777,7 +38781,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:08.478Z"
     },
     {
       "id": "bristolc-vs-cardiffc-2026-12-19",
@@ -39135,7 +39141,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:08.478Z"
     },
     {
       "id": "millwall-vs-charlton-2026-12-19",
@@ -39493,7 +39501,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T14:57:08.478Z"
     },
     {
       "id": "millwall-vs-charlton-2026-12-19",
@@ -39851,7 +39861,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T14:57:08.478Z"
     },
     {
       "id": "brighton-vs-ipswicht-2026-12-20",
@@ -55315,7 +55327,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:26.335Z"
     },
     {
       "id": "brentfor-vs-newcastl-2026-12-19",
@@ -55665,7 +55679,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:26.335Z"
     },
     {
       "id": "afcbourn-vs-coventry-2026-12-19",

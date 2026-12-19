@@ -36538,7 +36538,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:26.335Z"
     },
     {
       "id": "brentfor-vs-newcastl-2026-12-19",
@@ -36896,7 +36898,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:26.335Z"
     },
     {
       "id": "afcbourn-vs-coventry-2026-12-19",

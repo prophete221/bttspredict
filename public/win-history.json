@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T11:13:22.120Z",
+  "generatedAt": "2026-12-19T15:00:56.976Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1136,
-    "won": 828,
-    "lost": 308,
-    "pending": 78,
-    "unverifiable": 517,
-    "archivedTotal": 1731,
-    "rate": 72.9,
+    "total": 1148,
+    "won": 839,
+    "lost": 309,
+    "pending": 77,
+    "unverifiable": 519,
+    "archivedTotal": 1744,
+    "rate": 73.1,
     "gold": {
-      "total": 925,
-      "won": 675,
-      "lost": 250,
-      "rate": 73
+      "total": 937,
+      "won": 686,
+      "lost": 251,
+      "rate": 73.2
     },
     "standard": {
       "total": 211,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 775,
-        "won": 576,
+        "total": 781,
+        "won": 582,
         "lost": 199,
-        "rate": 74.3
+        "rate": 74.5
       },
       "over25": {
-        "total": 361,
-        "won": 252,
-        "lost": 109,
-        "rate": 69.8
+        "total": 367,
+        "won": 257,
+        "lost": 110,
+        "rate": 70
       }
     },
     "trend14": [
@@ -142,10 +142,10 @@
       },
       {
         "date": "2026-12-19",
-        "total": 1,
-        "won": 1,
-        "lost": 0,
-        "rate": 100
+        "total": 13,
+        "won": 12,
+        "lost": 1,
+        "rate": 92.3
       }
     ],
     "period": {
@@ -155,6 +155,162 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-19",
+      "match": "Birmingham City vs West Ham United",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-19T14:57:26.339Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Brentford vs Newcastle United",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:26.335Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Brentford vs Newcastle United",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:26.335Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Swansea City vs Preston North End",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T14:57:22.176Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Watford vs Bolton Wanderers",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-19T14:57:22.176Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Watford vs Bolton Wanderers",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-19T14:57:22.176Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Swansea City vs Preston North End",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T14:57:22.175Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Bristol City vs Cardiff City",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:08.478Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Bristol City vs Cardiff City",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-4",
+      "verifiedAt": "2026-12-19T14:57:08.478Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Millwall vs Charlton Athletic",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T14:57:08.478Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Millwall vs Charlton Athletic",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T14:57:08.478Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Birmingham City vs West Ham United",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-19T14:57:08.477Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
     {
       "date": "2026-12-19",
       "match": "Kyoto Sanga vs Fagiano Okayama",
