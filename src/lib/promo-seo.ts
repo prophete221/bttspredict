@@ -102,24 +102,24 @@ export function promoSeoTitle(
   }
   const { month } = reviewParts()
   if (bookmaker === 'melbet') {
-    if (lang === 'fr') return `Code promo MelBet ${FR_MONTHS[month]} ${year} : Bttswin, bonus jusqu’à 300 %`
-    if (lang === 'en') return `MelBet Promo Code ${EN_MONTHS[month]} ${year}: Bttswin, Bonus up to 300%`
-    return `برومو كود MelBet ${AR_MONTHS[month]} ${year}: Bttswin — مكافأة حتى 300%`
+    if (lang === 'fr') return `Code promo MelBet : Bttswin = bonus jusqu’à 300 %`
+    if (lang === 'en') return `MelBet Promo Code Bttswin: Up to 300% Bonus`
+    return `برومو كود MelBet: Bttswin مكافأة حتى 300%`
   }
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo LineBet ${FR_MONTHS[month]} ${year} : VISION221, bonus jusqu’à 300 %`
-    if (lang === 'en') return `LineBet Promo Code ${EN_MONTHS[month]} ${year}: VISION221, Bonus up to 300%`
-    return `برومو كود LineBet ${AR_MONTHS[month]} ${year}: VISION221 — مكافأة حتى 300%`
+    if (lang === 'fr') return `Code promo LineBet : VISION221 = bonus jusqu’à 300 %`
+    if (lang === 'en') return `LineBet Promo Code VISION221: Up to 300% Bonus`
+    return `برومو كود LineBet: VISION221 مكافأة حتى 300%`
   }
   if (bookmaker === '888starz') {
-    if (lang === 'fr') return `Code promo 888Starz ${FR_MONTHS[month]} ${year} : btts221, bonus jusqu’à 300 %`
-    if (lang === 'en') return `888Starz Promo Code ${EN_MONTHS[month]} ${year}: btts221, Bonus up to 300%`
-    return `برومو كود 888Starz ${AR_MONTHS[month]} ${year}: btts221 — مكافأة حتى 300%`
+    if (lang === 'fr') return `Code promo 888Starz : btts221 = bonus jusqu’à 300 %`
+    if (lang === 'en') return `888Starz Promo Code btts221: Up to 300% Bonus`
+    return `برومو كود 888Starz: btts221 مكافأة حتى 300%`
   }
   if (bookmaker === '1xbet') {
-    if (lang === 'fr') return `Code promo 1xBet ${FR_MONTHS[month]} ${year} : vipbtts, bonus jusqu’à 300 %`
-    if (lang === 'en') return `1xBet Promo Code ${EN_MONTHS[month]} ${year}: vipbtts, Welcome Bonus up to 300%`
-    return `برومو كود 1xBet ${AR_MONTHS[month]} ${year}: vipbtts — مكافأة ترحيب حتى 300%`
+    if (lang === 'fr') return `Code promo 1xBet : vipbtts = bonus jusqu’à 300 %`
+    if (lang === 'en') return `1xBet Promo Code vipbtts: Up to 300% Bonus`
+    return `برومو كود 1xBet: vipbtts مكافأة حتى 300%`
   }
   if (variant === 'senegal') {
     if (lang === 'fr') return `Code promo Linebet Sénégal ${year} : VISION221`
@@ -145,19 +145,19 @@ export function promoSeoDescription(
   const code = CODE[bookmaker]
   const year = PROMO_CURRENT_YEAR
   if (bookmaker === 'linebet') {
-    if (lang === 'fr') return `Code promo LineBet VISION221 : bonus de bienvenue de 100 % à 300 % selon le pays, 200 % au Sénégal et au Cameroun. Plafonds des ${marketCountForBookmaker('linebet')} marchés dans le tableau. 18+.`
-    if (lang === 'en') return `LineBet promo code VISION221: 100% to 300% welcome bonus by country, 200% in Senegal and Cameroon. Caps for ${marketCountForBookmaker('linebet')} markets in the table. 18+.`
-    return `برومو كود LineBet VISION221: مكافأة ترحيب من 100% إلى 300% حسب البلد، 200% في السنغال والكاميرون. سقوف ${marketCountForBookmaker('linebet')} سوقاً في الجدول. +18.`
+    if (lang === 'fr') return `Saisis VISION221 à l’inscription LineBet : bonus de bienvenue de 100 à 300 % selon ton pays, plafond relevé avec le code. Ex. Sénégal 200 % jusqu’à 169 000 XOF. 18+.`
+    if (lang === 'en') return `Enter VISION221 when you register at LineBet: 100% to 300% welcome bonus by country, higher cap with the code. Senegal example: 200% up to 169,000 XOF. 18+.`
+    return `أدخل VISION221 عند التسجيل في LineBet: مكافأة ترحيب من 100% إلى 300% حسب بلدك، وسقف أعلى مع الكود. مثال السنغال: 200% حتى 169000 XOF. ‎18+‎.`
   }
   if (bookmaker === '1xbet' && variant === 'main') {
-    if (lang === 'fr') return `Code promo 1xBet vipbtts ${year} : bonus de bienvenue de 100 % à 300 % selon le pays sur le premier dépôt. Code à saisir à l’inscription, plafonds par marché dans le tableau. 18+.`
-    if (lang === 'en') return `1xBet promo code vipbtts ${year}: 100% to 300% welcome bonus depending on the country on your first deposit. Enter the code at registration, caps by market in the table. 18+.`
-    return `برومو كود 1xBet vipbtts ${year}: مكافأة ترحيب من 100% إلى 300% حسب البلد على الإيداع الأول. أدخل الرمز عند التسجيل، وسقوف كل سوق في الجدول. +18.`
+    if (lang === 'fr') return `Saisis vipbtts à l’inscription 1xBet : bonus de bienvenue de 100 à 300 % selon ton pays, plafond relevé avec le code. Ex. Sénégal 200 % jusqu’à 169 000 XOF. 18+.`
+    if (lang === 'en') return `Enter vipbtts when you register at 1xBet: 100% to 300% welcome bonus by country, higher cap with the code. Senegal example: 200% up to 169,000 XOF. 18+.`
+    return `أدخل vipbtts عند التسجيل في 1xBet: مكافأة ترحيب من 100% إلى 300% حسب بلدك، وسقف أعلى مع الكود. مثال السنغال: 200% حتى 169000 XOF. ‎18+‎.`
   }
   if (bookmaker === 'melbet') {
-    if (lang === 'fr') return `Code promo MelBet Bttswin : bonus de bienvenue de 100 % à 300 % selon le pays, 200 % au Sénégal. Plafonds par marché dans le tableau. 18+.`
-    if (lang === 'en') return `MelBet promo code Bttswin: 100% to 300% welcome bonus by country, 200% in Senegal. Caps per market in the table. 18+.`
-    return `برومو كود MelBet Bttswin: مكافأة ترحيب من 100% إلى 300% حسب البلد، 200% في مصر والمغرب. سقوف كل سوق في الجدول. +18.`
+    if (lang === 'fr') return `Saisis Bttswin à l’inscription MelBet : bonus de bienvenue de 100 à 300 % selon ton pays, plafond relevé avec le code. Ex. Sénégal 200 % jusqu’à 169 000 XOF. 18+.`
+    if (lang === 'en') return `Enter Bttswin when you register at MelBet: 100% to 300% welcome bonus by country, higher cap with the code. Senegal example: 200% up to 169,000 XOF. 18+.`
+    return `أدخل Bttswin عند التسجيل في MelBet: مكافأة ترحيب من 100% إلى 300% حسب بلدك، وسقف أعلى مع الكود. مثال السنغال: 200% حتى 169000 XOF. ‎18+‎.`
   }
   if (variant === 'tutorial') {
     if (lang === 'fr') return `Tutoriel : où saisir le code 888Starz btts221 lors de l'inscription, et que vérifier dans votre compte. 18+.`
@@ -169,9 +169,9 @@ export function promoSeoDescription(
     if (lang === 'en') return `LineBet Senegal promo code ${year}: VISION221 and usage guide. 18+.`
     return `برومو كود LineBet السنغال ${year}: VISION221 ودليل الاستخدام. +18.`
   }
-  if (lang === 'fr') return `Code promo 888Starz btts221 : bonus de bienvenue en quatre niveaux, de 100 % à 300 % selon le pays. Trouvez votre niveau et votre plafond dans le tableau. 18+.`
-  if (lang === 'en') return `888Starz promo code btts221: welcome bonus in four levels, 100% to 300% by country. Find your level and cap in the table. 18+.`
-  return `برومو كود 888Starz btts221: مكافأة ترحيب بأربعة مستويات من 100% إلى 300% حسب البلد. اعثر على مستواك وسقفك في الجدول. +18.`
+  if (lang === 'fr') return `Saisis btts221 à l’inscription 888Starz : bonus de bienvenue de 100 à 300 % selon ton pays, plafond relevé avec le code. Ex. Sénégal 200 % jusqu’à 169 000 XOF. 18+.`
+  if (lang === 'en') return `Enter btts221 when you register at 888Starz: 100% to 300% welcome bonus by country, higher cap with the code. Senegal example: 200% up to 169,000 XOF. 18+.`
+  return `أدخل btts221 عند التسجيل في 888Starz: مكافأة ترحيب من 100% إلى 300% حسب بلدك، وسقف أعلى مع الكود. مثال السنغال: 200% حتى 169000 XOF. ‎18+‎.`
 }
 
 /**

@@ -22,18 +22,18 @@ const BOOKMAKERS = [
 describe('titles SEO transactionnels', () => {
   it.each(BOOKMAKERS)('$brand : title FR contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'fr')
-    expect(title).toMatch(new RegExp(`^Code promo ${brand} [a-zéû]+ ${PROMO_CURRENT_YEAR} :`))
+    expect(title).toMatch(new RegExp(`^Code promo ${brand} : ${code} =`))
     expect(title).toContain(code)
-    expect(title.length).toBeLessThanOrEqual(65)
+    expect(title.length).toBeLessThanOrEqual(55)
     expect(title).toContain('bonus jusqu’à 300 %')
   })
 
   it.each(BOOKMAKERS)('$brand : title EN contient la requête et le code exact', ({ key, brand, code }) => {
     const title = promoSeoTitle(key, 'en')
-    expect(title).toMatch(new RegExp(`^${brand} Promo Code [A-Z][a-z]+ ${PROMO_CURRENT_YEAR}:`))
+    expect(title).toMatch(new RegExp(`^${brand} Promo Code ${code}:`))
     expect(title).toContain(code)
-    expect(title.length).toBeLessThanOrEqual(70)
-    expect(title).toMatch(/Bonus up to 300%|Welcome Bonus up to 300%/)
+    expect(title.length).toBeLessThanOrEqual(55)
+    expect(title).toContain('Up to 300% Bonus')
   })
 
   it.each(BOOKMAKERS)('$brand : title AR contient la requête et le code exact', ({ key, brand, code }) => {
@@ -45,7 +45,7 @@ describe('titles SEO transactionnels', () => {
 
   it('dérive l’année exclusivement du module de date de build', () => {
     expect(PROMO_CURRENT_YEAR).toBe(Number(PROMO_REVIEW_DATE.slice(0, 4)))
-    expect(promoSeoTitle('linebet', 'fr')).toContain(String(PROMO_CURRENT_YEAR))
+    expect(promoSeoTitle('linebet', 'fr')).toContain('VISION221 = bonus jusqu’à 300 %')
   })
 
   it('garde la route LineBet Sénégal sans lui attribuer des conditions non prouvées', () => {
@@ -69,26 +69,29 @@ describe('descriptions promotionnelles sans conditions inventées', () => {
     expect(description).toContain(code)
     expect(description).toContain('18+')
     expect(description.length).toBeLessThanOrEqual(180)
-    expect(description).toMatch(/100 % à 300 %|quatre niveaux/)
+    expect(description).toContain('100 à 300 % selon ton pays')
+    expect(description).toContain('169 000 XOF')
     expect(description).not.toMatch(/78 ?000|wagering x5|30 jours|cashback/)
   })
 
   it.each(BOOKMAKERS)('$brand : description EN contient le code et 18+', ({ key, brand, code }) => {
     const description = promoSeoDescription(key, 'en')
-    expect(description.toLowerCase()).toContain(`${brand.toLowerCase()} promo code`)
+    expect(description).toContain(`register at ${brand}`)
     expect(description).toContain(code)
     expect(description).toContain('18+')
     expect(description.length).toBeLessThanOrEqual(180)
-    expect(description).toMatch(/100% to 300%|four levels/)
+    expect(description).toContain('100% to 300% welcome bonus by country')
+    expect(description).toContain('169,000 XOF')
     expect(description).not.toMatch(/78,000|x5 wagering|30 days|cashback/)
   })
 
   it.each(BOOKMAKERS)('$brand : description AR contient le code et +18', ({ key, code }) => {
     const description = promoSeoDescription(key, 'ar')
-    expect(description).toContain('برومو كود')
+    expect(description).toContain('عند التسجيل')
     expect(description).toContain(code)
-    expect(description).toContain('+18')
-    expect(description).toContain('100% إلى 300%')
+    expect(description).toContain('18+')
+    expect(description).toContain('100% إلى 300% حسب بلدك')
+    expect(description).toContain('169000 XOF')
     expect(description).not.toMatch(/78,000|cashback/)
   })
 

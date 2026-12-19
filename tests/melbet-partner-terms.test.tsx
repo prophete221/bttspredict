@@ -21,7 +21,7 @@ describe('MelBet Bttswin — bonus par pays', () => {
   it('métadonnées alignées bonus jusqu’à 300 % selon le pays', () => {
     expect(promoSeoTitle('melbet', 'fr')).toContain('bonus jusqu’à 300 %')
     expect(promoSeoTitle('melbet', 'ar')).toContain('مكافأة حتى 300%')
-    expect(promoSeoDescription('melbet', 'fr')).toContain('100 % à 300 % selon le pays')
-    expect(promoSeoDescription('melbet', 'ar')).toContain('200% في مصر والمغرب')
+    expect(promoSeoDescription('melbet', 'fr')).toContain('100 à 300 % selon ton pays')
+    expect(promoSeoDescription('melbet', 'ar')).toContain('مثال السنغال: 200% حتى 169000 XOF')
   })
 })
