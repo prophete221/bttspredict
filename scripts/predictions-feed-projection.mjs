@@ -54,7 +54,6 @@ function projectExtendedMarkets(markets) {
   if (!markets || typeof markets !== 'object') return markets
   const exact = markets.exact_score
   if (!exact || typeof exact !== 'object') return markets
-  if (exact.locked === true && !('score' in exact)) return markets
   const valid = typeof exact.score === 'string' && /^\d{1,2}-\d{1,2}$/.test(exact.score) &&
     typeof exact.probability === 'number' && Number.isFinite(exact.probability) &&
     exact.probability >= 0.4 && exact.probability <= 0.9 &&
