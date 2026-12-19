@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
+import { failureAnnotation, pickInteractionCardIndex, selectCompetitionRoutes } from "./visual-audit-prediction-cards-lib.mjs";
 
 /**
  * Visual proof for the prediction cards actually changed by PR #256.
@@ -20,25 +21,7 @@ const VIEWPORTS = [
   { name: "mobile-390", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "desktop-1440", width: 1440, height: 900, isMobile: false, hasTouch: false },
 ];
-const ROUTES = [
-  { route: "/", lang: "fr", kind: "home" },
-  { route: "/en", lang: "en", kind: "home" },
-  { route: "/ar", lang: "ar", kind: "home" },
-  { route: "/btts/predictions/today", lang: "fr", kind: "btts", interactions: true },
-  { route: "/en/btts/predictions/today", lang: "en", kind: "btts", interactions: true },
-  { route: "/ar/btts/predictions/today", lang: "ar", kind: "btts", interactions: true },
-  { route: "/over-2-5/predictions/today", lang: "fr", kind: "over" },
-  { route: "/en/over-2-5/predictions/today", lang: "en", kind: "over" },
-  { route: "/ar/over-2-5/predictions/today", lang: "ar", kind: "over" },
-  { route: "/competitions/serie-a", lang: "fr", kind: "competition" },
-  { route: "/en/competitions/serie-a", lang: "en", kind: "competition" },
-  { route: "/ar/competitions/serie-a", lang: "ar", kind: "competition" },
-  { route: "/btts-and-over-2-5-predictions-today", lang: "fr", kind: "combined" },
-  { route: "/en/btts-and-over-2-5-predictions-today", lang: "en", kind: "combined" },
-  { route: "/ai-correct-score-predictions", lang: "fr", kind: "correct-score" },
-  { route: "/ar/ai-correct-score-predictions", lang: "ar", kind: "correct-score" },
-];
-const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT || ROUTES.length);
+const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT || 16);
 // Deterministic rendering clock: competition/today cards filter out matches
 // whose kickoff has passed, so an evening CI run would find empty pages for
 // competitions that played earlier that day (observed 2026-12-18 20:49 GMT:
@@ -49,14 +32,43 @@ const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT
 // route caused React hydration error #418 on Over/combined pages whose SSR
 // countdown text is rendered at build time (observed 2026-12-18 evening).
 // Competition cards arrive after a client fetch, so no SSR mismatch there.
-// This does not weaken any assertion.
+// Home, BTTS and correct-score routes also tolerate the frozen clock
+// (verified 2026-12-19 on branch data) and need it for determinism: with
+// the wall clock, a long league name whose only matches kicked off earlier
+// that day disappears from every card and the mandatory longLeagueNames
+// state fails on time of day, not on card code (CI run 50490623527).
+// Over and combined routes keep the wall clock because of the hydration
+// mismatch above. This does not weaken any assertion.
 let AUDIT_CLOCK_ISO = process.env.VISUAL_CARD_AUDIT_CLOCK || null;
-if (!AUDIT_CLOCK_ISO) {
-  try {
-    const feed = JSON.parse(await fs.readFile(path.resolve("public/predictions.json"), "utf8"));
-    if (/^\d{4}-\d{2}-\d{2}$/.test(feed.date || "")) AUDIT_CLOCK_ISO = `${feed.date}T08:00:00.000Z`;
-  } catch { /* manifest records null; routes then depend on wall clock */ }
+const feed = JSON.parse(await fs.readFile(path.resolve("public/predictions.json"), "utf8"));
+if (!AUDIT_CLOCK_ISO && /^\d{4}-\d{2}-\d{2}$/.test(feed.date || "")) {
+  AUDIT_CLOCK_ISO = `${feed.date}T08:00:00.000Z`;
 }
+if (!AUDIT_CLOCK_ISO) {
+  throw new Error("Visual card audit: no audit clock (feed date missing and VISUAL_CARD_AUDIT_CLOCK unset)");
+}
+// Competition routes follow the leagues actually present and eligible in
+// the real feed at the audit clock (2026-12-19: no Serie A match, so the
+// former fixed Serie A routes rendered zero cards). Route and capture
+// counts are unchanged; selectCompetitionRoutes throws when three
+// card-bearing competition routes cannot be assembled.
+const competitionSelection = selectCompetitionRoutes(feed, AUDIT_CLOCK_ISO);
+const ROUTES = [
+  { route: "/", lang: "fr", kind: "home" },
+  { route: "/en", lang: "en", kind: "home" },
+  { route: "/ar", lang: "ar", kind: "home" },
+  { route: "/btts/predictions/today", lang: "fr", kind: "btts", interactions: true },
+  { route: "/en/btts/predictions/today", lang: "en", kind: "btts", interactions: true },
+  { route: "/ar/btts/predictions/today", lang: "ar", kind: "btts", interactions: true },
+  { route: "/over-2-5/predictions/today", lang: "fr", kind: "over" },
+  { route: "/en/over-2-5/predictions/today", lang: "en", kind: "over" },
+  { route: "/ar/over-2-5/predictions/today", lang: "ar", kind: "over" },
+  ...competitionSelection.routes,
+  { route: "/btts-and-over-2-5-predictions-today", lang: "fr", kind: "combined" },
+  { route: "/en/btts-and-over-2-5-predictions-today", lang: "en", kind: "combined" },
+  { route: "/ai-correct-score-predictions", lang: "fr", kind: "correct-score" },
+  { route: "/ar/ai-correct-score-predictions", lang: "ar", kind: "correct-score" },
+];
 
 function buildFiles(route) {
   if (route === "/") return [path.join(OUT, "index.html")];
@@ -101,12 +113,15 @@ const manifest = {
   workflowRunId: process.env.GITHUB_RUN_ID || null,
   source: "Chromium, built branch static export, real repository data",
   auditClockISO: AUDIT_CLOCK_ISO,
+  feedDate: feed.date || null,
+  competitionSelection,
   expectedRouteCount: EXPECTED_ROUTE_COUNT,
   routeCount: ROUTES.length,
   viewports: VIEWPORTS.map(({ name, width, height }) => ({ name, width, height })),
   routes: [],
   captures: [],
   failures: [],
+  auxiliaryChecks: [],
   specialStates: {
     longTeamNames: false,
     longLeagueNames: false,
@@ -281,7 +296,7 @@ try {
           }
           window.Date = AuditDate;
         }
-      }, item.kind === "competition" ? AUDIT_CLOCK_ISO : null);
+      }, ["competition", "home", "btts", "correct-score"].includes(item.kind) ? AUDIT_CLOCK_ISO : null);
       const page = await context.newPage();
       page.setDefaultNavigationTimeout(30000);
       page.setDefaultTimeout(15000);
@@ -383,7 +398,28 @@ try {
 
         const interaction = { required: Boolean(item.interactions) };
         if (item.interactions) {
-          const markets = firstCard.locator("[data-cc3-market]");
+          // The first card of the day may legitimately carry a single
+          // market (observed 2026-12-19). Prove the interactions on the
+          // first card that really has two selectable markets, an analysis
+          // panel and a copy button; fail when no such card exists.
+          const descriptors = await page.evaluate(() =>
+            [...document.querySelectorAll(".cc3-card")].map(card => ({
+              marketCount: card.querySelectorAll("[data-cc3-market]").length,
+              hasAnalysis: Boolean(card.querySelector("details.cc3-details")),
+              hasCopy: Boolean(card.querySelector('[data-cc3-action="copy"]')),
+            })));
+          const interactionCardIndex = pickInteractionCardIndex(descriptors);
+          if (interactionCardIndex < 0) {
+            throw new Error(
+              "No BTTS card with at least 2 selectable markets, analysis panel and copy button "
+              + `among ${descriptors.length} card(s): ${JSON.stringify(descriptors)}`,
+            );
+          }
+          interaction.cardIndex = interactionCardIndex;
+          interaction.cardDescriptors = descriptors;
+          const interactionCard = page.locator(".cc3-card").nth(interactionCardIndex);
+          await interactionCard.scrollIntoViewIfNeeded();
+          const markets = interactionCard.locator("[data-cc3-market]");
           const marketCount = await markets.count();
           if (marketCount < 2) throw new Error(`Expected at least 2 selectable markets, found ${marketCount}`);
           const marketIds = [];
@@ -396,46 +432,51 @@ try {
               const card = document.querySelectorAll(".cc3-card")[cardIndex];
               const buttons = card?.querySelectorAll("[data-cc3-market]");
               return buttons?.[marketIndex]?.getAttribute("aria-pressed") === "true";
-            }, { cardIndex: 0, marketIndex: index });
+            }, { cardIndex: interactionCardIndex, marketIndex: index });
             const pressed = [];
             for (let i = 0; i < marketCount; i++) pressed.push(await markets.nth(i).getAttribute("aria-pressed"));
             if (pressed[index] !== "true") throw new Error(`${state}: aria-pressed=${pressed[index]}`);
             const file = path.join(DEST, `${baseName}-${state}.png`);
-            await firstCard.screenshot({ path: file, timeout: 30000 });
+            await interactionCard.screenshot({ path: file, timeout: 30000 });
             details = await inspectPage(page, item, viewport);
-            await recordCapture(page, item, viewport, state, file, details, { ariaPressed: pressed });
+            await recordCapture(page, item, viewport, state, file, details, { ariaPressed: pressed, interactionCardIndex });
             interaction[state] = { ariaPressed: pressed, file: path.basename(file) };
           }
 
-          const detailsPanel = firstCard.locator("details.cc3-details").first();
+          const detailsPanel = interactionCard.locator("details.cc3-details").first();
           if (await detailsPanel.count()) {
             await detailsPanel.locator("summary").click();
-            await page.waitForFunction(() => document.querySelector(".cc3-card details.cc3-details")?.open === true);
+            await page.waitForFunction(cardIndex =>
+              document.querySelectorAll(".cc3-card")[cardIndex]
+                ?.querySelector("details.cc3-details")?.open === true, interactionCardIndex);
             const file = path.join(DEST, `${baseName}-analysis-open.png`);
-            await firstCard.screenshot({ path: file, timeout: 30000 });
+            await interactionCard.screenshot({ path: file, timeout: 30000 });
             details = await inspectPage(page, item, viewport);
-            await recordCapture(page, item, viewport, "analysis-open", file, details);
+            await recordCapture(page, item, viewport, "analysis-open", file, details, { interactionCardIndex });
             interaction.analysisOpen = { file: path.basename(file) };
             await detailsPanel.locator("summary").click();
-            await page.waitForFunction(() => document.querySelector(".cc3-card details.cc3-details")?.open === false);
+            await page.waitForFunction(cardIndex =>
+              document.querySelectorAll(".cc3-card")[cardIndex]
+                ?.querySelector("details.cc3-details")?.open === false, interactionCardIndex);
             interaction.analysisClosedAfterToggle = true;
           } else {
-            throw new Error("Mandatory analysis panel missing on BTTS card");
+            throw new Error("Mandatory analysis panel missing on BTTS interaction card");
           }
 
-          const copyButton = firstCard.locator('[data-cc3-action="copy"]').first();
-          if (!(await copyButton.count())) throw new Error("Mandatory copy button missing on BTTS card");
+          const copyButton = interactionCard.locator('[data-cc3-action="copy"]').first();
+          if (!(await copyButton.count())) throw new Error("Mandatory copy button missing on BTTS interaction card");
           await copyButton.click();
-          await page.waitForFunction(() => {
-            const state = document.querySelector('.cc3-card [data-cc3-action="copy"]')?.getAttribute("data-copy-state");
+          await page.waitForFunction(cardIndex => {
+            const state = document.querySelectorAll(".cc3-card")[cardIndex]
+              ?.querySelector('[data-cc3-action="copy"]')?.getAttribute("data-copy-state");
             return state === "success" || state === "failed";
-          });
+          }, interactionCardIndex);
           const copyState = await copyButton.getAttribute("data-copy-state");
           const copyLabel = (await copyButton.innerText()).trim();
           const file = path.join(DEST, `${baseName}-copy-${copyState}.png`);
-          await firstCard.screenshot({ path: file, timeout: 30000 });
+          await interactionCard.screenshot({ path: file, timeout: 30000 });
           details = await inspectPage(page, item, viewport);
-          await recordCapture(page, item, viewport, `copy-${copyState}`, file, details, { copyState, copyLabel });
+          await recordCapture(page, item, viewport, `copy-${copyState}`, file, details, { copyState, copyLabel, interactionCardIndex });
           interaction.copy = { state: copyState, label: copyLabel, file: path.basename(file) };
           if (!["success", "failed"].includes(copyState)) throw new Error(`Invalid copy state ${copyState}`);
         }
@@ -452,6 +493,81 @@ try {
       } finally {
         await context.close();
       }
+    }
+  }
+
+  // Auxiliary EN correct-score security smoke check. It is intentionally
+  // outside the 16-route / 88-capture card manifest so the historical audit
+  // contract remains unchanged while the previously uncovered EN page is
+  // still exercised in a real browser at mobile width.
+  {
+    const route = "/en/ai-correct-score-predictions";
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 1,
+      isMobile: true,
+      hasTouch: true,
+    });
+    try {
+      await context.addInitScript(clockIso => {
+        localStorage.setItem("bttsbet_cookie_consent", JSON.stringify({
+          status: "accepted", preferences: { analytics: false }, timestamp: "visual-card-audit-en-correct-score",
+        }));
+        const fixed = new Date(clockIso).getTime();
+        const RealDate = Date;
+        class AuditDate extends RealDate {
+          constructor(...args) { super(...(args.length ? args : [fixed])); }
+          static now() { return fixed; }
+        }
+        window.Date = AuditDate;
+      }, AUDIT_CLOCK_ISO);
+      const page = await context.newPage();
+      const pageErrors = [];
+      const consoleErrors = [];
+      page.on("pageerror", error => pageErrors.push(error.message));
+      page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+      const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 30000 });
+      if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`);
+      // The English route intentionally uses its own correct-score-card
+      // markup; FR/AR use PredictionCardCompact and .cc3-xchip. Assert the
+      // actual EN component instead of borrowing the FR/AR selector.
+      await page.waitForSelector(".correct-score-card__score", { state: "visible", timeout: 20000 });
+      const result = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll(".correct-score-card")];
+        const scores = cards.map(card => card.querySelector(".correct-score-card__score"));
+        const cardText = cards.map(card => card.textContent || "").join(" ");
+        const ariaText = [...document.querySelectorAll("[aria-label]")].map(el => el.getAttribute("aria-label") || "").join(" ");
+        const scoreText = scores.map(score => score?.textContent || "");
+        return {
+          lang: document.documentElement.lang,
+          cardCount: cards.length,
+          scoreCount: scores.filter(Boolean).length,
+          scoreText,
+          cardText,
+          ariaText,
+          hasMaskedScore: scoreText.length > 0 && scoreText.every(value => value.includes("•-•")),
+        };
+      });
+      if (result.lang !== "en") throw new Error(`html lang ${result.lang}, expected en`);
+      if (!result.cardCount || result.scoreCount !== result.cardCount || !result.hasMaskedScore) {
+        throw new Error(`EN correct-score cards or masked score missing: ${JSON.stringify({ cardCount: result.cardCount, scoreCount: result.scoreCount, scoreText: result.scoreText })}`);
+      }
+      // Match score separators without confusing dates or longer numeric tokens.
+      const exactScorePattern = /(?<!\d)\d{1,2}\s*[-–]\s*\d{1,2}(?!\d)/;
+      if (exactScorePattern.test(result.cardText) || exactScorePattern.test(result.ariaText)) {
+        throw new Error("EN correct-score route exposes a numeric score in card DOM or aria-label");
+      }
+      if (pageErrors.length || consoleErrors.length) {
+        throw new Error(`EN correct-score browser errors: ${[...pageErrors, ...consoleErrors].join(" | ")}`);
+      }
+      manifest.auxiliaryChecks.push({ route, viewport: "mobile-390", ok: true, cardCount: result.cardCount, scoreCount: result.scoreCount, hasMaskedScore: result.hasMaskedScore });
+      console.log(`VISUAL_CARD_AUXILIARY_CHECK route=${route} viewport=mobile-390 cards=${result.cardCount} scores=${result.scoreCount} masked=true`);
+    } catch (error) {
+      const message = String(error?.message || error).slice(0, 1200);
+      manifest.failures.push({ route, viewport: "mobile-390", message: `EN correct-score auxiliary check: ${message}` });
+      console.error(`VISUAL_CARD_FAILURE route=${route} viewport=mobile-390 ${message}`);
+    } finally {
+      await context.close();
     }
   }
 } finally {
@@ -520,6 +636,8 @@ const inventory = [
   `- Captures produites : ${manifest.captureCount}`,
   `- Échecs : ${manifest.failures.length}`,
   `- États spéciaux : ${JSON.stringify(manifest.specialStates)}`,
+  `- Compétition sélectionnée (ligues présentes dans le flux du jour) : ${manifest.competitionSelection.selected.map(entry => `${entry.league} (${entry.slug}, ${entry.matchCount} match(s), premier coup d'envoi ${entry.earliestKickoff})`).join(" ; ")}`,
+  `- Compétitions éligibles : ${manifest.competitionSelection.eligible.map(entry => entry.slug).join(", ")}`,
   "",
   "| Route | Langue | Viewport | État | Fichier | Dimensions image | Cartes visibles | Débordement | Équipes longues lisibles | Ligues longues lisibles |",
   "|---|---|---|---|---|---:|---:|---|---|---|",
@@ -538,5 +656,23 @@ await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify(manifest, nu
 console.log(`VISUAL_CARD_AUDIT routes=${manifest.routeCount}/${manifest.expectedRouteCount} captures=${manifest.captureCount}/${manifest.expectedCaptureCount} contactSheets=${manifest.contactSheets.length} failures=${manifest.failures.length}`);
 if (manifest.failures.length) {
   console.error(`VISUAL_CARD_FAILURES ${JSON.stringify(manifest.failures)}`);
+  // Surface each failure as a GitHub annotation + step summary: detailed
+  // job logs require authentication, annotations do not, and a CI-only
+  // failure must remain diagnosable. Diagnostics only, no assertion change.
+  for (const failure of manifest.failures) console.error(failureAnnotation(failure));
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const summary = [
+      "## Visual card audit failures",
+      "",
+      `- Routes: ${manifest.routeCount}/${manifest.expectedRouteCount}`,
+      `- Captures: ${manifest.captureCount}/${manifest.expectedCaptureCount}`,
+      `- Competition selected: ${manifest.competitionSelection.selected.map(entry => entry.slug).join(", ")}`,
+      `- Special states: ${JSON.stringify(manifest.specialStates)}`,
+      "",
+      ...manifest.failures.map(failure => `- \`${failure.route}\` ${failure.viewport}: ${failure.message}`),
+      "",
+    ].join("\n");
+    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+  }
   process.exitCode = 1;
 }

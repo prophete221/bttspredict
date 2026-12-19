@@ -14,11 +14,21 @@ const base = {
 describe('extractCorrectScorePicks', () => {
   const now = new Date('2026-12-11T08:00:00.000Z')
 
-  it('publishes upcoming picks from the current Gemini feed', () => {
-    expect(extractCorrectScorePicks({ free: [base] }, now)).toEqual([{
+  it('publishes upcoming picks locked, without any exact score', () => {
+    const picks = extractCorrectScorePicks({ free: [base] }, now)
+    expect(picks).toEqual([{
       id: 'fixture-1', home: 'Home FC', away: 'Away FC', homeLogo: 'https://example.com/home.png', awayLogo: 'https://example.com/away.png', league: 'Test League',
-      date: '2026-12-12', time: '15:00', score: '2-1',
+      date: '2026-12-12', time: '15:00', locked: true,
     }])
+    expect(JSON.stringify(picks)).not.toContain('"2-1"')
+    expect(picks[0]).not.toHaveProperty('score')
+    expect(picks[0]).not.toHaveProperty('reason')
+  })
+
+  it('accepts the sanitized locked marker and excludes VIP rows', () => {
+    const marker = { ...base, ai_extended_markets: { exact_score: { locked: true } } }
+    expect(extractCorrectScorePicks({ free: [marker] }, now)).toHaveLength(1)
+    expect(extractCorrectScorePicks({ free: [{ ...base, vip: true }, { ...marker, tier: 'VIP' }] }, now)).toEqual([])
   })
 
   it('deduplicates the same fixture repeated for different markets', () => {

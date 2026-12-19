@@ -225,12 +225,13 @@ function buildExtraMarketRows(
   }
 
   const exact = xm.exact_score
-  if (exact?.score && validProbability(exact.probability)) {
+  if (exact && (exact.locked === true || (exact.score && validProbability(exact.probability)))) {
+    // Score exact verrouillé : présence signalée, sélection et probabilité
+    // jamais rendues côté visiteur, même si une donnée brute réapparaissait.
     rows.push({
       id: 'exact-score',
       label: includeIcons ? (lang === 'en' ? '🎯 Exact score' : lang === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact') : (lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact'),
-      selection: exact.score,
-      prob: pct(exact.probability),
+      locked: true,
     })
   }
 

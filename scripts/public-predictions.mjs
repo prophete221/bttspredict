@@ -54,11 +54,11 @@ function withoutLegacyAiChoices(row) {
 }
 
 export function publicPredictionPayload(payload, { retireLegacyAiNumbers = false } = {}) {
-  if (Array.isArray(payload)) return payload.filter(row => !isVipRow(row)).map(row => stripVipFields(retireLegacyAiNumbers ? withoutLegacyAiChoices(row) : row))
+  if (Array.isArray(payload)) return payload.filter(row => !isVipRow(row)).map(row => stripVipFields(retireLegacyAiNumbers ? withoutLegacyAiChoices(row) : row, retireLegacyAiNumbers))
   if (!payload || typeof payload !== 'object') return payload
-  const result = stripVipFields(payload)
+  const result = stripVipFields(payload, retireLegacyAiNumbers)
   for (const field of ['free', 'predictions']) {
-    if (Array.isArray(payload[field])) result[field] = payload[field].filter(row => !isVipRow(row)).map(row => stripVipFields(retireLegacyAiNumbers ? withoutLegacyAiChoices(row) : row))
+    if (Array.isArray(payload[field])) result[field] = payload[field].filter(row => !isVipRow(row)).map(row => stripVipFields(retireLegacyAiNumbers ? withoutLegacyAiChoices(row) : row, retireLegacyAiNumbers))
   }
   if (retireLegacyAiNumbers && Array.isArray(result.free) && result.stats) {
     result.stats = { ...result.stats, freeCount: result.free.length }
@@ -68,14 +68,38 @@ export function publicPredictionPayload(payload, { retireLegacyAiNumbers = false
 
 // Le verrou CSS/JS n'est jamais un contrôle d'accès. Un export statique ne doit
 // contenir aucune donnée VIP, même dans les archives, les compteurs ou les objets imbriqués.
-function stripVipFields(value) {
-  if (Array.isArray(value)) return value.filter(row => !isVipRow(row)).map(stripVipFields)
+// Score exact (flux courant uniquement, retireLegacyAiNumbers) : la sélection,
+// la probabilité et la raison ne quittent jamais le serveur. Seul un marqueur
+// { locked: true } subsiste, et uniquement si le pick d'origine passait les
+// mêmes contrôles de publication que le flux score exact ; sinon le marché
+// est retiré. Les archives (sans le drapeau) conservent leurs preuves.
+function lockedExactScoreMarker(exact) {
+  // Idempotent : un marqueur déjà sanitisé (prebuild puis route/postbuild)
+  // reste verrouillé, sans jamais réintroduire de sélection.
+  if (exact && typeof exact === 'object' && exact.locked === true &&
+    !('score' in exact) && !('probability' in exact) && !('reason' in exact)) return { locked: true }
+  const valid = exact && typeof exact === 'object' &&
+    typeof exact.score === 'string' && /^\d{1,2}-\d{1,2}$/.test(exact.score) &&
+    typeof exact.probability === 'number' && Number.isFinite(exact.probability) &&
+    exact.probability >= 0.4 && exact.probability <= 0.9 &&
+    typeof exact.sample_size === 'number' && Number.isInteger(exact.sample_size) && exact.sample_size >= 5
+  return valid ? { locked: true } : null
+}
+
+function stripVipFields(value, lockExactScore = false) {
+  if (Array.isArray(value)) return value.filter(row => !isVipRow(row)).map(child => stripVipFields(child, lockExactScore))
   if (!value || typeof value !== 'object') return value
   const safe = {}
   for (const [key, child] of Object.entries(value)) {
     if (/vip|combo/i.test(key)) continue
     if (key === 'tier' && String(child).toUpperCase() === 'VIP') continue
-    safe[key] = stripVipFields(child)
+    if (lockExactScore && key === 'exact_score') {
+      const marker = lockedExactScoreMarker(child)
+      if (marker) safe[key] = marker
+      continue
+    }
+    if (lockExactScore && key === 'ai_exact_score') continue
+    safe[key] = stripVipFields(child, lockExactScore)
   }
   return safe
 }

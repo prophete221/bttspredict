@@ -66,7 +66,7 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
               </div>
               <div className="correct-score-card__match">
                 <div className="correct-score-card__team"><TeamLogo src={pick.homeLogo} name={pick.home} /><span>{pick.home}</span></div>
-                <div className="correct-score-card__score" aria-label={`Exact score ${pick.score}`}>{pick.score}</div>
+                <div className="correct-score-card__score" aria-label="Exact score locked"><span aria-hidden="true">🔒 •-•</span></div>
                 <div className="correct-score-card__team"><TeamLogo src={pick.awayLogo} name={pick.away} /><span>{pick.away}</span></div>
               </div>
             </article>
@@ -90,12 +90,8 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
               }}
               homeLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.homeLogo} name={pick.home} /></span>}
               awayLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.awayLogo} name={pick.away} /></span>}
-              extraMarkets={[{ id: 'exact-score', label: locale === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact', selection: pick.score }]}
+              extraMarkets={[{ id: 'exact-score', label: locale === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact', locked: true }]}
               vipTeaserSlot={<VipMarketTeaser locale={locale} />}
-              analysisPanel={pick.reason ? {
-                summary: locale === 'ar' ? 'سبب النتيجة' : 'Justification du score',
-                content: <p>{pick.reason}</p>,
-              } : undefined}
               showIdBadge={false}
               dataAttributes={{
                 'data-match': `${pick.home} vs ${pick.away}`,

@@ -25,6 +25,14 @@
 **Base publiée de référence MelBet :** PR #236, merge commit `dffc227c85d56279b0dfd6a9466478c4e6322355`, déploiement workflow #2998 réussi. La réponse écrite du manager conservée dans le contexte du projet reste la référence des conditions commerciales ; ne jamais réintroduire les chiffres Sénégal non fournis.
 
 ---
+# 19 DÉCEMBRE 2026 — CORRECTION FUITE SCORE EXACT (BRANCHE DÉDIÉE, AUCUN MERGE MAIN)
+
+- Fuite confirmée en local sur données réelles du 19/12 : FR/AR, le score exact prédit était présent dans le DOM et s'affichait au clic sur le panneau « Cote » ; EN, il était affiché en clair en permanence ; `correct-score-feed.json` et les flux publics contenaient les scores en clair.
+- Correction code-only : le score exact prédit ne quitte plus le serveur. Flux courant sanitisé en marqueur `{ locked: true }` (sélection, probabilité et raison retirées, uniquement si le pick passait les contrôles de publication ; sinon marché retiré), projection compacte/SSR sanitisée en défense en profondeur, flux score exact sans champ score, cartes FR/EN/AR en marché verrouillé sans panneau dépliable créé par le seul marché verrouillé, consommateurs d'analyse verrouillés même sur donnée brute.
+- Archives historiques et historique VIP inchangés ; aucun titre, texte SEO, URL, métadonnée, canonical, hreflang, offre, code promo, lien affilié, parcours de déblocage ni paiement modifié.
+- Branche + PR en attente d'audit et de décision du propriétaire ; aucune fusion ni déploiement effectués par cette mission.
+
+---
 # 16 DÉCEMBRE 2026 — AUDIT DES BRANCHES ET ÉTAT DE FUSION
 
 - Référence vérifiée de `main` : `dffc227c85d56279b0dfd6a9466478c4e6322355`, issue de la fusion de la PR #236.
@@ -3315,3 +3323,45 @@ Aucune autre branche historique barrée n'est réhabilitée par la fusion de PR 
 - Publication autorisée à préparer : fusion PR uniquement, titre de commit contenant exactement les marqueurs `[code-only] [site-wide-cards]`. Le workflow de production doit prouver `codeOnly=true` et `renderedPages=true` dans le plan d'upload avant FTP ; données et archives exclues ; aucun prune, rafraîchissement sportif, VIP ou génération de données. Vérifier ensuite les 16 routes en production et les écussons ESPN.
 - Réserve connue hors périmètre : certains libellés du teaser VIP restent en anglais sur la page arabe, comportement préexistant ; aucune condition VIP n'a été modifiée. À traiter séparément si autorisé.
 - État à la fin de cette étape : PR #256 prête pour dernier contrôle de tête et publication code-only, mais non fusionnée et non déployée.
+
+
+---
+
+# CORRECTION AUDIT VISUEL CARTES — PR #257 — 19/12/2026
+
+- Cause de l'échec du workflow visuel sur la PR #257 (head `2fcbec9c30c7214cb7eaa160e83ebfe2c9903ccf`, run `50483786275`) : l'audit cartes exigeait des cartes sur les routes fixes `/competitions/serie-a` FR/EN/AR alors qu'aucun match de Serie A n'existe dans les données du 19/12/2026 (52/88 captures reproduites en local). Deuxième fragilité : les interactions BTTS supposaient que la première carte du jour porte deux marchés sélectionnables.
+- Correction sans affaiblissement (`scripts/visual-audit-prediction-cards.mjs` + nouveau `scripts/visual-audit-prediction-cards-lib.mjs`) : les 3 routes compétition sont choisies selon les ligues réellement présentes et éligibles dans le flux du jour à l'horloge d'audit (même porte de publication que `readCurrentCompetitionFeed` : source ESPN, coup d'envoi futur, pick Gemini validé), en préférant une compétition du jour avec page arabe en FR/EN/AR ; à défaut, FR/EN de la meilleure compétition plus FR de la suivante. Échec explicite si trois routes compétition avec cartes ne peuvent pas être assemblées. Périmètre inchangé : 16 routes, 88 captures, états spéciaux obligatoires dont `longLeagueNames`.
+- Interactions BTTS : l'audit cherche la première carte portant réellement au moins deux marchés sélectionnables, un panneau d'analyse et un bouton Copier ; échec explicite si aucune carte ne qualifie. Le manifeste enregistre la compétition sélectionnée, les compétitions éligibles et l'index de la carte d'interaction.
+- Tests : nouveau `tests/visual-audit-prediction-cards.test.ts` (10 tests : miroir des compétitions sans dérive des sources, régression Serie A absente sur données réelles, préférence FR/EN/AR, repli deux compétitions, échecs explicites, carte d'interaction). Le miroir slug/nom/arabe est asserté contre `src/lib/competition-pages.ts` et `src/lib/arabic-restored-routes.ts`.
+- Preuves locales du 19/12/2026 (données réelles, build de la branche) : sélection Premier League FR/EN/AR (match du jour Liverpool–Tottenham Hotspur 17:30, éligibles aussi Liga Portugal et LaLiga) ; audit cartes 16/16 routes, 88/88 captures, 5 planches, zéro échec, états spéciaux tous vrais, zéro débordement horizontal, captures compétition FR/AR RTL et analyse BTTS inspectées ; build complet vert ; lint complet vert ; typecheck vert ; suite complète 1270/1272 avec 2 timeouts de charge sans rapport, revérifiés verts isolément (35/35 avec le nouveau fichier de tests).
+- Runs GitHub des nouveaux heads : `pull-request-checks` success ; l'étape audit cartes a d'abord encore échoué en CI. Diagnostic ajouté sans changement d'assertion (annotation GitHub + résumé d'étape, lisibles sans authentification) : cause exacte `longLeagueNames` non observé. Sur les données de la branche, les seuls matchs « English League One » (18 caractères) du 19/12 ont débuté à 12:30 ; à l'heure du run CI, ils ont disparu des cartes rendues à l'horloge réelle, alors que l'audit local sur données plus anciennes les voyait encore. Reproduit localement avec le flux exact de la branche : 88/88 captures, seul échec `longLeagueNames`.
+- Correction déterminisme : horloge d'audit gelée (matin du jour du flux) aussi sur les routes home, BTTS et score exact, en plus des compétitions ; les routes Over et combiné gardent l'horloge réelle à cause de l'erreur d'hydratation React #418 déjà documentée. Vérifié sur données de branche : audit 16/16 routes, 88/88 captures, zéro échec, `longLeagueNames` observé.
+- Protections : aucun titre, texte SEO, URL, métadonnée, canonical, hreflang, offre, code promo, lien affilié, historique VIP, parcours de déblocage, paiement, donnée sportive ou contenu protégé modifié. Fichiers de cette correction : le script d'audit, son module de sélection, son test et cette documentation. Aucune fusion ni déploiement sans décision du propriétaire.
+
+---
+
+# CORRECTION DU CONTRÔLE ANGLAIS — PR #257 — 19 DÉCEMBRE 2026
+
+- Dépôt : `prophete221/bttspredict`. Main vérifié au SHA `b94bf8ff78e5681dbbc5c0972a2ca0f21c45d08e`. PR #257 : `https://github.com/prophete221/bttspredict/pull/257`. Branche : `fix/score-exact-verrouille-2026-12-19`, base identique au SHA courant de main.
+- Diagnostic confirmé dans `src/components/bttsbet/CorrectScoreFeed.tsx` : la route anglaise rend `.correct-score-card` / `.correct-score-card__score`, tandis que FR/AR utilisent `PredictionCardCompact` et `.cc3-xchip`. Le contrôle auxiliaire EN attendait à tort `.cc3-xchip`; l'échec ne démontrait pas une fuite du score.
+- Correction appliquée dans `scripts/visual-audit-prediction-cards.mjs` : attente du véritable élément anglais, vérification d'une carte et d'un score masqué pour chaque carte, recherche de score numérique dans le texte des cartes et les attributs ARIA. Le contrôle reste distinct du contrat historique 16 routes / 88 captures.
+- `tests/visual-audit-prediction-cards.test.ts` renforcé pour exiger les sélecteurs réels anglais. Le manifeste et le log auxiliaire consignent désormais `cardCount` et `scoreCount`.
+- Commits de cette correction : `afa9efccf1dfe4155dad77054c6f959882f91446`, `7a5387d14d3cf7d8a4cc45c6abb3ffb02ee30cd4`, `e881be107c8c761d88ead3f5dd005ec805df094c`. HEAD vérifié avant la présente mise à jour documentaire : `e881be107c8c761d88ead3f5dd005ec805df094c`.
+- Workflows associés au HEAD code : CI `50500150720` et audit visuel `50500150763`. À l'instant de cette entrée, les deux sont encore en cours ; CI est à l'étape des tests applicatifs et l'audit visuel à l'étape des tests applicatifs après installation des dépendances. Aucun résultat final n'est revendiqué. Les jobs deploy, publication de configuration et synchronisation VIP sont ignorés sur l'événement PR.
+- Aucun changement du code fonctionnel VIP, de l'historique VIP, des paiements, des offres, des liens affiliés, des pages SEO protégées ou des données sportives dans cette passe de correction de l'audit. Aucune fusion, aucun déploiement, aucun push sur main.
+- Décision : PR toujours bloquée jusqu'à réussite de la CI et de l'audit visuel au HEAD final, inspection des artefacts réels, contrôle du diff complet et mise à jour de cette entrée avec les résultats réellement obtenus.
+
+
+---
+
+# VALIDATION FINALE AVANT FUSION — PR #257 — 19 DÉCEMBRE 2026
+
+- HEAD contrôlé : `f0954e747954ba9d1f7af9281fdf3996f47fac26`. PR #257 ouverte, non fusionnée ; branche `fix/score-exact-verrouille-2026-12-19`, base historique `b94bf8ff78e5681dbbc5c0972a2ca0f21c45d08e`.
+- Main courant contrôlé : `35b2c9f4c31e84d21e0f9c80ec47e9409189e757`, un commit en avance. Ce commit `chore: auto-update data [skip ci]` ne touche que 10 fichiers de données publiques (archives, `predictions.json`, `team-context.json`, `transfers.json`, `win-history.json`) ; aucun des 18 chemins de la PR ne se chevauche avec ces fichiers. Comparaison GitHub : PR +21 commits / -1 commit, statut `diverged`, fusionnable sans conflit signalé.
+- CI run `50503910291` : succès sur le HEAD ci-dessus. Tests applicatifs : 164 fichiers, 1 277 tests passés ; tests Python : 54 réussis ; ESLint, TypeScript et build statique réussis. Étapes de génération/validation des pronostics, déploiement, publication de configuration et synchronisation VIP ignorées sur événement PR, comme prévu.
+- Audit visuel run `50503910294` : succès sur le même HEAD. Cartes : 16/16 routes, 88/88 captures, 5 planches, zéro échec ; état spécial complet. Contrôle EN dédié `/en/ai-correct-score-predictions`, mobile 390 : 12 cartes, 12 scores, `masked=true`. Pages promo : 21/21 routes, 126/126 captures, 24 planches, zéro échec.
+- Artefacts visuels téléchargés ; planches cartes 001/002 et capture mobile EN score exact effectivement ouvertes et inspectées. FR/EN/AR, dont RTL arabe, états mobiles/desktop et interactions des cartes visibles dans les planches ; le score exact anglais est remplacé par un marqueur verrouillé.
+- Diff complet : 18 fichiers seulement — projection/sanitisation des flux publics, parseur client, composants de cartes/flux score exact, tests anti-fuite et scripts/tests d'audit visuel, plus cette feuille de route. Aucun fichier de page SEO protégée, titre/meta/canonical/hreflang, code promo/lien affilié, archive, historique VIP, paiement, abonnement, API métier ou fichier de données sportives modifié par la PR.
+- Aucun push direct sur main, aucune fusion, aucun FTP ni déploiement à la clôture de cette validation. Les tests verts cités sont ceux du HEAD `f0954e7`; une mise à jour documentaire éventuelle déclenche un nouveau contrôle obligatoire.
+- Procédure de publication retenue : commit de fusion avec titre contenant exactement `[code-only] [site-wide-cards]`. Le workflow `.github/workflows/deploy.yml` conditionne explicitement le mode code-only et les pages HTML rendues à ces marqueurs ; il vérifie avant FTP `plan.codeOnly=true`, `plan.includeRenderedPages=true`, `stats.includeRenderedPages=true`, exclut les JSON de pronostics/historiques/archives et bloque si une donnée protégée apparaît dans l'allowlist. Le mode code-only saute le rafraîchissement ESPN/Gemini et la purge générale. La publication ne sera considérée réussie qu'après succès du transfert et des vérifications publiques.
+- Décision propriétaire : autorisation explicite de fusionner et déployer après validation verte. Étape restante : fusionner cette PR avec le titre balisé, suivre le nouveau workflow de production jusqu'au plan FTP et au transfert, puis vérifier les routes publiques FR/EN/AR et l'absence de fuite du score exact dans les pages/flux visiteurs.
