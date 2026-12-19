@@ -545,7 +545,7 @@ try {
       });
       if (result.lang !== "en") throw new Error(`html lang ${result.lang}, expected en`);
       if (!result.lockedCount || !result.hasMaskedScore) throw new Error("EN correct-score locked market or masked score missing");
-      const exactScorePattern = /\\b\\d{1,2}-\\d{1,2}\\b/;
+      const exactScorePattern = /\b\d{1,2}-\d{1,2}\b/;
       if (exactScorePattern.test(result.cardText) || exactScorePattern.test(result.ariaText)) {
         throw new Error("EN correct-score route exposes a numeric score in card DOM or aria-label");
       }
