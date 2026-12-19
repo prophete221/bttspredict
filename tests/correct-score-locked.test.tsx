@@ -42,6 +42,25 @@ describe('score exact verrouillé — frontière publique', () => {
     expect(archived.free[0].ai_extended_markets.exact_score.score).toBe('3-2')
   })
 
+  it('la projection compacte réduit aussi un marqueur verrouillé avec des champs résiduels', () => {
+    const polluted = {
+      ...rawRow,
+      ai_extended_markets: {
+        exact_score: {
+          locked: true,
+          probability: 0.52,
+          reason: 'Secret reason',
+          selection: '3-2',
+        },
+      },
+    }
+    const projected = projectRow(polluted)
+    expect(projected.ai_extended_markets.exact_score).toEqual({ locked: true })
+    expect(JSON.stringify(projected)).not.toContain('3-2')
+    expect(JSON.stringify(projected)).not.toContain('Secret reason')
+    expect(JSON.stringify(projected)).not.toContain('0.52')
+  })
+
   it('la projection compacte/SSR verrouille même depuis une source brute', () => {
     const projected = projectRow(rawRow)
     expect(projected.ai_extended_markets.exact_score).toEqual({ locked: true })
