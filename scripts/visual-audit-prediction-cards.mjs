@@ -32,7 +32,13 @@ const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT
 // route caused React hydration error #418 on Over/combined pages whose SSR
 // countdown text is rendered at build time (observed 2026-12-18 evening).
 // Competition cards arrive after a client fetch, so no SSR mismatch there.
-// This does not weaken any assertion.
+// Home, BTTS and correct-score routes also tolerate the frozen clock
+// (verified 2026-12-19 on branch data) and need it for determinism: with
+// the wall clock, a long league name whose only matches kicked off earlier
+// that day disappears from every card and the mandatory longLeagueNames
+// state fails on time of day, not on card code (CI run 50490623527).
+// Over and combined routes keep the wall clock because of the hydration
+// mismatch above. This does not weaken any assertion.
 let AUDIT_CLOCK_ISO = process.env.VISUAL_CARD_AUDIT_CLOCK || null;
 const feed = JSON.parse(await fs.readFile(path.resolve("public/predictions.json"), "utf8"));
 if (!AUDIT_CLOCK_ISO && /^\d{4}-\d{2}-\d{2}$/.test(feed.date || "")) {
@@ -289,7 +295,7 @@ try {
           }
           window.Date = AuditDate;
         }
-      }, item.kind === "competition" ? AUDIT_CLOCK_ISO : null);
+      }, ["competition", "home", "btts", "correct-score"].includes(item.kind) ? AUDIT_CLOCK_ISO : null);
       const page = await context.newPage();
       page.setDefaultNavigationTimeout(30000);
       page.setDefaultTimeout(15000);

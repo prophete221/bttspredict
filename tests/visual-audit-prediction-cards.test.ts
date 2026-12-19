@@ -151,3 +151,11 @@ describe('audit visuel cartes : diagnostic CI', () => {
       .toBe('::error title=Visual card audit::/competitions/premier-league mobile-390: overflow 100%25%0Aligne2')
   })
 })
+
+describe('audit visuel cartes : horloge déterministe', () => {
+  it('gèle l’horloge sur home/btts/correct-score/competition, pas sur over/combined (hydratation)', () => {
+    const script = readFileSync('scripts/visual-audit-prediction-cards.mjs', 'utf8')
+    expect(script).toContain('["competition", "home", "btts", "correct-score"].includes(item.kind) ? AUDIT_CLOCK_ISO : null')
+    expect(script).toContain('longLeagueNames')
+  })
+})
