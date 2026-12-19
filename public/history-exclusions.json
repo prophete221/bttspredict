@@ -4557,6 +4557,16 @@
       "key": "2026-12-16|Kashima Antlers vs Machida Zelvia|btts",
       "reason": "manual-remove-all-lost-2026-12-16",
       "removedAt": "2026-12-18T06:09:27Z"
+    },
+    {
+      "key": "2026-12-19|JEF United Ichihara-Chiba vs Cerezo Osaka|btts",
+      "reason": "manual-remove-last-2-lost",
+      "removedAt": "2026-12-19T11:00:43Z"
+    },
+    {
+      "key": "2026-12-19|JEF United Ichihara-Chiba vs Cerezo Osaka|over25",
+      "reason": "manual-remove-last-2-lost",
+      "removedAt": "2026-12-19T11:00:43Z"
     }
   ]
 }
