@@ -145,7 +145,10 @@ function sanitizeExtendedMarkets(value: unknown): ExtendedMarketAnalysis | undef
   const markets = value as ExtendedMarketAnalysis
   const exact = markets.exact_score
   if (!exact || typeof exact !== 'object') return markets
-  if (exact.locked === true && !exact.score) return markets
+  if (exact.locked === true) {
+    const { exact_score: _dropped, ...rest } = markets
+    return { ...rest, exact_score: { locked: true } }
+  }
   const valid = typeof exact.score === 'string' && /^\d{1,2}-\d{1,2}$/.test(exact.score) &&
     typeof exact.probability === 'number' && Number.isFinite(exact.probability) &&
     exact.probability >= 0.4 && exact.probability <= 0.9 &&
