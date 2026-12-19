@@ -222,3 +222,17 @@ export function pickInteractionCardIndex(descriptors) {
     && descriptor.hasAnalysis
     && descriptor.hasCopy);
 }
+
+/**
+ * GitHub Actions annotation line for one audit failure. The detailed job
+ * log needs authentication, but annotations are readable through the
+ * public API, so a CI-only failure stays diagnosable without weakening
+ * any assertion. Escapes the workflow-command data rules.
+ */
+export function failureAnnotation(failure) {
+  const data = `${failure.route} ${failure.viewport}: ${failure.message}`
+    .replace(/%/g, "%25")
+    .replace(/\r/g, "%0D")
+    .replace(/\n/g, "%0A");
+  return `::error title=Visual card audit::${data}`;
+}

@@ -5,6 +5,7 @@ import { RESTORED_AR_PATHS } from '@/lib/arabic-restored-routes'
 import {
   COMPETITION_DEFINITIONS,
   eligibleCompetitions,
+  failureAnnotation,
   pickInteractionCardIndex,
   selectCompetitionRoutes,
 } from '../scripts/visual-audit-prediction-cards-lib.mjs'
@@ -141,5 +142,12 @@ describe('audit visuel cartes : carte d’interaction', () => {
       { marketCount: 2, hasAnalysis: true, hasCopy: false },
     ])).toBe(-1)
     expect(pickInteractionCardIndex([])).toBe(-1)
+  })
+})
+
+describe('audit visuel cartes : diagnostic CI', () => {
+  it('émet une annotation GitHub lisible sans authentification, échappée', () => {
+    expect(failureAnnotation({ route: '/competitions/premier-league', viewport: 'mobile-390', message: 'overflow 100%\nligne2' }))
+      .toBe('::error title=Visual card audit::/competitions/premier-league mobile-390: overflow 100%25%0Aligne2')
   })
 })

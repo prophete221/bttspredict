@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { pickInteractionCardIndex, selectCompetitionRoutes } from "./visual-audit-prediction-cards-lib.mjs";
+import { failureAnnotation, pickInteractionCardIndex, selectCompetitionRoutes } from "./visual-audit-prediction-cards-lib.mjs";
 
 /**
  * Visual proof for the prediction cards actually changed by PR #256.
@@ -574,5 +574,23 @@ await fs.writeFile(path.join(DEST, "manifest.json"), JSON.stringify(manifest, nu
 console.log(`VISUAL_CARD_AUDIT routes=${manifest.routeCount}/${manifest.expectedRouteCount} captures=${manifest.captureCount}/${manifest.expectedCaptureCount} contactSheets=${manifest.contactSheets.length} failures=${manifest.failures.length}`);
 if (manifest.failures.length) {
   console.error(`VISUAL_CARD_FAILURES ${JSON.stringify(manifest.failures)}`);
+  // Surface each failure as a GitHub annotation + step summary: detailed
+  // job logs require authentication, annotations do not, and a CI-only
+  // failure must remain diagnosable. Diagnostics only, no assertion change.
+  for (const failure of manifest.failures) console.error(failureAnnotation(failure));
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const summary = [
+      "## Visual card audit failures",
+      "",
+      `- Routes: ${manifest.routeCount}/${manifest.expectedRouteCount}`,
+      `- Captures: ${manifest.captureCount}/${manifest.expectedCaptureCount}`,
+      `- Competition selected: ${manifest.competitionSelection.selected.map(entry => entry.slug).join(", ")}`,
+      `- Special states: ${JSON.stringify(manifest.specialStates)}`,
+      "",
+      ...manifest.failures.map(failure => `- \`${failure.route}\` ${failure.viewport}: ${failure.message}`),
+      "",
+    ].join("\n");
+    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+  }
   process.exitCode = 1;
 }
