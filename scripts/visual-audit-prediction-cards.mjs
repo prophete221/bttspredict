@@ -121,6 +121,7 @@ const manifest = {
   routes: [],
   captures: [],
   failures: [],
+  auxiliaryChecks: [],
   specialStates: {
     longTeamNames: false,
     longLeagueNames: false,
@@ -492,6 +493,73 @@ try {
       } finally {
         await context.close();
       }
+    }
+  }
+
+  // Auxiliary EN correct-score security smoke check. It is intentionally
+  // outside the 16-route / 88-capture card manifest so the historical audit
+  // contract remains unchanged while the previously uncovered EN page is
+  // still exercised in a real browser at mobile width.
+  {
+    const route = "/en/ai-correct-score-predictions";
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 1,
+      isMobile: true,
+      hasTouch: true,
+    });
+    try {
+      await context.addInitScript(clockIso => {
+        localStorage.setItem("bttsbet_cookie_consent", JSON.stringify({
+          status: "accepted", preferences: { analytics: false }, timestamp: "visual-card-audit-en-correct-score",
+        }));
+        const fixed = new Date(clockIso).getTime();
+        const RealDate = Date;
+        class AuditDate extends RealDate {
+          constructor(...args) { super(...(args.length ? args : [fixed])); }
+          static now() { return fixed; }
+        }
+        window.Date = AuditDate;
+      }, AUDIT_CLOCK_ISO);
+      const page = await context.newPage();
+      const pageErrors = [];
+      const consoleErrors = [];
+      page.on("pageerror", error => pageErrors.push(error.message));
+      page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+      const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 30000 });
+      if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`);
+      await page.waitForSelector(".cc3-xchip", { state: "visible", timeout: 20000 });
+      const result = await page.evaluate(() => {
+        const chips = [...document.querySelectorAll(".cc3-xchip")];
+        const cards = [...document.querySelectorAll(".cc3-card")];
+        const cardText = cards.map(card => card.textContent || "").join(" ");
+        const ariaText = [...document.querySelectorAll("[aria-label]")].map(el => el.getAttribute("aria-label") || "").join(" ");
+        return {
+          lang: document.documentElement.lang,
+          lockedCount: chips.length,
+          lockedText: chips.map(chip => chip.textContent || ""),
+          cardText,
+          ariaText,
+          hasMaskedScore: chips.some(chip => (chip.textContent || "").includes("•-•")),
+        };
+      });
+      if (result.lang !== "en") throw new Error(`html lang ${result.lang}, expected en`);
+      if (!result.lockedCount || !result.hasMaskedScore) throw new Error("EN correct-score locked market or masked score missing");
+      const exactScorePattern = /\\b\\d{1,2}-\\d{1,2}\\b/;
+      if (exactScorePattern.test(result.cardText) || exactScorePattern.test(result.ariaText)) {
+        throw new Error("EN correct-score route exposes a numeric score in card DOM or aria-label");
+      }
+      if (pageErrors.length || consoleErrors.length) {
+        throw new Error(`EN correct-score browser errors: ${[...pageErrors, ...consoleErrors].join(" | ")}`);
+      }
+      manifest.auxiliaryChecks.push({ route, viewport: "mobile-390", ok: true, lockedCount: result.lockedCount, hasMaskedScore: result.hasMaskedScore });
+      console.log(`VISUAL_CARD_AUXILIARY_CHECK route=${route} viewport=mobile-390 locked=${result.lockedCount} masked=true`);
+    } catch (error) {
+      const message = String(error?.message || error).slice(0, 1200);
+      manifest.failures.push({ route, viewport: "mobile-390", message: `EN correct-score auxiliary check: ${message}` });
+      console.error(`VISUAL_CARD_FAILURE route=${route} viewport=mobile-390 ${message}`);
+    } finally {
+      await context.close();
     }
   }
 } finally {
