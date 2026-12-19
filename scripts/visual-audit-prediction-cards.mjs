@@ -528,24 +528,31 @@ try {
       page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
       const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 30000 });
       if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`);
-      await page.waitForSelector(".cc3-xchip", { state: "visible", timeout: 20000 });
+      // The English route intentionally uses its own correct-score-card
+      // markup; FR/AR use PredictionCardCompact and .cc3-xchip. Assert the
+      // actual EN component instead of borrowing the FR/AR selector.
+      await page.waitForSelector(".correct-score-card__score", { state: "visible", timeout: 20000 });
       const result = await page.evaluate(() => {
-        const chips = [...document.querySelectorAll(".cc3-xchip")];
-        const cards = [...document.querySelectorAll(".cc3-card")];
+        const cards = [...document.querySelectorAll(".correct-score-card")];
+        const scores = cards.map(card => card.querySelector(".correct-score-card__score"));
         const cardText = cards.map(card => card.textContent || "").join(" ");
         const ariaText = [...document.querySelectorAll("[aria-label]")].map(el => el.getAttribute("aria-label") || "").join(" ");
+        const scoreText = scores.map(score => score?.textContent || "");
         return {
           lang: document.documentElement.lang,
-          lockedCount: chips.length,
-          lockedText: chips.map(chip => chip.textContent || ""),
+          cardCount: cards.length,
+          scoreCount: scores.filter(Boolean).length,
+          scoreText,
           cardText,
           ariaText,
-          hasMaskedScore: chips.some(chip => (chip.textContent || "").includes("•-•")),
+          hasMaskedScore: scoreText.length > 0 && scoreText.every(value => value.includes("•-•")),
         };
       });
       if (result.lang !== "en") throw new Error(`html lang ${result.lang}, expected en`);
-      if (!result.lockedCount || !result.hasMaskedScore) throw new Error("EN correct-score locked market or masked score missing");
-      const exactScorePattern = /\b\d{1,2}-\d{1,2}\b/;
+      if (!result.cardCount || result.scoreCount !== result.cardCount || !result.hasMaskedScore) {
+        throw new Error(`EN correct-score cards or masked score missing: ${JSON.stringify({ cardCount: result.cardCount, scoreCount: result.scoreCount, scoreText: result.scoreText })}`);
+      }
+      const exactScorePattern = /(?<!\\d)\\d{1,2}\\s*[-–:]\\s*\\d{1,2}(?!\\d)/;
       if (exactScorePattern.test(result.cardText) || exactScorePattern.test(result.ariaText)) {
         throw new Error("EN correct-score route exposes a numeric score in card DOM or aria-label");
       }
