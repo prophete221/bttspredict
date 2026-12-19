@@ -153,9 +153,11 @@ describe('audit visuel cartes : diagnostic CI', () => {
 })
 
 describe('audit visuel cartes : page score exact anglaise', () => {
-  it('vérifie la route EN en contrôle auxiliaire sans modifier les 16 routes et 88 captures', () => {
+  it('vérifie le vrai markup EN en contrôle auxiliaire sans modifier les 16 routes et 88 captures', () => {
     const script = readFileSync('scripts/visual-audit-prediction-cards.mjs', 'utf8')
     expect(script).toContain('const route = "/en/ai-correct-score-predictions"')
+    expect(script).toContain('.correct-score-card__score')
+    expect(script).toContain('.correct-score-card')
     expect(script).toContain('VISUAL_CARD_AUXILIARY_CHECK')
     expect(script).toContain('exactScorePattern')
     expect(script).toContain('auxiliaryChecks: []')
