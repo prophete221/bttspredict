@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
+import { pickInteractionCardIndex, selectCompetitionRoutes } from "./visual-audit-prediction-cards-lib.mjs";
 
 /**
  * Visual proof for the prediction cards actually changed by PR #256.
@@ -20,25 +21,7 @@ const VIEWPORTS = [
   { name: "mobile-390", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "desktop-1440", width: 1440, height: 900, isMobile: false, hasTouch: false },
 ];
-const ROUTES = [
-  { route: "/", lang: "fr", kind: "home" },
-  { route: "/en", lang: "en", kind: "home" },
-  { route: "/ar", lang: "ar", kind: "home" },
-  { route: "/btts/predictions/today", lang: "fr", kind: "btts", interactions: true },
-  { route: "/en/btts/predictions/today", lang: "en", kind: "btts", interactions: true },
-  { route: "/ar/btts/predictions/today", lang: "ar", kind: "btts", interactions: true },
-  { route: "/over-2-5/predictions/today", lang: "fr", kind: "over" },
-  { route: "/en/over-2-5/predictions/today", lang: "en", kind: "over" },
-  { route: "/ar/over-2-5/predictions/today", lang: "ar", kind: "over" },
-  { route: "/competitions/serie-a", lang: "fr", kind: "competition" },
-  { route: "/en/competitions/serie-a", lang: "en", kind: "competition" },
-  { route: "/ar/competitions/serie-a", lang: "ar", kind: "competition" },
-  { route: "/btts-and-over-2-5-predictions-today", lang: "fr", kind: "combined" },
-  { route: "/en/btts-and-over-2-5-predictions-today", lang: "en", kind: "combined" },
-  { route: "/ai-correct-score-predictions", lang: "fr", kind: "correct-score" },
-  { route: "/ar/ai-correct-score-predictions", lang: "ar", kind: "correct-score" },
-];
-const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT || ROUTES.length);
+const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT || 16);
 // Deterministic rendering clock: competition/today cards filter out matches
 // whose kickoff has passed, so an evening CI run would find empty pages for
 // competitions that played earlier that day (observed 2026-12-18 20:49 GMT:
@@ -51,12 +34,35 @@ const EXPECTED_ROUTE_COUNT = Number(process.env.VISUAL_CARD_EXPECTED_ROUTE_COUNT
 // Competition cards arrive after a client fetch, so no SSR mismatch there.
 // This does not weaken any assertion.
 let AUDIT_CLOCK_ISO = process.env.VISUAL_CARD_AUDIT_CLOCK || null;
-if (!AUDIT_CLOCK_ISO) {
-  try {
-    const feed = JSON.parse(await fs.readFile(path.resolve("public/predictions.json"), "utf8"));
-    if (/^\d{4}-\d{2}-\d{2}$/.test(feed.date || "")) AUDIT_CLOCK_ISO = `${feed.date}T08:00:00.000Z`;
-  } catch { /* manifest records null; routes then depend on wall clock */ }
+const feed = JSON.parse(await fs.readFile(path.resolve("public/predictions.json"), "utf8"));
+if (!AUDIT_CLOCK_ISO && /^\d{4}-\d{2}-\d{2}$/.test(feed.date || "")) {
+  AUDIT_CLOCK_ISO = `${feed.date}T08:00:00.000Z`;
 }
+if (!AUDIT_CLOCK_ISO) {
+  throw new Error("Visual card audit: no audit clock (feed date missing and VISUAL_CARD_AUDIT_CLOCK unset)");
+}
+// Competition routes follow the leagues actually present and eligible in
+// the real feed at the audit clock (2026-12-19: no Serie A match, so the
+// former fixed Serie A routes rendered zero cards). Route and capture
+// counts are unchanged; selectCompetitionRoutes throws when three
+// card-bearing competition routes cannot be assembled.
+const competitionSelection = selectCompetitionRoutes(feed, AUDIT_CLOCK_ISO);
+const ROUTES = [
+  { route: "/", lang: "fr", kind: "home" },
+  { route: "/en", lang: "en", kind: "home" },
+  { route: "/ar", lang: "ar", kind: "home" },
+  { route: "/btts/predictions/today", lang: "fr", kind: "btts", interactions: true },
+  { route: "/en/btts/predictions/today", lang: "en", kind: "btts", interactions: true },
+  { route: "/ar/btts/predictions/today", lang: "ar", kind: "btts", interactions: true },
+  { route: "/over-2-5/predictions/today", lang: "fr", kind: "over" },
+  { route: "/en/over-2-5/predictions/today", lang: "en", kind: "over" },
+  { route: "/ar/over-2-5/predictions/today", lang: "ar", kind: "over" },
+  ...competitionSelection.routes,
+  { route: "/btts-and-over-2-5-predictions-today", lang: "fr", kind: "combined" },
+  { route: "/en/btts-and-over-2-5-predictions-today", lang: "en", kind: "combined" },
+  { route: "/ai-correct-score-predictions", lang: "fr", kind: "correct-score" },
+  { route: "/ar/ai-correct-score-predictions", lang: "ar", kind: "correct-score" },
+];
 
 function buildFiles(route) {
   if (route === "/") return [path.join(OUT, "index.html")];
@@ -101,6 +107,8 @@ const manifest = {
   workflowRunId: process.env.GITHUB_RUN_ID || null,
   source: "Chromium, built branch static export, real repository data",
   auditClockISO: AUDIT_CLOCK_ISO,
+  feedDate: feed.date || null,
+  competitionSelection,
   expectedRouteCount: EXPECTED_ROUTE_COUNT,
   routeCount: ROUTES.length,
   viewports: VIEWPORTS.map(({ name, width, height }) => ({ name, width, height })),
@@ -383,7 +391,28 @@ try {
 
         const interaction = { required: Boolean(item.interactions) };
         if (item.interactions) {
-          const markets = firstCard.locator("[data-cc3-market]");
+          // The first card of the day may legitimately carry a single
+          // market (observed 2026-12-19). Prove the interactions on the
+          // first card that really has two selectable markets, an analysis
+          // panel and a copy button; fail when no such card exists.
+          const descriptors = await page.evaluate(() =>
+            [...document.querySelectorAll(".cc3-card")].map(card => ({
+              marketCount: card.querySelectorAll("[data-cc3-market]").length,
+              hasAnalysis: Boolean(card.querySelector("details.cc3-details")),
+              hasCopy: Boolean(card.querySelector('[data-cc3-action="copy"]')),
+            })));
+          const interactionCardIndex = pickInteractionCardIndex(descriptors);
+          if (interactionCardIndex < 0) {
+            throw new Error(
+              "No BTTS card with at least 2 selectable markets, analysis panel and copy button "
+              + `among ${descriptors.length} card(s): ${JSON.stringify(descriptors)}`,
+            );
+          }
+          interaction.cardIndex = interactionCardIndex;
+          interaction.cardDescriptors = descriptors;
+          const interactionCard = page.locator(".cc3-card").nth(interactionCardIndex);
+          await interactionCard.scrollIntoViewIfNeeded();
+          const markets = interactionCard.locator("[data-cc3-market]");
           const marketCount = await markets.count();
           if (marketCount < 2) throw new Error(`Expected at least 2 selectable markets, found ${marketCount}`);
           const marketIds = [];
@@ -396,46 +425,51 @@ try {
               const card = document.querySelectorAll(".cc3-card")[cardIndex];
               const buttons = card?.querySelectorAll("[data-cc3-market]");
               return buttons?.[marketIndex]?.getAttribute("aria-pressed") === "true";
-            }, { cardIndex: 0, marketIndex: index });
+            }, { cardIndex: interactionCardIndex, marketIndex: index });
             const pressed = [];
             for (let i = 0; i < marketCount; i++) pressed.push(await markets.nth(i).getAttribute("aria-pressed"));
             if (pressed[index] !== "true") throw new Error(`${state}: aria-pressed=${pressed[index]}`);
             const file = path.join(DEST, `${baseName}-${state}.png`);
-            await firstCard.screenshot({ path: file, timeout: 30000 });
+            await interactionCard.screenshot({ path: file, timeout: 30000 });
             details = await inspectPage(page, item, viewport);
-            await recordCapture(page, item, viewport, state, file, details, { ariaPressed: pressed });
+            await recordCapture(page, item, viewport, state, file, details, { ariaPressed: pressed, interactionCardIndex });
             interaction[state] = { ariaPressed: pressed, file: path.basename(file) };
           }
 
-          const detailsPanel = firstCard.locator("details.cc3-details").first();
+          const detailsPanel = interactionCard.locator("details.cc3-details").first();
           if (await detailsPanel.count()) {
             await detailsPanel.locator("summary").click();
-            await page.waitForFunction(() => document.querySelector(".cc3-card details.cc3-details")?.open === true);
+            await page.waitForFunction(cardIndex =>
+              document.querySelectorAll(".cc3-card")[cardIndex]
+                ?.querySelector("details.cc3-details")?.open === true, interactionCardIndex);
             const file = path.join(DEST, `${baseName}-analysis-open.png`);
-            await firstCard.screenshot({ path: file, timeout: 30000 });
+            await interactionCard.screenshot({ path: file, timeout: 30000 });
             details = await inspectPage(page, item, viewport);
-            await recordCapture(page, item, viewport, "analysis-open", file, details);
+            await recordCapture(page, item, viewport, "analysis-open", file, details, { interactionCardIndex });
             interaction.analysisOpen = { file: path.basename(file) };
             await detailsPanel.locator("summary").click();
-            await page.waitForFunction(() => document.querySelector(".cc3-card details.cc3-details")?.open === false);
+            await page.waitForFunction(cardIndex =>
+              document.querySelectorAll(".cc3-card")[cardIndex]
+                ?.querySelector("details.cc3-details")?.open === false, interactionCardIndex);
             interaction.analysisClosedAfterToggle = true;
           } else {
-            throw new Error("Mandatory analysis panel missing on BTTS card");
+            throw new Error("Mandatory analysis panel missing on BTTS interaction card");
           }
 
-          const copyButton = firstCard.locator('[data-cc3-action="copy"]').first();
-          if (!(await copyButton.count())) throw new Error("Mandatory copy button missing on BTTS card");
+          const copyButton = interactionCard.locator('[data-cc3-action="copy"]').first();
+          if (!(await copyButton.count())) throw new Error("Mandatory copy button missing on BTTS interaction card");
           await copyButton.click();
-          await page.waitForFunction(() => {
-            const state = document.querySelector('.cc3-card [data-cc3-action="copy"]')?.getAttribute("data-copy-state");
+          await page.waitForFunction(cardIndex => {
+            const state = document.querySelectorAll(".cc3-card")[cardIndex]
+              ?.querySelector('[data-cc3-action="copy"]')?.getAttribute("data-copy-state");
             return state === "success" || state === "failed";
-          });
+          }, interactionCardIndex);
           const copyState = await copyButton.getAttribute("data-copy-state");
           const copyLabel = (await copyButton.innerText()).trim();
           const file = path.join(DEST, `${baseName}-copy-${copyState}.png`);
-          await firstCard.screenshot({ path: file, timeout: 30000 });
+          await interactionCard.screenshot({ path: file, timeout: 30000 });
           details = await inspectPage(page, item, viewport);
-          await recordCapture(page, item, viewport, `copy-${copyState}`, file, details, { copyState, copyLabel });
+          await recordCapture(page, item, viewport, `copy-${copyState}`, file, details, { copyState, copyLabel, interactionCardIndex });
           interaction.copy = { state: copyState, label: copyLabel, file: path.basename(file) };
           if (!["success", "failed"].includes(copyState)) throw new Error(`Invalid copy state ${copyState}`);
         }
@@ -520,6 +554,8 @@ const inventory = [
   `- Captures produites : ${manifest.captureCount}`,
   `- Échecs : ${manifest.failures.length}`,
   `- États spéciaux : ${JSON.stringify(manifest.specialStates)}`,
+  `- Compétition sélectionnée (ligues présentes dans le flux du jour) : ${manifest.competitionSelection.selected.map(entry => `${entry.league} (${entry.slug}, ${entry.matchCount} match(s), premier coup d'envoi ${entry.earliestKickoff})`).join(" ; ")}`,
+  `- Compétitions éligibles : ${manifest.competitionSelection.eligible.map(entry => entry.slug).join(", ")}`,
   "",
   "| Route | Langue | Viewport | État | Fichier | Dimensions image | Cartes visibles | Débordement | Équipes longues lisibles | Ligues longues lisibles |",
   "|---|---|---|---|---|---:|---:|---|---|---|",
