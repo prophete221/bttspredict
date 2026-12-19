@@ -60686,7 +60686,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-19T08:55:27.957Z"
     },
     {
       "id": "jefunite-vs-cerezoos-2026-12-19",
@@ -61051,7 +61053,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-19T08:55:27.957Z"
     },
     {
       "id": "kyotosan-vs-fagianoo-2026-12-19",
@@ -61422,7 +61426,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "5-1",
+      "verifiedAt": "2026-12-19T08:55:27.958Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T03:08:21.844Z",
+  "generatedAt": "2026-12-19T09:00:00.311Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1135,
-    "won": 827,
-    "lost": 308,
-    "pending": 71,
+    "total": 1138,
+    "won": 828,
+    "lost": 310,
+    "pending": 76,
     "unverifiable": 515,
-    "archivedTotal": 1721,
-    "rate": 72.9,
+    "archivedTotal": 1729,
+    "rate": 72.8,
     "gold": {
-      "total": 924,
-      "won": 674,
-      "lost": 250,
-      "rate": 72.9
+      "total": 927,
+      "won": 675,
+      "lost": 252,
+      "rate": 72.8
     },
     "standard": {
       "total": 211,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 774,
-        "won": 575,
-        "lost": 199,
-        "rate": 74.3
+        "total": 776,
+        "won": 576,
+        "lost": 200,
+        "rate": 74.2
       },
       "over25": {
-        "total": 361,
+        "total": 362,
         "won": 252,
-        "lost": 109,
-        "rate": 69.8
+        "lost": 110,
+        "rate": 69.6
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-04",
-        "total": 22,
-        "won": 11,
-        "lost": 11,
-        "rate": 50
-      },
       {
         "date": "2026-12-05",
         "total": 34,
@@ -146,6 +139,13 @@
         "won": 8,
         "lost": 6,
         "rate": 57.1
+      },
+      {
+        "date": "2026-12-19",
+        "total": 3,
+        "won": 1,
+        "lost": 2,
+        "rate": 33.3
       }
     ],
     "period": {
@@ -155,6 +155,45 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-19",
+      "match": "Kyoto Sanga vs Fagiano Okayama",
+      "league": "Japanese J.League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "5-1",
+      "verifiedAt": "2026-12-19T08:55:27.958Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "JEF United Ichihara-Chiba vs Cerezo Osaka",
+      "league": "Japanese J.League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-19T08:55:27.957Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "JEF United Ichihara-Chiba vs Cerezo Osaka",
+      "league": "Japanese J.League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-19T08:55:27.957Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-18",
       "match": "Lecce vs Internazionale",
