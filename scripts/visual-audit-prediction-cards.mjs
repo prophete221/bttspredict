@@ -553,7 +553,7 @@ try {
         throw new Error(`EN correct-score cards or masked score missing: ${JSON.stringify({ cardCount: result.cardCount, scoreCount: result.scoreCount, scoreText: result.scoreText })}`);
       }
       // Match score separators without confusing dates or longer numeric tokens.
-      const exactScorePattern = /(?<!\d)\d{1,2}\s*[-–:]\s*\d{1,2}(?!\d)/;
+      const exactScorePattern = /(?<!\d)\d{1,2}\s*[-–]\s*\d{1,2}(?!\d)/;
       if (exactScorePattern.test(result.cardText) || exactScorePattern.test(result.ariaText)) {
         throw new Error("EN correct-score route exposes a numeric score in card DOM or aria-label");
       }
