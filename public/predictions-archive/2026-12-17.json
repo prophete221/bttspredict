@@ -34605,7 +34605,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-19T03:04:42.136Z"
     },
     {
       "id": "westbrom-vs-sheffiel-2026-12-18",
@@ -34946,7 +34948,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-19T03:04:42.136Z"
     },
     {
       "id": "cambridg-vs-stevenag-2026-12-18",
@@ -51958,7 +51962,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-5",
+      "verifiedAt": "2026-12-19T03:04:42.137Z"
     },
     {
       "id": "lecce-vs-internaz-2026-12-18",
@@ -52294,7 +52300,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-5",
+      "verifiedAt": "2026-12-19T03:04:46.754Z"
     },
     {
       "id": "hellasve-vs-cremones-2026-12-18",
