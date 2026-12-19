@@ -3,6 +3,7 @@ import { render } from '@testing-library/react'
 import { PredictionCardCompact } from '@/components/design/ConceptC/PredictionCardCompact'
 import { publicPredictionPayload } from '../scripts/public-predictions.mjs'
 import { projectRow } from '../scripts/predictions-feed-projection.mjs'
+import { parseMatchesPayload } from '@/components/bttsbet/FreePredictions'
 
 const rawRow = {
   id: 'fixture-1', home: 'Home FC', away: 'Away FC', league: 'Test League',
@@ -66,6 +67,26 @@ describe('score exact verrouillé — frontière publique', () => {
     expect(projected.ai_extended_markets.exact_score).toEqual({ locked: true })
     expect(JSON.stringify(projected)).not.toContain('3-2')
     expect(JSON.stringify(projected)).not.toContain('Secret reason')
+  })
+
+  it('le parseur client canonicalise aussi un marqueur verrouillé pollué', () => {
+    const polluted = {
+      home: 'Home FC', away: 'Away FC', league: 'Test League',
+      date: '2026-12-20', time: '15:00',
+      ai_source: 'gemini-stats-v1', ai_model: 'gemini-3.5-flash-lite',
+      ai_response_status: 'pick', ai_abstain: false, modelEngine: 'gemini-stats-v1',
+      ai_market: 'BTTS', type: 'BTTS', prediction: 'Oui', proba: 0.62,
+      predictions: [{ type: 'BTTS', prediction: 'Oui', proba: 0.62, modelEngine: 'gemini-3.5-flash-lite' }],
+      ai_extended_markets: {
+        exact_score: { locked: true, selection: '3-2', probability: 0.52, reason: 'Secret reason' },
+      },
+    }
+    const parsed = parseMatchesPayload({ free: [polluted] }, new Date('2026-12-19T08:00:00.000Z'))
+    expect(parsed[0].aiExtendedMarkets?.exact_score).toEqual({ locked: true })
+    const serialized = JSON.stringify(parsed)
+    expect(serialized).not.toContain('3-2')
+    expect(serialized).not.toContain('Secret reason')
+    expect(serialized).not.toContain('0.52')
   })
 })
 
