@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T09:00:00.311Z",
+  "generatedAt": "2026-12-19T11:00:43.725Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1138,
+    "total": 1136,
     "won": 828,
-    "lost": 310,
+    "lost": 308,
     "pending": 76,
-    "unverifiable": 515,
+    "unverifiable": 517,
     "archivedTotal": 1729,
-    "rate": 72.8,
+    "rate": 72.9,
     "gold": {
-      "total": 927,
+      "total": 925,
       "won": 675,
-      "lost": 252,
-      "rate": 72.8
+      "lost": 250,
+      "rate": 73.0
     },
     "standard": {
       "total": 211,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 776,
+        "total": 775,
         "won": 576,
-        "lost": 200,
-        "rate": 74.2
+        "lost": 199,
+        "rate": 74.3
       },
       "over25": {
-        "total": 362,
+        "total": 361,
         "won": 252,
-        "lost": 110,
-        "rate": 69.6
+        "lost": 109,
+        "rate": 69.8
       }
     },
     "trend14": [
@@ -61,7 +61,7 @@
         "total": 31,
         "won": 31,
         "lost": 0,
-        "rate": 100
+        "rate": 100.0
       },
       {
         "date": "2026-12-07",
@@ -96,7 +96,7 @@
         "total": 30,
         "won": 18,
         "lost": 12,
-        "rate": 60
+        "rate": 60.0
       },
       {
         "date": "2026-12-12",
@@ -124,14 +124,14 @@
         "total": 3,
         "won": 3,
         "lost": 0,
-        "rate": 100
+        "rate": 100.0
       },
       {
         "date": "2026-12-17",
         "total": 7,
         "won": 7,
         "lost": 0,
-        "rate": 100
+        "rate": 100.0
       },
       {
         "date": "2026-12-18",
@@ -142,16 +142,16 @@
       },
       {
         "date": "2026-12-19",
-        "total": 3,
+        "total": 1,
         "won": 1,
-        "lost": 2,
-        "rate": 33.3
+        "lost": 0,
+        "rate": 100.0
       }
     ],
     "period": {
-      "from": "2026-08-19",
+      "from": "2026-08-20",
       "to": "2026-12-19",
-      "days": 121
+      "days": 95
     }
   },
   "history": [
@@ -165,32 +165,6 @@
       "status": "WON",
       "finalScore": "5-1",
       "verifiedAt": "2026-12-19T08:55:27.958Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
-    {
-      "date": "2026-12-19",
-      "match": "JEF United Ichihara-Chiba vs Cerezo Osaka",
-      "league": "Japanese J.League",
-      "market": "btts",
-      "tier": "GOLD",
-      "proba": 0.7,
-      "status": "LOST",
-      "finalScore": "1-0",
-      "verifiedAt": "2026-12-19T08:55:27.957Z",
-      "source": "ESPN public",
-      "prediction": "Oui"
-    },
-    {
-      "date": "2026-12-19",
-      "match": "JEF United Ichihara-Chiba vs Cerezo Osaka",
-      "league": "Japanese J.League",
-      "market": "over25",
-      "tier": "GOLD",
-      "proba": 0.7,
-      "status": "LOST",
-      "finalScore": "1-0",
-      "verifiedAt": "2026-12-19T08:55:27.957Z",
       "source": "ESPN public",
       "prediction": "Oui"
     },
