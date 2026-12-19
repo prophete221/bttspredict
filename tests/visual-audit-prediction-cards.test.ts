@@ -152,6 +152,17 @@ describe('audit visuel cartes : diagnostic CI', () => {
   })
 })
 
+describe('audit visuel cartes : page score exact anglaise', () => {
+  it('vérifie la route EN en contrôle auxiliaire sans modifier les 16 routes et 88 captures', () => {
+    const script = readFileSync('scripts/visual-audit-prediction-cards.mjs', 'utf8')
+    expect(script).toContain('const route = "/en/ai-correct-score-predictions"')
+    expect(script).toContain('VISUAL_CARD_AUXILIARY_CHECK')
+    expect(script).toContain('exactScorePattern')
+    expect(script).toContain('auxiliaryChecks: []')
+    expect(script).toContain('const expectedCaptures = ROUTES.length * VIEWPORTS.length * 2')
+  })
+})
+
 describe('audit visuel cartes : horloge déterministe', () => {
   it('gèle l’horloge sur home/btts/correct-score/competition, pas sur over/combined (hydratation)', () => {
     const script = readFileSync('scripts/visual-audit-prediction-cards.mjs', 'utf8')
