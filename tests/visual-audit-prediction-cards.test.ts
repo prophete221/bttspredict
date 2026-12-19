@@ -160,6 +160,11 @@ describe('audit visuel cartes : page score exact anglaise', () => {
     expect(script).toContain('.correct-score-card')
     expect(script).toContain('VISUAL_CARD_AUXILIARY_CHECK')
     expect(script).toContain('exactScorePattern')
+    expect(script).toContain('/(?<!\\d)\\d{1,2}\\s*[-–]\\s*\\d{1,2}(?!\\d)/')
+    const exactScorePattern = /(?<!\d)\d{1,2}\s*[-–]\s*\d{1,2}(?!\d)/
+    expect(exactScorePattern.test('Score 2-1')).toBe(true)
+    expect(exactScorePattern.test('Score 2–1')).toBe(true)
+    expect(exactScorePattern.test('Kick-off 17:30')).toBe(false)
     expect(script).toContain('auxiliaryChecks: []')
     expect(script).toContain('const expectedCaptures = ROUTES.length * VIEWPORTS.length * 2')
   })
