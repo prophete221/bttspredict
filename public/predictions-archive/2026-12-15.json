@@ -37235,7 +37235,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:04.111Z"
     },
     {
       "id": "afcbourn-vs-coventry-2026-12-19",
@@ -37570,7 +37572,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:04.111Z"
     },
     {
       "id": "alfayha-vs-alnassr-2026-12-16",

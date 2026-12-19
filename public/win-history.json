@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T15:00:56.976Z",
+  "generatedAt": "2026-12-19T19:08:07.128Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1148,
-    "won": 839,
-    "lost": 309,
-    "pending": 77,
-    "unverifiable": 519,
-    "archivedTotal": 1744,
-    "rate": 73.1,
+    "total": 1162,
+    "won": 846,
+    "lost": 316,
+    "pending": 70,
+    "unverifiable": 521,
+    "archivedTotal": 1753,
+    "rate": 72.8,
     "gold": {
-      "total": 937,
-      "won": 686,
-      "lost": 251,
-      "rate": 73.2
+      "total": 951,
+      "won": 693,
+      "lost": 258,
+      "rate": 72.9
     },
     "standard": {
       "total": 211,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 781,
-        "won": 582,
-        "lost": 199,
+        "total": 788,
+        "won": 587,
+        "lost": 201,
         "rate": 74.5
       },
       "over25": {
-        "total": 367,
-        "won": 257,
-        "lost": 110,
-        "rate": 70
+        "total": 374,
+        "won": 259,
+        "lost": 115,
+        "rate": 69.3
       }
     },
     "trend14": [
@@ -142,10 +142,10 @@
       },
       {
         "date": "2026-12-19",
-        "total": 13,
-        "won": 12,
-        "lost": 1,
-        "rate": 92.3
+        "total": 27,
+        "won": 19,
+        "lost": 8,
+        "rate": 70.4
       }
     ],
     "period": {
@@ -155,6 +155,188 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-19",
+      "match": "Manchester City vs Hull City",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-19T19:05:04.113Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Manchester City vs Hull City",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-19T19:05:04.113Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "AFC Bournemouth vs Coventry City",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:04.111Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "AFC Bournemouth vs Coventry City",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:04.111Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Leeds United vs Fulham",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-19T19:05:04.111Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Leeds United vs Fulham",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.55,
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-19T19:05:04.111Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Derby County vs Lincoln City",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:00.273Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Norwich City vs Wolverhampton Wanderers",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-19T19:05:00.273Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Derby County vs Lincoln City",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:00.272Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Norwich City vs Wolverhampton Wanderers",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-19T19:05:00.272Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Wrexham vs Queens Park Rangers",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-19T19:05:00.272Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Southampton vs Blackburn Rovers",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-19T19:04:49.276Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Southampton vs Blackburn Rovers",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-19T19:04:49.276Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Wrexham vs Queens Park Rangers",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-19T19:04:49.276Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-19",
       "match": "Birmingham City vs West Ham United",

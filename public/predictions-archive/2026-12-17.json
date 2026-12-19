@@ -36688,7 +36688,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-19T19:05:04.113Z"
     },
     {
       "id": "manchest-vs-hullcity-2026-12-19",
@@ -37076,7 +37078,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-19T19:05:04.113Z"
     },
     {
       "id": "liverpoo-vs-tottenha-2026-12-19",
@@ -56017,7 +56021,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:04.111Z"
     },
     {
       "id": "afcbourn-vs-coventry-2026-12-19",
@@ -56353,7 +56359,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-19T19:05:04.111Z"
     },
     {
       "id": "leedsuni-vs-fulham-2026-12-19",
@@ -56711,7 +56719,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-19T19:05:04.111Z"
     },
     {
       "id": "leedsuni-vs-fulham-2026-12-19",
@@ -57069,7 +57079,9 @@
       "prediction": "Oui",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-19T19:05:04.111Z"
     },
     {
       "id": "rioave-vs-benfica-2026-12-21",
