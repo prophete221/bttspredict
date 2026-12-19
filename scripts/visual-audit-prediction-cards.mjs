@@ -559,8 +559,8 @@ try {
       if (pageErrors.length || consoleErrors.length) {
         throw new Error(`EN correct-score browser errors: ${[...pageErrors, ...consoleErrors].join(" | ")}`);
       }
-      manifest.auxiliaryChecks.push({ route, viewport: "mobile-390", ok: true, lockedCount: result.lockedCount, hasMaskedScore: result.hasMaskedScore });
-      console.log(`VISUAL_CARD_AUXILIARY_CHECK route=${route} viewport=mobile-390 locked=${result.lockedCount} masked=true`);
+      manifest.auxiliaryChecks.push({ route, viewport: "mobile-390", ok: true, cardCount: result.cardCount, scoreCount: result.scoreCount, hasMaskedScore: result.hasMaskedScore });
+      console.log(`VISUAL_CARD_AUXILIARY_CHECK route=${route} viewport=mobile-390 cards=${result.cardCount} scores=${result.scoreCount} masked=true`);
     } catch (error) {
       const message = String(error?.message || error).slice(0, 1200);
       manifest.failures.push({ route, viewport: "mobile-390", message: `EN correct-score auxiliary check: ${message}` });
