@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T19:08:07.128Z",
+  "generatedAt": "2026-12-20T02:53:06.652Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1162,
-    "won": 846,
-    "lost": 316,
-    "pending": 70,
-    "unverifiable": 521,
-    "archivedTotal": 1753,
-    "rate": 72.8,
+    "total": 1183,
+    "won": 858,
+    "lost": 325,
+    "pending": 67,
+    "unverifiable": 523,
+    "archivedTotal": 1773,
+    "rate": 72.5,
     "gold": {
-      "total": 951,
-      "won": 693,
-      "lost": 258,
-      "rate": 72.9
+      "total": 972,
+      "won": 705,
+      "lost": 267,
+      "rate": 72.5
     },
     "standard": {
       "total": 211,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 788,
-        "won": 587,
-        "lost": 201,
-        "rate": 74.5
+        "total": 799,
+        "won": 594,
+        "lost": 205,
+        "rate": 74.3
       },
       "over25": {
-        "total": 374,
-        "won": 259,
-        "lost": 115,
-        "rate": 69.3
+        "total": 384,
+        "won": 264,
+        "lost": 120,
+        "rate": 68.8
       }
     },
     "trend14": [
@@ -142,19 +142,292 @@
       },
       {
         "date": "2026-12-19",
-        "total": 27,
-        "won": 19,
-        "lost": 8,
-        "rate": 70.4
+        "total": 48,
+        "won": 31,
+        "lost": 17,
+        "rate": 64.6
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-19",
-      "days": 121
+      "to": "2026-12-20",
+      "days": 122
     }
   },
   "history": [
+    {
+      "date": "2026-12-19",
+      "match": "VfL Bochum vs 1. FC Magdeburg",
+      "league": "2. Bundesliga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-20T02:48:46.532Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Almería vs Real Valladolid",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T02:48:46.531Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Almería vs Real Valladolid",
+      "league": "LaLiga 2",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T02:48:46.531Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "AS Roma vs Juventus",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-20T02:48:46.531Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "AS Roma vs Juventus",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-20T02:48:46.531Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "VfL Bochum vs 1. FC Magdeburg",
+      "league": "2. Bundesliga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-20T02:48:46.531Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Alverca vs Gil Vicente",
+      "league": "Liga Portugal",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-20T02:48:46.527Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Alverca vs Gil Vicente",
+      "league": "Liga Portugal",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-20T02:48:46.527Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Arouca vs Casa Pia",
+      "league": "Liga Portugal",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-20T02:48:46.527Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Royal Charleroi SC vs Racing Genk",
+      "league": "Jupiler Pro League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-20T02:48:46.527Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Lommel SK vs RAAL La Louvière",
+      "league": "Jupiler Pro League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-20T02:48:46.526Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Lommel SK vs RAAL La Louvière",
+      "league": "Jupiler Pro League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "3-3",
+      "verifiedAt": "2026-12-20T02:48:46.526Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Royal Charleroi SC vs Racing Genk",
+      "league": "Jupiler Pro League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "2-3",
+      "verifiedAt": "2026-12-20T02:48:46.526Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Barcelona vs Real Sociedad",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-20T02:48:46.525Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Barcelona vs Real Sociedad",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-20T02:48:46.525Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Burgos vs Girona",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-20T02:48:46.525Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Burgos vs Girona",
+      "league": "LaLiga 2",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-20T02:48:46.525Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Osasuna vs Villarreal",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T02:48:46.525Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Osasuna vs Villarreal",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T02:48:46.525Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Liverpool vs Tottenham Hotspur",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T02:48:27.795Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "Liverpool vs Tottenham Hotspur",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T02:48:27.795Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
     {
       "date": "2026-12-19",
       "match": "Manchester City vs Hull City",
