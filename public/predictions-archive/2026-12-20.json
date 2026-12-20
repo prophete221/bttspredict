@@ -6494,52 +6494,68 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Atalanta a une moyenne de 2.75 buts à domicile.",
+              "reason": "Atalanta a une moyenne de 2.75 buts et 12 buts sur 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "low",
+              "reason": "Forte moyenne offensive de l'Atalanta à domicile.",
               "sample_size": 5
             }
           }
         },
         "corners": {
           "home": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de l'Atalanta de 3.33.",
+            "sample_size": 3
+          },
+          "away": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Napoli de 8.33.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
-            "line": 10.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de corners est de 11.66.",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Somme des corners influencée par la forte activité de Naples.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 2 cartons sur 3 matchs.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de l'Atalanta exactement à 2.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Napoli a une moyenne de 0.67 cartons sur 3 matchs.",
+            "probability": 0.7,
+            "confidence": "high",
+            "reason": "Faible moyenne de cartons de Napoli (0.67).",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de cartons est de 2.67.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Discipline notable observée chez les deux équipes.",
             "sample_size": 3
           }
         },
@@ -6551,7 +6567,7 @@
             "matches_with_goal": 3,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "medium",
             "reason": "A marqué 3 buts lors de ses 3 derniers matchs."
           },
@@ -6563,27 +6579,27 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A marqué 2 buts lors de ses 2 derniers matchs."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
           }
         ],
         "exact_score": {
-          "score": "2-1",
-          "probability": 0.48,
+          "score": "1-1",
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Soutenu par la forte moyenne de buts d'Atalanta à domicile et le profil défensif de Napoli.",
+          "reason": "Cohérent avec le taux de BTTS à 0.5 et la faible production de Naples.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique du BTTS est de 50%.",
-      "ai_analysis": "Atalanta accueille Napoli avec un taux empirique de BTTS de 50%. L'Atalanta présente des statistiques offensives élevées (2.75 buts de moyenne à domicile) et un taux de 60% de BTTS récent. Cependant, Napoli affiche une attaque plus discrète sur ses 5 derniers matchs (3 buts inscrits), ce qui tempère l'enthousiasme pour ce marché malgré la qualité offensive globale de l'affiche.",
-      "ai_analysis_en": "Atalanta hosts Napoli with an empirical BTTS rate of 50%. Atalanta shows high offensive statistics (2.75 average goals at home) and a 60% recent BTTS rate. However, Napoli displays a quieter attack over its last 5 matches (3 goals scored), tempering enthusiasm for this market despite the overall quality.",
-      "ai_form_summary": "Atalanta (3W-2D-0L) affiche un taux BTTS de 60%, tandis que Napoli (1W-3D-1L) est à 40%.",
-      "ai_form_summary_en": "Atalanta (3W-2D-0L) records a 60% BTTS rate, while Napoli (1W-3D-1L) sits at 40%.",
+      "ai_key_fact": "Le taux empirique de BTTS est de 0.5.",
+      "ai_analysis": "L'affrontement entre l'Atalanta et Naples présente des dynamiques mitigées en matière de buts des deux côtés. Si l'Atalanta marque et encaisse régulièrement (taux de 0.6), Naples montre des scores plus fermés avec un taux de BTTS de 0.4. Le taux empirique exact de 0.5 reflète cette hésitation, rendant le marché équilibré mais jouable sur la base de la force offensive locale.",
+      "ai_analysis_en": "The clash between Atalanta and Napoli presents mixed dynamics regarding both teams scoring. While Atalanta regularly scores and concedes (0.6 rate), Napoli shows tighter scores with a 0.4 BTTS rate. The exact empirical rate of 0.5 reflects this balance.",
+      "ai_form_summary": "Atalanta: 3W-2D-0L, 12 buts pour, 7 buts contre. Napoli: 1W-3D-1L, 3 buts pour, 3 buts contre.",
+      "ai_form_summary_en": "Atalanta: 3W-2D-0L, 12 GF, 7 GA. Napoli: 1W-3D-1L, 3 GF, 3 GA.",
       "ai_reasons": [
-        "Le taux empirique du BTTS est de 50%.",
-        "Atalanta a un taux BTTS de 60% sur ses 5 derniers matchs.",
-        "Atalanta a marqué 28 buts et en a encaissé 27 en Serie A."
+        "Le taux empirique de BTTS est de 0.5.",
+        "Atalanta a un taux de BTTS de 0.6 dans sa forme récente.",
+        "Atalanta affiche une moyenne de 2.75 buts marqués."
       ],
       "ai_risks": [
         "Napoli a un taux BTTS récent de 40%.",
@@ -6828,52 +6844,68 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Atalanta a une moyenne de 2.75 buts à domicile.",
+              "reason": "Atalanta a une moyenne de 2.75 buts et 12 buts sur 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "low",
+              "reason": "Forte moyenne offensive de l'Atalanta à domicile.",
               "sample_size": 5
             }
           }
         },
         "corners": {
           "home": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de l'Atalanta de 3.33.",
+            "sample_size": 3
+          },
+          "away": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Napoli de 8.33.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
-            "line": 10.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de corners est de 11.66.",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Somme des corners influencée par la forte activité de Naples.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 2 cartons sur 3 matchs.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de l'Atalanta exactement à 2.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Napoli a une moyenne de 0.67 cartons sur 3 matchs.",
+            "probability": 0.7,
+            "confidence": "high",
+            "reason": "Faible moyenne de cartons de Napoli (0.67).",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de cartons est de 2.67.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Discipline notable observée chez les deux équipes.",
             "sample_size": 3
           }
         },
@@ -6885,7 +6917,7 @@
             "matches_with_goal": 3,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "medium",
             "reason": "A marqué 3 buts lors de ses 3 derniers matchs."
           },
@@ -6897,23 +6929,23 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A marqué 2 buts lors de ses 2 derniers matchs."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
           }
         ],
         "exact_score": {
-          "score": "2-1",
-          "probability": 0.48,
+          "score": "1-1",
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Soutenu par la forte moyenne de buts d'Atalanta à domicile et le profil défensif de Napoli.",
+          "reason": "Cohérent avec le taux de BTTS à 0.5 et la faible production de Naples.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Atalanta a une moyenne de 2.75 buts marqués à domicile.",
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.4.",
       "ai_analysis": "L'évaluation de l'Over 2.5 repose en grande partie sur la dynamique offensive d'Atalanta, qui marque en moyenne 2.75 buts à domicile et présente 80% d'Over 2.5 récents. En opposition, Napoli se montre très hermétique (0% d'Over 2.5 sur ses 5 derniers matchs), rendant la prédiction délicate et proche du seuil statistique.",
       "ai_analysis_en": "The Over 2.5 evaluation relies heavily on Atalanta's attacking dynamic, averaging 2.75 goals at home with 80% recent Over 2.5 matches. Conversely, Napoli has been very low-scoring (0% Over 2.5 in their last 5), making the prediction delicate and close to the statistical threshold.",
-      "ai_form_summary": "Atalanta compte 80% d'Over 2.5 récents contre 0% pour Napoli.",
-      "ai_form_summary_en": "Atalanta counts 80% recent Over 2.5 matches against 0% for Napoli.",
+      "ai_form_summary": "Atalanta affiche 0.8 d'Over 2.5, contre 0 pour Naples.",
+      "ai_form_summary_en": "Atalanta shows 0.8 Over 2.5, compared to 0 for Napoli.",
       "ai_reasons": [
         "Atalanta affiche une moyenne de 2.75 buts à domicile.",
         "Atalanta a un taux Over 2.5 de 80% sur ses 5 derniers matchs.",
@@ -11974,23 +12006,23 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Bolton a inscrit 12 buts lors de ses 5 derniers matchs.",
+              "reason": "Bolton a marqué 12 buts lors de ses 5 derniers matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts par match pour Bolton sur sa forme récente.",
+              "reason": "Moyenne de buts de Bolton à 1.5 et défense de Burnley perméable (8 buts encaissés en 5 matchs).",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
-              "reason": "Marquer 3 buts ou plus reste un événement ponctuel pour Bolton.",
+              "reason": "Inscrire 3 buts ou plus reste un événement peu fréquent malgré la bonne forme offensive.",
               "sample_size": 5
             }
           },
@@ -12000,23 +12032,23 @@
               "line": 0.5,
               "probability": 0.75,
               "confidence": "medium",
-              "reason": "Burnley a marqué 6 buts sur ses 5 derniers matchs.",
+              "reason": "Burnley a inscrit 6 buts en 5 matchs et affronte une défense de Bolton qui a concédé 7 buts.",
               "sample_size": 5
             },
             "over_1_5": {
-              "selection": "Over",
+              "selection": "Under",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Moyenne offensive de 1.5 buts par match pour Burnley.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "L'attaque de Burnley peine à dépasser régulièrement la ligne d'un but à l'extérieur.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Inscrire plus de 2 buts à l'extérieur est statistiquement peu fréquent.",
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Burnley n'a pas montré une capacité à marquer 3 buts ou plus dans ses récents matchs.",
               "sample_size": 5
             }
           }
@@ -12026,24 +12058,16 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "Bolton a une moyenne exacte de 5 corners sur son échantillon.",
+            "confidence": "low",
+            "reason": "Moyenne de corners de Bolton à 5.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Burnley présente une moyenne de 4 corners sur son échantillon.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners (5 + 4) dépasse 8.5.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de corners de Burnley à 4.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           }
         },
@@ -12053,23 +12077,23 @@
             "line": 1.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Bolton affiche une moyenne de 2.33 cartons par match.",
+            "reason": "Bolton présente une moyenne de 2.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
-            "line": 2.5,
-            "probability": 0.7,
-            "confidence": "medium",
-            "reason": "Burnley a une moyenne de 1.33 cartons par match.",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Burnley a une moyenne de 1.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "Les moyennes combinées de cartons soutiennent le seuil de 3.5.",
+            "reason": "L'addition des moyennes de cartons des deux équipes dépasse la ligne de 3.5.",
             "sample_size": 3
           }
         },
@@ -12092,28 +12116,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "medium",
-            "reason": "A marqué 2 buts répartis sur 2 matchs récents."
+            "reason": "A marqué 2 buts lors de 2 matchs différents de la période récente."
           }
         ],
         "exact_score": {
-          "score": "2-2",
-          "probability": 0.42,
+          "score": "2-1",
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Déduit des moyennes de buts observées de 1.5 pour chaque équipe.",
+          "reason": "Basé sur les moyennes offensives de 1.5 but pour chaque équipe et la dynamique de Bolton à domicile.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux BTTS empirique atteint 70% pour cette affiche de Championship.",
-      "ai_analysis": "La confrontation entre Bolton Wanderers et Burnley met en scène deux équipes aux dynamiques récentes très orientées vers le but de part et d'autre. Avec un taux empirique de 70% de matchs où les deux équipes marquent, les indicateurs pointent clairement vers une animation offensive constante. Bolton, affichant 80% de BTTS récents, et Burnley, à 60%, confirment cette tendance. Les statistiques des deux formations justifient pleinement la sélection du 'Yes' pour ce marché.",
-      "ai_analysis_en": "The clash between Bolton Wanderers and Burnley features two teams whose recent dynamics heavily favor goals at both ends. With an empirical rate of 70% of matches where both teams score, indicators point clearly towards constant offensive action. Bolton, showing 80% recent BTTS, and Burnley, at 60%, confirm this trend. The statistics of both formations fully justify selecting 'Yes' for this market.",
-      "ai_form_summary": "Bolton totalise 4 victoires et 1 défaite avec 12 buts marqués et 7 encaissés. Burnley enregistre 1 victoire, 3 nuls et 1 défaite avec 6 buts marqués et 8 encaissés.",
-      "ai_form_summary_en": "Bolton totals 4 wins and 1 loss with 12 goals scored and 7 conceded. Burnley records 1 win, 3 draws and 1 loss with 6 goals scored and 8 conceded.",
+      "ai_key_fact": "Le taux empirique combiné des deux équipes atteint 70% de matchs avec buts des deux côtés.",
+      "ai_analysis": "Les performances récentes des deux formations confirment une forte propension à marquer et à concéder des buts. Bolton Wanderers affiche de superbes statistiques offensives avec 12 buts inscrits lors de ses 5 derniers matchs, mais encaisse également régulièrement. De son côté, Burnley cherche à se relancer et participe régulièrement à des rencontres ouvertes, à l'image de son récent match nul 3-3 contre Stoke City. Par conséquent, l'option 'Les deux équipes marquent' présente des fondements statistiques solides.",
+      "ai_analysis_en": "Recent performances from both sides confirm a strong tendency to both score and concede goals. Bolton Wanderers boast impressive attacking numbers with 12 goals scored in their last 5 matches, but they also leak goals regularly. Meanwhile, Burnley are looking to bounce back and frequently feature in open games, as shown by their recent 3-3 draw against Stoke City. Therefore, the Both Teams to Score option is heavily supported by the empirical data.",
+      "ai_form_summary": "Bolton est en grande forme (4 victoires sur 5) avec 12 buts marqués et 7 encaissés. Burnley montre plus de difficultés (1 victoire, 3 nuls, 1 défaite) avec 6 buts marqués et 8 encaissés.",
+      "ai_form_summary_en": "Bolton are in great form (4 wins in 5) scoring 12 and conceding 7. Burnley show more struggles (1 win, 3 draws, 1 loss) with 6 scored and 8 conceded.",
       "ai_reasons": [
-        "Taux BTTS empirique élevé de 70% sur les derniers matchs.",
-        "Bolton Wanderers affiche un taux BTTS de 80% sur sa forme récente.",
-        "Burnley présente un taux BTTS de 60% lors de ses 5 dernières sorties."
+        "Taux empirique de BTTS à 70% sur l'échantillon récent.",
+        "Bolton présente un taux de BTTS de 80% sur ses 5 derniers matchs.",
+        "Burnley affiche un taux de BTTS de 60% sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Certains matchs de Burnley ont manqué d'efficacité offensive par le passé.",
@@ -12364,23 +12388,23 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Bolton a inscrit 12 buts lors de ses 5 derniers matchs.",
+              "reason": "Bolton a marqué 12 buts lors de ses 5 derniers matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts par match pour Bolton sur sa forme récente.",
+              "reason": "Moyenne de buts de Bolton à 1.5 et défense de Burnley perméable (8 buts encaissés en 5 matchs).",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
-              "reason": "Marquer 3 buts ou plus reste un événement ponctuel pour Bolton.",
+              "reason": "Inscrire 3 buts ou plus reste un événement peu fréquent malgré la bonne forme offensive.",
               "sample_size": 5
             }
           },
@@ -12390,23 +12414,23 @@
               "line": 0.5,
               "probability": 0.75,
               "confidence": "medium",
-              "reason": "Burnley a marqué 6 buts sur ses 5 derniers matchs.",
+              "reason": "Burnley a inscrit 6 buts en 5 matchs et affronte une défense de Bolton qui a concédé 7 buts.",
               "sample_size": 5
             },
             "over_1_5": {
-              "selection": "Over",
+              "selection": "Under",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Moyenne offensive de 1.5 buts par match pour Burnley.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "L'attaque de Burnley peine à dépasser régulièrement la ligne d'un but à l'extérieur.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Inscrire plus de 2 buts à l'extérieur est statistiquement peu fréquent.",
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Burnley n'a pas montré une capacité à marquer 3 buts ou plus dans ses récents matchs.",
               "sample_size": 5
             }
           }
@@ -12416,24 +12440,16 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "Bolton a une moyenne exacte de 5 corners sur son échantillon.",
+            "confidence": "low",
+            "reason": "Moyenne de corners de Bolton à 5.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Burnley présente une moyenne de 4 corners sur son échantillon.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners (5 + 4) dépasse 8.5.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de corners de Burnley à 4.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           }
         },
@@ -12443,23 +12459,23 @@
             "line": 1.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Bolton affiche une moyenne de 2.33 cartons par match.",
+            "reason": "Bolton présente une moyenne de 2.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
-            "line": 2.5,
-            "probability": 0.7,
-            "confidence": "medium",
-            "reason": "Burnley a une moyenne de 1.33 cartons par match.",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Burnley a une moyenne de 1.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "Les moyennes combinées de cartons soutiennent le seuil de 3.5.",
+            "reason": "L'addition des moyennes de cartons des deux équipes dépasse la ligne de 3.5.",
             "sample_size": 3
           }
         },
@@ -12482,28 +12498,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "medium",
-            "reason": "A marqué 2 buts répartis sur 2 matchs récents."
+            "reason": "A marqué 2 buts lors de 2 matchs différents de la période récente."
           }
         ],
         "exact_score": {
-          "score": "2-2",
-          "probability": 0.42,
+          "score": "2-1",
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Déduit des moyennes de buts observées de 1.5 pour chaque équipe.",
+          "reason": "Basé sur les moyennes offensives de 1.5 but pour chaque équipe et la dynamique de Bolton à domicile.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique est de 60% selon les données historiques récentes.",
-      "ai_analysis": "L'analyse de l'Over 2.5 s'appuie sur le profil offensif de Bolton Wanderers, qui présente un taux de 80% de matchs dépassant les 2.5 buts lors de ses cinq dernières rencontres. Bien que Burnley soit un peu plus prudent (40%), les moyennes de buts observées de 1.5 pour chaque équipe permettent d'atteindre un taux empirique global de 60%. Cette configuration statistique favorise un match avec au moins trois buts au total.",
-      "ai_analysis_en": "The Over 2.5 analysis relies on Bolton Wanderers' offensive profile, which shows an 80% rate of matches exceeding 2.5 goals in their last five outings. Although Burnley is slightly more cautious (40%), the observed goal averages of 1.5 for each team lead to an overall empirical rate of 60%. This statistical setup favors a match with at least three goals in total.",
-      "ai_form_summary": "Bolton montre une forte propension aux matchs ouverts (80% d'Over 2.5), contrebalancée par les scores plus fermés de Burnley.",
-      "ai_form_summary_en": "Bolton shows a strong propensity for open matches (80% Over 2.5), counterbalanced by Burnley's tighter scores.",
+      "ai_key_fact": "Bolton a dépassé la ligne des 2.5 buts lors de 4 de ses 5 dernières rencontres.",
+      "ai_analysis": "L'analyse des scores récents de Bolton Wanderers montre une nette tendance aux matchs spectaculaires, avec quatre rencontres sur cinq dépassant la barre des 2.5 buts. Bien que Burnley propose des profils de matchs un peu plus fermés, leurs récents scores incluent des rencontres prolifiques comme le 3-3 face à Stoke City. Avec une moyenne de 1.5 but observé par équipe, la configuration de ce match de Championship incite à privilégier l'option Over 2.5.",
+      "ai_analysis_en": "An analysis of Bolton Wanderers' recent scores shows a clear tendency towards high-scoring games, with four out of five matches exceeding the 2.5 goals mark. Although Burnley features slightly tighter match profiles, their recent scores include high-scoring affairs such as the 3-3 draw against Stoke City. With an observed average of 1.5 goals per team, this Championship fixture favors the Over 2.5 market selection.",
+      "ai_form_summary": "Bolton multiplie les matchs ouverts (80% d'Over 2.5 récents), tandis que Burnley alterne entre scores de parité et matchs plus fermés.",
+      "ai_form_summary_en": "Bolton feature frequent open games (80% recent Over 2.5), whereas Burnley alternate between draws and tighter affairs.",
       "ai_reasons": [
-        "Taux Over 2.5 empirique de 60% pour cette affiche.",
-        "Bolton Wanderers affiche un taux Over 2.5 impressionnant de 80% sur ses 5 derniers matchs.",
-        "Les moyennes de buts observées pour les deux équipes atteignent 1.5 buts par match."
+        "Taux empirique de l'Over 2.5 établi à 60%.",
+        "Bolton a un taux de 80% d'Over 2.5 sur ses 5 derniers matchs.",
+        "Moyenne de buts observée de 1.5 par match pour chaque équipe sur l'échantillon."
       ],
       "ai_risks": [
         "Burnley a montré des difficultés offensives lors de certains déplacements.",
@@ -12899,7 +12915,8 @@
       "bttsProb": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "getafe-vs-levante-2026-12-20",
@@ -13268,7 +13285,8 @@
       "over25Prob": 0.52,
       "prediction": "Non",
       "proba": 0.52,
-      "confidence": 52
+      "confidence": 52,
+      "status": "PENDING"
     },
     {
       "id": "deportiv-vs-realmadr-2026-12-20",
@@ -13491,51 +13509,27 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.75,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Deportivo a marqué 5 buts sur ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "confidence": "low",
-              "reason": "Moyenne de buts de Deportivo à 1.25.",
-              "sample_size": 5
-            },
-            "over_2_5": {
-              "selection": "Under",
-              "line": 2.5,
-              "probability": 0.85,
-              "confidence": "medium",
-              "reason": "Faible probabilité d'inscrire 3 buts face au Real Madrid.",
+              "reason": "Moyenne de buts de Deportivo à 1.25 et Real Madrid concède des occasions.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.9,
-              "confidence": "high",
-              "reason": "Real Madrid a une moyenne de 2.6 buts par match.",
-              "sample_size": 5
-            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Real Madrid a inscrit 13 buts en 5 matchs.",
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Real Madrid a une moyenne de 2.6 buts et 13 buts sur 5 matchs.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Over",
               "line": 2.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Forte efficacité offensive extérieure du Real Madrid.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Forte efficacité offensive extérieure de Real Madrid.",
               "sample_size": 5
             }
           }
@@ -13545,24 +13539,24 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 5.67 corners.",
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Deportivo de 5.67 sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
             "probability": 0.75,
-            "confidence": "medium",
-            "reason": "Real Madrid a une moyenne élevée de 8.67 corners.",
+            "confidence": "high",
+            "reason": "Moyenne de corners de Real Madrid de 8.67 sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 10.5,
-            "probability": 0.65,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Somme des moyennes de corners très élevée.",
+            "reason": "Somme des moyennes élevées de corners des deux équipes.",
             "sample_size": 3
           }
         },
@@ -13571,24 +13565,24 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Deportivo de 1.67.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Real Madrid a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Real Madrid de 1.67.",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Cumul des moyennes de cartons faible.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Faibles moyennes cumulées de cartons.",
             "sample_size": 3
           }
         },
@@ -13601,8 +13595,8 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A inscrit 2 buts dans l'échantillon récent."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts lors de ses matchs récents avec Deportivo."
           },
           {
             "name": "Arda Güler",
@@ -13613,26 +13607,26 @@
             "selection": "Anytime scorer",
             "probability": 0.7,
             "confidence": "high",
-            "reason": "Meilleur buteur récent avec 5 réalisations."
+            "reason": "Meilleur buteur récent de Real Madrid avec 5 réalisations."
           }
         ],
         "exact_score": {
           "score": "1-3",
-          "probability": 0.45,
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Supériorité offensive du Real Madrid combinée à un but de Deportivo.",
+          "reason": "Basé sur la moyenne offensive forte du Real Madrid et la défense de Deportivo.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Deportivo et Real Madrid affichent tous deux de fortes proportions de matchs récents avec des buts des deux côtés.",
-      "ai_analysis": "Deportivo montre une propension à concéder et marquer des buts avec un taux de BTTS récent de 80%. Real Madrid dispose d'une attaque redoutable (2.6 buts de moyenne) mais encaisse parfois à l'extérieur. Les données empiriques soutiennent une forte probabilité que les deux équipes trouvent le chemin des filets.",
-      "ai_analysis_en": "Deportivo shows a propensity to concede and score with an 80% recent BTTS rate. Real Madrid has a formidable attack (2.6 goals average) but sometimes concedes away. Empirical data supports a high probability that both teams will find the back of the net.",
-      "ai_form_summary": "Deportivo : 1W-2D-2L, 5 buts pour, 10 buts contre. Real Madrid : 3W-1D-1L, 13 buts pour, 4 buts contre.",
-      "ai_form_summary_en": "Deportivo: 1W-2D-2L, 5 goals for, 10 goals against. Real Madrid: 3W-1D-1L, 13 goals for, 4 goals against.",
+      "ai_key_fact": "Le taux empirique de BTTS s'établit à 0.7.",
+      "ai_analysis": "L'analyse des matchs récents montre un taux de BTTS élevé pour Deportivo, tandis que Real Madrid possède une attaque très prolifique avec 2.6 buts de moyenne. Bien que Deportivo marque peu, la solidité offensive du Real Madrid combinée au taux empirique de 0.7 justifie ce choix. Les deux équipes ont des profils contrastés mais les chiffres s'accordent sur un potentiel offensif partagé. Ce marché reste solide au vu des statistiques observées.",
+      "ai_analysis_en": "Recent matches indicate a high BTTS rate for Deportivo, while Real Madrid boasts a very prolific attack averaging 2.6 goals per game. Although Deportivo scores few, Real Madrid's offensive strength combined with the 0.7 empirical rate justifies this pick. Both teams have contrasting profiles but data supports shared scoring potential.",
+      "ai_form_summary": "Deportivo: 1W-2D-2L, 5 buts pour, 10 buts contre. Real Madrid: 3W-1D-1L, 13 buts pour, 4 buts contre.",
+      "ai_form_summary_en": "Deportivo: 1W-2D-2L, 5 GF, 10 GA. Real Madrid: 3W-1D-1L, 13 GF, 4 GA.",
       "ai_reasons": [
-        "Le taux empirique de BTTS est élevé à 70%.",
-        "La forme récente de Deportivo indique un taux de BTTS de 80%.",
-        "Real Madrid affiche une forte moyenne de buts (2.6 par match)."
+        "Le taux empirique de BTTS est de 0.7 sur l'échantillon fourni.",
+        "Deportivo affiche un taux de BTTS de 0.8 dans sa forme récente.",
+        "Real Madrid présente une moyenne de 2.6 buts marqués par match."
       ],
       "ai_risks": [
         "La défense de Real Madrid est solide avec seulement 4 buts encaissés sur ses 5 derniers matchs."
@@ -13656,7 +13650,8 @@
       "bttsProb": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "deportiv-vs-realmadr-2026-12-20",
@@ -13879,51 +13874,27 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.75,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Deportivo a marqué 5 buts sur ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "confidence": "low",
-              "reason": "Moyenne de buts de Deportivo à 1.25.",
-              "sample_size": 5
-            },
-            "over_2_5": {
-              "selection": "Under",
-              "line": 2.5,
-              "probability": 0.85,
-              "confidence": "medium",
-              "reason": "Faible probabilité d'inscrire 3 buts face au Real Madrid.",
+              "reason": "Moyenne de buts de Deportivo à 1.25 et Real Madrid concède des occasions.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.9,
-              "confidence": "high",
-              "reason": "Real Madrid a une moyenne de 2.6 buts par match.",
-              "sample_size": 5
-            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Real Madrid a inscrit 13 buts en 5 matchs.",
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Real Madrid a une moyenne de 2.6 buts et 13 buts sur 5 matchs.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Over",
               "line": 2.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Forte efficacité offensive extérieure du Real Madrid.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Forte efficacité offensive extérieure de Real Madrid.",
               "sample_size": 5
             }
           }
@@ -13933,24 +13904,24 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 5.67 corners.",
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Deportivo de 5.67 sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
             "probability": 0.75,
-            "confidence": "medium",
-            "reason": "Real Madrid a une moyenne élevée de 8.67 corners.",
+            "confidence": "high",
+            "reason": "Moyenne de corners de Real Madrid de 8.67 sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 10.5,
-            "probability": 0.65,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Somme des moyennes de corners très élevée.",
+            "reason": "Somme des moyennes élevées de corners des deux équipes.",
             "sample_size": 3
           }
         },
@@ -13959,24 +13930,24 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Deportivo de 1.67.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Real Madrid a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Real Madrid de 1.67.",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Cumul des moyennes de cartons faible.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Faibles moyennes cumulées de cartons.",
             "sample_size": 3
           }
         },
@@ -13989,8 +13960,8 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A inscrit 2 buts dans l'échantillon récent."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts lors de ses matchs récents avec Deportivo."
           },
           {
             "name": "Arda Güler",
@@ -14001,26 +13972,26 @@
             "selection": "Anytime scorer",
             "probability": 0.7,
             "confidence": "high",
-            "reason": "Meilleur buteur récent avec 5 réalisations."
+            "reason": "Meilleur buteur récent de Real Madrid avec 5 réalisations."
           }
         ],
         "exact_score": {
           "score": "1-3",
-          "probability": 0.45,
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Supériorité offensive du Real Madrid combinée à un but de Deportivo.",
+          "reason": "Basé sur la moyenne offensive forte du Real Madrid et la défense de Deportivo.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Real Madrid présente une moyenne offensive très élevée dans ses derniers résultats.",
-      "ai_analysis": "Avec une moyenne de 2.6 buts par match pour Real Madrid et un taux d'over 2.5 de 80% dans sa forme récente, les conditions statistiques sont réunies pour un match prolifique. L'empirique de 70% confirme la tendance à dépasser la ligne des 2.5 buts.",
-      "ai_analysis_en": "With a 2.6 goals per match average for Real Madrid and an 80% over 2.5 rate in their recent form, statistical conditions favor a high-scoring match. The 70% empirical rate confirms the trend to surpass the 2.5 goals line.",
-      "ai_form_summary": "Real Madrid tire les statistiques de buts vers le haut avec 13 buts inscrits récemment.",
-      "ai_form_summary_en": "Real Madrid pulls goal statistics upwards with 13 goals scored recently.",
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.7.",
+      "ai_analysis": "Les données indiquent clairement une tendance aux scores fleuves pour Real Madrid, avec un taux d'Over 2.5 de 0.8 et 2.6 buts de moyenne. L'empirique global du match se situe également à 0.7. Malgré la faiblesse offensive de Deportivo, la puissance de frappe madrilène suffit à faire pencher la balance vers l'Over 2.5. L'analyse confirme la cohérence de cette sélection.",
+      "ai_analysis_en": "Data clearly points towards high-scoring trends for Real Madrid, with an 0.8 Over 2.5 rate and 2.6 average goals. The global empirical rate sits at 0.7. Despite Deportivo's offensive struggles, Madrid's firepower tips the scale toward Over 2.5.",
+      "ai_form_summary": "Deportivo a un taux d'Over 2.5 de 0.6. Real Madrid atteint 0.8.",
+      "ai_form_summary_en": "Deportivo has a 0.6 Over 2.5 rate. Real Madrid reaches 0.8.",
       "ai_reasons": [
-        "L'empirique over 2.5 est de 70%.",
-        "Real Madrid a un taux d'over 2.5 de 80% sur ses 5 derniers matchs.",
-        "La moyenne de buts de Real Madrid est de 2.6 par match."
+        "Le taux empirique d'Over 2.5 est de 0.7.",
+        "Real Madrid affiche un taux d'Over 2.5 de 0.8 sur ses 5 derniers matchs.",
+        "La moyenne de buts à l'extérieur de Real Madrid est de 2.6."
       ],
       "ai_risks": [
         "Deportivo a un profil plus prudent offensivement."
@@ -14044,7 +14015,8 @@
       "over25Prob": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "tenerife-vs-realovie-2026-12-20",
@@ -14413,7 +14385,8 @@
       "bttsProb": 0.5,
       "prediction": "Non",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "fcandorr-vs-cdiz-2026-12-20",
@@ -14795,7 +14768,8 @@
       "bttsProb": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "fcandorr-vs-cdiz-2026-12-20",
@@ -15177,7 +15151,8 @@
       "over25Prob": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "sporting-vs-legans-2026-12-20",
@@ -15482,7 +15457,8 @@
       "bttsProb": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "sporting-vs-legans-2026-12-20",
@@ -15787,7 +15763,8 @@
       "over25Prob": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "fiorenti-vs-bologna-2026-12-20",
@@ -16133,7 +16110,8 @@
       "bttsProb": 0.5,
       "prediction": "Oui",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "fiorenti-vs-bologna-2026-12-20",
@@ -16479,7 +16457,8 @@
       "over25Prob": 0.5,
       "prediction": "Oui",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "torino-vs-cagliari-2026-12-20",
@@ -16819,7 +16798,8 @@
       "bttsProb": 0.5,
       "prediction": "Oui",
       "proba": 0.5,
-      "confidence": 50
+      "confidence": 50,
+      "status": "PENDING"
     },
     {
       "id": "torino-vs-cagliari-2026-12-20",
@@ -17159,7 +17139,8 @@
       "over25Prob": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "venezia-vs-monza-2026-12-20",
@@ -17510,7 +17491,8 @@
       "bttsProb": 0.7,
       "prediction": "Non",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "venezia-vs-monza-2026-12-20",
@@ -17861,7 +17843,8 @@
       "over25Prob": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "fcfamali-vs-fcporto-2026-12-21",
@@ -20239,6 +20222,1404 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "santacla-vs-vitriade-2026-12-20",
+      "match": "Santa Clara vs Vitória de Guimaraes",
+      "home": "Santa Clara",
+      "away": "Vitória de Guimaraes",
+      "league": "Liga Portugal",
+      "date": "2026-12-20",
+      "type": "BTTS",
+      "time": "20:30",
+      "matchSemantic": "santacla-vs-vitriade-2026-12-20",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 0,
+      "xgTotal": 1,
+      "formBTTS": 50,
+      "analysis": "Santa Clara : forme D-N-V-D-V (2V 1N 2D, 7 buts marqués / 6 encaissés sur 5) · Vitória de Guimaraes : forme V-N-N-D-N (1V 3N 1D, 4 buts marqués / 4 encaissés sur 5). Classement : Santa Clara 4e (25 pts), Vitória de Guimaraes 13e (14 pts). Moyennes de buts observées : 1. BTTS 50.0%; Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.15 / 2: 2.85 · Over 2.5: 2.15. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1,
+        "awayLambda": 0,
+        "xgTotal": 1
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.15,
+        "away": 2.85,
+        "over25": 2.15,
+        "under25": 1.67
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 7,
+        "cornersSample": 3,
+        "cardsForAvg": 2.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "403567",
+            "name": "Djé",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "357900",
+            "name": "Leo Jacó",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "290439",
+            "name": "Welinton Torrão",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-N-D-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 4,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 6.67,
+        "cornersSample": 3,
+        "cardsForAvg": 4.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 4,
+        "redCardsForAvg": 0.33,
+        "playerScorers": [
+          {
+            "id": "345751",
+            "name": "Gonçalo Nogueira",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "206714",
+            "name": "Samu",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "351586",
+            "name": "Gustavo da Silva",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Moreirense",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Gil Vicente",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Maritimo",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Estrela",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Gil Vicente",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 25,
+        "played": 14,
+        "gf": 20,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 14,
+        "played": 14,
+        "gf": 14,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1,
+      "awayLambda": 0,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Santa Clara à 7.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Vitória à 6.67.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Forte activité sur les corners pour les deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Santa Clara à 2.67.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 2.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne élevée de cartons de Vitória (4.33).",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Somme importante des cartons reçus par les deux formations.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Djé",
+            "team": "Santa Clara",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
+          },
+          {
+            "name": "Gonçalo Nogueira",
+            "team": "Vitória de Guimaraes",
+            "goals_recent": 2,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts récemment pour Vitória."
+          }
+        ],
+        "exact_score": {
+          "score": "1-0",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la moyenne de 1 but de Santa Clara et la difficulté offensive de Vitória.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique de BTTS est de 0.5.",
+      "ai_analysis": "Le marché du BTTS s'établit sur un taux empirique de 0.5 pour cette rencontre de Liga Portugal. Santa Clara et Vitória affichent des statistiques modérées, avec un léger avantage pour les visiteurs en matière de matchs à buts partagés (0.6). Cependant, la production offensive de Vitória reste limitée, ce qui maintient l'incertitude sur ce marché.",
+      "ai_analysis_en": "The BTTS market rests on a 0.5 empirical rate for this Liga Portugal fixture. Santa Clara and Vitória show moderate stats, with a slight edge for visitors in shared-goal matches (0.6).",
+      "ai_form_summary": "Santa Clara: 2W-1D-2L, 7 buts pour, 6 buts contre. Vitória: 1W-3D-1L, 4 buts pour, 4 buts contre.",
+      "ai_form_summary_en": "Santa Clara: 2W-1D-2L, 7 GF, 6 GA. Vitória: 1W-3D-1L, 4 GF, 4 GA.",
+      "ai_reasons": [
+        "Le taux empirique de BTTS est de 0.5.",
+        "Vitória de Guimaraes a un taux de BTTS de 0.6 sur ses 5 derniers matchs.",
+        "Santa Clara présente un taux de BTTS de 0.4."
+      ],
+      "ai_risks": [
+        "Vitória de Guimaraes a une moyenne de 0 but sur la base des données de forme (4 buts marqués en 5 matchs mais affiché 0 dans goals_avg_away)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 50,
+          "proba": 0.5,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.5
+        }
+      ],
+      "bttsProb": 0.5,
+      "prediction": "Oui",
+      "proba": 0.5,
+      "confidence": 50
+    },
+    {
+      "id": "santacla-vs-vitriade-2026-12-20",
+      "match": "Santa Clara vs Vitória de Guimaraes",
+      "home": "Santa Clara",
+      "away": "Vitória de Guimaraes",
+      "league": "Liga Portugal",
+      "date": "2026-12-20",
+      "type": "Over 2.5",
+      "time": "20:30",
+      "matchSemantic": "santacla-vs-vitriade-2026-12-20",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 0,
+      "xgTotal": 1,
+      "formBTTS": 50,
+      "analysis": "Santa Clara : forme D-N-V-D-V (2V 1N 2D, 7 buts marqués / 6 encaissés sur 5) · Vitória de Guimaraes : forme V-N-N-D-N (1V 3N 1D, 4 buts marqués / 4 encaissés sur 5). Classement : Santa Clara 4e (25 pts), Vitória de Guimaraes 13e (14 pts). Moyennes de buts observées : 1. BTTS 50.0%; Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.15 / 2: 2.85 · Over 2.5: 2.15. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1,
+        "awayLambda": 0,
+        "xgTotal": 1
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.15,
+        "away": 2.85,
+        "over25": 2.15,
+        "under25": 1.67
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 7,
+        "cornersSample": 3,
+        "cardsForAvg": 2.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "403567",
+            "name": "Djé",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "357900",
+            "name": "Leo Jacó",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "290439",
+            "name": "Welinton Torrão",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-N-D-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 4,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 6.67,
+        "cornersSample": 3,
+        "cardsForAvg": 4.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 4,
+        "redCardsForAvg": 0.33,
+        "playerScorers": [
+          {
+            "id": "345751",
+            "name": "Gonçalo Nogueira",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "206714",
+            "name": "Samu",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "351586",
+            "name": "Gustavo da Silva",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Moreirense",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Gil Vicente",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Maritimo",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Estrela",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Gil Vicente",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 25,
+        "played": 14,
+        "gf": 20,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 14,
+        "played": 14,
+        "gf": 14,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1,
+      "awayLambda": 0,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Santa Clara à 7.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Vitória à 6.67.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Forte activité sur les corners pour les deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Santa Clara à 2.67.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 2.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne élevée de cartons de Vitória (4.33).",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Somme importante des cartons reçus par les deux formations.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Djé",
+            "team": "Santa Clara",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
+          },
+          {
+            "name": "Gonçalo Nogueira",
+            "team": "Vitória de Guimaraes",
+            "goals_recent": 2,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts récemment pour Vitória."
+          }
+        ],
+        "exact_score": {
+          "score": "1-0",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la moyenne de 1 but de Santa Clara et la difficulté offensive de Vitória.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.4.",
+      "ai_analysis": "Les données statistiques convergent vers un match à faible score. Avec un taux empirique d'Over 2.5 de 0.4 et des taux identiques pour les deux formations, l'Under 2.5 apparaît comme l'option la plus logique. Les moyennes de buts observées confirment la prudence offensive des deux camps.",
+      "ai_analysis_en": "Statistical data converge toward a low-scoring match. With a 0.4 Over 2.5 empirical rate and identical rates for both teams, Under 2.5 appears as the most logical option.",
+      "ai_form_summary": "Taux d'Over 2.5 à 0.4 pour les deux équipes.",
+      "ai_form_summary_en": "Over 2.5 rate at 0.4 for both teams.",
+      "ai_reasons": [
+        "Le taux empirique d'Over 2.5 est de 0.4.",
+        "Santa Clara et Vitória ont tous deux un taux d'Over 2.5 de 0.4.",
+        "Les moyennes de buts sont faibles (1 pour Santa Clara, 0 pour Vitória)."
+      ],
+      "ai_risks": [
+        "Les confrontations directes peuvent parfois surprendre en Liga Portugal."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Non",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Non",
+      "proba": 0.6,
+      "confidence": 60
+    },
+    {
+      "id": "chelsea-vs-astonvil-2026-12-21",
+      "match": "Chelsea vs Aston Villa",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "league": "Premier League",
+      "date": "2026-12-21",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "chelsea-vs-astonvil-2026-12-21",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.6,
+      "xgAway": 4,
+      "xgTotal": 5.6,
+      "formBTTS": 70,
+      "analysis": "Chelsea : forme N-V-V-D-D (2V 1N 2D, 11 buts marqués / 11 encaissés sur 5) · Aston Villa : forme V-N-V-N-N (2V 3N 0D, 13 buts marqués / 6 encaissés sur 5). Classement : Chelsea 8e (23 pts), Aston Villa 9e (22 pts). Moyennes de buts observées : 5.6. BTTS 70.0%; Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2 / N: 3.85 / 2: 3.45. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.6,
+        "awayLambda": 4,
+        "xgTotal": 5.6
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2,
+        "draw": 3.85,
+        "away": 3.45,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-V-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 8,
+        "cornersSample": 3,
+        "cardsForAvg": 3,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "256115",
+            "name": "Pedro Neto",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "296410",
+            "name": "Levi Colwill",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "289877",
+            "name": "Moisés Caicedo",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-V-N-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 9,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "308524",
+            "name": "Nicolas Jackson",
+            "goals": 3,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "382839",
+            "name": "Alysson",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "386992",
+            "name": "Johan Manzambi",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Liverpool",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-27",
+          "opponent": "Nottingham Forest",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Coventry City",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Everton",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Ipswich Town",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 23,
+        "played": 15,
+        "gf": 30,
+        "ga": 27
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 22,
+        "played": 15,
+        "gf": 27,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.6,
+      "awayLambda": 4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.75,
+              "confidence": "high",
+              "reason": "Chelsea a une moyenne de 1.6 buts et 11 buts sur 5 matchs.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aston Villa a une moyenne explosive de 4 buts et 13 buts récents.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Forte dynamique offensive d'Aston Villa à l'extérieur.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Chelsea à 8.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.8,
+            "confidence": "high",
+            "reason": "Moyenne de corners d'Aston Villa à 9.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Somme très élevée des moyennes de corners des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Chelsea à 3.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons d'Aston Villa à 2.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cumul de cartons soutenu par l'engagement des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Pedro Neto",
+            "team": "Chelsea",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A inscrit 3 buts lors de ses matchs récents."
+          },
+          {
+            "name": "Nicolas Jackson",
+            "team": "Aston Villa",
+            "goals_recent": 3,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "A marqué 3 buts dans sa forme récente."
+          }
+        ],
+        "exact_score": {
+          "score": "2-3",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Refflète la moyenne offensive massive d'Aston Villa (4 buts) et la capacité de Chelsea.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique de BTTS est de 0.7.",
+      "ai_analysis": "Chelsea et Aston Villa affichent des statistiques offensives exceptionnelles et des taux de BTTS très élevés (0.8 et 0.6). Avec un taux empirique global de 0.7, tous les voyants sont au vert pour voir les deux équipes trouver le chemin des filets. La voracité offensive d'Aston Villa (4 buts de moyenne) renforce ce pronostic.",
+      "ai_analysis_en": "Chelsea and Aston Villa display exceptional offensive statistics and very high BTTS rates (0.8 and 0.6). With an overall empirical rate of 0.7, all indicators point toward both teams scoring.",
+      "ai_form_summary": "Chelsea: 2W-1D-2L, 11 buts pour, 11 buts contre. Aston Villa: 2W-3D-0L, 13 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "Chelsea: 2W-1D-2L, 11 GF, 11 GA. Aston Villa: 2W-3D-0L, 13 GF, 6 GA.",
+      "ai_reasons": [
+        "Le taux empirique de BTTS est de 0.7.",
+        "Chelsea affiche un taux de BTTS de 0.8 sur ses 5 derniers matchs.",
+        "Aston Villa a un taux de BTTS de 0.6 et une moyenne de 4 buts marqués."
+      ],
+      "ai_risks": [
+        "La solidité défensive ponctuelle de l'une des équipes pourrait casser la dynamique."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.7
+        }
+      ],
+      "bttsProb": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    },
+    {
+      "id": "chelsea-vs-astonvil-2026-12-21",
+      "match": "Chelsea vs Aston Villa",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "league": "Premier League",
+      "date": "2026-12-21",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "chelsea-vs-astonvil-2026-12-21",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.6,
+      "xgAway": 4,
+      "xgTotal": 5.6,
+      "formBTTS": 70,
+      "analysis": "Chelsea : forme N-V-V-D-D (2V 1N 2D, 11 buts marqués / 11 encaissés sur 5) · Aston Villa : forme V-N-V-N-N (2V 3N 0D, 13 buts marqués / 6 encaissés sur 5). Classement : Chelsea 8e (23 pts), Aston Villa 9e (22 pts). Moyennes de buts observées : 5.6. BTTS 70.0%; Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2 / N: 3.85 / 2: 3.45. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.6,
+        "awayLambda": 4,
+        "xgTotal": 5.6
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2,
+        "draw": 3.85,
+        "away": 3.45,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-V-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 8,
+        "cornersSample": 3,
+        "cardsForAvg": 3,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "256115",
+            "name": "Pedro Neto",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "296410",
+            "name": "Levi Colwill",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "289877",
+            "name": "Moisés Caicedo",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-V-N-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 9,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "308524",
+            "name": "Nicolas Jackson",
+            "goals": 3,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "382839",
+            "name": "Alysson",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "386992",
+            "name": "Johan Manzambi",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Liverpool",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-27",
+          "opponent": "Nottingham Forest",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Coventry City",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Everton",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Ipswich Town",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 23,
+        "played": 15,
+        "gf": 30,
+        "ga": 27
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 22,
+        "played": 15,
+        "gf": 27,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.6,
+      "awayLambda": 4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.75,
+              "confidence": "high",
+              "reason": "Chelsea a une moyenne de 1.6 buts et 11 buts sur 5 matchs.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aston Villa a une moyenne explosive de 4 buts et 13 buts récents.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Forte dynamique offensive d'Aston Villa à l'extérieur.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Chelsea à 8.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.8,
+            "confidence": "high",
+            "reason": "Moyenne de corners d'Aston Villa à 9.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Somme très élevée des moyennes de corners des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Chelsea à 3.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons d'Aston Villa à 2.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cumul de cartons soutenu par l'engagement des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Pedro Neto",
+            "team": "Chelsea",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A inscrit 3 buts lors de ses matchs récents."
+          },
+          {
+            "name": "Nicolas Jackson",
+            "team": "Aston Villa",
+            "goals_recent": 3,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "A marqué 3 buts dans sa forme récente."
+          }
+        ],
+        "exact_score": {
+          "score": "2-3",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Refflète la moyenne offensive massive d'Aston Villa (4 buts) et la capacité de Chelsea.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.9.",
+      "ai_analysis": "C'est l'un des matchs les plus ouverts de la journée en termes de statistiques. Un taux empirique d'Over 2.5 à 0.9, combiné à un 100% de réussite pour Chelsea sur ses 5 derniers matchs dans ce domaine, garantit une probabilité maximale de sélection. Aston Villa apporte également une contribution offensive massive avec 4 buts de moyenne.",
+      "ai_analysis_en": "This is one of the most open matches of the day statistically. An Over 2.5 empirical rate of 0.9, combined with Chelsea's 100% success rate in their last 5 matches, guarantees a maximum selection probability.",
+      "ai_form_summary": "Taux d'Over 2.5 de 1 pour Chelsea et 0.8 pour Aston Villa.",
+      "ai_form_summary_en": "Over 2.5 rate of 1 for Chelsea and 0.8 for Aston Villa.",
+      "ai_reasons": [
+        "Le taux empirique d'Over 2.5 est de 0.9.",
+        "Chelsea a un taux d'Over 2.5 de 1 sur ses 5 derniers matchs.",
+        "Aston Villa présente un taux d'Over 2.5 de 0.8 et une moyenne de 4 buts."
+      ],
+      "ai_risks": [
+        "Un score vierge précoce ou un verrouillage tactique inattendu."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.78
+        }
+      ],
+      "over25Prob": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78,
       "status": "PENDING"
     }
   ],
@@ -21656,7 +23037,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "brighton-vs-ipswicht-2026-12-20",
@@ -21971,7 +23354,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "nottingh-vs-everton-2026-12-20",
@@ -22329,7 +23714,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "nottingh-vs-everton-2026-12-20",
@@ -22687,7 +24074,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "sunderla-vs-crystalp-2026-12-20",
@@ -23009,7 +24398,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "sunderla-vs-crystalp-2026-12-20",
@@ -23331,7 +24722,9 @@
       "proba": 0.7,
       "confidence": 70,
       "ai_analysis": "L'indice le plus fort pour ce marché réside dans les rencontres récents de Crystal Palace, toutes conclues avec au moins 3 buts (taux de 100 %). Le taux empirique de 70 % pour cette affiche conforte l'orientation vers l'Over 2.5. Même si Sunderland montre des dispositions plus prudentes, la porosité défensive manifeste de Crystal Palace (36 buts encaissés en 15 matchs au classement) offre un terrain favorable à un match prolifique.",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "arsenal-vs-manchest-2026-12-20",
@@ -23689,7 +25082,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "arsenal-vs-manchest-2026-12-20",
@@ -24047,7 +25442,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "colchest-vs-fleetwoo-2026-12-20",
@@ -25122,7 +26519,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:17.283Z"
     },
     {
       "id": "rayovall-vs-mlaga-2026-12-20",
@@ -25485,7 +26884,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "celtavig-vs-atlticom-2026-12-20",
@@ -25859,7 +27260,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "celtavig-vs-atlticom-2026-12-20",
@@ -26233,7 +27636,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "alavs-vs-elche-2026-12-20",
@@ -27289,7 +28694,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "genoa-vs-udinese-2026-12-20",
@@ -27615,7 +29022,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "atalanta-vs-napoli-2026-12-20",
@@ -27834,52 +29243,68 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Atalanta a une moyenne de 2.75 buts à domicile.",
+              "reason": "Atalanta a une moyenne de 2.75 buts et 12 buts sur 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "low",
+              "reason": "Forte moyenne offensive de l'Atalanta à domicile.",
               "sample_size": 5
             }
           }
         },
         "corners": {
           "home": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de l'Atalanta de 3.33.",
+            "sample_size": 3
+          },
+          "away": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Napoli de 8.33.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
-            "line": 10.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de corners est de 11.66.",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Somme des corners influencée par la forte activité de Naples.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 2 cartons sur 3 matchs.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de l'Atalanta exactement à 2.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Napoli a une moyenne de 0.67 cartons sur 3 matchs.",
+            "probability": 0.7,
+            "confidence": "high",
+            "reason": "Faible moyenne de cartons de Napoli (0.67).",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de cartons est de 2.67.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Discipline notable observée chez les deux équipes.",
             "sample_size": 3
           }
         },
@@ -27891,7 +29316,7 @@
             "matches_with_goal": 3,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "medium",
             "reason": "A marqué 3 buts lors de ses 3 derniers matchs."
           },
@@ -27903,27 +29328,27 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A marqué 2 buts lors de ses 2 derniers matchs."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
           }
         ],
         "exact_score": {
-          "score": "2-1",
-          "probability": 0.48,
+          "score": "1-1",
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Soutenu par la forte moyenne de buts d'Atalanta à domicile et le profil défensif de Napoli.",
+          "reason": "Cohérent avec le taux de BTTS à 0.5 et la faible production de Naples.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique du BTTS est de 50%.",
-      "ai_analysis": "Atalanta accueille Napoli avec un taux empirique de BTTS de 50%. L'Atalanta présente des statistiques offensives élevées (2.75 buts de moyenne à domicile) et un taux de 60% de BTTS récent. Cependant, Napoli affiche une attaque plus discrète sur ses 5 derniers matchs (3 buts inscrits), ce qui tempère l'enthousiasme pour ce marché malgré la qualité offensive globale de l'affiche.",
-      "ai_analysis_en": "Atalanta hosts Napoli with an empirical BTTS rate of 50%. Atalanta shows high offensive statistics (2.75 average goals at home) and a 60% recent BTTS rate. However, Napoli displays a quieter attack over its last 5 matches (3 goals scored), tempering enthusiasm for this market despite the overall quality.",
-      "ai_form_summary": "Atalanta (3W-2D-0L) affiche un taux BTTS de 60%, tandis que Napoli (1W-3D-1L) est à 40%.",
-      "ai_form_summary_en": "Atalanta (3W-2D-0L) records a 60% BTTS rate, while Napoli (1W-3D-1L) sits at 40%.",
+      "ai_key_fact": "Le taux empirique de BTTS est de 0.5.",
+      "ai_analysis": "L'affrontement entre l'Atalanta et Naples présente des dynamiques mitigées en matière de buts des deux côtés. Si l'Atalanta marque et encaisse régulièrement (taux de 0.6), Naples montre des scores plus fermés avec un taux de BTTS de 0.4. Le taux empirique exact de 0.5 reflète cette hésitation, rendant le marché équilibré mais jouable sur la base de la force offensive locale.",
+      "ai_analysis_en": "The clash between Atalanta and Napoli presents mixed dynamics regarding both teams scoring. While Atalanta regularly scores and concedes (0.6 rate), Napoli shows tighter scores with a 0.4 BTTS rate. The exact empirical rate of 0.5 reflects this balance.",
+      "ai_form_summary": "Atalanta: 3W-2D-0L, 12 buts pour, 7 buts contre. Napoli: 1W-3D-1L, 3 buts pour, 3 buts contre.",
+      "ai_form_summary_en": "Atalanta: 3W-2D-0L, 12 GF, 7 GA. Napoli: 1W-3D-1L, 3 GF, 3 GA.",
       "ai_reasons": [
-        "Le taux empirique du BTTS est de 50%.",
-        "Atalanta a un taux BTTS de 60% sur ses 5 derniers matchs.",
-        "Atalanta a marqué 28 buts et en a encaissé 27 en Serie A."
+        "Le taux empirique de BTTS est de 0.5.",
+        "Atalanta a un taux de BTTS de 0.6 dans sa forme récente.",
+        "Atalanta affiche une moyenne de 2.75 buts marqués."
       ],
       "ai_risks": [
         "Napoli a un taux BTTS récent de 40%.",
@@ -28168,52 +29593,68 @@
               "line": 1.5,
               "probability": 0.7,
               "confidence": "medium",
-              "reason": "Atalanta a une moyenne de 2.75 buts à domicile.",
+              "reason": "Atalanta a une moyenne de 2.75 buts et 12 buts sur 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.55,
+              "confidence": "low",
+              "reason": "Forte moyenne offensive de l'Atalanta à domicile.",
               "sample_size": 5
             }
           }
         },
         "corners": {
           "home": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de l'Atalanta de 3.33.",
+            "sample_size": 3
+          },
+          "away": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Napoli de 8.33.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
-            "line": 10.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de corners est de 11.66.",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Somme des corners influencée par la forte activité de Naples.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
-            "line": 1.5,
+            "selection": "Under",
+            "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Atalanta a une moyenne de 2 cartons sur 3 matchs.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de l'Atalanta exactement à 2.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Napoli a une moyenne de 0.67 cartons sur 3 matchs.",
+            "probability": 0.7,
+            "confidence": "high",
+            "reason": "Faible moyenne de cartons de Napoli (0.67).",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "La somme des moyennes de cartons est de 2.67.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Discipline notable observée chez les deux équipes.",
             "sample_size": 3
           }
         },
@@ -28225,7 +29666,7 @@
             "matches_with_goal": 3,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "medium",
             "reason": "A marqué 3 buts lors de ses 3 derniers matchs."
           },
@@ -28237,23 +29678,23 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A marqué 2 buts lors de ses 2 derniers matchs."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
           }
         ],
         "exact_score": {
-          "score": "2-1",
-          "probability": 0.48,
+          "score": "1-1",
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Soutenu par la forte moyenne de buts d'Atalanta à domicile et le profil défensif de Napoli.",
+          "reason": "Cohérent avec le taux de BTTS à 0.5 et la faible production de Naples.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Atalanta a une moyenne de 2.75 buts marqués à domicile.",
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.4.",
       "ai_analysis": "L'évaluation de l'Over 2.5 repose en grande partie sur la dynamique offensive d'Atalanta, qui marque en moyenne 2.75 buts à domicile et présente 80% d'Over 2.5 récents. En opposition, Napoli se montre très hermétique (0% d'Over 2.5 sur ses 5 derniers matchs), rendant la prédiction délicate et proche du seuil statistique.",
       "ai_analysis_en": "The Over 2.5 evaluation relies heavily on Atalanta's attacking dynamic, averaging 2.75 goals at home with 80% recent Over 2.5 matches. Conversely, Napoli has been very low-scoring (0% Over 2.5 in their last 5), making the prediction delicate and close to the statistical threshold.",
-      "ai_form_summary": "Atalanta compte 80% d'Over 2.5 récents contre 0% pour Napoli.",
-      "ai_form_summary_en": "Atalanta counts 80% recent Over 2.5 matches against 0% for Napoli.",
+      "ai_form_summary": "Atalanta affiche 0.8 d'Over 2.5, contre 0 pour Naples.",
+      "ai_form_summary_en": "Atalanta shows 0.8 Over 2.5, compared to 0 for Napoli.",
       "ai_reasons": [
         "Atalanta affiche une moyenne de 2.75 buts à domicile.",
         "Atalanta a un taux Over 2.5 de 80% sur ses 5 derniers matchs.",
@@ -28625,7 +30066,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-20T19:04:17.285Z"
     },
     {
       "id": "catanzar-vs-arezzo-2026-12-20",
@@ -28967,7 +30410,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-20T19:04:17.285Z"
     },
     {
       "id": "palermo-vs-virtusen-2026-12-20",
@@ -29301,7 +30746,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "5-0",
+      "verifiedAt": "2026-12-20T19:04:17.285Z"
     },
     {
       "id": "palermo-vs-virtusen-2026-12-20",
@@ -29635,7 +31082,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "5-0",
+      "verifiedAt": "2026-12-20T19:04:17.285Z"
     },
     {
       "id": "fulham-vs-brighton-2026-12-26",
@@ -33314,23 +34763,23 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Bolton a inscrit 12 buts lors de ses 5 derniers matchs.",
+              "reason": "Bolton a marqué 12 buts lors de ses 5 derniers matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts par match pour Bolton sur sa forme récente.",
+              "reason": "Moyenne de buts de Bolton à 1.5 et défense de Burnley perméable (8 buts encaissés en 5 matchs).",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
-              "reason": "Marquer 3 buts ou plus reste un événement ponctuel pour Bolton.",
+              "reason": "Inscrire 3 buts ou plus reste un événement peu fréquent malgré la bonne forme offensive.",
               "sample_size": 5
             }
           },
@@ -33340,23 +34789,23 @@
               "line": 0.5,
               "probability": 0.75,
               "confidence": "medium",
-              "reason": "Burnley a marqué 6 buts sur ses 5 derniers matchs.",
+              "reason": "Burnley a inscrit 6 buts en 5 matchs et affronte une défense de Bolton qui a concédé 7 buts.",
               "sample_size": 5
             },
             "over_1_5": {
-              "selection": "Over",
+              "selection": "Under",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Moyenne offensive de 1.5 buts par match pour Burnley.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "L'attaque de Burnley peine à dépasser régulièrement la ligne d'un but à l'extérieur.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Inscrire plus de 2 buts à l'extérieur est statistiquement peu fréquent.",
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Burnley n'a pas montré une capacité à marquer 3 buts ou plus dans ses récents matchs.",
               "sample_size": 5
             }
           }
@@ -33366,24 +34815,16 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "Bolton a une moyenne exacte de 5 corners sur son échantillon.",
+            "confidence": "low",
+            "reason": "Moyenne de corners de Bolton à 5.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Burnley présente une moyenne de 4 corners sur son échantillon.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners (5 + 4) dépasse 8.5.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de corners de Burnley à 4.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           }
         },
@@ -33393,23 +34834,23 @@
             "line": 1.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Bolton affiche une moyenne de 2.33 cartons par match.",
+            "reason": "Bolton présente une moyenne de 2.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
-            "line": 2.5,
-            "probability": 0.7,
-            "confidence": "medium",
-            "reason": "Burnley a une moyenne de 1.33 cartons par match.",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Burnley a une moyenne de 1.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "Les moyennes combinées de cartons soutiennent le seuil de 3.5.",
+            "reason": "L'addition des moyennes de cartons des deux équipes dépasse la ligne de 3.5.",
             "sample_size": 3
           }
         },
@@ -33432,28 +34873,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "medium",
-            "reason": "A marqué 2 buts répartis sur 2 matchs récents."
+            "reason": "A marqué 2 buts lors de 2 matchs différents de la période récente."
           }
         ],
         "exact_score": {
-          "score": "2-2",
-          "probability": 0.42,
+          "score": "2-1",
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Déduit des moyennes de buts observées de 1.5 pour chaque équipe.",
+          "reason": "Basé sur les moyennes offensives de 1.5 but pour chaque équipe et la dynamique de Bolton à domicile.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux BTTS empirique atteint 70% pour cette affiche de Championship.",
-      "ai_analysis": "La confrontation entre Bolton Wanderers et Burnley met en scène deux équipes aux dynamiques récentes très orientées vers le but de part et d'autre. Avec un taux empirique de 70% de matchs où les deux équipes marquent, les indicateurs pointent clairement vers une animation offensive constante. Bolton, affichant 80% de BTTS récents, et Burnley, à 60%, confirment cette tendance. Les statistiques des deux formations justifient pleinement la sélection du 'Yes' pour ce marché.",
-      "ai_analysis_en": "The clash between Bolton Wanderers and Burnley features two teams whose recent dynamics heavily favor goals at both ends. With an empirical rate of 70% of matches where both teams score, indicators point clearly towards constant offensive action. Bolton, showing 80% recent BTTS, and Burnley, at 60%, confirm this trend. The statistics of both formations fully justify selecting 'Yes' for this market.",
-      "ai_form_summary": "Bolton totalise 4 victoires et 1 défaite avec 12 buts marqués et 7 encaissés. Burnley enregistre 1 victoire, 3 nuls et 1 défaite avec 6 buts marqués et 8 encaissés.",
-      "ai_form_summary_en": "Bolton totals 4 wins and 1 loss with 12 goals scored and 7 conceded. Burnley records 1 win, 3 draws and 1 loss with 6 goals scored and 8 conceded.",
+      "ai_key_fact": "Le taux empirique combiné des deux équipes atteint 70% de matchs avec buts des deux côtés.",
+      "ai_analysis": "Les performances récentes des deux formations confirment une forte propension à marquer et à concéder des buts. Bolton Wanderers affiche de superbes statistiques offensives avec 12 buts inscrits lors de ses 5 derniers matchs, mais encaisse également régulièrement. De son côté, Burnley cherche à se relancer et participe régulièrement à des rencontres ouvertes, à l'image de son récent match nul 3-3 contre Stoke City. Par conséquent, l'option 'Les deux équipes marquent' présente des fondements statistiques solides.",
+      "ai_analysis_en": "Recent performances from both sides confirm a strong tendency to both score and concede goals. Bolton Wanderers boast impressive attacking numbers with 12 goals scored in their last 5 matches, but they also leak goals regularly. Meanwhile, Burnley are looking to bounce back and frequently feature in open games, as shown by their recent 3-3 draw against Stoke City. Therefore, the Both Teams to Score option is heavily supported by the empirical data.",
+      "ai_form_summary": "Bolton est en grande forme (4 victoires sur 5) avec 12 buts marqués et 7 encaissés. Burnley montre plus de difficultés (1 victoire, 3 nuls, 1 défaite) avec 6 buts marqués et 8 encaissés.",
+      "ai_form_summary_en": "Bolton are in great form (4 wins in 5) scoring 12 and conceding 7. Burnley show more struggles (1 win, 3 draws, 1 loss) with 6 scored and 8 conceded.",
       "ai_reasons": [
-        "Taux BTTS empirique élevé de 70% sur les derniers matchs.",
-        "Bolton Wanderers affiche un taux BTTS de 80% sur sa forme récente.",
-        "Burnley présente un taux BTTS de 60% lors de ses 5 dernières sorties."
+        "Taux empirique de BTTS à 70% sur l'échantillon récent.",
+        "Bolton présente un taux de BTTS de 80% sur ses 5 derniers matchs.",
+        "Burnley affiche un taux de BTTS de 60% sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Certains matchs de Burnley ont manqué d'efficacité offensive par le passé.",
@@ -33704,23 +35145,23 @@
               "line": 0.5,
               "probability": 0.8,
               "confidence": "high",
-              "reason": "Bolton a inscrit 12 buts lors de ses 5 derniers matchs.",
+              "reason": "Bolton a marqué 12 buts lors de ses 5 derniers matchs.",
               "sample_size": 5
             },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts par match pour Bolton sur sa forme récente.",
+              "reason": "Moyenne de buts de Bolton à 1.5 et défense de Burnley perméable (8 buts encaissés en 5 matchs).",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.65,
+              "probability": 0.7,
               "confidence": "medium",
-              "reason": "Marquer 3 buts ou plus reste un événement ponctuel pour Bolton.",
+              "reason": "Inscrire 3 buts ou plus reste un événement peu fréquent malgré la bonne forme offensive.",
               "sample_size": 5
             }
           },
@@ -33730,23 +35171,23 @@
               "line": 0.5,
               "probability": 0.75,
               "confidence": "medium",
-              "reason": "Burnley a marqué 6 buts sur ses 5 derniers matchs.",
+              "reason": "Burnley a inscrit 6 buts en 5 matchs et affronte une défense de Bolton qui a concédé 7 buts.",
               "sample_size": 5
             },
             "over_1_5": {
-              "selection": "Over",
+              "selection": "Under",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Moyenne offensive de 1.5 buts par match pour Burnley.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "L'attaque de Burnley peine à dépasser régulièrement la ligne d'un but à l'extérieur.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Under",
               "line": 2.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Inscrire plus de 2 buts à l'extérieur est statistiquement peu fréquent.",
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Burnley n'a pas montré une capacité à marquer 3 buts ou plus dans ses récents matchs.",
               "sample_size": 5
             }
           }
@@ -33756,24 +35197,16 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.55,
-            "confidence": "medium",
-            "reason": "Bolton a une moyenne exacte de 5 corners sur son échantillon.",
+            "confidence": "low",
+            "reason": "Moyenne de corners de Bolton à 5.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Burnley présente une moyenne de 4 corners sur son échantillon.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners (5 + 4) dépasse 8.5.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "Moyenne de corners de Burnley à 4.0 sur 3 matchs d'échantillon.",
             "sample_size": 3
           }
         },
@@ -33783,23 +35216,23 @@
             "line": 1.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Bolton affiche une moyenne de 2.33 cartons par match.",
+            "reason": "Bolton présente une moyenne de 2.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
-            "line": 2.5,
-            "probability": 0.7,
-            "confidence": "medium",
-            "reason": "Burnley a une moyenne de 1.33 cartons par match.",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "Burnley a une moyenne de 1.33 cartons par match sur l'échantillon disponible.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "Les moyennes combinées de cartons soutiennent le seuil de 3.5.",
+            "reason": "L'addition des moyennes de cartons des deux équipes dépasse la ligne de 3.5.",
             "sample_size": 3
           }
         },
@@ -33822,28 +35255,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "medium",
-            "reason": "A marqué 2 buts répartis sur 2 matchs récents."
+            "reason": "A marqué 2 buts lors de 2 matchs différents de la période récente."
           }
         ],
         "exact_score": {
-          "score": "2-2",
-          "probability": 0.42,
+          "score": "2-1",
+          "probability": 0.45,
           "confidence": "low",
-          "reason": "Déduit des moyennes de buts observées de 1.5 pour chaque équipe.",
+          "reason": "Basé sur les moyennes offensives de 1.5 but pour chaque équipe et la dynamique de Bolton à domicile.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux Over 2.5 empirique est de 60% selon les données historiques récentes.",
-      "ai_analysis": "L'analyse de l'Over 2.5 s'appuie sur le profil offensif de Bolton Wanderers, qui présente un taux de 80% de matchs dépassant les 2.5 buts lors de ses cinq dernières rencontres. Bien que Burnley soit un peu plus prudent (40%), les moyennes de buts observées de 1.5 pour chaque équipe permettent d'atteindre un taux empirique global de 60%. Cette configuration statistique favorise un match avec au moins trois buts au total.",
-      "ai_analysis_en": "The Over 2.5 analysis relies on Bolton Wanderers' offensive profile, which shows an 80% rate of matches exceeding 2.5 goals in their last five outings. Although Burnley is slightly more cautious (40%), the observed goal averages of 1.5 for each team lead to an overall empirical rate of 60%. This statistical setup favors a match with at least three goals in total.",
-      "ai_form_summary": "Bolton montre une forte propension aux matchs ouverts (80% d'Over 2.5), contrebalancée par les scores plus fermés de Burnley.",
-      "ai_form_summary_en": "Bolton shows a strong propensity for open matches (80% Over 2.5), counterbalanced by Burnley's tighter scores.",
+      "ai_key_fact": "Bolton a dépassé la ligne des 2.5 buts lors de 4 de ses 5 dernières rencontres.",
+      "ai_analysis": "L'analyse des scores récents de Bolton Wanderers montre une nette tendance aux matchs spectaculaires, avec quatre rencontres sur cinq dépassant la barre des 2.5 buts. Bien que Burnley propose des profils de matchs un peu plus fermés, leurs récents scores incluent des rencontres prolifiques comme le 3-3 face à Stoke City. Avec une moyenne de 1.5 but observé par équipe, la configuration de ce match de Championship incite à privilégier l'option Over 2.5.",
+      "ai_analysis_en": "An analysis of Bolton Wanderers' recent scores shows a clear tendency towards high-scoring games, with four out of five matches exceeding the 2.5 goals mark. Although Burnley features slightly tighter match profiles, their recent scores include high-scoring affairs such as the 3-3 draw against Stoke City. With an observed average of 1.5 goals per team, this Championship fixture favors the Over 2.5 market selection.",
+      "ai_form_summary": "Bolton multiplie les matchs ouverts (80% d'Over 2.5 récents), tandis que Burnley alterne entre scores de parité et matchs plus fermés.",
+      "ai_form_summary_en": "Bolton feature frequent open games (80% recent Over 2.5), whereas Burnley alternate between draws and tighter affairs.",
       "ai_reasons": [
-        "Taux Over 2.5 empirique de 60% pour cette affiche.",
-        "Bolton Wanderers affiche un taux Over 2.5 impressionnant de 80% sur ses 5 derniers matchs.",
-        "Les moyennes de buts observées pour les deux équipes atteignent 1.5 buts par match."
+        "Taux empirique de l'Over 2.5 établi à 60%.",
+        "Bolton a un taux de 80% d'Over 2.5 sur ses 5 derniers matchs.",
+        "Moyenne de buts observée de 1.5 par match pour chaque équipe sur l'échantillon."
       ],
       "ai_risks": [
         "Burnley a montré des difficultés offensives lors de certains déplacements.",
@@ -34833,51 +36266,27 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.75,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Deportivo a marqué 5 buts sur ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "confidence": "low",
-              "reason": "Moyenne de buts de Deportivo à 1.25.",
-              "sample_size": 5
-            },
-            "over_2_5": {
-              "selection": "Under",
-              "line": 2.5,
-              "probability": 0.85,
-              "confidence": "medium",
-              "reason": "Faible probabilité d'inscrire 3 buts face au Real Madrid.",
+              "reason": "Moyenne de buts de Deportivo à 1.25 et Real Madrid concède des occasions.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.9,
-              "confidence": "high",
-              "reason": "Real Madrid a une moyenne de 2.6 buts par match.",
-              "sample_size": 5
-            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Real Madrid a inscrit 13 buts en 5 matchs.",
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Real Madrid a une moyenne de 2.6 buts et 13 buts sur 5 matchs.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Over",
               "line": 2.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Forte efficacité offensive extérieure du Real Madrid.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Forte efficacité offensive extérieure de Real Madrid.",
               "sample_size": 5
             }
           }
@@ -34887,24 +36296,24 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 5.67 corners.",
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Deportivo de 5.67 sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
             "probability": 0.75,
-            "confidence": "medium",
-            "reason": "Real Madrid a une moyenne élevée de 8.67 corners.",
+            "confidence": "high",
+            "reason": "Moyenne de corners de Real Madrid de 8.67 sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 10.5,
-            "probability": 0.65,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Somme des moyennes de corners très élevée.",
+            "reason": "Somme des moyennes élevées de corners des deux équipes.",
             "sample_size": 3
           }
         },
@@ -34913,24 +36322,24 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Deportivo de 1.67.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Real Madrid a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Real Madrid de 1.67.",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Cumul des moyennes de cartons faible.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Faibles moyennes cumulées de cartons.",
             "sample_size": 3
           }
         },
@@ -34943,8 +36352,8 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A inscrit 2 buts dans l'échantillon récent."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts lors de ses matchs récents avec Deportivo."
           },
           {
             "name": "Arda Güler",
@@ -34955,26 +36364,26 @@
             "selection": "Anytime scorer",
             "probability": 0.7,
             "confidence": "high",
-            "reason": "Meilleur buteur récent avec 5 réalisations."
+            "reason": "Meilleur buteur récent de Real Madrid avec 5 réalisations."
           }
         ],
         "exact_score": {
           "score": "1-3",
-          "probability": 0.45,
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Supériorité offensive du Real Madrid combinée à un but de Deportivo.",
+          "reason": "Basé sur la moyenne offensive forte du Real Madrid et la défense de Deportivo.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Deportivo et Real Madrid affichent tous deux de fortes proportions de matchs récents avec des buts des deux côtés.",
-      "ai_analysis": "Deportivo montre une propension à concéder et marquer des buts avec un taux de BTTS récent de 80%. Real Madrid dispose d'une attaque redoutable (2.6 buts de moyenne) mais encaisse parfois à l'extérieur. Les données empiriques soutiennent une forte probabilité que les deux équipes trouvent le chemin des filets.",
-      "ai_analysis_en": "Deportivo shows a propensity to concede and score with an 80% recent BTTS rate. Real Madrid has a formidable attack (2.6 goals average) but sometimes concedes away. Empirical data supports a high probability that both teams will find the back of the net.",
-      "ai_form_summary": "Deportivo : 1W-2D-2L, 5 buts pour, 10 buts contre. Real Madrid : 3W-1D-1L, 13 buts pour, 4 buts contre.",
-      "ai_form_summary_en": "Deportivo: 1W-2D-2L, 5 goals for, 10 goals against. Real Madrid: 3W-1D-1L, 13 goals for, 4 goals against.",
+      "ai_key_fact": "Le taux empirique de BTTS s'établit à 0.7.",
+      "ai_analysis": "L'analyse des matchs récents montre un taux de BTTS élevé pour Deportivo, tandis que Real Madrid possède une attaque très prolifique avec 2.6 buts de moyenne. Bien que Deportivo marque peu, la solidité offensive du Real Madrid combinée au taux empirique de 0.7 justifie ce choix. Les deux équipes ont des profils contrastés mais les chiffres s'accordent sur un potentiel offensif partagé. Ce marché reste solide au vu des statistiques observées.",
+      "ai_analysis_en": "Recent matches indicate a high BTTS rate for Deportivo, while Real Madrid boasts a very prolific attack averaging 2.6 goals per game. Although Deportivo scores few, Real Madrid's offensive strength combined with the 0.7 empirical rate justifies this pick. Both teams have contrasting profiles but data supports shared scoring potential.",
+      "ai_form_summary": "Deportivo: 1W-2D-2L, 5 buts pour, 10 buts contre. Real Madrid: 3W-1D-1L, 13 buts pour, 4 buts contre.",
+      "ai_form_summary_en": "Deportivo: 1W-2D-2L, 5 GF, 10 GA. Real Madrid: 3W-1D-1L, 13 GF, 4 GA.",
       "ai_reasons": [
-        "Le taux empirique de BTTS est élevé à 70%.",
-        "La forme récente de Deportivo indique un taux de BTTS de 80%.",
-        "Real Madrid affiche une forte moyenne de buts (2.6 par match)."
+        "Le taux empirique de BTTS est de 0.7 sur l'échantillon fourni.",
+        "Deportivo affiche un taux de BTTS de 0.8 dans sa forme récente.",
+        "Real Madrid présente une moyenne de 2.6 buts marqués par match."
       ],
       "ai_risks": [
         "La défense de Real Madrid est solide avec seulement 4 buts encaissés sur ses 5 derniers matchs."
@@ -35222,51 +36631,27 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.75,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Deportivo a marqué 5 buts sur ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "confidence": "low",
-              "reason": "Moyenne de buts de Deportivo à 1.25.",
-              "sample_size": 5
-            },
-            "over_2_5": {
-              "selection": "Under",
-              "line": 2.5,
-              "probability": 0.85,
-              "confidence": "medium",
-              "reason": "Faible probabilité d'inscrire 3 buts face au Real Madrid.",
+              "reason": "Moyenne de buts de Deportivo à 1.25 et Real Madrid concède des occasions.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.9,
-              "confidence": "high",
-              "reason": "Real Madrid a une moyenne de 2.6 buts par match.",
-              "sample_size": 5
-            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.7,
-              "confidence": "medium",
-              "reason": "Real Madrid a inscrit 13 buts en 5 matchs.",
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Real Madrid a une moyenne de 2.6 buts et 13 buts sur 5 matchs.",
               "sample_size": 5
             },
             "over_2_5": {
               "selection": "Over",
               "line": 2.5,
-              "probability": 0.55,
-              "confidence": "low",
-              "reason": "Forte efficacité offensive extérieure du Real Madrid.",
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Forte efficacité offensive extérieure de Real Madrid.",
               "sample_size": 5
             }
           }
@@ -35276,24 +36661,24 @@
             "selection": "Over",
             "line": 4.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 5.67 corners.",
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Deportivo de 5.67 sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
             "probability": 0.75,
-            "confidence": "medium",
-            "reason": "Real Madrid a une moyenne élevée de 8.67 corners.",
+            "confidence": "high",
+            "reason": "Moyenne de corners de Real Madrid de 8.67 sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 10.5,
-            "probability": 0.65,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Somme des moyennes de corners très élevée.",
+            "reason": "Somme des moyennes élevées de corners des deux équipes.",
             "sample_size": 3
           }
         },
@@ -35302,24 +36687,24 @@
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Deportivo a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Deportivo de 1.67.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 2.5,
             "probability": 0.6,
-            "confidence": "low",
-            "reason": "Real Madrid a une moyenne de 1.67 cartons.",
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Real Madrid de 1.67.",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.6,
-            "confidence": "low",
-            "reason": "Cumul des moyennes de cartons faible.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Faibles moyennes cumulées de cartons.",
             "sample_size": 3
           }
         },
@@ -35332,8 +36717,8 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "low",
-            "reason": "A inscrit 2 buts dans l'échantillon récent."
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts lors de ses matchs récents avec Deportivo."
           },
           {
             "name": "Arda Güler",
@@ -35344,26 +36729,26 @@
             "selection": "Anytime scorer",
             "probability": 0.7,
             "confidence": "high",
-            "reason": "Meilleur buteur récent avec 5 réalisations."
+            "reason": "Meilleur buteur récent de Real Madrid avec 5 réalisations."
           }
         ],
         "exact_score": {
           "score": "1-3",
-          "probability": 0.45,
+          "probability": 0.5,
           "confidence": "low",
-          "reason": "Supériorité offensive du Real Madrid combinée à un but de Deportivo.",
+          "reason": "Basé sur la moyenne offensive forte du Real Madrid et la défense de Deportivo.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Real Madrid présente une moyenne offensive très élevée dans ses derniers résultats.",
-      "ai_analysis": "Avec une moyenne de 2.6 buts par match pour Real Madrid et un taux d'over 2.5 de 80% dans sa forme récente, les conditions statistiques sont réunies pour un match prolifique. L'empirique de 70% confirme la tendance à dépasser la ligne des 2.5 buts.",
-      "ai_analysis_en": "With a 2.6 goals per match average for Real Madrid and an 80% over 2.5 rate in their recent form, statistical conditions favor a high-scoring match. The 70% empirical rate confirms the trend to surpass the 2.5 goals line.",
-      "ai_form_summary": "Real Madrid tire les statistiques de buts vers le haut avec 13 buts inscrits récemment.",
-      "ai_form_summary_en": "Real Madrid pulls goal statistics upwards with 13 goals scored recently.",
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.7.",
+      "ai_analysis": "Les données indiquent clairement une tendance aux scores fleuves pour Real Madrid, avec un taux d'Over 2.5 de 0.8 et 2.6 buts de moyenne. L'empirique global du match se situe également à 0.7. Malgré la faiblesse offensive de Deportivo, la puissance de frappe madrilène suffit à faire pencher la balance vers l'Over 2.5. L'analyse confirme la cohérence de cette sélection.",
+      "ai_analysis_en": "Data clearly points towards high-scoring trends for Real Madrid, with an 0.8 Over 2.5 rate and 2.6 average goals. The global empirical rate sits at 0.7. Despite Deportivo's offensive struggles, Madrid's firepower tips the scale toward Over 2.5.",
+      "ai_form_summary": "Deportivo a un taux d'Over 2.5 de 0.6. Real Madrid atteint 0.8.",
+      "ai_form_summary_en": "Deportivo has a 0.6 Over 2.5 rate. Real Madrid reaches 0.8.",
       "ai_reasons": [
-        "L'empirique over 2.5 est de 70%.",
-        "Real Madrid a un taux d'over 2.5 de 80% sur ses 5 derniers matchs.",
-        "La moyenne de buts de Real Madrid est de 2.6 par match."
+        "Le taux empirique d'Over 2.5 est de 0.7.",
+        "Real Madrid affiche un taux d'Over 2.5 de 0.8 sur ses 5 derniers matchs.",
+        "La moyenne de buts à l'extérieur de Real Madrid est de 2.6."
       ],
       "ai_risks": [
         "Deportivo a un profil plus prudent offensivement."
@@ -35758,7 +37143,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-20T19:04:26.416Z"
     },
     {
       "id": "fcandorr-vs-cdiz-2026-12-20",
@@ -37483,7 +38870,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T19:04:26.419Z"
     },
     {
       "id": "fiorenti-vs-bologna-2026-12-20",
@@ -37830,7 +39219,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T19:04:26.419Z"
     },
     {
       "id": "torino-vs-cagliari-2026-12-20",
@@ -38171,7 +39562,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-20T19:04:26.419Z"
     },
     {
       "id": "torino-vs-cagliari-2026-12-20",
@@ -38512,7 +39905,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-20T19:04:26.419Z"
     },
     {
       "id": "venezia-vs-monza-2026-12-20",
@@ -38864,7 +40259,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-20T19:04:26.419Z"
     },
     {
       "id": "venezia-vs-monza-2026-12-20",
@@ -39216,7 +40613,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-20T19:04:26.419Z"
     },
     {
       "id": "fcfamali-vs-fcporto-2026-12-21",
@@ -41594,6 +42993,1406 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "santacla-vs-vitriade-2026-12-20",
+      "match": "Santa Clara vs Vitória de Guimaraes",
+      "home": "Santa Clara",
+      "away": "Vitória de Guimaraes",
+      "league": "Liga Portugal",
+      "date": "2026-12-20",
+      "type": "BTTS",
+      "time": "20:30",
+      "matchSemantic": "santacla-vs-vitriade-2026-12-20",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 0,
+      "xgTotal": 1,
+      "formBTTS": 50,
+      "analysis": "Santa Clara : forme D-N-V-D-V (2V 1N 2D, 7 buts marqués / 6 encaissés sur 5) · Vitória de Guimaraes : forme V-N-N-D-N (1V 3N 1D, 4 buts marqués / 4 encaissés sur 5). Classement : Santa Clara 4e (25 pts), Vitória de Guimaraes 13e (14 pts). Moyennes de buts observées : 1. BTTS 50.0%; Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.15 / 2: 2.85 · Over 2.5: 2.15. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1,
+        "awayLambda": 0,
+        "xgTotal": 1
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.15,
+        "away": 2.85,
+        "over25": 2.15,
+        "under25": 1.67
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 7,
+        "cornersSample": 3,
+        "cardsForAvg": 2.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "403567",
+            "name": "Djé",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "357900",
+            "name": "Leo Jacó",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "290439",
+            "name": "Welinton Torrão",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-N-D-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 4,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 6.67,
+        "cornersSample": 3,
+        "cardsForAvg": 4.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 4,
+        "redCardsForAvg": 0.33,
+        "playerScorers": [
+          {
+            "id": "345751",
+            "name": "Gonçalo Nogueira",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "206714",
+            "name": "Samu",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "351586",
+            "name": "Gustavo da Silva",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Moreirense",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Gil Vicente",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Maritimo",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Estrela",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Gil Vicente",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 25,
+        "played": 14,
+        "gf": 20,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 14,
+        "played": 14,
+        "gf": 14,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1,
+      "awayLambda": 0,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Santa Clara à 7.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Vitória à 6.67.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Forte activité sur les corners pour les deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Santa Clara à 2.67.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 2.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne élevée de cartons de Vitória (4.33).",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Somme importante des cartons reçus par les deux formations.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Djé",
+            "team": "Santa Clara",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
+          },
+          {
+            "name": "Gonçalo Nogueira",
+            "team": "Vitória de Guimaraes",
+            "goals_recent": 2,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts récemment pour Vitória."
+          }
+        ],
+        "exact_score": {
+          "score": "1-0",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la moyenne de 1 but de Santa Clara et la difficulté offensive de Vitória.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique de BTTS est de 0.5.",
+      "ai_analysis": "Le marché du BTTS s'établit sur un taux empirique de 0.5 pour cette rencontre de Liga Portugal. Santa Clara et Vitória affichent des statistiques modérées, avec un léger avantage pour les visiteurs en matière de matchs à buts partagés (0.6). Cependant, la production offensive de Vitória reste limitée, ce qui maintient l'incertitude sur ce marché.",
+      "ai_analysis_en": "The BTTS market rests on a 0.5 empirical rate for this Liga Portugal fixture. Santa Clara and Vitória show moderate stats, with a slight edge for visitors in shared-goal matches (0.6).",
+      "ai_form_summary": "Santa Clara: 2W-1D-2L, 7 buts pour, 6 buts contre. Vitória: 1W-3D-1L, 4 buts pour, 4 buts contre.",
+      "ai_form_summary_en": "Santa Clara: 2W-1D-2L, 7 GF, 6 GA. Vitória: 1W-3D-1L, 4 GF, 4 GA.",
+      "ai_reasons": [
+        "Le taux empirique de BTTS est de 0.5.",
+        "Vitória de Guimaraes a un taux de BTTS de 0.6 sur ses 5 derniers matchs.",
+        "Santa Clara présente un taux de BTTS de 0.4."
+      ],
+      "ai_risks": [
+        "Vitória de Guimaraes a une moyenne de 0 but sur la base des données de forme (4 buts marqués en 5 matchs mais affiché 0 dans goals_avg_away)."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 50,
+          "proba": 0.5,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.5
+        }
+      ],
+      "bttsProb": 0.5,
+      "prediction": "Oui",
+      "proba": 0.5,
+      "confidence": 50,
+      "status": "PENDING"
+    },
+    {
+      "id": "santacla-vs-vitriade-2026-12-20",
+      "match": "Santa Clara vs Vitória de Guimaraes",
+      "home": "Santa Clara",
+      "away": "Vitória de Guimaraes",
+      "league": "Liga Portugal",
+      "date": "2026-12-20",
+      "type": "Over 2.5",
+      "time": "20:30",
+      "matchSemantic": "santacla-vs-vitriade-2026-12-20",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1,
+      "xgAway": 0,
+      "xgTotal": 1,
+      "formBTTS": 50,
+      "analysis": "Santa Clara : forme D-N-V-D-V (2V 1N 2D, 7 buts marqués / 6 encaissés sur 5) · Vitória de Guimaraes : forme V-N-N-D-N (1V 3N 1D, 4 buts marqués / 4 encaissés sur 5). Classement : Santa Clara 4e (25 pts), Vitória de Guimaraes 13e (14 pts). Moyennes de buts observées : 1. BTTS 50.0%; Over 2.5 40.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2.6 / N: 3.15 / 2: 2.85 · Over 2.5: 2.15. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.5,
+        "empiricalOver25Rate": 0.4,
+        "homeLambda": 1,
+        "awayLambda": 0,
+        "xgTotal": 1
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2.6,
+        "draw": 3.15,
+        "away": 2.85,
+        "over25": 2.15,
+        "under25": 1.67
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-N-V-D-V",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 6,
+        "bttsRate": 0.4,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 7,
+        "cornersSample": 3,
+        "cardsForAvg": 2.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "403567",
+            "name": "Djé",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "357900",
+            "name": "Leo Jacó",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "290439",
+            "name": "Welinton Torrão",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-N-D-N",
+        "wins": 1,
+        "draws": 3,
+        "losses": 1,
+        "goalsFor": 4,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 2,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 6.67,
+        "cornersSample": 3,
+        "cardsForAvg": 4.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 4,
+        "redCardsForAvg": 0.33,
+        "playerScorers": [
+          {
+            "id": "345751",
+            "name": "Gonçalo Nogueira",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "206714",
+            "name": "Samu",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "351586",
+            "name": "Gustavo da Silva",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Moreirense",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Gil Vicente",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Maritimo",
+          "venue": "A",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Alverca",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Estoril",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Estrela",
+          "venue": "H",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "FC Porto",
+          "venue": "H",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-02",
+          "opponent": "Gil Vicente",
+          "venue": "A",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 25,
+        "played": 14,
+        "gf": 20,
+        "ga": 12
+      },
+      "standingsAway": {
+        "rank": 13,
+        "points": 14,
+        "played": 14,
+        "gf": 14,
+        "ga": 14
+      },
+      "empiricalBttsRate": 0.5,
+      "empiricalOver25Rate": 0.4,
+      "homeLambda": 1,
+      "awayLambda": 0,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Santa Clara à 7.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de corners de Vitória à 6.67.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Forte activité sur les corners pour les deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Santa Clara à 2.67.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 2.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne élevée de cartons de Vitória (4.33).",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Somme importante des cartons reçus par les deux formations.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Djé",
+            "team": "Santa Clara",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "medium",
+            "reason": "A inscrit 2 buts dans sa forme récente."
+          },
+          {
+            "name": "Gonçalo Nogueira",
+            "team": "Vitória de Guimaraes",
+            "goals_recent": 2,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts récemment pour Vitória."
+          }
+        ],
+        "exact_score": {
+          "score": "1-0",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Basé sur la moyenne de 1 but de Santa Clara et la difficulté offensive de Vitória.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.4.",
+      "ai_analysis": "Les données statistiques convergent vers un match à faible score. Avec un taux empirique d'Over 2.5 de 0.4 et des taux identiques pour les deux formations, l'Under 2.5 apparaît comme l'option la plus logique. Les moyennes de buts observées confirment la prudence offensive des deux camps.",
+      "ai_analysis_en": "Statistical data converge toward a low-scoring match. With a 0.4 Over 2.5 empirical rate and identical rates for both teams, Under 2.5 appears as the most logical option.",
+      "ai_form_summary": "Taux d'Over 2.5 à 0.4 pour les deux équipes.",
+      "ai_form_summary_en": "Over 2.5 rate at 0.4 for both teams.",
+      "ai_reasons": [
+        "Le taux empirique d'Over 2.5 est de 0.4.",
+        "Santa Clara et Vitória ont tous deux un taux d'Over 2.5 de 0.4.",
+        "Les moyennes de buts sont faibles (1 pour Santa Clara, 0 pour Vitória)."
+      ],
+      "ai_risks": [
+        "Les confrontations directes peuvent parfois surprendre en Liga Portugal."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Non",
+          "confidence": 60,
+          "proba": 0.6,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.6
+        }
+      ],
+      "over25Prob": 0.6,
+      "prediction": "Non",
+      "proba": 0.6,
+      "confidence": 60,
+      "status": "PENDING"
+    },
+    {
+      "id": "chelsea-vs-astonvil-2026-12-21",
+      "match": "Chelsea vs Aston Villa",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "league": "Premier League",
+      "date": "2026-12-21",
+      "type": "BTTS",
+      "time": "20:00",
+      "matchSemantic": "chelsea-vs-astonvil-2026-12-21",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.6,
+      "xgAway": 4,
+      "xgTotal": 5.6,
+      "formBTTS": 70,
+      "analysis": "Chelsea : forme N-V-V-D-D (2V 1N 2D, 11 buts marqués / 11 encaissés sur 5) · Aston Villa : forme V-N-V-N-N (2V 3N 0D, 13 buts marqués / 6 encaissés sur 5). Classement : Chelsea 8e (23 pts), Aston Villa 9e (22 pts). Moyennes de buts observées : 5.6. BTTS 70.0%; Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2 / N: 3.85 / 2: 3.45. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.6,
+        "awayLambda": 4,
+        "xgTotal": 5.6
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2,
+        "draw": 3.85,
+        "away": 3.45,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-V-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 8,
+        "cornersSample": 3,
+        "cardsForAvg": 3,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "256115",
+            "name": "Pedro Neto",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "296410",
+            "name": "Levi Colwill",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "289877",
+            "name": "Moisés Caicedo",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-V-N-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 9,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "308524",
+            "name": "Nicolas Jackson",
+            "goals": 3,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "382839",
+            "name": "Alysson",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "386992",
+            "name": "Johan Manzambi",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Liverpool",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-27",
+          "opponent": "Nottingham Forest",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Coventry City",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Everton",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Ipswich Town",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 23,
+        "played": 15,
+        "gf": 30,
+        "ga": 27
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 22,
+        "played": 15,
+        "gf": 27,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.6,
+      "awayLambda": 4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.75,
+              "confidence": "high",
+              "reason": "Chelsea a une moyenne de 1.6 buts et 11 buts sur 5 matchs.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aston Villa a une moyenne explosive de 4 buts et 13 buts récents.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Forte dynamique offensive d'Aston Villa à l'extérieur.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Chelsea à 8.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.8,
+            "confidence": "high",
+            "reason": "Moyenne de corners d'Aston Villa à 9.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Somme très élevée des moyennes de corners des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Chelsea à 3.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons d'Aston Villa à 2.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cumul de cartons soutenu par l'engagement des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Pedro Neto",
+            "team": "Chelsea",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A inscrit 3 buts lors de ses matchs récents."
+          },
+          {
+            "name": "Nicolas Jackson",
+            "team": "Aston Villa",
+            "goals_recent": 3,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "A marqué 3 buts dans sa forme récente."
+          }
+        ],
+        "exact_score": {
+          "score": "2-3",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Refflète la moyenne offensive massive d'Aston Villa (4 buts) et la capacité de Chelsea.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique de BTTS est de 0.7.",
+      "ai_analysis": "Chelsea et Aston Villa affichent des statistiques offensives exceptionnelles et des taux de BTTS très élevés (0.8 et 0.6). Avec un taux empirique global de 0.7, tous les voyants sont au vert pour voir les deux équipes trouver le chemin des filets. La voracité offensive d'Aston Villa (4 buts de moyenne) renforce ce pronostic.",
+      "ai_analysis_en": "Chelsea and Aston Villa display exceptional offensive statistics and very high BTTS rates (0.8 and 0.6). With an overall empirical rate of 0.7, all indicators point toward both teams scoring.",
+      "ai_form_summary": "Chelsea: 2W-1D-2L, 11 buts pour, 11 buts contre. Aston Villa: 2W-3D-0L, 13 buts pour, 6 buts contre.",
+      "ai_form_summary_en": "Chelsea: 2W-1D-2L, 11 GF, 11 GA. Aston Villa: 2W-3D-0L, 13 GF, 6 GA.",
+      "ai_reasons": [
+        "Le taux empirique de BTTS est de 0.7.",
+        "Chelsea affiche un taux de BTTS de 0.8 sur ses 5 derniers matchs.",
+        "Aston Villa a un taux de BTTS de 0.6 et une moyenne de 4 buts marqués."
+      ],
+      "ai_risks": [
+        "La solidité défensive ponctuelle de l'une des équipes pourrait casser la dynamique."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 70,
+          "proba": 0.7,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.7
+        }
+      ],
+      "bttsProb": 0.7,
+      "prediction": "Oui",
+      "proba": 0.7,
+      "confidence": 70,
+      "status": "PENDING"
+    },
+    {
+      "id": "chelsea-vs-astonvil-2026-12-21",
+      "match": "Chelsea vs Aston Villa",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "league": "Premier League",
+      "date": "2026-12-21",
+      "type": "Over 2.5",
+      "time": "20:00",
+      "matchSemantic": "chelsea-vs-astonvil-2026-12-21",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.6,
+      "xgAway": 4,
+      "xgTotal": 5.6,
+      "formBTTS": 70,
+      "analysis": "Chelsea : forme N-V-V-D-D (2V 1N 2D, 11 buts marqués / 11 encaissés sur 5) · Aston Villa : forme V-N-V-N-N (2V 3N 0D, 13 buts marqués / 6 encaissés sur 5). Classement : Chelsea 8e (23 pts), Aston Villa 9e (22 pts). Moyennes de buts observées : 5.6. BTTS 70.0%; Over 2.5 90.0%. Affinage AI ensuite. Cotes DraftKings — 1: 2 / N: 3.85 / 2: 3.45. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.7,
+        "empiricalOver25Rate": 0.9,
+        "homeLambda": 1.6,
+        "awayLambda": 4,
+        "xgTotal": 5.6
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 2,
+        "draw": 3.85,
+        "away": 3.45,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-V-D-D",
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 11,
+        "bttsRate": 0.8,
+        "over25Rate": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 8,
+        "cornersSample": 3,
+        "cardsForAvg": 3,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 3,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "256115",
+            "name": "Pedro Neto",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "296410",
+            "name": "Levi Colwill",
+            "goals": 2,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "289877",
+            "name": "Moisés Caicedo",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-V-N-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 13,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.8,
+        "cleanSheets": 2,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 9,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "308524",
+            "name": "Nicolas Jackson",
+            "goals": 3,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "382839",
+            "name": "Alysson",
+            "goals": 3,
+            "matchesWithGoal": 2
+          },
+          {
+            "id": "386992",
+            "name": "Johan Manzambi",
+            "goals": 2,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Manchester City",
+          "venue": "A",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Liverpool",
+          "venue": "H",
+          "score": "3-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-27",
+          "opponent": "Nottingham Forest",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "1-4",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Coventry City",
+          "venue": "A",
+          "score": "6-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Everton",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Ipswich Town",
+          "venue": "A",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-11-21",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        }
+      ],
+      "standingsHome": {
+        "rank": 8,
+        "points": 23,
+        "played": 15,
+        "gf": 30,
+        "ga": 27
+      },
+      "standingsAway": {
+        "rank": 9,
+        "points": 22,
+        "played": 15,
+        "gf": 27,
+        "ga": 23
+      },
+      "empiricalBttsRate": 0.7,
+      "empiricalOver25Rate": 0.9,
+      "homeLambda": 1.6,
+      "awayLambda": 4,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "OVER_25",
+      "ai_extended_markets_version": "gemini-market-expansion-v2",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.75,
+              "confidence": "high",
+              "reason": "Chelsea a une moyenne de 1.6 buts et 11 buts sur 5 matchs.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Aston Villa a une moyenne explosive de 4 buts et 13 buts récents.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Over",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Forte dynamique offensive d'Aston Villa à l'extérieur.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Moyenne de corners de Chelsea à 8.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.8,
+            "confidence": "high",
+            "reason": "Moyenne de corners d'Aston Villa à 9.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Somme très élevée des moyennes de corners des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons de Chelsea à 3.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Moyenne de cartons d'Aston Villa à 2.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cumul de cartons soutenu par l'engagement des deux équipes.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Pedro Neto",
+            "team": "Chelsea",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A inscrit 3 buts lors de ses matchs récents."
+          },
+          {
+            "name": "Nicolas Jackson",
+            "team": "Aston Villa",
+            "goals_recent": 3,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "A marqué 3 buts dans sa forme récente."
+          }
+        ],
+        "exact_score": {
+          "score": "2-3",
+          "probability": 0.5,
+          "confidence": "low",
+          "reason": "Refflète la moyenne offensive massive d'Aston Villa (4 buts) et la capacité de Chelsea.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux empirique d'Over 2.5 est de 0.9.",
+      "ai_analysis": "C'est l'un des matchs les plus ouverts de la journée en termes de statistiques. Un taux empirique d'Over 2.5 à 0.9, combiné à un 100% de réussite pour Chelsea sur ses 5 derniers matchs dans ce domaine, garantit une probabilité maximale de sélection. Aston Villa apporte également une contribution offensive massive avec 4 buts de moyenne.",
+      "ai_analysis_en": "This is one of the most open matches of the day statistically. An Over 2.5 empirical rate of 0.9, combined with Chelsea's 100% success rate in their last 5 matches, guarantees a maximum selection probability.",
+      "ai_form_summary": "Taux d'Over 2.5 de 1 pour Chelsea et 0.8 pour Aston Villa.",
+      "ai_form_summary_en": "Over 2.5 rate of 1 for Chelsea and 0.8 for Aston Villa.",
+      "ai_reasons": [
+        "Le taux empirique d'Over 2.5 est de 0.9.",
+        "Chelsea a un taux d'Over 2.5 de 1 sur ses 5 derniers matchs.",
+        "Aston Villa présente un taux d'Over 2.5 de 0.8 et une moyenne de 4 buts."
+      ],
+      "ai_risks": [
+        "Un score vierge précoce ou un verrouillage tactique inattendu."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v2",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "Over 2.5",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "over25Prob": 0.78
+        }
+      ],
+      "over25Prob": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78,
       "status": "PENDING"
     }
   ],

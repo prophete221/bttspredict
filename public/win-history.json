@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T09:03:32.060Z",
+  "generatedAt": "2026-12-20T19:08:21.406Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1183,
-    "won": 858,
-    "lost": 325,
-    "pending": 82,
+    "total": 1208,
+    "won": 873,
+    "lost": 335,
+    "pending": 59,
     "unverifiable": 523,
-    "archivedTotal": 1788,
-    "rate": 72.5,
+    "archivedTotal": 1790,
+    "rate": 72.3,
     "gold": {
-      "total": 972,
-      "won": 705,
-      "lost": 267,
-      "rate": 72.5
+      "total": 997,
+      "won": 720,
+      "lost": 277,
+      "rate": 72.2
     },
     "standard": {
       "total": 211,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 799,
-        "won": 594,
-        "lost": 205,
-        "rate": 74.3
+        "total": 812,
+        "won": 601,
+        "lost": 211,
+        "rate": 74
       },
       "over25": {
-        "total": 384,
-        "won": 264,
-        "lost": 120,
-        "rate": 68.8
+        "total": 396,
+        "won": 272,
+        "lost": 124,
+        "rate": 68.7
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-05",
-        "total": 34,
-        "won": 20,
-        "lost": 14,
-        "rate": 58.8
-      },
       {
         "date": "2026-12-06",
         "total": 31,
@@ -146,6 +139,13 @@
         "won": 31,
         "lost": 17,
         "rate": 64.6
+      },
+      {
+        "date": "2026-12-20",
+        "total": 25,
+        "won": 15,
+        "lost": 10,
+        "rate": 60
       }
     ],
     "period": {
@@ -155,6 +155,331 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-20",
+      "match": "Fiorentina vs Bologna",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T19:04:26.419Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Fiorentina vs Bologna",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-20T19:04:26.419Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Torino vs Cagliari",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-20T19:04:26.419Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Torino vs Cagliari",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-20T19:04:26.419Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Venezia vs Monza",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-20T19:04:26.419Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Venezia vs Monza",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-20T19:04:26.419Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Tenerife vs Real Oviedo",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-20T19:04:26.416Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Catanzaro vs Arezzo",
+      "league": "Serie B",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-20T19:04:17.285Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Catanzaro vs Arezzo",
+      "league": "Serie B",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-20T19:04:17.285Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Palermo vs Virtus Entella",
+      "league": "Serie B",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "5-0",
+      "verifiedAt": "2026-12-20T19:04:17.285Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Palermo vs Virtus Entella",
+      "league": "Serie B",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "5-0",
+      "verifiedAt": "2026-12-20T19:04:17.285Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Celta Vigo vs Atlético Madrid",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Celta Vigo vs Atlético Madrid",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Genoa vs Udinese",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Genoa vs Udinese",
+      "league": "Serie A",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Rayo Vallecano vs Málaga",
+      "league": "LaLiga",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Rayo Vallecano vs Málaga",
+      "league": "LaLiga",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:17.283Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Arsenal vs Manchester United",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Arsenal vs Manchester United",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.75,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Brighton & Hove Albion vs Ipswich Town",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Brighton & Hove Albion vs Ipswich Town",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Nottingham Forest vs Everton",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Nottingham Forest vs Everton",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Sunderland vs Crystal Palace",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Sunderland vs Crystal Palace",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-19",
       "match": "VfL Bochum vs 1. FC Magdeburg",

@@ -45004,7 +45004,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "brighton-vs-ipswicht-2026-12-20",
@@ -45322,7 +45324,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "nottingh-vs-everton-2026-12-20",
@@ -45669,7 +45673,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "nottingh-vs-everton-2026-12-20",
@@ -46016,7 +46022,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "sunderla-vs-crystalp-2026-12-20",
@@ -46374,7 +46382,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "sunderla-vs-crystalp-2026-12-20",
@@ -46732,7 +46742,9 @@
       "proba": 0.7,
       "confidence": 70,
       "ai_analysis": "L'analyse du marché des plus de 2.5 buts est soutenue par l'indicateur empirical_over25 fixé à 0.7. Crystal Palace démontre une propension systématique aux matchs prolifiques (taux de sur 2.5 à 1 sur 5 matchs) et un total de 36 buts encaissés en championnat, ce qui augure d'une rencontre riche en buts.",
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "arsenal-vs-manchest-2026-12-20",
@@ -47090,7 +47102,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "arsenal-vs-manchest-2026-12-20",
@@ -47448,7 +47462,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "osasuna-vs-villarre-2026-12-19",
@@ -52955,7 +52971,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:17.283Z"
     },
     {
       "id": "rayovall-vs-mlaga-2026-12-20",
@@ -53291,7 +53309,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "celtavig-vs-atlticom-2026-12-20",
@@ -53638,7 +53658,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "celtavig-vs-atlticom-2026-12-20",
@@ -53985,7 +54007,9 @@
       "prediction": "Oui",
       "proba": 0.75,
       "confidence": 75,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-20T19:04:17.284Z"
     },
     {
       "id": "alavs-vs-elche-2026-12-20",

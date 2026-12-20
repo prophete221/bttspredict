@@ -38040,7 +38040,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "brighton-vs-ipswicht-2026-12-20",
@@ -38365,7 +38367,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "4-0",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "nottingh-vs-everton-2026-12-20",
@@ -38723,7 +38727,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "nottingh-vs-everton-2026-12-20",
@@ -39081,7 +39087,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "sunderla-vs-crystalp-2026-12-20",
@@ -39439,7 +39447,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "sunderla-vs-crystalp-2026-12-20",
@@ -39796,7 +39806,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-20T19:04:13.287Z"
     },
     {
       "id": "alavs-vs-elche-2026-12-20",
