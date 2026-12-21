@@ -5,7 +5,7 @@ export const SUPER_AGENT_NAME = 'VISIONA'
 export default function SuperAgentLogo({ size = 48, className }: { size?: number; className?: string }) {
   return (
     <img
-      src="/visiona-logo.webp"
+      src="/visiona-logo.svg"
       width={size}
       height={size}
       className={className}

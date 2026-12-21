@@ -217,7 +217,7 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
   const robotFace = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="visiona-bot__img" src="/visiona-robot.webp" alt={t.alt} width="720" height="1016" draggable={false} />
+      <img className="visiona-bot__img" src="/visiona-robot.svg" alt={t.alt} width="720" height="1016" draggable={false} />
       <span className="visiona-bot__pupil visiona-bot__pupil--l" aria-hidden="true" />
       <span className="visiona-bot__pupil visiona-bot__pupil--r" aria-hidden="true" />
     </>

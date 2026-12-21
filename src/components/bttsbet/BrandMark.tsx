@@ -6,7 +6,7 @@ export default function BrandMark({ size = 40 }: { size?: number; withBadge?: bo
   return (
     <img
       className="brand-mark"
-      src="/visiona-logo.webp"
+      src="/visiona-logo.svg"
       width={size}
       height={size}
       alt=""

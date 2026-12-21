@@ -41,7 +41,7 @@ export default function VisionaMiniGuide() {
     <a href={vipHref} className={styles.guide} onClick={() => { try { sessionStorage.setItem('visiona-dismissed', '1') } catch {} setDismissed(true) }} aria-label={t.label} data-testid="visiona-mini-guide">
       {welcome && <span className={styles.bubble} role="status" lang={locale} dir={locale === 'ar' ? 'rtl' : undefined}>{t.welcome}</span>}
       <span className={styles.robot}>
-        <img src="/visiona-logo.webp" alt="" width={54} height={54} draggable={false} />
+        <img src="/visiona-logo.svg" alt="" width={54} height={54} draggable={false} />
         <span className={styles.tag}>VISIONA · VIP</span>
       </span>
     </a>

@@ -23,7 +23,7 @@ export default function MissingMarketVipLink({ locale, market }: { locale: Local
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
       className="inline-flex min-h-7 gap-1.5 max-w-full items-center justify-center whitespace-nowrap rounded-md border border-[#9B9DEB]/30 bg-[#9B9DEB]/10 px-2 py-1 text-[10px] font-semibold leading-tight text-[#9B9DEB] no-underline transition-colors hover:bg-[#9B9DEB]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B9DEB]"
     >
-      <img src="/visiona-logo.webp" width={18} height={18} alt="" aria-hidden="true" draggable={false} style={{ display: 'block', flex: 'none', borderRadius: '50%', objectFit: 'cover' }} />
+      <img src="/visiona-logo.svg" width={18} height={18} alt="" aria-hidden="true" draggable={false} style={{ display: 'block', flex: 'none', borderRadius: '50%', objectFit: 'cover' }} />
       {LABEL[vipLocale]}
     </Link>
   )

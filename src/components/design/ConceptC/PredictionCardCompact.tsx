@@ -424,7 +424,7 @@ function ActionButton({
   /* Bouton Débloquer VIP : icône VISIONA petite et lisible (20 px),
      décorative (alt vide) car le libellé texte porte l'annonce accessible. */
   const icon = action === "unlock"
-    ? <img src="/visiona-logo.webp" width={20} height={20} alt="" aria-hidden="true" draggable={false} style={{ display: "block", flex: "none", borderRadius: "50%", objectFit: "cover" }} />
+    ? <img src="/visiona-logo.svg" width={20} height={20} alt="" aria-hidden="true" draggable={false} style={{ display: "block", flex: "none", borderRadius: "50%", objectFit: "cover" }} />
     : <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />;
   if (href) {
     return (

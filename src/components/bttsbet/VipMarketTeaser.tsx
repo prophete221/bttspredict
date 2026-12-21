@@ -68,7 +68,7 @@ export default function VipMarketTeaser({ locale }: { locale: Locale }) {
         href={localizedPath('/vip', vipLocale)}
         className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#9B9DEB]/25 px-2 py-1 text-[10px] font-semibold text-[#9B9DEB] transition-colors hover:bg-[#9B9DEB]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B9DEB]"
       >
-        <img src="/visiona-logo.webp" width={18} height={18} alt="" aria-hidden="true" draggable={false} style={{ display: 'block', flex: 'none', borderRadius: '50%', objectFit: 'cover' }} />
+        <img src="/visiona-logo.svg" width={18} height={18} alt="" aria-hidden="true" draggable={false} style={{ display: 'block', flex: 'none', borderRadius: '50%', objectFit: 'cover' }} />
         {copy.unlock}
       </Link>
     </section>

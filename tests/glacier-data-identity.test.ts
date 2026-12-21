@@ -7,7 +7,7 @@ const ROOT = resolve(__dirname, '..')
 describe('Glacier Data identity', () => {
   it('uses the VISIONA robot as the site logo (owner decision 2026-12-21)', () => {
     const mark = readFileSync(resolve(ROOT, 'src/components/bttsbet/BrandMark.tsx'), 'utf8')
-    expect(mark).toContain('src="/visiona-logo.webp"')
+    expect(mark).toContain('src="/visiona-logo.svg"')
     expect(mark).toContain('className="brand-mark"')
     expect(mark).toContain('aria-hidden="true"')
   })
