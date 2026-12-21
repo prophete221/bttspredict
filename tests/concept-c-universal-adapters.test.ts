@@ -26,10 +26,10 @@ describe('Concept C universal match-card adapters', () => {
     expect(freePredictions).toContain('if (!editorial && !legacyCard)')
     expect(freePredictions).toContain('prediction-match-card--editorial')
     const combinedPage = source('src/components/bttsbet/LocalizedCombinedPredictionsClient.tsx')
-    expect(combinedPage).not.toContain('presentation="editorial"')
+    expect(combinedPage).not.toContain('presentation="editorial"') // design actuel conserve, contenu restaure dans cartes actuelles
     expect(freePredictions).toContain('legacyCard?: boolean')
     const protectedOverPage = source('src/app/[locale]/over-2-5/predictions/today/page.tsx')
-    expect(protectedOverPage).not.toContain('legacyCard')
+    expect(protectedOverPage).not.toContain('legacyCard') // design actuel conserve
   })
 
   it('hydrates the shared match-card clock from the SSR seed and refreshes after hydration', () => {
