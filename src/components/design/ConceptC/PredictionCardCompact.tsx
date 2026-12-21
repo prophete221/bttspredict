@@ -200,6 +200,8 @@ export interface ConceptCLabels {
   odds: string;
   /** Optional source label for the primary market probability. */
   probabilityLabel?: string;
+  /** Salutation miniature VISIONA ligne Over 2.5 (ouverture de page). */
+  greeting?: string;
 }
 
 const stripCardEmoji = (value: string) => value.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim();
@@ -219,6 +221,7 @@ const DEFAULT_LABELS: ConceptCLabels = {
   live: "LIVE",
   done: "Terminé",
   yes: "Oui",
+  greeting: "Bonjour !",
   no: "Non",
   extraMarketsAria: "Marchés complémentaires du match",
   copy: "Copier",
@@ -352,7 +355,12 @@ function MarketRow({
       aria-label={`${market.ariaName ?? stripCardEmoji(market.name)} · ${market.pick === "oui" ? labels.yes : labels.no} ${Math.round(probClamped)}%${market.odds ? ` · ${labels.odds} ${market.odds}` : ""}`}
     >
       <span className="cc3-market-heading">
-        <span className="cc3-mname"><span className="cc3-ball" aria-hidden="true"><PremiumIcon name="ball" size={14} /></span>{stripCardEmoji(market.name)}</span>
+        <span className="cc3-mname">{market.id === "O2.5" ? (
+          <span className="cc3-visiona-mini" aria-hidden="true">
+            <img src="/visiona-robot.svg" width={22} height={22} alt="" draggable={false} loading="lazy" decoding="async" />
+            {labels.greeting && <span className="cc3-visiona-hello">{labels.greeting}</span>}
+          </span>
+        ) : <span className="cc3-ball" aria-hidden="true"><PremiumIcon name="ball" size={14} /></span>}{stripCardEmoji(market.name)}</span>
         {market.primary && labels.probabilityLabel && <span className="cc3-prob-label">{stripCardEmoji(labels.probabilityLabel)}</span>}
       </span>
       <span className={`cc3-side cc3-side--on cc3-side--${market.pick}`} data-pick={market.pick}>

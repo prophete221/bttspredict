@@ -13,6 +13,7 @@ import { GlobalNavigationContext } from './NavigationContext'
 import BrandMark from './BrandMark'
 import VipEmblem from './VipEmblem'
 import PremiumIcon from './PremiumIcon'
+import { buildContactMailto, contactCopy } from '@/lib/contact-mailto'
 
 type NavLink = { id: string; label: Record<Locale, string>; href: string; icon: string }
 type NavGroup = { id: string; label: Record<Locale, string>; links: NavLink[] }
@@ -215,6 +216,7 @@ function NavigationContent() {
         </a>
         <nav className="fi-sidebar__scroll" aria-label={menuLabel}>
           <NavItems groups={visibleGroups} lang={lang} isActive={isActive} partnerRoutes={partnerRoutes} />
+          <a className="fi-nav-contact" href={buildContactMailto(lang)}>{contactCopy(lang).contact}</a>
         </nav>
         <div className="fi-sidebar__foot" title={footerLabel}>
           <span className={`fi-status-dot${dataToday ? ' is-fresh' : ''}`} aria-hidden="true" />
@@ -282,6 +284,7 @@ function NavigationContent() {
           </div>
           <nav className="fi-nav-drawer__scroll" aria-label={menuLabel}>
             <NavItems groups={visibleGroups} lang={lang} isActive={isActive} onNavigate={() => setMenuOpen(false)} partnerRoutes={partnerRoutes} />
+            <a className="fi-nav-contact" href={buildContactMailto(lang)} onClick={() => setMenuOpen(false)}>{contactCopy(lang).contact}</a>
           </nav>
           <div className="fi-nav-drawer__foot"><div className="fi-sidebar__foot"><span className={`fi-status-dot${dataToday ? ' is-fresh' : ''}`} aria-hidden="true"/><span className="fi-sidebar__foot-note">{footerLabel}</span><span className="fi-sidebar__foot-age">{dataToday ? copy(lang, 'À JOUR', 'UPDATED', 'محدّث') : '18+'}</span></div></div>
         </aside>

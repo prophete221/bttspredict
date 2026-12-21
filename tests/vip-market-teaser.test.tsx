@@ -123,16 +123,13 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
     expect(localizedSource).toContain("if (locale !== 'en' && locale !== 'ar') notFound()")
   })
 
-  it('ne publie aucune URL VIP arabe', () => {
+  it('publie la vraie URL VIP arabe restaurée (décision propriétaire 2026-12-21)', () => {
     const entries = sitemap()
-    expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/vip')).toBe(false)
+    expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/vip')).toBe(true)
     const arabic = entries.filter((entry) => entry.url.startsWith('https://bttspredict.com/ar/')).map((entry) => entry.url).sort()
-    expect(arabic).toEqual([
-      'https://bttspredict.com/ar/bonus-888starz',
-      'https://bttspredict.com/ar/code-promo-1xbet',
-      'https://bttspredict.com/ar/code-promo-linebet',
-      'https://bttspredict.com/ar/code-promo-melbet',
-    ].sort())
+    expect(arabic).toHaveLength(22)
+    expect(arabic).toContain('https://bttspredict.com/ar/vip')
+    expect(arabic).not.toContain('https://bttspredict.com/ar/bonus-888starz-btts221')
   })
 
   it('ne montre plus les messages de diagnostic Gemini sans supprimer la provenance positive', () => {
@@ -168,7 +165,7 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
 })
 
 describe('sitemap et robots — préservation des URL de production', () => {
-  it('garde les routes anglaises protégées sans variante arabe hors promotions', () => {
+  it('garde les routes anglaises protégées avec variante arabe réelle restaurée', () => {
     const entries = sitemap()
     const byUrl = new Map(entries.map((entry) => [entry.url, entry]))
     const protectedUrls = [
@@ -183,7 +180,7 @@ describe('sitemap et robots — préservation des URL de production', () => {
     const englishEntry = byUrl.get('https://bttspredict.com/en/over-2-5/predictions/today')
     expect(englishEntry?.alternates?.languages?.en).toBe('https://bttspredict.com/en/over-2-5/predictions/today')
     expect(englishEntry?.alternates?.languages?.fr).toBe('https://bttspredict.com/over-2-5/predictions/today')
-    expect(englishEntry?.alternates?.languages?.ar).toBeUndefined()
+    expect(englishEntry?.alternates?.languages?.ar).toBe('https://bttspredict.com/ar/over-2-5/predictions/today')
   })
 
   it('conserve le sitemap, les ressources de rendu et les seules exclusions système de robots.txt', () => {

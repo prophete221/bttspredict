@@ -20,6 +20,16 @@ const scripts = [
 ]
 
 describe('code-only rendered promo page allowlist', () => {
+  it('publie les shells VIP FR/EN/AR en code-only (checkout lisible partout)', () => {
+    for (const scriptPath of scripts) {
+      const source = readFileSync(resolve(process.cwd(), scriptPath), 'utf8')
+      const block = source.match(/const CODE_ONLY_RENDERED_PAGE_PREFIXES = \[([\s\S]*?)\n\]/)?.[1] ?? ''
+      for (const prefix of ['vip', 'en/vip', 'ar/vip']) {
+        expect(block, scriptPath).toContain(`'${prefix}'`)
+      }
+    }
+  })
+
   it('keeps the same explicit 1xBet and LineBet routes in diff and upload validation', () => {
     for (const scriptPath of scripts) {
       const source = readFileSync(resolve(process.cwd(), scriptPath), 'utf8')

@@ -6,7 +6,6 @@ const promoSlugs = [
   '/code-promo-1xbet',
   '/code-promo-melbet',
   '/bonus-888starz',
-  '/bonus-888starz-btts221',
 ]
 
 function sitemap(locations: string[], alternates: string[] = []) {
@@ -16,11 +15,11 @@ function sitemap(locations: string[], alternates: string[] = []) {
 }
 
 describe('validation du sitemap en production', () => {
-  it('accepte les 15 pages promo FR/EN/AR et les routes publiques', () => {
+  it('accepte les 12 pages promo FR/EN/AR et les routes publiques', () => {
     const locations = ['/', '/en', ...promoSlugs, ...promoSlugs.map(path => `/en${path}`), ...promoSlugs.map(path => `/ar${path}`)]
     const result = validateSitemap(sitemap(locations))
-    expect(result.urlCount).toBe(17)
-    expect(result.promoRouteCount).toBe(15)
+    expect(result.urlCount).toBe(14)
+    expect(result.promoRouteCount).toBe(12)
     expect(result.errors).toEqual([])
   })
 

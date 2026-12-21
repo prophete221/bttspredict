@@ -68,8 +68,9 @@ describe('ConceptCMatchCard — mapping données réelles', () => {
     const bars = Array.from(container.querySelectorAll('.cc3-bar')).map(el => el.getAttribute('aria-valuenow'))
     expect(bars).toEqual(['68', '71'])
     const names = Array.from(container.querySelectorAll('.cc3-mname')).map(el => el.textContent)
-    expect(names).toEqual(['BTTS', 'Over 2.5'])
-    expect(container.querySelectorAll('.cc3-mname .cc3-ball svg.premium-icon')).toHaveLength(2)
+    expect(names).toEqual(['BTTS', 'Bonjour !Over 2.5'])
+    expect(container.querySelectorAll('.cc3-mname .cc3-ball svg.premium-icon')).toHaveLength(1)
+    expect(container.querySelectorAll('.cc3-visiona-mini img')).toHaveLength(1)
   })
 
   it('affiche les cotes réelles uniquement (tuiles 1/N/2/O2.5 du provider publié)', () => {

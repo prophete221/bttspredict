@@ -8,6 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { getDakarDateString } from '../src/lib/dakar-date.ts'
 import { ARABIC_PROMO_PATHS } from '../src/lib/arabic-promo-routes.ts'
+import { RESTORED_AR_PATHS } from '../src/lib/arabic-restored-routes.ts'
 
 const URL_BLOCK_RE = /<url(?:\s[^>]*)?>[\s\S]*?<\/url\s*>/gi
 const URLSET_OPEN_RE = /<urlset\b[^>]*>/i
@@ -63,13 +64,29 @@ function isMatchRoutePath(pathname) {
   return MATCH_ROUTE_PATH_RE.test(pathname)
 }
 
-const ARABIC_PROMO_PATH_SET = new Set(ARABIC_PROMO_PATHS)
+// Décision propriétaire 2026-12-21 : sitemap = routes AR restaurées réelles
+// + promos AR, hors tutoriel 888Starz (page conservée, anti-cannibalisation).
+const ARABIC_SITEMAP_PATH_SET = new Set([
+  ...ARABIC_PROMO_PATHS.filter((path) => path !== '/bonus-888starz-btts221'),
+  ...RESTORED_AR_PATHS,
+])
+// Pages conservées mais volontairement hors sitemap (décisions propriétaire).
+const EXCLUDED_SITEMAP_PATHS = new Set([
+  '/bonus-888starz-btts221',
+  '/en/bonus-888starz-btts221',
+  '/ar/bonus-888starz-btts221',
+  '/over-2-5/statistics',
+])
 
 function isUnsupportedArabicPath(pathname) {
   if (pathname === '/ar.html') return true
   if (pathname !== '/ar' && !pathname.startsWith('/ar/')) return false
   const localizedPath = pathname.slice(3) || '/'
-  return !ARABIC_PROMO_PATH_SET.has(localizedPath)
+  return !ARABIC_SITEMAP_PATH_SET.has(localizedPath)
+}
+
+function isExcludedSitemapPath(pathname) {
+  return EXCLUDED_SITEMAP_PATHS.has(pathname) || isUnsupportedArabicPath(pathname)
 }
 
 function readUrlset(xml, label) {
@@ -129,7 +146,7 @@ function main() {
       excludedMatchPaths.add(target)
       continue
     }
-    if (isUnsupportedArabicPath(target)) {
+    if (isExcludedSitemapPath(target)) {
       removedArabicUrlPaths.add(target)
       continue
     }
@@ -147,7 +164,7 @@ function main() {
       if (fileDeletionPaths.has(target)) removedUrlPaths.add(target)
       continue
     }
-    if (target && isUnsupportedArabicPath(target)) {
+    if (target && isExcludedSitemapPath(target)) {
       removedArabicUrlPaths.add(target)
       continue
     }
@@ -181,7 +198,7 @@ function main() {
       removedAlternateCount += 1
       return ''
     }
-    if (alternatePath && isUnsupportedArabicPath(alternatePath)) {
+    if (alternatePath && isExcludedSitemapPath(alternatePath)) {
       removedArabicAlternateCount += 1
       return ''
     }
@@ -209,7 +226,7 @@ function main() {
     retainedPreviousUrlCount,
     currentExportFileCount: Object.keys(manifest.files).length,
     fileDeletionTargetsNotInSitemap: [...fileDeletionPaths].filter(target => !removedUrlPaths.has(target)).sort(),
-    policy: 'Toutes les routes Match sont exclues du sitemap. Les anciennes routes arabes hors allowlist promotionnelle sont aussi retirées des URLs et alternates conservés depuis le sitemap distant. Seules les cinq routes promo AR sont publiables. Ce filtre ne supprime aucun fichier du site.',
+    policy: 'Toutes les routes Match sont exclues du sitemap. Les routes arabes restaurées et promotionnelles réelles sont publiables, hors tutoriel 888Starz et page statistiques Over 2.5 conservés hors sitemap par décision du propriétaire. Ce filtre ne supprime aucun fichier du site.',
   }
   fs.mkdirSync(path.dirname(reportPath), { recursive: true })
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`)

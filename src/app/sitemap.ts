@@ -2,16 +2,25 @@ import type { MetadataRoute } from 'next'
 import { getDakarDateString } from '@/lib/dakar-date'
 import { COMPETITION_SLUGS } from '@/lib/competition-pages'
 import { ARABIC_PROMO_PATHS } from '@/lib/arabic-promo-routes'
+import { RESTORED_AR_PATHS } from '@/lib/arabic-restored-routes'
 
 /**
- * Sitemap FR + EN, avec l’arabe conservé uniquement sur les pages promotionnelles.
+ * Sitemap FR + EN + routes AR réelles indexables.
+ * Décision explicite du propriétaire le 2026-12-21 : publier au prochain
+ * déploiement les routes arabes restaurées et promotionnelles déjà servies
+ * en 200, indexables et canoniques. llms.txt et les résumés Markdown restent
+ * hors sitemap : ce sont des références pour robots IA, pas des pages HTML
+ * canoniques à indexer en double.
  */
 
 export const dynamic = 'force-static'
 
 const SITE_URL = 'https://bttspredict.com'
 const TODAY = getDakarDateString()
-const ARABIC_PROMO_PATH_SET = new Set<string>(ARABIC_PROMO_PATHS)
+const ARABIC_SITEMAP_PATH_SET = new Set<string>([
+  ...ARABIC_PROMO_PATHS.filter((path) => path !== '/bonus-888starz-btts221'),
+  ...RESTORED_AR_PATHS,
+])
 
 type Freq = MetadataRoute.Sitemap[number]['changeFrequency']
 
@@ -99,7 +108,7 @@ function url(
   const self = absolute(path, locale)
 
   const languages: Record<string, string> = localized
-    ? { fr, en, ...(ARABIC_PROMO_PATH_SET.has(path) ? { ar } : {}), 'x-default': fr }
+    ? { fr, en, ...(ARABIC_SITEMAP_PATH_SET.has(path) ? { ar } : {}), 'x-default': fr }
     : { fr, 'x-default': fr }
 
   return {
@@ -117,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     out.push(url(page.path, 'fr', page.priority, page.changeFrequency))
     if (LOCALIZED_PATHS.has(page.path)) {
       out.push(url(page.path, 'en', page.priority, page.changeFrequency))
-      if (ARABIC_PROMO_PATH_SET.has(page.path)) {
+      if (ARABIC_SITEMAP_PATH_SET.has(page.path)) {
         out.push(url(page.path, 'ar', page.priority, page.changeFrequency))
       }
     }

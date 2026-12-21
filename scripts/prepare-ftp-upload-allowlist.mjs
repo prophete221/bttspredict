@@ -75,6 +75,7 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'en/ai-correct-score-predictions',
   'vip',
   'en/vip',
+  'ar/vip',
   // Pages promotionnelles ciblées : le code-only doit publier leurs shells HTML/RSC
   // avec les chunks, sans ouvrir la publication des autres pages rendues.
   'code-promo-1xbet',

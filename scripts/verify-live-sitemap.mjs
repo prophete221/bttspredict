@@ -11,9 +11,8 @@ const PROMO_SLUGS = [
   '/code-promo-1xbet',
   '/code-promo-melbet',
   '/bonus-888starz',
-  '/bonus-888starz-btts221',
 ]
-const ARABIC_PROMO_SET = new Set(ARABIC_PROMO_PATHS)
+const ARABIC_PROMO_SET = new Set(ARABIC_PROMO_PATHS.filter((path) => path !== '/bonus-888starz-btts221'))
 // LOT 1 (M1.3) : les 19 routes AR restaurées sont publiées et référencées dans
 // le sitemap (hreflang normalisé LOT 4) — même source de vérité que la policy.
 const RESTORED_AR_SET = new Set(RESTORED_AR_PATHS)
