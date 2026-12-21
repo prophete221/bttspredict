@@ -29,8 +29,8 @@ describe('routes publiques demandées', () => {
         en: expect.stringContaining('https://bttspredict.com/en/'),
         'x-default': expect.stringContaining('https://bttspredict.com/'),
       })
-      if (entry.url.includes('/aviator')) {
-        expect(entry.alternates?.languages?.ar).toBe('https://bttspredict.com/ar/aviator')
+      if (entry.url.endsWith('/aviator') || entry.url.endsWith('/competitions')) {
+        expect(entry.alternates?.languages?.ar).toMatch(/^https:\/\/bttspredict\.com\/ar\/(aviator|competitions)$/)
       } else {
         expect(entry.alternates?.languages).not.toHaveProperty('ar')
       }
