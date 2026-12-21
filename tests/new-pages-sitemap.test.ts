@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
 import { COMPETITION_SLUGS } from '@/lib/competition-pages'
 import { ARABIC_PROMO_PATHS } from '@/lib/arabic-promo-routes'
+import { RESTORED_AR_PATHS } from '@/lib/arabic-restored-routes'
 import { aviatorMeta } from '@/components/bttsbet/AviatorPageContent'
 
 const additions = [
@@ -29,8 +30,9 @@ describe('routes publiques demandées', () => {
         en: expect.stringContaining('https://bttspredict.com/en/'),
         'x-default': expect.stringContaining('https://bttspredict.com/'),
       })
-      if (entry.url.endsWith('/aviator') || entry.url.endsWith('/competitions')) {
-        expect(entry.alternates?.languages?.ar).toMatch(/^https:\/\/bttspredict\.com\/ar\/(aviator|competitions)$/)
+      const path = entry.url.replace('https://bttspredict.com', '').replace(/^\/en(?=\/|$)/, '') || '/'
+      if ((RESTORED_AR_PATHS as readonly string[]).includes(path)) {
+        expect(entry.alternates?.languages?.ar).toBe(`https://bttspredict.com/ar${path}`)
       } else {
         expect(entry.alternates?.languages).not.toHaveProperty('ar')
       }
