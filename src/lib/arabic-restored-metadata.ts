@@ -35,7 +35,7 @@ export const RESTORED_AR_META: Record<string, RestoredArMeta> = {
     description: 'البطولات التي يتابعها BTTSPredict لسوقي BTTS و Over 2.5؛ لا تُنشر أي نسبة دون سجل تاريخي ومنهجية قابلة للتحقق.',
   },
   '/jouer-responsable': {
-    title: 'اللعب المسؤول | BTTSPredict',
+    title: 'اللعب المسؤول',
     description: 'إشارات الوقاية وعلامات الخطر ومصادر المساعدة للحفاظ على السيطرة على ممارسة ألعاب الحظ. 18+.',
   },
   '/aviator': {

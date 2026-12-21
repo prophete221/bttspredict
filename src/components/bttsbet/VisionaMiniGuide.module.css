@@ -1,9 +1,9 @@
 /* VISIONA miniature — guide immersif, surface pleine, aucun verre. */
 .guide{position:fixed;inset-inline-start:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:11000;display:block;text-decoration:none;animation:vmgWalkIn .9s cubic-bezier(.22,1,.36,1) both}
 .robot{display:flex;flex-direction:column;align-items:center;gap:2px;animation:vmgBreathe 3.2s ease-in-out infinite;transform-origin:50% 90%}
-.robot img{width:54px;height:54px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 0 2px rgba(255,209,102,.55)}
+.robot img{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 0 2px rgba(255,209,102,.55)}
 .tag{font-size:8.5px;font-weight:800;letter-spacing:.08em;color:#221602;background:linear-gradient(135deg,#ffdf8e,#f2b33d);border-radius:999px;padding:2px 7px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45)}
-.bubble{position:absolute;inset-inline-start:62px;bottom:26px;width:max-content;max-width:210px;background:#0a1a33;color:#f6f8fc;border:1px solid #2b4a78;border-radius:14px;border-end-start-radius:4px;padding:8px 11px;font-size:12px;font-weight:650;line-height:1.4;box-shadow:0 14px 34px rgba(0,0,0,.55);animation:vmgBubble .45s cubic-bezier(.22,1,.36,1) both}
+.bubble{position:absolute;inset-inline-start:62px;bottom:26px;width:max-content;max-width:176px;background:#0a1a33;color:#f6f8fc;border:1px solid #2b4a78;border-radius:14px;border-end-start-radius:4px;padding:8px 11px;font-size:12px;font-weight:650;line-height:1.4;box-shadow:0 14px 34px rgba(0,0,0,.55);animation:vmgBubble .45s cubic-bezier(.22,1,.36,1) both}
 .guide:active .robot{animation:vmgTap .35s ease}
 .guide:focus-visible{outline:2px solid #ffd166;outline-offset:3px;border-radius:18px}
 @keyframes vmgWalkIn{from{transform:translateX(-90px) translateY(14px) rotate(-6deg);opacity:0}60%{transform:translateX(6px) translateY(-4px) rotate(2deg);opacity:1}to{transform:none;opacity:1}}
@@ -12,7 +12,7 @@
 @keyframes vmgBreathe{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-4px) rotate(1.2deg)}}
 @keyframes vmgBubble{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes vmgTap{40%{transform:scale(.92) rotate(-3deg)}}
-@media (min-width:1024px){.guide{bottom:22px;inset-inline-start:22px}.robot img{width:62px;height:62px}}
+@media (min-width:1024px){.guide{bottom:18px;inset-inline-start:18px}.robot img{width:50px;height:50px}}
 @media (prefers-reduced-motion:reduce){.guide,.robot,.bubble{animation:none}}
 /* Au-dessus de la bannière cookies : le bonjour reste visible dès l'ouverture. */
 @media (max-width:1023px){:global(body:has(.cookie-consent-panel)) .guide{bottom:calc(222px + env(safe-area-inset-bottom,0px))}}

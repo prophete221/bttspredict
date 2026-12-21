@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 // héritait du canonical racine (deindexation) alors qu'elle figure au sitemap.
 // Ce layout fournit les metadata complètes ; canonical self-contenu.
 export const metadata: Metadata = {
-  title: 'Pronostics de score exact par IA | BTTSPredict',
+  title: 'Pronostics de score exact par IA',
   description: 'Pronostics de score exact estimés par IA pour les prochains matchs, à partir des données récentes des équipes et de contrôles de publication. Probabilités indicatives. 18+.',
   alternates: {
     canonical: 'https://bttspredict.com/ai-correct-score-predictions',
