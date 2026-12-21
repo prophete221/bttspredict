@@ -5442,22 +5442,38 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "medium",
+              "reason": "Cremonese a inscrit des buts dans l'ensemble de ses matchs récents de l'échantillon.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
-              "confidence": "medium",
-              "reason": "Cremonese a marqué 9 buts lors de ses 5 derniers matchs.",
+              "confidence": "low",
+              "reason": "Moyenne de buts de Cremonese de 1 avec plusieurs matchs à 2 buts marqués.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Ascoli affiche une moyenne de 1.33 but à l'extérieur et marque régulièrement.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "medium",
-              "reason": "Ascoli a inscrit 8 buts sur ses 5 derniers matchs.",
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure correcte mais un taux de conversion limité à 1.33.",
               "sample_size": 5
             }
           }
@@ -5465,18 +5481,26 @@
         "corners": {
           "home": {
             "selection": "Under",
-            "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs échantillonnés.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 4.5,
-            "probability": 0.52,
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Ascoli présente une moyenne de 4.67 corners sur l'échantillon disponible.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 9.5,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli présente une moyenne de 4.67 corners sur 3 matchs.",
+            "reason": "La somme des moyennes des deux équipes avoisine 8 corners.",
             "sample_size": 3
           }
         },
@@ -5484,25 +5508,25 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Cremonese tourne à une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Cremonese a une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli a une moyenne de 1.33 cartons sur 3 matchs.",
+            "reason": "Ascoli a une moyenne de 1.33 carton sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons atteint 3.66 sur les échantillons.",
+            "reason": "Le cumul des moyennes de cartons dépasse 3.5 unités.",
             "sample_size": 3
           }
         },
@@ -5514,9 +5538,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs récents pour Cremonese."
+            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Federico Bonazzoli",
@@ -5526,27 +5550,27 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "medium",
-            "reason": "Federico Bonazzoli a marqué 2 buts récents pour Cremonese."
+            "confidence": "low",
+            "reason": "Federico Bonazzoli compte 2 buts marqués dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.45,
+          "probability": 0.48,
           "confidence": "low",
-          "reason": "Cremonese a conclu ses trois derniers matchs sur le score de 2-2.",
+          "reason": "Cremonese a enregistré de multiples scores de 2-2 lors de ses matchs récents.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique de BTTS est de 80% pour cette affiche de Serie B.",
-      "ai_analysis": "Cremonese et Ascoli présentent des statistiques offensives et défensives qui favorisent nettement l'option où les deux équipes marquent. Les récents scores de Cremonese montrent une tendance prononcée pour des matchs à rebondissements, tous leurs cinq derniers matchs s'étant soldés par des buts des deux côtés. Ascoli se montre également capable de trouver le chemin des filets à l'extérieur avec une moyenne de 1.33 buts par match. Les données historiques confirment un taux de BTTS élevé, validant ce choix avec un niveau de confiance élevé.",
-      "ai_analysis_en": "Cremonese and Ascoli show offensive and defensive statistics that strongly favor both teams scoring. Cremonese's recent scores show a clear tendency for eventful matches, with all of their last five games featuring goals at both ends. Ascoli also proves capable of scoring away from home with an average of 1.33 goals per match. Historical data confirms a high BTTS rate, validating this choice with high confidence.",
-      "ai_form_summary": "Cremonese reste sur 1 victoire et 4 nuls avec 9 buts marqués et 8 encaissés. Ascoli totalise 1 victoire, 3 nuls et 1 défaite avec 8 buts pour et 8 contre.",
-      "ai_form_summary_en": "Cremonese records 1 win and 4 draws with 9 goals scored and 8 conceded. Ascoli records 1 win, 3 draws, and 1 loss with 8 goals for and 8 against.",
+      "ai_key_fact": "Le taux empirique BTTS est de 0.8 sur la base des données fournies.",
+      "ai_analysis": "L'analyse des derniers matchs montre une tendance nette de Cremonese à participer à des rencontres prolifiques en buts, avec quatre scores consécutifs de 2-2. Ascoli de son côté encaisse régulièrement mais trouve aussi le chemin des filets. Le taux empirique de 0.8 justifie amplement la sélection du oui pour les deux équipes marquent. Les statistiques observées confirment la propension des deux formations à concéder des espaces défensifs tout en restant dangereuses offensivement. La solidité défensive étant limitée des deux côtés, le marché BTTS s'avère pertinent.",
+      "ai_analysis_en": "Analysis of recent matches shows a clear trend for Cremonese to participate in high-scoring encounters, with four consecutive 2-2 scorelines. Ascoli regularly concedes while also finding the back of the net. The empirical rate of 0.8 fully justifies selecting yes for both teams to score. Observed statistics confirm both sides' propensity to concede defensive space while remaining offensively dangerous. With limited defensive solidity on both sides, the BTTS market proves relevant.",
+      "ai_form_summary": "Cremonese reste sur une série de matchs nuls prolifiques tandis qu'Ascoli alterne des scores variés avec des buts marqués et encaissés.",
+      "ai_form_summary_en": "Cremonese is on a run of high-scoring draws while Ascoli alternates various scorelines with goals for and against.",
       "ai_reasons": [
-        "Taux empirique de BTTS élevé à 80% sur les derniers matchs",
-        "Cremonese affiche un taux de BTTS de 100% sur ses 5 derniers matchs",
-        "Ascoli possède une moyenne de 1.33 buts marqués par match"
+        "Taux empirique BTTS de 0.8 dans l'échantillon",
+        "Cremonese a marqué et encaissé dans 5 matchs récents consécutifs",
+        "Ascoli présente des scores récents ouverts comme le 3-3 face à Juve Stabia"
       ],
       "ai_risks": [
         "Ascoli a connu un match sans marquer récemment contre Modena"
@@ -5791,22 +5815,38 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "medium",
+              "reason": "Cremonese a inscrit des buts dans l'ensemble de ses matchs récents de l'échantillon.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
-              "confidence": "medium",
-              "reason": "Cremonese a marqué 9 buts lors de ses 5 derniers matchs.",
+              "confidence": "low",
+              "reason": "Moyenne de buts de Cremonese de 1 avec plusieurs matchs à 2 buts marqués.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Ascoli affiche une moyenne de 1.33 but à l'extérieur et marque régulièrement.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "medium",
-              "reason": "Ascoli a inscrit 8 buts sur ses 5 derniers matchs.",
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure correcte mais un taux de conversion limité à 1.33.",
               "sample_size": 5
             }
           }
@@ -5814,18 +5854,26 @@
         "corners": {
           "home": {
             "selection": "Under",
-            "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs échantillonnés.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 4.5,
-            "probability": 0.52,
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Ascoli présente une moyenne de 4.67 corners sur l'échantillon disponible.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 9.5,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli présente une moyenne de 4.67 corners sur 3 matchs.",
+            "reason": "La somme des moyennes des deux équipes avoisine 8 corners.",
             "sample_size": 3
           }
         },
@@ -5833,25 +5881,25 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Cremonese tourne à une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Cremonese a une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli a une moyenne de 1.33 cartons sur 3 matchs.",
+            "reason": "Ascoli a une moyenne de 1.33 carton sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons atteint 3.66 sur les échantillons.",
+            "reason": "Le cumul des moyennes de cartons dépasse 3.5 unités.",
             "sample_size": 3
           }
         },
@@ -5863,9 +5911,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs récents pour Cremonese."
+            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Federico Bonazzoli",
@@ -5875,27 +5923,27 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "medium",
-            "reason": "Federico Bonazzoli a marqué 2 buts récents pour Cremonese."
+            "confidence": "low",
+            "reason": "Federico Bonazzoli compte 2 buts marqués dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.45,
+          "probability": 0.48,
           "confidence": "low",
-          "reason": "Cremonese a conclu ses trois derniers matchs sur le score de 2-2.",
+          "reason": "Cremonese a enregistré de multiples scores de 2-2 lors de ses matchs récents.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirique Over 2.5 est de 60% d'après les échantillons récents.",
-      "ai_analysis": "Le marché de l'Over 2.5 buts s'appuie sur un taux empirique de 60% et la dynamique offensive de Cremonese, qui atteint 80% d'Over 2.5 sur ses 5 dernières rencontres. Bien qu'Ascoli propose des matchs un peu plus fermés, les récents scores des deux formations contiennent régulièrement au moins trois buts au total. La confrontation entre la 12e et la 6e place de Serie B offre un contexte propice à un score cumulé supérieur à deux buts.",
-      "ai_analysis_en": "The Over 2.5 goals market relies on an empirical rate of 60% and Cremonese's offensive momentum, reaching 80% Over 2.5 in their last 5 fixtures. Although Ascoli produces somewhat tighter matches, both teams' recent scores regularly contain at least three goals in total. The clash between 12th and 6th place in Serie B provides a suitable context for a cumulative score exceeding two goals.",
-      "ai_form_summary": "Cremonese a un taux d'Over 2.5 de 80% sur ses 5 derniers matchs. Ascoli enregistre un taux de 40% sur la même période.",
-      "ai_form_summary_en": "Cremonese holds an 80% Over 2.5 rate over their last 5 matches. Ascoli registers a 40% rate over the same period.",
+      "ai_key_fact": "Le taux empirique over 2.5 est de 0.6.",
+      "ai_analysis": "La confrontation entre Cremonese et Ascoli réunit des indices favorables à un match avec au moins trois buts au total. Les récents résultats de Cremonese affichent une répétition de scores de 2-2 qui dépassent largement la ligne des 2.5 buts. Bien que le taux over 2.5 d'Ascoli soit plus modéré à 0.4, la dynamique globale des rencontres de Cremonese pousse la probabilité empirique à 0.6. Les statistiques de buts observés soutiennent cette sélection sur le marché des buts totaux.",
+      "ai_analysis_en": "The clash between Cremonese and Ascoli brings together favorable indicators for a match with at least three total goals. Cremonese's recent results show a repetition of 2-2 scorelines that comfortably exceed the 2.5 goal line. Although Ascoli's over 2.5 rate is more moderate at 0.4, the overall dynamics of Cremonese's matches push the empirical probability to 0.6. Observed goal statistics support this selection in the total goals market.",
+      "ai_form_summary": "Les matchs récents des deux équipes affichent régulièrement des totaux de buts élevés malgré quelques scores plus serrés d'Ascoli.",
+      "ai_form_summary_en": "Both teams' recent matches regularly display high goal totals despite some tighter scorelines from Ascoli.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 buts établi à 60%",
-        "Cremonese présente un taux d'Over 2.5 de 80% sur ses 5 derniers matchs",
-        "Moyennes de buts observées correctes pour les deux équipes"
+        "Taux empirique over 2.5 de 0.6",
+        "Scores récents de Cremonese incluant de nombreux matchs à 4 buts ou plus",
+        "Ascoli a enregistré des matchs ouverts récents comme le 3-3 contre Juve Stabia"
       ],
       "ai_risks": [
         "Ascoli affiche un taux over25 de 0.4 sur ses 5 derniers matchs"
@@ -6140,12 +6188,20 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Mantova a marqué dans la quasi-totalité de ses matchs récents avec une moyenne de 1.5.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.65,
+              "probability": 0.6,
               "confidence": "medium",
-              "reason": "Mantova a marqué 11 buts lors de ses 5 derniers matchs.",
+              "reason": "Moyenne offensive de Mantova s'établissant à 1.5 but par match.",
               "sample_size": 5
             }
           },
@@ -6153,9 +6209,9 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Padova a inscrit 5 buts sur ses 5 derniers matchs.",
+              "reason": "Padova marque en moyenne 0.75 but mais trouve souvent l'ouverture à l'extérieur.",
               "sample_size": 5
             }
           }
@@ -6164,17 +6220,25 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Mantova a une moyenne de 5.33 corners sur 3 matchs.",
+            "reason": "Mantova affiche une moyenne de 5.33 corners sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Padova présente une moyenne de 3.33 corners sur 3 matchs.",
+            "reason": "Padova présente une moyenne de 3.33 corners sur l'échantillon.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Le cumul des moyennes de corners dépasse 8.5 unités.",
             "sample_size": 3
           }
         },
@@ -6182,25 +6246,25 @@
           "home": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.52,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Mantova tourne à une moyenne de 1.67 cartons sur 3 matchs.",
+            "reason": "Mantova a une moyenne de 1.67 carton sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Padova a une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Padova affiche une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 4.0 sur les échantillons.",
+            "reason": "La somme des moyennes de cartons des deux équipes est de 4 unités.",
             "sample_size": 3
           }
         },
@@ -6212,9 +6276,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.52,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Ettore Gliozzi a marqué 2 buts dans 2 matchs récents pour Mantova."
+            "reason": "Ettore Gliozzi a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Luca Moro",
@@ -6223,28 +6287,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "low",
-            "reason": "Luca Moro a inscrit 2 buts dans 2 matchs récents pour Padova."
+            "reason": "Luca Moro compte 2 buts inscrits dans 2 matchs distincts de l'échantillon."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.45,
-          "confidence": "low",
-          "reason": "Mantova marque régulièrement et gagne souvent avec un but d'écart.",
+          "probability": 0.5,
+          "confidence": "medium",
+          "reason": "Cohérent avec la moyenne de Mantova (1.5 but) et les scores récents des deux équipes.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique de BTTS s'élève à 70% pour cette rencontre de Serie B.",
-      "ai_analysis": "Mantova et Padova affichent de bonnes prédispositions pour que les deux équipes marquent, confirmées par un taux empirique global de 70%. Mantova montre une excellente animation offensive avec un taux de BTTS de 80% lors de ses cinq dernières sorties. Padova, malgré un classement plus délicat, parvient régulièrement à trouver le chemin des filets et dispose d'un taux de BTTS de 60%. Les statistiques s'alignent pour valider cette option.",
-      "ai_analysis_en": "Mantova and Padova show good inclinations for both teams to score, confirmed by an overall empirical BTTS rate of 70%. Mantova demonstrates excellent offensive dynamics with an 80% BTTS rate in their last five outings. Padova, despite a more delicate ranking, regularly manages to find the net and holds a 60% BTTS rate. The statistics align to validate this option.",
-      "ai_form_summary": "Mantova compte 3 victoires et 2 nuls avec 11 buts pour et 5 contre. Padova totalise 1 victoire, 1 nul et 3 défaites avec 5 buts pour et 9 contre.",
-      "ai_form_summary_en": "Mantova records 3 wins and 2 draws with 11 goals for and 5 against. Padova registers 1 win, 1 draw, and 3 losses with 5 goals for and 9 against.",
+      "ai_key_fact": "Le taux empirique BTTS est de 0.7 sur l'échantillon.",
+      "ai_analysis": "Mantova et Padova affichent des statistiques récentes qui soutiennent l'option des deux équipes marquent. Mantova est particulièrement actif offensivement avec un taux BTTS de 0.8 sur ses cinq dernières rencontres, tandis que Padova participe également à des matchs ouverts (taux BTTS de 0.6). Malgré la solidité relative de Mantova à domicile, les données empiriques combinées atteignent 0.7, rendant le marché BTTS Yes cohérent avec les observations factuelles.",
+      "ai_analysis_en": "Mantova and Padova display recent statistics that support the both teams to score option. Mantova is particularly active offensively with a BTTS rate of 0.8 over their last five matches, while Padova also participates in open games (0.6 BTTS rate). Despite Mantova's relative home solidity, the combined empirical data reaches 0.7, making the BTTS Yes market consistent with factual observations.",
+      "ai_form_summary": "Mantova enchaîne les bons résultats avec de nombreux buts inscrits, tandis que Padova éprouve plus de difficultés défensives à l'extérieur.",
+      "ai_form_summary_en": "Mantova puts together strong results with numerous goals scored, while Padova experiences more defensive difficulties away from home.",
       "ai_reasons": [
-        "Taux empirique de BTTS établi à 70% pour ce match",
-        "Mantova présente un taux de BTTS de 80% sur ses 5 derniers matchs",
-        "Padova affiche un taux de BTTS de 60% sur ses 5 derniers matchs"
+        "Taux empirique BTTS de 0.7 dans l'échantillon global",
+        "Mantova affiche un taux BTTS de 0.8 sur ses 5 derniers matchs",
+        "Padova présente un taux BTTS de 0.6 sur ses 5 derniers matchs"
       ],
       "ai_risks": [
         "Padova a un bilan offensif plus faible à l'extérieur"
@@ -6489,12 +6553,20 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Mantova a marqué dans la quasi-totalité de ses matchs récents avec une moyenne de 1.5.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.65,
+              "probability": 0.6,
               "confidence": "medium",
-              "reason": "Mantova a marqué 11 buts lors de ses 5 derniers matchs.",
+              "reason": "Moyenne offensive de Mantova s'établissant à 1.5 but par match.",
               "sample_size": 5
             }
           },
@@ -6502,9 +6574,9 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Padova a inscrit 5 buts sur ses 5 derniers matchs.",
+              "reason": "Padova marque en moyenne 0.75 but mais trouve souvent l'ouverture à l'extérieur.",
               "sample_size": 5
             }
           }
@@ -6513,17 +6585,25 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Mantova a une moyenne de 5.33 corners sur 3 matchs.",
+            "reason": "Mantova affiche une moyenne de 5.33 corners sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Padova présente une moyenne de 3.33 corners sur 3 matchs.",
+            "reason": "Padova présente une moyenne de 3.33 corners sur l'échantillon.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Le cumul des moyennes de corners dépasse 8.5 unités.",
             "sample_size": 3
           }
         },
@@ -6531,25 +6611,25 @@
           "home": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.52,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Mantova tourne à une moyenne de 1.67 cartons sur 3 matchs.",
+            "reason": "Mantova a une moyenne de 1.67 carton sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Padova a une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Padova affiche une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 4.0 sur les échantillons.",
+            "reason": "La somme des moyennes de cartons des deux équipes est de 4 unités.",
             "sample_size": 3
           }
         },
@@ -6561,9 +6641,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.52,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Ettore Gliozzi a marqué 2 buts dans 2 matchs récents pour Mantova."
+            "reason": "Ettore Gliozzi a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Luca Moro",
@@ -6572,28 +6652,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "low",
-            "reason": "Luca Moro a inscrit 2 buts dans 2 matchs récents pour Padova."
+            "reason": "Luca Moro compte 2 buts inscrits dans 2 matchs distincts de l'échantillon."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.45,
-          "confidence": "low",
-          "reason": "Mantova marque régulièrement et gagne souvent avec un but d'écart.",
+          "probability": 0.5,
+          "confidence": "medium",
+          "reason": "Cohérent avec la moyenne de Mantova (1.5 but) et les scores récents des deux équipes.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirique Over 2.5 est de 60% selon les données du match.",
-      "ai_analysis": "Le marché Over 2.5 buts est soutenu par un taux empirique de 60% et la solidité offensive de Mantova, qui tourne à 1.5 buts par match. Padova présente également un taux d'Over 2.5 de 60% sur sa période récente, malgré des difficultés de régularité. Les matchs de Mantova incluent souvent des scores fleuves, comme le 4-1 contre Vicenza ou le 2-2 contre Ascoli, ce qui rencorce la probabilité d'assister à au moins trois buts.",
-      "ai_analysis_en": "The Over 2.5 goals market is supported by a 60% empirical rate and Mantova's offensive consistency, averaging 1.5 goals per match. Padova also presents a 60% Over 2.5 rate over its recent period, despite consistency issues. Mantova's matches often include high-scoring affairs, such as the 4-1 against Vicenza or the 2-2 against Ascoli, reinforcing the probability of seeing at least three goals.",
-      "ai_form_summary": "Mantova affiche un taux d'Over 2.5 de 60% sur 5 matchs. Padova affiche également un taux d'Over 2.5 de 60%.",
-      "ai_form_summary_en": "Mantova registers a 60% Over 2.5 rate over 5 matches. Padova also records a 60% Over 2.5 rate.",
+      "ai_key_fact": "Le taux empirique over 2.5 est de 0.6.",
+      "ai_analysis": "Le marché des plus de 2.5 buts s'appuie sur un taux empirique de 0.6 observé dans l'échantillon des deux équipes. Mantova présente une moyenne de 1.5 but par match sur la période, illustrée par des rencontres riches en buts comme le 4-1 contre Vicenza ou le 2-2 face à Ascoli. Padova, bien qu'en difficulté, participe régulièrement à des matchs ouverts à l'extérieur. Les données combinées valident l'intérêt pour l'option Over 2.5.",
+      "ai_analysis_en": "The over 2.5 goals market relies on an empirical rate of 0.6 observed in both teams' sample. Mantova shows an average of 1.5 goals per match over the period, illustrated by goal-rich encounters such as the 4-1 against Vicenza or 2-2 against Ascoli. Padova, although struggling, regularly participates in open away matches. The combined data validates interest in the Over 2.5 option.",
+      "ai_form_summary": "Mantova dynamise ses rencontres avec une forte moyenne offensive, tandis que Padova subit des revers souvent animés en buts.",
+      "ai_form_summary_en": "Mantova drives its matches with a strong offensive average, while Padova undergoes setbacks often lively in goals.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 buts de 60%",
-        "Mantova possède une moyenne de 1.5 buts marqués par match",
-        "Padova présente un taux d'Over 2.5 de 60% sur ses 5 derniers matchs"
+        "Taux empirique over 2.5 de 0.6 pour les deux équipes",
+        "Mantova a une moyenne offensive de 1.5 but par match",
+        "Plusieurs scores récents de Mantova et Padova dépassent la barre des 2.5 buts"
       ],
       "ai_risks": [
         "Padova a eu des matchs récents avec moins de production offensive"
@@ -8367,7 +8447,8 @@
       "over25Prob": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "everton-vs-sunderla-2026-12-26",
@@ -8724,7 +8805,8 @@
       "bttsProb": 0.78,
       "prediction": "Oui",
       "proba": 0.78,
-      "confidence": 78
+      "confidence": 78,
+      "status": "PENDING"
     },
     {
       "id": "everton-vs-sunderla-2026-12-26",
@@ -9081,7 +9163,8 @@
       "over25Prob": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "crystalp-vs-arsenal-2026-12-27",
@@ -9301,22 +9384,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
-            "over_1_5": {
+            "over_0_5": {
               "selection": "Over",
-              "line": 1.5,
-              "probability": 0.65,
+              "line": 0.5,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Moyenne de 1.67 buts par match pour l'équipe à domicile.",
+              "reason": "Crystal Palace marque une moyenne de 1.67 buts et a marqué dans tous ses récents matchs.",
               "sample_size": 5
-            }
-          },
-          "away": {
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 1.25 buts par match pour l'équipe à l'extérieur.",
+              "reason": "La moyenne offensive de Crystal Palace s'établit à 1.67 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Dépasser 2.5 buts individuels reste rare face à la défense d'Arsenal.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Arsenal affiche une moyenne de 1.25 buts et affronte une défense qui encaisse beaucoup.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Arsenal marque régulièrement plus d'un but à l'extérieur.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts à l'extérieur dépasse la moyenne offensive observée.",
               "sample_size": 5
             }
           }
@@ -9325,9 +9440,9 @@
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Moyenne de corners de l'équipe extérieure de 4 sur 3 matchs.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Arsenal présente une moyenne de 4 corners par match sur l'échantillon.",
             "sample_size": 3
           }
         },
@@ -9335,9 +9450,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Crystal Palace a une moyenne exacte de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 1.5,
             "probability": 0.6,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile sur 3 matchs.",
+            "reason": "Arsenal maintient une faible moyenne de 1 carton par match.",
             "sample_size": 3
           }
         },
@@ -9351,7 +9474,7 @@
             "selection": "Anytime scorer",
             "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 5 buts lors de ses matchs récents."
+            "reason": "A inscrit 5 buts lors de ses 3 derniers matchs récents."
           },
           {
             "name": "Jean-Philippe Mateta",
@@ -9362,26 +9485,26 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "medium",
-            "reason": "A marqué 4 buts récemment pour son équipe."
+            "reason": "A marqué 4 buts sur l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "1-2",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées et le classement des équipes.",
+          "reason": "Basé sur les moyennes de buts observées pour Crystal Palace (1.67) et Arsenal (1.25).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'Over 2.5 empirique atteint 80% sur l'échantillon analysé.",
-      "ai_analysis": "La confrontation entre Crystal Palace et Arsenal réunit des indicateurs favorables à un match ouvert. L'observation des scores récents des Eagles met en évidence une forte récurrence de rencontres riches en buts. L'indice empirique d'Over 2.5 est de 0.8. Les moyennes de buts observées appuient cette tendance statistique.",
-      "ai_analysis_en": "The clash between Crystal Palace and Arsenal brings together indicators favoring an open game. Observing the Eagles' recent scores highlights a high frequency of high-scoring fixtures. The empirical Over 2.5 index sits at 0.8. The observed goal averages support this statistical trend.",
-      "ai_form_summary": "Crystal Palace concède et marque beaucoup de buts. Arsenal maintient un rythme offensif constant.",
-      "ai_form_summary_en": "Crystal Palace concedes and scores many goals. Arsenal maintains a steady attacking rhythm.",
+      "ai_key_fact": "L'empirique Over 2.5 est de 0.8 sur l'échantillon de Crystal Palace.",
+      "ai_analysis": "La configuration de ce match de Premier League met aux prises une équipe de Crystal Palace très portée sur les scores fleuves à domicile et un Arsenal performant offensivement. L'analyse des scores récents démontre une fréquence élevée de rencontres dépassant la barre des 2.5 buts. Même si Arsenal dispose de statistiques défensives solides sur la saison, la dynamique actuelle des hôtes favorise un match prolifique.",
+      "ai_analysis_en": "The setup of this Premier League fixture pits a Crystal Palace side prone to high-scoring games at home against an offensively proficient Arsenal. Analysis of recent scores demonstrates a high frequency of matches exceeding the 2.5 goals mark. Even though Arsenal boasts solid defensive stats over the season, the hosts' current momentum favors a high-scoring affair.",
+      "ai_form_summary": "Crystal Palace affiche 10 buts marqués et 11 encaissés sur 5 matchs; Arsenal en compte 11 pour et 7 contre.",
+      "ai_form_summary_en": "Crystal Palace shows 10 goals scored and 11 conceded over 5 matches; Arsenal tallies 11 for and 7 against.",
       "ai_reasons": [
-        "L'Over 2.5 empirique s'établit à 0.8 sur les données récentes.",
-        "Crystal Palace présente une moyenne de 1.67 buts marqués par match.",
-        "Les scores récents de Crystal Palace affichent de nombreux matchs à trois buts ou plus."
+        "L'Over 2.5 empirique atteint 80% sur l'échantillon récent de Crystal Palace.",
+        "Crystal Palace affiche une moyenne de 1.67 buts marqués par match.",
+        "Les scores récents de Crystal Palace incluent plusieurs matchs à haut total de buts."
       ],
       "ai_risks": [
         "Arsenal concède peu de buts à l'extérieur, ce qui peut limiter le score cumulé."
@@ -9405,7 +9528,8 @@
       "over25Prob": 0.78,
       "prediction": "Oui",
       "proba": 0.78,
-      "confidence": 78
+      "confidence": 78,
+      "status": "PENDING"
     },
     {
       "id": "modena-vs-palermo-2026-12-27",
@@ -9619,22 +9743,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Modena a une moyenne de 2.25 buts par match.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.65,
+              "confidence": "medium",
+              "reason": "La puissance offensive à domicile se traduit par 9 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Inscrire plus de 2.5 buts individuellement reste moins fréquent.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Palermo a marqué 13 buts lors de ses 5 derniers matchs.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 2.25 buts marqués à domicile.",
+              "reason": "La moyenne de buts de Palermo à l'extérieur s'établit à 1.25.",
               "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.5,
-              "confidence": "low",
-              "reason": "Moyenne de 1.25 buts marqués à l'extérieur.",
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Marquer 3 buts ou plus à l'extérieur est statistiquement moins régulier.",
               "sample_size": 5
             }
           }
@@ -9643,27 +9799,35 @@
           "home": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 4.33 corners sur l'échantillon.",
+            "reason": "Modena a une moyenne de 4.33 corners par match.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.65,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 4.67 corners sur l'échantillon.",
+            "reason": "Palermo affiche une moyenne de 4.67 corners par match.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
+            "line": 1.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Modena a une moyenne de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile.",
+            "reason": "Palermo totalise une moyenne de 2.33 cartons par match.",
             "sample_size": 3
           }
         },
@@ -9677,7 +9841,7 @@
             "selection": "Anytime scorer",
             "probability": 0.55,
             "confidence": "medium",
-            "reason": "A marqué 3 buts lors de ses matchs récents."
+            "reason": "A marqué 3 buts lors de ses 3 derniers matchs."
           },
           {
             "name": "Joel Pohjanpalo",
@@ -9686,28 +9850,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans la période récente."
+            "reason": "A inscrit 3 buts dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.42,
+          "probability": 0.4,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts de Modena et Palermo.",
+          "reason": "Basé sur les moyennes de buts de Modena (2.25) et Palermo (1.25).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'indice empirique d'Over 2.5 est de 60% pour cette rencontre.",
-      "ai_analysis": "Malgré la rigueur défensive de Modena, les statistiques globales de buts indiquent une propension vers l'Over 2.5. La moyenne de buts de Modena à domicile est de 2.25, et Palermo démontre une efficacité redoutable en attaque. Le taux empirique soutient cette sélection de manière modérée.",
-      "ai_analysis_en": "Despite Modena's defensive rigor, overall goal statistics point towards the Over 2.5 market. Modena's home goal average is 2.25, and Palermo demonstrates formidable attacking efficiency. The empirical rate moderately supports this selection.",
-      "ai_form_summary": "Modena et Palermo occupent les sommets du classement avec des attaques performantes.",
-      "ai_form_summary_en": "Modena and Palermo occupy the top of the standings with high-performing attacks.",
+      "ai_key_fact": "L'empirique Over 2.5 de l'équipe extérieure est de 0.8.",
+      "ai_analysis": "Bien que Modena propose des rencontres souvent cadenassées sur le plan défensif, les statistiques offensives globales des deux équipes (notamment les 13 buts de Palermo en 5 matchs) et la moyenne de 2.25 buts de Modena laissent entrevoir la possibilité d'atteindre la barre des 3 buts au total. L'Over 2.5 s'appuie sur le profil percutant de l'attaque de Palermo.",
+      "ai_analysis_en": "Although Modena often features defensively locked encounters, the overall offensive statistics of both teams (notably Palermo's 13 goals in 5 matches) and Modena's 2.25 goal average suggest a possibility of reaching the 3-goal threshold in total. Over 2.5 relies on Palermo's potent attacking profile.",
+      "ai_form_summary": "Palermo affiche 13 buts pour et 4 contre sur ses 5 derniers matchs.",
+      "ai_form_summary_en": "Palermo shows 13 goals for and 4 against in their last 5 matches.",
       "ai_reasons": [
-        "L'Over 2.5 empirique s'établit à 0.6 sur les données récentes.",
-        "Modena a une moyenne de 2.25 buts par match.",
-        "Palermo possède une attaque prolifique avec 43 buts inscrits en Serie B."
+        "L'empirique Over 2.5 de Palermo est de 80% sur l'échantillon récent.",
+        "Modena affiche une moyenne de buts de 2.25 par match.",
+        "Palermo a inscrit 13 buts lors de ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Modena garde souvent sa cage inviolée, ce qui peut limiter le total global."
@@ -9731,7 +9895,8 @@
       "over25Prob": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "arezzo-vs-vicenza-2026-12-27",
@@ -9945,22 +10110,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Arezzo affiche une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à domicile.",
+              "reason": "Arezzo a un total de 5 buts en 5 matchs, limitant les matchs à plus d'un but.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "La production offensive globale reste faible.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Vicenza tourne à une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à l'extérieur.",
+              "reason": "Vicenza n'a inscrit que 4 buts sur ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "L'attaque de Vicenza est limitée (4 buts en 5 matchs).",
               "sample_size": 5
             }
           }
@@ -9969,9 +10166,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Moyenne de 5.33 corners sur l'échantillon.",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Arezzo totalise une moyenne de 5.33 corners par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Vicenza obtient une moyenne de 4 corners par match.",
             "sample_size": 3
           }
         },
@@ -9979,17 +10184,17 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à domicile.",
+            "reason": "Arezzo a une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à l'extérieur.",
+            "reason": "Vicenza présente une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           }
         },
@@ -9997,19 +10202,19 @@
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Cohérent avec les moyennes de buts observées et les difficultés offensives.",
+          "reason": "Basé sur les moyennes de buts similaires (1.33 pour les deux équipes).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Vicenza présente un taux de BTTS de 80% sur ses 5 derniers matchs.",
-      "ai_analysis": "Arezzo et Vicenza s'affrontent dans le bas-milieu du classement de Serie B avec des fragilités défensives nettes. Le taux empirique de BTTS s'élève à 60%, porté en grande partie par les rencontres de Vicenza. Malgré un secteur offensif d'Arezzo parfois timide, la vulnérabilité des visiteurs offre des opportunités de buts des deux côtés.",
-      "ai_analysis_en": "Arezzo and Vicenza face each other in the lower half of the Serie B table with clear defensive frailties. The empirical BTTS rate stands at 60%, largely driven by Vicenza's fixtures. Despite Arezzo's sometimes shy attacking sector, the visitors' vulnerability offers scoring opportunities for both sides.",
-      "ai_form_summary": "Arezzo: 3W-1D-1L. Vicenza: 0W-2D-3L avec 9 buts encaissés.",
-      "ai_form_summary_en": "Arezzo: 3W-1D-1L. Vicenza: 0W-2D-3L with 9 goals conceded.",
+      "ai_key_fact": "L'empirique BTTS est de 0.6 sur l'ensemble de l'échantillon.",
+      "ai_analysis": "Vicenza présente de récurrentes difficultés défensives, ayant encaissé 9 buts sur ses 5 derniers matchs avec un taux de BTTS de 80%. Bien qu'Arezzo montre des statistiques plus prudentes (40% de BTTS), la perméabilité de l'arrière-garde de Vicenza offre des opportunités aux deux équipes de trouver le chemin des filets dans cette confrontation de bas/milieu de tableau de Serie B.",
+      "ai_analysis_en": "Vicenza displays recurring defensive difficulties, conceding 9 goals over their last 5 matches with an 80% BTTS rate. Although Arezzo shows more cautious stats (40% BTTS), Vicenza's leaky backline offers opportunities for both teams to find the back of the net in this lower-to-mid table Serie B clash.",
+      "ai_form_summary": "Arezzo totalise 3W-1D-1L sur ses 5 derniers matchs tandis que Vicenza affiche 0W-2D-3L.",
+      "ai_form_summary_en": "Arezzo tallies 3W-1D-1L in their last 5 matches while Vicenza records 0W-2D-3L.",
       "ai_reasons": [
-        "Le taux empirique de BTTS est de 0.6 sur les matchs récents.",
-        "Vicenza affiche un taux de BTTS de 0.8 lors de ses 5 dernières sorties.",
-        "Les deux équipes possèdent des défenses perméables avec respectivement 29 et 36 buts encaissés."
+        "Le taux empirique du BTTS pour l'équipe extérieure Vicenza est de 80%.",
+        "Le taux BTTS global des derniers matchs est estimé à 60% (formBTTS).",
+        "Vicenza a concédé 9 buts lors de ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Arezzo a un profil offensif plus discret avec seulement 5 buts inscrits sur ses 5 derniers matchs."
@@ -10033,7 +10238,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "arezzo-vs-vicenza-2026-12-27",
@@ -10247,22 +10453,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Arezzo affiche une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à domicile.",
+              "reason": "Arezzo a un total de 5 buts en 5 matchs, limitant les matchs à plus d'un but.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "La production offensive globale reste faible.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Vicenza tourne à une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à l'extérieur.",
+              "reason": "Vicenza n'a inscrit que 4 buts sur ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "L'attaque de Vicenza est limitée (4 buts en 5 matchs).",
               "sample_size": 5
             }
           }
@@ -10271,9 +10509,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Moyenne de 5.33 corners sur l'échantillon.",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Arezzo totalise une moyenne de 5.33 corners par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Vicenza obtient une moyenne de 4 corners par match.",
             "sample_size": 3
           }
         },
@@ -10281,17 +10527,17 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à domicile.",
+            "reason": "Arezzo a une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à l'extérieur.",
+            "reason": "Vicenza présente une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           }
         },
@@ -10299,19 +10545,19 @@
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Cohérent avec les moyennes de buts observées et les difficultés offensives.",
+          "reason": "Basé sur les moyennes de buts similaires (1.33 pour les deux équipes).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'indice empirique d'Over 2.5 est seulement de 40%.",
-      "ai_analysis": "Les statistiques récentes des deux formations incitent à la prudence concernant le volume de buts. Arezzo et Vicenza affichent des productions offensives limitées sur leurs 5 derniers matchs respectifs. Le taux empirique d'Over 2.5 n'est que de 0.4, ce qui oriente l'analyse vers une rencontre fermée ou peu prolifique.",
-      "ai_analysis_en": "Both teams' recent statistics suggest caution regarding the volume of goals. Arezzo and Vicenza show limited attacking output over their last 5 matches respectively. The empirical Over 2.5 rate is only 0.4, pointing the analysis toward a low-scoring encounter.",
-      "ai_form_summary": "Faible rendement offensif récent pour Arezzo et Vicenza.",
-      "ai_form_summary_en": "Low recent attacking output for Arezzo and Vicenza.",
+      "ai_key_fact": "L'empirique Over 2.5 est de 0.4.",
+      "ai_analysis": "Les données statistiques indiquent une tendance aux matchs fermés. L'Over 2.5 n'est atteint que dans 40% des cas récents pour les deux formations. Arezzo ne brille pas par son efficacité offensive (5 buts en 5 matchs), ce qui limite la probabilité d'assister à une rencontre riche en buts.",
+      "ai_analysis_en": "Statistical data points to a tendency towards low-scoring matches. Over 2.5 is only reached in 40% of recent cases for both teams. Arezzo does not excel in offensive output (5 goals in 5 matches), limiting the probability of witnessing a high-scoring encounter.",
+      "ai_form_summary": "Arezzo a inscrit 5 buts et en a concédé 5; Vicenza a marqué 4 buts pour 9 encaissés.",
+      "ai_form_summary_en": "Arezzo scored 5 goals and conceded 5; Vicenza scored 4 goals and conceded 9.",
       "ai_reasons": [
-        "L'Over 2.5 empirique est de 0.4, indiquant une tendance sous la barre des trois buts.",
-        "Arezzo n'a marqué que 5 buts lors de ses 5 derniers matchs.",
-        "Vicenza peine offensivement avec seulement 4 buts inscrits sur la même période."
+        "L'empirique Over 2.5 est de 40% pour les deux équipes.",
+        "Arezzo n'a inscrit que 5 buts lors de ses 5 derniers matchs.",
+        "Les scores récents de Vicenza et d'Arezzo affochent une majorité de matchs sous la barre des 2.5 buts."
       ],
       "ai_risks": [
         "Les défenses des deux équipes sont très perméables, ce qui pourrait libérer des espaces."
@@ -10335,7 +10581,8 @@
       "over25Prob": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "catanzar-vs-empoli-2026-12-27",
@@ -10555,22 +10802,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Catanzaro affiche une moyenne de 2.25 buts par match sur la saison.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 2.25 buts marqués à domicile.",
+              "reason": "La production offensive récente montre 7 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire plus de 2 buts individuellement est rare.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts marqués à l'extérieur.",
+              "reason": "Empoli a inscrit 8 buts lors de ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts à l'extérieur reste peu fréquent.",
               "sample_size": 5
             }
           }
@@ -10579,17 +10858,17 @@
           "home": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Moyenne de 4.67 corners sur l'échantillon.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 6.67 corners sur l'échantillon.",
+            "reason": "Catanzaro a une moyenne de 4.67 corners par match.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners dépasse 11.",
             "sample_size": 3
           }
         },
@@ -10597,9 +10876,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile.",
+            "reason": "Catanzaro a une moyenne exacte de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Empoli a une faible moyenne de 1.33 cartons par match.",
             "sample_size": 3
           }
         },
@@ -10613,26 +10900,26 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts récemment pour son équipe."
+            "reason": "A inscrit 2 buts dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées et les taux de BTTS élevés.",
+          "reason": "Basé sur les moyennes de buts de Catanzaro (2.25) et Empoli (1.5) combinées aux tendances BTTS.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique de BTTS atteint 70% sur l'échantillon récent.",
-      "ai_analysis": "Catanzaro et Empoli affichent des statistiques défensives fragiles et des matchs souvent ouverts. Le taux empirique de BTTS s'établit à 0.7, appuyé par la régularité des deux formations dans cet exercice. Les lignes arrières respectives subissent régulièrement la loi des attaquants adverses.",
-      "ai_analysis_en": "Catanzaro and Empoli display fragile defensive statistics and frequently open matches. The empirical BTTS rate stands at 0.7, supported by the consistency of both teams in this market. Their respective backlines regularly succumb to opposing attackers.",
-      "ai_form_summary": "Catanzaro: 2W-2D-1L. Empoli: 1W-2D-2L avec 9 buts encaissés.",
-      "ai_form_summary_en": "Catanzaro: 2W-2D-1L. Empoli: 1W-2D-2L with 9 goals conceded.",
+      "ai_key_fact": "L'empirique BTTS est de 0.7.",
+      "ai_analysis": "Les statistiques de Catanzaro et d'Empoli convergent vers une forte probabilité que les deux équipes marquent. Catanzaro enregistre 80% de matchs avec des buts de part et d'autre sur ses cinq dernières sorties, tandis qu'Empoli concède également beaucoup (9 buts encaissés récemment). Les indicateurs offensifs et défensifs soutiennent nettement l'option 'Yes'.",
+      "ai_analysis_en": "The statistics for Catanzaro and Empoli converge towards a high probability that both teams will score. Catanzaro records an 80% BTTS rate in their last five outings, while Empoli also concedes heavily (9 goals conceded recently). Both offensive and defensive indicators strongly support the 'Yes' option.",
+      "ai_form_summary": "Catanzaro totalise 2W-2D-1L (7 buts pour, 5 contre) et Empoli 1W-2D-2L (8 buts pour, 9 contre).",
+      "ai_form_summary_en": "Catanzaro tallies 2W-2D-1L (7 goals for, 5 against) and Empoli 1W-2D-2L (8 goals for, 9 against).",
       "ai_reasons": [
-        "Le taux empirique de BTTS est de 0.7 sur les matchs récents.",
-        "Catanzaro a un taux de BTTS de 0.8 sur ses 5 dernières rencontres.",
-        "Empoli présente également une forte propension au BTTS (0.6) avec 9 buts encaissés récemment."
+        "Le taux empirique du BTTS atteint 70% sur l'échantillon récent.",
+        "Catanzaro a un taux de BTTS de 80% lors de ses 5 derniers matchs.",
+        "Empoli affiche un taux de BTTS de 60% avec 9 buts encaissés récemment."
       ],
       "ai_risks": [
         "Catanzaro a réussi à garder quelques clean sheets par le passé, ce qui pourrait freiner cette dynamique."
@@ -10656,7 +10943,8 @@
       "bttsProb": 0.7,
       "prediction": "Oui",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "catanzar-vs-empoli-2026-12-27",
@@ -10876,22 +11164,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Catanzaro affiche une moyenne de 2.25 buts par match sur la saison.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 2.25 buts marqués à domicile.",
+              "reason": "La production offensive récente montre 7 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire plus de 2 buts individuellement est rare.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts marqués à l'extérieur.",
+              "reason": "Empoli a inscrit 8 buts lors de ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts à l'extérieur reste peu fréquent.",
               "sample_size": 5
             }
           }
@@ -10900,17 +11220,17 @@
           "home": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Moyenne de 4.67 corners sur l'échantillon.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 6.67 corners sur l'échantillon.",
+            "reason": "Catanzaro a une moyenne de 4.67 corners par match.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners dépasse 11.",
             "sample_size": 3
           }
         },
@@ -10918,9 +11238,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile.",
+            "reason": "Catanzaro a une moyenne exacte de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Empoli a une faible moyenne de 1.33 cartons par match.",
             "sample_size": 3
           }
         },
@@ -10934,26 +11262,25 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts récemment pour son équipe."
+            "reason": "A inscrit 2 buts dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées et les taux de BTTS élevés.",
+          "reason": "Basé sur les moyennes de buts de Catanzaro (2.25) et Empoli (1.5) combinées aux tendances BTTS.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'indice empirique d'Over 2.5 est de 40%.",
-      "ai_analysis": "Bien que le BTTS soit fortement probable, le marché de l'Over 2.5 présente un profil plus nuancé. L'indice empirique d'Over 2.5 n'est que de 0.4, reflétant des scores souvent limités à deux buts au total lors des sorties récentes des deux équipes. La prudence est donc de mise sur ce marché.",
-      "ai_analysis_en": "Although BTTS is highly probable, the Over 2.5 market presents a more nuanced profile. The empirical Over 2.5 index is only 0.4, reflecting scores often limited to two total goals in both teams' recent outings. Caution is therefore advised on this market.",
-      "ai_form_summary": "Matchs récents souvent équilibrés malgré des défenses perméables.",
-      "ai_form_summary_en": "Recent matches often balanced despite leaky defenses.",
+      "ai_key_fact": "L'empirique Over 2.5 est de 0.4.",
+      "ai_analysis": "Bien que le profil des deux équipes favorise les buts des deux côtés, le total global de buts par match reste contenu. L'empirique Over 2.5 s'établit à 40%, ce qui indique que la majorité des rencontres récentes se terminent sous la barre des 3 buts, malgré quelques exceptions notables.",
+      "ai_analysis_en": "Although both teams' profiles favor goals at both ends, the overall total of goals per match remains contained. The empirical Over 2.5 sits at 40%, indicating that the majority of recent fixtures finish under the 3-goal threshold, despite a few notable exceptions.",
+      "ai_form_summary": "Catanzaro affiche une moyenne de 2.25 buts par match sur la saison et Empoli 1.5.",
+      "ai_form_summary_en": "Catanzaro shows a season goal average of 2.25 per match and Empoli 1.5.",
       "ai_reasons": [
-        "L'Over 2.5 empirique est de 0.4 sur l'échantillon analysé.",
-        "Catanzaro n'a inscrit que 7 buts lors de ses 5 derniers matchs.",
-        "Empoli maintient un profil de scores serrés malgré des buts encaissés."
+        "L'empirique Over 2.5 est de 40% pour les deux équipes sur l'échantillon.",
+        "Malgré les buts encaissés, la production offensive reste modérée (7 buts pour Catanzaro, 8 pour Empoli en 5 matchs)."
       ],
       "ai_risks": [
         "Les statistiques globales de buts encaissés (30 pour Catanzaro, 34 pour Empoli) pourraient favoriser un score élevé."
@@ -10977,7 +11304,8 @@
       "over25Prob": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     }
   ],
   "fixtures": [
@@ -17320,22 +17648,38 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "medium",
+              "reason": "Cremonese a inscrit des buts dans l'ensemble de ses matchs récents de l'échantillon.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
-              "confidence": "medium",
-              "reason": "Cremonese a marqué 9 buts lors de ses 5 derniers matchs.",
+              "confidence": "low",
+              "reason": "Moyenne de buts de Cremonese de 1 avec plusieurs matchs à 2 buts marqués.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Ascoli affiche une moyenne de 1.33 but à l'extérieur et marque régulièrement.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "medium",
-              "reason": "Ascoli a inscrit 8 buts sur ses 5 derniers matchs.",
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure correcte mais un taux de conversion limité à 1.33.",
               "sample_size": 5
             }
           }
@@ -17343,18 +17687,26 @@
         "corners": {
           "home": {
             "selection": "Under",
-            "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs échantillonnés.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 4.5,
-            "probability": 0.52,
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Ascoli présente une moyenne de 4.67 corners sur l'échantillon disponible.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 9.5,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli présente une moyenne de 4.67 corners sur 3 matchs.",
+            "reason": "La somme des moyennes des deux équipes avoisine 8 corners.",
             "sample_size": 3
           }
         },
@@ -17362,25 +17714,25 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Cremonese tourne à une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Cremonese a une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli a une moyenne de 1.33 cartons sur 3 matchs.",
+            "reason": "Ascoli a une moyenne de 1.33 carton sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons atteint 3.66 sur les échantillons.",
+            "reason": "Le cumul des moyennes de cartons dépasse 3.5 unités.",
             "sample_size": 3
           }
         },
@@ -17392,9 +17744,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs récents pour Cremonese."
+            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Federico Bonazzoli",
@@ -17404,27 +17756,27 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "medium",
-            "reason": "Federico Bonazzoli a marqué 2 buts récents pour Cremonese."
+            "confidence": "low",
+            "reason": "Federico Bonazzoli compte 2 buts marqués dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.45,
+          "probability": 0.48,
           "confidence": "low",
-          "reason": "Cremonese a conclu ses trois derniers matchs sur le score de 2-2.",
+          "reason": "Cremonese a enregistré de multiples scores de 2-2 lors de ses matchs récents.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique de BTTS est de 80% pour cette affiche de Serie B.",
-      "ai_analysis": "Cremonese et Ascoli présentent des statistiques offensives et défensives qui favorisent nettement l'option où les deux équipes marquent. Les récents scores de Cremonese montrent une tendance prononcée pour des matchs à rebondissements, tous leurs cinq derniers matchs s'étant soldés par des buts des deux côtés. Ascoli se montre également capable de trouver le chemin des filets à l'extérieur avec une moyenne de 1.33 buts par match. Les données historiques confirment un taux de BTTS élevé, validant ce choix avec un niveau de confiance élevé.",
-      "ai_analysis_en": "Cremonese and Ascoli show offensive and defensive statistics that strongly favor both teams scoring. Cremonese's recent scores show a clear tendency for eventful matches, with all of their last five games featuring goals at both ends. Ascoli also proves capable of scoring away from home with an average of 1.33 goals per match. Historical data confirms a high BTTS rate, validating this choice with high confidence.",
-      "ai_form_summary": "Cremonese reste sur 1 victoire et 4 nuls avec 9 buts marqués et 8 encaissés. Ascoli totalise 1 victoire, 3 nuls et 1 défaite avec 8 buts pour et 8 contre.",
-      "ai_form_summary_en": "Cremonese records 1 win and 4 draws with 9 goals scored and 8 conceded. Ascoli records 1 win, 3 draws, and 1 loss with 8 goals for and 8 against.",
+      "ai_key_fact": "Le taux empirique BTTS est de 0.8 sur la base des données fournies.",
+      "ai_analysis": "L'analyse des derniers matchs montre une tendance nette de Cremonese à participer à des rencontres prolifiques en buts, avec quatre scores consécutifs de 2-2. Ascoli de son côté encaisse régulièrement mais trouve aussi le chemin des filets. Le taux empirique de 0.8 justifie amplement la sélection du oui pour les deux équipes marquent. Les statistiques observées confirment la propension des deux formations à concéder des espaces défensifs tout en restant dangereuses offensivement. La solidité défensive étant limitée des deux côtés, le marché BTTS s'avère pertinent.",
+      "ai_analysis_en": "Analysis of recent matches shows a clear trend for Cremonese to participate in high-scoring encounters, with four consecutive 2-2 scorelines. Ascoli regularly concedes while also finding the back of the net. The empirical rate of 0.8 fully justifies selecting yes for both teams to score. Observed statistics confirm both sides' propensity to concede defensive space while remaining offensively dangerous. With limited defensive solidity on both sides, the BTTS market proves relevant.",
+      "ai_form_summary": "Cremonese reste sur une série de matchs nuls prolifiques tandis qu'Ascoli alterne des scores variés avec des buts marqués et encaissés.",
+      "ai_form_summary_en": "Cremonese is on a run of high-scoring draws while Ascoli alternates various scorelines with goals for and against.",
       "ai_reasons": [
-        "Taux empirique de BTTS élevé à 80% sur les derniers matchs",
-        "Cremonese affiche un taux de BTTS de 100% sur ses 5 derniers matchs",
-        "Ascoli possède une moyenne de 1.33 buts marqués par match"
+        "Taux empirique BTTS de 0.8 dans l'échantillon",
+        "Cremonese a marqué et encaissé dans 5 matchs récents consécutifs",
+        "Ascoli présente des scores récents ouverts comme le 3-3 face à Juve Stabia"
       ],
       "ai_risks": [
         "Ascoli a connu un match sans marquer récemment contre Modena"
@@ -17669,22 +18021,38 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "medium",
+              "reason": "Cremonese a inscrit des buts dans l'ensemble de ses matchs récents de l'échantillon.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
-              "confidence": "medium",
-              "reason": "Cremonese a marqué 9 buts lors de ses 5 derniers matchs.",
+              "confidence": "low",
+              "reason": "Moyenne de buts de Cremonese de 1 avec plusieurs matchs à 2 buts marqués.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Ascoli affiche une moyenne de 1.33 but à l'extérieur et marque régulièrement.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.55,
-              "confidence": "medium",
-              "reason": "Ascoli a inscrit 8 buts sur ses 5 derniers matchs.",
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "Moyenne extérieure correcte mais un taux de conversion limité à 1.33.",
               "sample_size": 5
             }
           }
@@ -17692,18 +18060,26 @@
         "corners": {
           "home": {
             "selection": "Under",
-            "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs.",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Cremonese a une moyenne de 3.33 corners sur 3 matchs échantillonnés.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 4.5,
-            "probability": 0.52,
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Ascoli présente une moyenne de 4.67 corners sur l'échantillon disponible.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 9.5,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli présente une moyenne de 4.67 corners sur 3 matchs.",
+            "reason": "La somme des moyennes des deux équipes avoisine 8 corners.",
             "sample_size": 3
           }
         },
@@ -17711,25 +18087,25 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Cremonese tourne à une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Cremonese a une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Ascoli a une moyenne de 1.33 cartons sur 3 matchs.",
+            "reason": "Ascoli a une moyenne de 1.33 carton sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons atteint 3.66 sur les échantillons.",
+            "reason": "Le cumul des moyennes de cartons dépasse 3.5 unités.",
             "sample_size": 3
           }
         },
@@ -17741,9 +18117,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs récents pour Cremonese."
+            "reason": "Tommaso Berti a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Federico Bonazzoli",
@@ -17753,27 +18129,27 @@
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "confidence": "medium",
-            "reason": "Federico Bonazzoli a marqué 2 buts récents pour Cremonese."
+            "confidence": "low",
+            "reason": "Federico Bonazzoli compte 2 buts marqués dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.45,
+          "probability": 0.48,
           "confidence": "low",
-          "reason": "Cremonese a conclu ses trois derniers matchs sur le score de 2-2.",
+          "reason": "Cremonese a enregistré de multiples scores de 2-2 lors de ses matchs récents.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirique Over 2.5 est de 60% d'après les échantillons récents.",
-      "ai_analysis": "Le marché de l'Over 2.5 buts s'appuie sur un taux empirique de 60% et la dynamique offensive de Cremonese, qui atteint 80% d'Over 2.5 sur ses 5 dernières rencontres. Bien qu'Ascoli propose des matchs un peu plus fermés, les récents scores des deux formations contiennent régulièrement au moins trois buts au total. La confrontation entre la 12e et la 6e place de Serie B offre un contexte propice à un score cumulé supérieur à deux buts.",
-      "ai_analysis_en": "The Over 2.5 goals market relies on an empirical rate of 60% and Cremonese's offensive momentum, reaching 80% Over 2.5 in their last 5 fixtures. Although Ascoli produces somewhat tighter matches, both teams' recent scores regularly contain at least three goals in total. The clash between 12th and 6th place in Serie B provides a suitable context for a cumulative score exceeding two goals.",
-      "ai_form_summary": "Cremonese a un taux d'Over 2.5 de 80% sur ses 5 derniers matchs. Ascoli enregistre un taux de 40% sur la même période.",
-      "ai_form_summary_en": "Cremonese holds an 80% Over 2.5 rate over their last 5 matches. Ascoli registers a 40% rate over the same period.",
+      "ai_key_fact": "Le taux empirique over 2.5 est de 0.6.",
+      "ai_analysis": "La confrontation entre Cremonese et Ascoli réunit des indices favorables à un match avec au moins trois buts au total. Les récents résultats de Cremonese affichent une répétition de scores de 2-2 qui dépassent largement la ligne des 2.5 buts. Bien que le taux over 2.5 d'Ascoli soit plus modéré à 0.4, la dynamique globale des rencontres de Cremonese pousse la probabilité empirique à 0.6. Les statistiques de buts observés soutiennent cette sélection sur le marché des buts totaux.",
+      "ai_analysis_en": "The clash between Cremonese and Ascoli brings together favorable indicators for a match with at least three total goals. Cremonese's recent results show a repetition of 2-2 scorelines that comfortably exceed the 2.5 goal line. Although Ascoli's over 2.5 rate is more moderate at 0.4, the overall dynamics of Cremonese's matches push the empirical probability to 0.6. Observed goal statistics support this selection in the total goals market.",
+      "ai_form_summary": "Les matchs récents des deux équipes affichent régulièrement des totaux de buts élevés malgré quelques scores plus serrés d'Ascoli.",
+      "ai_form_summary_en": "Both teams' recent matches regularly display high goal totals despite some tighter scorelines from Ascoli.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 buts établi à 60%",
-        "Cremonese présente un taux d'Over 2.5 de 80% sur ses 5 derniers matchs",
-        "Moyennes de buts observées correctes pour les deux équipes"
+        "Taux empirique over 2.5 de 0.6",
+        "Scores récents de Cremonese incluant de nombreux matchs à 4 buts ou plus",
+        "Ascoli a enregistré des matchs ouverts récents comme le 3-3 contre Juve Stabia"
       ],
       "ai_risks": [
         "Ascoli affiche un taux over25 de 0.4 sur ses 5 derniers matchs"
@@ -18018,12 +18394,20 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Mantova a marqué dans la quasi-totalité de ses matchs récents avec une moyenne de 1.5.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.65,
+              "probability": 0.6,
               "confidence": "medium",
-              "reason": "Mantova a marqué 11 buts lors de ses 5 derniers matchs.",
+              "reason": "Moyenne offensive de Mantova s'établissant à 1.5 but par match.",
               "sample_size": 5
             }
           },
@@ -18031,9 +18415,9 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Padova a inscrit 5 buts sur ses 5 derniers matchs.",
+              "reason": "Padova marque en moyenne 0.75 but mais trouve souvent l'ouverture à l'extérieur.",
               "sample_size": 5
             }
           }
@@ -18042,17 +18426,25 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Mantova a une moyenne de 5.33 corners sur 3 matchs.",
+            "reason": "Mantova affiche une moyenne de 5.33 corners sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Padova présente une moyenne de 3.33 corners sur 3 matchs.",
+            "reason": "Padova présente une moyenne de 3.33 corners sur l'échantillon.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Le cumul des moyennes de corners dépasse 8.5 unités.",
             "sample_size": 3
           }
         },
@@ -18060,25 +18452,25 @@
           "home": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.52,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Mantova tourne à une moyenne de 1.67 cartons sur 3 matchs.",
+            "reason": "Mantova a une moyenne de 1.67 carton sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Padova a une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Padova affiche une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 4.0 sur les échantillons.",
+            "reason": "La somme des moyennes de cartons des deux équipes est de 4 unités.",
             "sample_size": 3
           }
         },
@@ -18090,9 +18482,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.52,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Ettore Gliozzi a marqué 2 buts dans 2 matchs récents pour Mantova."
+            "reason": "Ettore Gliozzi a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Luca Moro",
@@ -18101,28 +18493,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "low",
-            "reason": "Luca Moro a inscrit 2 buts dans 2 matchs récents pour Padova."
+            "reason": "Luca Moro compte 2 buts inscrits dans 2 matchs distincts de l'échantillon."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.45,
-          "confidence": "low",
-          "reason": "Mantova marque régulièrement et gagne souvent avec un but d'écart.",
+          "probability": 0.5,
+          "confidence": "medium",
+          "reason": "Cohérent avec la moyenne de Mantova (1.5 but) et les scores récents des deux équipes.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique de BTTS s'élève à 70% pour cette rencontre de Serie B.",
-      "ai_analysis": "Mantova et Padova affichent de bonnes prédispositions pour que les deux équipes marquent, confirmées par un taux empirique global de 70%. Mantova montre une excellente animation offensive avec un taux de BTTS de 80% lors de ses cinq dernières sorties. Padova, malgré un classement plus délicat, parvient régulièrement à trouver le chemin des filets et dispose d'un taux de BTTS de 60%. Les statistiques s'alignent pour valider cette option.",
-      "ai_analysis_en": "Mantova and Padova show good inclinations for both teams to score, confirmed by an overall empirical BTTS rate of 70%. Mantova demonstrates excellent offensive dynamics with an 80% BTTS rate in their last five outings. Padova, despite a more delicate ranking, regularly manages to find the net and holds a 60% BTTS rate. The statistics align to validate this option.",
-      "ai_form_summary": "Mantova compte 3 victoires et 2 nuls avec 11 buts pour et 5 contre. Padova totalise 1 victoire, 1 nul et 3 défaites avec 5 buts pour et 9 contre.",
-      "ai_form_summary_en": "Mantova records 3 wins and 2 draws with 11 goals for and 5 against. Padova registers 1 win, 1 draw, and 3 losses with 5 goals for and 9 against.",
+      "ai_key_fact": "Le taux empirique BTTS est de 0.7 sur l'échantillon.",
+      "ai_analysis": "Mantova et Padova affichent des statistiques récentes qui soutiennent l'option des deux équipes marquent. Mantova est particulièrement actif offensivement avec un taux BTTS de 0.8 sur ses cinq dernières rencontres, tandis que Padova participe également à des matchs ouverts (taux BTTS de 0.6). Malgré la solidité relative de Mantova à domicile, les données empiriques combinées atteignent 0.7, rendant le marché BTTS Yes cohérent avec les observations factuelles.",
+      "ai_analysis_en": "Mantova and Padova display recent statistics that support the both teams to score option. Mantova is particularly active offensively with a BTTS rate of 0.8 over their last five matches, while Padova also participates in open games (0.6 BTTS rate). Despite Mantova's relative home solidity, the combined empirical data reaches 0.7, making the BTTS Yes market consistent with factual observations.",
+      "ai_form_summary": "Mantova enchaîne les bons résultats avec de nombreux buts inscrits, tandis que Padova éprouve plus de difficultés défensives à l'extérieur.",
+      "ai_form_summary_en": "Mantova puts together strong results with numerous goals scored, while Padova experiences more defensive difficulties away from home.",
       "ai_reasons": [
-        "Taux empirique de BTTS établi à 70% pour ce match",
-        "Mantova présente un taux de BTTS de 80% sur ses 5 derniers matchs",
-        "Padova affiche un taux de BTTS de 60% sur ses 5 derniers matchs"
+        "Taux empirique BTTS de 0.7 dans l'échantillon global",
+        "Mantova affiche un taux BTTS de 0.8 sur ses 5 derniers matchs",
+        "Padova présente un taux BTTS de 0.6 sur ses 5 derniers matchs"
       ],
       "ai_risks": [
         "Padova a un bilan offensif plus faible à l'extérieur"
@@ -18367,12 +18759,20 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.85,
+              "confidence": "high",
+              "reason": "Mantova a marqué dans la quasi-totalité de ses matchs récents avec une moyenne de 1.5.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.65,
+              "probability": 0.6,
               "confidence": "medium",
-              "reason": "Mantova a marqué 11 buts lors de ses 5 derniers matchs.",
+              "reason": "Moyenne offensive de Mantova s'établissant à 1.5 but par match.",
               "sample_size": 5
             }
           },
@@ -18380,9 +18780,9 @@
             "over_0_5": {
               "selection": "Over",
               "line": 0.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Padova a inscrit 5 buts sur ses 5 derniers matchs.",
+              "reason": "Padova marque en moyenne 0.75 but mais trouve souvent l'ouverture à l'extérieur.",
               "sample_size": 5
             }
           }
@@ -18391,17 +18791,25 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Mantova a une moyenne de 5.33 corners sur 3 matchs.",
+            "reason": "Mantova affiche une moyenne de 5.33 corners sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 3.5,
-            "probability": 0.55,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Padova présente une moyenne de 3.33 corners sur 3 matchs.",
+            "reason": "Padova présente une moyenne de 3.33 corners sur l'échantillon.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Le cumul des moyennes de corners dépasse 8.5 unités.",
             "sample_size": 3
           }
         },
@@ -18409,25 +18817,25 @@
           "home": {
             "selection": "Under",
             "line": 1.5,
-            "probability": 0.52,
+            "probability": 0.6,
             "confidence": "low",
-            "reason": "Mantova tourne à une moyenne de 1.67 cartons sur 3 matchs.",
+            "reason": "Mantova a une moyenne de 1.67 carton sur l'échantillon.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Padova a une moyenne de 2.33 cartons sur 3 matchs.",
+            "reason": "Padova affiche une moyenne de 2.33 cartons sur l'échantillon.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.58,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 4.0 sur les échantillons.",
+            "reason": "La somme des moyennes de cartons des deux équipes est de 4 unités.",
             "sample_size": 3
           }
         },
@@ -18439,9 +18847,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.52,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Ettore Gliozzi a marqué 2 buts dans 2 matchs récents pour Mantova."
+            "reason": "Ettore Gliozzi a inscrit 2 buts dans 2 matchs différents sur la période récente."
           },
           {
             "name": "Luca Moro",
@@ -18450,28 +18858,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.48,
+            "probability": 0.5,
             "confidence": "low",
-            "reason": "Luca Moro a inscrit 2 buts dans 2 matchs récents pour Padova."
+            "reason": "Luca Moro compte 2 buts inscrits dans 2 matchs distincts de l'échantillon."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.45,
-          "confidence": "low",
-          "reason": "Mantova marque régulièrement et gagne souvent avec un but d'écart.",
+          "probability": 0.5,
+          "confidence": "medium",
+          "reason": "Cohérent avec la moyenne de Mantova (1.5 but) et les scores récents des deux équipes.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirique Over 2.5 est de 60% selon les données du match.",
-      "ai_analysis": "Le marché Over 2.5 buts est soutenu par un taux empirique de 60% et la solidité offensive de Mantova, qui tourne à 1.5 buts par match. Padova présente également un taux d'Over 2.5 de 60% sur sa période récente, malgré des difficultés de régularité. Les matchs de Mantova incluent souvent des scores fleuves, comme le 4-1 contre Vicenza ou le 2-2 contre Ascoli, ce qui rencorce la probabilité d'assister à au moins trois buts.",
-      "ai_analysis_en": "The Over 2.5 goals market is supported by a 60% empirical rate and Mantova's offensive consistency, averaging 1.5 goals per match. Padova also presents a 60% Over 2.5 rate over its recent period, despite consistency issues. Mantova's matches often include high-scoring affairs, such as the 4-1 against Vicenza or the 2-2 against Ascoli, reinforcing the probability of seeing at least three goals.",
-      "ai_form_summary": "Mantova affiche un taux d'Over 2.5 de 60% sur 5 matchs. Padova affiche également un taux d'Over 2.5 de 60%.",
-      "ai_form_summary_en": "Mantova registers a 60% Over 2.5 rate over 5 matches. Padova also records a 60% Over 2.5 rate.",
+      "ai_key_fact": "Le taux empirique over 2.5 est de 0.6.",
+      "ai_analysis": "Le marché des plus de 2.5 buts s'appuie sur un taux empirique de 0.6 observé dans l'échantillon des deux équipes. Mantova présente une moyenne de 1.5 but par match sur la période, illustrée par des rencontres riches en buts comme le 4-1 contre Vicenza ou le 2-2 face à Ascoli. Padova, bien qu'en difficulté, participe régulièrement à des matchs ouverts à l'extérieur. Les données combinées valident l'intérêt pour l'option Over 2.5.",
+      "ai_analysis_en": "The over 2.5 goals market relies on an empirical rate of 0.6 observed in both teams' sample. Mantova shows an average of 1.5 goals per match over the period, illustrated by goal-rich encounters such as the 4-1 against Vicenza or 2-2 against Ascoli. Padova, although struggling, regularly participates in open away matches. The combined data validates interest in the Over 2.5 option.",
+      "ai_form_summary": "Mantova dynamise ses rencontres avec une forte moyenne offensive, tandis que Padova subit des revers souvent animés en buts.",
+      "ai_form_summary_en": "Mantova drives its matches with a strong offensive average, while Padova undergoes setbacks often lively in goals.",
       "ai_reasons": [
-        "Taux empirique d'Over 2.5 buts de 60%",
-        "Mantova possède une moyenne de 1.5 buts marqués par match",
-        "Padova présente un taux d'Over 2.5 de 60% sur ses 5 derniers matchs"
+        "Taux empirique over 2.5 de 0.6 pour les deux équipes",
+        "Mantova a une moyenne offensive de 1.5 but par match",
+        "Plusieurs scores récents de Mantova et Padova dépassent la barre des 2.5 buts"
       ],
       "ai_risks": [
         "Padova a eu des matchs récents avec moins de production offensive"
@@ -21182,22 +21590,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
-            "over_1_5": {
+            "over_0_5": {
               "selection": "Over",
-              "line": 1.5,
-              "probability": 0.65,
+              "line": 0.5,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Moyenne de 1.67 buts par match pour l'équipe à domicile.",
+              "reason": "Crystal Palace marque une moyenne de 1.67 buts et a marqué dans tous ses récents matchs.",
               "sample_size": 5
-            }
-          },
-          "away": {
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 1.25 buts par match pour l'équipe à l'extérieur.",
+              "reason": "La moyenne offensive de Crystal Palace s'établit à 1.67 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Dépasser 2.5 buts individuels reste rare face à la défense d'Arsenal.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Arsenal affiche une moyenne de 1.25 buts et affronte une défense qui encaisse beaucoup.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Arsenal marque régulièrement plus d'un but à l'extérieur.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts à l'extérieur dépasse la moyenne offensive observée.",
               "sample_size": 5
             }
           }
@@ -21206,9 +21646,9 @@
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Moyenne de corners de l'équipe extérieure de 4 sur 3 matchs.",
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Arsenal présente une moyenne de 4 corners par match sur l'échantillon.",
             "sample_size": 3
           }
         },
@@ -21216,9 +21656,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "Crystal Palace a une moyenne exacte de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 1.5,
             "probability": 0.6,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile sur 3 matchs.",
+            "reason": "Arsenal maintient une faible moyenne de 1 carton par match.",
             "sample_size": 3
           }
         },
@@ -21232,7 +21680,7 @@
             "selection": "Anytime scorer",
             "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 5 buts lors de ses matchs récents."
+            "reason": "A inscrit 5 buts lors de ses 3 derniers matchs récents."
           },
           {
             "name": "Jean-Philippe Mateta",
@@ -21243,26 +21691,26 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "medium",
-            "reason": "A marqué 4 buts récemment pour son équipe."
+            "reason": "A marqué 4 buts sur l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "1-2",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées et le classement des équipes.",
+          "reason": "Basé sur les moyennes de buts observées pour Crystal Palace (1.67) et Arsenal (1.25).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'Over 2.5 empirique atteint 80% sur l'échantillon analysé.",
-      "ai_analysis": "La confrontation entre Crystal Palace et Arsenal réunit des indicateurs favorables à un match ouvert. L'observation des scores récents des Eagles met en évidence une forte récurrence de rencontres riches en buts. L'indice empirique d'Over 2.5 est de 0.8. Les moyennes de buts observées appuient cette tendance statistique.",
-      "ai_analysis_en": "The clash between Crystal Palace and Arsenal brings together indicators favoring an open game. Observing the Eagles' recent scores highlights a high frequency of high-scoring fixtures. The empirical Over 2.5 index sits at 0.8. The observed goal averages support this statistical trend.",
-      "ai_form_summary": "Crystal Palace concède et marque beaucoup de buts. Arsenal maintient un rythme offensif constant.",
-      "ai_form_summary_en": "Crystal Palace concedes and scores many goals. Arsenal maintains a steady attacking rhythm.",
+      "ai_key_fact": "L'empirique Over 2.5 est de 0.8 sur l'échantillon de Crystal Palace.",
+      "ai_analysis": "La configuration de ce match de Premier League met aux prises une équipe de Crystal Palace très portée sur les scores fleuves à domicile et un Arsenal performant offensivement. L'analyse des scores récents démontre une fréquence élevée de rencontres dépassant la barre des 2.5 buts. Même si Arsenal dispose de statistiques défensives solides sur la saison, la dynamique actuelle des hôtes favorise un match prolifique.",
+      "ai_analysis_en": "The setup of this Premier League fixture pits a Crystal Palace side prone to high-scoring games at home against an offensively proficient Arsenal. Analysis of recent scores demonstrates a high frequency of matches exceeding the 2.5 goals mark. Even though Arsenal boasts solid defensive stats over the season, the hosts' current momentum favors a high-scoring affair.",
+      "ai_form_summary": "Crystal Palace affiche 10 buts marqués et 11 encaissés sur 5 matchs; Arsenal en compte 11 pour et 7 contre.",
+      "ai_form_summary_en": "Crystal Palace shows 10 goals scored and 11 conceded over 5 matches; Arsenal tallies 11 for and 7 against.",
       "ai_reasons": [
-        "L'Over 2.5 empirique s'établit à 0.8 sur les données récentes.",
-        "Crystal Palace présente une moyenne de 1.67 buts marqués par match.",
-        "Les scores récents de Crystal Palace affichent de nombreux matchs à trois buts ou plus."
+        "L'Over 2.5 empirique atteint 80% sur l'échantillon récent de Crystal Palace.",
+        "Crystal Palace affiche une moyenne de 1.67 buts marqués par match.",
+        "Les scores récents de Crystal Palace incluent plusieurs matchs à haut total de buts."
       ],
       "ai_risks": [
         "Arsenal concède peu de buts à l'extérieur, ce qui peut limiter le score cumulé."
@@ -21501,22 +21949,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Modena a une moyenne de 2.25 buts par match.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.65,
+              "confidence": "medium",
+              "reason": "La puissance offensive à domicile se traduit par 9 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.6,
+              "confidence": "medium",
+              "reason": "Inscrire plus de 2.5 buts individuellement reste moins fréquent.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Palermo a marqué 13 buts lors de ses 5 derniers matchs.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 2.25 buts marqués à domicile.",
+              "reason": "La moyenne de buts de Palermo à l'extérieur s'établit à 1.25.",
               "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.5,
-              "confidence": "low",
-              "reason": "Moyenne de 1.25 buts marqués à l'extérieur.",
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Marquer 3 buts ou plus à l'extérieur est statistiquement moins régulier.",
               "sample_size": 5
             }
           }
@@ -21525,27 +22005,35 @@
           "home": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 4.33 corners sur l'échantillon.",
+            "reason": "Modena a une moyenne de 4.33 corners par match.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.65,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 4.67 corners sur l'échantillon.",
+            "reason": "Palermo affiche une moyenne de 4.67 corners par match.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
+            "line": 1.5,
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "Modena a une moyenne de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile.",
+            "reason": "Palermo totalise une moyenne de 2.33 cartons par match.",
             "sample_size": 3
           }
         },
@@ -21559,7 +22047,7 @@
             "selection": "Anytime scorer",
             "probability": 0.55,
             "confidence": "medium",
-            "reason": "A marqué 3 buts lors de ses matchs récents."
+            "reason": "A marqué 3 buts lors de ses 3 derniers matchs."
           },
           {
             "name": "Joel Pohjanpalo",
@@ -21568,28 +22056,28 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.5,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "A inscrit 3 buts dans la période récente."
+            "reason": "A inscrit 3 buts dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "2-1",
-          "probability": 0.42,
+          "probability": 0.4,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts de Modena et Palermo.",
+          "reason": "Basé sur les moyennes de buts de Modena (2.25) et Palermo (1.25).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'indice empirique d'Over 2.5 est de 60% pour cette rencontre.",
-      "ai_analysis": "Malgré la rigueur défensive de Modena, les statistiques globales de buts indiquent une propension vers l'Over 2.5. La moyenne de buts de Modena à domicile est de 2.25, et Palermo démontre une efficacité redoutable en attaque. Le taux empirique soutient cette sélection de manière modérée.",
-      "ai_analysis_en": "Despite Modena's defensive rigor, overall goal statistics point towards the Over 2.5 market. Modena's home goal average is 2.25, and Palermo demonstrates formidable attacking efficiency. The empirical rate moderately supports this selection.",
-      "ai_form_summary": "Modena et Palermo occupent les sommets du classement avec des attaques performantes.",
-      "ai_form_summary_en": "Modena and Palermo occupy the top of the standings with high-performing attacks.",
+      "ai_key_fact": "L'empirique Over 2.5 de l'équipe extérieure est de 0.8.",
+      "ai_analysis": "Bien que Modena propose des rencontres souvent cadenassées sur le plan défensif, les statistiques offensives globales des deux équipes (notamment les 13 buts de Palermo en 5 matchs) et la moyenne de 2.25 buts de Modena laissent entrevoir la possibilité d'atteindre la barre des 3 buts au total. L'Over 2.5 s'appuie sur le profil percutant de l'attaque de Palermo.",
+      "ai_analysis_en": "Although Modena often features defensively locked encounters, the overall offensive statistics of both teams (notably Palermo's 13 goals in 5 matches) and Modena's 2.25 goal average suggest a possibility of reaching the 3-goal threshold in total. Over 2.5 relies on Palermo's potent attacking profile.",
+      "ai_form_summary": "Palermo affiche 13 buts pour et 4 contre sur ses 5 derniers matchs.",
+      "ai_form_summary_en": "Palermo shows 13 goals for and 4 against in their last 5 matches.",
       "ai_reasons": [
-        "L'Over 2.5 empirique s'établit à 0.6 sur les données récentes.",
-        "Modena a une moyenne de 2.25 buts par match.",
-        "Palermo possède une attaque prolifique avec 43 buts inscrits en Serie B."
+        "L'empirique Over 2.5 de Palermo est de 80% sur l'échantillon récent.",
+        "Modena affiche une moyenne de buts de 2.25 par match.",
+        "Palermo a inscrit 13 buts lors de ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Modena garde souvent sa cage inviolée, ce qui peut limiter le total global."
@@ -21828,22 +22316,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Arezzo affiche une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à domicile.",
+              "reason": "Arezzo a un total de 5 buts en 5 matchs, limitant les matchs à plus d'un but.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "La production offensive globale reste faible.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Vicenza tourne à une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à l'extérieur.",
+              "reason": "Vicenza n'a inscrit que 4 buts sur ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "L'attaque de Vicenza est limitée (4 buts en 5 matchs).",
               "sample_size": 5
             }
           }
@@ -21852,9 +22372,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Moyenne de 5.33 corners sur l'échantillon.",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Arezzo totalise une moyenne de 5.33 corners par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Vicenza obtient une moyenne de 4 corners par match.",
             "sample_size": 3
           }
         },
@@ -21862,17 +22390,17 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à domicile.",
+            "reason": "Arezzo a une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à l'extérieur.",
+            "reason": "Vicenza présente une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           }
         },
@@ -21880,19 +22408,19 @@
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Cohérent avec les moyennes de buts observées et les difficultés offensives.",
+          "reason": "Basé sur les moyennes de buts similaires (1.33 pour les deux équipes).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Vicenza présente un taux de BTTS de 80% sur ses 5 derniers matchs.",
-      "ai_analysis": "Arezzo et Vicenza s'affrontent dans le bas-milieu du classement de Serie B avec des fragilités défensives nettes. Le taux empirique de BTTS s'élève à 60%, porté en grande partie par les rencontres de Vicenza. Malgré un secteur offensif d'Arezzo parfois timide, la vulnérabilité des visiteurs offre des opportunités de buts des deux côtés.",
-      "ai_analysis_en": "Arezzo and Vicenza face each other in the lower half of the Serie B table with clear defensive frailties. The empirical BTTS rate stands at 60%, largely driven by Vicenza's fixtures. Despite Arezzo's sometimes shy attacking sector, the visitors' vulnerability offers scoring opportunities for both sides.",
-      "ai_form_summary": "Arezzo: 3W-1D-1L. Vicenza: 0W-2D-3L avec 9 buts encaissés.",
-      "ai_form_summary_en": "Arezzo: 3W-1D-1L. Vicenza: 0W-2D-3L with 9 goals conceded.",
+      "ai_key_fact": "L'empirique BTTS est de 0.6 sur l'ensemble de l'échantillon.",
+      "ai_analysis": "Vicenza présente de récurrentes difficultés défensives, ayant encaissé 9 buts sur ses 5 derniers matchs avec un taux de BTTS de 80%. Bien qu'Arezzo montre des statistiques plus prudentes (40% de BTTS), la perméabilité de l'arrière-garde de Vicenza offre des opportunités aux deux équipes de trouver le chemin des filets dans cette confrontation de bas/milieu de tableau de Serie B.",
+      "ai_analysis_en": "Vicenza displays recurring defensive difficulties, conceding 9 goals over their last 5 matches with an 80% BTTS rate. Although Arezzo shows more cautious stats (40% BTTS), Vicenza's leaky backline offers opportunities for both teams to find the back of the net in this lower-to-mid table Serie B clash.",
+      "ai_form_summary": "Arezzo totalise 3W-1D-1L sur ses 5 derniers matchs tandis que Vicenza affiche 0W-2D-3L.",
+      "ai_form_summary_en": "Arezzo tallies 3W-1D-1L in their last 5 matches while Vicenza records 0W-2D-3L.",
       "ai_reasons": [
-        "Le taux empirique de BTTS est de 0.6 sur les matchs récents.",
-        "Vicenza affiche un taux de BTTS de 0.8 lors de ses 5 dernières sorties.",
-        "Les deux équipes possèdent des défenses perméables avec respectivement 29 et 36 buts encaissés."
+        "Le taux empirique du BTTS pour l'équipe extérieure Vicenza est de 80%.",
+        "Le taux BTTS global des derniers matchs est estimé à 60% (formBTTS).",
+        "Vicenza a concédé 9 buts lors de ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Arezzo a un profil offensif plus discret avec seulement 5 buts inscrits sur ses 5 derniers matchs."
@@ -22131,22 +22659,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Arezzo affiche une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à domicile.",
+              "reason": "Arezzo a un total de 5 buts en 5 matchs, limitant les matchs à plus d'un but.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "La production offensive globale reste faible.",
               "sample_size": 5
             }
           },
           "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Vicenza tourne à une moyenne de 1.33 buts par match.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Under",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.65,
               "confidence": "medium",
-              "reason": "Moyenne de 1.33 buts marqués à l'extérieur.",
+              "reason": "Vicenza n'a inscrit que 4 buts sur ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "L'attaque de Vicenza est limitée (4 buts en 5 matchs).",
               "sample_size": 5
             }
           }
@@ -22155,9 +22715,17 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.55,
-            "confidence": "low",
-            "reason": "Moyenne de 5.33 corners sur l'échantillon.",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "Arezzo totalise une moyenne de 5.33 corners par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Vicenza obtient une moyenne de 4 corners par match.",
             "sample_size": 3
           }
         },
@@ -22165,17 +22733,17 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à domicile.",
+            "reason": "Arezzo a une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 2.67 cartons pour l'équipe à l'extérieur.",
+            "reason": "Vicenza présente une moyenne de 2.67 cartons par match.",
             "sample_size": 3
           }
         },
@@ -22183,19 +22751,19 @@
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Cohérent avec les moyennes de buts observées et les difficultés offensives.",
+          "reason": "Basé sur les moyennes de buts similaires (1.33 pour les deux équipes).",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'indice empirique d'Over 2.5 est seulement de 40%.",
-      "ai_analysis": "Les statistiques récentes des deux formations incitent à la prudence concernant le volume de buts. Arezzo et Vicenza affichent des productions offensives limitées sur leurs 5 derniers matchs respectifs. Le taux empirique d'Over 2.5 n'est que de 0.4, ce qui oriente l'analyse vers une rencontre fermée ou peu prolifique.",
-      "ai_analysis_en": "Both teams' recent statistics suggest caution regarding the volume of goals. Arezzo and Vicenza show limited attacking output over their last 5 matches respectively. The empirical Over 2.5 rate is only 0.4, pointing the analysis toward a low-scoring encounter.",
-      "ai_form_summary": "Faible rendement offensif récent pour Arezzo et Vicenza.",
-      "ai_form_summary_en": "Low recent attacking output for Arezzo and Vicenza.",
+      "ai_key_fact": "L'empirique Over 2.5 est de 0.4.",
+      "ai_analysis": "Les données statistiques indiquent une tendance aux matchs fermés. L'Over 2.5 n'est atteint que dans 40% des cas récents pour les deux formations. Arezzo ne brille pas par son efficacité offensive (5 buts en 5 matchs), ce qui limite la probabilité d'assister à une rencontre riche en buts.",
+      "ai_analysis_en": "Statistical data points to a tendency towards low-scoring matches. Over 2.5 is only reached in 40% of recent cases for both teams. Arezzo does not excel in offensive output (5 goals in 5 matches), limiting the probability of witnessing a high-scoring encounter.",
+      "ai_form_summary": "Arezzo a inscrit 5 buts et en a concédé 5; Vicenza a marqué 4 buts pour 9 encaissés.",
+      "ai_form_summary_en": "Arezzo scored 5 goals and conceded 5; Vicenza scored 4 goals and conceded 9.",
       "ai_reasons": [
-        "L'Over 2.5 empirique est de 0.4, indiquant une tendance sous la barre des trois buts.",
-        "Arezzo n'a marqué que 5 buts lors de ses 5 derniers matchs.",
-        "Vicenza peine offensivement avec seulement 4 buts inscrits sur la même période."
+        "L'empirique Over 2.5 est de 40% pour les deux équipes.",
+        "Arezzo n'a inscrit que 5 buts lors de ses 5 derniers matchs.",
+        "Les scores récents de Vicenza et d'Arezzo affochent une majorité de matchs sous la barre des 2.5 buts."
       ],
       "ai_risks": [
         "Les défenses des deux équipes sont très perméables, ce qui pourrait libérer des espaces."
@@ -22440,22 +23008,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Catanzaro affiche une moyenne de 2.25 buts par match sur la saison.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 2.25 buts marqués à domicile.",
+              "reason": "La production offensive récente montre 7 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire plus de 2 buts individuellement est rare.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts marqués à l'extérieur.",
+              "reason": "Empoli a inscrit 8 buts lors de ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts à l'extérieur reste peu fréquent.",
               "sample_size": 5
             }
           }
@@ -22464,17 +23064,17 @@
           "home": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Moyenne de 4.67 corners sur l'échantillon.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 6.67 corners sur l'échantillon.",
+            "reason": "Catanzaro a une moyenne de 4.67 corners par match.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners dépasse 11.",
             "sample_size": 3
           }
         },
@@ -22482,9 +23082,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile.",
+            "reason": "Catanzaro a une moyenne exacte de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Empoli a une faible moyenne de 1.33 cartons par match.",
             "sample_size": 3
           }
         },
@@ -22498,26 +23106,26 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts récemment pour son équipe."
+            "reason": "A inscrit 2 buts dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées et les taux de BTTS élevés.",
+          "reason": "Basé sur les moyennes de buts de Catanzaro (2.25) et Empoli (1.5) combinées aux tendances BTTS.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Le taux empirique de BTTS atteint 70% sur l'échantillon récent.",
-      "ai_analysis": "Catanzaro et Empoli affichent des statistiques défensives fragiles et des matchs souvent ouverts. Le taux empirique de BTTS s'établit à 0.7, appuyé par la régularité des deux formations dans cet exercice. Les lignes arrières respectives subissent régulièrement la loi des attaquants adverses.",
-      "ai_analysis_en": "Catanzaro and Empoli display fragile defensive statistics and frequently open matches. The empirical BTTS rate stands at 0.7, supported by the consistency of both teams in this market. Their respective backlines regularly succumb to opposing attackers.",
-      "ai_form_summary": "Catanzaro: 2W-2D-1L. Empoli: 1W-2D-2L avec 9 buts encaissés.",
-      "ai_form_summary_en": "Catanzaro: 2W-2D-1L. Empoli: 1W-2D-2L with 9 goals conceded.",
+      "ai_key_fact": "L'empirique BTTS est de 0.7.",
+      "ai_analysis": "Les statistiques de Catanzaro et d'Empoli convergent vers une forte probabilité que les deux équipes marquent. Catanzaro enregistre 80% de matchs avec des buts de part et d'autre sur ses cinq dernières sorties, tandis qu'Empoli concède également beaucoup (9 buts encaissés récemment). Les indicateurs offensifs et défensifs soutiennent nettement l'option 'Yes'.",
+      "ai_analysis_en": "The statistics for Catanzaro and Empoli converge towards a high probability that both teams will score. Catanzaro records an 80% BTTS rate in their last five outings, while Empoli also concedes heavily (9 goals conceded recently). Both offensive and defensive indicators strongly support the 'Yes' option.",
+      "ai_form_summary": "Catanzaro totalise 2W-2D-1L (7 buts pour, 5 contre) et Empoli 1W-2D-2L (8 buts pour, 9 contre).",
+      "ai_form_summary_en": "Catanzaro tallies 2W-2D-1L (7 goals for, 5 against) and Empoli 1W-2D-2L (8 goals for, 9 against).",
       "ai_reasons": [
-        "Le taux empirique de BTTS est de 0.7 sur les matchs récents.",
-        "Catanzaro a un taux de BTTS de 0.8 sur ses 5 dernières rencontres.",
-        "Empoli présente également une forte propension au BTTS (0.6) avec 9 buts encaissés récemment."
+        "Le taux empirique du BTTS atteint 70% sur l'échantillon récent.",
+        "Catanzaro a un taux de BTTS de 80% lors de ses 5 derniers matchs.",
+        "Empoli affiche un taux de BTTS de 60% avec 9 buts encaissés récemment."
       ],
       "ai_risks": [
         "Catanzaro a réussi à garder quelques clean sheets par le passé, ce qui pourrait freiner cette dynamique."
@@ -22762,22 +23370,54 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.8,
+              "confidence": "high",
+              "reason": "Catanzaro affiche une moyenne de 2.25 buts par match sur la saison.",
+              "sample_size": 5
+            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
               "probability": 0.6,
               "confidence": "medium",
-              "reason": "Moyenne de 2.25 buts marqués à domicile.",
+              "reason": "La production offensive récente montre 7 buts en 5 matchs.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.7,
+              "confidence": "medium",
+              "reason": "Inscrire plus de 2 buts individuellement est rare.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.75,
               "confidence": "medium",
-              "reason": "Moyenne de 1.5 buts marqués à l'extérieur.",
+              "reason": "Empoli a inscrit 8 buts lors de ses 5 derniers matchs.",
+              "sample_size": 5
+            },
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "Moyenne extérieure de 1.5 buts par match.",
+              "sample_size": 5
+            },
+            "over_2_5": {
+              "selection": "Under",
+              "line": 2.5,
+              "probability": 0.75,
+              "confidence": "medium",
+              "reason": "Atteindre 3 buts à l'extérieur reste peu fréquent.",
               "sample_size": 5
             }
           }
@@ -22786,17 +23426,17 @@
           "home": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "Moyenne de 4.67 corners sur l'échantillon.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Moyenne de 6.67 corners sur l'échantillon.",
+            "reason": "Catanzaro a une moyenne de 4.67 corners par match.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners dépasse 11.",
             "sample_size": 3
           }
         },
@@ -22804,9 +23444,17 @@
           "home": {
             "selection": "Over",
             "line": 2.5,
-            "probability": 0.6,
+            "probability": 0.7,
             "confidence": "medium",
-            "reason": "Moyenne de 3 cartons pour l'équipe à domicile.",
+            "reason": "Catanzaro a une moyenne exacte de 3 cartons par match.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "Empoli a une faible moyenne de 1.33 cartons par match.",
             "sample_size": 3
           }
         },
@@ -22820,26 +23468,25 @@
             "selection": "Anytime scorer",
             "probability": 0.5,
             "confidence": "low",
-            "reason": "A inscrit 2 buts récemment pour son équipe."
+            "reason": "A inscrit 2 buts dans l'échantillon récent."
           }
         ],
         "exact_score": {
           "score": "1-1",
           "probability": 0.45,
           "confidence": "low",
-          "reason": "Basé sur les moyennes de buts observées et les taux de BTTS élevés.",
+          "reason": "Basé sur les moyennes de buts de Catanzaro (2.25) et Empoli (1.5) combinées aux tendances BTTS.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'indice empirique d'Over 2.5 est de 40%.",
-      "ai_analysis": "Bien que le BTTS soit fortement probable, le marché de l'Over 2.5 présente un profil plus nuancé. L'indice empirique d'Over 2.5 n'est que de 0.4, reflétant des scores souvent limités à deux buts au total lors des sorties récentes des deux équipes. La prudence est donc de mise sur ce marché.",
-      "ai_analysis_en": "Although BTTS is highly probable, the Over 2.5 market presents a more nuanced profile. The empirical Over 2.5 index is only 0.4, reflecting scores often limited to two total goals in both teams' recent outings. Caution is therefore advised on this market.",
-      "ai_form_summary": "Matchs récents souvent équilibrés malgré des défenses perméables.",
-      "ai_form_summary_en": "Recent matches often balanced despite leaky defenses.",
+      "ai_key_fact": "L'empirique Over 2.5 est de 0.4.",
+      "ai_analysis": "Bien que le profil des deux équipes favorise les buts des deux côtés, le total global de buts par match reste contenu. L'empirique Over 2.5 s'établit à 40%, ce qui indique que la majorité des rencontres récentes se terminent sous la barre des 3 buts, malgré quelques exceptions notables.",
+      "ai_analysis_en": "Although both teams' profiles favor goals at both ends, the overall total of goals per match remains contained. The empirical Over 2.5 sits at 40%, indicating that the majority of recent fixtures finish under the 3-goal threshold, despite a few notable exceptions.",
+      "ai_form_summary": "Catanzaro affiche une moyenne de 2.25 buts par match sur la saison et Empoli 1.5.",
+      "ai_form_summary_en": "Catanzaro shows a season goal average of 2.25 per match and Empoli 1.5.",
       "ai_reasons": [
-        "L'Over 2.5 empirique est de 0.4 sur l'échantillon analysé.",
-        "Catanzaro n'a inscrit que 7 buts lors de ses 5 derniers matchs.",
-        "Empoli maintient un profil de scores serrés malgré des buts encaissés."
+        "L'empirique Over 2.5 est de 40% pour les deux équipes sur l'échantillon.",
+        "Malgré les buts encaissés, la production offensive reste modérée (7 buts pour Catanzaro, 8 pour Empoli en 5 matchs)."
       ],
       "ai_risks": [
         "Les statistiques globales de buts encaissés (30 pour Catanzaro, 34 pour Empoli) pourraient favoriser un score élevé."
