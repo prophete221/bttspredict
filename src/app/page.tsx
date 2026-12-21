@@ -7,7 +7,7 @@ import { getInitialMatchCenterSeed } from '@/lib/predictions-static-feed'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Hero = dynamic(() => import('@/components/bttsbet/Hero'), { loading: () => null })
-const MatchCenter = dynamic(() => import('@/components/bttsbet/MatchCenter'), { loading: () => null })
+const MatchList = dynamic(() => import('@/components/bttsbet/MatchList'), { loading: () => null })
 const PerformanceDashboard = dynamic(() => import('@/components/bttsbet/PerformanceDashboard'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
 const ErrorBoundary = dynamic(() => import('@/components/bttsbet/ErrorBoundary'), { loading: () => null })
@@ -150,7 +150,7 @@ export default function Home() {
       <main id="main-content" className="relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <ErrorBoundary><Navbar /></ErrorBoundary>
         <ErrorBoundary><Hero /></ErrorBoundary>
-        <ErrorBoundary><MatchCenter initialFeed={matchCenterSeed} /></ErrorBoundary>
+        <ErrorBoundary><MatchList variant="home" initialFeed={matchCenterSeed} /></ErrorBoundary>
         <ErrorBoundary><PerformanceDashboard archiveSummary={getArchiveSummary()} /></ErrorBoundary>
 
         <section className="bp-home-summary" aria-labelledby="home-platform-summary">

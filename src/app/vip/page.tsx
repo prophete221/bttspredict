@@ -10,6 +10,7 @@ import VipWinHistory from './VipWinHistory'
 import VipJourneyModal from './VipJourneyModal'
 import VipCryptoCheckout from './VipCryptoCheckout'
 import './vip.css'
+import './vip-liquid-glass-2026.css'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })

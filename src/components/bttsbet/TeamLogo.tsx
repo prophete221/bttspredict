@@ -18,7 +18,10 @@ export default function TeamLogo({ src, name }: { src?: string; name: string }) 
       : 'loading'
   const isLoaded = status === 'loaded'
   const canTryImage = Boolean(logoSrc) && status !== 'error'
-  const initial = (name || '?').trim().slice(0, 3).toUpperCase() || '?'
+  const words = (name || '?').trim().split(/\s+/).filter(word => !/^(al|el|fc|sc|cf|ac)$/i.test(word))
+  const initial = (words.length > 1
+    ? `${words[0][0]}${words[words.length - 1][0]}`
+    : (words[0] ?? '?').slice(0, 3)).toUpperCase() || '?'
 
   useEffect(() => {
     const image = imageRef.current
@@ -87,7 +90,7 @@ export default function TeamLogo({ src, name }: { src?: string; name: string }) 
           style={{
             fontSize: '0.72rem',
             fontWeight: 900,
-            color: '#4CC38A',
+            color: '#bae6fd',
             letterSpacing: '0.02em',
           }}
         >

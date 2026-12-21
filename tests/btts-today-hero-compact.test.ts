@@ -18,12 +18,13 @@ describe('BTTS today hero compact platform layout', () => {
     expect(dashboard).not.toContain('btx-hero__kicker')
   })
 
-  it('uses concrete match-count labels and keeps the filter button accessible', () => {
-    expect(dashboard).toContain('Matchs avec pronostic')
-    expect(dashboard).toContain('Matches with predictions')
-    expect(dashboard).toContain('مباريات لها توقعات')
-    expect(dashboard).toContain('aria-controls="btx-dashboard-grid"')
-    expect(dashboard).toContain('aria-label={countAriaLabel}')
+  it('doublons retirés (validation Prophete 2026-12-21) : ni mini-calendrier ni pastilles marchés, filtres dates seuls, marchés BTTS/Over retirés', () => {
+    expect(dashboard).not.toContain('btx-mini-calendar')
+    expect(dashboard).not.toContain('btx-hero__market')
+    expect(dashboard).not.toContain('formatCurrentDateLabel')
+    expect(dashboard).toContain('btx-filters--dates')
+    expect(dashboard).not.toContain('btx-filters--markets')
+    expect(dashboard).not.toContain("id: 'all'")
   })
 
   it('uses a compact title, count tile and market pills at all viewports', () => {

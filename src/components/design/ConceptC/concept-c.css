@@ -288,7 +288,7 @@
 .cc3-xchip{flex:0 0 auto}
 
 /* Marqueur rouge des marchés complémentaires et icônes de tous les pronostics. */
-.cc3-xchip-label::before{content:'🔴';display:inline-block;margin-inline-end:5px;font-size:9px;vertical-align:1px}
+.cc3-xchip-label::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:6px;border-radius:999px;background:#f0a3a3;box-shadow:0 0 0 3px rgba(240,163,163,.12);vertical-align:1px}
 
 /* ════════════════════════════════════════════════════════════════════════════
    DÉCISION CLAIRE (2026-12-18, local) — présentation seulement.

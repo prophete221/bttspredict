@@ -8,6 +8,7 @@ import { localizedPath } from '@/lib/i18n'
 import VipMarketTeaser from './VipMarketTeaser'
 import TeamLogo from './TeamLogo'
 import '@/components/design/ConceptC/concept-c.css'
+import PremiumIcon from './PremiumIcon'
 
 type Locale = 'fr' | 'en' | 'ar'
 const COPY = {
@@ -66,7 +67,7 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
               </div>
               <div className="correct-score-card__match">
                 <div className="correct-score-card__team"><TeamLogo src={pick.homeLogo} name={pick.home} /><span>{pick.home}</span></div>
-                <div className="correct-score-card__score" aria-label="Exact score locked"><span aria-hidden="true">🔒 •-•</span></div>
+                <div className="correct-score-card__score" aria-label="Exact score locked"><span aria-hidden="true" className="inline-flex items-center gap-1"><PremiumIcon name="lock" size={15} />•-•</span></div>
                 <div className="correct-score-card__team"><TeamLogo src={pick.awayLogo} name={pick.away} /><span>{pick.away}</span></div>
               </div>
             </article>
@@ -90,7 +91,7 @@ export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
               }}
               homeLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.homeLogo} name={pick.home} /></span>}
               awayLogoSlot={<span className="cc3-logoslot"><TeamLogo src={pick.awayLogo} name={pick.away} /></span>}
-              extraMarkets={[{ id: 'exact-score', label: locale === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact', locked: true }]}
+              extraMarkets={[{ id: 'exact-score', label: locale === 'ar' ? 'النتيجة الدقيقة' : 'Score exact', locked: true }]}
               vipTeaserSlot={<VipMarketTeaser locale={locale} />}
               showIdBadge={false}
               dataAttributes={{

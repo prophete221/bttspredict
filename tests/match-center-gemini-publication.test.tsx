@@ -13,7 +13,6 @@ import { getInitialMatchCenterSeed } from '@/lib/predictions-static-feed'
 vi.mock('@/components/bttsbet/LanguageSwitcher', () => ({
   useLanguage: () => ({ lang: 'fr' }),
 }))
-vi.mock('@/components/bttsbet/ComboBuilder', () => ({ default: () => null }))
 vi.mock('@/components/bttsbet/BookmakerCardLinks', () => ({ default: () => null }))
 
 // Synthetic records only: these test validation, never generate production picks.

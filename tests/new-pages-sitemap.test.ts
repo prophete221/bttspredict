@@ -33,13 +33,15 @@ describe('routes publiques demandées', () => {
     }
   })
 
-  it('publie en arabe uniquement les cinq pages promotionnelles autorisées', () => {
+  it('publie en arabe uniquement les pages promotionnelles autorisées gardées au sitemap', () => {
     const arabicEntries = entries.filter((entry) => entry.url === 'https://bttspredict.com/ar' || entry.url.startsWith('https://bttspredict.com/ar/'))
-    expect(arabicEntries).toHaveLength(ARABIC_PROMO_PATHS.length)
+    // /bonus-888starz-btts221 : page conservée, retirée du sitemap (décision propriétaire 2026-12-21)
+    const sitemapPromoPaths = ARABIC_PROMO_PATHS.filter((path) => path !== '/bonus-888starz-btts221')
+    expect(arabicEntries).toHaveLength(sitemapPromoPaths.length)
     expect(arabicEntries.map((entry) => entry.url).sort()).toEqual(
-      ARABIC_PROMO_PATHS.map((path) => `https://bttspredict.com/ar${path}`).sort(),
+      sitemapPromoPaths.map((path) => `https://bttspredict.com/ar${path}`).sort(),
     )
-    for (const path of ARABIC_PROMO_PATHS) {
+    for (const path of sitemapPromoPaths) {
       const promo = entries.find((entry) => entry.url === `https://bttspredict.com/ar${path}`)
       expect(promo?.alternates?.languages).toMatchObject({
         fr: `https://bttspredict.com${path}`,

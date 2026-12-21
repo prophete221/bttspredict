@@ -4,8 +4,11 @@ import { COMPETITION_PAGES } from '@/lib/competition-pages'
 import { RESTORED_AR_PATHS } from '@/lib/arabic-restored-routes'
 import {
   COMPETITION_DEFINITIONS,
+  COMPETITION_FIXTURE,
+  buildCompetitionFixtureFeed,
   eligibleCompetitions,
   failureAnnotation,
+  hasEligibleGeminiPick,
   pickInteractionCardIndex,
   selectCompetitionRoutes,
 } from '../scripts/visual-audit-prediction-cards-lib.mjs'
@@ -56,17 +59,25 @@ describe('audit visuel cartes : sélection compétition selon le flux du jour', 
   it('données réelles du jour : 3 routes compétition éligibles, jamais une ligue absente', () => {
     const selection = selectCompetitionRoutes(realFeed, auditClock)
     expect(selection.routes).toHaveLength(3)
-    expect(selection.eligible.length).toBeGreaterThan(0)
-    const eligibleSlugs = selection.eligible.map((entry: { slug: string }) => entry.slug)
-    for (const route of selection.routes) {
-      const slug = route.route.split('/').pop()
-      expect(eligibleSlugs).toContain(slug)
+    if (selection.mode === 'real-feed') {
+      expect(selection.eligible.length).toBeGreaterThan(0)
+      const eligibleSlugs = selection.eligible.map((entry: { slug: string }) => entry.slug)
+      for (const route of selection.routes) {
+        const slug = route.route.split('/').pop()
+        expect(eligibleSlugs).toContain(slug)
+      }
+    } else {
+      // Fixture explicite seulement quand le flux du jour ne peut pas
+      // prouver les routes/états ; jamais un périmètre réduit.
+      expect(selection.mode).toBe('fixture')
+      expect(selection.reason).toBeTruthy()
+      expect(selection.routes[0].route).toBe(`/competitions/${COMPETITION_FIXTURE.slug}`)
     }
     // Régression 2026-12-19 : aucun match de Serie A dans le flux, donc
     // aucune route Serie A ne doit être exigée ce jour-là.
     const serieAInFeed = [...(realFeed.free ?? []), ...(realFeed.predictions ?? [])]
       .some((row: { league?: string }) => row.league === 'Serie A')
-    if (!serieAInFeed) {
+    if (!serieAInFeed && selection.mode === 'real-feed') {
       expect(selection.routes.map((route: { route: string }) => route.route).join(' '))
         .not.toContain('serie-a')
     }
@@ -77,8 +88,8 @@ describe('audit visuel cartes : sélection compétition selon le flux du jour', 
       date: '2026-12-19',
       free: [
         geminiRow({ league: 'Liga Portugal', date: '2026-12-19', time: '18:45' }),
-        geminiRow({ league: 'Premier League', date: '2026-12-19', time: '17:30' }),
-        geminiRow({ league: 'Serie A', date: '2026-12-21', time: '20:45' }),
+        geminiRow({ league: 'Premier League', date: '2026-12-19', time: '17:30', home: 'Brighton & Hove Albion', away: 'Wolverhampton Wanderers' }),
+        geminiRow({ league: 'Scottish Premiership', date: '2026-12-21', time: '20:45' }),
       ],
     }
     const selection = selectCompetitionRoutes(feed, '2026-12-19T08:00:00.000Z')
@@ -93,19 +104,20 @@ describe('audit visuel cartes : sélection compétition selon le flux du jour', 
     const feed = {
       date: '2026-12-19',
       free: [
-        geminiRow({ league: 'Liga Portugal', date: '2026-12-19', time: '18:45' }),
-        geminiRow({ league: 'Ligue 1', date: '2026-12-19', time: '20:45' }),
+        geminiRow({ league: 'Liga Portugal', date: '2026-12-19', time: '18:45', home: 'Brighton & Hove Albion', away: 'Wolverhampton Wanderers' }),
+        geminiRow({ league: 'Jupiler Pro League', date: '2026-12-19', time: '20:45' }),
       ],
     }
     const selection = selectCompetitionRoutes(feed, '2026-12-19T08:00:00.000Z')
+    expect(selection.mode).toBe('real-feed')
     expect(selection.routes.map((route: { route: string }) => route.route)).toEqual([
       '/competitions/liga-portugal',
       '/en/competitions/liga-portugal',
-      '/competitions/ligue-1',
+      '/competitions/jupiler-pro-league',
     ])
   })
 
-  it('échoue explicitement quand aucune compétition éligible n’existe', () => {
+  it('fixture explicite quand aucune compétition éligible affichable n’existe', () => {
     const feed = {
       date: '2026-12-19',
       free: [
@@ -116,14 +128,66 @@ describe('audit visuel cartes : sélection compétition selon le flux du jour', 
       ],
     }
     expect(eligibleCompetitions(feed, '2026-12-19T08:00:00.000Z')).toEqual([])
-    expect(() => selectCompetitionRoutes(feed, '2026-12-19T08:00:00.000Z'))
-      .toThrow(/no eligible competition/)
+    const selection = selectCompetitionRoutes(feed, '2026-12-19T08:00:00.000Z')
+    expect(selection.mode).toBe('fixture')
+    expect(selection.reason).toMatch(/no eligible competition/)
+    expect(selection.routes).toHaveLength(3)
+    expect(selection.routes.map((route: { route: string }) => route.route)).toEqual([
+      '/competitions/austrian-bundesliga',
+      '/en/competitions/austrian-bundesliga',
+      '/ar/competitions/austrian-bundesliga',
+    ])
   })
 
-  it('échoue plutôt que de réduire le périmètre avec une seule compétition sans arabe', () => {
+  it('régression 2026-12-21 : Premier League à +6 hors fenêtre page, fixture, pas de route PL', () => {
+    // Feed exact de main b660736 : seul match compétition éligible le
+    // 2026-12-27, page compétition limitée aux onglets +0/+1/+2.
+    const feed = {
+      date: '2026-12-21',
+      free: [geminiRow({
+        league: 'Premier League', date: '2026-12-27', time: '19:00',
+        home: 'Crystal Palace', away: 'Arsenal',
+      })],
+    }
+    expect(eligibleCompetitions(feed, '2026-12-21T08:00:00.000Z')).toEqual([])
+    const selection = selectCompetitionRoutes(feed, '2026-12-21T08:00:00.000Z')
+    expect(selection.mode).toBe('fixture')
+    expect(selection.routes.map((route: { route: string }) => route.route).join(' '))
+      .not.toContain('premier-league')
+  })
+
+  it('match à +1/+2 : route réelle avec dayOffset pour cliquer le bon onglet date', () => {
+    const feed = {
+      date: '2026-12-19',
+      free: [
+        geminiRow({
+          league: 'Premier League', date: '2026-12-21', time: '17:30',
+          home: 'Brighton & Hove Albion', away: 'Wolverhampton Wanderers',
+        }),
+        geminiRow({ league: 'Scottish Premiership', date: '2026-12-21', time: '20:45' }),
+      ],
+    }
+    const selection = selectCompetitionRoutes(feed, '2026-12-19T08:00:00.000Z')
+    expect(selection.mode).toBe('real-feed')
+    expect(selection.routes[0]).toMatchObject({ route: '/competitions/premier-league', dayOffset: 2 })
+  })
+
+  it('fixture : lignes valides au gate Gemini, noms longs équipe et ligue', () => {
+    const fixture = buildCompetitionFixtureFeed('2026-12-21T08:00:00.000Z')
+    expect(fixture.date).toBe('2026-12-21')
+    expect(fixture.free).toHaveLength(2)
+    for (const row of fixture.free) expect(hasEligibleGeminiPick(row)).toBe(true)
+    expect(COMPETITION_FIXTURE.home.length).toBeGreaterThanOrEqual(18)
+    expect(COMPETITION_FIXTURE.league.length).toBeGreaterThanOrEqual(18)
+    expect(eligibleCompetitions(fixture, '2026-12-21T08:00:00.000Z')[0])
+      .toMatchObject({ slug: 'austrian-bundesliga', dayOffset: 0 })
+  })
+
+  it('fixture plutôt que périmètre réduit avec une seule compétition sans arabe', () => {
     const feed = { date: '2026-12-19', free: [geminiRow({ league: 'Liga Portugal', date: '2026-12-19' })] }
-    expect(() => selectCompetitionRoutes(feed, '2026-12-19T08:00:00.000Z'))
-      .toThrow(/cannot assemble 3 competition routes/)
+    const selection = selectCompetitionRoutes(feed, '2026-12-19T08:00:00.000Z')
+    expect(selection.mode).toBe('fixture')
+    expect(selection.routes).toHaveLength(3)
   })
 })
 
@@ -175,5 +239,8 @@ describe('audit visuel cartes : horloge déterministe', () => {
     const script = readFileSync('scripts/visual-audit-prediction-cards.mjs', 'utf8')
     expect(script).toContain('["competition", "home", "btts", "correct-score"].includes(item.kind) ? AUDIT_CLOCK_ISO : null')
     expect(script).toContain('longLeagueNames')
+    expect(script).toContain('predictions-competitions.json')
+    expect(script).toContain('competitionSelection.mode === "fixture"')
+    expect(script).toContain('item.dayOffset > 0')
   })
 })

@@ -47,7 +47,7 @@ export function RateBar({ label, rate, won, lost, lang, color = '#2F7DFF', note 
         )}
       </div>
       <div className="mt-1 text-xs text-[#9DABBB]">
-        <span className="tracking-win-text">{won} {outcomes.won}</span> · {lost} {outcomes.lost} · {total} {verifiedWord}
+        <span className="tracking-win-text">{won} {outcomes.won}</span> · <span className="tracking-loss-text">{lost} {outcomes.lost}</span> · {total} {verifiedWord}
         {total > 0 && total < 30 && (
           <span className="ml-2 px-1.5 py-0.5 rounded text-[12px]" style={{ backgroundColor: 'rgba(251,191,36,0.12)', color: '#D9A548' }}>
             {lang === 'fr' ? 'échantillon faible' : lang === 'ar' ? 'عينة صغيرة' : 'small sample'}
@@ -88,7 +88,7 @@ export function RateBar({ label, rate, won, lost, lang, color = '#2F7DFF', note 
       </div>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#9DABBB]">
         <span className="tracking-win-text"><span className="inline-block w-2 h-2 rounded-full mr-1 align-middle tracking-win-dot" style={{ backgroundColor: '#4CC38A' }} />{labels.won} : {won}</span>
-        <span><span className="inline-block w-2 h-2 rounded-full mr-1 align-middle" style={{ backgroundColor: '#F87171' }} />{labels.lost} : {lost}</span>
+        <span className="tracking-loss-text"><span className="inline-block w-2 h-2 rounded-full mr-1 align-middle tracking-loss-dot" style={{ backgroundColor: '#F87171' }} />{labels.lost} : {lost}</span>
         {pending > 0 && labels.pending && (
           <span><span className="inline-block w-2 h-2 rounded-full mr-1 align-middle" style={{ backgroundColor: '#D9A548' }} />{labels.pending} : {pending}</span>
         )}

@@ -5,6 +5,7 @@ import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import AnimatedTitle from './HeroWordmark'
 import MovingGradientButton from './MovingGradientButton'
+import PremiumIcon from './PremiumIcon'
 
 /**
  * Hero v4 — « signal terminal » premium.
@@ -97,11 +98,12 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                 
               </MovingGradientButton>
               <div className="hp-hero__history-actions">
-                <a href={localizedPath('/historique', lang)} data-cta="hero-history" className="hp-btn-ghost">{t.home2.heroCtaSecondary}</a>
-                <a href={`${localizedPath('/vip', lang === 'ar' ? 'en' : lang)}#historique-vip`} data-cta="hero-vip-history" className="hp-btn-vip-history" aria-label={lang === 'en' ? 'View VIP prediction history' : lang === 'ar' ? 'عرض سجل توقعات VIP' : 'Consulter l’historique des pronostics VIP'}>
-                  <span className="hp-btn-vip-history__spark" aria-hidden="true">✦</span>
-                  {lang === 'en' ? 'VIP history' : lang === 'ar' ? 'سجل VIP' : 'Historique VIP'}
-                  <span className="hp-btn-vip-history__tag" aria-hidden="true">VIP</span>
+                <a href={localizedPath('/historique', lang)} data-cta="hero-history" className="hp-btn-ghost" aria-label={lang === 'en' ? 'View the free prediction history' : lang === 'ar' ? 'عرض سجل التوقعات المجانية' : 'Consulter l’historique des pronostics gratuits'}>
+                  {lang === 'en' ? 'Free prediction history' : lang === 'ar' ? 'سجل التوقعات المجانية' : 'Historique pronostics gratuits'}
+                </a>
+                <a href={`${localizedPath('/vip', lang)}#historique-vip`} data-cta="hero-vip-history" className="hp-btn-vip-history" aria-label={lang === 'en' ? 'View the VIP prediction history' : lang === 'ar' ? 'عرض سجل توقعات VIP' : 'Consulter l’historique des pronostics VIP'}>
+                  <span className="hp-btn-vip-history__spark" aria-hidden="true"><PremiumIcon name="spark" size={13} /></span>
+                  {lang === 'en' ? 'VIP prediction history' : lang === 'ar' ? 'سجل توقعات VIP' : 'Historique pronostics VIP'}
                 </a>
               </div>
             </div>

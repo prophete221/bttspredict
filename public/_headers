@@ -29,3 +29,7 @@
 /ai.txt
   Cache-Control: public, max-age=86400
   Content-Type: text/plain
+
+/markdown/*
+  Cache-Control: public, max-age=86400
+  Content-Type: text/markdown; charset=utf-8

@@ -27,7 +27,7 @@
  * l'interactif (partage, logos réels, teaser VIP) arrive en ReactNode slots.
  */
 
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { getDakarMatchStatus, getDakarDayDiff, parseDakarDateTime } from '@/lib/dakar-date'
@@ -104,8 +104,8 @@ const MARKET_O25 = 'O2.5'
 
 const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
   fr: {
-    matchSheet: '📋 Fiche du match',
-    analyse: '🧠 Analyse et données',
+    matchSheet: 'Fiche du match',
+    analyse: 'Analyse et données',
     noMarkets: 'Marchés en préparation — aucune donnée disponible',
     unavailable: 'Action indisponible — lien non configuré',
     extraMarketsAria: 'Marchés complémentaires du match',
@@ -115,11 +115,11 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     odds: 'Cote',
   },
   en: {
-    matchSheet: '📋 Match sheet',
-    analyse: '🧠 Analysis & data',
+    matchSheet: 'Match sheet',
+    analyse: 'Analysis & data',
     soon: 'Upcoming',
-    live: '⚡ LIVE',
-    done: '🏁 Finished',
+    live: 'LIVE',
+    done: 'Finished',
     yes: 'Yes',
     no: 'No',
     noMarkets: 'Markets in preparation — no data available',
@@ -131,11 +131,11 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     odds: 'Odds',
   },
   ar: {
-    matchSheet: '📋 بطاقة المباراة',
-    analyse: '🧠 التحليل والبيانات',
+    matchSheet: 'بطاقة المباراة',
+    analyse: 'التحليل والبيانات',
     soon: 'قادمة',
-    live: '⚡ مباشر',
-    done: '🏁 انتهت',
+    live: 'مباشر',
+    done: 'انتهت',
     yes: 'نعم',
     no: 'لا',
     noMarkets: 'الأسواق قيد الإعداد — لا توجد بيانات متاحة',
@@ -150,8 +150,8 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
 
 function marketVisualName(market: 'BTTS' | 'O2.5', lang: Locale, overrides?: Partial<Record<'BTTS' | 'O2.5', string>>): string {
   if (overrides?.[market]) return overrides[market]!
-  if (market === MARKET_BTTS) return `🎯 ${MARKET_BTTS}`
-  return lang === 'ar' ? '🎯 أكثر من 2.5' : '🎯 Over 2.5'
+  if (market === MARKET_BTTS) return `${MARKET_BTTS}`
+  return lang === 'ar' ? 'أكثر من 2.5' : 'Over 2.5'
 }
 
 function marketAriaName(market: 'BTTS' | 'O2.5', lang: Locale, overrides?: Partial<Record<'BTTS' | 'O2.5', string>>): string {
@@ -209,14 +209,14 @@ function buildExtraMarketRows(
     total: lang === 'en' ? 'Match total' : lang === 'ar' ? 'إجمالي المباراة' : 'Total du match',
   }
   for (const market of ['corners', 'cards'] as const) {
-    const icon = market === 'corners' ? '🚩' : '🟨'
+    const icon = ''
     for (const side of ['home', 'away', 'total'] as const) {
       const pick = xm[market]?.[side]
       if (pick && validProbability(pick.probability)) {
         const team = side === 'home' ? home : side === 'away' ? away : secondaryLabels.total
         rows.push({
           id: `${market}-${side}`,
-          label: `${includeIcons ? `${icon} ` : ''}${secondaryLabels[market]} · ${team}`,
+          label: `${secondaryLabels[market]} · ${team}`,
           selection: `${pick.selection} ${pick.line ?? ''}`.trim(),
           prob: pct(pick.probability),
         })
@@ -230,7 +230,7 @@ function buildExtraMarketRows(
     // jamais rendues côté visiteur, même si une donnée brute réapparaissait.
     rows.push({
       id: 'exact-score',
-      label: includeIcons ? (lang === 'en' ? '🎯 Exact score' : lang === 'ar' ? '🎯 النتيجة الدقيقة' : '🎯 Score exact') : (lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact'),
+      label: includeIcons ? (lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact') : (lang === 'en' ? 'Exact score' : lang === 'ar' ? 'النتيجة الدقيقة' : 'Score exact'),
       locked: true,
     })
   }
@@ -239,7 +239,7 @@ function buildExtraMarketRows(
   if (scorer) {
     rows.push({
       id: 'scorer',
-      label: includeIcons ? (lang === 'en' ? '🥅 Possible scorer' : lang === 'ar' ? '🥅 الهداف المحتمل' : '🥅 Buteur possible') : (lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible'),
+      label: includeIcons ? (lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible') : (lang === 'en' ? 'Possible scorer' : lang === 'ar' ? 'الهداف المحتمل' : 'Buteur possible'),
       selection: scorer.name,
       prob: pct(scorer.probability),
     })
@@ -304,7 +304,7 @@ function buildVerifiedResult(aiPicks: MatchData['aiPicks'], lang: Locale): {
     homeScore: score.home,
     awayScore: score.away,
     results: settled.map(({ pick, status }) => ({
-      name: pick.market === 'BTTS' ? '🎯 BTTS' : (lang === 'ar' ? '🎯 أكثر من 2.5' : '🎯 Over 2.5'),
+      name: pick.market === 'BTTS' ? 'BTTS' : (lang === 'ar' ? 'أكثر من 2.5' : 'Over 2.5'),
       ok: status === 'WON',
       note: `${status === 'WON' ? wonLabel : lostLabel} · ${score.label}`,
     })),
@@ -412,10 +412,61 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   const [selectedMarketId, setSelectedMarketId] = useState<string | undefined>(undefined)
   const [copyState, setCopyState] = useState<'idle' | 'success' | 'failed'>('idle')
   const copyTimer = useRef<number | undefined>(undefined)
+  const reflectionFrame = useRef<number | undefined>(undefined)
+  const cardWrapRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
+  const [pressed, setPressed] = useState(false)
+  /* Carte vivante immersive : entrée à l'écran (barres qui se remplissent,
+     logos qui flottent) + inclinaison 3D douce qui suit le scroll, comme
+     si la carte regardait le visiteur passer. Aucune donnée touchée. */
+  useEffect(() => {
+    const el = cardWrapRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') { setInView(true); return }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let scrollFrame: number | undefined
+    const applyScrollTilt = () => {
+      scrollFrame = undefined
+      if (reduced) return
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight || 1
+      const progress = Math.max(-1, Math.min(1, ((rect.top + rect.height / 2) - vh / 2) / (vh / 2)))
+      el.style.setProperty('--scroll-tilt', `${(-progress * 2.4).toFixed(2)}deg`)
+      el.style.setProperty('--scroll-lift', `${(Math.abs(progress) * 6).toFixed(1)}px`)
+    }
+    const onScroll = () => {
+      if (scrollFrame !== undefined) return
+      scrollFrame = window.requestAnimationFrame(applyScrollTilt)
+    }
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          setInView(true)
+          applyScrollTilt()
+          window.addEventListener('scroll', onScroll, { passive: true })
+        } else {
+          window.removeEventListener('scroll', onScroll)
+        }
+      }
+    }, { threshold: 0.18, rootMargin: '40px 0px' })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      if (scrollFrame !== undefined) window.cancelAnimationFrame(scrollFrame)
+    }
+  }, [])
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setClientNow(Date.now()))
-    return () => window.cancelAnimationFrame(frame)
-  }, [])
+    // Compte à rebours vivant : une mise à jour douce toutes les 30 secondes,
+    // seulement quand aucun horodatage figé n'est fourni par le parent.
+    const timer = typeof now === 'number'
+      ? undefined
+      : window.setInterval(() => setClientNow(Date.now()), 30000)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      if (timer !== undefined) window.clearInterval(timer)
+    }
+  }, [now])
   useEffect(() => () => {
     if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current)
   }, [])
@@ -489,7 +540,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
 
   const analysisPanel = hasDetails
     ? {
-        summary: cardLabels.analyse ?? '🧠 Analyse et données',
+        summary: cardLabels.analyse ?? 'Analyse et données',
         onToggle: (open: boolean) => { if (open) onAnalysisOpen?.() },
         content: (
           <>
@@ -574,7 +625,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     home: match.home,
     away: match.away,
     markets: markedMarketRows,
-    oddsLabel: oddsTiles.length > 0 ? (oddsHeadingOverride ?? (oddsProvider ? `💰 ${oddsProvider}` : undefined)) : undefined,
+    oddsLabel: oddsTiles.length > 0 ? (oddsHeadingOverride ?? (oddsProvider ? `${oddsProvider}` : undefined)) : undefined,
     odds: oddsTiles.length > 0 ? oddsTiles : undefined,
     homeScore: displayResult?.homeScore,
     awayScore: displayResult?.awayScore,
@@ -618,8 +669,46 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
     copyTimer.current = window.setTimeout(() => setCopyState('idle'), 2400)
   }
 
+  // Lumière + inclinaison 3D qui suivent doucement le doigt ou la souris
+  // (throttlé par rAF) : la carte vit sous la main du visiteur.
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = event.currentTarget
+    const rect = el.getBoundingClientRect()
+    const x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100
+    const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100
+    if (reflectionFrame.current !== undefined) return
+    reflectionFrame.current = window.requestAnimationFrame(() => {
+      reflectionFrame.current = undefined
+      el.style.setProperty('--mx', `${x.toFixed(1)}%`)
+      el.style.setProperty('--my', `${y.toFixed(1)}%`)
+      el.style.setProperty('--tilt-y', `${(((x - 50) / 50) * 3.2).toFixed(2)}deg`)
+      el.style.setProperty('--tilt-x', `${(((50 - y) / 50) * 2.6).toFixed(2)}deg`)
+      el.style.setProperty('--par-x', `${(((x - 50) / 50) * 5).toFixed(1)}px`)
+      el.style.setProperty('--par-y', `${(((y - 50) / 50) * 4).toFixed(1)}px`)
+    })
+  }
+  const handlePointerLeave = (event: PointerEvent<HTMLDivElement>) => {
+    const el = event.currentTarget
+    el.style.setProperty('--tilt-x', '0deg')
+    el.style.setProperty('--tilt-y', '0deg')
+    el.style.setProperty('--par-x', '0px')
+    el.style.setProperty('--par-y', '0px')
+    setPressed(false)
+  }
+
   return (
-    <div className="btx-rev" onClick={handleCardClick} style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms`, opacity: dimmed ? 0.85 : undefined }}>
+    <div
+      ref={cardWrapRef}
+      className={`btx-rev btx-live${inView ? ' is-inview' : ''}${pressed ? ' is-pressed' : ''}`}
+      onClick={handleCardClick}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      onPointerCancel={() => setPressed(false)}
+      style={{ ['--d' as string]: `${Math.min(index, 8) * 40}ms`, opacity: dimmed ? 0.85 : undefined }}
+    >
       <PredictionCardCompact
         data={cc3Data}
         labels={cardLabels}

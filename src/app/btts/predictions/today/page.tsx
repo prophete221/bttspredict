@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
-import BttsTodayDashboard from '@/components/bttsbet/BttsTodayDashboard'
+import MatchList from '@/components/bttsbet/MatchList'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 import { buildBttsTodayDashboardData } from '@/lib/btts-today-dashboard-data'
 import { readPublicPredictionsPayload } from '@/lib/predictions-static-feed'
@@ -58,7 +58,7 @@ export default function BTTSPredictionsTodayPage() {
       <main id="main-content" className="flex-1">
         <h1 className="sr-only">Pronostics BTTS du jour</h1>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(predictionList).replace(/</g, '\\u003c') }} />
-        <BttsTodayDashboard initialDashboard={initialDashboard} initialNow={initialNow} />
+        <MatchList variant="dashboard" initialDashboard={initialDashboard} initialNow={initialNow} />
         <PromoCodeSection lang="fr" />
       </main>
       <Footer />

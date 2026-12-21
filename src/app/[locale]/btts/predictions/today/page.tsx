@@ -10,7 +10,7 @@ import { buildBttsTodayDashboardData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
-const BttsTodayDashboard = dynamic(() => import('@/components/bttsbet/BttsTodayDashboard'), { loading: () => null, ssr: true })
+const MatchList = dynamic(() => import('@/components/bttsbet/MatchList'), { loading: () => null, ssr: true })
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -64,7 +64,7 @@ export default async function LocalizedBttsTodayPage({ params }: { params: Promi
       <main id="main-content" className="flex-1">
         <h1 className="sr-only">BTTS Predictions Today</h1>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(predictionList).replace(/</g, '\\u003c') }} />
-        <BttsTodayDashboard initialLocale={value as Locale} initialDashboard={initialDashboard} initialNow={initialNow} />
+        <MatchList variant="dashboard" initialLocale={value as Locale} initialDashboard={initialDashboard} initialNow={initialNow} />
         <PromoCodeSection lang={value as Locale} />
       </main>
       <Footer />

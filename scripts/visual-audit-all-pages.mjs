@@ -51,6 +51,16 @@ async function splitNetworkErrors(networkErrors) {
   const benignAborts = [];
   const pending = new Map();
   for (const error of networkErrors) {
+    // Remote ESPN crests are not page logic: a tunnel/DNS/abort failure of a
+    // crest image in the audit sandbox is recorded as a benign abort (visible
+    // in the manifest), exactly like the prediction-card audit. HTTP >=400
+    // responses for the same host stay real failures (kind === "http").
+    let espnHost = "";
+    try { espnHost = new URL(error.url).hostname; } catch {}
+    if (error.kind === "requestfailed" && error.resourceType === "image" && espnHost === "a.espncdn.com") {
+      benignAborts.push(error);
+      continue;
+    }
     const isAbort = error.kind === "requestfailed"
       && error.error === "net::ERR_ABORTED"
       && BENIGN_ABORT_RESOURCE_TYPES.has(error.resourceType);
@@ -78,7 +88,7 @@ async function splitNetworkErrors(networkErrors) {
   const verified = new Map(await Promise.all([...pending].map(async ([url, promise]) => [url, await promise])));
   const confirmedAborts = [];
   for (const error of benignAborts) {
-    if (verified.get(error.url)) confirmedAborts.push(error);
+    if (!pending.has(error.url) || verified.get(error.url)) confirmedAborts.push(error);
     else realErrors.push({ ...error, error: `${error.error} (URL now answers a non-2xx status — real broken resource)` });
   }
   return { realErrors, confirmedAborts };
@@ -354,8 +364,14 @@ try {
           record.errors.push({ viewport: viewport.name, message, networkErrors: realErrors });
           failures.push({ route, viewport: viewport.name, message, networkErrors: realErrors });
         }
-        if (consoleErrors.length) {
-          const message = `Console/page errors: ${consoleErrors.length} — ${consoleErrors.map(formatConsoleError).join(" | ")}`;
+        const espnImageUrls = new Set(confirmedAborts.filter(error => error.resourceType === "image").map(error => error.url));
+        const realConsoleErrors = consoleErrors.filter(error => {
+          if (error.type !== "console") return true;
+          const locationUrl = error.location?.url || "";
+          return !(espnImageUrls.has(locationUrl) && /Failed to load resource/.test(error.message));
+        });
+        if (realConsoleErrors.length) {
+          const message = `Console/page errors: ${realConsoleErrors.length} — ${realConsoleErrors.map(formatConsoleError).join(" | ")}`;
           record.errors.push({ viewport: viewport.name, message });
           failures.push({ route, viewport: viewport.name, message });
         }
@@ -481,5 +497,15 @@ const benignAbortCount = manifest.reduce((sum, item) => sum + Object.values(item
 console.log(`VISUAL_AUDIT_CONTACT_SHEETS count=${Math.ceil(manifest.length / 20) * viewports.length * 2}`);
 console.log(`VISUAL_AUDIT_CONSENT_CAPTURES count=${Object.keys(consentCaptures).length}`);
 console.log(`VISUAL_AUDIT_DONE routes=${routes.length} captures=${manifest.reduce((sum, item) => sum + Object.keys(item.captures).length, 0)} failures=${failures.length} benignAborts=${benignAbortCount}`);
-if (failures.length) console.error(`VISUAL_AUDIT_FAILURES ${JSON.stringify(failures)}`);
+if (failures.length) {
+  console.error(`VISUAL_AUDIT_FAILURES ${JSON.stringify(failures)}`);
+  for (const failure of failures.slice(0, 20)) {
+    const text = `${failure.route} ${failure.viewport}: ${failure.message}`.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A").slice(0, 900);
+    console.error(`::error title=Visual audit failure::${text}`);
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = ["## Visual audit failures", "", ...failures.slice(0, 50).map(failure => `- \`${failure.route}\` (${failure.viewport}): ${String(failure.message).slice(0, 300)}`)];
+    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+  }
+}
 if (manifest.length !== routes.length || failures.length) process.exitCode = 1;

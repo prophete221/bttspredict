@@ -8,7 +8,7 @@ import {
   formatTime,
   getMatchStatus,
   getTimeUntilMatch,
-} from '@/components/bttsbet/LiveTicker'
+} from '@/lib/dakar-date'
 
 describe('dates métier Africa/Dakar', () => {
   test('reste sur la date Dakar malgré un fuseau navigateur différent', () => {

@@ -3,7 +3,7 @@
 /**
  * VectorWordmark — wordmark animé interactif (style « Vector Wordmark » Originkit).
  *
- * ⚙️ Moteur v5 — Canvas 2D (remplace le moteur WebGL qui ne rendait jamais en
+ * Moteur v5 — Canvas 2D (remplace le moteur WebGL qui ne rendait jamais en
  * production : le titre restait en repli statique). Le rendu 2D est garanti
  * sur tous les navigateurs, y compris mobiles sans WebGL stable.
  *

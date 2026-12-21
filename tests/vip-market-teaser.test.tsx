@@ -17,7 +17,7 @@ describe('CTA VIP pour un marché sans décision Gemini', () => {
   it.each([
     ['fr', 'Débloquer VIP', '/vip'],
     ['en', 'Unlock VIP', '/en/vip'],
-    ['ar', 'Unlock VIP', '/en/vip'],
+    ['ar', 'افتح VIP', '/ar/vip'],
   ] as const)('remplace le tiret par un lien localisé en %s, sans créer de marché verrouillé supplémentaire', (locale, label, href) => {
     const { container } = render(
       <>
@@ -132,7 +132,6 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
       'https://bttspredict.com/ar/code-promo-1xbet',
       'https://bttspredict.com/ar/code-promo-linebet',
       'https://bttspredict.com/ar/code-promo-melbet',
-      'https://bttspredict.com/ar/bonus-888starz-btts221',
     ].sort())
   })
 

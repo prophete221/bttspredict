@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, CalendarDays, Trophy } from 'lucide-react'
 import { localizedPath, type Locale } from '@/lib/i18n'
@@ -9,6 +9,7 @@ import { formatCompetitionDate, type CompetitionFeedSnapshot, type CompetitionMa
 import { useCompetitionFeed } from './useCompetitionFeed'
 import ConceptCMatchCard from './ConceptCMatchCard'
 import { resolveTeamLogo } from '@/lib/teamLogos'
+import { formatCompactDayOffsetLabel } from '@/lib/dakar-date'
 import type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
@@ -45,7 +46,16 @@ export default function CompetitionPageContent({ competition, locale, initialFee
   const feed = useCompetitionFeed(initialFeed)
   const matches = feed.matches[competition.slug] || []
   const [selectedDayOffset, setSelectedDayOffset] = useState(0)
-  const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Abidjan', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+  const [nowTs, setNowTs] = useState<number>(() => {
+    const parsed = initialFeed?.lastUpdated ? Date.parse(initialFeed.lastUpdated) : NaN
+    return Number.isFinite(parsed) ? parsed : 0
+  })
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setNowTs(Date.now()))
+    const timer = window.setInterval(() => setNowTs(Date.now()), 60_000)
+    return () => { window.cancelAnimationFrame(frame); window.clearInterval(timer) }
+  }, [])
+  const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Abidjan', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(nowTs))
   const todayIso = `${dateParts.find(part => part.type === 'year')?.value}-${dateParts.find(part => part.type === 'month')?.value}-${dateParts.find(part => part.type === 'day')?.value}`
   const selectedDateObject = new Date(`${todayIso}T12:00:00.000Z`)
   selectedDateObject.setUTCDate(selectedDateObject.getUTCDate() + selectedDayOffset)
@@ -77,7 +87,7 @@ export default function CompetitionPageContent({ competition, locale, initialFee
           <section className="mt-8" aria-labelledby="competition-fixtures-heading">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><h2 id="competition-fixtures-heading" className="text-xl sm:text-2xl font-bold">{copy.scheduled}</h2><span className="text-xs text-[var(--at-text-3)]">{copy.time}</span></div>
             <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={locale === 'fr' ? 'Date des pronostics' : locale === 'en' ? 'Prediction date' : 'تاريخ التوقعات'}>
-              {[0, 1, 2].map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[var(--at-accent-bright)] bg-[var(--at-accent-bright)] text-[#08111B]' : 'border-[var(--at-line-strong)] bg-[var(--at-surface-1)] text-[var(--at-text-2)]'}`}>{locale === 'fr' ? ["Aujourd'hui", 'Demain', 'Après-demain'][offset] : locale === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'][offset] : ['اليوم', 'غداً', 'بعد غد'][offset]}</button>)}
+              {[0, 1, 2].map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[var(--at-accent-bright)] bg-[var(--at-accent-bright)] text-[#08111B]' : 'border-[var(--at-line-strong)] bg-[var(--at-surface-1)] text-[var(--at-text-2)]'}`}>{formatCompactDayOffsetLabel(locale, offset, new Date(nowTs))}</button>)}
             </div>
             {feed.status !== 'ready' ? <p role="status" className="rounded-2xl border border-[var(--at-line)] bg-[var(--at-surface-1)] p-6 text-sm text-[var(--at-text-2)]">{feed.status === 'loading' ? copy.loading : copy.error}</p>  : visibleMatches.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{visibleMatches.map((match, index) => <MatchCard key={`${match.date}|${match.home}|${match.away}`} match={match} locale={locale} index={index} />)}</div>

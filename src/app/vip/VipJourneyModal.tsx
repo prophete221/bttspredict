@@ -9,6 +9,7 @@ import { localizedPath, type Locale } from '@/lib/i18n'
 import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import { isValidTelegramInvite, VipTelegramInviteCta } from './VipTelegramInviteCta'
 import { TelegramLogo, WhatsAppLogo } from './ChannelLogos'
+import PremiumIcon from '@/components/bttsbet/PremiumIcon'
 
 type PartnerId = typeof BOOKMAKERS[number]['id']
 type Step = 1 | 2 | 3 | 4
@@ -619,7 +620,7 @@ export default function VipUnlockModal({
                           <img src={item.logoFull} alt="" width={48} height={34} />
                           <span className="vip-access-flow__partner-name">{copy.partnerNames[item.id]}</span>
                           {index < 2 && <span className="vip-access-flow__priority">{copy.priority}</span>}
-                          {selectedBookmaker === item.id && <span aria-hidden="true" className="vip-access-flow__check">✓</span>}
+                          {selectedBookmaker === item.id && <span aria-hidden="true" className="vip-access-flow__check"><PremiumIcon name="check" size={13} /></span>}
                         </button>
                       ))}
                     </div>

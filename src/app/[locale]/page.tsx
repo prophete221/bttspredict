@@ -10,7 +10,7 @@ import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-me
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Hero = dynamic(() => import('@/components/bttsbet/Hero'), { loading: () => null })
-const MatchCenter = dynamic(() => import('@/components/bttsbet/MatchCenter'), { loading: () => null })
+const MatchList = dynamic(() => import('@/components/bttsbet/MatchList'), { loading: () => null })
 const PerformanceDashboard = dynamic(() => import('@/components/bttsbet/PerformanceDashboard'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
 
@@ -53,7 +53,7 @@ export default async function LocalizedHomePage({ params }: { params: Promise<{ 
       <main id="main-content" className="relative z-10" style={{ paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
         <Navbar />
         <Hero initialLocale={locale} />
-        <MatchCenter initialLocale={locale} initialFeed={getInitialMatchCenterSeed()} />
+        <MatchList variant="home" initialLocale={locale} initialFeed={getInitialMatchCenterSeed()} />
         <PerformanceDashboard initialLocale={locale} archiveSummary={getArchiveSummary()} />
         <PromoCodeSection lang="en" />
         <section className="bp-responsible" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={locale === 'ar' ? 'اللعب المسؤول' : 'Responsible play'}>

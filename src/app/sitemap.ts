@@ -62,14 +62,14 @@ const PAGES: PageDef[] = [
   { path: '/code-promo-linebet', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/code-promo-melbet', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/bonus-888starz', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/bonus-888starz-btts221', priority: 0.9, changeFrequency: 'weekly' },
+  // Tutoriel 888Starz conservé et lié en interne, hors sitemap pour éviter la cannibalisation avec /bonus-888starz.
   { path: '/statistiques', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/methodologie', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/btts-c-est-quoi', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/guide-que-signifie-btts', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/btts/predictions/tomorrow', priority: 0.8, changeFrequency: 'daily' },
   { path: '/btts/statistics', priority: 0.7, changeFrequency: 'weekly' },
-  { path: '/over-2-5/statistics', priority: 0.7, changeFrequency: 'weekly' },
+  // /over-2-5/statistics reste noindex (aucun chiffre vérifiable publié), donc hors sitemap.
   { path: '/cgu', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/politique-confidentialite', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/mentions-legales', priority: 0.3, changeFrequency: 'yearly' },

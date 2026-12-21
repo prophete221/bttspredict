@@ -101,3 +101,41 @@ export function formatDakarDateLabel(date: string, now = new Date()): string {
 export function getDakarDateSeed(now = new Date()): number {
   return Number(getDakarDateString(now).replaceAll('-', ''))
 }
+
+/** Libellé compact d'un filtre de date : vraie date Dakar, jamais « demain ». */
+export function formatCompactDayOffsetLabel(locale: 'fr' | 'en' | 'ar', offset: number, now = new Date()): string {
+  const today = parseDakarDateTime(getDakarDateString(now))
+  if (!today) return ''
+  const date = new Date(today.getTime() + offset * 86_400_000)
+  const intlLocale = locale === 'fr' ? 'fr-FR' : locale === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn'
+  return new Intl.DateTimeFormat(intlLocale, {
+    timeZone: DAKAR_TIME_ZONE,
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(date)
+}
+
+/** Statut match (ex-LiveTicker, fusion doublons 2026-12-21). */
+export function getMatchStatus(date: string, time?: string, now = new Date()): DakarMatchStatus {
+  return getDakarMatchStatus(date, time, now)
+}
+export function getTimeUntilMatch(date: string, time?: string, now = new Date()): string {
+  if (!date) return ''
+  try {
+    const matchDateTime = parseDakarDateTime(date, time && /^\d{2}:\d{2}$/.test(time) ? time : '12:00')
+    if (!matchDateTime) return ''
+    const diffMs = matchDateTime.getTime() - now.getTime()
+    if (diffMs < 0) return ''
+    const diffMin = Math.floor(diffMs / (1000 * 60))
+    const diffHours = Math.floor(diffMin / 60)
+    const diffDays = Math.floor(diffHours / 24)
+    if (diffDays > 0) return `J-${diffDays}j`
+    if (diffHours > 0) return `${diffHours}h ${diffMin % 60}min`
+    return `${diffMin}min`
+  } catch { return '' }
+}
+export function formatTime(date: string, time?: string, now = new Date()): string {
+  if (!time || time === '--:--' || !/^\d{2}:\d{2}$/.test(time)) return formatDakarDateLabel(date, now)
+  return time
+}

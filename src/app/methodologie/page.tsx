@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
+import { Navbar, Footer, MatchList } from '@/components/bttsbet'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 import { frEnAlternates } from '@/lib/seo'
+import PremiumIcon from '@/components/bttsbet/PremiumIcon'
 
 export const metadata: Metadata = {
   title: 'Méthodologie',
@@ -138,11 +139,11 @@ export default function MethodologiePage() {
               Les contrôles du flux public portent notamment sur :
             </p>
             <ul className="space-y-2 text-sm text-[#9DABBB]">
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Contrôle de validation et marché pris en charge (BTTS ou Over 2.5).</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Identité du match, date et heure de coup d&apos;envoi vérifiables.</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Doublons et marchés contradictoires écartés lors de la fusion des flux.</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Rencontres déjà commencées retirées des listes de pronostics à venir.</span></li>
-              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]">✓</span> <span>Tous les picks valides à venir sont affichés, sans coupure fixe à J+7.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]"><PremiumIcon name="check" size={14} /></span> <span>Contrôle de validation et marché pris en charge (BTTS ou Over 2.5).</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]"><PremiumIcon name="check" size={14} /></span> <span>Identité du match, date et heure de coup d&apos;envoi vérifiables.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]"><PremiumIcon name="check" size={14} /></span> <span>Doublons et marchés contradictoires écartés lors de la fusion des flux.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]"><PremiumIcon name="check" size={14} /></span> <span>Rencontres déjà commencées retirées des listes de pronostics à venir.</span></li>
+              <li className="flex items-start gap-2"><span className="text-[#2F7DFF]"><PremiumIcon name="check" size={14} /></span> <span>Tous les picks valides à venir sont affichés, sans coupure fixe à J+7.</span></li>
             </ul>
           </section>
 
@@ -222,7 +223,7 @@ export default function MethodologiePage() {
           </section>
         </article>
               <section className="max-w-5xl mx-auto px-4 py-8">
-          <FreePredictions initialSeedFeed={predictionsSeed} />
+          <MatchList variant="free" initialSeedFeed={predictionsSeed} />
         </section>
       </main>
 

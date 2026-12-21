@@ -12,7 +12,7 @@ import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import { analysisHeading } from '@/lib/predictionPresentation'
-import { getDakarDayDiff, getDakarMatchStatus, parseDakarDateTime } from '@/lib/dakar-date'
+import { formatCompactDayOffsetLabel, getDakarDayDiff, getDakarMatchStatus, parseDakarDateTime } from '@/lib/dakar-date'
 import { getDakarDateOffset, publicFixtureKey, selectCalendarItemsForDakarDay, selectFixtureOnlyItems, type PublicCalendarItem } from '@/lib/public-calendar'
 import MissingMarketVipLink from './MissingMarketVipLink'
 import VipMarketTeaser from './VipMarketTeaser'
@@ -20,6 +20,7 @@ import { getGeminiPicks, mergeGeminiMarketPicks, type GeminiPrediction } from '@
 import { filterPredictionsByMarket, type PredictionMarketFilter } from '@/lib/prediction-market-filter'
 import { projectGeminiKeyFact } from '@/lib/match-fact-projection'
 import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
+import PremiumIcon from './PremiumIcon'
 
 // ─── Helpers ────────────────────────────────────────────────────────────
 function getMatchStatus(date: string, time?: string, now = new Date()): 'live' | 'upcoming' | 'past' {
@@ -27,12 +28,12 @@ function getMatchStatus(date: string, time?: string, now = new Date()): 'live' |
   return status === 'finished' ? 'past' : status
 }
 
-function getTimeUntil(date: string, time?: string): { value: string; label: string } | null {
+function getTimeUntil(date: string, time?: string, nowTs = Date.now()): { value: string; label: string } | null {
   if (!date || !time || time === '--:--' || !/^\d{2}:\d{2}$/.test(time)) return null
   try {
     const matchDateTime = parseDakarDateTime(date, time)
     if (!matchDateTime) return null
-    const diffMs = matchDateTime.getTime() - Date.now()
+    const diffMs = matchDateTime.getTime() - nowTs
     if (diffMs < 0) return null
     const diffMin = Math.floor(diffMs / (1000 * 60))
     const diffHours = Math.floor(diffMin / 60)
@@ -43,13 +44,13 @@ function getTimeUntil(date: string, time?: string): { value: string; label: stri
   } catch { return null }
 }
 
-function formatDateShort(dateStr: string, lang: 'fr' | 'en' | 'ar' = 'fr') {
+function formatDateShort(dateStr: string, lang: 'fr' | 'en' | 'ar' = 'fr', now = new Date()) {
   if (!dateStr) return ''
   try {
     const d = new Date(`${dateStr}T12:00:00Z`)
     const day = new Intl.DateTimeFormat('en-GB', { day: '2-digit', timeZone: 'Africa/Dakar' }).format(d)
     const month = new Intl.DateTimeFormat('en-GB', { month: '2-digit', timeZone: 'Africa/Dakar' }).format(d)
-    const diffDays = getDakarDayDiff(dateStr)
+    const diffDays = getDakarDayDiff(dateStr, now)
     const labels = lang === 'en' ? { today: 'Today', tomorrow: 'Tomorrow', weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] } : lang === 'ar' ? { today: 'اليوم', tomorrow: 'غداً', weekdays: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] } : { today: "Aujourd'hui", tomorrow: 'Demain', weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'] }
     if (diffDays === 0) return labels.today
     if (diffDays === 1) return labels.tomorrow
@@ -158,7 +159,7 @@ function sanitizeExtendedMarkets(value: unknown): ExtendedMarketAnalysis | undef
 }
 
 /** Parse payload → MatchData[] (shared by SSR seed + client refresh). */
-export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unknown[]; date?: string; fixtures?: unknown[] } | null | undefined, now = new Date(), dayOffset = 0): MatchData[] {
+export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unknown[]; date?: string | null; fixtures?: unknown[] } | null | undefined, now = new Date(), dayOffset = 0): MatchData[] {
   const rawPredictions = [
     ...(Array.isArray(data?.free) ? data.free : []),
     ...(Array.isArray(data?.predictions) ? data.predictions : []),
@@ -210,8 +211,8 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
     })
   }
   const all = [...matchMap.values()].filter(match => match.predictions.length > 0).sort((a, b) => {
-    const sa = getMatchStatus(a.date, a.time)
-    const sb = getMatchStatus(b.date, b.time)
+    const sa = getMatchStatus(a.date, a.time, now)
+    const sb = getMatchStatus(b.date, b.time, now)
     if (sa === 'live' && sb !== 'live') return -1
     if (sb === 'live' && sa !== 'live') return 1
     return `${a.date}T${a.time || '23:59'}`.localeCompare(`${b.date}T${b.time || '23:59'}`)
@@ -226,7 +227,13 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
   return [...todayMatches, ...all.filter(match => match.date > today)]
 }
 
-type PublicFeedPayload = { free?: unknown[]; predictions?: unknown[]; fixtures?: unknown[] }
+type PublicFeedPayload = { date?: string | null; lastUpdated?: string | null; nowTs?: number; free?: unknown[]; predictions?: unknown[]; fixtures?: unknown[] }
+
+function seedNow(seedFeed: PublicFeedPayload | null | undefined): Date {
+  if (typeof seedFeed?.nowTs === 'number' && Number.isFinite(seedFeed.nowTs) && seedFeed.nowTs > 0) return new Date(seedFeed.nowTs)
+  const parsed = seedFeed?.lastUpdated ? Date.parse(seedFeed.lastUpdated) : NaN
+  return Number.isFinite(parsed) ? new Date(parsed) : new Date(0)
+}
 
 function parseFixturesPayload(data: PublicFeedPayload | null | undefined, now = new Date(), dayOffset = 0): FixtureData[] {
   const rawFixtures = Array.isArray(data?.fixtures) ? data.fixtures as PublicCalendarItem[] : []
@@ -248,7 +255,7 @@ function parseFixturesPayload(data: PublicFeedPayload | null | undefined, now = 
 function seedMatchesFromFeed(seedFeed: PublicFeedPayload | null | undefined, dayOffset = 0): MatchData[] {
   try {
     if (!seedFeed) return []
-    return parseMatchesPayload(seedFeed as { free?: unknown[]; predictions?: unknown[] }, new Date(), dayOffset)
+    return parseMatchesPayload(seedFeed as { free?: unknown[]; predictions?: unknown[] }, seedNow(seedFeed), dayOffset)
   } catch {
     return []
   }
@@ -257,7 +264,7 @@ function seedMatchesFromFeed(seedFeed: PublicFeedPayload | null | undefined, day
 function seedFixturesFromFeed(seedFeed: PublicFeedPayload | null | undefined, dayOffset = 0): FixtureData[] {
   try {
     if (!seedFeed) return []
-    return parseFixturesPayload(seedFeed as PublicFeedPayload, new Date(), dayOffset)
+    return parseFixturesPayload(seedFeed as PublicFeedPayload, seedNow(seedFeed), dayOffset)
   } catch {
     return []
   }
@@ -334,12 +341,12 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
     const picks = data?.team_goals?.[side]
     if (!picks) continue
     for (const [key, pick] of Object.entries(picks)) {
-      if (pick && typeof pick.probability === 'number') rows.push({ key: 'goals-' + side + '-' + key, icon: '⚽', label: labels.goals + ' · ' + team + ' · ' + String(pick.line ?? key.replace('over_', '').replace('_', '.')), pick })
+      if (pick && typeof pick.probability === 'number') rows.push({ key: 'goals-' + side + '-' + key, icon: 'ball', label: labels.goals + ' · ' + team + ' · ' + String(pick.line ?? key.replace('over_', '').replace('_', '.')), pick })
     }
   }
   for (const market of ['corners', 'cards'] as const) {
     const picks = data?.[market]
-    const icon = market === 'corners' ? '🚩' : '🟨'
+    const icon = market === 'corners' ? 'flag' : 'card'
     const marketLabel = market === 'corners' ? labels.corners : labels.cards
     for (const side of ['home', 'away', 'total'] as const) {
       const pick = picks?.[side]
@@ -359,20 +366,20 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
       <h4 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--at-lav-bright)]">{labels.title}</h4>
       {exactLocked && (
         <div className="mb-2 flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[var(--at-lav-line)] bg-[var(--at-lav-soft)] p-3">
-          <div className="min-w-0"><p className="text-xs font-bold text-[var(--at-lav-bright)]">🎯 {labels.score}</p></div>
-          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]" aria-label={`${labels.score} · VIP`}><span aria-hidden="true">🔒 •-•</span></strong></div>
+          <div className="min-w-0"><p className="flex items-center gap-1.5 text-xs font-bold text-[var(--at-lav-bright)]"><PremiumIcon name="target" size={14} />{labels.score}</p></div>
+          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]" aria-label={`${labels.score} · VIP`}><span aria-hidden="true" className="inline-flex items-center gap-1"><PremiumIcon name="lock" size={15} />•-•</span></strong></div>
         </div>
       )}
       {rows.length > 0 && <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{rows.map(row => (
         <div key={row.key} className="min-w-0 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
-          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">{row.icon} {row.label}</p>
+          <p className="flex items-center gap-1.5 truncate text-[10px] font-semibold text-[#93A4B7]"><PremiumIcon name={row.icon as never} size={13} />{row.label}</p>
           <div className="mt-1 flex items-center justify-between gap-2"><strong className="text-sm text-[#F1F5F9]">{row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}</strong><span className="shrink-0 text-xs font-bold tabular-nums text-[var(--at-lav-bright)]">{Math.round(row.pick.probability * 100)}%</span></div>
           {row.pick.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
         </div>
       ))}</div>}
       {scorers.length > 0 && <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">{scorers.map(player => (
         <div key={player.team + '-' + player.name} className="min-w-0 rounded-lg border border-[#2F7DFF]/20 bg-[#2F7DFF]/[0.05] p-3">
-          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">🎯 {labels.scorer} · {player.team}</p>
+          <p className="flex items-center gap-1.5 truncate text-[10px] font-semibold text-[#93A4B7]"><PremiumIcon name="goal" size={13} />{labels.scorer} · {player.team}</p>
           <div className="mt-1 flex items-center justify-between gap-2"><strong className="truncate text-sm text-white">{player.name}</strong><span className="shrink-0 text-xs font-bold text-[#9FC3FF]">{Math.round(player.probability * 100)}%</span></div>
           <p className="mt-1 text-[10px] text-[#8192A6]">{player.goals_recent} {labels.goalsRecent}</p>
           {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[var(--at-pending)]">{labels.lineup}</p>}
@@ -381,7 +388,7 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
     </section>
   )
 }
-function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false, legacyCard = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean; legacyCard?: boolean }) {
+function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false, legacyCard = false, nowTs = 0 }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean; legacyCard?: boolean; nowTs?: number }) {
   const [expanded, setExpanded] = useState(initialExpanded)
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -406,9 +413,9 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
   const hasLocalizedDetails = Boolean(vKeyFact || vAnalysis || vFormSummary || vAbsences || vOddsInsight || match.formHome || match.formAway || (lang === 'en' ? match.aiReasonsEn?.length : match.aiReasons?.length))
   const hasSourceDetails = Boolean(match.aiKeyFact || match.aiAnalysis || match.aiFormSummary || match.aiAbsences || match.aiOddsInsight || match.aiKeyFactEn || match.aiAnalysisEn || match.aiFormSummaryEn || match.aiAbsencesEn || match.aiOddsInsightEn)
 
-  const status = getMatchStatus(match.date, match.time)
-  const timeUntil = getTimeUntil(match.date, match.time)
-  const dateLabel = formatDateShort(match.date, lang)
+  const status = getMatchStatus(match.date, match.time, new Date(nowTs))
+  const timeUntil = getTimeUntil(match.date, match.time, nowTs)
+  const dateLabel = formatDateShort(match.date, lang, new Date(nowTs))
 
   // Current market picks are accepted only from authenticated Gemini rows.
   const rawBtts = match.predictions.find(p => p.type === 'BTTS')
@@ -654,14 +661,14 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
                     </div>
 
                     {vKeyFact && (
-                      <p className="text-sm text-[#F2F6FA] font-semibold mb-2">📊 {vKeyFact}</p>
+                      <p className="text-sm text-[#F2F6FA] font-semibold mb-2"><PremiumIcon name="chart" size={14} /> {vKeyFact}</p>
                     )}
 
                     {/* Forme récente des deux équipes */}
                     {vFormSummary && (
                       <div className="rounded-lg p-2.5 mb-2 border border-white/5" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
                         <div className="text-[10px] uppercase tracking-widest text-cendre mb-1">{lang === 'en' ? 'Recent form' : lang === 'ar' ? 'الفورمة الأخيرة' : 'Forme récente (5 derniers matchs)'}</div>
-                        <p className="text-[12px] text-[#C8D2DC] leading-relaxed">📈 {vFormSummary}</p>
+                        <p className="text-[12px] text-[#C8D2DC] leading-relaxed"><PremiumIcon name="trend" size={14} /> {vFormSummary}</p>
                       </div>
                     )}
 
@@ -700,12 +707,12 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
 
                     {/* Lecture des cotes par l'IA */}
                     {vOddsInsight && (
-                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed mb-1.5">💰 {vOddsInsight}</p>
+                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed mb-1.5"><PremiumIcon name="money" size={14} /> {vOddsInsight}</p>
                     )}
 
                     {/* Disponibilités / absents */}
                     {vAbsences && (
-                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed">🩹 {vAbsences}</p>
+                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed"><PremiumIcon name="bandage" size={14} /> {vAbsences}</p>
                     )}
                     {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.length ? (
                       <div className="rounded-lg border border-white/5 bg-white/[0.025] p-3">
@@ -786,7 +793,8 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const [activeDayOffset, setActiveDayOffset] = useState(dayOffset)
-  const dayFilterLabels = lang === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'] : lang === 'ar' ? ['اليوم', 'غداً', 'بعد غد'] : ["Aujourd'hui", 'Demain', 'Après-demain']
+  const [nowTs, setNowTs] = useState<number>(() => seedNow(initialSeedFeed).getTime())
+  const dayFilterLabels = [0, 1, 2].map(offset => formatCompactDayOffsetLabel(lang, offset, new Date(nowTs)))
 
   // Vue du feed de prédictions (1×/session et par page) — funnel : PRÉDICTION.
   useEffect(() => {
@@ -837,12 +845,18 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
       .catch(() => setLoading(false))
   }, [activeDayOffset])
 
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setNowTs(Date.now()))
+    const timer = window.setInterval(() => setNowTs(Date.now()), 60_000)
+    return () => { window.cancelAnimationFrame(frame); window.clearInterval(timer) }
+  }, [])
+
   const stats = useMemo(() => ({
     total: filteredMatches.length,
     btts: filteredMatches.filter(m => m.predictions.some(p => p.type === 'BTTS')).length,
     o25: filteredMatches.filter(m => m.predictions.some(p => p.type.includes('Over'))).length,
-    live: filteredMatches.filter(m => getMatchStatus(m.date, m.time) === 'live').length,
-  }), [filteredMatches])
+    live: filteredMatches.filter(m => getMatchStatus(m.date, m.time, new Date(nowTs)) === 'live').length,
+  }), [filteredMatches, nowTs])
 
   return (
     <>
@@ -918,7 +932,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         ) : (
           <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
             {filteredMatches.map((m, i) => (
-              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} />
+              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} nowTs={nowTs} />
             ))}
           </div>
         )}
@@ -937,7 +951,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
                     <p className="mt-1 truncate text-[11px] uppercase tracking-wide text-cendre">{fixture.league}</p>
                   </div>
                   <time dateTime={fixture.time ? `${fixture.date}T${fixture.time}` : fixture.date} className="shrink-0 text-right text-xs text-cendre">
-                    {formatDateShort(fixture.date, lang)}{fixture.time ? ` · ${fixture.time}` : ''}
+                    {formatDateShort(fixture.date, lang, new Date(nowTs))}{fixture.time ? ` · ${fixture.time}` : ''}
                   </time>
                 </li>
               ))}

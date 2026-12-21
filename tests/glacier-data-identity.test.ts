@@ -5,13 +5,11 @@ import { resolve } from 'node:path'
 const ROOT = resolve(__dirname, '..')
 
 describe('Glacier Data identity', () => {
-  it('uses the two-goals and central-ball mark in the glacier/lavender palette', () => {
+  it('uses the VISIONA robot as the site logo (owner decision 2026-12-21)', () => {
     const mark = readFileSync(resolve(ROOT, 'src/components/bttsbet/BrandMark.tsx'), 'utf8')
-    expect(mark).toContain('className="brand-mark__ball"')
-    expect(mark).toContain('stroke="#65B9E8"')
-    expect(mark).toContain('fill="#9B9DEB"')
-    expect(mark).not.toContain('linearGradient')
-    expect(mark).not.toContain('#D29312')
+    expect(mark).toContain('src="/visiona-logo.svg"')
+    expect(mark).toContain('className="brand-mark"')
+    expect(mark).toContain('aria-hidden="true"')
   })
 
   it('keeps the logo animation subtle and respects reduced-motion preferences', () => {

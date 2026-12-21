@@ -228,7 +228,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
     <div className="vip-crypto-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
       <section className="vip-crypto-dialog" role="dialog" aria-modal="true" aria-labelledby="vip-crypto-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <button className="vip-crypto-close" type="button" onClick={onClose} aria-label={t.close}>×</button>
-        <span className="vipx-eyebrow">BTTSPredict · {plan === 'gold' ? 'VIP Gold · $10' : 'VIP Diamond+ · $30'} · 30 days</span>
+        <span className="vipx-eyebrow">BTTSPredict · {plan === 'gold' ? 'VIP Gold · $10' : 'VISIONA · Super Agent IA · $30'} · 30 days</span>
         <h2 id="vip-crypto-title">{t.title}</h2>
         <p>{t.intro}</p>
         {!order ? (
@@ -262,7 +262,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
         ) : (
           <div className="vip-crypto-order">
             <p><strong>{t.reference} :</strong> <code>{order.id}</code></p>
-            <p><strong>{t.price} :</strong> {order.plan === 'gold' ? 'VIP Gold — $10' : 'VIP Diamond+ — $30'}</p>
+            <p><strong>{t.price} :</strong> {order.plan === 'gold' ? 'VIP Gold — $10' : 'VISIONA · Super Agent IA — $30'}</p>
             <p><strong>{t.network} :</strong> {order.network}</p>
             <p><strong>{t.amount} :</strong> <span className="vip-crypto-amount"><CryptoLogo asset={order.asset} size={16} className="vip-crypto-logo" /><code>{order.amount} {order.asset === 'USDT_TRC20' ? 'USDT' : order.asset}</code></span></p>
             <p><strong>{t.wallet} :</strong></p>

@@ -31,7 +31,8 @@ describe('neutral public editorial copy', () => {
     expect(dashboard).toContain('Aucun pronostic disponible aujourd’hui')
     expect(freePredictions).toContain('aucun pronostic n’est disponible')
     expect(competitionPage).toContain("time: 'GMT'")
-    expect(competitionPage).not.toMatch(/Gemini|Dakar|داكار/i)
+    // Libellés visibles uniquement : l'import interne '@/lib/dakar-date' n'est pas du copy public.
+    expect(competitionPage).not.toMatch(/Gemini|Heure de Dakar|Dakar time|GMT \(Dakar\)|توقيت داكار/i)
     // Hero marque validé par le propriétaire (maquette 19-11) : le titre
     // provient des traductions de marque protégées home2 (clés verrouillées
     // par retained-match-page.test.ts) — aucun label d'implémentation.

@@ -54,13 +54,15 @@ describe('emblème VIP exclusif BTTSPredict', () => {
   })
 
   it('est réellement utilisé dans la navigation mobile, la barre desktop et l\'espace VIP', () => {
-    expect(bottomNavSrc).toContain('import VipEmblem')
-    expect(bottomNavSrc).toContain('<VipEmblem size={22} />')
+    // Navigation mobile validée 2026-12-21 : couronne VIP dorée facettée dédiée.
+    expect(bottomNavSrc).toContain('function IconVip()')
+    expect(bottomNavSrc).toContain('icon: <IconVip />')
     expect(navbarSrc).toContain("case 'vip': return <VipEmblem size={22} />")
     expect(navbarSrc).toContain('<VipEmblem size={20} active data-active="true" />')
     // Refonte VIP 2026-12-15 : l'emblème exclusif devient la marque premium du
     // hero VIP — rendu STATIQUE, dans le flux (plus de trophée 3D animé).
-    expect(vipPlansSrc).toContain('<VipEmblem active size={58} />')
+    // Carte VISIONA 30 $ : logo Super Agent à la place de l'emblème.
+    expect(vipPlansSrc).toContain('<SuperAgentLogo size={54} />')
   })
 
   it('reste reconnaissable à petite taille : tracé simple, éclat à quatre branches', () => {

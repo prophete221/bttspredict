@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { frEnAlternates } from '@/lib/seo'
 import {Navbar, Footer,
-  FreePredictionsWidget,
+  MatchList,
   VipCardWidget,
   LinebetApkButton} from '@/components/bttsbet'
+import PremiumIcon from '@/components/bttsbet/PremiumIcon'
 
 /* ──────────────────────────────────────────────────────────────
    Metadata
@@ -193,7 +194,7 @@ export default function CGUPage() {
 
                   <div className="bg-panel/40 border border-edge/30 rounded-xl p-4 my-3">
                     <p className="text-gold font-semibold text-sm mb-2">
-                      ⚠️ Point essentiel
+                      <PremiumIcon name="warning" size={15} /> Point essentiel
                     </p>
                     <p className="text-cendre text-sm">
                       BTTSPredict <strong className="text-papier">ne prend pas de paris sportifs</strong> et ne reçoit pas de dépôts destinés aux bookmakers. La page VIP présente des formules d&apos;accès à du contenu numérique ; ces abonnements se paient en crypto et ne sont activés qu&apos;après vérification du paiement. BTTSPredict n&apos;agit pas comme bookmaker.
@@ -427,7 +428,7 @@ export default function CGUPage() {
         </section>
       
         {/* Pronostics gratuits + VIP + APK sur toutes les pages */}
-        <FreePredictionsWidget />
+        <MatchList variant="widget" />
         <VipCardWidget />
         <div className="text-center pb-6">
           <LinebetApkButton />

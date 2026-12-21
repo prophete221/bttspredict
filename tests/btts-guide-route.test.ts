@@ -20,7 +20,7 @@ describe('localized BTTS guide route', () => {
     expect(JSON.stringify(metadata)).not.toMatch(/[\u0600-\u06FF]/u)
   })
 
-  it('lists the English URL and exposes Arabic only on the exact five promotional routes', () => {
+  it('lists the English URL and exposes Arabic only on the promotional routes kept in the sitemap', () => {
     const entries = sitemap()
     const guide = entries.find((entry) => entry.url === GUIDE_EN)
     expect(guide).toBeDefined()
@@ -31,7 +31,7 @@ describe('localized BTTS guide route', () => {
       .filter((pathname) => pathname.startsWith('/ar/'))
       .map((pathname) => pathname.replace(/^\/ar/, ''))
       .sort()
-    expect(arabicRoutes).toEqual([...ARABIC_PROMO_PATHS].sort())
+    expect(arabicRoutes).toEqual(ARABIC_PROMO_PATHS.filter((path) => path !== '/bonus-888starz-btts221').sort())
 
     for (const entry of entries) {
       const pathname = new URL(entry.url).pathname

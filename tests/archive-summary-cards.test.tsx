@@ -32,26 +32,31 @@ describe('archive summary cards', () => {
     expect(hash(readFileSync(source))).toBe(hash(original))
   })
 
-  it('renders the same three correctly labelled recorded totals in French and English', () => {
+  it('renders only the overall recorded total in French, English and Arabic', () => {
     const summary = getArchiveSummary()
     expect(summary).not.toBeNull()
     if (!summary) throw new Error('Archive summary missing')
     const fr = renderToStaticMarkup(<ArchiveSummaryCards summary={summary} lang="fr" />)
     const en = renderToStaticMarkup(<ArchiveSummaryCards summary={summary} lang="en" />)
-    const figures = [summary.total, summary.won, summary.lost, summary.byType.btts.total, summary.byType.btts.won, summary.byType.btts.lost, summary.byType.over25.total, summary.byType.over25.won, summary.byType.over25.lost].map(String)
-    for (const html of [fr, en]) {
+    const ar = renderToStaticMarkup(<ArchiveSummaryCards summary={summary} lang="ar" />)
+    const figures = [summary.total, summary.won, summary.lost].map(String)
+    for (const html of [fr, en, ar]) {
       for (const figure of figures) expect(html).toContain(figure)
-      expect(html).toContain('BTTS')
-      expect(html).toContain('Over 2.5')
+      expect(html).not.toContain('>BTTS<')
+      expect(html).not.toContain('>Over 2.5<')
+      expect(html.match(/archive-summary__card--overall/g)).toHaveLength(1)
       expect(html).not.toMatch(/gemini/i)
     }
     const frRate = (value: number) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(value)} %`
     const enRate = (value: number) => `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value)} %`
-    expect(fr).toContain(frRate(summary.rate)); expect(fr).toContain(frRate(summary.byType.btts.rate)); expect(fr).toContain(frRate(summary.byType.over25.rate))
+    const arRate = (value: number) => `${new Intl.NumberFormat('ar', { maximumFractionDigits: 1 }).format(value)} %`
+    expect(fr).toContain(frRate(summary.rate))
     expect(fr).toContain('data-site-card')
     expect(fr).toContain('résultats enregistrés')
-    expect(en).toContain(enRate(summary.rate)); expect(en).toContain(enRate(summary.byType.btts.rate)); expect(en).toContain(enRate(summary.byType.over25.rate))
+    expect(en).toContain(enRate(summary.rate))
     expect(en).toContain('recorded results')
+    expect(ar).toContain(arRate(summary.rate))
+    expect(ar).toContain('المعدل الإجمالي')
   })
 
   it('uses the common cards on home, history, statistics and results while retaining the strict row filter', () => {

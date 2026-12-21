@@ -1,0 +1,590 @@
+/* ════════════════════════════════════════════════════════════════════════
+   VIP premium final — ancien VIP restauré (2026-12-21, local, sans déploiement)
+   Contenu/parcours/prix intacts : Découverte 72 h · 0 $ (dépôt bookmaker 3 $),
+   Gold 10 $/30 j, Diamond+ 30 $/30 j, historique et modales inchangés,
+   « Activation après vérification du paiement crypto ».
+   Direction artistique CSS seulement : surfaces pleines noir-bleu profond,
+   verre discret uniquement sur les cartes formules, or mesuré en accent,
+   vert presque invisible, icônes SVG sur mesure, boutons compacts et
+   lisibles en plein soleil, hiérarchie compacte mobile d'abord.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.vipx{
+  --vip-bg:#05090f; --vip-panel:#0c1521; --vip-panel-2:#0a111c;
+  --vip-line:rgba(154,184,216,.20); --vip-line-soft:rgba(154,184,216,.12);
+  --vip-text:#f4f8fc; --vip-muted:#c9d6e4; --vip-faint:#9db1c6;
+  --vip-gold:#e3b959; --vip-gold-2:#f5d98c; --vip-ice:#a9cdf0; --vip-lav:#c3b8ef;
+  background:
+    radial-gradient(720px 340px at 85% -60px,rgba(227,185,89,.10),transparent 62%),
+    radial-gradient(640px 420px at -10% 240px,rgba(62,120,190,.12),transparent 64%),
+    linear-gradient(180deg,#08101a 0%,#05090f 420px,#04070c 100%)!important;
+  color:var(--vip-text); overflow-x:clip;
+}
+.vipx *{min-width:0}
+.vipx img,.vipx svg{max-width:100%}
+.vipx .vipx-shell{max-width:1080px;margin-inline:auto;padding-inline:16px}
+.vipx :focus-visible{outline:2px solid var(--vip-gold-2)!important;outline-offset:2px}
+
+/* ── Eyebrows ─────────────────────────────────────────────────────────── */
+.vipx .vip-plans .vipx-eyebrow,.vipx .vipx-section-head .vipx-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--vip-gold-2)!important;
+  font-size:.66rem!important;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.vipx .vipx-eyebrow i{width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vip-gold),transparent)!important;flex:none}
+[dir="rtl"] .vipx .vipx-eyebrow i{background:linear-gradient(270deg,var(--vip-gold),transparent)!important}
+
+/* ── Hero : surface pleine, profondeur par dégradés, aucun flou ───────── */
+.vipx .vip-plans{padding-top:16px!important;padding-bottom:8px!important}
+.vipx .vip-plans__hero{position:relative;overflow:hidden;padding:24px 26px!important;border-radius:20px!important;
+  border:1px solid var(--vip-line)!important;backdrop-filter:none!important;
+  background:
+    radial-gradient(420px 220px at 88% 0%,rgba(227,185,89,.14),transparent 60%),
+    radial-gradient(520px 300px at 0% 110%,rgba(62,120,190,.16),transparent 62%),
+    linear-gradient(135deg,#0e1a2a 0%,#0a1320 55%,#0c1626 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 44px rgba(0,0,0,.42)!important}
+.vipx .vip-plans__hero:before{content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(245,217,140,.75) 30%,rgba(169,205,240,.55) 70%,transparent)}
+.vipx .vip-plans__hero:after{content:"";display:block!important;position:absolute;pointer-events:none;
+  width:170px;height:170px;border-radius:50%;inset-inline-end:-96px;top:-96px;opacity:.55;
+  border:1px solid rgba(245,217,140,.20);
+  box-shadow:0 0 0 22px rgba(245,217,140,.028),0 0 0 46px rgba(169,205,240,.022),inset 0 0 50px rgba(227,185,89,.06)}
+.vipx .vip-plans__hero-copy{position:relative;z-index:1;max-width:640px}
+.vipx .vip-plans__hero h1{margin:12px 0 9px!important;font-size:clamp(1.65rem,4.4vw,2.65rem)!important;
+  line-height:1.07!important;letter-spacing:-.03em;color:#fff!important;text-wrap:balance}
+.vipx .vip-plans__subtitle{color:var(--vip-muted)!important;font-size:.95rem!important;line-height:1.58!important;max-width:52ch}
+
+/* ── Titre de section ─────────────────────────────────────────────────── */
+.vipx .vip-plans__section-head{margin:24px 2px 13px!important}
+.vipx .vip-plans__section-head h2{margin-top:7px!important;font-size:clamp(1.3rem,2.6vw,1.75rem)!important;
+  letter-spacing:-.02em;color:#fff!important}
+
+/* ── Cartes formules : le seul verre de la page, discret ──────────────── */
+.vipx .vip-plans__grid{display:grid!important;gap:13px!important;align-items:stretch!important;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1fr) minmax(0,1.08fr)!important}
+.vipx .vip-plans__card{position:relative;display:flex;flex-direction:column;padding:19px!important;border-radius:19px!important;
+  border:1px solid rgba(220,238,255,.17)!important;color:var(--vip-text)!important;
+  background:linear-gradient(158deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 42%,rgba(227,185,89,.028)),
+             rgba(11,19,31,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 16px 40px rgba(0,0,0,.38)!important;
+  backdrop-filter:blur(6px) saturate(108%)!important;-webkit-backdrop-filter:blur(6px) saturate(108%)!important}
+.vipx .vip-plans__card:before{content:"";position:absolute;inset:0 18px auto;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(245,217,140,.55),transparent)}
+.vipx .vip-plans__card--trial{order:3!important}
+.vipx .vip-plans__card--gold{order:2!important;border-color:rgba(227,185,89,.42)!important;
+  background:linear-gradient(158deg,rgba(245,217,140,.085),rgba(255,255,255,.014) 44%,rgba(227,185,89,.045)),
+             rgba(13,20,32,.80)!important;
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.14),0 18px 44px rgba(0,0,0,.42),0 0 0 1px rgba(227,185,89,.10)!important}
+.vipx .vip-plans__card--diamond{order:1!important;border-color:rgba(195,184,239,.40)!important;
+  background:linear-gradient(158deg,rgba(195,184,239,.09),rgba(169,205,240,.03) 46%,rgba(227,185,89,.03)),
+             rgba(12,19,33,.80)!important;
+  box-shadow:inset 0 1px 0 rgba(230,225,255,.14),0 18px 44px rgba(0,0,0,.42),0 0 0 1px rgba(195,184,239,.10)!important}
+.vipx .vip-plans__popular{position:absolute;top:14px;inset-inline-end:14px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px!important;border-radius:999px!important;
+  background:linear-gradient(110deg,var(--vip-gold-2),var(--vip-gold))!important;color:#1a1405!important;
+  font-size:.6rem!important;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 6px 16px rgba(227,185,89,.28)}
+.vipx .vip-plans__card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vipx .vip-plans__tag{display:inline-flex;align-items:center;gap:7px;color:var(--vip-ice)!important;
+  font-size:.64rem!important;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.vipx .vip-plans__card--gold .vip-plans__tag{color:var(--vip-gold-2)!important}
+.vipx .vip-plans__card--diamond .vip-plans__tag{color:var(--vip-lav)!important}
+.vipx .vip-plans__tag svg{width:17px;height:17px;flex:none}
+.vipx .vip-plans__plan-mark{color:var(--vip-faint)!important;font-size:.72rem;font-weight:800;font-variant-numeric:tabular-nums}
+.vipx .vip-plans__card--diamond .vip-plans__plan-mark{display:none}
+.vipx .vip-plans__tag{white-space:nowrap}
+.vipx .vip-plans__card h3{margin:13px 0 4px!important;font-size:1.14rem!important;letter-spacing:-.015em;color:#fff!important}
+.vipx .vip-plans__price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;
+  font-size:2.25rem!important;font-weight:880;letter-spacing:-.035em;line-height:1.05;color:#fff!important;
+  font-variant-numeric:tabular-nums}
+.vipx .vip-plans__card--gold .vip-plans__price{color:var(--vip-gold-2)!important}
+.vipx .vip-plans__card--diamond .vip-plans__price{color:#e6e1ff!important}
+.vipx .vip-plans__price small{padding:3px 9px;border-radius:999px;border:1px solid var(--vip-line);
+  background:rgba(5,9,15,.55);color:var(--vip-muted)!important;font-size:.7rem!important;font-weight:700;letter-spacing:.02em}
+.vipx .vip-plans__description{min-height:0!important;margin:8px 0 4px!important;
+  color:var(--vip-muted)!important;font-size:.86rem!important;line-height:1.55!important}
+
+/* Avantages : icône sur mesure dans une pastille pleine */
+.vipx .vip-plans__features{display:grid;gap:9px!important;margin:6px 0 0!important;padding:13px 0!important;
+  border-top:1px solid var(--vip-line-soft)!important;list-style:none}
+.vipx .vip-plans__features li{display:flex;align-items:center;gap:10px;
+  color:#dde8f3!important;font-size:.83rem!important;line-height:1.45}
+.vipx .vip-plans__features svg{width:16px!important;height:16px!important;flex:0 0 auto;box-sizing:content-box;
+  padding:5px;border-radius:9px;color:var(--vip-ice)!important;
+  background:linear-gradient(150deg,#16263c,#0d1828);border:1px solid var(--vip-line-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.vipx .vip-plans__card--gold .vip-plans__features svg{color:var(--vip-gold-2)!important}
+.vipx .vip-plans__card--diamond .vip-plans__features svg{color:var(--vip-lav)!important}
+
+/* Paiement : bloc plein, logos lisibles */
+.vipx .vip-plans__payment{margin-top:auto;padding:11px 12px!important;border-radius:13px!important;
+  background:#070d16!important;border:1px solid var(--vip-line-soft)!important;backdrop-filter:none!important}
+.vipx .vip-plans__payment strong{color:#fff!important;font-size:.78rem}
+.vipx .vip-plans__payment span{color:var(--vip-faint)!important;font-size:.72rem;line-height:1.5}
+
+/* Boutons compacts, contraste plein soleil */
+.vipx .vip-plans__button{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:7px 10px;width:100%;min-height:46px!important;margin-top:13px!important;padding:10px 15px!important;
+  border-radius:999px!important;border:1px solid rgba(245,217,140,.85)!important;
+  background:linear-gradient(110deg,var(--vip-gold-2),var(--vip-gold))!important;color:#1a1405!important;
+  font-size:.84rem!important;font-weight:880;letter-spacing:.01em;text-align:center;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(227,185,89,.22)!important}
+.vipx .vip-plans__button:active{transform:translateY(1px)}
+.vipx .vip-plans__button--outline{background:linear-gradient(150deg,#182a42,#101e31)!important;
+  border-color:rgba(169,205,240,.5)!important;color:#eaf3fd!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 24px rgba(0,0,0,.30)!important}
+.vipx .vip-plans__button>span:first-child{flex:0 1 auto!important;text-align:center!important}
+.vipx .vip-plans__crypto-marks{display:inline-flex;align-items:center;gap:4px}
+.vipx .vip-plans__crypto-logo{width:19px!important;height:19px!important;flex:0 0 19px;
+  border-radius:50%;background:rgba(255,255,255,.92);padding:2px;box-sizing:border-box}
+
+/* ── Note / risque : surface pleine, filet or ─────────────────────────── */
+.vipx .vip-plans__disclaimer{display:flex;gap:0;margin-top:14px!important;padding:13px 16px!important;
+  border-radius:15px!important;background:var(--vip-panel-2)!important;
+  border:1px solid var(--vip-line-soft)!important;border-inline-start:3px solid var(--vip-gold)!important;
+  backdrop-filter:none!important;box-shadow:none!important}
+.vipx .vip-plans__disclaimer>span{display:none!important}
+.vipx .vip-plans__disclaimer p{color:var(--vip-muted)!important;font-size:.78rem!important;line-height:1.6!important}
+.vipx .vip-plans__disclaimer strong{color:#fff!important}
+
+/* ── Historique : plein, compact, vert presque invisible ──────────────── */
+.vipx .vipx-section-head{margin:26px 2px 13px!important}
+.vipx .vipx-history-card{border-radius:19px!important;border:1px solid var(--vip-line)!important;
+  background:linear-gradient(180deg,#0d1726,#0a121e)!important;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 40px rgba(0,0,0,.36)!important;backdrop-filter:none!important}
+.vipx .vipx-history-day__summary{padding:13px 16px!important;color:#fff!important}
+.vipx .vipx-history-list{padding:0 16px 10px!important}
+.vipx .vipx-history-row{padding:10px 0!important;border-top:1px solid var(--vip-line-soft)!important}
+.vipx .tracking-win-text{color:#35e08a!important;-webkit-text-fill-color:#35e08a!important;font-variant-numeric:tabular-nums}
+.vipx .tracking-win-badge{color:#35e08a!important;background:rgba(53,224,138,.16)!important;
+  border:1px solid rgba(53,224,138,.52)!important;border-radius:999px;padding:2px 8px}
+.vipx .vipx-history-cta{margin-top:15px!important;text-align:center}
+.vipx .vipx-btn--gold{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px!important;padding:10px 20px!important;border-radius:999px!important;border:1px solid rgba(245,217,140,.85)!important;
+  background:linear-gradient(110deg,var(--vip-gold-2),var(--vip-gold))!important;color:#1a1405!important;
+  font-size:.84rem!important;font-weight:880;box-shadow:0 10px 24px rgba(227,185,89,.20)!important}
+
+/* ── Modales parcours / checkout : pleines, aucun flou ────────────────── */
+.vip-access-flow,.vip-crypto-dialog{background:linear-gradient(180deg,#0e1929,#0a121e)!important;
+  border:1px solid var(--vip-line,rgba(154,184,216,.22))!important;border-radius:20px!important;
+  box-shadow:0 28px 64px rgba(0,0,0,.55)!important;backdrop-filter:none!important;color:#f4f8fc!important}
+.vip-access-flow button,.vip-crypto-dialog button{min-height:42px;border-radius:999px;font-weight:800}
+.vip-access-flow input,.vip-crypto-dialog input{background:#070d16!important;
+  border:1px solid rgba(154,184,216,.26)!important;color:#f4f8fc!important;border-radius:12px}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media(max-width:980px){
+  .vipx .vip-plans__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .vipx .vip-plans__card--diamond{order:1!important}.vipx .vip-plans__card--gold{order:2!important}
+  .vipx .vip-plans__card--trial{order:3!important;grid-column:1/-1}
+}
+@media(max-width:620px){
+  .vipx .vipx-shell{padding-inline:12px}
+  .vipx .vip-plans{padding-top:12px!important}
+  .vipx .vip-plans__hero{padding:19px 17px!important;border-radius:18px!important}
+  .vipx .vip-plans__hero h1{font-size:1.62rem!important}
+  .vipx .vip-plans__subtitle{font-size:.9rem!important}
+  .vipx .vip-plans__section-head{margin:20px 2px 11px!important}
+  .vipx .vip-plans__grid{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+  .vipx .vip-plans__card--trial{order:3!important;grid-column:auto}
+  .vipx .vip-plans__card--diamond{order:1!important}.vipx .vip-plans__card--gold{order:2!important}
+  .vipx .vip-plans__card{padding:16px!important;border-radius:17px!important}
+  .vipx .vip-plans__price{font-size:2.05rem!important}
+  .vipx .vip-plans__features{gap:8px!important;padding:11px 0!important}
+  .vipx .vip-plans__button{min-height:46px!important}
+  .vipx .vipx-history-day__summary{padding:12px 14px!important}
+  .vipx .vipx-history-list{padding:0 14px 8px!important}
+  .vipx .vipx-history-row{gap:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.vipx *{transition:none!important;animation:none!important}}
+
+/* Surcharge ciblée du thème global (spécificité) : verre cartes seulement,
+   eyebrow or, badge gagné vert franc — toujours CSS présentation seulement. */
+html body .vipx #main-content#main-content#main-content .vipx-eyebrow{color:#f5d98c!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero{
+  background:radial-gradient(420px 220px at 88% 0%,rgba(227,185,89,.14),transparent 60%),
+    radial-gradient(520px 300px at 0% 110%,rgba(62,120,190,.16),transparent 62%),
+    linear-gradient(135deg,#0e1a2a,#0a1320 55%,#0c1626)!important;
+  border-color:rgba(154,184,216,.20)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card{
+  background:linear-gradient(158deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 42%,rgba(227,185,89,.028)),rgba(11,19,31,.80)!important;
+  border-color:rgba(220,238,255,.17)!important;
+  backdrop-filter:blur(6px) saturate(108%)!important;-webkit-backdrop-filter:blur(6px) saturate(108%)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--gold{border-color:rgba(227,185,89,.45)!important;
+  background:linear-gradient(158deg,rgba(245,217,140,.09),rgba(255,255,255,.014) 44%,rgba(227,185,89,.05)),rgba(13,20,32,.82)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond{border-color:rgba(195,184,239,.42)!important;
+  background:linear-gradient(158deg,rgba(195,184,239,.09),rgba(169,205,240,.03) 46%,rgba(227,185,89,.03)),rgba(12,19,33,.82)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__disclaimer,
+html body .vipx #main-content#main-content#main-content .vipx-history-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .vipx #main-content#main-content#main-content .tracking-win-badge{color:#35e08a!important;-webkit-text-fill-color:#35e08a!important;
+  background:rgba(53,224,138,.16)!important;border-color:rgba(53,224,138,.52)!important}
+html body .vipx #main-content#main-content#main-content .tracking-win-text{color:#35e08a!important;-webkit-text-fill-color:#35e08a!important}
+html body .vipx #main-content#main-content#main-content .vipx-history-day__summary::after,
+html body .vipx #main-content#main-content#main-content .vipx-history-day__summary::marker{color:#c9d6e4!important}
+
+/* ── Corrections visuelles sûres 2026-12-21 (présentation seulement) ─────
+   1. Anneau hero : le `inset:0` du style embarqué étirait le cercle en
+      grande ellipse traversant le texte ; on le repositionne en coin.
+   2. Numéro de formule (01/02) aligné au bord inline-end de la carte.
+   3. Badge « choix premium » contenu dans la carte, sans débordement.
+   4. Dégagement bas mobile pour que la bottomnav flottante ne recouvre
+      ni le dernier CTA ni le pied de page en fin de défilement.
+   Aucun texte, prix, parcours, historique ou lien modifié. */
+html body .vipx #main-content#main-content#main-content .vip-plans__hero:after{
+  inset:auto!important;inset-inline-end:-96px!important;top:-96px!important;
+  width:170px!important;height:170px!important;opacity:.4!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card-top{width:100%}
+html body .vipx #main-content#main-content#main-content .vip-plans__plan-mark{margin-inline-start:auto}
+html body .vipx #main-content#main-content#main-content .vip-plans__popular{
+  top:14px!important;inset-inline-end:14px!important;max-width:calc(100% - 28px)}
+@media(max-width:620px){
+  .vipx{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero{padding:18px 16px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__subtitle{line-height:1.5!important}
+}
+/* Le dégagement badge (132 px, CSS global) ne concerne que Diamond+ :
+   Découverte et Gold récupèrent toute la largeur, numéro au bord. */
+html body .vipx #main-content#main-content#main-content .vip-plans__card--trial .vip-plans__card-top,
+html body .vipx #main-content#main-content#main-content .vip-plans__card--gold .vip-plans__card-top{padding-inline-end:0!important}
+
+/* ═══ Cartes VIP repensées — présentation premium (2026-12-21) ═══════════
+   Nouvelle hiérarchie : étiquette → médaillon réaliste + nom + promesse →
+   prix + durée → inclus (tuiles icônes) → paiement → CTA doré → confiance.
+   Présentation seulement : prix, parcours, historique, phrase d'activation
+   exacte et contenus intacts. Verre discret cartes seulement, compact. */
+html body .vipx #main-content#main-content#main-content .vip-plans__card{
+  padding:17px!important;border-radius:20px!important;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 40%,rgba(169,205,240,.03)),rgba(10,17,28,.86)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card:before{
+  inset:0 0 auto!important;height:3px!important;opacity:1!important;
+  background:linear-gradient(90deg,transparent,#7fb6e4 30%,#dff1ff 50%,#7fb6e4 70%,transparent)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--gold:before{
+  background:linear-gradient(90deg,transparent,#dfa93e 25%,#fff3cf 50%,#dfa93e 75%,transparent)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond:before{
+  background:linear-gradient(90deg,transparent,#9d8fe8 25%,#f2efff 50%,#9d8fe8 75%,transparent)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--gold{
+  background:linear-gradient(165deg,rgba(245,217,140,.10),rgba(255,255,255,.014) 42%,rgba(227,185,89,.05)),rgba(12,18,29,.88)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond{
+  background:linear-gradient(165deg,rgba(195,184,239,.11),rgba(169,205,240,.03) 45%,rgba(227,185,89,.03)),rgba(11,17,30,.88)!important;
+  box-shadow:inset 0 1px 0 rgba(230,225,255,.16),0 20px 46px rgba(0,0,0,.44),0 0 0 1px rgba(195,184,239,.14)!important}
+
+/* Étiquette formule en pastille + badge premium dans le flux (jamais absolu) */
+html body .vipx #main-content#main-content#main-content .vip-plans__card-top{align-items:center;gap:8px}
+html body .vipx #main-content#main-content#main-content .vip-plans__tag{
+  padding:4px 10px;border-radius:999px;border:1px solid var(--vip-line-soft);
+  background:rgba(5,9,15,.55);font-size:.6rem!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__popular{
+  position:static!important;display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;
+  padding:5px 11px!important;border-radius:999px!important;max-width:none;
+  background:linear-gradient(110deg,#f5d98c,#e3b959)!important;color:#1a1405!important;
+  font-size:.58rem!important;font-weight:900;letter-spacing:.1em;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(227,185,89,.30)}
+html body .vipx #main-content#main-content#main-content .vip-plans__popular svg{width:13px;height:13px;color:#1a1405}
+
+/* Identité : médaillon réaliste dans anneau + nom + promesse claire */
+html body .vipx #main-content#main-content#main-content .vip-plans__identity{
+  display:flex;align-items:center;gap:13px;margin-top:15px}
+html body .vipx #main-content#main-content#main-content .vip-plans__emblem{
+  flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;
+  border:1px solid rgba(220,238,255,.22);
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.14),rgba(5,9,15,.55) 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 18px rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.38)}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--gold .vip-plans__emblem{border-color:rgba(245,217,140,.45)}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond .vip-plans__emblem{border-color:rgba(195,184,239,.5)}
+html body .vipx #main-content#main-content#main-content .vip-plans__identity-copy{min-width:0}
+html body .vipx #main-content#main-content#main-content .vip-plans__identity h3{
+  margin:0!important;font-size:1.22rem!important;font-weight:880;letter-spacing:-.02em;color:#fff!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__pitch{
+  margin:3px 0 0;color:var(--vip-muted);font-size:.8rem;line-height:1.45}
+
+/* Prix hiérarchisé + durée en pastille + chip dépôt */
+html body .vipx #main-content#main-content#main-content .vip-plans__price-row{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:14px;
+  padding-top:13px;border-top:1px solid var(--vip-line-soft)}
+html body .vipx #main-content#main-content#main-content .vip-plans__price{font-size:2.15rem!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__chip{
+  margin-inline-start:auto;padding:4px 10px;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(169,205,240,.4);background:rgba(62,120,190,.16);
+  color:#cfe7fb;font-size:.66rem;font-weight:800}
+html body .vipx #main-content#main-content#main-content .vip-plans__description{
+  margin:7px 0 0!important;font-size:.8rem!important;line-height:1.5!important}
+
+/* Inclus : libellé confiance + avantages en tuiles lisibles */
+html body .vipx #main-content#main-content#main-content .vip-plans__included{
+  display:flex;align-items:center;gap:6px;margin:14px 0 8px;
+  color:var(--vip-gold-2);font-size:.64rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+html body .vipx #main-content#main-content#main-content .vip-plans__included svg{width:14px;height:14px}
+html body .vipx #main-content#main-content#main-content .vip-plans__features{
+  gap:7px!important;margin:0!important;padding:0!important;border-top:none!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__features li{
+  gap:10px;padding:8px 10px;border-radius:12px;
+  border:1px solid var(--vip-line-soft);background:rgba(5,9,15,.48);
+  font-size:.8rem!important;line-height:1.4}
+html body .vipx #main-content#main-content#main-content .vip-plans__features svg{
+  width:17px!important;height:17px!important;padding:6px;border-radius:10px}
+
+/* Paiement clair : libellé, actifs, aide minuscule */
+html body .vipx #main-content#main-content#main-content .vip-plans__payment{
+  margin-top:12px!important;padding:10px 12px!important;border-radius:13px!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__payment-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+html body .vipx #main-content#main-content#main-content .vip-plans__payment-hint{
+  color:var(--vip-faint)!important;font-size:.66rem!important}
+
+/* CTA doré brillant lisible + note de confiance minuscule */
+html body .vipx #main-content#main-content#main-content .vip-plans__button{
+  min-height:47px!important;margin-top:12px!important;font-size:.83rem!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__cta-note{
+  display:flex;align-items:center;justify-content:center;gap:6px;margin:9px 0 0;
+  color:var(--vip-faint);font-size:.68rem;line-height:1.4;text-align:center}
+html body .vipx #main-content#main-content#main-content .vip-plans__cta-note svg{width:13px;height:13px;flex:none;color:var(--vip-gold-2)}
+
+@media(hover:hover){
+  html body .vipx #main-content#main-content#main-content .vip-plans__card{transition:transform .22s ease,box-shadow .22s ease}
+  html body .vipx #main-content#main-content#main-content .vip-plans__card:hover{transform:translateY(-3px)}
+}
+@media(max-width:620px){
+  html body .vipx #main-content#main-content#main-content .vip-plans__card{padding:15px!important;border-radius:18px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__emblem{width:56px;height:56px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__emblem svg{width:42px;height:42px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__identity{gap:11px;margin-top:13px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__identity h3{font-size:1.12rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__pitch{font-size:.76rem}
+  html body .vipx #main-content#main-content#main-content .vip-plans__price{font-size:1.95rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__description{font-size:.77rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__features li{font-size:.77rem!important;padding:7px 9px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__tag{font-size:.57rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__popular{font-size:.55rem!important;padding:4px 9px!important}
+}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--trial .vip-plans__features{margin-bottom:12px!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--trial .vip-plans__button{margin-top:auto!important}
+
+/* ═══ Thème Noël temporaire VIP (21→25 déc. 2026, auto-off le 26) ════════
+   Discret premium confiance : guirlande dorée fine dans le hero, halo chaud
+   très léger, étoile dorée sur les médaillons, neige quasi invisible.
+   Aucun rouge/vert agressif, aucun emoji, contenu et prix intacts. */
+html body .vipx #main-content#main-content#main-content [data-vip-noel="1"] .vip-plans__hero{
+  background:radial-gradient(420px 220px at 88% 0%,rgba(245,217,140,.17),transparent 60%),
+    radial-gradient(520px 300px at 0% 110%,rgba(183,217,194,.08),transparent 62%),
+    linear-gradient(135deg,#0e1a2a,#0a1320 55%,#0d1826)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__noel-garland{
+  position:absolute;top:0;inset-inline:0;width:100%;height:26px;pointer-events:none;opacity:.9}
+html body .vipx #main-content#main-content#main-content [data-vip-noel="1"] .vip-plans__hero-copy{padding-top:14px}
+html body .vipx #main-content#main-content#main-content [data-vip-noel="1"] .vip-plans__card{
+  box-shadow:inset 0 1px 0 rgba(255,243,207,.13),0 16px 40px rgba(0,0,0,.38),0 0 24px rgba(245,217,140,.05)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__emblem{position:relative}
+html body .vipx #main-content#main-content#main-content .vip-plans__noel-star{
+  position:absolute;top:-4px;inset-inline-end:-4px;width:15px;height:15px;pointer-events:none;
+  background:radial-gradient(circle,#fff6d8 0 18%,#f5d98c 42%,rgba(245,217,140,0) 72%);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  filter:drop-shadow(0 0 5px rgba(245,217,140,.75))}
+html body .vipx #main-content#main-content#main-content [data-vip-noel="1"] .vip-plans__grid{
+  background-image:radial-gradient(rgba(255,255,255,.20) .8px,transparent 1.1px),
+    radial-gradient(rgba(245,217,140,.16) .7px,transparent 1px);
+  background-size:74px 58px,113px 83px;background-position:8px 4px,34px 22px}
+@media(prefers-reduced-motion:reduce){
+  html body .vipx #main-content#main-content#main-content .vip-plans__noel-garland{opacity:.75}
+}
+
+/* Cartes VIP — passe compacte mobile (textes réduits, badge sans chevauchement) */
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond .vip-plans__card-top{padding-inline-end:0!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card-top{min-width:0}
+html body .vipx #main-content#main-content#main-content .vip-plans__tag{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){
+  html body .vipx #main-content#main-content#main-content .vip-plans__card{padding:13px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__identity{margin-top:11px;gap:10px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__emblem{width:50px;height:50px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__emblem svg{width:38px;height:38px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__identity h3{font-size:1.02rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__pitch{font-size:.72rem;line-height:1.4}
+  html body .vipx #main-content#main-content#main-content .vip-plans__price-row{margin-top:11px;padding-top:10px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__price{font-size:1.72rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__price small{font-size:.64rem!important;padding:2px 8px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__chip{font-size:.62rem;padding:3px 8px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__description{font-size:.73rem!important;line-height:1.45!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__included{margin:11px 0 6px;font-size:.58rem}
+  html body .vipx #main-content#main-content#main-content .vip-plans__features{gap:6px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__features li{padding:6px 8px;font-size:.73rem!important;border-radius:10px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__features svg{width:15px!important;height:15px!important;padding:5px;border-radius:8px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__payment{margin-top:9px!important;padding:8px 10px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__payment strong{font-size:.72rem}
+  html body .vipx #main-content#main-content#main-content .vip-plans__payment span{font-size:.66rem}
+  html body .vipx #main-content#main-content#main-content .vip-plans__button{min-height:44px!important;margin-top:10px!important;font-size:.78rem!important;padding:8px 12px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__cta-note{margin-top:7px;font-size:.64rem;flex-wrap:nowrap}
+  html body .vipx #main-content#main-content#main-content .vip-plans__cta-note svg{width:12px;height:12px}
+}
+html body .vipx #main-content#main-content#main-content .vip-plans__cta-note{display:block;text-align:center}
+html body .vipx #main-content#main-content#main-content .vip-plans__cta-note svg{display:inline-block;vertical-align:-2px;margin-inline-end:5px}
+html body .vipx #main-content#main-content#main-content .vip-plans__button--outline{color:#eaf3fd!important;-webkit-text-fill-color:#eaf3fd!important;background:linear-gradient(150deg,#1d3350,#101e31)!important;border-color:rgba(169,205,240,.55)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__button--outline *{color:#eaf3fd!important;-webkit-text-fill-color:#eaf3fd!important}
+
+
+/* VISIONA 30 $ — forfait vedette mis en avant (2026-12-21) */
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond{
+  border-color:rgba(245,217,140,.72)!important;
+  background:linear-gradient(158deg,rgba(245,217,140,.13),rgba(195,184,239,.07) 42%,rgba(227,185,89,.05)),rgba(12,19,33,.86)!important;
+  box-shadow:inset 0 1px 0 rgba(255,243,207,.22),0 22px 52px rgba(0,0,0,.46),0 0 0 1px rgba(245,217,140,.20),0 0 34px rgba(227,185,89,.16)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond .vip-plans__price{color:#f5d98c!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__popular{
+  box-shadow:0 8px 22px rgba(227,185,89,.42)!important}
+
+/* ═══ Surfaces VIP pleines opaques — demande Prophete 2026-12-21 13 h 29 ═══
+   « Les parcours VIP sont trop transparents, on ne doit plus voir les
+   écritures en arrière. » Aucune transparence sur les cartes/parcours :
+   fonds hex pleins uniquement, aucun backdrop-filter, opacité 1.
+   Présentation seulement : prix, parcours, historique, textes intacts. */
+html body .vipx #main-content#main-content#main-content .vip-plans__card{
+  opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background:linear-gradient(165deg,#16263c 0%,#0d1828 46%,#0a1320 100%)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--gold{
+  background:linear-gradient(165deg,#1d2436 0%,#141a29 46%,#0e1420 100%)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__card--diamond{
+  background:linear-gradient(165deg,#201d38 0%,#151830 46%,#0d1226 100%)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero,
+html body .vipx #main-content#main-content#main-content .vipx-history-card,
+html body .vipx #main-content#main-content#main-content .vip-plans__disclaimer{
+  opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__features li{
+  background:#070d16!important;opacity:1!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__tag{
+  background:#05090f!important;opacity:1!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__emblem{
+  background:radial-gradient(circle at 32% 24%,#22364f 0%,#0a1420 72%)!important;opacity:1!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__chip{
+  background:#12283f!important;opacity:1!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__price small{
+  background:#05090f!important;opacity:1!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__payment{
+  background:#070d16!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .vipx #main-content#main-content#main-content .tracking-win-badge{
+  background:#10241a!important;opacity:1!important}
+html body .vip-access-flow,html body .vip-crypto-dialog{
+  opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background:linear-gradient(180deg,#0e1929,#0a121e)!important}
+html body .vip-access-flow :is(.vip-access-flow__partner,.vip-access-flow__code,.vip-access-flow__manual,.vip-access-flow__receipt,.vip-access-flow__message,.vip-access-flow__proof,.vip-access-flow__file),
+html body .vip-crypto-dialog :is(input,select,textarea){
+  background:#070d16!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Historique VIP (2026-12-21) : gagné vert franc, perdu rouge franc,
+   toutes langues. Dernière couche VIP, présentation seulement. */
+html body .vipx #main-content#main-content#main-content #historique-vip :is(
+  .tracking-win-text,.tracking-win-badge,[data-status="WON"],[data-status="won"],
+  [data-result="win"],.is-win,.is-won){
+  color:#35e08a!important;-webkit-text-fill-color:#35e08a!important;filter:none!important}
+html body .vipx #main-content#main-content#main-content #historique-vip .tracking-win-badge{
+  background:rgba(53,224,138,.16)!important;border:1px solid rgba(53,224,138,.52)!important}
+html body .vipx #main-content#main-content#main-content #historique-vip :is(
+  .tracking-loss-text,.tracking-loss-badge,[data-status="LOST"],[data-status="lost"],
+  [data-result="loss"],.is-loss,.is-lost){
+  color:#ff6b6b!important;-webkit-text-fill-color:#ff6b6b!important;filter:none!important}
+html body .vipx #main-content#main-content#main-content #historique-vip .tracking-loss-badge{
+  background:rgba(255,107,107,.15)!important;border:1px solid rgba(255,107,107,.50)!important}
+
+/* Historique VIP — gagné vert franc / perdu rouge franc (demande Prophete
+   2026-12-21, règle finale dans la feuille VIP réellement chargée). */
+html body .vipx #main-content#main-content#main-content #historique-vip :is(.tracking-win-text,.tracking-win-badge){
+  color:#35e08a!important;-webkit-text-fill-color:#35e08a!important;filter:none!important}
+html body .vipx #main-content#main-content#main-content #historique-vip .tracking-win-badge{
+  background:#10241a!important;border:1px solid rgba(53,224,138,.52)!important;opacity:1!important}
+html body .vipx #main-content#main-content#main-content #historique-vip :is(.tracking-loss-text,.tracking-loss-badge){
+  color:#ff6b6b!important;-webkit-text-fill-color:#ff6b6b!important;filter:none!important}
+html body .vipx #main-content#main-content#main-content #historique-vip .tracking-loss-badge{
+  background:#2a1216!important;border:1px solid rgba(255,107,107,.50)!important;opacity:1!important}
+
+/* ═══ Hero VIP refait — demande Prophete 2026-12-21 15 h 00 ═════════════
+   « Corrige ce hero, c'est trop moche. » Compact premium confiance :
+   plus de grande boîte vide, couronne VIP en flux, preuves de confiance
+   en pastilles opaques, Noël doré discret (guirlande fine atténuée,
+   disparaît seule le 26/12), aucun trait/point décoratif, surface pleine.
+   Présentation seulement : textes, prix, parcours, historique intacts. */
+html body .vipx #main-content#main-content#main-content .vip-plans__hero{
+  display:flex!important;align-items:center;gap:20px;
+  padding:20px 22px!important;border-radius:16px!important;
+  opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:1px solid rgba(245,217,140,.24)!important;
+  background:radial-gradient(380px 200px at 92% -30%,rgba(245,217,140,.16),transparent 62%),
+    radial-gradient(420px 240px at -8% 118%,rgba(62,120,190,.18),transparent 64%),
+    linear-gradient(128deg,#0d1828 0%,#0a1320 54%,#101c2e 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,243,207,.10),0 14px 34px rgba(0,0,0,.40)!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero:before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(245,217,140,.65) 32%,rgba(217,233,247,.45) 68%,transparent)}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero:after{display:none!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero-copy{
+  position:relative;z-index:1;flex:1 1 auto;min-width:0;max-width:640px;padding-top:0!important}
+html body .vipx #main-content#main-content#main-content [data-vip-noel="1"] .vip-plans__hero-copy{padding-top:9px!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero .vipx-eyebrow{
+  color:#f5d98c!important;font-size:.62rem!important;letter-spacing:.15em}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero .vipx-eyebrow i{display:none!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero h1{
+  margin:7px 0 6px!important;font-size:clamp(1.55rem,3.6vw,2.3rem)!important;
+  line-height:1.08!important;letter-spacing:-.035em;color:#f7fafc!important;text-wrap:balance}
+html body .vipx #main-content#main-content#main-content .vip-plans__subtitle{
+  margin:0!important;color:#c9d6e4!important;font-size:.88rem!important;line-height:1.52!important;max-width:48ch}
+html body .vipx #main-content#main-content#main-content .vip-plans__trust{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+html body .vipx #main-content#main-content#main-content .vip-plans__trust span{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  background:#0a141f!important;border:1px solid rgba(154,184,216,.20);
+  color:#dbe7f2!important;font-size:.67rem;font-weight:700;line-height:1.25;white-space:nowrap}
+html body .vipx #main-content#main-content#main-content .vip-plans__trust svg{
+  width:13px;height:13px;flex:none;color:#f5d98c}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark{
+  position:relative;z-index:1;flex:0 0 auto;display:grid;justify-items:center;gap:7px;margin-inline-start:auto}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring{
+  display:grid;place-items:center;width:78px;height:78px;border-radius:50%;
+  border:1px solid rgba(245,217,140,.42);
+  background:radial-gradient(circle at 34% 26%,#2a3a20 0%,#16233a 46%,#0a1320 78%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,243,207,.22),inset 0 -10px 22px rgba(0,0,0,.42),0 10px 26px rgba(0,0,0,.42),0 0 24px rgba(227,185,89,.14);
+  color:#f5d98c}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring svg{width:38px;height:38px}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark small{
+  font-size:.56rem;font-weight:900;letter-spacing:.34em;color:#f5d98c;text-align:center}
+html body .vipx #main-content#main-content#main-content .vip-plans__noel-garland{
+  height:18px;top:-2px;opacity:.52}
+html body .vipx #main-content#main-content#main-content .vip-plans__section-head{margin:19px 2px 11px!important}
+@media(max-width:620px){
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero{
+    gap:13px;padding:16px 15px 15px!important;border-radius:15px!important}
+  html body .vipx #main-content#main-content#main-content [data-vip-noel="1"] .vip-plans__hero-copy{padding-top:8px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero .vipx-eyebrow{font-size:.57rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero h1{font-size:1.38rem!important;margin:6px 0 5px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__subtitle{font-size:.79rem!important;line-height:1.48!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__trust{gap:5px;margin-top:11px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__trust span{
+    padding:4px 8px;font-size:.60rem;white-space:normal}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark{gap:5px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring{width:56px;height:56px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring svg{width:28px;height:28px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark small{font-size:.50rem}
+  html body .vipx #main-content#main-content#main-content .vip-plans__section-head{margin:17px 2px 10px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__section-head h2{font-size:1.22rem!important}
+}
+@media(max-width:360px){
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero{gap:10px;padding:15px 13px 14px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero h1{font-size:1.28rem!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring{width:50px;height:50px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring svg{width:25px;height:25px}
+}
+
+/* Hero VIP — passe mobile compacte après capture 390 px : copie pleine
+   largeur, couronne ronde contenue en haut, pastilles resserrées. */
+html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring{border-radius:50%!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark small{color:#f5d98c!important}
+html body .vipx #main-content#main-content#main-content .vip-plans__noel-garland{opacity:.38;height:15px}
+@media(max-width:620px){
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero{
+    display:block!important;padding:15px 15px 14px!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-copy{max-width:none}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero .vipx-eyebrow{
+    max-width:calc(100% - 58px)}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark{
+    position:absolute;top:14px;inset-inline-end:14px;margin:0}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring{
+    width:46px;height:46px;border-radius:50%!important}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark-ring svg{width:24px;height:24px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero-mark small{display:none}
+  html body .vipx #main-content#main-content#main-content .vip-plans__hero h1{
+    font-size:1.42rem!important;max-width:calc(100% - 54px)}
+  html body .vipx #main-content#main-content#main-content .vip-plans__subtitle{max-width:none}
+  html body .vipx #main-content#main-content#main-content .vip-plans__trust{margin-top:10px}
+  html body .vipx #main-content#main-content#main-content .vip-plans__trust span{
+    padding:4px 8px;font-size:.61rem;white-space:nowrap}
+}

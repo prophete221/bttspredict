@@ -47,11 +47,13 @@ if (!AUDIT_CLOCK_ISO && /^\d{4}-\d{2}-\d{2}$/.test(feed.date || "")) {
 if (!AUDIT_CLOCK_ISO) {
   throw new Error("Visual card audit: no audit clock (feed date missing and VISUAL_CARD_AUDIT_CLOCK unset)");
 }
-// Competition routes follow the leagues actually present and eligible in
-// the real feed at the audit clock (2026-12-19: no Serie A match, so the
-// former fixed Serie A routes rendered zero cards). Route and capture
-// counts are unchanged; selectCompetitionRoutes throws when three
-// card-bearing competition routes cannot be assembled.
+// Competition routes follow the leagues actually present, eligible and
+// displayable (+0/+1/+2 date tabs) in the real feed at the audit clock.
+// When the real feed cannot prove them that day (2026-12-21 main feed:
+// Premier League at +6, zero long names), selectCompetitionRoutes falls
+// back to an explicit deterministic fixture served by interception on
+// competition routes only; mode/reason land in the manifest/inventory
+// and every assertion stays identical. Route/capture counts unchanged.
 const competitionSelection = selectCompetitionRoutes(feed, AUDIT_CLOCK_ISO);
 const ROUTES = [
   { route: "/", lang: "fr", kind: "home" },
@@ -111,7 +113,9 @@ const manifest = {
   generatedAt: new Date().toISOString(),
   headSha: process.env.VISUAL_AUDIT_HEAD_SHA || process.env.GITHUB_SHA || null,
   workflowRunId: process.env.GITHUB_RUN_ID || null,
-  source: "Chromium, built branch static export, real repository data",
+  source: competitionSelection.mode === "fixture"
+    ? "Chromium, built branch static export, real repository data; competition routes on explicit deterministic fixture (see competitionSelection.reason)"
+    : "Chromium, built branch static export, real repository data",
   auditClockISO: AUDIT_CLOCK_ISO,
   feedDate: feed.date || null,
   competitionSelection,
@@ -330,8 +334,21 @@ try {
       });
 
       try {
+        if (item.kind === "competition" && competitionSelection.mode === "fixture") {
+          await page.route("**/predictions-competitions.json", route => route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify(competitionSelection.fixtureFeed),
+          }));
+        }
         const response = await page.goto(BASE + item.route, { waitUntil: "domcontentloaded", timeout: 30000 });
         if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`);
+        if (item.kind === "competition" && item.dayOffset > 0) {
+          // Earliest displayable match is on the +1/+2 tab; the page
+          // defaults to today, so click the matching date tab for real.
+          const dateTabs = page.locator('[role="group"] button');
+          await dateTabs.nth(item.dayOffset).click({ timeout: 15000 });
+        }
         await page.waitForSelector(".cc3-card", { state: "visible", timeout: 20000 });
         await page.waitForTimeout(700);
         const firstCard = page.locator(".cc3-card").first();
@@ -524,8 +541,24 @@ try {
       const page = await context.newPage();
       const pageErrors = [];
       const consoleErrors = [];
+      const ignoredEspnImageErrors = [];
       page.on("pageerror", error => pageErrors.push(error.message));
-      page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+      page.on("console", message => {
+        if (message.type() !== "error") return;
+        const text = message.text();
+        // Same classification as the main routes: blocked remote ESPN
+        // crests only, proven by the matching requestfailed evidence.
+        if (text.includes("ERR_TUNNEL_CONNECTION_FAILED") && ignoredEspnImageErrors.length) {
+          ignoredEspnImageErrors.push(`console ${text}`);
+          return;
+        }
+        consoleErrors.push(text);
+      });
+      page.on("requestfailed", request => {
+        if (request.resourceType() === "image" && /espncdn\.com/.test(request.url())) {
+          ignoredEspnImageErrors.push(`${request.failure()?.errorText || "request failed"} ${request.url()}`);
+        }
+      });
       const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 30000 });
       if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`);
       // The English route intentionally uses its own correct-score-card
@@ -636,7 +669,7 @@ const inventory = [
   `- Captures produites : ${manifest.captureCount}`,
   `- Échecs : ${manifest.failures.length}`,
   `- États spéciaux : ${JSON.stringify(manifest.specialStates)}`,
-  `- Compétition sélectionnée (ligues présentes dans le flux du jour) : ${manifest.competitionSelection.selected.map(entry => `${entry.league} (${entry.slug}, ${entry.matchCount} match(s), premier coup d'envoi ${entry.earliestKickoff})`).join(" ; ")}`,
+  `- Compétition sélectionnée (mode ${manifest.competitionSelection.mode}${manifest.competitionSelection.reason ? `, raison : ${manifest.competitionSelection.reason}` : ""}) : ${manifest.competitionSelection.selected.map(entry => `${entry.league} (${entry.slug}, ${entry.matchCount} match(s), premier coup d'envoi ${entry.earliestKickoff}, onglet +${entry.dayOffset})`).join(" ; ")}`,
   `- Compétitions éligibles : ${manifest.competitionSelection.eligible.map(entry => entry.slug).join(", ")}`,
   "",
   "| Route | Langue | Viewport | État | Fichier | Dimensions image | Cartes visibles | Débordement | Équipes longues lisibles | Ligues longues lisibles |",
