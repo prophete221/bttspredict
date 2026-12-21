@@ -51,6 +51,14 @@ export function englishOnlyAlternates(path: string) {
   return { canonical: en, languages: { en, 'x-default': en } }
 }
 
+export function frEnArAlternates(path: string, locale: 'fr' | 'en' | 'ar') {
+  const suffix = path.startsWith('/') ? path : `/${path}`
+  const fr = `https://bttspredict.com${suffix}`
+  const en = `https://bttspredict.com/en${suffix}`
+  const ar = `https://bttspredict.com/ar${suffix}`
+  return { canonical: locale === 'fr' ? fr : locale === 'en' ? en : ar, languages: { fr, en, ar, 'x-default': fr } }
+}
+
 /** Hreflang FR/EN uniquement; les routes sans traduction ne doivent pas inventer d’alternate. */
 export function frEnAlternates(path: string, locale: 'fr' | 'en') {
   const suffix = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`

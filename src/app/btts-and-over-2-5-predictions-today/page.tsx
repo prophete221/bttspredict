@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
-import { frEnAlternates } from '@/lib/seo'
+import { frEnArAlternates } from '@/lib/seo'
 import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 
@@ -26,7 +26,7 @@ const MatchList = dynamic(() => import('@/components/bttsbet/MatchList'), { load
 export const metadata: Metadata = {
   title: 'Pronostics BTTS + Over 2,5 du jour',
   description: 'Pronostics BTTS et Over 2,5 du jour : un match n’est listé que si les deux sélections validées sont publiées. Consultation gratuite, historique public vérifié. Aucun résultat futur n’est garanti. 18+.',
-  alternates: frEnAlternates('/btts-and-over-2-5-predictions-today', 'fr'),
+  alternates: frEnArAlternates('/btts-and-over-2-5-predictions-today', 'fr'),
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Pronostics BTTS + Over 2,5 du jour | BTTSPredict',
@@ -73,7 +73,7 @@ export default function BttsAndOver25Page() {
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">
-          <MatchList variant="free" marketFilter="combined" initialSeedFeed={predictionsSeed} />
+          <MatchList variant="free" marketFilter="combined" presentation="editorial" initialSeedFeed={predictionsSeed} />
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">

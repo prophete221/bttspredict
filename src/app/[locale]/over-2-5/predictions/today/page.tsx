@@ -63,7 +63,7 @@ export default async function LocalizedOver25TodayPage({ params }: { params: Pro
         </section>
 
         <section className="over25-results-section page-design__feed max-w-5xl mx-auto px-4 pb-12">
-          <MatchList variant="free" initialLocale={value as Locale} marketFilter="over25" initialSeedFeed={getInitialPredictionsSeed()} />
+          <MatchList variant="free" initialLocale={value as Locale} marketFilter="over25" legacyCard={value === "en"} initialSeedFeed={getInitialPredictionsSeed()} />
         </section>
 
         <PromoCodeSection lang="en" />
