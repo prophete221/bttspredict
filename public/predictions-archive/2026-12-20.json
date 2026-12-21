@@ -27995,7 +27995,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-21T00:06:02.681Z"
     },
     {
       "id": "alavs-vs-elche-2026-12-20",
@@ -28352,7 +28354,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-21T00:06:02.681Z"
     },
     {
       "id": "genoa-vs-udinese-2026-12-20",
@@ -29374,7 +29378,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-21T00:06:02.681Z"
     },
     {
       "id": "atalanta-vs-napoli-2026-12-20",
@@ -29724,7 +29730,9 @@
       "prediction": "Oui",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-21T00:06:02.682Z"
     },
     {
       "id": "catanzar-vs-arezzo-2026-12-20",
@@ -35673,7 +35681,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-21T00:06:07.737Z"
     },
     {
       "id": "getafe-vs-levante-2026-12-20",
@@ -36043,7 +36053,9 @@
       "prediction": "Non",
       "proba": 0.52,
       "confidence": 52,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-21T00:06:07.737Z"
     },
     {
       "id": "deportiv-vs-realmadr-2026-12-20",
@@ -36408,7 +36420,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-21T00:06:07.737Z"
     },
     {
       "id": "deportiv-vs-realmadr-2026-12-20",
@@ -36773,7 +36787,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-21T00:06:07.737Z"
     },
     {
       "id": "tenerife-vs-realovie-2026-12-20",
@@ -37528,7 +37544,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-21T00:06:07.737Z"
     },
     {
       "id": "fcandorr-vs-cdiz-2026-12-20",
@@ -37911,7 +37929,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-21T00:06:07.737Z"
     },
     {
       "id": "sporting-vs-legans-2026-12-20",
@@ -38217,7 +38237,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-21T00:06:07.737Z"
     },
     {
       "id": "sporting-vs-legans-2026-12-20",
@@ -38523,7 +38545,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2026-12-21T00:06:07.738Z"
     },
     {
       "id": "fiorenti-vs-bologna-2026-12-20",
@@ -43328,7 +43352,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-21T00:06:07.739Z"
     },
     {
       "id": "santacla-vs-vitriade-2026-12-20",
@@ -43663,7 +43689,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-21T00:06:07.739Z"
     },
     {
       "id": "chelsea-vs-astonvil-2026-12-21",

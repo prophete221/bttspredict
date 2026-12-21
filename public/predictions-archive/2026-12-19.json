@@ -54350,7 +54350,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-21T00:06:02.681Z"
     },
     {
       "id": "alavs-vs-elche-2026-12-20",
@@ -54691,7 +54693,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-21T00:06:02.681Z"
     },
     {
       "id": "almera-vs-realvall-2026-12-19",
