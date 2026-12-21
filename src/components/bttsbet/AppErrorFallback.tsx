@@ -60,13 +60,11 @@ export default function AppErrorFallback({
   error: Error & { digest?: string }
   reset?: () => void
 }) {
-  const [locale, setLocale] = useState<Locale>('fr')
+  const [locale] = useState<Locale>(() => typeof window === 'undefined' ? 'fr' : localeFromPath(window.location.pathname))
 
   useEffect(() => {
-    const currentLocale = localeFromPath(window.location.pathname)
-    setLocale(currentLocale)
-    document.documentElement.lang = currentLocale
-    document.documentElement.dir = currentLocale === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.lang = locale
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
 
     // Deployment/rebuild race: an already-open HTML shell can reference a
     // hashed chunk that has just been replaced. One guarded reload fetches
@@ -84,7 +82,7 @@ export default function AppErrorFallback({
         // fallback below remains fully usable with manual retry/navigation.
       }
     }
-  }, [error])
+  }, [error, locale])
 
   const copy = COPY[locale]
   const rtl = locale === 'ar'

@@ -19,20 +19,19 @@ export default function VisionaMiniGuide() {
   const pathname = usePathname() || '/'
   const locale = pathname.startsWith('/en') ? 'en' : pathname.startsWith('/ar') ? 'ar' : 'fr'
   const [welcome, setWelcome] = useState(false)
-  const [dismissed, setDismissed] = useState(false)
+  const [dismissed, setDismissed] = useState(() => {
+    try { return typeof window !== 'undefined' && sessionStorage.getItem('visiona-dismissed') === '1' } catch { return false }
+  })
+  const [prevPathname, setPrevPathname] = useState(pathname)
+  if (pathname !== prevPathname) { setPrevPathname(pathname); setWelcome(false) }
   const onVip = /(^|\/)vip(\/|$)/.test(pathname)
 
   useEffect(() => {
-    if (onVip) return
-    try {
-      if (sessionStorage.getItem('visiona-dismissed') === '1') { setDismissed(true); return }
-    } catch {}
-    setDismissed(false)
-    setWelcome(false)
+    if (onVip || dismissed) return
     const show = window.setTimeout(() => setWelcome(true), 650)
     const hide = window.setTimeout(() => setWelcome(false), 7600)
     return () => { window.clearTimeout(show); window.clearTimeout(hide) }
-  }, [onVip, pathname])
+  }, [onVip, pathname, dismissed])
 
   if (onVip || dismissed) return null
   const t = COPY[locale]
