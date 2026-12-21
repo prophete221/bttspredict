@@ -2833,3 +2833,13 @@ html body img{content-visibility:auto}
   html body #main-content#main-content .btx-live .cc3-card{
     -webkit-backdrop-filter:blur(3px) saturate(103%)!important}
 }
+
+/* v63 (2026-12-21, audit desktop/mobile vérifié) : chevauchements et rendu.
+   Badge données masqué quand le header se resserre, H1 non rogné, pastilles
+   cotes contenues, logo footer entier. Aucun texte protégé modifié. */
+@media (max-width:1320px){html body .fi-topbar__fresh{display:none!important}}
+html body h1{overflow:visible!important;line-height:1.08!important;padding-block:.04em!important}
+html body #main-content#main-content .cc3-card.cc3-card :is(.cc3-otile,.cc3-modds,.cc3-side){
+  min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body footer img{object-fit:contain!important;flex:none!important}
+html body .visiona-live__bubble{color:#10203c!important;-webkit-text-fill-color:#10203c!important}

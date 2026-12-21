@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description: 'Fiches VIP BTTS, Over 2.5 et score exact publiées avant le coup d’envoi, avec méthode documentée et accès vérifié.',
     url: 'https://bttspredict.com/vip',
     type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict — Plateforme BTTS et Over 2,5' }],
   },
 }
 

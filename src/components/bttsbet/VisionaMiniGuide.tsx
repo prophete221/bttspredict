@@ -29,7 +29,7 @@ export default function VisionaMiniGuide() {
   useEffect(() => {
     if (onVip || dismissed) return
     const show = window.setTimeout(() => setWelcome(true), 650)
-    const hide = window.setTimeout(() => setWelcome(false), 7600)
+    const hide = window.setTimeout(() => setWelcome(false), 5200)
     return () => { window.clearTimeout(show); window.clearTimeout(hide) }
   }, [onVip, pathname, dismissed])
 

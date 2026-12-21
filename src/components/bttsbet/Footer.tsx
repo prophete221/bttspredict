@@ -122,15 +122,6 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
           </div>
           )}
 
-          {/* Liens légaux — grille mobile-friendly */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
-            {legalLinks.map(link => (
-              <a key={link.href} href={localizedPath(link.href, linkLocale)} className="text-center text-xs text-cendre hover:text-papier transition-colors py-2">
-                {link.label}
-              </a>
-            ))}
-          </div>
-
           {/* Texte légal + 18+ */}
           <div className="rounded-xl p-4 sm:p-5 mb-4" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
             <div className="flex items-center gap-2 mb-2">
