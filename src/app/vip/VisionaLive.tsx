@@ -14,7 +14,7 @@
    - toucher le robot relance la promenade vers le bouton ;
    - prefers-reduced-motion respecté : pas de promenade, bulle + halo. */
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import type { Locale } from '@/lib/i18n'
 
@@ -52,8 +52,7 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
   const robotRef = useRef<HTMLDivElement>(null)
   const walkerRef = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>('home')
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => { setMounted(true) }, [])
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
   const [bubble, setBubble] = useState('')
   const busyRef = useRef(false)
   const timersRef = useRef<number[]>([])
