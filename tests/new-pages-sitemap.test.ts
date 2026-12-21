@@ -29,18 +29,23 @@ describe('routes publiques demandées', () => {
         en: expect.stringContaining('https://bttspredict.com/en/'),
         'x-default': expect.stringContaining('https://bttspredict.com/'),
       })
-      expect(entry.alternates?.languages).not.toHaveProperty('ar')
+      if (entry.url.includes('/aviator')) {
+        expect(entry.alternates?.languages?.ar).toBe('https://bttspredict.com/ar/aviator')
+      } else {
+        expect(entry.alternates?.languages).not.toHaveProperty('ar')
+      }
     }
   })
 
-  it('publie en arabe uniquement les pages promotionnelles autorisées gardées au sitemap', () => {
+  it('publie en arabe les routes réelles restaurées et promotions gardées au sitemap (décision propriétaire 2026-12-21)', () => {
     const arabicEntries = entries.filter((entry) => entry.url === 'https://bttspredict.com/ar' || entry.url.startsWith('https://bttspredict.com/ar/'))
     // /bonus-888starz-btts221 : page conservée, retirée du sitemap (décision propriétaire 2026-12-21)
     const sitemapPromoPaths = ARABIC_PROMO_PATHS.filter((path) => path !== '/bonus-888starz-btts221')
-    expect(arabicEntries).toHaveLength(sitemapPromoPaths.length)
-    expect(arabicEntries.map((entry) => entry.url).sort()).toEqual(
-      sitemapPromoPaths.map((path) => `https://bttspredict.com/ar${path}`).sort(),
-    )
+    expect(arabicEntries).toHaveLength(23)
+    for (const path of sitemapPromoPaths) {
+      expect(arabicEntries.some((entry) => entry.url === `https://bttspredict.com/ar${path}`)).toBe(true)
+    }
+    expect(arabicEntries.some((entry) => entry.url === 'https://bttspredict.com/ar/bonus-888starz-btts221')).toBe(false)
     for (const path of sitemapPromoPaths) {
       const promo = entries.find((entry) => entry.url === `https://bttspredict.com/ar${path}`)
       expect(promo?.alternates?.languages).toMatchObject({
