@@ -56,7 +56,7 @@ export function frEnArAlternates(path: string, locale: 'fr' | 'en' | 'ar') {
   const fr = `https://bttspredict.com${suffix}`
   const en = `https://bttspredict.com/en${suffix}`
   const ar = `https://bttspredict.com/ar${suffix}`
-  return { canonical: locale === 'fr' ? fr : locale === 'en' ? en : ar, languages: { fr, en, ar, 'x-default': fr } }
+  return { canonical: locale === 'fr' ? fr : locale === 'en' ? en : ar, languages: { fr, en, ar, 'x-default': locale === 'en' ? en : fr } } // additif: x-default existant conserve
 }
 
 /** Hreflang FR/EN uniquement; les routes sans traduction ne doivent pas inventer d’alternate. */

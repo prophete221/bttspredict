@@ -374,7 +374,7 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
         <div key={row.key} className="min-w-0 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
           <p className="flex items-center gap-1.5 truncate text-[10px] font-semibold text-[#93A4B7]"><PremiumIcon name={row.icon as never} size={13} />{row.label}</p>
           <div className="mt-1 flex items-center justify-between gap-2"><strong className="text-sm text-[#F1F5F9]">{row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}</strong><span className="shrink-0 text-xs font-bold tabular-nums text-[var(--at-lav-bright)]">{Math.round(row.pick.probability * 100)}%</span></div>
-          {row.pick.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
+          {lang === 'fr' && row.pick.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
         </div>
       ))}</div>}
       {scorers.length > 0 && <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">{scorers.map(player => (
@@ -446,9 +446,9 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
     const addMarketNote = (noteKey: string, label: string, pick?: ExtraMarketPick) => {
       if (!pick) return
       const parts = [
-        pick.reason,
+        lang === 'fr' ? pick.reason : undefined,
         typeof pick.sample_size === 'number' ? `${pick.sample_size} ${lang === 'en' ? 'observations' : lang === 'ar' ? 'ملاحظة' : 'observations'}` : undefined,
-        pick.confidence,
+        lang === 'fr' ? pick.confidence : undefined,
       ].filter((part): part is string => Boolean(part))
       if (parts.length) marketNotes.push({ key: noteKey, label, note: parts.join(' · ') })
     }
@@ -470,7 +470,7 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
       const details = [
         typeof player.goals_recent === 'number' ? `${player.goals_recent} ${lang === 'en' ? 'recent goals' : lang === 'ar' ? 'أهداف حديثة' : 'buts récents'}` : undefined,
         player.lineup_confirmed === false ? (lang === 'en' ? 'Starting status not confirmed' : lang === 'ar' ? 'لم يتم تأكيد التشكيلة الأساسية' : 'Titularisation non confirmée') : undefined,
-        player.reason, player.confidence,
+        lang === 'fr' ? player.reason : undefined, lang === 'fr' ? player.confidence : undefined,
       ].filter((part): part is string => Boolean(part))
       if (details.length) marketNotes.push({ key: `scorer-${player.team}-${player.name}`, label: player.name, note: details.join(' · '), pending: player.lineup_confirmed === false })
     }
@@ -932,7 +932,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         ) : (
           <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
             {filteredMatches.map((m, i) => (
-              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} initialExpanded={presentation === 'editorial' || legacyCard} editorial={presentation === 'editorial'} legacyCard={legacyCard} nowTs={nowTs} />
+              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} nowTs={nowTs} />
             ))}
           </div>
         )}

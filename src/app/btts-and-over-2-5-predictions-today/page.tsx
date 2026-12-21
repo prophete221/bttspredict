@@ -73,7 +73,7 @@ export default function BttsAndOver25Page() {
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">
-          <MatchList variant="free" marketFilter="combined" presentation="editorial" initialSeedFeed={predictionsSeed} />
+          <MatchList variant="free" marketFilter="combined" initialSeedFeed={predictionsSeed} />
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">
