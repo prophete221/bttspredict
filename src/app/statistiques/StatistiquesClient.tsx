@@ -256,7 +256,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
                   <tr key={l.league} className="border-b border-[var(--border)]/50 transition-colors hover:bg-white/[0.025]">
                     <td className="py-3 px-3 text-[var(--text-primary)] font-medium">{l.league}</td>
                     <td className="py-3 px-3 text-center font-mono tracking-win-text" style={{ color: '#4CC38A' }}>{l.won}</td>
-                    <td className="py-3 px-3 text-center font-mono" style={{ color: '#F87171' }}>{l.lost}</td>
+                    <td className="py-3 px-3 text-center font-mono tracking-loss-text" style={{ color: '#F87171' }}>{l.lost}</td>
                     <td className="py-3 px-3 text-center font-mono text-[var(--text-primary)]">
                       {l.rate !== null ? `${fmtPct(l.rate.toFixed(1), lang)} %` : '—'}
                       <span className="ml-1 text-xs text-[#6B7A8C]">({l.total})</span>

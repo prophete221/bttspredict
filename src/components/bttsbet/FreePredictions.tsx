@@ -12,7 +12,7 @@ import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
 import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import { analysisHeading } from '@/lib/predictionPresentation'
-import { getDakarDayDiff, getDakarMatchStatus, parseDakarDateTime } from '@/lib/dakar-date'
+import { formatCompactDayOffsetLabel, getDakarDayDiff, getDakarMatchStatus, parseDakarDateTime } from '@/lib/dakar-date'
 import { getDakarDateOffset, publicFixtureKey, selectCalendarItemsForDakarDay, selectFixtureOnlyItems, type PublicCalendarItem } from '@/lib/public-calendar'
 import MissingMarketVipLink from './MissingMarketVipLink'
 import VipMarketTeaser from './VipMarketTeaser'
@@ -20,6 +20,7 @@ import { getGeminiPicks, mergeGeminiMarketPicks, type GeminiPrediction } from '@
 import { filterPredictionsByMarket, type PredictionMarketFilter } from '@/lib/prediction-market-filter'
 import { projectGeminiKeyFact } from '@/lib/match-fact-projection'
 import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
+import PremiumIcon from './PremiumIcon'
 
 // ─── Helpers ────────────────────────────────────────────────────────────
 function getMatchStatus(date: string, time?: string, now = new Date()): 'live' | 'upcoming' | 'past' {
@@ -334,12 +335,12 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
     const picks = data?.team_goals?.[side]
     if (!picks) continue
     for (const [key, pick] of Object.entries(picks)) {
-      if (pick && typeof pick.probability === 'number') rows.push({ key: 'goals-' + side + '-' + key, icon: '⚽', label: labels.goals + ' · ' + team + ' · ' + String(pick.line ?? key.replace('over_', '').replace('_', '.')), pick })
+      if (pick && typeof pick.probability === 'number') rows.push({ key: 'goals-' + side + '-' + key, icon: 'ball', label: labels.goals + ' · ' + team + ' · ' + String(pick.line ?? key.replace('over_', '').replace('_', '.')), pick })
     }
   }
   for (const market of ['corners', 'cards'] as const) {
     const picks = data?.[market]
-    const icon = market === 'corners' ? '🚩' : '🟨'
+    const icon = market === 'corners' ? 'flag' : 'card'
     const marketLabel = market === 'corners' ? labels.corners : labels.cards
     for (const side of ['home', 'away', 'total'] as const) {
       const pick = picks?.[side]
@@ -359,20 +360,20 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
       <h4 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--at-lav-bright)]">{labels.title}</h4>
       {exactLocked && (
         <div className="mb-2 flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[var(--at-lav-line)] bg-[var(--at-lav-soft)] p-3">
-          <div className="min-w-0"><p className="text-xs font-bold text-[var(--at-lav-bright)]">🎯 {labels.score}</p></div>
-          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]" aria-label={`${labels.score} · VIP`}><span aria-hidden="true">🔒 •-•</span></strong></div>
+          <div className="min-w-0"><p className="flex items-center gap-1.5 text-xs font-bold text-[var(--at-lav-bright)]"><PremiumIcon name="target" size={14} />{labels.score}</p></div>
+          <div className="shrink-0 text-right"><strong className="whitespace-nowrap text-2xl font-black tabular-nums text-[var(--at-lav-bright)]" aria-label={`${labels.score} · VIP`}><span aria-hidden="true" className="inline-flex items-center gap-1"><PremiumIcon name="lock" size={15} />•-•</span></strong></div>
         </div>
       )}
       {rows.length > 0 && <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{rows.map(row => (
         <div key={row.key} className="min-w-0 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
-          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">{row.icon} {row.label}</p>
+          <p className="flex items-center gap-1.5 truncate text-[10px] font-semibold text-[#93A4B7]"><PremiumIcon name={row.icon as never} size={13} />{row.label}</p>
           <div className="mt-1 flex items-center justify-between gap-2"><strong className="text-sm text-[#F1F5F9]">{row.pick.selection === 'Over' ? labels.over : labels.under} {row.pick.line ?? ''}</strong><span className="shrink-0 text-xs font-bold tabular-nums text-[var(--at-lav-bright)]">{Math.round(row.pick.probability * 100)}%</span></div>
           {row.pick.reason && <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#8192A6]">{row.pick.reason}</p>}
         </div>
       ))}</div>}
       {scorers.length > 0 && <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">{scorers.map(player => (
         <div key={player.team + '-' + player.name} className="min-w-0 rounded-lg border border-[#2F7DFF]/20 bg-[#2F7DFF]/[0.05] p-3">
-          <p className="truncate text-[10px] font-semibold text-[#93A4B7]">🎯 {labels.scorer} · {player.team}</p>
+          <p className="flex items-center gap-1.5 truncate text-[10px] font-semibold text-[#93A4B7]"><PremiumIcon name="goal" size={13} />{labels.scorer} · {player.team}</p>
           <div className="mt-1 flex items-center justify-between gap-2"><strong className="truncate text-sm text-white">{player.name}</strong><span className="shrink-0 text-xs font-bold text-[#9FC3FF]">{Math.round(player.probability * 100)}%</span></div>
           <p className="mt-1 text-[10px] text-[#8192A6]">{player.goals_recent} {labels.goalsRecent}</p>
           {!player.lineup_confirmed && <p className="mt-1 text-[9px] text-[var(--at-pending)]">{labels.lineup}</p>}
@@ -654,14 +655,14 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
                     </div>
 
                     {vKeyFact && (
-                      <p className="text-sm text-[#F2F6FA] font-semibold mb-2">📊 {vKeyFact}</p>
+                      <p className="text-sm text-[#F2F6FA] font-semibold mb-2"><PremiumIcon name="chart" size={14} /> {vKeyFact}</p>
                     )}
 
                     {/* Forme récente des deux équipes */}
                     {vFormSummary && (
                       <div className="rounded-lg p-2.5 mb-2 border border-white/5" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
                         <div className="text-[10px] uppercase tracking-widest text-cendre mb-1">{lang === 'en' ? 'Recent form' : lang === 'ar' ? 'الفورمة الأخيرة' : 'Forme récente (5 derniers matchs)'}</div>
-                        <p className="text-[12px] text-[#C8D2DC] leading-relaxed">📈 {vFormSummary}</p>
+                        <p className="text-[12px] text-[#C8D2DC] leading-relaxed"><PremiumIcon name="trend" size={14} /> {vFormSummary}</p>
                       </div>
                     )}
 
@@ -700,12 +701,12 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
 
                     {/* Lecture des cotes par l'IA */}
                     {vOddsInsight && (
-                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed mb-1.5">💰 {vOddsInsight}</p>
+                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed mb-1.5"><PremiumIcon name="money" size={14} /> {vOddsInsight}</p>
                     )}
 
                     {/* Disponibilités / absents */}
                     {vAbsences && (
-                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed">🩹 {vAbsences}</p>
+                      <p className="text-[12px] text-[#8FA3B8] leading-relaxed"><PremiumIcon name="bandage" size={14} /> {vAbsences}</p>
                     )}
                     {(lang === 'en' ? match.aiReasonsEn : match.aiReasons)?.length ? (
                       <div className="rounded-lg border border-white/5 bg-white/[0.025] p-3">
@@ -786,7 +787,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const [activeDayOffset, setActiveDayOffset] = useState(dayOffset)
-  const dayFilterLabels = lang === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'] : lang === 'ar' ? ['اليوم', 'غداً', 'بعد غد'] : ["Aujourd'hui", 'Demain', 'Après-demain']
+  const dayFilterLabels = [0, 1, 2].map(offset => formatCompactDayOffsetLabel(lang, offset))
 
   // Vue du feed de prédictions (1×/session et par page) — funnel : PRÉDICTION.
   useEffect(() => {

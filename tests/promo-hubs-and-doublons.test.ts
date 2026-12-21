@@ -21,9 +21,10 @@ describe('hubs promotionnels FR/EN', () => {
     expect(en?.alternates?.languages).toEqual(expected)
   })
 
-  it('garde le nombre d’entrées arabes strictement égal aux cinq routes promo autorisées', () => {
+  it('garde quatre entrées arabes au sitemap, tutoriel 888Starz hors sitemap sur décision propriétaire 2026-12-21', () => {
     const arabicEntries = entries.filter((entry) => entry.url.startsWith('https://bttspredict.com/ar'))
-    expect(arabicEntries).toHaveLength(ARABIC_PROMO_PATHS.length)
+    expect(ARABIC_PROMO_PATHS).toHaveLength(5)
+    expect(arabicEntries).toHaveLength(4)
     expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/codes-promo')).toBe(false)
   })
 

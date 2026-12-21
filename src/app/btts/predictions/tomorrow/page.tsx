@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
+import { Navbar, Footer, MatchList } from '@/components/bttsbet'
 import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 
 import Link from 'next/link'
@@ -68,7 +68,7 @@ export default function BTTSPredictionsTomorrowPage() {
           </p>
         </section>
         <section className="max-w-5xl mx-auto px-4 py-8">
-          <FreePredictions initialLocale="fr" dayOffset={1} marketFilter="btts" initialSeedFeed={predictionsSeed} />
+          <MatchList variant="free" initialLocale="fr" dayOffset={1} marketFilter="btts" initialSeedFeed={predictionsSeed} />
         </section>
       </main>
       <Footer />

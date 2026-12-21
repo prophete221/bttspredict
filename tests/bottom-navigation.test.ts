@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { translationsFor } from '@/lib/i18n'
 
 const component = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/BottomNavigation.tsx'), 'utf8')
-const styles = readFileSync(resolve(process.cwd(), 'src/app/matchday-ui.css'), 'utf8')
+const styles = readFileSync(resolve(process.cwd(), 'src/components/bttsbet/BottomNavigation.module.css'), 'utf8')
 
 describe('responsive bottom navigation', () => {
   it('uses full, localized labels for the three primary tabs', () => {
@@ -27,19 +27,18 @@ describe('responsive bottom navigation', () => {
     for (const icon of ['IconHome', 'IconBall', 'IconVip']) {
       expect(component).toContain(`icon: <${icon} />`)
     }
-    // L'onglet VIP porte l'emblème exclusif BTTSPredict, pas une couronne générique.
-    expect(component).toContain('VipEmblem')
-    expect(component).not.toContain('IconCrown')
+    // Vrai ballon ombré et couronne VIP dorée facettée, dessinés sur mesure.
+    expect(component).toContain('bnav-ball-body')
+    expect(component).toContain('bnav-vip-gold')
   })
 
   it('omits global navigation from Arabic promo pages and keeps shared tabs LTR', () => {
     expect(component).toContain("if (lang === 'ar') return null")
     expect(component).toContain('dir="ltr"')
-    expect(component).toContain('text-[12px] font-semibold')
+    expect(styles).toContain('font-size: 11px')
     expect(component).not.toContain('IconHistory')
-    expect(styles).toContain('.bottomnav-shell')
-    expect(styles).toContain('color: var(--bp-accent) !important')
-    expect(styles).toContain('background: #151515 !important')
-    expect(styles).toContain('text-shadow: none !important')
+    expect(styles).toContain('position: fixed')
+    expect(styles).toContain('height: 60px')
+    expect(styles).toContain('.active::before { content: none')
   })
 })

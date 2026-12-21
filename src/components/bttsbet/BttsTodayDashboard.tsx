@@ -26,11 +26,10 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, Children, isValid
 import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import Link from 'next/link'
 import { useLanguage } from './LanguageSwitcher'
-import { translationsFor, type Locale } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n'
 import { getDakarDateString, getDakarMatchStatus, getDakarDayDiff } from '@/lib/dakar-date'
 import { getDakarDateOffset } from '@/lib/public-calendar'
 import { buildBttsTodayDashboardData, type BttsTodayDashboardData, type BttsTodayMatchData as MatchData, type BttsTodayScheduleFixture as ScheduleFixture } from '@/lib/btts-today-dashboard-data'
-import { summarizeVisibleBttsPredictions } from '@/lib/btts-today-dashboard-stats'
 import BookmakerCardLinks from './BookmakerCardLinks'
 import ConceptCMatchCard from './ConceptCMatchCard'
 
@@ -82,10 +81,6 @@ const C = {
 }
 
 // ─── Types ──────────────────────────────────────────────────────────────
-type FilterType = 'all' | 'BTTS' | 'O2.5'
-
-type QuickFilter = 'all' | 'today'
-
 type CardStatus = 'live' | 'scheduled' | 'finished'
 
 // ─── Helpers ────────────────────────────────────────────────────────────
@@ -104,51 +99,18 @@ function fmtFixtureDate(dateStr: string, locale: Locale, now = new Date()): stri
   }).format(new Date(`${dateStr}T12:00:00Z`))
 }
 
-function passesFilter(match: MatchData, activeFilter: FilterType): boolean {
-  if (activeFilter === 'BTTS') return match.aiPicks.some(pick => pick.market === 'BTTS')
-  if (activeFilter === 'O2.5') return match.aiPicks.some(pick => pick.market === 'O2.5')
-  return true
+function formatDayLabel(offset: number, locale: Locale, now: number): string {
+  const dateStr = getDakarDateOffset(offset, new Date(now))
+  if (!dateStr) return ''
+  return new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : locale === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', {
+    timeZone: 'Africa/Dakar', weekday: 'short', day: 'numeric', month: 'short',
+  }).format(new Date(`${dateStr}T12:00:00Z`))
 }
+
+
 
 // Compte à rebours avant le coup d'envoi (fuseau Dakar = GMT) : géré par
 // ConceptCMatchCard — voir src/components/bttsbet/ConceptCMatchCard.tsx.
-
-// ─── useCountUp — compteur animé (reduced-motion aware) ─────────────
-function useCountUp(target: number, active: boolean, duration = 900): number {
-  const [value, setValue] = useState(() => Number.isFinite(target) ? target : 0)
-  const skippedInitialAnimation = useRef(false)
-  useEffect(() => {
-    if (!active || !Number.isFinite(target)) return
-    if (!skippedInitialAnimation.current) {
-      skippedInitialAnimation.current = true
-      const id = requestAnimationFrame(() => setValue(target))
-      return () => cancelAnimationFrame(id)
-    }
-    let reduce = false
-    try {
-      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    } catch {
-      /* no-op */
-    }
-    if (reduce) {
-      /* Valeur finale sans animation — différé d'un frame pour éviter un
-         setState synchrone dans l'effet (cascade de rendus). */
-      const id = requestAnimationFrame(() => setValue(target))
-      return () => cancelAnimationFrame(id)
-    }
-    let raf = 0
-    const t0 = performance.now()
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / duration)
-      const eased = 1 - Math.pow(1 - p, 3)
-      setValue(Math.round(target * eased))
-      if (p < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [target, active, duration])
-  return Number.isFinite(target) ? value : 0
-}
 
 // ─── MatchCard — carte Concept C (design "Minimaliste Data Terminal") ───────
 // La carte est rendue par ConceptCMatchCard (src/components/bttsbet/),
@@ -177,7 +139,6 @@ export default function BttsTodayDashboard({
   // Sur /en|/ar, la locale de l'URL gagne (immunise contre un ancien
   // localStorage 'bttsbet-lang' qui re-franciserait la page).
   const lang = initialLocale ?? detectedLang
-  const t = translationsFor(lang)
   const sectionRef = useRef<HTMLElement | null>(null)
 
   // Vue du dashboard de prédictions (1×/session) — funnel : PRÉDICTION.
@@ -189,19 +150,7 @@ export default function BttsTodayDashboard({
   })
   const { matches, todayMatches, upcomingMatches, scheduleFixtures } = dashboardData
   const [loading, setLoading] = useState(!initialDashboard)
-  const [activeFilter, setActiveFilter] = useState<FilterType>('all')
-  const [quickFilter, setQuickFilter] = useState<QuickFilter>('all')
   const [selectedDayOffset, setSelectedDayOffset] = useState(0)
-  const selectMetric = (metric: QuickFilter) => {
-    setActiveFilter('all')
-    setQuickFilter(current => current === metric ? 'all' : metric)
-    window.requestAnimationFrame(() => {
-      const target = document.getElementById('btx-dashboard-grid')
-      if (!target) return
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
-    })
-  }
   const [now, setNow] = useState<number>(() => initialNow ?? Date.now())
 
   useEffect(() => {
@@ -242,28 +191,17 @@ export default function BttsTodayDashboard({
     [selectedDayMatches, now],
   )
 
-  // ─── Filtres ──────────────────────────────────────────────────────────
-  const filters: { id: FilterType; label: string }[] = [
-    { id: 'all', label: t.predictions.all },
-    { id: 'BTTS', label: 'BTTS' },
-    { id: 'O2.5', label: 'Over 2.5' },
-  ]
-
-  const passesDashboardFilters = (match: MatchData) => passesFilter(match, activeFilter)
-  const visibleTodayMatches = [...liveTodayMatches, ...scheduledTodayMatches].filter(passesDashboardFilters)
-  const visibleFinishedMatches = quickFilter === 'today' ? [] : finishedTodayMatches.filter(passesDashboardFilters)
-  const visibleUpcomingMatches = selectedDayOffset === 0 && quickFilter !== 'today' ? upcomingMatches.filter(passesDashboardFilters) : []
-  const displayedPredictionMatches = [...visibleTodayMatches, ...visibleFinishedMatches, ...visibleUpcomingMatches]
+  // ─── Filtres : dates seulement (demande Prophete 2026-12-21) ───
+  // Filtres marchés BTTS / Over 2.5 retirés de la page pronostics, toutes langues.
+  const visibleTodayMatches = [...liveTodayMatches, ...scheduledTodayMatches]
+  const visibleFinishedMatches = finishedTodayMatches
+  const visibleUpcomingMatches = selectedDayOffset === 0 ? upcomingMatches : []
   // Count only prediction cards currently rendered; schedule-only fixture rows are intentionally excluded.
-  const stats = summarizeVisibleBttsPredictions(displayedPredictionMatches)
   const hasVisibleMatches = visibleTodayMatches.length + visibleFinishedMatches.length + visibleUpcomingMatches.length > 0
   const todayDate = selectedDate
-  const visibleFixtures = activeFilter === 'all' && (quickFilter === 'all' || quickFilter === 'today')
-    ? scheduleFixtures.filter(fixture => fixture.date === todayDate)
-    : []
+  const visibleFixtures = scheduleFixtures.filter(fixture => fixture.date === todayDate)
   const hasVisibleContent = hasVisibleMatches || visibleFixtures.length > 0
 
-  const filteredMatches = useMemo(() => matches.filter(m => passesFilter(m, activeFilter)), [matches, activeFilter])
 
   // ─── Révélation au scroll (IntersectionObserver) ─────────────────────
   // Sans JS : cartes toujours visibles (progressive enhancement).
@@ -298,26 +236,7 @@ export default function BttsTodayDashboard({
     )
     cards.forEach(c => io.observe(c))
     return () => io.disconnect()
-  }, [loading, activeFilter, quickFilter, filteredMatches, liveTodayMatches, scheduledTodayMatches, finishedTodayMatches, upcomingMatches, now])
-
-  // ─── Compteurs animés du header ────────────────────────────────────────
-  const animCount = useCountUp(stats.total, !loading)
-  const countLabel = quickFilter === 'today'
-    ? lang === 'fr' ? 'Matchs du jour' : lang === 'en' ? 'Today’s matches' : 'مباريات اليوم'
-    : quickFilter === 'all' && activeFilter === 'all'
-      ? lang === 'fr' ? 'Matchs avec pronostic' : lang === 'en' ? 'Matches with predictions' : 'مباريات لها توقعات'
-      : lang === 'fr' ? 'Matchs affichés' : lang === 'en' ? 'Matches shown' : 'المباريات المعروضة'
-  const countAriaLabel = lang === 'fr'
-    ? quickFilter === 'today'
-      ? `${animCount} matchs du jour affichés. Touchez pour revenir à tous les matchs avec pronostic.`
-      : `${animCount} matchs avec pronostic. Touchez pour filtrer les matchs du jour.`
-    : lang === 'en'
-      ? quickFilter === 'today'
-        ? `${animCount} matches today. Activate to show all prediction matches.`
-        : `${animCount} matches with predictions. Activate to filter today’s matches.`
-      : quickFilter === 'today'
-        ? `${animCount} مباراة اليوم. اضغط لعرض جميع المباريات ذات التوقعات.`
-        : `${animCount} مباراة لها توقعات. اضغط لعرض مباريات اليوم فقط.`
+  }, [loading, selectedDayOffset, liveTodayMatches, scheduledTodayMatches, finishedTodayMatches, upcomingMatches, now])
 
   // ─── Render ───────────────────────────────────────────────────────────
   return (
@@ -332,14 +251,6 @@ export default function BttsTodayDashboard({
           <div className="btx-hero__heading">
             <h2 className="btx-title">{lang === 'fr' ? <>Pronostics <em>du jour</em></> : lang === 'en' ? <>Today’s <em>predictions</em></> : <>توقعات <em>اليوم</em></>}</h2>
           </div>
-          <button type="button" className={`btx-stat btx-hero__count${quickFilter === 'today' ? ' is-selected' : ''}`} aria-pressed={quickFilter === 'today'} aria-controls="btx-dashboard-grid" aria-label={countAriaLabel} onClick={() => selectMetric('today')}>
-            <span className="btx-stat__label">{countLabel}</span>
-            <strong className="btx-stat__value">{animCount}</strong>
-          </button>
-        </div>
-        <div className="btx-hero__markets" aria-label={lang === 'fr' ? 'Marchés couverts' : lang === 'en' ? 'Markets covered' : 'الأسواق المتاحة'}>
-          <span className="btx-hero__market btx-hero__market--btts">BTTS <small>{lang === 'fr' ? 'Les deux équipes marquent' : lang === 'en' ? 'Both teams to score' : 'يسجل الفريقان'}</small></span>
-          <span className="btx-hero__market btx-hero__market--over">Over 2.5 <small>{lang === 'fr' ? 'Au moins 3 buts' : lang === 'en' ? 'At least 3 goals' : '3 أهداف على الأقل'}</small></span>
         </div>
       </header>
 
@@ -366,20 +277,8 @@ export default function BttsTodayDashboard({
         </aside>
         <aside className="btx-dashboard-filters">
       {/* ─── FILTRES ─── */}
-      <div className="btx-filters btx-rev mb-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
-        {[0, 1, 2].map(offset => <button key={offset} type="button" className={`btx-filter${selectedDayOffset === offset ? ' is-active' : ''}`} aria-pressed={selectedDayOffset === offset} onClick={() => { setSelectedDayOffset(offset); setQuickFilter('all') }}>{lang === 'fr' ? ["Aujourd'hui", 'Demain', 'Après-demain'][offset] : lang === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'][offset] : ['اليوم', 'غداً', 'بعد غد'][offset]}</button>)}
-      </div>
-      <div id="opportunities" className="btx-filters btx-rev mb-4" role="group" aria-label={lang === 'fr' ? 'Filtres de pronostics' : lang === 'ar' ? 'مرشحات التوقعات' : 'Prediction filters'} style={{ ['--d' as string]: '90ms', scrollMarginTop: '84px' }}>
-        {filters.map(f => (
-          <button
-            key={f.id}
-            onClick={() => { setQuickFilter('all'); setActiveFilter(f.id) }}
-            aria-pressed={activeFilter === f.id}
-            className={`btx-filter${activeFilter === f.id ? ' is-active' : ''}`}
-          >
-            {f.label}
-          </button>
-        ))}
+      <div id="opportunities" className="btx-filters btx-filters--dates btx-rev mb-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
+        {[0, 1, 2].map(offset => <button key={offset} type="button" className={`btx-filter btx-filter--date${selectedDayOffset === offset ? ' is-active' : ''}`} aria-pressed={selectedDayOffset === offset} onClick={() => { setSelectedDayOffset(offset) }}>{formatDayLabel(offset, lang, now)}</button>)}
       </div>
         </aside>
         <div className="btx-dashboard-feed">
@@ -393,12 +292,12 @@ export default function BttsTodayDashboard({
           {/* ─── Aujourd'hui (live + à venir) ─── */}
           <div className="mb-7">
             <h3 className="btx-section-title">
-              {selectedDayOffset === 0 ? (lang === 'fr' ? 'Aujourd’hui' : lang === 'en' ? 'Today' : 'اليوم') : selectedDayOffset === 1 ? (lang === 'fr' ? 'Demain' : lang === 'en' ? 'Tomorrow' : 'غداً') : (lang === 'fr' ? 'Après-demain' : lang === 'en' ? 'Day after tomorrow' : 'بعد غد')}
+              {formatDayLabel(selectedDayOffset, lang, now)}
               <span className={`btx-count-pill${visibleTodayMatches.length > 0 ? ' btx-count-pill--green' : ' btx-count-pill--muted'}`}>
                 {visibleTodayMatches.length}
               </span>
             </h3>
-            {visibleTodayMatches.length === 0 && quickFilter === 'all' && activeFilter === 'all' && liveTodayMatches.length + scheduledTodayMatches.length === 0 && (visibleUpcomingMatches.length > 0 || visibleFixtures.some(fixture => fixture.date === todayDate)) ? (
+            {visibleTodayMatches.length === 0 && liveTodayMatches.length + scheduledTodayMatches.length === 0 && (visibleUpcomingMatches.length > 0 || visibleFixtures.some(fixture => fixture.date === todayDate)) ? (
               <div className="btx-empty">
                 <p className="btx-empty__title">{visibleFixtures.some(fixture => fixture.date === todayDate)
                   ? lang === 'fr' ? 'Aucun pronostic disponible aujourd’hui' : lang === 'en' ? 'No prediction available today' : 'لا يوجد توقع متاح اليوم'

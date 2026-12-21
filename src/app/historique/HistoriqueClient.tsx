@@ -223,18 +223,45 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
           <h2 className="text-xl font-bold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
             {t.trendTitle}
           </h2>
-          <div className="flex items-end gap-1 h-32 p-4 rounded-xl" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
-            {stats.trend14.map((d, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center justify-end h-full" title={`${d.date}: ${d.won} W / ${d.lost} L = ${d.rate}%`}>
-                <div className="w-full rounded-t-sm bg-[#2F7DFF]"
-                  style={{
-                    height: `${Math.min(100, d.rate)}%`,
-                    minHeight: '4px',
-                  }}
-                  aria-hidden="true" />
-                <div className="text-xs text-[#6B7A8C] mt-1 hidden sm:block">{d.date.slice(5)}</div>
-              </div>
-            ))}
+          <div className="history-trend-dashboard p-4 rounded-xl" data-site-card="true" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
+            <svg className="history-trend-dashboard__chart" viewBox="0 0 640 220" role="img" aria-label={t.trendTitle} preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="history-trend-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#38bdf8" />
+                  <stop offset="55%" stopColor="#9b9deb" />
+                  <stop offset="100%" stopColor="#ffd166" />
+                </linearGradient>
+                <linearGradient id="history-trend-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="rgba(56,189,248,.34)" />
+                  <stop offset="100%" stopColor="rgba(56,189,248,0)" />
+                </linearGradient>
+              </defs>
+              {[25, 50, 75, 100].map(level => (
+                <line key={level} className="history-trend-dashboard__grid" x1="24" x2="616" y1={190 - level * 1.55} y2={190 - level * 1.55} />
+              ))}
+              {(() => {
+                const points = stats.trend14.map((d, i) => {
+                  const x = stats.trend14.length === 1 ? 320 : 24 + (i * 592) / (stats.trend14.length - 1)
+                  const y = 190 - Math.max(0, Math.min(100, d.rate)) * 1.55
+                  return { ...d, x, y }
+                })
+                const line = points.map((point, i) => `${i === 0 ? 'M' : 'L'}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ')
+                return (
+                  <>
+                    <path className="history-trend-dashboard__area" d={`${line} L616 190 L24 190 Z`} />
+                    <path className="history-trend-dashboard__line" d={line} pathLength={100} />
+                    {points.map(point => (
+                      <circle key={point.date} className="history-trend-dashboard__dot" cx={point.x} cy={point.y} r="5">
+                        <title>{`${point.date}: ${point.won} W / ${point.lost} L = ${point.rate}%`}</title>
+                      </circle>
+                    ))}
+                  </>
+                )
+              })()}
+            </svg>
+            <div className="history-trend-dashboard__dates" aria-hidden="true">
+              {stats.trend14.map(d => <span key={d.date}>{d.date.slice(5)}</span>)}
+            </div>
           </div>
         </section>
       )}
@@ -294,9 +321,9 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
                             {t.wonBadge}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold"
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold tracking-loss-badge"
                             style={{ backgroundColor: 'rgba(248, 113, 113, 0.13)', color: '#F87171' }}>
-                            <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#F87171' }} aria-hidden="true" />
+                            <span className="inline-block w-1.5 h-1.5 rounded-full tracking-loss-dot" style={{ backgroundColor: '#F87171' }} aria-hidden="true" />
                             {t.lostBadge}
                           </span>
                         )}

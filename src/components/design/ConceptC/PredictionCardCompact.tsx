@@ -34,7 +34,7 @@
  * Variantes couvertes (props) :
  *   status "upcoming" | "live" | "finished"
  *   vipLocked / vipUnlocked      → cover cotes verrouillées / accès VIP
- *   topPick                      → badge 🔥 + bordure cyan
+ *   topPick                      → badge flamme + bordure cyan
  *   oddsSources                  → comparateur multi-bookmakers
  *   markets / results / verdict  → marchés à venir ou résultats validés
  *
@@ -44,6 +44,7 @@
 
 import type { ReactNode } from "react";
 import { Banknote, BrainCircuit, Check, ClipboardList, Clock3, Copy, Flame, Flag, Gem, Hourglass, LockKeyhole, Star, Trophy, X, Zap, ChartNoAxesCombined } from "lucide-react";
+import PremiumIcon from '@/components/bttsbet/PremiumIcon';
 
 export type ConceptCStatus = "upcoming" | "live" | "finished";
 export type ConceptCSide = "oui" | "non";
@@ -67,7 +68,7 @@ export interface ConceptCLogo {
 export interface ConceptCMarketRow {
   id: string;
   primary?: boolean;
-  /** ex. "🎯 BTTS" ou "🎯 Over 2.5" */
+  /** ex. "BTTS" ou "Over 2.5" */
   name: string;
   /** Nom complet localisé pour l'aria-label (ex. "BTTS — Les deux équipes marquent") */
   ariaName?: string;
@@ -97,11 +98,11 @@ export interface ConceptCOddsSource {
 }
 
 export interface ConceptCResultRow {
-  /** ex. "🎯 BTTS"; may be empty when the card only needs a result badge. */
+  /** ex. "BTTS"; may be empty when the card only needs a result badge. */
   name: string;
   ok: boolean;
   status?: 'won' | 'lost' | 'verifying';
-  /** ex. "✅ Oui · 2 buts marqués" */
+  /** ex. "Oui · 2 buts marqués" */
   note: string;
 }
 
@@ -143,7 +144,7 @@ export interface ConceptCPrediction {
   homeForm?: ConceptCFormLetter[];
   awayForm?: ConceptCFormLetter[];
   markets: ConceptCMarketRow[];
-  /** libellé oddsline, ex. "💰 Cotes · Pinnacle" */
+  /** libellé oddsline, ex. "Cotes · Pinnacle" */
   oddsLabel?: string;
   /** ex. "MAJ 18:02" */
   oddsUpdatedAt?: string;
@@ -227,7 +228,7 @@ const DEFAULT_LABELS: ConceptCLabels = {
 };
 
 export interface ConceptCAnalysisPanel {
-  /** Libellé du <summary> — ex. "🧠 Analyse et données" */
+  /** Libellé du <summary> — ex. "Analyse et données" */
   summary: string;
   /** Contenu du panneau repliable (textes réels + partage) — ReactNode */
   content: ReactNode;
@@ -351,7 +352,7 @@ function MarketRow({
       aria-label={`${market.ariaName ?? stripCardEmoji(market.name)} · ${market.pick === "oui" ? labels.yes : labels.no} ${Math.round(probClamped)}%${market.odds ? ` · ${labels.odds} ${market.odds}` : ""}`}
     >
       <span className="cc3-market-heading">
-        <span className="cc3-mname"><span className="cc3-ball" aria-hidden="true">⚽</span>{stripCardEmoji(market.name)}</span>
+        <span className="cc3-mname"><span className="cc3-ball" aria-hidden="true"><PremiumIcon name="ball" size={14} /></span>{stripCardEmoji(market.name)}</span>
         {market.primary && labels.probabilityLabel && <span className="cc3-prob-label">{stripCardEmoji(labels.probabilityLabel)}</span>}
       </span>
       <span className={`cc3-side cc3-side--on cc3-side--${market.pick}`} data-pick={market.pick}>
@@ -419,11 +420,16 @@ function ActionButton({
   unavailableTitle: string;
 }) {
   const cls = `cc3-btn cc3-btn--${variant}`;
-  const ActionIcon = action === "match" ? ClipboardList : action === "analyse" ? BrainCircuit : LockKeyhole;
+  const ActionIcon = action === "match" ? ClipboardList : BrainCircuit;
+  /* Bouton Débloquer VIP : icône VISIONA petite et lisible (20 px),
+     décorative (alt vide) car le libellé texte porte l'annonce accessible. */
+  const icon = action === "unlock"
+    ? <img src="/visiona-logo.webp" width={20} height={20} alt="" aria-hidden="true" draggable={false} style={{ display: "block", flex: "none", borderRadius: "50%", objectFit: "cover" }} />
+    : <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />;
   if (href) {
     return (
       <a className={cls} href={href} data-cc3-action={action}>
-        <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(label)}
+        {icon}{stripCardEmoji(label)}
       </a>
     );
   }
@@ -432,7 +438,7 @@ function ActionButton({
        réellement actif, sans aria-disabled, clic délégué au parent client. */
     return (
       <button type="button" className={cls} data-cc3-action={action}>
-        <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(label)}
+        {icon}{stripCardEmoji(label)}
       </button>
     );
   }
@@ -447,7 +453,7 @@ function ActionButton({
       aria-disabled="true"
       title={unavailableTitle}
     >
-      <ActionIcon size={14} strokeWidth={2.1} aria-hidden="true" />{stripCardEmoji(label)}
+      {icon}{stripCardEmoji(label)}
     </button>
   );
 }

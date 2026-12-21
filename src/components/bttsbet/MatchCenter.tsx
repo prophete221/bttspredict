@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLanguage } from './LanguageSwitcher'
 import { translationsFor, type Locale, localizedPath } from '@/lib/i18n'
 import { generateMatchSlug } from '@/lib/match-slug'
-import { getDakarDateString, getDakarDayDiff, getDakarMatchStatus, isDakarKickoffUpcomingOrUnscheduled } from '@/lib/dakar-date'
+import { formatCompactDayOffsetLabel, getDakarDateString, getDakarDayDiff, getDakarMatchStatus, isDakarKickoffUpcomingOrUnscheduled } from '@/lib/dakar-date'
 import BookmakerCardLinks from './BookmakerCardLinks'
 import { getGeminiPicks } from '@/lib/gemini-predictions'
 import { groupGeminiItemsByDakarDay, prioritizeMatchCenterItems, selectUpcomingGeminiItems } from '@/lib/match-center-window'
@@ -265,7 +265,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
         </div>
 
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
-          {(['all', 0, 1, 2] as const).map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{offset === 'all' ? (lang === 'fr' ? 'Tous les prochains' : lang === 'ar' ? 'كل التوقعات القادمة' : 'All upcoming') : lang === 'fr' ? ["Aujourd'hui", 'Demain', 'Après-demain'][offset] : lang === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'][offset] : ['اليوم', 'غداً', 'بعد غد'][offset]}</button>)}
+          {(['all', 0, 1, 2] as const).map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{offset === 'all' ? (lang === 'fr' ? 'Tous les prochains' : lang === 'ar' ? 'كل التوقعات القادمة' : 'All upcoming') : formatCompactDayOffsetLabel(lang, offset)}</button>)}
         </div>
 
         {/* Contenu */}
@@ -424,11 +424,11 @@ function MatchCard({ m, lang, results, nowTs }: {
         probabilityLabel: 'estimated probability',
       } : undefined}
       marketNamesOverride={lang === 'fr' ? {
-        BTTS: 'BTTS — Les deux équipes marquent',
-        'O2.5': 'Over 2.5 buts',
+        BTTS: 'BTTS',
+        'O2.5': 'Over 2.5',
       } : lang === 'en' ? {
-        BTTS: 'BTTS — Both teams to score',
-        'O2.5': 'Over 2.5 goals',
+        BTTS: 'BTTS',
+        'O2.5': 'Over 2.5',
       } : undefined}
       marketAriaNamesOverride={lang === 'fr' ? {
         BTTS: 'BTTS — Les deux équipes marquent',

@@ -9,7 +9,7 @@ import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
-const FreePredictions = dynamic(() => import('@/components/bttsbet/FreePredictions'), { loading: () => null })
+const MatchList = dynamic(() => import('@/components/bttsbet/MatchList'), { loading: () => null })
 
 /**
  * Page française « Pronostics BTTS + Over 2,5 du jour ».
@@ -73,7 +73,7 @@ export default function BttsAndOver25Page() {
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">
-          <FreePredictions marketFilter="combined" initialSeedFeed={predictionsSeed} />
+          <MatchList variant="free" marketFilter="combined" initialSeedFeed={predictionsSeed} />
         </section>
 
         <section className="max-w-5xl mx-auto px-4 pb-8">

@@ -13,7 +13,7 @@ import PromoCodeSection from '@/components/bttsbet/PromoCodeSection'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
-const FreePredictions = dynamic(() => import('@/components/bttsbet/FreePredictions'), { loading: () => null })
+const MatchList = dynamic(() => import('@/components/bttsbet/MatchList'), { loading: () => null })
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -63,7 +63,7 @@ export default async function LocalizedOver25TodayPage({ params }: { params: Pro
         </section>
 
         <section className="over25-results-section page-design__feed max-w-5xl mx-auto px-4 pb-12">
-          <FreePredictions initialLocale={value as Locale} marketFilter="over25" initialSeedFeed={getInitialPredictionsSeed()} />
+          <MatchList variant="free" initialLocale={value as Locale} marketFilter="over25" initialSeedFeed={getInitialPredictionsSeed()} />
         </section>
 
         <PromoCodeSection lang="en" />

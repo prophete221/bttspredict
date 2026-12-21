@@ -96,9 +96,9 @@ const MATCH_COPY: Record<Locale, {
   formMatches: string; standingsLabel: string; ptsUnit: string; playedUnit: string;
   oddsSection: string; oddsNote: string; oddsHome: string; oddsDraw: string; oddsAway: string; oddsOver: string; oddsUnder: string;
 }> = {
-  fr: { home: 'Accueil', predictions: 'Pronostics', breadcrumb: 'Fil d’Ariane', finalScore: 'Score réel vérifié', predictedScore: 'Score exact non publié', report: 'Pronostics publiés', published: 'Données publiées', bttsSubtitle: 'Les deux équipes marquent', overSubtitle: 'Total de buts ≥ 3', won: 'Gagné', lost: 'Perdu', pending: 'En attente', noFuture: 'Aucun résultat futur n’est garanti. 18+.', keyFact: 'À retenir', analysis: 'Analyse du match', verification: 'Vérification', verifiedAt: 'Vérifié le', source: 'Source : ESPN et TheSportsDB.', intelligence: 'Analyse du match', further: 'Aller plus loin', today: 'Voir les pronostics du jour', todayDesc: 'Tous les picks publics validés', premium: 'Pronostics premium', vipDesc: 'Programme VIP BTTSPredict', disclaimer: '18+ · Les paris sportifs comportent un risque de perte. Aucun résultat futur n’est garanti. BTTSPredict ne prend pas de paris et ne collecte pas de fonds. Pronostic publié à titre informatif, ne constitue pas une incitation à parier.', dataUsed: 'Données utilisées', dataUsedDesc: 'Informations disponibles pour cette analyse.', matchesAnalyzed: 'Matchs pris en compte', perTeam: 'par équipe', lambdaLabel: 'Buts estimés par le modèle', lambdaHint: 'Estimations calculées à partir des buts récents disponibles ; ce ne sont pas des scores de match.', xgTotalLabel: 'Total de buts estimé', modelSource: 'Modèle statistique', recentForm: 'Forme récente', formBttsLabel: 'BTTS sur les matchs récents', conclusion: 'Conclusion', qualityNote: 'La qualité des données décrit les informations disponibles, pas les chances de gagner.', publishedOn: 'Données publiées le', readOfMatch: 'notre lecture du match', riskLevel: 'Niveau de prudence', notAvailable: 'Non disponible', lastMinute: 'Dernière minute', lastMinuteSub: 'Historique des 5 derniers matchs de chaque équipe — source ESPN, mise à jour avant le coup d’envoi.', letterWin: 'V', letterDraw: 'N', letterLoss: 'D', venueHome: 'D', venueAway: 'E', noRecent: 'Aucun match récent enregistré pour cette équipe.', newsSection: 'Actualités & infos clés', newsSub: 'Analyses et points clés issus de nos données, actualisés avant le coup d’envoi.', absencesLabel: 'Absents & indisponibles', oddsInsightLabel: 'Lecture des cotes', formSection: 'Forme des équipes', formSub: 'Bilan des derniers matchs (source ESPN) : résultats, buts et tendances BTTS / Over 2.5.', statGoalsFor: 'Buts marqués', statGoalsAgainst: 'Buts encaissés', statCleanSheets: 'Sans encaisser', statFailedToScore: 'Sans marquer', statBtts: 'BTTS', statOver: 'Over 2.5', formMatches: 'derniers matchs', standingsLabel: 'Classement', ptsUnit: 'pts', playedUnit: 'MJ', oddsSection: 'Cotes du marché', oddsNote: 'Cotes indicatives du marché, susceptibles de varier. 18+.', oddsHome: '1', oddsDraw: 'N', oddsAway: '2', oddsOver: 'Over 2.5', oddsUnder: 'Under 2.5' },
-  en: { home: 'Home', predictions: 'Predictions', breadcrumb: 'Breadcrumb', finalScore: 'Verified result', predictedScore: 'Exact score not published', report: 'Published picks', published: 'Published data', bttsSubtitle: 'Both teams to score', overSubtitle: 'Total goals ≥ 3', won: 'Won', lost: 'Lost', pending: 'Pending', noFuture: 'No future result is guaranteed. 18+.', keyFact: 'À retenir', analysis: 'Match analysis', verification: 'Verification', verifiedAt: 'Verified on', source: 'Source: ESPN and TheSportsDB.', intelligence: 'Match analysis', further: 'Explore further', today: 'View today’s predictions', todayDesc: 'All validated public picks', premium: 'Premium predictions', vipDesc: 'BTTSPredict VIP programme', disclaimer: '18+ · Sports betting carries a risk of loss. No future result is guaranteed. BTTSPredict does not take bets or hold funds. This prediction is informational and is not an invitation to bet.', dataUsed: 'Data used', dataUsedDesc: 'Information available for this analysis.', matchesAnalyzed: 'Matches included', perTeam: 'per team', lambdaLabel: 'Model-estimated goals', lambdaHint: 'Estimates based on available recent goals; they are not match scores.', xgTotalLabel: 'Estimated total goals', modelSource: 'Statistical model', recentForm: 'Recent form', formBttsLabel: 'BTTS in recent matches', conclusion: 'Conclusion', qualityNote: 'Data quality describes the information available, not the chance of winning.', publishedOn: 'Data published on', readOfMatch: 'our read of the match', riskLevel: 'Prudence level', notAvailable: 'Not available', lastMinute: 'Last-minute insights', lastMinuteSub: 'Each team’s last 5 matches — ESPN data, refreshed before kick-off.', letterWin: 'W', letterDraw: 'D', letterLoss: 'L', venueHome: 'H', venueAway: 'A', noRecent: 'No recent match recorded for this team.', newsSection: 'Team news & key insights', newsSub: 'What our data says about this match — refreshed before kick-off.', absencesLabel: 'Absences & unavailability', oddsInsightLabel: 'Odds read', formSection: 'Team form', formSub: 'Recent matches breakdown (ESPN source): results, goals and BTTS / Over 2.5 trends.', statGoalsFor: 'Goals scored', statGoalsAgainst: 'Goals conceded', statCleanSheets: 'Clean sheets', statFailedToScore: 'Failed to score', statBtts: 'BTTS', statOver: 'Over 2.5', formMatches: 'recent games', standingsLabel: 'Standing', ptsUnit: 'pts', playedUnit: 'MP', oddsSection: 'Market odds', oddsNote: 'Indicative market odds, subject to change. 18+.', oddsHome: '1', oddsDraw: 'X', oddsAway: '2', oddsOver: 'Over 2.5', oddsUnder: 'Under 2.5' },
-  ar: { home: 'الرئيسية', predictions: 'التوقعات', breadcrumb: 'مسار التنقل', finalScore: 'النتيجة الفعلية المؤكدة', predictedScore: 'النتيجة الدقيقة غير منشورة', report: 'الاختيارات المنشورة', published: 'بيانات منشورة', bttsSubtitle: 'كلا الفريقين يسجلان', overSubtitle: 'إجمالي الأهداف ≥ 3', won: 'فوز', lost: 'خسارة', pending: 'قيد الانتظار', noFuture: 'لا توجد ضمانات لأي نتيجة مستقبلية. 18+.', keyFact: 'الخلاصة', analysis: 'تحليل المباراة', verification: 'التحقق', verifiedAt: 'تم التحقق في', source: 'المصدر: ESPN وTheSportsDB.', intelligence: 'تحليل المباراة', further: 'استكشف المزيد', today: 'عرض توقعات اليوم', todayDesc: 'جميع الاختيارات العامة الموثّقة', premium: 'التوقعات المميزة', vipDesc: 'برنامج VIP من BTTSPredict', disclaimer: '18+ · المراهنات الرياضية تنطوي على خطر الخسارة. لا توجد ضمانات لأي نتيجة مستقبلية. BTTSPredict لا يقبل الرهانات ولا يحتفظ بالأموال. هذا التوقع إعلامي وليس دعوة للمراهنة.', dataUsed: 'البيانات المستخدمة', dataUsedDesc: 'البيانات المتاحة لهذا التحليل.', matchesAnalyzed: 'المباريات المشمولة', perTeam: 'لكل فريق', lambdaLabel: 'أهداف يقدّرها النموذج', lambdaHint: 'تقديرات مبنية على الأهداف الحديثة المتاحة، وليست نتيجة المباراة.', xgTotalLabel: 'إجمالي الأهداف المقدّر', modelSource: 'نموذج إحصائي', recentForm: 'الأداء الأخير', formBttsLabel: 'BTTS في المباريات الأخيرة', conclusion: 'الخاتمة', qualityNote: 'جودة البيانات تصف المعلومات المتاحة، ولا تعني فرصة الفوز.', publishedOn: 'نُشرت البيانات في', readOfMatch: 'قراءتنا للمباراة', riskLevel: 'مستوى الحذر', notAvailable: 'غير متوفر', lastMinute: 'آخر اللحظات', lastMinuteSub: 'آخر 5 مباريات لكل فريق — بيانات ESPN، تُحدّث قبل انطلاق المباراة.', letterWin: 'ف', letterDraw: 'ت', letterLoss: 'خ', venueHome: 'د', venueAway: 'خ', noRecent: 'لا توجد مباريات حديثة مسجّلة لهذا الفريق.', newsSection: 'أخبار الفريقين ومعلومات أساسية', newsSub: 'ما تقوله بياناتنا عن هذه المباراة — تُحدّث قبل انطلاق المباراة.', absencesLabel: 'الغائبون وغير المتاحين', oddsInsightLabel: 'قراءة الأسواق', formSection: 'أداء الفريقين', formSub: 'حصيلة المباريات الأخيرة (مصدر ESPN): النتائج والأهداف واتجاهات BTTS وOver 2.5.', statGoalsFor: 'أهداف مسجّلة', statGoalsAgainst: 'أهداف مستقبلة', statCleanSheets: 'شباك نظيفة', statFailedToScore: 'دون تسجيل', statBtts: 'BTTS', statOver: 'Over 2.5', formMatches: 'مباريات أخيرة', standingsLabel: 'الترتيب', ptsUnit: 'نقطة', playedUnit: 'مباراة', oddsSection: 'أسواق المراهنات', oddsNote: 'أسعار السوق إرشادية وقابلة للتغيير. 18+.', oddsHome: '1', oddsDraw: 'X', oddsAway: '2', oddsOver: 'Over 2.5', oddsUnder: 'Under 2.5' },
+  fr: { home: 'Accueil', predictions: 'Pronostics', breadcrumb: 'Fil d’Ariane', finalScore: 'Score réel vérifié', predictedScore: 'Score exact non publié', report: 'Pronostics publiés', published: 'Données publiées', bttsSubtitle: 'Les deux équipes marquent', overSubtitle: 'Total de buts ≥ 3', won: 'Gagné', lost: 'Perdu', pending: 'En attente', noFuture: 'Aucun résultat futur n’est garanti. 18+.', keyFact: 'À retenir', analysis: 'Analyse du match', verification: 'Résultat et contrôle', verifiedAt: 'Vérifié le', source: 'Source : ESPN et TheSportsDB.', intelligence: 'Analyse du match', further: 'Aller plus loin', today: 'Voir les pronostics du jour', todayDesc: 'Tous les pronostics du jour, match par match', premium: 'Pronostics premium', vipDesc: 'Programme VIP BTTSPredict', disclaimer: '18+ · Les paris sportifs comportent un risque de perte. Aucun résultat futur n’est garanti. BTTSPredict ne prend pas de paris et ne collecte pas de fonds. Pronostic publié à titre informatif, ne constitue pas une incitation à parier.', dataUsed: 'D’où viennent les chiffres', dataUsedDesc: 'Ce qu’on a regardé de près avant de publier ce pronostic.', matchesAnalyzed: 'Matchs pris en compte', perTeam: 'par équipe', lambdaLabel: 'Buts estimés par le modèle', lambdaHint: 'Estimations calculées à partir des buts récents disponibles ; ce ne sont pas des scores de match.', xgTotalLabel: 'Total de buts estimé', modelSource: 'Modèle statistique', recentForm: 'Forme récente', formBttsLabel: 'BTTS sur les matchs récents', conclusion: 'Conclusion', qualityNote: 'La qualité des données décrit les informations disponibles, pas les chances de gagner.', publishedOn: 'Données publiées le', readOfMatch: 'notre lecture du match', riskLevel: 'Niveau de prudence', notAvailable: 'Non disponible', lastMinute: 'Dernière minute', lastMinuteSub: 'Les 5 derniers matchs de chaque équipe, avant le coup d’envoi.', letterWin: 'V', letterDraw: 'N', letterLoss: 'D', venueHome: 'D', venueAway: 'E', noRecent: 'Aucun match récent enregistré pour cette équipe.', newsSection: 'Actualités & infos clés', newsSub: 'Ce qu’il faut savoir avant le coup d’envoi.', absencesLabel: 'Absents & indisponibles', oddsInsightLabel: 'Lecture des cotes', formSection: 'Forme des équipes', formSub: 'Leurs derniers matchs : résultats, buts marqués et encaissés, BTTS et Over 2.5.', statGoalsFor: 'Buts marqués', statGoalsAgainst: 'Buts encaissés', statCleanSheets: 'Sans encaisser', statFailedToScore: 'Sans marquer', statBtts: 'BTTS', statOver: 'Over 2.5', formMatches: 'derniers matchs', standingsLabel: 'Classement', ptsUnit: 'pts', playedUnit: 'MJ', oddsSection: 'Les cotes', oddsNote: 'Cotes indicatives du marché, susceptibles de varier. 18+.', oddsHome: '1', oddsDraw: 'N', oddsAway: '2', oddsOver: 'Over 2.5', oddsUnder: 'Under 2.5' },
+  en: { home: 'Home', predictions: 'Predictions', breadcrumb: 'Breadcrumb', finalScore: 'Verified result', predictedScore: 'Exact score not published', report: 'Published picks', published: 'Published data', bttsSubtitle: 'Both teams to score', overSubtitle: 'Total goals ≥ 3', won: 'Won', lost: 'Lost', pending: 'Pending', noFuture: 'No future result is guaranteed. 18+.', keyFact: 'Key takeaway', analysis: 'Match analysis', verification: 'Result and check', verifiedAt: 'Verified on', source: 'Source: ESPN and TheSportsDB.', intelligence: 'Match analysis', further: 'Explore further', today: 'View today’s predictions', todayDesc: 'Every pick of the day, match by match', premium: 'Premium predictions', vipDesc: 'BTTSPredict VIP programme', disclaimer: '18+ · Sports betting carries a risk of loss. No future result is guaranteed. BTTSPredict does not take bets or hold funds. This prediction is informational and is not an invitation to bet.', dataUsed: 'Where the numbers come from', dataUsedDesc: 'What we looked at closely before publishing this pick.', matchesAnalyzed: 'Matches included', perTeam: 'per team', lambdaLabel: 'Model-estimated goals', lambdaHint: 'Estimates based on available recent goals; they are not match scores.', xgTotalLabel: 'Estimated total goals', modelSource: 'Statistical model', recentForm: 'Recent form', formBttsLabel: 'BTTS in recent matches', conclusion: 'Conclusion', qualityNote: 'Data quality describes the information available, not the chance of winning.', publishedOn: 'Data published on', readOfMatch: 'our read of the match', riskLevel: 'Prudence level', notAvailable: 'Not available', lastMinute: 'Last-minute insights', lastMinuteSub: 'Each team’s last 5 matches, before kick-off.', letterWin: 'W', letterDraw: 'D', letterLoss: 'L', venueHome: 'H', venueAway: 'A', noRecent: 'No recent match recorded for this team.', newsSection: 'Team news & key insights', newsSub: 'What you need to know before kick-off.', absencesLabel: 'Absences & unavailability', oddsInsightLabel: 'Odds read', formSection: 'Team form', formSub: 'Their recent games: results, goals scored and conceded, BTTS and Over 2.5.', statGoalsFor: 'Goals scored', statGoalsAgainst: 'Goals conceded', statCleanSheets: 'Clean sheets', statFailedToScore: 'Failed to score', statBtts: 'BTTS', statOver: 'Over 2.5', formMatches: 'recent games', standingsLabel: 'Standing', ptsUnit: 'pts', playedUnit: 'MP', oddsSection: 'The odds', oddsNote: 'Indicative market odds, subject to change. 18+.', oddsHome: '1', oddsDraw: 'X', oddsAway: '2', oddsOver: 'Over 2.5', oddsUnder: 'Under 2.5' },
+  ar: { home: 'الرئيسية', predictions: 'التوقعات', breadcrumb: 'مسار التنقل', finalScore: 'النتيجة الفعلية المؤكدة', predictedScore: 'النتيجة الدقيقة غير منشورة', report: 'الاختيارات المنشورة', published: 'بيانات منشورة', bttsSubtitle: 'كلا الفريقين يسجلان', overSubtitle: 'إجمالي الأهداف ≥ 3', won: 'فوز', lost: 'خسارة', pending: 'قيد الانتظار', noFuture: 'لا توجد ضمانات لأي نتيجة مستقبلية. 18+.', keyFact: 'الخلاصة', analysis: 'تحليل المباراة', verification: 'النتيجة والمراجعة', verifiedAt: 'تم التحقق في', source: 'المصدر: ESPN وTheSportsDB.', intelligence: 'تحليل المباراة', further: 'استكشف المزيد', today: 'عرض توقعات اليوم', todayDesc: 'كل توقعات اليوم، مباراة بعد مباراة', premium: 'التوقعات المميزة', vipDesc: 'برنامج VIP من BTTSPredict', disclaimer: '18+ · المراهنات الرياضية تنطوي على خطر الخسارة. لا توجد ضمانات لأي نتيجة مستقبلية. BTTSPredict لا يقبل الرهانات ولا يحتفظ بالأموال. هذا التوقع إعلامي وليس دعوة للمراهنة.', dataUsed: 'من أين تأتي الأرقام', dataUsedDesc: 'ما نظرنا إليه عن قرب قبل نشر هذا التوقع.', matchesAnalyzed: 'المباريات المشمولة', perTeam: 'لكل فريق', lambdaLabel: 'أهداف يقدّرها النموذج', lambdaHint: 'تقديرات مبنية على الأهداف الحديثة المتاحة، وليست نتيجة المباراة.', xgTotalLabel: 'إجمالي الأهداف المقدّر', modelSource: 'نموذج إحصائي', recentForm: 'الأداء الأخير', formBttsLabel: 'BTTS في المباريات الأخيرة', conclusion: 'الخاتمة', qualityNote: 'جودة البيانات تصف المعلومات المتاحة، ولا تعني فرصة الفوز.', publishedOn: 'نُشرت البيانات في', readOfMatch: 'قراءتنا للمباراة', riskLevel: 'مستوى الحذر', notAvailable: 'غير متوفر', lastMinute: 'آخر اللحظات', lastMinuteSub: 'آخر 5 مباريات لكل فريق، قبل انطلاق المباراة.', letterWin: 'ف', letterDraw: 'ت', letterLoss: 'خ', venueHome: 'د', venueAway: 'خ', noRecent: 'لا توجد مباريات حديثة مسجّلة لهذا الفريق.', newsSection: 'أخبار الفريقين ومعلومات أساسية', newsSub: 'ما تحتاج معرفته قبل انطلاق المباراة.', absencesLabel: 'الغائبون وغير المتاحين', oddsInsightLabel: 'قراءة الأسواق', formSection: 'أداء الفريقين', formSub: 'مبارياتهما الأخيرة: النتائج والأهداف المسجّلة والمستقبلة وBTTS وOver 2.5.', statGoalsFor: 'أهداف مسجّلة', statGoalsAgainst: 'أهداف مستقبلة', statCleanSheets: 'شباك نظيفة', statFailedToScore: 'دون تسجيل', statBtts: 'BTTS', statOver: 'Over 2.5', formMatches: 'مباريات أخيرة', standingsLabel: 'الترتيب', ptsUnit: 'نقطة', playedUnit: 'مباراة', oddsSection: 'الأسعار', oddsNote: 'أسعار السوق إرشادية وقابلة للتغيير. 18+.', oddsHome: '1', oddsDraw: 'X', oddsAway: '2', oddsOver: 'Over 2.5', oddsUnder: 'Under 2.5' },
 }
 
 const FORM_LETTERS: Record<string, 'W' | 'D' | 'L'> = { V: 'W', N: 'D', D: 'L', W: 'W' }
@@ -120,40 +120,40 @@ const DASHBOARD_COPY: Record<Locale, {
   tabs: { overview: string; form: string; news: string; odds: string; data: string; all: string }
 }> = {
   fr: {
-    eyebrow: 'Tableau du match',
-    title: 'Dashboard interactif',
-    source: 'Données publiées du match',
-    aria: 'Onglets du dashboard du match',
-    btts: 'Pick BTTS publié',
-    over: 'Pick Over 2,5 publié',
+    eyebrow: 'Le match en un coup d’œil',
+    title: 'Les chiffres qui comptent',
+    source: 'Touche un onglet pour explorer',
+    aria: 'Sections de la fiche du match',
+    btts: 'BTTS · les deux équipes marquent',
+    over: 'Over 2,5 · au moins 3 buts',
     goals: 'Total de buts estimé',
-    sample: 'Matchs analysés',
+    sample: 'Matchs regardés de près',
     reliability: 'Fiabilité des données',
-    tabs: { overview: 'Synthèse', form: 'Forme', news: 'Actualités', odds: 'Cotes', data: 'Données', all: 'Tout' },
+    tabs: { overview: 'L’essentiel', form: 'Forme', news: 'Infos du match', odds: 'Cotes', data: 'Les chiffres', all: 'Tout voir' },
   },
   en: {
-    eyebrow: 'Match dashboard',
-    title: 'Interactive dashboard',
-    source: 'Published match data',
-    aria: 'Match dashboard tabs',
-    btts: 'Published BTTS pick',
-    over: 'Published Over 2.5 pick',
+    eyebrow: 'The match at a glance',
+    title: 'The numbers that matter',
+    source: 'Tap a tab to explore',
+    aria: 'Match page sections',
+    btts: 'BTTS · both teams to score',
+    over: 'Over 2.5 · at least 3 goals',
     goals: 'Estimated total goals',
-    sample: 'Matches analysed',
+    sample: 'Matches looked at closely',
     reliability: 'Data reliability',
-    tabs: { overview: 'Overview', form: 'Form', news: 'Team news', odds: 'Odds', data: 'Data', all: 'All' },
+    tabs: { overview: 'The essentials', form: 'Form', news: 'Match info', odds: 'Odds', data: 'The numbers', all: 'See all' },
   },
   ar: {
-    eyebrow: 'لوحة المباراة',
-    title: 'لوحة تفاعلية',
-    source: 'بيانات المباراة المنشورة',
-    aria: 'علامات تبويب لوحة المباراة',
-    btts: 'اختيار BTTS المنشور',
-    over: 'اختيار Over 2.5 المنشور',
+    eyebrow: 'المباراة في لمحة',
+    title: 'الأرقام التي تهمّك',
+    source: 'المس قسماً لاستكشافه',
+    aria: 'أقسام صفحة المباراة',
+    btts: 'BTTS · كلا الفريقين يسجلان',
+    over: 'Over 2.5 · ثلاثة أهداف على الأقل',
     goals: 'إجمالي الأهداف المقدّر',
-    sample: 'المباريات المحللة',
+    sample: 'مباريات نظرنا إليها عن قرب',
     reliability: 'موثوقية البيانات',
-    tabs: { overview: 'الملخص', form: 'الأداء', news: 'الأخبار', odds: 'الأسعار', data: 'البيانات', all: 'الكل' },
+    tabs: { overview: 'الأساسيات', form: 'الأداء', news: 'معلومات المباراة', odds: 'الأسعار', data: 'الأرقام', all: 'عرض الكل' },
   },
 }
 
@@ -283,8 +283,8 @@ function StatusBadge({ kind, label }: { kind: 'won' | 'lost' | 'pending'; label:
       ? { backgroundColor: 'rgba(248, 113, 113, 0.13)', color: '#F87171' }
       : { backgroundColor: 'rgba(251, 191, 36, 0.12)', color: '#D9A548' }
   return (
-    <div className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold${kind === 'won' ? ' tracking-win-badge' : ''}`} style={palette}>
-      <span className={`inline-block h-1.5 w-1.5 rounded-full${kind === 'won' ? ' tracking-win-dot' : ''}`} style={{ backgroundColor: palette.color }} aria-hidden="true" />
+    <div className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold${kind === 'won' ? ' tracking-win-badge' : kind === 'lost' ? ' tracking-loss-badge' : ''}`} style={palette}>
+      <span className={`inline-block h-1.5 w-1.5 rounded-full${kind === 'won' ? ' tracking-win-dot' : kind === 'lost' ? ' tracking-loss-dot' : ''}`} style={{ backgroundColor: palette.color }} aria-hidden="true" />
       {label}
     </div>
   )
@@ -497,7 +497,7 @@ export default async function MatchPage({ params }: PageProps) {
                       )}
                     </div>
 
-                    <div className="mb-1 text-3xl font-black" style={{ color: p.prediction === 'Oui' ? marketColor : '#9DABBB' }}>
+                    <div className={`mb-1 text-3xl font-black ${p.prediction === 'Oui' ? 'prediction-yes' : p.prediction === 'Non' ? 'prediction-no' : ''}`} style={{ color: p.prediction === 'Oui' ? marketColor : '#9DABBB' }}>
                       {p.prediction === 'Oui' ? (locale === 'ar' ? 'نعم' : locale === 'en' ? 'Yes' : 'Oui') : p.prediction === 'Non' ? (locale === 'ar' ? 'لا' : locale === 'en' ? 'No' : 'Non') : p.prediction}
                     </div>
 
@@ -722,7 +722,7 @@ export default async function MatchPage({ params }: PageProps) {
 
           {/* 6. ESTIMATIONS DU MODÈLE (graphiques) */}
           <details className="match-dashboard-panel" data-panel="charts" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-              <summary className="match-dashboard-panel__summary">{locale === 'en' ? 'Charts and trends' : locale === 'ar' ? 'الرسوم والاتجاهات' : 'Graphiques et tendances'}</summary>
+              <summary className="match-dashboard-panel__summary">{locale === 'en' ? 'The probabilities, live' : locale === 'ar' ? 'الاحتمالات مباشرة' : 'Les probabilités en direct'}</summary>
             <div className="match-dashboard-panel__content">
               <section className="mb-0" aria-label={copy.intelligence}>
                 <MatchAnalyticsCharts
@@ -754,7 +754,7 @@ export default async function MatchPage({ params }: PageProps) {
                     <dd className="text-xs text-[#6B7A8C]">{copy.perTeam}</dd>
                   </div>
                   <div className="rounded-xl bg-[#10161D] border border-[#223041] p-3">
-                    <dt className="text-xs uppercase tracking-wider text-[#9DABBB] font-bold">{locale === 'en' ? 'Data source' : locale === 'ar' ? 'مصدر البيانات' : 'Source des données'}</dt>
+                    <dt className="text-xs uppercase tracking-wider text-[#9DABBB] font-bold">{locale === 'en' ? 'Where it comes from' : locale === 'ar' ? 'من أين تأتي' : 'D’où ça vient'}</dt>
                     <dd className="text-sm font-bold text-[#F2F6FA] mt-1 break-words">{match.dataSource || 'ESPN'}</dd>
                   </div>
                 </dl>
@@ -766,7 +766,7 @@ export default async function MatchPage({ params }: PageProps) {
 
           {/* 8. CONTEXTE DES ÉQUIPES (actualités de sources ouvertes quand disponibles) */}
           <details className="match-dashboard-panel" data-panel="news" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-              <summary className="match-dashboard-panel__summary">{locale === 'en' ? 'Recent team news' : locale === 'ar' ? 'أخبار الفريقين' : 'Actualités des équipes'}</summary>
+              <summary className="match-dashboard-panel__summary">{locale === 'en' ? 'What’s being said about both teams' : locale === 'ar' ? 'ما يُقال عن الفريقين' : 'Ce qui se dit sur les deux équipes'}</summary>
             <div className="match-dashboard-panel__content">
               <TeamContext home={home} away={away} locale={locale} />
             </div>
@@ -785,7 +785,7 @@ export default async function MatchPage({ params }: PageProps) {
                   <div className="text-xs text-[#9DABBB] uppercase">{copy.won}</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold" style={{ color: '#F87171' }}>{lost}</div>
+                  <div className="text-2xl font-bold tracking-loss-text" style={{ color: '#F87171' }}>{lost}</div>
                   <div className="text-xs text-[#9DABBB] uppercase">{copy.lost}</div>
                 </div>
                 <div>

@@ -54,7 +54,8 @@ describe('TeamLogo', () => {
     fireEvent.error(image)
 
     expect(container.querySelector('img')).toBeNull()
-    expect(screen.getByTestId('team-logo-fallback').textContent).toBe('GIM')
+    // Initiales distinctes validées : Gimnasia y Esgrima -> GE (pas GIM).
+    expect(screen.getByTestId('team-logo-fallback').textContent).toBe('GE')
   })
 
   it('server-renders a fallback and never exposes a known 404 URL', () => {

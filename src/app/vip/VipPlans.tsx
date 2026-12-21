@@ -21,9 +21,12 @@
 //    (onStartTrial / onStartPaid), logos crypto officiels, ordre des sections
 //    (formules d'abord, historique VIP en bas via #historique-vip).
 
+import { useRef } from 'react'
 import type { Locale } from '@/lib/i18n'
 import { CryptoLogo } from './CryptoLogos'
-import VipEmblem from '@/components/bttsbet/VipEmblem'
+import VisionaLive from './VisionaLive'
+import SuperAgentLogo from '@/components/bttsbet/SuperAgentLogo'
+import { AgentIcon, CalendarIcon, CompassEmblem, CompassIcon, CrownIcon, MedalEmblem, MedalIcon, MessageIcon, ShieldIcon } from './VipPremiumIcons'
 
 type Props = { lang: Locale; onStartTrial: () => void; onStartPaid: (plan: 'gold' | 'diamond') => void }
 
@@ -41,30 +44,37 @@ const COPY = {
     trialDuration: '72 heures',
     trialBody: 'Accès VIP pendant 72 heures. Le parcours bookmaker nécessite un dépôt de 3 $ auprès du bookmaker.',
     gold: 'VIP Gold',
-    diamond: 'VIP Diamond+',
+    diamond: 'VISIONA · Super Agent IA',
     month: '/ 30 jours',
-    goldBody: 'Un accès VIP de 30 jours.',
-    diamondBody: 'Un accès VIP de 30 jours.',
-    popular: 'CHOIX PREMIUM',
+    goldBody: 'Accès VIP de 30 jours, payé en crypto.',
+    diamondBody: 'Super Agent IA d’analyse football + accès VIP de 30 jours, payé en crypto.',
+    popular: 'FORFAIT VEDETTE',
     startTrial: 'Activer l’accès découverte',
     chooseGold: 'Payer en crypto · Gold',
-    chooseDiamond: 'Payer en crypto · Diamond+',
+    chooseDiamond: 'Payer en crypto · VISIONA',
     paymentLabel: 'Paiement crypto',
     paymentDescription: 'Choisis ta monnaie au moment du paiement.',
     assets: 'USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.',
     included: 'Inclus dans ton accès',
     access: 'Accès pendant la durée choisie',
     channel: 'Réception sur Telegram ou WhatsApp',
-    validation: 'Activation après vérification du paiement',
+    validation: 'Activation après vérification du paiement crypto',
     howTitle: 'Un parcours simple',
     how1Title: 'Choisis ton offre',
     how1Body: 'Accès découverte de 72 h avec dépôt bookmaker de 3 $, ou abonnement de 30 jours.',
     how2Title: 'Choisis ton canal',
     how2Body: 'Indique ton compte Telegram ou ton numéro WhatsApp.',
     how3Title: 'Finalise le paiement',
-    how3Body: 'Pour Gold et Diamond+, sélectionne une cryptomonnaie et suis les instructions.',
-    note: 'L’accès découverte de 72 heures suit le parcours bookmaker et nécessite un dépôt de 3 $ auprès du bookmaker, pas auprès de BTTSPredict. Gold et Diamond+ se règlent séparément en crypto. L’accès payant est activé uniquement après vérification du paiement.',
+    how3Body: 'Pour Gold et VISIONA, sélectionne une cryptomonnaie et suis les instructions.',
+    note: 'L’accès découverte de 72 heures suit le parcours bookmaker et nécessite un dépôt de 3 $ auprès du bookmaker, pas auprès de BTTSPredict. Gold et VISIONA se règlent séparément en crypto. L’accès payant est activé uniquement après vérification du paiement.',
     risk: '18+ · Les paris comportent des risques. Aucun gain n’est garanti.',
+    trialPitch: 'Teste le VIP pendant 72 heures, sans abonnement.',
+    goldPitch: 'Les pronostics VIP pendant 30 jours, en toute simplicité.',
+    diamondPitch: 'Analyse fiable, surebet et meilleur pronostic : VISIONA recherche les informations football et prépare tes combinés à ta place.',
+    agentFeature: 'Recherche les informations football sur le web', agentSkill2: 'Analyse fiable des matchs et des probabilités', agentSkill3: 'Repère les opportunités surebet à vérifier', agentSkill4: 'Sélectionne les meilleurs pronostics', agentSkill5: 'Prépare tes combinés à ta place',
+    depositChip: 'Dépôt bookmaker 3 $',
+    trialNote: 'Dépôt chez le bookmaker, pas auprès de BTTSPredict.',
+    paidNote: 'Paiement vérifié avant l’activation de ton accès.',
   },
   en: {
     eyebrow: 'BTTSPREDICT · VIP AREA',
@@ -79,30 +89,37 @@ const COPY = {
     trialDuration: '72 hours',
     trialBody: 'VIP access for 72 hours. The bookmaker route requires a $3 deposit with the bookmaker.',
     gold: 'VIP Gold',
-    diamond: 'VIP Diamond+',
+    diamond: 'VISIONA · Super Agent IA',
     month: '/ 30 days',
-    goldBody: 'VIP access for 30 days.',
-    diamondBody: 'VIP access for 30 days.',
-    popular: 'PREMIUM CHOICE',
+    goldBody: '30-day VIP access, paid in crypto.',
+    diamondBody: 'Football-analysis AI Super Agent + 30-day VIP access, paid in crypto.',
+    popular: 'FEATURED PLAN',
     startTrial: 'Activate discovery access',
     chooseGold: 'Pay with crypto · Gold',
-    chooseDiamond: 'Pay with crypto · Diamond+',
+    chooseDiamond: 'Pay with crypto · VISIONA',
     paymentLabel: 'Crypto payment',
     paymentDescription: 'Choose your currency at checkout.',
     assets: 'USDT TRC20 · TRX · Bitcoin · Solana · Dogecoin.',
     included: 'Included with your access',
     access: 'Access for the selected period',
     channel: 'Delivery through Telegram or WhatsApp',
-    validation: 'Activation after payment verification',
+    validation: 'Activation after crypto payment verification',
     howTitle: 'Three simple steps',
     how1Title: 'Choose your plan',
     how1Body: '72-hour discovery access with a $3 bookmaker deposit, or a 30-day subscription.',
     how2Title: 'Choose your channel',
     how2Body: 'Enter your Telegram username or WhatsApp number.',
     how3Title: 'Complete payment',
-    how3Body: 'For Gold and Diamond+, select a cryptocurrency and follow the instructions.',
-    note: 'The 72-hour discovery access follows the bookmaker route and requires a $3 deposit with the bookmaker, not BTTSPredict. Gold and Diamond+ are paid separately in crypto and activated only after payment verification.',
+    how3Body: 'For Gold and VISIONA, select a cryptocurrency and follow the instructions.',
+    note: 'The 72-hour discovery access follows the bookmaker route and requires a $3 deposit with the bookmaker, not BTTSPredict. Gold and VISIONA are paid separately in crypto and activated only after payment verification.',
     risk: '18+ · Betting involves risk. No winnings are guaranteed.',
+    trialPitch: 'Try VIP for 72 hours, with no subscription.',
+    goldPitch: 'VIP predictions for 30 days, kept simple.',
+    diamondPitch: 'Reliable analysis, surebet spotting and the best prediction: VISIONA researches football information and builds your accumulators for you.',
+    agentFeature: 'Researches football information across the web', agentSkill2: 'Reliable match and probability analysis', agentSkill3: 'Spots surebet opportunities to verify', agentSkill4: 'Selects the best predictions', agentSkill5: 'Builds your accumulators for you',
+    depositChip: '$3 bookmaker deposit',
+    trialNote: 'Deposit with the bookmaker, not with BTTSPredict.',
+    paidNote: 'Payment verified before your access is activated.',
   },
   ar: {
     eyebrow: 'BTTSPREDICT · مساحة VIP',
@@ -117,36 +134,39 @@ const COPY = {
     trialDuration: '72 ساعة',
     trialBody: 'وصول VIP لمدة 72 ساعة. يتطلب مسار شركة المراهنات إيداع 3 دولارات لدى الشركة.',
     gold: 'VIP Gold',
-    diamond: 'VIP Diamond+',
+    diamond: 'VISIONA · Super Agent IA',
     month: '/ 30 يومًا',
-    goldBody: 'وصول VIP لمدة 30 يومًا.',
-    diamondBody: 'وصول VIP لمدة 30 يومًا.',
-    popular: 'الخيار المميز',
+    goldBody: 'وصول VIP لمدة 30 يومًا، والدفع بالعملات الرقمية.',
+    diamondBody: 'الوكيل الفائق بالذكاء الاصطناعي لتحليل كرة القدم + وصول VIP لمدة 30 يومًا.',
+    popular: 'الباقة المميزة',
     startTrial: 'تفعيل الوصول التجريبي',
     chooseGold: 'ادفع بالعملات الرقمية · Gold',
-    chooseDiamond: 'ادفع بالعملات الرقمية · Diamond+',
+    chooseDiamond: 'ادفع بالعملات الرقمية · VISIONA',
     paymentLabel: 'الدفع الرقمي',
     paymentDescription: 'اختر العملة عند الدفع.',
     assets: 'USDT TRC20 · TRX · BTC · SOL · DOGE',
     included: 'ما يتضمنه الوصول',
     access: 'الوصول طوال المدة المختارة',
     channel: 'الاستلام عبر تيليجرام أو واتساب',
-    validation: 'التفعيل بعد التحقق من الدفع',
+    validation: 'التفعيل بعد التحقق من الدفع الرقمي',
     howTitle: 'ثلاث خطوات بسيطة',
     how1Title: 'اختر الباقة',
     how1Body: 'وصول تجريبي لمدة 72 ساعة مع إيداع 3 دولارات لدى شركة المراهنات، أو اشتراك لمدة 30 يومًا.',
     how2Title: 'اختر وسيلة الاستلام',
     how2Body: 'أدخل اسم المستخدم في تيليجرام أو رقم واتساب.',
     how3Title: 'أكمل الدفع',
-    how3Body: 'في Gold وDiamond+ اختر العملة الرقمية واتبع التعليمات.',
-    note: 'يتم الوصول التجريبي لمدة 72 ساعة عبر مسار شركة المراهنات، ويتطلب إيداع 3 دولارات لديها وليس لدى BTTSPredict. يتم دفع Gold وDiamond+ بشكل منفصل ولا يتم التفعيل إلا بعد التحقق من الدفع.',
+    how3Body: 'في Gold وVISIONA اختر العملة الرقمية واتبع التعليمات.',
+    note: 'يتم الوصول التجريبي لمدة 72 ساعة عبر مسار شركة المراهنات، ويتطلب إيداع 3 دولارات لديها وليس لدى BTTSPredict. يتم دفع Gold وVISIONA بشكل منفصل ولا يتم التفعيل إلا بعد التحقق من الدفع.',
     risk: '18+ · المراهنات تنطوي على مخاطر. لا توجد أرباح مضمونة.',
+    trialPitch: 'جرّب VIP لمدة 72 ساعة، بدون اشتراك.',
+    goldPitch: 'توقعات VIP لمدة 30 يومًا، بكل بساطة.',
+    diamondPitch: 'تحليل موثوق ورصد surebet وأفضل توقع: VISIONA يبحث عن معلومات كرة القدم ويجهّز لك الرهانات المركبة.',
+    agentFeature: 'يبحث عن معلومات كرة القدم على الويب', agentSkill2: 'تحليل موثوق للمباريات والاحتمالات', agentSkill3: 'يرصد فرص surebet للتحقق منها', agentSkill4: 'يختار أفضل التوقعات', agentSkill5: 'يجهّز لك الرهانات المركبة',
+    depositChip: 'إيداع 3 دولارات لدى شركة المراهنات',
+    trialNote: 'الإيداع لدى شركة المراهنات، وليس لدى BTTSPredict.',
+    paidNote: 'يتم التحقق من الدفع قبل تفعيل وصولك.',
   },
 } satisfies Record<Locale, Record<string, string>>
-
-function CheckIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-}
 
 function CryptoPaymentMarks() {
   // Logos officiels vectoriels partagés (même composant que le checkout) :
@@ -160,74 +180,113 @@ function CryptoPaymentMarks() {
   </span>
 }
 
+
+/* Thème Noël temporaire (2026-12-21) : guirlande dorée discrète, aucun emoji.
+   Actif uniquement du 21 au 25 décembre 2026 inclus (heure locale du
+   visiteur) ; il disparaît seul dès le 26 décembre, sans intervention. */
+function NoelGarland() {
+  const bulbs = ['#f5d98c', '#d9e9f7', '#f5d98c', '#b7d9c2', '#f5d98c', '#d9e9f7', '#f5d98c', '#b7d9c2', '#f5d98c', '#d9e9f7', '#f5d98c']
+  return (
+    <svg className="vip-plans__noel-garland" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 2 Q 80 24 160 8 T 320 2" fill="none" stroke="rgba(183,217,194,.55)" strokeWidth="1.6" />
+      {bulbs.map((c, i) => {
+        const x = 14 + i * 29.2
+        const y = 6 + Math.sin(i * 1.15) * 4.5 + (i % 2) * 3
+        return (
+          <g key={i}>
+            <line x1={x} y1={y - 3} x2={x} y2={y + 1} stroke="rgba(183,217,194,.7)" strokeWidth="1.2" />
+            <circle cx={x} cy={y + 4.5} r="3.4" fill={c} opacity=".92" />
+            <circle cx={x} cy={y + 4.5} r="6.4" fill={c} opacity=".16" />
+            <circle cx={x - 1.1} cy={y + 3.2} r="1.1" fill="#fff" opacity=".85" />
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
 export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
   const t = COPY[lang]
+  const diamondCtaRef = useRef<HTMLButtonElement>(null)
+  // VISIONA vivant montre le bouton déblocage : défilement doux + lumière.
+  const pointToDiamondCta = () => {
+    const btn = diamondCtaRef.current
+    if (!btn) return
+    btn.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    btn.classList.add('vip-plans__button--shown')
+    window.setTimeout(() => btn.classList.remove('vip-plans__button--shown'), 2600)
+  }
   return (
-    <section className="vip-plans vipx-shell" aria-labelledby="vip-plans-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <section className="vip-plans vipx-shell vip-plans--noel-gated" aria-labelledby="vip-plans-title" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {/* Hero 100 % en flux : copie + emblème statique côté inline-end.
           Aucune couche décorative absolue, aucune animation — lisibilité garantie
           sur mobile, tablette et desktop, LTR comme RTL. */}
-      <header className="vip-plans__hero">
+      <header className="vip-plans__hero"><NoelGarland />
         <div className="vip-plans__hero-copy">
           <span className="vipx-eyebrow"><i />{t.eyebrow}</span>
           <h1 id="vip-plans-title">{t.title}</h1>
           <p className="vip-plans__subtitle">{t.subtitle}</p>
           <div className="vip-plans__trust">
-            <span><CheckIcon />{t.trust1}</span>
-            <span><CheckIcon />{t.trust2}</span>
-            <span><CheckIcon />{t.trust3}</span>
+            <span><ShieldIcon size={13} />{t.trust1}</span>
+            <span><ShieldIcon size={13} />{t.trust2}</span>
+            <span><MessageIcon size={13} />{t.trust3}</span>
           </div>
         </div>
         <div className="vip-plans__hero-mark" aria-hidden="true">
-          <span className="vip-plans__hero-mark-ring"><VipEmblem active size={58} /></span>
-          <small>BTTSPREDICT · VIP</small>
+          <span className="vip-plans__hero-mark-ring"><CrownIcon size={38} /></span>
+          <small>VIP</small>
         </div>
       </header>
 
       <div className="vip-plans__section-head">
         <div><span className="vipx-eyebrow"><i />{lang === 'fr' ? 'LES FORMULES' : lang === 'ar' ? 'الباقات' : 'MEMBERSHIP PLANS'}</span>
           <h2>{lang === 'fr' ? 'Choisis ton accès.' : lang === 'ar' ? 'اختر وصولك.' : 'Choose your access.'}</h2></div>
-          <span className="vip-plans__billing">30 {lang === 'fr' ? 'jours par abonnement' : lang === 'ar' ? 'يومًا لكل اشتراك' : 'days per subscription'}</span>
       </div>
 
       <div className="vip-plans__grid">
         <article data-site-card="vip" className="vip-plans__card vip-plans__card--trial">
-          <div className="vip-plans__card-top"><span className="vip-plans__tag">{t.trial}</span><span className="vip-plans__plan-mark">01</span></div>
-          <h3>{t.trialName}</h3>
-          <div className="vip-plans__price">{t.trialPrice}<small>{t.trialDuration}</small></div>
+          <div className="vip-plans__card-top"><span className="vip-plans__tag"><CompassIcon size={15} />{t.trial}</span><span className="vip-plans__plan-mark">01</span></div>
+          <div className="vip-plans__identity">
+            <span className="vip-plans__emblem"><span className="vip-plans__noel-star" aria-hidden="true" /><CompassEmblem size={48} /></span>
+            <div className="vip-plans__identity-copy"><h3>{t.trialName}</h3><p className="vip-plans__pitch">{t.trialPitch}</p></div>
+          </div>
+          <div className="vip-plans__price-row"><div className="vip-plans__price">{t.trialPrice}<small>{t.trialDuration}</small></div><span className="vip-plans__chip">{t.depositChip}</span></div>
           <p className="vip-plans__description">{t.trialBody}</p>
-          <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li></ul>
-          <button type="button" className="vip-plans__button vip-plans__button--outline" onClick={onStartTrial}>{t.startTrial}</button>
+          <p className="vip-plans__included"><ShieldIcon size={14} />{t.included}</p>
+          <ul className="vip-plans__features"><li><CalendarIcon size={16} /><span>{t.access}</span></li><li><MessageIcon size={16} /><span>{t.channel}</span></li></ul>
+          <button type="button" className="vip-plans__button vip-plans__button--outline" onClick={onStartTrial}><CompassIcon size={16} /><span>{t.startTrial}</span></button>
+          <p className="vip-plans__cta-note"><ShieldIcon size={13} />{t.trialNote}</p>
         </article>
 
         <article data-site-card="vip" className="vip-plans__card vip-plans__card--gold">
-          <div className="vip-plans__card-top"><span className="vip-plans__tag">GOLD ACCESS</span><span className="vip-plans__plan-mark">02</span></div>
-          <h3>{t.gold}</h3>
-          <div className="vip-plans__price">$10<small>{t.month}</small></div>
-          <p className="vip-plans__description">{t.goldBody}</p>
-          <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li><li><CheckIcon />{t.validation}</li></ul>
-          <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.assets}</span></div>
+          <div className="vip-plans__card-top"><span className="vip-plans__tag"><MedalIcon size={15} />GOLD ACCESS</span><span className="vip-plans__plan-mark">02</span></div>
+          <div className="vip-plans__identity">
+            <span className="vip-plans__emblem"><span className="vip-plans__noel-star" aria-hidden="true" /><MedalEmblem size={48} /></span>
+            <div className="vip-plans__identity-copy"><h3>{t.gold}</h3><p className="vip-plans__pitch">{t.goldPitch}</p></div>
+          </div>
+          <div className="vip-plans__price-row"><div className="vip-plans__price">$10<small>{t.month}</small></div></div>
+          <p className="vip-plans__included"><ShieldIcon size={14} />{t.included}</p>
+          <ul className="vip-plans__features"><li><CalendarIcon size={16} /><span>{t.access}</span></li><li><MessageIcon size={16} /><span>{t.channel}</span></li><li><ShieldIcon size={16} /><span>{t.validation}</span></li></ul>
+          <div className="vip-plans__payment"><div className="vip-plans__payment-head"><strong>{t.paymentLabel}</strong></div><span>{t.assets}</span><span className="vip-plans__payment-hint">{t.paymentDescription}</span></div>
           <button type="button" className="vip-plans__button" onClick={() => onStartPaid('gold')}><span>{t.chooseGold}</span><CryptoPaymentMarks /></button>
+          <p className="vip-plans__cta-note"><ShieldIcon size={13} />{t.paidNote}</p>
         </article>
 
         <article data-site-card="vip" className="vip-plans__card vip-plans__card--diamond">
-          <div className="vip-plans__popular">{t.popular}</div>
-          <div className="vip-plans__card-top"><span className="vip-plans__tag">DIAMOND ACCESS</span><span className="vip-plans__plan-mark">03</span></div>
-          <h3>{t.diamond}</h3>
-          <div className="vip-plans__price">$30<small>{t.month}</small></div>
-          <p className="vip-plans__description">{t.diamondBody}</p>
-          <ul className="vip-plans__features"><li><CheckIcon />{t.access}</li><li><CheckIcon />{t.channel}</li><li><CheckIcon />{t.validation}</li></ul>
-          <div className="vip-plans__payment"><strong>{t.paymentLabel}</strong><span>{t.assets}</span></div>
-          <button type="button" className="vip-plans__button" onClick={() => onStartPaid('diamond')}><span>{t.chooseDiamond}</span><CryptoPaymentMarks /></button>
+          <div className="vip-plans__card-top"><span className="vip-plans__tag"><SuperAgentLogo size={18} />VISIONA · SUPER AGENT</span><span className="vip-plans__popular"><CrownIcon size={13} />{t.popular}</span></div>
+          <VisionaLive lang={lang} onPointToCta={pointToDiamondCta} />
+          <div className="vip-plans__identity">
+            <span className="vip-plans__emblem"><span className="vip-plans__noel-star" aria-hidden="true" /><SuperAgentLogo size={54} /></span>
+            <div className="vip-plans__identity-copy"><h3>{t.diamond}</h3><p className="vip-plans__pitch">{t.diamondPitch}</p></div>
+          </div>
+          <div className="vip-plans__price-row"><div className="vip-plans__price">$30<small>{t.month}</small></div></div>
+          <p className="vip-plans__included"><ShieldIcon size={14} />{t.included}</p>
+          <ul className="vip-plans__features"><li><CalendarIcon size={16} /><span>{t.access}</span></li><li><MessageIcon size={16} /><span>{t.channel}</span></li><li><AgentIcon size={16} /><span>{t.agentFeature}</span></li><li><ShieldIcon size={16} /><span>{t.agentSkill2}</span></li><li><ShieldIcon size={16} /><span>{t.agentSkill3}</span></li><li><ShieldIcon size={16} /><span>{t.agentSkill4}</span></li><li><AgentIcon size={16} /><span>{t.agentSkill5}</span></li><li><ShieldIcon size={16} /><span>{t.validation}</span></li></ul>
+          <div className="vip-plans__payment"><div className="vip-plans__payment-head"><strong>{t.paymentLabel}</strong></div><span>{t.assets}</span><span className="vip-plans__payment-hint">{t.paymentDescription}</span></div>
+          <button ref={diamondCtaRef} type="button" className="vip-plans__button" onClick={() => onStartPaid('diamond')}><span>{t.chooseDiamond}</span><CryptoPaymentMarks /></button>
+          <p className="vip-plans__cta-note"><ShieldIcon size={13} />{t.paidNote}</p>
         </article>
       </div>
-
-      <section data-site-card="true" className="vip-plans__how" aria-labelledby="vip-plans-how">
-        <div className="vip-plans__how-heading"><span className="vipx-eyebrow"><i />{lang === 'fr' ? 'COMMENT ÇA MARCHE' : lang === 'ar' ? 'كيف يعمل' : 'HOW IT WORKS'}</span><h2 id="vip-plans-how">{t.howTitle}</h2></div>
-        <div className="vip-plans__steps">
-          {[{n:'01',title:t.how1Title,body:t.how1Body},{n:'02',title:t.how2Title,body:t.how2Body},{n:'03',title:t.how3Title,body:t.how3Body}].map(step => <article key={step.n}><span>{step.n}</span><div><strong>{step.title}</strong><p>{step.body}</p></div></article>)}
-        </div>
-      </section>
 
       <div data-site-card="sub" className="vip-plans__disclaimer"><span aria-hidden="true">ⓘ</span><p>{t.note}<br /><strong>{t.risk}</strong></p></div>
 
@@ -276,8 +335,10 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         /* Le badge « choix premium » occupe le coin inline-end : le numéro de
            formule se décale sous lui pour ne jamais affleurer (FR/EN/AR). */
         .vip-plans__card--diamond .vip-plans__card-top{padding-inline-end:112px}
+        .vip-plans__button--shown{animation:vip-cta-shown 1.3s ease-in-out 2}
+        @keyframes vip-cta-shown{0%,100%{box-shadow:0 6px 18px rgba(62,134,212,.22)}50%{box-shadow:0 0 0 3px rgba(255,209,102,.9),0 0 34px rgba(255,190,70,.65)}}
         .vip-plans__card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-        .vip-plans__tag{font-size:.62rem;font-weight:850;letter-spacing:.15em;color:#9FC7EA;text-transform:uppercase}
+        .vip-plans__tag{display:inline-flex;align-items:center;gap:6px;font-size:.62rem;font-weight:850;letter-spacing:.15em;color:#9FC7EA;text-transform:uppercase}
         .vip-plans__plan-mark{font-size:.72rem;font-weight:800;color:var(--at-text-3);font-variant-numeric:tabular-nums}
         .vip-plans__card h3{margin:20px 0 8px;font-size:1.18rem;font-weight:800;letter-spacing:-.02em;color:#F4F8FC}
         .vip-plans__price{display:flex;align-items:baseline;gap:8px;font-size:2.7rem;font-weight:900;letter-spacing:-.06em;color:#FFFFFF;font-variant-numeric:tabular-nums}
@@ -315,8 +376,8 @@ export default function VipPlans({ lang, onStartTrial, onStartPaid }: Props) {
         @media(max-width:980px){
           .vip-plans__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
           .vip-plans__card--trial{order:3}
-          .vip-plans__card--gold{order:1}
-          .vip-plans__card--diamond{order:2}
+          .vip-plans__card--diamond{order:1}
+          .vip-plans__card--gold{order:2}
           .vip-plans__how{grid-template-columns:1fr;gap:18px}
           .vip-plans__hero-mark{display:none}
         }

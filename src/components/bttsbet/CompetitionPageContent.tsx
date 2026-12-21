@@ -9,6 +9,7 @@ import { formatCompetitionDate, type CompetitionFeedSnapshot, type CompetitionMa
 import { useCompetitionFeed } from './useCompetitionFeed'
 import ConceptCMatchCard from './ConceptCMatchCard'
 import { resolveTeamLogo } from '@/lib/teamLogos'
+import { formatCompactDayOffsetLabel } from '@/lib/dakar-date'
 import type { BttsTodayMatchData } from '@/lib/btts-today-dashboard-data'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
@@ -77,7 +78,7 @@ export default function CompetitionPageContent({ competition, locale, initialFee
           <section className="mt-8" aria-labelledby="competition-fixtures-heading">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><h2 id="competition-fixtures-heading" className="text-xl sm:text-2xl font-bold">{copy.scheduled}</h2><span className="text-xs text-[var(--at-text-3)]">{copy.time}</span></div>
             <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={locale === 'fr' ? 'Date des pronostics' : locale === 'en' ? 'Prediction date' : 'تاريخ التوقعات'}>
-              {[0, 1, 2].map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[var(--at-accent-bright)] bg-[var(--at-accent-bright)] text-[#08111B]' : 'border-[var(--at-line-strong)] bg-[var(--at-surface-1)] text-[var(--at-text-2)]'}`}>{locale === 'fr' ? ["Aujourd'hui", 'Demain', 'Après-demain'][offset] : locale === 'en' ? ['Today', 'Tomorrow', 'Day after tomorrow'][offset] : ['اليوم', 'غداً', 'بعد غد'][offset]}</button>)}
+              {[0, 1, 2].map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[var(--at-accent-bright)] bg-[var(--at-accent-bright)] text-[#08111B]' : 'border-[var(--at-line-strong)] bg-[var(--at-surface-1)] text-[var(--at-text-2)]'}`}>{formatCompactDayOffsetLabel(locale, offset)}</button>)}
             </div>
             {feed.status !== 'ready' ? <p role="status" className="rounded-2xl border border-[var(--at-line)] bg-[var(--at-surface-1)] p-6 text-sm text-[var(--at-text-2)]">{feed.status === 'loading' ? copy.loading : copy.error}</p>  : visibleMatches.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{visibleMatches.map((match, index) => <MatchCard key={`${match.date}|${match.home}|${match.away}`} match={match} locale={locale} index={index} />)}</div>

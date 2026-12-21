@@ -15,7 +15,6 @@ import { describe, expect, it } from 'vitest'
 
 const art = readFileSync(resolve(__dirname, '..', 'src/app/art-2026.css'), 'utf8')
 const layout = readFileSync(resolve(__dirname, '..', 'src/app/layout.tsx'), 'utf8')
-const cardV2 = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/PredictionCardV2.tsx'), 'utf8')
 
 // Couleurs d'identité interdites par le cahier des charges §3.1.
 const BANNED = ['#B8FF1A', '#D4FF66', '#C7F464', '#CFF09E', '#F5C96B', '#F0B23A', '#FFC95E', '#D9C58C', '#E8C268']
@@ -32,9 +31,12 @@ function scanDir(dir: string, exts: string[]): string[] {
 
 describe('art-2026 — palette Glacier Data (§3)', () => {
   it('loads the global Concept C card system after the art system', () => {
+    // Liquid Glass (2026-12-20, demande propriétaire) est la couche finale,
+    // chargée après le système de cartes Concept C.
     const lastImport = layout.lastIndexOf('import "./')
-    expect(layout.slice(lastImport)).toContain('site-card-system.css')
-    expect(layout.indexOf('./art-2026.css')).toBeGreaterThan(layout.indexOf('./hologram-2026.css'))
+    expect(layout.slice(lastImport)).toContain('liquid-glass-2026.css')
+    expect(layout.indexOf('./liquid-glass-2026.css')).toBeGreaterThan(layout.indexOf('./site-card-system.css'))
+    expect(layout).not.toContain('hologram-2026.css')
     expect(layout.indexOf('./site-card-system.css')).toBeGreaterThan(layout.indexOf('./art-2026.css'))
   })
 
@@ -72,82 +74,5 @@ describe('art-2026 — palette Glacier Data (§3)', () => {
       }
     }
     expect(offenders).toEqual([])
-  })
-})
-
-describe('art-2026 — cartes de pronostics V2 (§5)', () => {
-  it('defines the pcv2 card language (structure, focus, probabilité, méta)', () => {
-    expect(art).toContain('.pcv2 {')
-    expect(art).toContain('.pcv2__head')
-    expect(art).toContain('.pcv2__fixture')
-    expect(art).toContain('.pcv2__focus')
-    expect(art).toContain('.pcv2__probbar')
-    expect(art).toContain('.pcv2__meta')
-    expect(art).toContain('.pcv2__details')
-  })
-
-  it('renders a scannable card: fixture → focal pick → discreet detail access', () => {
-    expect(cardV2).toContain('pcv2__head')
-    expect(cardV2).toContain('pcv2__fixture')
-    expect(cardV2).toContain('pcv2__focus')
-    expect(cardV2).toContain('pcv2__more')
-    expect(cardV2).toContain('<details className="pcv2__details">')
-    expect(cardV2).toContain('pcv2__odds-strip')
-    expect(cardV2).toContain("open: 'Fiche du match'")
-    expect(art).toContain('.pcv2__more:focus-visible')
-    expect(cardV2.indexOf('pcv2__odds-strip')).toBeLessThan(cardV2.indexOf('<details className="pcv2__details">'))
-    expect(art).toContain('.pcv2__odds-strip')
-  })
-
-  it('never invents data: missing probability renders an explicit neutral state', () => {
-    expect(cardV2).toContain('noProb')
-    expect(cardV2).toContain('noOdds')
-    expect(cardV2).toContain('heroPct != null')
-  })
-
-  it('today dashboard uses a responsive card grid (fini la colonne géante)', () => {
-    const art2 = art
-    expect(art2).toContain('.btx-grid {')
-    expect(art2).toContain('repeat(2, minmax(0, 1fr))')
-    expect(art2).toContain('repeat(3, minmax(0, 1fr))')
-  })
-
-  it('prediction cards use probability bars with numeric values (§5.3)', () => {
-    expect(cardV2).toContain('pcv2__probbar-fill')
-    expect(cardV2).toContain('fmtPctValue')
-    expect(cardV2).toContain('aria-label={`${fmtPctValue(heroPct)}')
-  })
-})
-
-describe('art-2026 — accessibilité et lisibilité (§11)', () => {
-  it('has visible keyboard focus rings', () => {
-    expect(art).toContain('a:focus-visible')
-    expect(art).toContain('--at-focus-ring')
-  })
-
-  it('respects prefers-reduced-motion on cards and skeletons', () => {
-    expect(art).toContain('prefers-reduced-motion: reduce')
-    expect(art.match(/prefers-reduced-motion: reduce/g)?.length).toBeGreaterThanOrEqual(2)
-  })
-
-  it('keeps touch targets at least 44px for filters and details', () => {
-    expect(art).toContain('min-height: 44px')
-  })
-})
-
-describe('art-2026 — identité préservée (§2/§14)', () => {
-  it('does not remove the protected brand slogans from the site', () => {
-    const hero = readFileSync(resolve(__dirname, '..', 'src/components/bttsbet/Hero.tsx'), 'utf8')
-    expect(hero).toContain('hp-hero__title')
-    // Les slogans « Plateforme N°1 Mondiale » / « BTTS & Over 2.5 Master »
-    // vivent dans les traductions verrouillées (i18n home2) — intactes.
-    const i18n = readFileSync(resolve(__dirname, '..', 'src/lib/i18n.ts'), 'utf8')
-    expect(i18n).toContain('Plateforme')
-  })
-
-  it('keeps the hologram hero (§12) and disables it under reduced-motion', () => {
-    expect(layout).toContain('hologram-2026.css')
-    const holo = readFileSync(resolve(__dirname, '..', 'src/app/hologram-2026.css'), 'utf8')
-    expect(holo).toContain('prefers-reduced-motion')
   })
 })

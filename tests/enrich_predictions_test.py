@@ -392,7 +392,7 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
             saved = json.loads(predictions_file.read_text(encoding="utf-8"))
             self.assertEqual(saved["free"][0]["ai_source"], "gemini-stats-v1")
             self.assertEqual(saved["free"][0]["ai_model"], "gemini-3.5-flash-lite")
-            self.assertEqual(saved["free"][0]["ai_prompt_version"], "gemini-market-expansion-v2")
+            self.assertEqual(saved["free"][0]["ai_prompt_version"], "gemini-market-expansion-v3")
             self.assertEqual(saved["free"][0]["ai_response_status"], "pick")
             self.assertFalse(saved["free"][0]["ai_abstain"])
             self.assertEqual(len(saved["free"][0]["predictions"]), 1)
@@ -741,6 +741,13 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
         self.assertIn("ABSTAIN", prompt)
         self.assertNotIn('"BOTH"', prompt)
         self.assertIn("Réponds UNIQUEMENT un tableau JSON valide", prompt)
+        # méthode calibrée v3 : taux de base, cotes sans marge, cohérence, abstention
+        self.assertIn("TAUX DE BASE D'ABORD", prompt)
+        self.assertIn("sans marge", prompt)
+        self.assertIn("COHÉRENCE INTER-MARCHÉS", prompt)
+        self.assertIn("DISCIPLINE D'ABSTENTION", prompt)
+        self.assertIn("CALIBRATION", prompt)
+        self.assertEqual(enrich.PROMPT_VERSION, "gemini-market-expansion-v3")
         # clamp_proba : refus hors [0.40, 0.90], borne dans [PROBA_MIN, PROBA_MAX]
         self.assertIsNone(enrich.clamp_proba(0.99))
         self.assertIsNone(enrich.clamp_proba(0.30))
@@ -752,3 +759,30 @@ class EnrichmentImmutabilityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoherenceMatrixTests(unittest.TestCase):
+    def row(self, market, prediction, proba):
+        return {"ai_response_status": "pick", "ai_market": market, "prediction": prediction, "proba": proba}
+
+    def test_opposed_strong_picks_withdraw_the_weaker_market(self):
+        rows = [self.row("BTTS", "Oui", 0.70), self.row("OVER_25", "Non", 0.72)]
+        self.assertEqual(enrich.coherence_weak_market(rows), "BTTS")
+        rows = [self.row("BTTS", "Non", 0.75), self.row("OVER_25", "Oui", 0.69)]
+        self.assertEqual(enrich.coherence_weak_market(rows), "OVER_25")
+
+    def test_coherent_or_moderate_picks_are_kept(self):
+        self.assertIsNone(enrich.coherence_weak_market(
+            [self.row("BTTS", "Oui", 0.72), self.row("OVER_25", "Oui", 0.70)]))
+        self.assertIsNone(enrich.coherence_weak_market(
+            [self.row("BTTS", "Oui", 0.70), self.row("OVER_25", "Non", 0.60)]))
+        self.assertIsNone(enrich.coherence_weak_market([self.row("BTTS", "Oui", 0.75)]))
+
+    def test_weak_probability_without_market_confirmation_is_rejected(self):
+        match = {"id": 0, "home": "A", "away": "B", "matchCountHome": 5, "matchCountAway": 5,
+                 "empiricalBttsRate": 0.52, "empiricalOver25Rate": 0.52, "predictions": []}
+        item = {"id": 0, "market": "BTTS", "selection": "Yes", "probability": 0.52,
+                "confidence": "low", "primary_reasons": ["x"], "risks": ["y"]}
+        self.assertTrue(enrich.apply_analysis(match, item))
+        self.assertEqual(match["ai_response_status"], "rejected")
+        self.assertTrue(match["ai_abstain"])

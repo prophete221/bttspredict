@@ -3,7 +3,7 @@
 BTTSPredict — Analyse Gemini des marchés principaux et complémentaires
 ==========================================================================
 
-Flux versionné : gemini-market-expansion-v2.
+Flux versionné : gemini-market-expansion-v3 (méthode calibrée : taux de base, cotes sans marge, cohérence inter-marchés, abstention disciplinée).
 
 1. Lit les calendriers, scores récents et statistiques observées par quick-update-predictions.mjs.
 2. Retire les anciens picks avant l'appel et part d'un état sûr « ABSTAIN ».
@@ -32,7 +32,7 @@ from pathlib import Path
 # Identifiant stable du catalogue Gemini. Aucun alias « latest » et aucun modèle
 # de secours : un 404 est un nom de modèle invalide, un 503 une surcharge, un 429 un quota.
 MODEL_NAME = "gemini-3.5-flash-lite"
-PROMPT_VERSION = "gemini-market-expansion-v2"
+PROMPT_VERSION = "gemini-market-expansion-v3"
 MODELS_TO_TRY = [MODEL_NAME]
 PREDICTIONS_FILE = Path(__file__).parent.parent / "public" / "predictions.json"
 MAX_RETRIES = 3  # 4 essais au total (1 + 3 retries) pour 503 persistants
@@ -130,6 +130,7 @@ def build_match_payload(m: dict, idx: int) -> dict:
             "draw": odds.get("draw"),
             "away": odds.get("away"),
             "over25": odds.get("over25"),
+            "under25": odds.get("under25"),
         } if odds else None,
     }
 
@@ -142,6 +143,17 @@ Il n'y a pas de modèle Poisson ni de xG fournisseur dans ce paquet. Les moyenne
 
 # MATCHS ET DONNÉES
 {json.dumps(payload, ensure_ascii=False, indent=2)}
+
+# MÉTHODE OBLIGATOIRE — DANS CET ORDRE, POUR CHAQUE MATCH
+Tu es un analyste quantitatif, pas un commentateur. Aucun récit, aucune réputation d'équipe, aucun souvenir de ta mémoire d'entraînement ne doit influencer une probabilité. Seuls les chiffres du paquet comptent.
+1. TAUX DE BASE D'ABORD : pars de empirical_btts / empirical_over25. Ce sont des fréquences observées sur petit échantillon : rétrécis-les vers 0.50 d'autant plus que l'échantillon est petit (sample_home/sample_away et sample_size des formes). Un taux de 0.80 sur 5 matchs ne vaut jamais 0.80 de probabilité réelle ; un taux identique sur un échantillon plus grand pèse davantage. Ne dépasse jamais le taux empirique du choix retenu sans raison chiffrée explicite dans primary_reasons.
+2. COTES = SIGNAL DE MARCHÉ, PAS VÉRITÉ : si odds.over25 ET odds.under25 sont présents, calcule la probabilité implicite sans marge : (1/over25) / ((1/over25) + (1/under25)). Compare-la à ton estimation. Si l'écart dépasse 0.12, tu dois soit rapprocher ton estimation du marché, soit ABSTAIN : le marché intègre des informations (compositions, absences) absentes de ce paquet. Si seule odds.over25 est présente, 1/over25 est une borne haute (marge incluse) : ne la traite jamais comme une probabilité exacte. Les cotes 1X2 servent uniquement à juger l'équilibre du match (favori écrasant = risque de match fermé ou à sens unique pour BTTS), jamais à déduire directement BTTS/Over.
+3. ATTAQUE CONTRE DÉFENSE, JAMAIS UNE SEULE ÉQUIPE : pour BTTS, croise goals_for de chaque équipe avec goals_against de l'adversaire et les recent_scores des deux côtés. Une équipe qui marque souvent contre des défenses faibles ne prouve rien si l'adversaire encaisse peu. Pour Over 2,5, additionne les moyennes de buts observées des deux équipes (goals_avg_home + goals_avg_away) et confronte le total au seuil de 3 buts : un total attendu proche de 2.5 impose une probabilité proche de 0.50, donc prudence ou ABSTAIN.
+4. COHÉRENCE INTER-MARCHÉS OBLIGATOIRE : BTTS Yes + Over 2,5 No implique un score 1-1 ou 2-1/1-2 serré ; BTTS No + Over 2,5 Yes implique un 3-0/0-3 ou plus. Vérifie que tes deux décisions, team_goals et exact_score racontent le même match. En cas d'incohérence, corrige le marché le moins étayé ou passe-le en ABSTAIN. Ne publie jamais deux décisions qui se contredisent.
+5. DISCIPLINE D'ABSTENTION : ABSTAIN est une bonne réponse, pas un échec. Abstention obligatoire si : échantillon insuffisant, taux empirique absent, signaux contradictoires de force comparable (attaque forte contre défense forte sans autre élément), ou probabilité estimée entre 0.48 et 0.53 sans signal de marché concordant. Ne force jamais un pick pour remplir la grille : un match sans pick vaut mieux qu'un pick coin-flip.
+6. CALIBRATION : tes probabilités seront mesurées contre les résultats réels. 0.70 doit gagner environ 7 fois sur 10, ni 5 ni 9. Évite les valeurs rondes systématiques (0.60/0.70 partout) : utilise la granularité réelle de ton estimation (0.57, 0.63, 0.68...). "confidence" suit l'écart à 0.50 ET la taille d'échantillon : high exige probabilité >= 0.65, échantillons >= {MIN_SAMPLE} des deux côtés et aucun signal contraire fort ; sinon medium ou low.
+7. PREUVES CHIFFRÉES : chaque primary_reason cite au moins un chiffre exact du paquet (taux, moyenne, score récent, cote). Interdits : "en grande forme", "match ouvert", "défense fragile" sans le chiffre qui le prouve. Chaque risk nomme le scénario concret qui ferait perdre le pick (ex. "l'équipe extérieure n'a pas marqué lors de 3 de ses 5 derniers matchs listés"). key_fact = le fait chiffré le plus décisif, en une phrase.
+8. AUTO-CONTRÔLE AVANT RÉPONSE : relis chaque match : probabilité dans [{PROBA_MIN}, {PROBA_MAX}], écart au taux empirique du choix <= 0.15, cohérence BTTS/Over/team_goals/exact_score, aucun chiffre absent du paquet, aucun joueur hors player_scorers, JSON strict. Toute violation = corrige ou ABSTAIN avant d'émettre.
 
 # MARCHÉS PRINCIPAUX — DEUX DÉCISIONS INDÉPENDANTES
 Pour les deux marchés principaux, la probabilité doit être comprise entre {PROBA_MIN} et {PROBA_MAX}.
@@ -456,6 +468,37 @@ def mark_no_gemini_pick(match: dict) -> None:
     match["ai_market"] = "ABSTAIN"
 
 
+def coherence_weak_market(rows: list) -> str | None:
+    """Matrice de cohérence BTTS x Over 2,5 (garde-fou serveur).
+
+    BTTS Oui fort + Over Non fort implique un 1-1 quasi certain ; BTTS Non
+    fort + Over Oui fort implique un 3-0/0-3 quasi certain. Si les deux
+    décisions publiables dépassent 0,68 dans ces sens opposés, le marché le
+    moins probable est retiré (abstention), l'autre reste publiable.
+    Retourne le marché à retirer, ou None si l'ensemble est cohérent.
+    """
+    picks = {}
+    for row in rows:
+        if row.get("ai_response_status") == "pick":
+            picks[row.get("ai_market")] = row
+    btts = picks.get("BTTS")
+    over = picks.get("OVER_25")
+    if not btts or not over:
+        return None
+    try:
+        btts_p = float(btts.get("proba"))
+        over_p = float(over.get("proba"))
+    except (TypeError, ValueError):
+        return None
+    opposed = (
+        (btts.get("prediction") == "Oui" and over.get("prediction") == "Non")
+        or (btts.get("prediction") == "Non" and over.get("prediction") == "Oui")
+    )
+    if opposed and btts_p >= 0.68 and over_p >= 0.68:
+        return "BTTS" if btts_p <= over_p else "OVER_25"
+    return None
+
+
 def apply_analysis(match: dict, item: dict) -> bool:
     """Applique une réponse Gemini structurée; seul un pick valide est publiable."""
     if not isinstance(item, dict) or item.get("id") is None:
@@ -493,6 +536,23 @@ def apply_analysis(match: dict, item: dict) -> bool:
         or abs(proba - expected_selection_rate) > 0.15
     ):
         response_status = "rejected"
+    # Données faibles : une probabilité proche du pile ou face (< 0,54) n'est
+    # publiable que si le marché Over/Under sans marge la confirme (écart
+    # <= 0,06). Sinon abstention forcée côté serveur, jamais de pick coin-flip.
+    if response_status == "pick" and proba is not None and proba < 0.54:
+        odds = match.get("odds") or {}
+        market_p = None
+        try:
+            over_odds = float(odds.get("over25"))
+            under_odds = float(odds.get("under25"))
+            if over_odds > 1 and under_odds > 1:
+                implied_over = (1 / over_odds) / ((1 / over_odds) + (1 / under_odds))
+                if market == "OVER_25":
+                    market_p = implied_over if selection == "Oui" else 1 - implied_over
+        except (TypeError, ValueError):
+            market_p = None
+        if market_p is None or abs(proba - market_p) > 0.06:
+            response_status = "rejected"
 
     confidence = str(item.get("confidence") or "medium").lower()
     if confidence not in ("low", "medium", "high"):
@@ -689,7 +749,7 @@ def _call_gemini_chunk(
                     contents=prompt,
                     config={
                         "response_mime_type": "application/json",
-                        "temperature": 0.25,
+                        "temperature": 0.1,  # calibration : réponses stables, pas de créativité
                         "max_output_tokens": MAX_OUTPUT_TOKENS,
                     },
                 )
@@ -906,6 +966,10 @@ def main():
                         valid_rows.append(candidate)
                     elif status == "abstain":
                         abstention_rows.append(candidate)
+            weak_market = coherence_weak_market(valid_rows)
+            if weak_market:
+                valid_rows = [r for r in valid_rows if r.get("ai_market") != weak_market]
+                print(f"[analyze] coherence matrix: {weak_market} withdrawn for id={idx} (opposed strong picks)")
             # Publish each verified market as its own row. This preserves the
             # existing strict one-row/one-market schema and archive identity.
             if valid_rows:

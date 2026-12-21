@@ -1,6 +1,6 @@
 'use client'
 
-import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
+import { Navbar, Footer, MatchList } from '@/components/bttsbet'
 import ResultatsClient from './ResultatsClient'
 import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
@@ -25,7 +25,7 @@ export default function ResultatsLocalizedShell({ initialData, archiveSummary, i
           <ResultatsClient initialData={initialData} archiveSummary={archiveSummary} />
           <div className="mt-8 p-4 rounded-xl bg-[#141C25] border border-[#6B7A8C]"><p className="text-[11px] text-[#9DABBB] leading-relaxed"><strong className="text-[#9DABBB]">{copy.rule}</strong> {copy.body}</p></div>
         </div>
-        <section className="max-w-5xl mx-auto px-4 py-8"><FreePredictions initialSeedFeed={initialSeedFeed} /></section>
+        <section className="max-w-5xl mx-auto px-4 py-8"><MatchList variant="free" initialSeedFeed={initialSeedFeed} /></section>
       </main>
       <Footer />
     </div>

@@ -2,7 +2,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
+import { Navbar, Footer, MatchList } from '@/components/bttsbet'
 import { useLanguage } from './LanguageSwitcher'
 import { localizedPath } from '@/lib/i18n'
 import VipButtons from './VipButtons'
@@ -84,7 +84,7 @@ export default function LocalizedCombinedPredictionsClient({ initialLocale, init
           </div>
         </header>
 
-        <FreePredictions initialLocale={initialLocale} marketFilter="combined" initialSeedFeed={initialSeedFeed} />
+        <MatchList variant="free" initialLocale={initialLocale} marketFilter="combined" initialSeedFeed={initialSeedFeed} />
         <nav aria-label={copy.quick} className="mx-auto mt-2 grid max-w-[1120px] grid-cols-1 gap-2 px-4 pb-7 sm:grid-cols-3 sm:px-6">
           {[[path('/btts/predictions/today'), copy.bttsLink], [path('/over-2-5/predictions/today'), copy.overLink], [path('/ai-correct-score-predictions'), copy.scoreLink]].map(([href, label]) => <Link key={href} href={href} className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-semibold text-[#BBD0EA] transition hover:border-[#6FA4FF]/40 hover:bg-white/[0.07]">{label} ↗</Link>)}
         </nav>

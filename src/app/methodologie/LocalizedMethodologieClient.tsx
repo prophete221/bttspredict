@@ -1,7 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { Navbar, Footer, FreePredictions } from '@/components/bttsbet'
+import { Navbar, Footer, MatchList } from '@/components/bttsbet'
 import { useLanguage } from '@/components/bttsbet/LanguageSwitcher'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import { localizedPath } from '@/lib/i18n'
@@ -75,7 +75,7 @@ export default function LocalizedMethodologieClient({ initialSeedFeed }: { initi
             <a href={localizedPath('/jouer-responsable', lang)} className="px-5 py-2.5 rounded-[10px] text-sm font-bold" style={{ border: '1px solid #F87171', color: '#F87171' }}>{copy.responsible}</a>
           </div>
         </article>
-        <section className="max-w-5xl mx-auto px-4 py-8"><FreePredictions initialSeedFeed={initialSeedFeed} /></section>
+        <section className="max-w-5xl mx-auto px-4 py-8"><MatchList variant="free" initialSeedFeed={initialSeedFeed} /></section>
       </main>
       <Footer />
     </div>

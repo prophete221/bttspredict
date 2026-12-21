@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { frEnAlternates } from '@/lib/seo'
 import {Navbar, Footer,
-  FreePredictionsWidget,
+  MatchList,
   VipCardWidget,
   LinebetApkButton} from '@/components/bttsbet'
+import PremiumIcon from '@/components/bttsbet/PremiumIcon'
 
 /* ──────────────────────────────────────────────────────────────
    Metadata
@@ -214,11 +215,11 @@ export default function BttsGuidePage() {
                     <h3 className="text-papier font-semibold text-sm mb-2">Exemples :</h3>
                     <ul className="space-y-1.5 text-cendre">
                       <li className="flex items-center gap-2">
-                        <span className="text-success">✓</span>
+                        <span className="text-success"><PremiumIcon name="check" size={14} /></span>
                         <span>1-1, 2-1, 3-2 → <strong className="text-emerald">BTTS Oui = Gagné</strong></span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <span className="text-lose">✗</span>
+                        <span className="text-lose"><PremiumIcon name="x" size={14} /></span>
                         <span>0-0, 2-0, 0-3 → <strong className="text-lose">BTTS Oui = Perdu</strong></span>
                       </li>
                     </ul>
@@ -323,7 +324,7 @@ export default function BttsGuidePage() {
               {/* Disclaimer */}
               <div className="bg-lose/10 border border-lose/30 rounded-xl p-4 text-center">
                 <p className="text-cendre text-xs">
-                  ⚠ Les paris sportifs comportent des risques. Les statistiques (voir <a href="/historique" className="text-emerald underline underline-offset-2">/historique</a>) ne garantissent pas les résultats futurs. Pariez responsable — <a href="/jouer-responsable" className="text-emerald underline underline-offset-2">en savoir plus</a>.
+                  <PremiumIcon name="warning" size={14} /> Les paris sportifs comportent des risques. Les statistiques (voir <a href="/historique" className="text-emerald underline underline-offset-2">/historique</a>) ne garantissent pas les résultats futurs. Pariez responsable — <a href="/jouer-responsable" className="text-emerald underline underline-offset-2">en savoir plus</a>.
                 </p>
               </div>
             </div>
@@ -331,7 +332,7 @@ export default function BttsGuidePage() {
         </section>
 
         {/* Pronostics gratuits + VIP + APK sur toutes les pages */}
-        <FreePredictionsWidget />
+        <MatchList variant="widget" />
         <VipCardWidget />
         <div className="text-center pb-6">
           <LinebetApkButton />

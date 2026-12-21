@@ -4,7 +4,7 @@ import type { Locale } from './i18n'
  * Traductions complémentaires (AI Combo Builder + indicateur temps réel du
  * coup d'envoi + filtre horaire).
  *
- * ⚠ src/lib/i18n.ts est GELÉ byte-for-byte par tests/seo-preservation.test.ts :
+ * src/lib/i18n.ts est GELÉ byte-for-byte par tests/seo-preservation.test.ts :
  * ces clés vivent donc dans un module séparé, importé par ComboBuilder.tsx et
  * MatchCenter.tsx. Même contrat trilingue (fr / en / ar) que TRANSLATIONS.
  */

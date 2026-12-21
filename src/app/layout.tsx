@@ -13,8 +13,6 @@ import "./refonte-2026.css";
    refonte-2026 : nouvelle palette, typo display, cartes 3D, menu verre.
    Noms de classes, textes, liens et données inchangés. */
 import "./identity-2026.css";
-/* Hologramme du hero (brief refonte §6) — chargé en dernier, scope .hp-holo. */
-import "./hologram-2026.css";
 /* ART SYSTEM 2026 « Glacier Data » — cahier des charges de refonte artistique
    intégrale : tokens §3.2, typo §4, cartes V2 §5. Chargé TOUT EN DERNIER. */
 import "./art-2026.css";
@@ -25,14 +23,17 @@ import "./art-2026.css";
    règles métier inchangés. Chargée après art-2026, avant site-card-system. */
 import "./refonte-final-2026.css";
 import "./site-card-system.css";
+/* LIQUID GLASS SOBRE — matériau verre discret sur fond sombre actuel,
+   chargé en dernier. Strictement visuel : contenu inchangé. */
+import "./liquid-glass-2026.css";
 import ApplicationNavigationShell from "@/components/bttsbet/ApplicationNavigationShell";
 import SITE_ENTITY_JSON_LD from "@/lib/site-structured-data";
 import LegacyCredentialCleanup from "@/components/bttsbet/LegacyCredentialCleanup";
 
 const BottomNavigation = dynamic(() => import("@/components/bttsbet/BottomNavigation"), { loading: () => null });
+const VisionaMiniGuide = dynamic(() => import("@/components/bttsbet/VisionaMiniGuide"), { loading: () => null });
 const CookieConsent = dynamic(() => import("@/components/bttsbet/CookieConsent"), { loading: () => null });
 const AnalyticsLoader = dynamic(() => import("@/components/bttsbet/AnalyticsLoader"), { loading: () => null });
-const GiftPopup = dynamic(() => import("@/components/bttsbet/GiftPopup"), { loading: () => null }); // Paquet cadeau Bonus 300% — global (SSR: null, zéro impact SEO/CLS)
 
 // ─── Local fonts (no network fetch during build) ───────────────────────────
 // Use next/font/local instead of next/font/google to avoid:
@@ -226,8 +227,8 @@ export default function RootLayout({
         <AnalyticsLoader />
         <ApplicationNavigationShell>{children}</ApplicationNavigationShell>
         <BottomNavigation />
+        <VisionaMiniGuide />
         <CookieConsent />
-        <GiftPopup />
         <div aria-hidden="true" className="lg:hidden" style={{ height: 'calc(68px + env(safe-area-inset-bottom, 0px))' }} />
       </body>
     </html>

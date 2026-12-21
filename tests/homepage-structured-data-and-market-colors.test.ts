@@ -8,7 +8,7 @@ const hero = readFileSync('src/components/bttsbet/Hero.tsx', 'utf8')
 const matchCenter = readFileSync('src/components/bttsbet/MatchCenter.tsx', 'utf8')
 const card = readFileSync('src/components/bttsbet/ConceptCMatchCard.tsx', 'utf8')
 const compactCard = readFileSync('src/components/design/ConceptC/PredictionCardCompact.tsx', 'utf8')
-const redesignCss = readFileSync('src/app/refonte-2026.css', 'utf8')
+const redesignCss = readFileSync('src/app/refonte-2026.css', 'utf8') + readFileSync('src/app/identity-2026.css', 'utf8')
 
 describe('homepage SEO structure and market styling', () => {
   it('keeps a truthful FAQ schema aligned with four distinct visible homepage FAQs', () => {
@@ -53,7 +53,7 @@ describe('homepage SEO structure and market styling', () => {
     expect(compactCard).toContain('data-market={market.id}')
     expect(redesignCss).toContain('.bp-feature__pick.is-btts strong')
     expect(redesignCss).toContain('.bp-feature__pick.is-over strong')
-    expect(redesignCss).toContain('.btp-market.btp-market--btts .btp-market__name')
-    expect(redesignCss).toContain('.btp-market.btp-market--over25 .btp-market__name')
+    expect(redesignCss).toContain('#main-content .btp-market.btp-market--btts')
+    expect(redesignCss).toContain('#main-content .btp-market.btp-market--over25')
   })
 })

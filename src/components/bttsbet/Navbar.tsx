@@ -12,6 +12,7 @@ import { copyTextToClipboard } from '@/lib/clipboard'
 import { GlobalNavigationContext } from './NavigationContext'
 import BrandMark from './BrandMark'
 import VipEmblem from './VipEmblem'
+import PremiumIcon from './PremiumIcon'
 
 type NavLink = { id: string; label: Record<Locale, string>; href: string; icon: string }
 type NavGroup = { id: string; label: Record<Locale, string>; links: NavLink[] }
@@ -107,7 +108,7 @@ function NavigationContent() {
     stats: localizedPath('/statistiques', nonPromoLocale),
     history: localizedPath('/historique', nonPromoLocale),
     method: localizedPath('/methodologie', nonPromoLocale),
-    vip: localizedPath('/vip', nonPromoLocale),
+    vip: localizedPath('/vip', lang),
     promo1xbet: localizedPath('/code-promo-1xbet', promoLocale),
     promolinebet: localizedPath('/code-promo-linebet', promoLocale),
     promomelbet: localizedPath('/code-promo-melbet', promoLocale),
@@ -117,7 +118,7 @@ function NavigationContent() {
     terms: localizedPath('/cgu', nonPromoLocale),
     privacy: localizedPath('/politique-confidentialite', nonPromoLocale),
     legal: localizedPath('/mentions-legales', nonPromoLocale),
-  }), [nonPromoLocale, promoLocale])
+  }), [lang, nonPromoLocale, promoLocale])
 
   const groups = useMemo<NavGroup[]>(() => [
     {
@@ -202,7 +203,7 @@ function NavigationContent() {
   const mobileOpenLabel = copy(lang, 'Ouvrir le menu', 'Open menu', 'فتح القائمة')
   const mobileCloseLabel = copy(lang, 'Fermer le menu', 'Close menu', 'إغلاق القائمة')
   const footerLabel = copy(lang, 'Jeu responsable · 18+', 'Play responsibly · 18+', 'العب بمسؤولية · 18+')
-  const copiedText = copy(lang, '✓ Copié', '✓ Copied', '✓ تم النسخ')
+  const copiedText = copy(lang, 'Copié', 'Copied', 'تم النسخ')
   const copyCodeLabel = currentPartner ? copy(lang, `Copier le code ${currentPartner.promoCode}`, `Copy code ${currentPartner.promoCode}`, `نسخ الرمز ${currentPartner.promoCode}`) : ''
 
   return (
@@ -250,7 +251,7 @@ function NavigationContent() {
         </nav>
         <div className="fi-topbar__actions">
           {dataToday && <span className="fi-topbar__fresh"><span className="fi-status-dot" aria-hidden="true" />{copy(lang, 'Données actualisées', 'Data updated', 'تم تحديث البيانات')}</span>}
-          {currentPartner && <button type="button" onClick={copyCode} className="fi-topbar__promo" aria-label={copyCodeLabel}>{copied ? copiedText : currentPartner.promoCode}</button>}
+          {currentPartner && <button type="button" onClick={copyCode} className="fi-topbar__promo" aria-label={copyCodeLabel}>{copied ? <><PremiumIcon name="check" size={13} /> {copiedText}</> : currentPartner.promoCode}</button>}
           <LanguageSwitcher compact />
           {isVipAvailable(lang) && (
             <a className="fi-topbar__vip" href={paths.vip} aria-label={lang === 'fr' ? 'Ouvrir l’accès VIP' : 'Open VIP access'}>

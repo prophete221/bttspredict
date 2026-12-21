@@ -8,6 +8,7 @@ import { AFFILIATE, BOOKMAKERS } from '@/lib/constants'
 import { trackAffiliateAction, trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
 import MovingGradientButton from './MovingGradientButton'
+import PremiumIcon from './PremiumIcon'
 
 type PartnerCodeId = (typeof BOOKMAKERS)[number]['id']
 const codeForPartner = (id: PartnerCodeId) => BOOKMAKERS.find((bookmaker) => bookmaker.id === id)?.promoCode ?? ''
@@ -190,7 +191,7 @@ export function PartnerCard({ initialLocale }: { initialLocale?: Locale } = {}) 
                   aria-label={`Copier le code 1xBet ${primaryCode}`}
                   data-cta="partner-copy-vipbtts"
                 >
-                  {copied ? '✓' : t.hero.copy}
+                  {copied ? <PremiumIcon name="check" size={14} /> : t.hero.copy}
                 </button>
               </div>}
             <div className="grid gap-2 w-full">

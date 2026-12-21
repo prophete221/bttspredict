@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import { isLocale, localizedPath, LOCALE_META, type Locale } from '@/lib/i18n'
 import { getAvailableLocales } from '@/lib/locale-route-policy'
+import { PremiumFlag } from './PremiumIcon'
 
 const STORAGE_KEY = 'bttsbet-lang'
 
@@ -48,7 +49,7 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
         aria-label={LOCALE_META[lang].nativeLabel}
         aria-expanded={open}
       >
-        <span className="text-sm" aria-hidden="true">{LOCALE_META[lang].flag}</span>
+        <PremiumFlag locale={lang} />
         <span>{LOCALE_META[lang].nativeLabel}</span>
         {!compact && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>}
       </button>
@@ -75,7 +76,7 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
                   aria-current={lang === code ? 'true' : undefined}
                   title={localizedPath(pathname, code)}
                 >
-                  <span className="text-sm" aria-hidden="true">{LOCALE_META[code].flag}</span>
+                  <PremiumFlag locale={code} />
                   <span className="flex-1 text-left">{LOCALE_META[code].nativeLabel}</span>
                   {lang === code && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>}
                 </button>

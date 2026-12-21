@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs'
 
 const linkSources = [
   'src/components/bttsbet/Navbar.tsx',
-  'src/components/bttsbet/PartnerSignupBand.tsx',
   'src/components/bttsbet/FreePredictionsWidget.tsx',
   'src/app/vip/VipJourneyModal.tsx',
 ]
