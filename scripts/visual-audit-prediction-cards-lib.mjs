@@ -105,10 +105,16 @@ export function kickoffMs(date, time) {
 
 /**
  * Eligible competitions in the real feed at the audit clock, mirroring
- * readCurrentCompetitionFeed in src/lib/competition-pages.ts: ESPN-sourced
- * rows only, known competition league, future kickoff at the audit clock,
- * and a validated Gemini pick. Ranked by: a match on the feed date first,
- * then earliest kickoff, then most distinct matches, then definition order.
+ * readCurrentCompetitionFeed in src/lib/competition-pages.ts AND the
+ * CompetitionPageContent date tabs: ESPN-sourced rows only, known
+ * competition league, future kickoff at the audit clock, a validated
+ * Gemini pick, and a match date the page can actually display (audit
+ * date +0/+1/+2 — the only three tabs). A future match beyond +2 is
+ * present in the feed but renders zero cards (observed 2026-12-21:
+ * Premier League at +6 selected by the old selector, six captures
+ * failed on main's feed exactly as on the branch). Ranked by: earliest
+ * displayable day first, then earliest kickoff, then most distinct
+ * matches, then definition order.
  */
 export function eligibleCompetitions(feed, auditClockISO) {
   const clockMs = Date.parse(auditClockISO || "");
@@ -116,6 +122,11 @@ export function eligibleCompetitions(feed, auditClockISO) {
     throw new Error(`Visual card audit clock is invalid: ${auditClockISO}`);
   }
   const feedDate = /^\d{4}-\d{2}-\d{2}$/.test(feed?.date || "") ? feed.date : null;
+  const auditDateMs = Date.UTC(
+    new Date(clockMs).getUTCFullYear(),
+    new Date(clockMs).getUTCMonth(),
+    new Date(clockMs).getUTCDate(),
+  );
   const rows = [
     ...(Array.isArray(feed?.free) ? feed.free : []),
     ...(Array.isArray(feed?.predictions) ? feed.predictions : []),
@@ -129,6 +140,9 @@ export function eligibleCompetitions(feed, auditClockISO) {
     if (!slug) continue;
     const kickoff = kickoffMs(row.date, row.time);
     if (kickoff === null || kickoff <= clockMs) continue;
+    // CompetitionPageContent only renders audit date +0/+1/+2 tabs.
+    const dayOffset = Math.round((Date.parse(`${row.date}T00:00:00.000Z`) - auditDateMs) / 86400000);
+    if (dayOffset < 0 || dayOffset > 2) continue;
     if (!hasEligibleGeminiPick(row)) continue;
     const definition = COMPETITION_DEFINITIONS.find(item => item.slug === slug);
     let entry = bySlug.get(slug);
@@ -140,12 +154,16 @@ export function eligibleCompetitions(feed, auditClockISO) {
         definitionIndex: COMPETITION_DEFINITIONS.indexOf(definition),
         fixtures: new Set(),
         earliestKickoffMs: kickoff,
+        dayOffset,
         hasMatchOnFeedDate: false,
       };
       bySlug.set(slug, entry);
     }
     entry.fixtures.add(`${row.date}|${row.time}|${normalize(row.home)}|${normalize(row.away)}`);
-    entry.earliestKickoffMs = Math.min(entry.earliestKickoffMs, kickoff);
+    if (kickoff < entry.earliestKickoffMs) {
+      entry.earliestKickoffMs = kickoff;
+      entry.dayOffset = dayOffset;
+    }
     entry.hasMatchOnFeedDate ||= feedDate !== null && row.date === feedDate;
   }
   return [...bySlug.values()]
@@ -155,11 +173,12 @@ export function eligibleCompetitions(feed, auditClockISO) {
       arAvailable: entry.arAvailable,
       matchCount: entry.fixtures.size,
       earliestKickoff: new Date(entry.earliestKickoffMs).toISOString(),
+      dayOffset: entry.dayOffset,
       hasMatchOnFeedDate: entry.hasMatchOnFeedDate,
       definitionIndex: entry.definitionIndex,
     }))
     .sort((a, b) =>
-      Number(b.hasMatchOnFeedDate) - Number(a.hasMatchOnFeedDate)
+      a.dayOffset - b.dayOffset
       || a.earliestKickoff.localeCompare(b.earliestKickoff)
       || b.matchCount - a.matchCount
       || a.definitionIndex - b.definitionIndex)
@@ -167,45 +186,148 @@ export function eligibleCompetitions(feed, auditClockISO) {
 }
 
 /**
- * Three competition routes, always. Prefer one competition in FR/EN/AR
- * (the historical scope). When the day's eligible competitions generate no
- * Arabic page, fall back to FR/EN of the best competition plus FR of the
- * next one, so the route and capture counts never shrink. When three
- * card-bearing competition routes cannot be assembled, throw: the audit
- * must fail rather than silently capture less.
+ * Deterministic competition fixture, used ONLY when the real feed cannot
+ * prove the competition routes that day: no eligible competition inside
+ * the page's +0/+1/+2 window, no way to assemble three routes, or no
+ * long team/league name anywhere in the feed for the mandatory
+ * long-name states (2026-12-21 main feed: one Premier League match at
+ * +6, zero long names — the audit failed on data, identically on main).
+ * The fixture is served by request interception for
+ * /predictions-competitions.json on competition routes only, is named
+ * as a fixture in the manifest/inventory, and every assertion (visible
+ * card, readability, overflow, RTL, capture counts) stays identical.
+ * It never reaches production data: it exists only inside the audit
+ * browser context. Long names are real club/league names chosen for
+ * length, with validated-shape Gemini rows so the real publication
+ * gate (hasEligibleGeminiPick / getGeminiPicks) accepts them.
+ */
+export const COMPETITION_FIXTURE = {
+  slug: "austrian-bundesliga",
+  league: "Austrian Bundesliga",
+  home: "FC Red Bull Salzburg",
+  away: "SK Sturm Graz",
+};
+
+export function buildCompetitionFixtureFeed(auditClockISO) {
+  const clockMs = Date.parse(auditClockISO || "");
+  if (!Number.isFinite(clockMs)) {
+    throw new Error(`Visual card audit clock is invalid: ${auditClockISO}`);
+  }
+  const date = new Date(clockMs).toISOString().slice(0, 10);
+  const row = (type, aiMarket, prediction, proba) => ({
+    id: `visual-fixture-${type}`,
+    home: COMPETITION_FIXTURE.home,
+    away: COMPETITION_FIXTURE.away,
+    league: COMPETITION_FIXTURE.league,
+    date,
+    time: "20:45",
+    type,
+    dataSource: "ESPN_TEAM_SCHEDULE",
+    ai_source: "gemini-stats-v1",
+    ai_abstain: false,
+    ai_model: "gemini-3.5-flash-lite",
+    ai_response_status: "pick",
+    modelEngine: "gemini-stats-v1",
+    ai_market: aiMarket,
+    prediction,
+    proba,
+    predictions: [{
+      type,
+      prediction,
+      proba,
+      confidence: Math.round(proba * 100),
+      modelEngine: "gemini-3.5-flash-lite",
+    }],
+  });
+  return {
+    date,
+    lastUpdated: auditClockISO,
+    free: [row("BTTS", "BTTS", "Oui", 0.62), row("Over 2.5", "OVER_25", "Oui", 0.58)],
+  };
+}
+
+function feedHasLongNames(feed) {
+  const teams = new Set();
+  const leagues = new Set();
+  const walk = value => {
+    if (!value || typeof value !== "object") return;
+    for (const [key, item] of Object.entries(value)) {
+      if (["home", "away"].includes(key) && typeof item === "string") teams.add(item.trim());
+      else if (key === "league" && typeof item === "string") leagues.add(item.trim());
+      else walk(item);
+    }
+  };
+  walk(feed);
+  return {
+    longTeam: [...teams].some(name => name.length >= 18),
+    longLeague: [...leagues].some(name => name.length >= 18),
+  };
+}
+
+/**
+ * Three competition routes, always. Prefer real-feed routes: one
+ * competition in FR/EN/AR, else FR/EN of the best plus FR of the next.
+ * Routes carry the dayOffset of their earliest displayable match so the
+ * audit clicks the matching date tab instead of assuming today.
+ * When the real feed cannot prove the routes/states that day, fall back
+ * to the explicit deterministic fixture above (mode: "fixture", with
+ * the reason) instead of failing on data or silently capturing less.
+ * Capture counts and assertions never shrink in either mode.
  */
 export function selectCompetitionRoutes(feed, auditClockISO) {
   const eligible = eligibleCompetitions(feed, auditClockISO);
-  if (!eligible.length) {
-    throw new Error(
-      "Visual card audit: no eligible competition with upcoming matches in the real feed "
-      + `at audit clock ${auditClockISO}; refusing to capture fewer competition routes`,
-    );
-  }
+  const longNames = feedHasLongNames(feed);
   const withArabic = eligible.find(entry => entry.arAvailable);
+  let reason = null;
+  if (!eligible.length) {
+    reason = "no eligible competition inside the page +0/+1/+2 window in the real feed";
+  } else if (!withArabic && eligible.length < 2) {
+    reason = `only ${eligible[0].league} is eligible inside the window and it generates no Arabic page`;
+  } else if (!longNames.longTeam || !longNames.longLeague) {
+    reason = "real feed carries no long team/league name for the mandatory long-name states";
+  }
+  if (reason) {
+    const fixtureFeed = buildCompetitionFixtureFeed(auditClockISO);
+    const selected = [{
+      slug: COMPETITION_FIXTURE.slug,
+      league: COMPETITION_FIXTURE.league,
+      arAvailable: true,
+      matchCount: 1,
+      earliestKickoff: `${fixtureFeed.date}T20:45:00.000Z`,
+      dayOffset: 0,
+      hasMatchOnFeedDate: true,
+    }];
+    return {
+      mode: "fixture",
+      reason,
+      fixtureFeed,
+      routes: [
+        { route: `/competitions/${COMPETITION_FIXTURE.slug}`, lang: "fr", kind: "competition", dayOffset: 0 },
+        { route: `/en/competitions/${COMPETITION_FIXTURE.slug}`, lang: "en", kind: "competition", dayOffset: 0 },
+        { route: `/ar/competitions/${COMPETITION_FIXTURE.slug}`, lang: "ar", kind: "competition", dayOffset: 0 },
+      ],
+      selected,
+      eligible,
+    };
+  }
   let routes;
   let selected;
   if (withArabic) {
     selected = [withArabic];
     routes = [
-      { route: `/competitions/${withArabic.slug}`, lang: "fr", kind: "competition" },
-      { route: `/en/competitions/${withArabic.slug}`, lang: "en", kind: "competition" },
-      { route: `/ar/competitions/${withArabic.slug}`, lang: "ar", kind: "competition" },
-    ];
-  } else if (eligible.length >= 2) {
-    selected = eligible.slice(0, 2);
-    routes = [
-      { route: `/competitions/${eligible[0].slug}`, lang: "fr", kind: "competition" },
-      { route: `/en/competitions/${eligible[0].slug}`, lang: "en", kind: "competition" },
-      { route: `/competitions/${eligible[1].slug}`, lang: "fr", kind: "competition" },
+      { route: `/competitions/${withArabic.slug}`, lang: "fr", kind: "competition", dayOffset: withArabic.dayOffset },
+      { route: `/en/competitions/${withArabic.slug}`, lang: "en", kind: "competition", dayOffset: withArabic.dayOffset },
+      { route: `/ar/competitions/${withArabic.slug}`, lang: "ar", kind: "competition", dayOffset: withArabic.dayOffset },
     ];
   } else {
-    throw new Error(
-      `Visual card audit: only ${eligible[0].league} is eligible and it generates no Arabic page; `
-      + "cannot assemble 3 competition routes without weakening the audit",
-    );
+    selected = eligible.slice(0, 2);
+    routes = [
+      { route: `/competitions/${eligible[0].slug}`, lang: "fr", kind: "competition", dayOffset: eligible[0].dayOffset },
+      { route: `/en/competitions/${eligible[0].slug}`, lang: "en", kind: "competition", dayOffset: eligible[0].dayOffset },
+      { route: `/competitions/${eligible[1].slug}`, lang: "fr", kind: "competition", dayOffset: eligible[1].dayOffset },
+    ];
   }
-  return { routes, selected, eligible };
+  return { mode: "real-feed", reason: null, fixtureFeed: null, routes, selected, eligible };
 }
 
 /**

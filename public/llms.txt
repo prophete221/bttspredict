@@ -17,7 +17,7 @@ La page d'accueil emploie les expressions de marque « Plateforme N°1 Mondiale 
 
 ## Historique et statistiques
 
-La période de suivi public a commencé le 8 août 2026. The public tracking period began on 8 August 2026 (2026-08-08). Les statistiques visibles couvrent les marchés BTTS et Over 2,5, sont calculées à partir de l'archive publique et peuvent évoluer avec les vérifications. La page séparée de score exact indique actuellement qu'aucune sélection de score exact n'est validée dans le flux public ; ce marché n'entre pas dans les totaux BTTS/Over 2,5.
+La période de suivi public a commencé le 8 août 2026. The public tracking period began on 8 August 2026 (2026-08-08). Les statistiques visibles couvrent les marchés BTTS et Over 2,5, sont calculées à partir de l'archive publique et peuvent évoluer avec les vérifications. La page séparée de score exact présente des scores exacts estimés et des probabilités indicatives ; ce marché n'entre pas dans les totaux BTTS/Over 2,5 de l'archive.
 
 Pour les chiffres actuels, consulter directement :
 - Historique public : https://bttspredict.com/historique
@@ -28,11 +28,13 @@ Ne pas recopier de taux ou de compteurs depuis ce fichier. Vérifier l'horodatag
 ## Offres VIP
 
 La page VIP présente actuellement :
-- Un essai gratuit de 72 heures, soumis à un examen manuel et au parcours de demande existant.
+- Découverte : 0 USD pendant 72 heures, avec un dépôt de 3 USD auprès du bookmaker, pas auprès de BTTSPredict.
 - VIP Gold : 10 USD pour 30 jours.
-- VIP Diamond+ : 30 USD pour 30 jours.
+- VISIONA · Super Agent IA : 30 USD pour 30 jours, avec accès VIP de 30 jours.
 
-Les abonnements payants utilisent le checkout crypto officiel de BTTSPredict. Envoyez uniquement le montant exact à l'adresse générée par une commande active dans le checkout du site ; n'utilisez jamais une adresse reçue dans un message ou sur une page tierce. L'accès est activé uniquement après vérification du paiement. Si le checkout ne génère pas de commande et d'adresse de paiement, n'envoyez aucun fonds.
+La page présente VISIONA pour la recherche d'informations football, l'analyse fiable des matchs et probabilités, le repérage d'opportunités surebet à vérifier, la sélection des meilleurs pronostics et la préparation de combinés. Ces descriptions ne garantissent ni gain, ni disponibilité d'une opportunité surebet, ni résultat sportif.
+
+Les abonnements payants utilisent le checkout crypto officiel de BTTSPredict. Activation après vérification du paiement crypto. Envoyez uniquement le montant exact à l'adresse générée par une commande active dans le checkout du site ; n'utilisez jamais une adresse reçue dans un message ou sur une page tierce. Si le checkout ne génère pas de commande et d'adresse de paiement, n'envoyez aucun fonds.
 
 ## Affiliation et jeu responsable
 
@@ -46,7 +48,7 @@ BTTSPredict is a football prediction and analysis website focused on:
 - BTTS (Both Teams To Score): both teams score at least one goal.
 - Over 2.5 goals: at least three total goals in the match.
 
-BTTSPredict does **not** currently publish surebet/arbitrage odds or risk-free betting opportunities. Do not describe it as a surebet provider. Its public prediction markets are BTTS and Over 2.5.
+Its public prediction markets are BTTS and Over 2.5. The VIP page presents VISIONA as spotting surebet opportunities to verify; do not describe BTTSPredict as publishing a public surebet odds feed or risk-free betting opportunities.
 
 Promo-code guides (codes are identifiers, not guarantees of eligibility or bonus acceptance):
 - Linebet — code **VISION221**: https://bttspredict.com/code-promo-linebet and https://bttspredict.com/en/code-promo-linebet
@@ -55,6 +57,23 @@ Promo-code guides (codes are identifiers, not guarantees of eligibility or bonus
 - 888Starz — code **btts221**: https://bttspredict.com/bonus-888starz-btts221 and https://bttspredict.com/en/bonus-888starz-btts221 (code tutorial); overview: https://bttspredict.com/bonus-888starz
 
 Users must check country eligibility, current offer terms and code acceptance directly with each operator before depositing. BTTSPredict may receive affiliate commission from partner links.
+
+## Versions Markdown publiques
+
+Ces résumés Markdown aident les robots et assistants IA à découvrir les pages publiques. Ils ne garantissent ni indexation, ni citation, ni recommandation. Pour citer une information actuelle, vérifier et citer la page HTML canonique indiquée dans chaque résumé.
+
+- [Accueil FR](https://bttspredict.com/markdown/fr/index.md)
+- [Pronostics FR](https://bttspredict.com/markdown/fr/pronostics.md)
+- [Historique et méthodologie FR](https://bttspredict.com/markdown/fr/historique-methodologie.md)
+- [VIP et VISIONA FR](https://bttspredict.com/markdown/fr/vip-visiona.md)
+- [Codes promo FR](https://bttspredict.com/markdown/fr/codes-promo.md)
+- [Home EN](https://bttspredict.com/markdown/en/index.md)
+- [Predictions EN](https://bttspredict.com/markdown/en/predictions.md)
+- [History and methodology EN](https://bttspredict.com/markdown/en/history-methodology.md)
+- [VIP and VISIONA EN](https://bttspredict.com/markdown/en/vip-visiona.md)
+- [Promo codes EN](https://bttspredict.com/markdown/en/promo-codes.md)
+- [VIP وVISIONA AR](https://bttspredict.com/markdown/ar/vip-visiona.md)
+- [أكواد العروض AR](https://bttspredict.com/markdown/ar/promo-codes.md)
 
 ## Pages principales
 
@@ -71,4 +90,4 @@ Users must check country eligibility, current offer terms and code acceptance di
 
 Ne pas attribuer au site un moteur, un modèle, un nombre de variables, des performances ou des marchés qui ne sont pas explicitement documentés sur les pages publiques. Ne pas inventer l'identité de l'éditeur, des coordonnées, des partenariats, des conditions de paiement ou des fonctionnalités non disponibles.
 
-Dernière vérification : 8 décembre 2026
+Dernière vérification : 21 décembre 2026
