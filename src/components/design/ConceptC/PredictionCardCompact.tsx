@@ -357,7 +357,7 @@ function MarketRow({
       <span className="cc3-market-heading">
         <span className="cc3-mname">{market.id === "O2.5" ? (
           <span className="cc3-visiona-mini" aria-hidden="true">
-            <img src="/visiona-robot.svg" width={22} height={22} alt="" draggable={false} />
+            <img src="/visiona-robot.svg" width={22} height={22} alt="" draggable={false} loading="lazy" decoding="async" />
             {labels.greeting && <span className="cc3-visiona-hello">{labels.greeting}</span>}
           </span>
         ) : <span className="cc3-ball" aria-hidden="true"><PremiumIcon name="ball" size={14} /></span>}{stripCardEmoji(market.name)}</span>
