@@ -16,7 +16,7 @@ describe('homepage hero responsive layout', () => {
   })
 
   it('removes the old hero ticker, trust strip and bookmaker rail completely', () => {
-    expect(hero).not.toContain('hp-hero__trust')
+    expect(hero).toContain('hp-hero__trust') // restauration selective confiance 2026-12-21, sans ticker
     expect(hero).not.toContain('hp-signal-ticker')
     expect(hero).not.toContain('BookmakerCardLinks')
     expect(hero).not.toContain('featuredMatches')

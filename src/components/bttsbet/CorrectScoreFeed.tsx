@@ -17,9 +17,9 @@ const COPY = {
   ar: { heading: 'توقعات النتائج الدقيقة القادمة', loading: 'جارٍ تحميل النتائج المتوقعة…', empty: 'لا توجد حالياً توقعات منشورة للنتائج الدقيقة.', error: 'توقعات النتائج الدقيقة غير متاحة مؤقتاً.', disclaimer: 'هذه توقعات وليست نتائج مؤكدة. +18.' },
 } as const
 
-export default function CorrectScoreFeed({ locale }: { locale: Locale }) {
-  const [picks, setPicks] = useState<CorrectScorePick[]>([])
-  const [loading, setLoading] = useState(true)
+export default function CorrectScoreFeed({ locale, initialPicks }: { locale: Locale; initialPicks?: CorrectScorePick[] }) {
+  const [picks, setPicks] = useState<CorrectScorePick[]>(() => filterUpcomingCorrectScorePicks(initialPicks ?? []))
+  const [loading, setLoading] = useState(() => !(initialPicks && initialPicks.length > 0))
   const [failed, setFailed] = useState(false)
   const copy = COPY[locale]
 

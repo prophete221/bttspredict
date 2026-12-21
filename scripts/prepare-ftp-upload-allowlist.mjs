@@ -282,7 +282,7 @@ export function buildUploadPlan(manifest, { codeOnly = false, historyJsonMode = 
   excludedDataPaths.sort()
 
   const uploadBytes = uniqueUploadPaths.reduce((sum, rel) => sum + fileMeta.get(rel).size, 0)
-  const explicitRootFiles = includeRenderedPages ? [] : EXPLICIT_ROOT_UPLOADS.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
+  const explicitRootFiles = EXPLICIT_ROOT_UPLOADS.map(rel => ({ path: rel, ...fileMeta.get(rel) })) // site-wide aussi : sitemap/robots publies, sinon verify-live rejette l'ancien sitemap et rollback
   const protectedRootFiles = REQUIRED_ROOT_FILES.map(rel => ({ path: rel, ...fileMeta.get(rel) }))
   const commands = buildLftpCommands(uniqueUploadPaths, { explicitRootFiles, codeOnly })
 

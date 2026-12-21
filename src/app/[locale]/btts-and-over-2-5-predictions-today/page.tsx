@@ -1,7 +1,7 @@
 import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { englishOnlyAlternates } from '@/lib/seo'
+import { frEnArAlternates } from '@/lib/seo'
 import LocalizedCombinedPredictionsClient from '@/components/bttsbet/LocalizedCombinedPredictionsClient'
 import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-metadata'
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     const meta = RESTORED_AR_META['/btts-and-over-2-5-predictions-today']
     return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/btts-and-over-2-5-predictions-today'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
   }
-  if (locale === 'en') return { title: 'BTTS and Over 2.5 Predictions Today', description: 'Combined BTTS and Over 2.5 predictions for international matches.', alternates: englishOnlyAlternates('/btts-and-over-2-5-predictions-today') }
+  if (locale === 'en') return { title: 'BTTS and Over 2.5 Predictions Today', description: 'Combined BTTS and Over 2.5 predictions for international matches.', alternates: frEnArAlternates('/btts-and-over-2-5-predictions-today', 'en') }
   return {}
 }
 

@@ -7,11 +7,12 @@ import { translationsFor, localizedPath } from '@/lib/i18n'
 import AnimatedTitle from '@/components/bttsbet/HeroWordmark'
 import BookmakerCardLinks from '@/components/bttsbet/BookmakerCardLinks'
 import CorrectScoreFeed from '@/components/bttsbet/CorrectScoreFeed'
+import type { CorrectScorePick } from '@/lib/correctScorePredictions'
 
 const Navbar = dynamic(() => import('@/components/bttsbet/Navbar'), { loading: () => null })
 const Footer = dynamic(() => import('@/components/bttsbet/Footer'), { loading: () => null })
 
-export default function AICorrectScorePage() {
+export function AICorrectScorePageClient({ initialPicks }: { initialPicks?: CorrectScorePick[] } = {}) {
   const { lang } = useLanguage()
   const t = translationsFor(lang)
   const home = localizedPath('/', lang)
@@ -61,7 +62,7 @@ export default function AICorrectScorePage() {
           </div>
         </section>
 
-        <CorrectScoreFeed locale={lang} />
+        <CorrectScoreFeed locale={lang} initialPicks={initialPicks} />
 
         <div className="max-w-5xl mx-auto px-4 py-5" aria-label={lang === 'fr' ? 'Partenaires' : lang === 'en' ? 'Partners' : 'الشركاء'}>
           <BookmakerCardLinks locale={lang} placement="exact-score-partner-rail" compact />
@@ -70,4 +71,8 @@ export default function AICorrectScorePage() {
       <Footer />
     </div>
   )
+}
+
+export default function AICorrectScorePage() {
+  return <AICorrectScorePageClient />
 }

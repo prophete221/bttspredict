@@ -2,7 +2,8 @@ import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isLocale, LOCALE_META, type Locale } from '@/lib/i18n'
-import CorrectScorePage from '@/app/ai-correct-score-predictions/page'
+import { AICorrectScorePageClient } from '@/app/ai-correct-score-predictions/page'
+import { getInitialCorrectScoreSeed } from '@/lib/predictions-static-feed'
 import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-metadata'
 
 export const dynamicParams = false
@@ -33,5 +34,5 @@ export default async function LocalizedCorrectScorePage({ params }: { params: Pr
   const { locale: value } = await params
   // LOT 1 : l'AR est servi (CorrectScorePage rend déjà l'AR).
   if (!isLocale(value) || (value !== 'en' && value !== 'ar')) notFound()
-  return <CorrectScorePage />
+  return <AICorrectScorePageClient initialPicks={getInitialCorrectScoreSeed()} />
 }

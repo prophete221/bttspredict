@@ -173,10 +173,10 @@ describe('validated FTP upload allowlist', () => {
     expect(plan.excludedDataPaths).toEqual(excluded)
     expect(plan.uploadPaths.some(p=>/^(?:predictions|win-history|vip-combos)\.json$/.test(p)||p.startsWith('predictions-archive/'))).toBe(false)
     expect(plan.remoteManifestUpdated).toBe(false)
-    expect(plan.explicitRootFiles).toEqual([])
+    expect(plan.explicitRootFiles.map(file=>file.path)).toEqual(['robots.txt','sitemap.xml',INDEXNOW_KEY_FILE])
     expect(plan.commands.join('\n')).not.toContain("rm -f ")
-    expect(plan.commands.join('\n')).not.toContain("put 'robots.txt'")
-    expect(plan.commands.join('\n')).not.toContain("put 'sitemap.xml'")
+    expect(plan.commands.join('\n')).toContain("put 'robots.txt'")
+    expect(plan.commands.join('\n')).toContain("put 'sitemap.xml'")
   })
 
   it('uploads every non-HTML dependency before any HTML shell in full mode', () => {

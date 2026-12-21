@@ -20,7 +20,7 @@ export default function LocalizedCombinedPredictionsClient({ initialLocale, init
     intro: 'Only matches with a validated public pick for BTTS and another for Over 2.5 are shown. A match with just one of the two picks is excluded.',
     heroIntro: 'Explore today’s selected matches, the two goal markets, recent team form and the reasoning behind each available pick.',
     qualification: 'Only matches with a validated public pick for BTTS and another for Over 2.5 are shown. A match with just one of the two picks is excluded.',
-    definition: 'BTTS means both teams score at least one goal. Over 2.5 means at least three total goals. No local prediction is calculated to fill a missing market.',
+    what: 'What is BTTS + Over 2.5?', definition: 'BTTS means both teams score at least one goal. Over 2.5 means at least three total goals. No local prediction is calculated to fill a missing market.',
     quick: 'Explore other prediction markets', bttsLink: 'BTTS predictions today', overLink: 'Over 2.5 predictions today', scoreLink: 'AI correct-score predictions',
     live: 'TODAY’S MATCH BOARD',
     publicHistory: 'Public results history',
@@ -36,7 +36,7 @@ export default function LocalizedCombinedPredictionsClient({ initialLocale, init
     intro: 'تظهر فقط المباريات التي لديها اختيار عام موثّق لسوق BTTS واختيار آخر لسوق Over 2.5. تُستبعد المباراة إذا توفر اختيار واحد فقط.',
     heroIntro: 'اكتشف مباريات اليوم المختارة وأسواق الأهداف وحالة الفريقين الأخيرة وأسباب كل اختيار متاح.',
     qualification: 'تُعرض فقط المباريات التي لديها اختيار عام موثّق لسوق BTTS واختيار آخر لسوق Over 2.5. وتُستبعد المباراة إذا توفر اختيار واحد فقط.',
-    definition: 'يعني BTTS أن يسجل كلا الفريقين هدفاً واحداً على الأقل، ويعني Over 2.5 تسجيل ثلاثة أهداف إجمالاً على الأقل. لا نحسب توقعاً محلياً لإكمال سوق مفقود.',
+    what: 'ما هو BTTS وأكثر من 2.5؟', definition: 'يعني BTTS أن يسجل كلا الفريقين هدفاً واحداً على الأقل، ويعني Over 2.5 تسجيل ثلاثة أهداف إجمالاً على الأقل. لا نحسب توقعاً محلياً لإكمال سوق مفقود.',
     quick: 'استكشف أسواق التوقعات الأخرى', bttsLink: 'توقعات BTTS اليوم', overLink: 'توقعات Over 2.5 اليوم', scoreLink: 'توقعات النتيجة الدقيقة بالذكاء الاصطناعي',
     live: 'مباريات اليوم',
     publicHistory: 'سجل النتائج العام',
@@ -52,7 +52,7 @@ export default function LocalizedCombinedPredictionsClient({ initialLocale, init
     intro: 'Seuls les matchs avec une sélection publique validée sur BTTS et une autre sur Over 2.5 sont affichés. Un match avec un seul des deux marchés est exclu.',
     heroIntro: 'Retrouvez les matchs sélectionnés, les deux marchés de buts, la forme récente des équipes et les éléments qui expliquent chaque sélection disponible.',
     qualification: 'Seuls les matchs avec une sélection publique validée sur BTTS et une autre sur Over 2.5 sont affichés. Un match avec un seul des deux marchés est exclu.',
-    definition: 'BTTS signifie que les deux équipes marquent au moins un but. Over 2.5 signifie au moins trois buts au total. Aucun pronostic local ne complète un marché manquant.',
+    what: 'Qu’est-ce que BTTS + Over 2.5 ?', definition: 'BTTS signifie que les deux équipes marquent au moins un but. Over 2.5 signifie au moins trois buts au total. Aucun pronostic local ne complète un marché manquant.',
     quick: 'Explorer les autres marchés', bttsLink: 'Pronostics BTTS du jour', overLink: 'Pronostics Over 2.5 du jour', scoreLink: 'Pronostics score exact IA',
     live: 'TABLEAU DES MATCHS DU JOUR',
     publicHistory: 'Historique public des résultats',
@@ -88,7 +88,7 @@ export default function LocalizedCombinedPredictionsClient({ initialLocale, init
         <nav aria-label={copy.quick} className="mx-auto mt-2 grid max-w-[1120px] grid-cols-1 gap-2 px-4 pb-7 sm:grid-cols-3 sm:px-6">
           {[[path('/btts/predictions/today'), copy.bttsLink], [path('/over-2-5/predictions/today'), copy.overLink], [path('/ai-correct-score-predictions'), copy.scoreLink]].map(([href, label]) => <Link key={href} href={href} className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-semibold text-[#BBD0EA] transition hover:border-[#6FA4FF]/40 hover:bg-white/[0.07]">{label} ↗</Link>)}
         </nav>
-        <section className="mx-auto max-w-[1120px] px-4 pb-7 sm:px-6"><p className="rounded-xl border border-white/10 bg-white/[0.025] p-4 text-xs leading-6 text-[#9EADBE]">{copy.definition}</p></section>
+        <section className="mx-auto max-w-[1120px] px-4 pb-7 sm:px-6"><div className="rounded-xl border border-white/10 bg-white/[0.025] p-4"><h2 className="mb-2 text-base font-extrabold text-[#F2F6FA]">{copy.what}</h2><p className="text-xs leading-6 text-[#9EADBE]">{copy.definition}</p></div></section>
 
         <section className="mx-auto max-w-[1120px] px-4 pb-8 sm:px-6">
           <div className="grid gap-4 rounded-2xl border border-[var(--at-lav-line)] bg-[var(--at-surface-1)] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">

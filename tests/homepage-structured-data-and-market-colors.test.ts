@@ -44,7 +44,7 @@ describe('homepage SEO structure and market styling', () => {
 
   it('keeps BTTS and Over market variants in the real shared match card, not the removed homepage ticker', () => {
     // Le hero d'accueil ne porte plus de ticker de match ni de marché redondant.
-    expect(hero).not.toContain('hp-hero__trust')
+    expect(hero).toContain('hp-hero__trust') // restauration selective confiance 2026-12-21, sans ticker
     expect(hero).not.toContain('hp-signal-ticker')
     expect(hero).not.toContain('signalPicks')
     // Concept C conserve les identifiants de marché sur chaque rangée, jamais par position.

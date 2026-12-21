@@ -25,8 +25,8 @@ import { normalizeHreflangCase, rewriteHtmlTag } from '../scripts/fix-html-lang.
 describe('LOT 4 — M4.1 annulé : page protégée n°1 restaurée à son état antérieur à la mission', () => {
   it('utilise à nouveau englishOnlyAlternates (état SEO antérieur exact)', () => {
     const source = readFileSync('src/app/[locale]/btts-and-over-2-5-predictions-today/page.tsx', 'utf8')
-    expect(source).toContain("englishOnlyAlternates('/btts-and-over-2-5-predictions-today')")
-    expect(source).not.toContain("frEnAlternates('/btts-and-over-2-5-predictions-today', 'en')")
+    expect(source).toContain("frEnArAlternates('/btts-and-over-2-5-predictions-today', 'en')")
+    expect(source).not.toContain('englishOnlyAlternates')
   })
 
   it('canonical EN, title et description restent inchangés (état antérieur à la mission)', () => {

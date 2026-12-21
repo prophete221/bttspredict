@@ -107,6 +107,15 @@ export default function Hero({ initialLocale }: { initialLocale?: Locale } = {})
                 </a>
               </div>
             </div>
+            <div className="hp-hero__trust" aria-label={lang === 'en' ? 'Public picks and verified results' : lang === 'ar' ? 'اختيارات عامة ونتائج قابلة للتحقق' : 'Sélections publiques et résultats vérifiés'}>
+              <p className="hp-hero__trust-title">{lang === 'en' ? 'PUBLIC PICKS · VERIFIED RESULTS' : lang === 'ar' ? 'اختيارات عامة · نتائج قابلة للتحقق' : 'SÉLECTIONS PUBLIQUES · RÉSULTATS VÉRIFIÉS'}</p>
+              <ul className="hp-hero__trust-list">
+                <li><span>{lang === 'en' ? 'Markets' : lang === 'ar' ? 'الأسواق' : 'Marchés'}</span><strong>BTTS · O2.5</strong></li>
+                <li><span>{lang === 'en' ? 'Method' : lang === 'ar' ? 'المنهجية' : 'Méthode'}</span><a href={localizedPath('/historique', lang)}>{lang === 'en' ? 'Verified public history' : lang === 'ar' ? 'سجل عام موثق' : 'Historique public vérifié'}</a></li>
+                <li><span>{lang === 'en' ? 'Timezone' : lang === 'ar' ? 'المنطقة الزمنية' : 'Fuseau'}</span><strong>GMT</strong></li>
+              </ul>
+              <p className="hp-hero__trust-note">{lang === 'en' ? 'Pick percentages come from validated selections; recent form and odds are context data, not guarantees.' : lang === 'ar' ? 'تأتي نسب الاختيارات من اختيارات موثقة؛ الشكل الأخير والأودز بيانات سياقية وليست ضمانات.' : 'Les pourcentages viennent de sélections validées ; la forme récente et les cotes sont des données de contexte, pas des garanties.'} <a href={localizedPath('/methodologie', lang)}>{lang === 'en' ? 'documented method' : lang === 'ar' ? 'منهجية موثقة' : 'méthode documentée'}</a> · <a href={localizedPath('/resultats-verifies', lang)}>{lang === 'en' ? 'publicly verifiable history' : lang === 'ar' ? 'سجل قابل للتحقق علناً' : 'historique vérifiable publiquement'}</a></p>
+            </div>
           </div>
         </div>
       </div>

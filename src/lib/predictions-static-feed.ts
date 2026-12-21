@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { PUBLIC_FEED_FIXTURE_KEYS, PUBLIC_FEED_ROW_KEYS, projectFixture, projectRow } from '../../scripts/predictions-feed-projection.mjs'
 import { getDakarDayDiff, isDakarKickoffUpcomingOrUnscheduled } from './dakar-date'
+import { extractCorrectScorePicks, type CorrectScorePick } from './correctScorePredictions'
 
 export interface CompactPublicSeed {
   date?: string | null
@@ -92,6 +93,10 @@ export function getInitialMatchCenterSeed(now = new Date()): CompactPublicSeed {
     nowTs: now.getTime(),
     free: upcoming.map(projectRow),
   }
+}
+
+export function getInitialCorrectScoreSeed(): CorrectScorePick[] {
+  return extractCorrectScorePicks(readFullPublicPayload())
 }
 
 /** Payload public complet (usage build-time serveur uniquement — ex. buildBttsTodayDashboardData). */
