@@ -113,6 +113,7 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     copied: 'Copié',
     copyFailed: 'Échec de la copie',
     odds: 'Cote',
+    greeting: 'Bonjour !',
   },
   en: {
     matchSheet: 'Match sheet',
@@ -129,6 +130,7 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     copied: 'Copied',
     copyFailed: 'Copy failed',
     odds: 'Odds',
+    greeting: 'Hello!',
   },
   ar: {
     matchSheet: 'بطاقة المباراة',
@@ -145,6 +147,7 @@ const CC3_LABELS: Record<Locale, Partial<ConceptCLabels>> = {
     copied: 'تم النسخ',
     copyFailed: 'فشل النسخ',
     odds: 'الأودز',
+    greeting: 'مرحباً!',
   },
 }
 
@@ -422,38 +425,14 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
   useEffect(() => {
     const el = cardWrapRef.current
     if (!el || typeof IntersectionObserver === 'undefined') { setInView(true); return }
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let scrollFrame: number | undefined
-    const applyScrollTilt = () => {
-      scrollFrame = undefined
-      if (reduced) return
-      const rect = el.getBoundingClientRect()
-      const vh = window.innerHeight || 1
-      const progress = Math.max(-1, Math.min(1, ((rect.top + rect.height / 2) - vh / 2) / (vh / 2)))
-      el.style.setProperty('--scroll-tilt', `${(-progress * 2.4).toFixed(2)}deg`)
-      el.style.setProperty('--scroll-lift', `${(Math.abs(progress) * 6).toFixed(1)}px`)
-    }
-    const onScroll = () => {
-      if (scrollFrame !== undefined) return
-      scrollFrame = window.requestAnimationFrame(applyScrollTilt)
-    }
+    // Fluidité mobile : aucun écouteur scroll par carte (source de lenteur),
+    // seulement l'entrée/sortie d'écran pour lancer/mettre en pause les
+    // animations légères. L'inclinaison reste au toucher (pointer).
     const io = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          setInView(true)
-          applyScrollTilt()
-          window.addEventListener('scroll', onScroll, { passive: true })
-        } else {
-          window.removeEventListener('scroll', onScroll)
-        }
-      }
-    }, { threshold: 0.18, rootMargin: '40px 0px' })
+      for (const entry of entries) setInView(entry.isIntersecting)
+    }, { threshold: 0.12, rootMargin: '80px 0px' })
     io.observe(el)
-    return () => {
-      io.disconnect()
-      window.removeEventListener('scroll', onScroll)
-      if (scrollFrame !== undefined) window.cancelAnimationFrame(scrollFrame)
-    }
+    return () => io.disconnect()
   }, [])
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setClientNow(Date.now()))
@@ -702,7 +681,7 @@ export default function ConceptCMatchCard({ match, index, status, lang, now, add
       ref={cardWrapRef}
       className={`btx-rev btx-live${inView ? ' is-inview' : ''}${pressed ? ' is-pressed' : ''}`}
       onClick={handleCardClick}
-      onPointerMove={handlePointerMove}
+      onPointerMove={event => { if (pressed || event.pointerType === 'mouse') handlePointerMove(event) }}
       onPointerLeave={handlePointerLeave}
       onPointerDown={() => setPressed(true)}
       onPointerUp={() => setPressed(false)}

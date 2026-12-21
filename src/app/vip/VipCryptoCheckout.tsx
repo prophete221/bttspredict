@@ -257,7 +257,7 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
                 <CryptoMark asset={item.id} /><span>{t[item.label]}</span>
               </button>)}
             </div>
-            <button type="button" disabled={busy || !contactValid} onClick={createOrder}>{busy ? t.creating : t.create}</button>
+            <button type="button" className="vip-crypto-primary" disabled={busy || !contactValid} onClick={createOrder}>{busy ? t.creating : t.create}</button>
           </div>
         ) : (
           <div className="vip-crypto-order">
@@ -269,13 +269,13 @@ export default function VipCryptoCheckout({ lang, plan, onClose }: { lang: Local
             <div className="vip-crypto-address"><code>{order.walletAddress}</code><button type="button" onClick={copyAddress}>{copied ? t.copied : t.copy}</button></div>
             <p className="vip-crypto-warning">{t.warning}</p>
             <p><strong>{t.expiry} :</strong> {new Date(order.expiresAt * 1000).toLocaleString(lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US')}</p>
-            {order.status === 'awaiting_payment' && <button type="button" disabled={busy} onClick={confirmPayment}>{busy ? t.sending : t.sent}</button>}
+            {order.status === 'awaiting_payment' && <button type="button" className="vip-crypto-primary" disabled={busy} onClick={confirmPayment}>{busy ? t.sending : t.sent}</button>}
             {order.status !== 'awaiting_payment' && <p className="vip-crypto-status" aria-live="polite">{statusText}</p>}
-            {order.status === 'submitted' && <button type="button" disabled={busy} onClick={refreshOrder}>{busy ? t.sending : t.refresh}</button>}
+            {order.status === 'submitted' && <button type="button" className="vip-crypto-primary" disabled={busy} onClick={refreshOrder}>{busy ? t.sending : t.refresh}</button>}
             {order.status === 'active' && order.contactChannel === 'telegram' && order.inviteLink && <a className="vip-crypto-invite" href={order.inviteLink} target="_blank" rel="noreferrer"><ContactMark channel="telegram" />{t.telegramJoin}</a>}
             {order.status === 'active' && order.contactChannel === 'whatsapp' && order.whatsappChannelUrl && <a className="vip-crypto-invite" href={order.whatsappChannelUrl} target="_blank" rel="noreferrer"><ContactMark channel="whatsapp" />{t.whatsappJoin}</a>}
             {order.status === 'active' && order.paidUntil && <p>{t.expiry} : {new Date(order.paidUntil * 1000).toLocaleString(lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US')}</p>}
-            {order.status === 'expired' || order.status === 'rejected' ? <button type="button" onClick={() => setOrder(null)}>{t.startAgain}</button> : null}
+            {order.status === 'expired' || order.status === 'rejected' ? <button type="button" className="vip-crypto-primary" onClick={() => setOrder(null)}>{t.startAgain}</button> : null}
           </div>
         )}
         {error && <p className="vip-crypto-error" role="alert">{error}</p>}

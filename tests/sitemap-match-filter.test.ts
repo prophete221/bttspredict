@@ -150,7 +150,7 @@ describe('filtre sitemap Match sans suppression des pages du site', () => {
 })
 
 describe('nettoyage des anciennes routes arabes du sitemap', () => {
-  it('retire les anciennes URLs AR et leurs alternates sans toucher aux cinq promos autorisées', () => {
+  it('conserve les routes AR restaurées et promos, retire tutoriel et statistiques hors sitemap', () => {
     const root = mkdtempSync(path.join(tmpdir(), 'btts-sitemap-ar-filter-'))
     tempRoots.push(root)
     const builtPath = path.join(root, 'built.xml')
@@ -172,6 +172,11 @@ describe('nettoyage des anciennes routes arabes du sitemap', () => {
   <url><loc>https://bttspredict.com/ar.html</loc></url>
   <url><loc>https://bttspredict.com/ar/vip</loc></url>
   <url><loc>https://bttspredict.com/ar/code-promo-melbet</loc></url>
+  <url><loc>https://bttspredict.com/bonus-888starz-btts221</loc></url>
+  <url><loc>https://bttspredict.com/en/bonus-888starz-btts221</loc></url>
+  <url><loc>https://bttspredict.com/ar/bonus-888starz-btts221</loc></url>
+  <url><loc>https://bttspredict.com/over-2-5/statistics</loc></url>
+  <url><loc>https://bttspredict.com/ar/route-inconnue</loc></url>
   <url><loc>https://bttspredict.com/legacy-valid-route</loc><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/vip" /><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/code-promo-1xbet" /></url>
 </urlset>`
     writeFileSync(builtPath, built)
@@ -193,13 +198,23 @@ describe('nettoyage des anciennes routes arabes du sitemap', () => {
     const report = JSON.parse(readFileSync(reportPath, 'utf8'))
     expect(output).toContain('https://bttspredict.com/ar/code-promo-1xbet')
     expect(output).toContain('https://bttspredict.com/ar/code-promo-melbet')
-    expect(output).not.toContain('<loc>https://bttspredict.com/ar</loc>')
+    expect(output).toContain('<loc>https://bttspredict.com/ar</loc>')
     expect(output).not.toContain('<loc>https://bttspredict.com/ar.html</loc>')
-    expect(output).not.toContain('<loc>https://bttspredict.com/ar/vip</loc>')
-    expect(output).not.toContain('href="https://bttspredict.com/ar/vip"')
+    expect(output).toContain('<loc>https://bttspredict.com/ar/vip</loc>')
+    expect(output).toContain('href="https://bttspredict.com/ar/vip"')
     expect(output).toContain('href="https://bttspredict.com/ar/code-promo-1xbet"')
-    expect(report.removedArabicUrlCount).toBe(3)
-    expect(report.removedArabicUrlPaths).toEqual(['/ar', '/ar.html', '/ar/vip'])
-    expect(report.removedArabicAlternateCount).toBe(1)
+    expect(output).not.toContain('bonus-888starz-btts221')
+    expect(output).not.toContain('/over-2-5/statistics')
+    expect(output).not.toContain('/ar/route-inconnue')
+    expect(report.removedArabicUrlCount).toBe(6)
+    expect(report.removedArabicUrlPaths).toEqual([
+      '/ar.html',
+      '/ar/bonus-888starz-btts221',
+      '/ar/route-inconnue',
+      '/bonus-888starz-btts221',
+      '/en/bonus-888starz-btts221',
+      '/over-2-5/statistics',
+    ])
+    expect(report.removedArabicAlternateCount).toBe(0)
   })
 })

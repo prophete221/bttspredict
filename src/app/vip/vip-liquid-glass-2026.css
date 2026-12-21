@@ -588,3 +588,25 @@ html body .vipx #main-content#main-content#main-content .vip-plans__noel-garland
   html body .vipx #main-content#main-content#main-content .vip-plans__trust span{
     padding:4px 8px;font-size:.61rem;white-space:nowrap}
 }
+
+/* Checkout VIP : bouton principal toujours lisible (2026-12-21).
+   La solidification globale retire background-image des boutons ; sans cette
+   règle à spécificité supérieure, le dégradé disparaissait et le texte sombre
+   restait sur fond sombre (bouton invisible en production). Fond or plein +
+   dégradé, texte brun-noir, état désactivé encore lisible. FR/EN/AR. */
+html body .vip-crypto-dialog button.vip-crypto-primary{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:48px!important;padding:13px 18px!important;
+  background-color:#e3b959!important;
+  background-image:linear-gradient(110deg,#f5d98c,#e3b959)!important;
+  color:#1a1405!important;-webkit-text-fill-color:#1a1405!important;
+  border:1px solid rgba(245,217,140,.9)!important;border-radius:999px!important;
+  font-size:.95rem!important;font-weight:880!important;opacity:1!important;
+  box-shadow:0 10px 24px rgba(227,185,89,.22)!important;cursor:pointer}
+html body .vip-crypto-dialog button.vip-crypto-primary:disabled{
+  background-color:#c9a44e!important;
+  background-image:linear-gradient(110deg,#e8cf8f,#c9a44e)!important;
+  color:#241b06!important;-webkit-text-fill-color:#241b06!important;
+  opacity:.78!important;cursor:not-allowed!important;box-shadow:none!important}
+html body .vip-crypto-dialog button.vip-crypto-primary:focus-visible{
+  outline:3px solid #f5d98c!important;outline-offset:2px!important}
