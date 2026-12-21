@@ -114,7 +114,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
   // hydratation appliquent exactement la même fenêtre Dakar, sans état « 1970 ».
   const initialNowTs = initialFeed?.nowTs ?? 0
   const [nowTs, setNowTs] = useState<number>(initialNowTs)
-  const dakarToday = getDakarDateString(initialNowTs ? new Date(nowTs) : new Date())
+  const dakarToday = getDakarDateString(new Date(nowTs))
   const gridRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -265,7 +265,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
         </div>
 
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
-          {(['all', 0, 1, 2] as const).map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{offset === 'all' ? (lang === 'fr' ? 'Tous les prochains' : lang === 'ar' ? 'كل التوقعات القادمة' : 'All upcoming') : formatCompactDayOffsetLabel(lang, offset)}</button>)}
+          {(['all', 0, 1, 2] as const).map(offset => <button key={offset} type="button" onClick={() => setSelectedDayOffset(offset)} aria-pressed={selectedDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${selectedDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{offset === 'all' ? (lang === 'fr' ? 'Tous les prochains' : lang === 'ar' ? 'كل التوقعات القادمة' : 'All upcoming') : formatCompactDayOffsetLabel(lang, offset, new Date(nowTs))}</button>)}
         </div>
 
         {/* Contenu */}

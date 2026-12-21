@@ -6,7 +6,7 @@ import FreePredictions from './FreePredictions'
 import FreePredictionsWidget from './FreePredictionsWidget'
 import type { Locale } from '@/lib/i18n'
 import type { BttsTodayDashboardData } from '@/lib/btts-today-dashboard-data'
-type PublicFeedPayload = { free?: unknown[]; predictions?: unknown[]; fixtures?: unknown[] }
+type PublicFeedPayload = { date?: string | null; lastUpdated?: string | null; nowTs?: number; free?: unknown[]; predictions?: unknown[]; fixtures?: unknown[] }
 
 /**
  * Point d'entrée unique des listes de matchs.

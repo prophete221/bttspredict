@@ -97,7 +97,8 @@ export function CompassEmblem({ size = 46 }: IconProps) {
         const a = (i * Math.PI) / 6
         const long = i % 3 === 0
         const r1 = long ? 13.4 : 14.8
-        return <line key={i} x1={24 + r1 * Math.sin(a)} y1={24 - r1 * Math.cos(a)} x2={24 + 16.2 * Math.sin(a)} y2={24 - 16.2 * Math.cos(a)} stroke="#eaf6ff" strokeWidth={long ? 1.7 : 1} strokeLinecap="round" opacity=".9" />
+        const round3 = (value: number) => Math.round(value * 1000) / 1000
+        return <line key={i} x1={round3(24 + r1 * Math.sin(a))} y1={round3(24 - r1 * Math.cos(a))} x2={round3(24 + 16.2 * Math.sin(a))} y2={round3(24 - 16.2 * Math.cos(a))} stroke="#eaf6ff" strokeWidth={long ? 1.7 : 1} strokeLinecap="round" opacity=".9" />
       })}
       <path d="M24 10.5 28.6 24 24 37.5 19.4 24Z" fill="#f7fbff" opacity=".95" />
       <path d="M24 10.5 28.6 24H24Z" fill="#e3b959" />

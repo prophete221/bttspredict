@@ -52,6 +52,8 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
   const robotRef = useRef<HTMLDivElement>(null)
   const walkerRef = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>('home')
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
   const [bubble, setBubble] = useState('')
   const busyRef = useRef(false)
   const timersRef = useRef<number[]>([])
@@ -245,7 +247,7 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
 
       {/* Le marcheur : rendu hors de la carte (portail body), il traverse
           vraiment toute la page sans être rogné par la carte. */}
-      {typeof document !== 'undefined' ? createPortal(
+      {mounted ? createPortal(
       <div ref={walkerRef} className={`visiona-walker${away ? ' is-walking' : ''}`} aria-hidden="true">
         <div className="visiona-bot visiona-bot--walker">{robotFace}</div>
         {phase === 'pointing' && bubble ? <p className="visiona-walker__bubble">{bubble}</p> : null}

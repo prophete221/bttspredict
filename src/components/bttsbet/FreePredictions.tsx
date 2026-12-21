@@ -28,12 +28,12 @@ function getMatchStatus(date: string, time?: string, now = new Date()): 'live' |
   return status === 'finished' ? 'past' : status
 }
 
-function getTimeUntil(date: string, time?: string): { value: string; label: string } | null {
+function getTimeUntil(date: string, time?: string, nowTs = Date.now()): { value: string; label: string } | null {
   if (!date || !time || time === '--:--' || !/^\d{2}:\d{2}$/.test(time)) return null
   try {
     const matchDateTime = parseDakarDateTime(date, time)
     if (!matchDateTime) return null
-    const diffMs = matchDateTime.getTime() - Date.now()
+    const diffMs = matchDateTime.getTime() - nowTs
     if (diffMs < 0) return null
     const diffMin = Math.floor(diffMs / (1000 * 60))
     const diffHours = Math.floor(diffMin / 60)
@@ -44,13 +44,13 @@ function getTimeUntil(date: string, time?: string): { value: string; label: stri
   } catch { return null }
 }
 
-function formatDateShort(dateStr: string, lang: 'fr' | 'en' | 'ar' = 'fr') {
+function formatDateShort(dateStr: string, lang: 'fr' | 'en' | 'ar' = 'fr', now = new Date()) {
   if (!dateStr) return ''
   try {
     const d = new Date(`${dateStr}T12:00:00Z`)
     const day = new Intl.DateTimeFormat('en-GB', { day: '2-digit', timeZone: 'Africa/Dakar' }).format(d)
     const month = new Intl.DateTimeFormat('en-GB', { month: '2-digit', timeZone: 'Africa/Dakar' }).format(d)
-    const diffDays = getDakarDayDiff(dateStr)
+    const diffDays = getDakarDayDiff(dateStr, now)
     const labels = lang === 'en' ? { today: 'Today', tomorrow: 'Tomorrow', weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] } : lang === 'ar' ? { today: 'اليوم', tomorrow: 'غداً', weekdays: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] } : { today: "Aujourd'hui", tomorrow: 'Demain', weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'] }
     if (diffDays === 0) return labels.today
     if (diffDays === 1) return labels.tomorrow
@@ -159,7 +159,7 @@ function sanitizeExtendedMarkets(value: unknown): ExtendedMarketAnalysis | undef
 }
 
 /** Parse payload → MatchData[] (shared by SSR seed + client refresh). */
-export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unknown[]; date?: string; fixtures?: unknown[] } | null | undefined, now = new Date(), dayOffset = 0): MatchData[] {
+export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unknown[]; date?: string | null; fixtures?: unknown[] } | null | undefined, now = new Date(), dayOffset = 0): MatchData[] {
   const rawPredictions = [
     ...(Array.isArray(data?.free) ? data.free : []),
     ...(Array.isArray(data?.predictions) ? data.predictions : []),
@@ -211,8 +211,8 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
     })
   }
   const all = [...matchMap.values()].filter(match => match.predictions.length > 0).sort((a, b) => {
-    const sa = getMatchStatus(a.date, a.time)
-    const sb = getMatchStatus(b.date, b.time)
+    const sa = getMatchStatus(a.date, a.time, now)
+    const sb = getMatchStatus(b.date, b.time, now)
     if (sa === 'live' && sb !== 'live') return -1
     if (sb === 'live' && sa !== 'live') return 1
     return `${a.date}T${a.time || '23:59'}`.localeCompare(`${b.date}T${b.time || '23:59'}`)
@@ -227,7 +227,13 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
   return [...todayMatches, ...all.filter(match => match.date > today)]
 }
 
-type PublicFeedPayload = { free?: unknown[]; predictions?: unknown[]; fixtures?: unknown[] }
+type PublicFeedPayload = { date?: string | null; lastUpdated?: string | null; nowTs?: number; free?: unknown[]; predictions?: unknown[]; fixtures?: unknown[] }
+
+function seedNow(seedFeed: PublicFeedPayload | null | undefined): Date {
+  if (typeof seedFeed?.nowTs === 'number' && Number.isFinite(seedFeed.nowTs) && seedFeed.nowTs > 0) return new Date(seedFeed.nowTs)
+  const parsed = seedFeed?.lastUpdated ? Date.parse(seedFeed.lastUpdated) : NaN
+  return Number.isFinite(parsed) ? new Date(parsed) : new Date(0)
+}
 
 function parseFixturesPayload(data: PublicFeedPayload | null | undefined, now = new Date(), dayOffset = 0): FixtureData[] {
   const rawFixtures = Array.isArray(data?.fixtures) ? data.fixtures as PublicCalendarItem[] : []
@@ -249,7 +255,7 @@ function parseFixturesPayload(data: PublicFeedPayload | null | undefined, now = 
 function seedMatchesFromFeed(seedFeed: PublicFeedPayload | null | undefined, dayOffset = 0): MatchData[] {
   try {
     if (!seedFeed) return []
-    return parseMatchesPayload(seedFeed as { free?: unknown[]; predictions?: unknown[] }, new Date(), dayOffset)
+    return parseMatchesPayload(seedFeed as { free?: unknown[]; predictions?: unknown[] }, seedNow(seedFeed), dayOffset)
   } catch {
     return []
   }
@@ -258,7 +264,7 @@ function seedMatchesFromFeed(seedFeed: PublicFeedPayload | null | undefined, day
 function seedFixturesFromFeed(seedFeed: PublicFeedPayload | null | undefined, dayOffset = 0): FixtureData[] {
   try {
     if (!seedFeed) return []
-    return parseFixturesPayload(seedFeed as PublicFeedPayload, new Date(), dayOffset)
+    return parseFixturesPayload(seedFeed as PublicFeedPayload, seedNow(seedFeed), dayOffset)
   } catch {
     return []
   }
@@ -382,7 +388,7 @@ function ExtendedMarketPanel({ data, home, away, lang }: { data?: ExtendedMarket
     </section>
   )
 }
-function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false, legacyCard = false }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean; legacyCard?: boolean }) {
+function PredictionCard({ match, index, initialLocale, initialExpanded = false, editorial = false, legacyCard = false, nowTs = 0 }: { match: MatchData; index: number; initialLocale?: Locale; initialExpanded?: boolean; editorial?: boolean; legacyCard?: boolean; nowTs?: number }) {
   const [expanded, setExpanded] = useState(initialExpanded)
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
@@ -407,9 +413,9 @@ function PredictionCard({ match, index, initialLocale, initialExpanded = false, 
   const hasLocalizedDetails = Boolean(vKeyFact || vAnalysis || vFormSummary || vAbsences || vOddsInsight || match.formHome || match.formAway || (lang === 'en' ? match.aiReasonsEn?.length : match.aiReasons?.length))
   const hasSourceDetails = Boolean(match.aiKeyFact || match.aiAnalysis || match.aiFormSummary || match.aiAbsences || match.aiOddsInsight || match.aiKeyFactEn || match.aiAnalysisEn || match.aiFormSummaryEn || match.aiAbsencesEn || match.aiOddsInsightEn)
 
-  const status = getMatchStatus(match.date, match.time)
-  const timeUntil = getTimeUntil(match.date, match.time)
-  const dateLabel = formatDateShort(match.date, lang)
+  const status = getMatchStatus(match.date, match.time, new Date(nowTs))
+  const timeUntil = getTimeUntil(match.date, match.time, nowTs)
+  const dateLabel = formatDateShort(match.date, lang, new Date(nowTs))
 
   // Current market picks are accepted only from authenticated Gemini rows.
   const rawBtts = match.predictions.find(p => p.type === 'BTTS')
@@ -787,7 +793,8 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const [activeDayOffset, setActiveDayOffset] = useState(dayOffset)
-  const dayFilterLabels = [0, 1, 2].map(offset => formatCompactDayOffsetLabel(lang, offset))
+  const [nowTs, setNowTs] = useState<number>(() => seedNow(initialSeedFeed).getTime())
+  const dayFilterLabels = [0, 1, 2].map(offset => formatCompactDayOffsetLabel(lang, offset, new Date(nowTs)))
 
   // Vue du feed de prédictions (1×/session et par page) — funnel : PRÉDICTION.
   useEffect(() => {
@@ -838,12 +845,18 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
       .catch(() => setLoading(false))
   }, [activeDayOffset])
 
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setNowTs(Date.now()))
+    const timer = window.setInterval(() => setNowTs(Date.now()), 60_000)
+    return () => { window.cancelAnimationFrame(frame); window.clearInterval(timer) }
+  }, [])
+
   const stats = useMemo(() => ({
     total: filteredMatches.length,
     btts: filteredMatches.filter(m => m.predictions.some(p => p.type === 'BTTS')).length,
     o25: filteredMatches.filter(m => m.predictions.some(p => p.type.includes('Over'))).length,
-    live: filteredMatches.filter(m => getMatchStatus(m.date, m.time) === 'live').length,
-  }), [filteredMatches])
+    live: filteredMatches.filter(m => getMatchStatus(m.date, m.time, new Date(nowTs)) === 'live').length,
+  }), [filteredMatches, nowTs])
 
   return (
     <>
@@ -919,7 +932,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         ) : (
           <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
             {filteredMatches.map((m, i) => (
-              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} />
+              <PredictionCard key={`${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} nowTs={nowTs} />
             ))}
           </div>
         )}
@@ -938,7 +951,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
                     <p className="mt-1 truncate text-[11px] uppercase tracking-wide text-cendre">{fixture.league}</p>
                   </div>
                   <time dateTime={fixture.time ? `${fixture.date}T${fixture.time}` : fixture.date} className="shrink-0 text-right text-xs text-cendre">
-                    {formatDateShort(fixture.date, lang)}{fixture.time ? ` · ${fixture.time}` : ''}
+                    {formatDateShort(fixture.date, lang, new Date(nowTs))}{fixture.time ? ` · ${fixture.time}` : ''}
                   </time>
                 </li>
               ))}

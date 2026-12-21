@@ -58,6 +58,7 @@ export function getInitialPredictionsSeed(): CompactPublicSeed {
   return {
     date: payload.date ?? null,
     lastUpdated: payload.lastUpdated ?? null,
+    nowTs: Date.now(),
     free: rowsOf(payload).map(projectRow),
     fixtures: (Array.isArray(payload.fixtures) ? payload.fixtures : []).map(projectFixture),
   }
