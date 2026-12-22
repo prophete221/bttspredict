@@ -2844,5 +2844,14 @@ html body #main-content#main-content .cc3-card.cc3-card :is(.cc3-otile,.cc3-modd
 html body footer img{object-fit:contain!important;flex:none!important}
 html body .visiona-live__bubble{color:#10203c!important;-webkit-text-fill-color:#10203c!important}
 
-/* v60 restauration confiance accueil (pic SEO), design actuel conserve */
-.hp-hero__trust{margin-top:14px;max-width:560px}.hp-hero__trust-title{font-size:10px;font-weight:900;letter-spacing:.18em;color:#8fb8ff;margin:0 0 7px}.hp-hero__trust-list{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font-size:11px;color:#9dabbb}.hp-hero__trust-list li{display:flex;gap:6px;align-items:baseline}.hp-hero__trust-list strong{color:#f2f6fa}.hp-hero__trust-list a,.hp-hero__trust-note a{color:#91b9ff;text-decoration:underline;text-underline-offset:3px}.hp-hero__trust-note{font-size:10.5px;line-height:1.55;color:#8291a3;margin:7px 0 0}
+
+/* v64 (2026-12-22) : bloc confiance accueil retire a la demande du
+   proprietaire + scroll mobile natif. Cause probable blocage : overflow-x
+   hidden force sur html ET body (double conteneur de scroll), overscroll
+   none et content-visibility sur images/cartes. On rend le scroll au
+   document, sans toucher design, VISIONA, boutons ni SEO. */
+html,body{overflow-x:clip!important;overflow-y:visible!important;height:auto!important;min-height:100%!important;overscroll-behavior-y:auto!important;touch-action:pan-y pinch-zoom!important}
+body{position:static!important}
+body:has(.fi-nav-drawer){overflow-y:hidden!important}
+html body img{content-visibility:visible!important}
+html body #main-content#main-content .btx-live{content-visibility:visible!important;contain-intrinsic-size:none!important}

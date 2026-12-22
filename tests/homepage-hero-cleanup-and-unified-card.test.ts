@@ -10,7 +10,7 @@ const art = readFileSync(resolve(__dirname, '..', 'src/app/art-2026.css'), 'utf8
 
 describe('homepage hero cleanup and unified match card', () => {
   it('removes the complete trust strip and featured-match ticker from the homepage hero', () => {
-    expect(hero).toContain('hp-hero__trust') // restauration selective confiance 2026-12-21, sans ticker
+    expect(hero).not.toContain('hp-hero__trust') // retrait proprietaire 2026-12-22, ne pas restaurer
     expect(hero).not.toContain('hp-signal-ticker')
     expect(hero).not.toContain('featuredMatches')
     expect(hero).not.toContain('predictions.json')
