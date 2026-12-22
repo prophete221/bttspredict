@@ -139,7 +139,7 @@ describe('homepage and responsible-play page consistency', () => {
   const matchCard = read('src/components/bttsbet/ConceptCMatchCard.tsx')
 
   it('keeps the homepage focused on the two markets in the verified archive without the removed hero strip', () => {
-    expect(hero).toContain('BTTS · O2.5') // restauration confiance 2026-12-21
+    expect(hero).not.toContain('hp-hero__trust') // retrait proprietaire 2026-12-22, ne pas restaurer
     expect(matchCenter).toContain("import ConceptCMatchCard from './ConceptCMatchCard'")
     expect(matchCenter).toContain('<ConceptCMatchCard')
     expect(matchCard).toContain("const MARKET_BTTS = 'BTTS'")
