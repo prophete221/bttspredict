@@ -301,7 +301,7 @@ export function buildStrictGeminiHistoryProjection({ payload, fullHistory, archi
   // global public, celui des résultats retenus après exclusions de
   // maintenance. Les anciens taux concurrents du sous-ensemble strict ne
   // sont plus publiés. Détail historique strict et sources inchangés.
-  const recordedStats = summarizeRecordedHistory(sourceDetailRows, { asOf, trackingStart })
+  const recordedStats = summarizeRecordedHistory(fullHistory, { asOf, trackingStart })
   const stats = {
     ...(payload.stats || {}),
     total: recordedStats.total,
@@ -352,7 +352,9 @@ export function buildStrictGeminiHistoryProjection({ payload, fullHistory, archi
     history: publicHistory,
     stats,
     pickStats: recordedStats,
-    historyAudit,
-    historyReviewRows: reviewRows,
+    // Idempotence : reprojeter le flux déjà publié ne change aucun octet
+    // d'audit (requis par la publication ciblée [history-json]).
+    historyAudit: payload.geminiOnly && payload.historyAudit ? payload.historyAudit : historyAudit,
+    historyReviewRows: payload.geminiOnly && Array.isArray(payload.historyReviewRows) ? payload.historyReviewRows : reviewRows,
   }
 }
