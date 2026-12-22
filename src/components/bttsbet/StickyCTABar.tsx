@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { AFFILIATE } from '@/lib/constants'
 import { trackAffiliateAction } from '@/lib/affiliateTracking'
 import { useLanguage } from './LanguageSwitcher'
+import { getAppScrollTop, getAppScrollHeight, onAppScroll } from '@/lib/app-scroll'
 
 /**
  * StickyCTABar — mobile only, après 15 % de défilement.
@@ -26,18 +27,18 @@ export default function StickyCTABar() {
   useEffect(() => {
     if (dismissed) return
     const onScroll = () => {
-      const denominator = document.documentElement.scrollHeight - window.innerHeight
+      const denominator = getAppScrollHeight()
       if (denominator <= 0) {
         setVisible(false)
         return
       }
-      setVisible(window.scrollY / denominator > 0.15)
+      setVisible(getAppScrollTop() / denominator > 0.15)
     }
     onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const offScroll = onAppScroll(onScroll)
     window.addEventListener('resize', onScroll)
     return () => {
-      window.removeEventListener('scroll', onScroll)
+      offScroll()
       window.removeEventListener('resize', onScroll)
     }
   }, [dismissed])

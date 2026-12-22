@@ -17,6 +17,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import type { Locale } from '@/lib/i18n'
+import { getAppScrollTop, appScrollTo, onAppScroll } from '@/lib/app-scroll'
 
 const LABEL = {
   fr: {
@@ -102,13 +103,13 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
     io.observe(stage)
     window.addEventListener('pointermove', onPointer, { passive: true })
     window.addEventListener('pointerdown', onPointer, { passive: true })
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const offScroll = onAppScroll(onScroll)
     apply()
     return () => {
       io.disconnect()
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('pointerdown', onPointer)
-      window.removeEventListener('scroll', onScroll)
+      offScroll()
       cancelAnimationFrame(raf)
     }
   }, [])
@@ -124,7 +125,7 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
       const walker = walkerRef.current
       if (!walker) { resolve(); return }
       walker.style.opacity = '1'
-      const startScroll = window.scrollY
+      const startScroll = getAppScrollTop()
       const t0 = performance.now()
       const ease = (p: number) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
       const step = (now: number) => {
@@ -135,7 +136,7 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
         const x = from.x + (to.x - from.x) * e + arc
         const y = from.y + (to.y - from.y) * e
         walker.style.transform = `translate(${x}px, ${y}px) scaleX(${flip ? -1 : 1})`
-        if (Math.abs(scrollToY - startScroll) > 4) window.scrollTo(0, startScroll + (scrollToY - startScroll) * e)
+        if (Math.abs(scrollToY - startScroll) > 4) appScrollTo(startScroll + (scrollToY - startScroll) * e)
         if (p < 1) requestAnimationFrame(step)
         else resolve()
       }
@@ -168,7 +169,7 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
       // Il sort de la carte et marche jusqu'au bouton.
       setPhase('to-cta')
       setBubble('')
-      const ctaDocY = cta.getBoundingClientRect().top + window.scrollY
+      const ctaDocY = cta.getBoundingClientRect().top + getAppScrollTop()
       const targetScroll = Math.max(0, ctaDocY - window.innerHeight * 0.66)
       const endY = ctaDocY - targetScroll - 128
       const endX = Math.min(window.innerWidth - 104, Math.max(8, cta.getBoundingClientRect().left + 14))
@@ -181,7 +182,7 @@ export default function VisionaLive({ lang, onPointToCta }: { lang: Locale; onPo
       // Il marche en retour dans sa carte.
       setPhase('back-home')
       setBubble('')
-      const stageDocY = stage.getBoundingClientRect().top + window.scrollY
+      const stageDocY = stage.getBoundingClientRect().top + getAppScrollTop()
       const homeScroll = Math.max(0, stageDocY - window.innerHeight * 0.3)
       const homeY = stageDocY - homeScroll + 8
       const homeX = window.innerWidth / 2 - 46

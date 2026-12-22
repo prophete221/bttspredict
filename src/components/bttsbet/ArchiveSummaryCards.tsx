@@ -6,13 +6,13 @@ export default function ArchiveSummaryCards({ summary, lang }: { summary: Archiv
   if (!summary) return null
   const copy = lang === 'fr' ? {
     title: 'Bilan des archives',
-    overall: 'Taux global', results: 'résultats enregistrés', won: 'W', lost: 'L',
+    overall: 'Taux global', results: 'résultats retenus après exclusions de maintenance', won: 'W', lost: 'L',
   } : lang === 'en' ? {
     title: 'Archive summary',
-    overall: 'Overall rate', results: 'recorded results', won: 'W', lost: 'L',
+    overall: 'Overall rate', results: 'retained results after maintenance exclusions', won: 'W', lost: 'L',
   } : {
     title: 'ملخص الأرشيف',
-    overall: 'المعدل الإجمالي', results: 'نتيجة مسجلة', won: 'ف', lost: 'خ',
+    overall: 'المعدل الإجمالي', results: 'نتيجة محتفظ بها بعد استبعادات الصيانة', won: 'ف', lost: 'خ',
   }
   const locale = lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US'
   const rate = Math.max(0, Math.min(100, summary.rate))

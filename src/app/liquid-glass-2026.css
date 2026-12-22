@@ -2884,3 +2884,21 @@ html body:has(.cookie-consent-panel) #main-content{
   }
   html body:has(.cookie-consent-panel) #main-content{padding-bottom:180px!important}
 }
+
+/* v66 (2026-12-22) : barre basse strictement fixe mobile (demande
+   proprietaire). Shell 100dvh : seul le contenu defile, la barre reste
+   hors scroll et ne saute plus quand la barre navigateur Android se
+   replie. Desktop inchange (scroll documentaire, barre masquee). */
+@media (max-width:1023px){
+  html,body{height:100dvh!important;overflow:hidden!important;overscroll-behavior:none!important}
+  body{position:fixed!important;inset:0!important;width:100%!important}
+  .app-scroll-shell{
+    height:100dvh;height:100svh;overflow-y:auto;overflow-x:clip;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+    touch-action:pan-y pinch-zoom;scrollbar-width:none;
+  }
+  .app-scroll-shell::-webkit-scrollbar{display:none}
+}
+@media (min-width:1024px){
+  .app-scroll-shell{display:contents}
+}

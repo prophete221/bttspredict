@@ -21,6 +21,7 @@ import { filterPredictionsByMarket, type PredictionMarketFilter } from '@/lib/pr
 import { projectGeminiKeyFact } from '@/lib/match-fact-projection'
 import { selectLocalizedAnalysis } from '@/lib/localized-analysis'
 import PremiumIcon from './PremiumIcon'
+import { classifyFixtureLevel, matchLevelCopy, type FixtureLevel } from '@/lib/match-levels'
 
 // ─── Helpers ────────────────────────────────────────────────────────────
 function getMatchStatus(date: string, time?: string, now = new Date()): 'live' | 'upcoming' | 'past' {
@@ -130,6 +131,7 @@ interface FixtureData {
   league: string
   date: string
   time: string
+  level: FixtureLevel
 }
 
 /** LOT 3 (M3.5) : plus aucun import statique de predictions.json dans le bundle —
@@ -263,7 +265,7 @@ function parseFixturesPayload(data: PublicFeedPayload | null | undefined, now = 
     const league = String(row.league || '').trim()
     const date = String(row.date || '')
     if (!home || !away || !league) return []
-    return [{ match: String(row.match || `${home} vs ${away}`), home, away, league, date, time: String(row.time || '') }]
+    return [{ match: String(row.match || `${home} vs ${away}`), home, away, league, date, time: String(row.time || ''), level: classifyFixtureLevel(league, home, away) }]
   })
 }
 
@@ -844,7 +846,31 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const [fixtures, setFixtures] = useState<FixtureData[]>(() => seedFixturesFromFeed(initialSeedFeed, activeDayOffset))
   const [loading, setLoading] = useState(() => seedMatchesFromFeed(initialSeedFeed, activeDayOffset).length === 0)
   const filteredMatches = useMemo(() => filterPredictionsByMarket(matches, marketFilter), [matches, marketFilter])
-  const visibleFixtures = marketFilter === 'all' ? fixtures : []
+  const selectedDateForLevels = getDakarDateOffset(activeDayOffset, new Date(nowTs))
+  const [levelFilter, setLevelFilter] = useState<'all' | 'validated' | FixtureLevel>('all')
+  const [leagueFilter, setLeagueFilter] = useState('')
+  const [search, setSearch] = useState('')
+  const levelCopy = matchLevelCopy(lang)
+  const dayFixtures = fixtures.filter(fixture => !selectedDateForLevels || fixture.date === selectedDateForLevels)
+  const analysableCount = dayFixtures.filter(fixture => fixture.level === 'analysable').length
+  const calendarCount = dayFixtures.filter(fixture => fixture.level === 'calendar').length
+  const leagueOptions = Array.from(new Set([...filteredMatches.map(m => m.league), ...dayFixtures.map(fixture => fixture.league)])).sort((a, b) => a.localeCompare(b))
+  const matchesSearch = (home: string, away: string, league: string) => {
+    if (leagueFilter && league !== leagueFilter) return false
+    const q = search.trim().toLowerCase()
+    return !q || `${home} ${away} ${league}`.toLowerCase().includes(q)
+  }
+  const visibleFixtures = dayFixtures.filter(fixture =>
+    (levelFilter === 'all' || fixture.level === levelFilter) && matchesSearch(fixture.home, fixture.away, fixture.league))
+  const analysableFixtures = visibleFixtures.filter(fixture => fixture.level === 'analysable')
+  const calendarFixtures = visibleFixtures.filter(fixture => fixture.level === 'calendar')
+  const showValidated = levelFilter === 'all' || levelFilter === 'validated'
+  const singleMarketToday = marketFilter === 'combined' && selectedDateForLevels
+    ? matches.filter(m => m.date === selectedDateForLevels && m.predictions.length === 1)
+    : []
+  const combinedToday = marketFilter === 'combined' && selectedDateForLevels
+    ? filteredMatches.filter(m => m.date === selectedDateForLevels)
+    : []
   const selectedDate = getDakarDateOffset(activeDayOffset, new Date(nowTs))
   const showsOnlyLaterMatches = !loading && filteredMatches.length > 0 && !!selectedDate && filteredMatches.every(match => match.date > selectedDate)
   const laterMatchesNotice = lang === 'en'
@@ -927,9 +953,24 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={lang === 'en' ? 'Prediction date' : lang === 'ar' ? 'تاريخ التوقعات' : 'Date des pronostics'}>
           {dayFilterLabels.map((label, offset) => <button key={offset} type="button" onClick={() => setActiveDayOffset(offset)} aria-pressed={activeDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${activeDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{label}</button>)}
         </div>
+        <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label={levelCopy.validated}>
+          {([
+            ['all', levelCopy.all, filteredMatches.length + analysableCount + calendarCount],
+            ['validated', levelCopy.validated, filteredMatches.length],
+            ['analysable', levelCopy.analysable, analysableCount],
+            ['calendar', levelCopy.calendar, calendarCount],
+          ] as const).map(([value, label, count]) => (
+            <button key={value} type="button" onClick={() => setLevelFilter(value)} aria-pressed={levelFilter === value} className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${levelFilter === value ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{label} · {count}</button>
+          ))}
+          <select aria-label={levelCopy.allLeagues} value={leagueFilter} onChange={event => setLeagueFilter(event.target.value)} className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#C8D2DC]" style={{ maxWidth: 180 }}>
+            <option value="">{levelCopy.allLeagues}</option>
+            {leagueOptions.map(league => <option key={league} value={league}>{league}</option>)}
+          </select>
+          <input type="search" aria-label={levelCopy.searchPlaceholder} placeholder={levelCopy.searchPlaceholder} value={search} onChange={event => setSearch(event.target.value)} className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs text-[#C8D2DC]" style={{ minWidth: 140, flex: '1 1 140px' }} />
+        </div>
 
         {/* Cartes de matchs réels du jour */}
-        {loading ? (
+        {!showValidated ? null : loading ? (
           <div className="grid sm:grid-cols-2 gap-3">
             {[1, 2, 3, 4].map(i => (
               <div key={i} className="squircle-lg h-72 animate-pulse" />
@@ -960,18 +1001,36 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
           </div>
         )}
 
-        {visibleFixtures.length > 0 && (
-          <section className="mt-8" aria-labelledby="calendar-fixtures-heading">
+        {showValidated && marketFilter === 'combined' && combinedToday.length === 0 && singleMarketToday.length > 0 && (
+          <section className="mt-8" aria-labelledby="single-market-heading">
             <div className="mb-3">
-              <h3 id="calendar-fixtures-heading" className="text-lg font-bold text-papier">{fixturesTitle}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-cendre">{fixturesNote}</p>
+              <h3 id="single-market-heading" className="text-lg font-bold text-papier">{lang === 'en' ? 'One validated market today' : lang === 'ar' ? 'سوق واحد موثّق اليوم' : 'Un seul marché validé aujourd’hui'} · {singleMarketToday.length}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-cendre">{lang === 'en' ? 'No combined BTTS + Over 2.5 pick today; these matches have one validated market only.' : lang === 'ar' ? 'لا يوجد اختيار مدمج اليوم؛ لهذه المباريات سوق واحد موثّق فقط.' : 'Aucun combiné BTTS + Over 2,5 aujourd’hui ; ces matchs n’ont qu’un seul marché validé.'}</p>
+            </div>
+            <div className={`grid gap-4 ${presentation === 'editorial' ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
+              {singleMarketToday.map((m, i) => (
+                <PredictionCard key={`single-${m.match}-${m.date}-${m.time}`} match={m} index={i} initialLocale={lang} editorial={presentation === 'editorial'} legacyCard={legacyCard} nowTs={nowTs} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {([
+          ['analysable', levelCopy.analysable, levelCopy.analysableReason, analysableFixtures],
+          ['calendar', levelCopy.calendar, levelCopy.calendarReason, calendarFixtures],
+        ] as const).map(([level, title, reason, fixtures]) => fixtures.length > 0 && (
+          <section key={level} className="mt-8" aria-labelledby={`calendar-fixtures-${level}-heading`}>
+            <div className="mb-3">
+              <h3 id={`calendar-fixtures-${level}-heading`} className="text-lg font-bold text-papier">{title} · {fixtures.length}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-cendre">{reason}</p>
             </div>
             <ul className="grid gap-2 sm:grid-cols-2">
-              {visibleFixtures.map(fixture => (
+              {fixtures.map(fixture => (
                 <li key={`${fixture.date}|${fixture.league}|${fixture.home}|${fixture.away}`} className="flex items-center justify-between gap-3 rounded-xl border border-edge bg-dark-900 px-4 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-papier">{fixture.home} <span className="text-cendre">vs</span> {fixture.away}</p>
                     <p className="mt-1 truncate text-[11px] uppercase tracking-wide text-cendre">{fixture.league}</p>
+                    <p className="mt-1 text-[11px] text-cendre">{reason}</p>
                   </div>
                   <time dateTime={fixture.time ? `${fixture.date}T${fixture.time}` : fixture.date} className="shrink-0 text-right text-xs text-cendre">
                     {formatDateShort(fixture.date, lang, new Date(nowTs))}{fixture.time ? ` · ${fixture.time}` : ''}
@@ -980,7 +1039,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
               ))}
             </ul>
           </section>
-        )}
+        ))}
 
         <p className="text-center text-sm text-cendre mt-6">
           {lang === 'ar' ? 'الاختيارات العامة لا تُعرض إلا بعد التحقق منها. لا توجد نتيجة مستقبلية مضمونة. 18+' : lang === 'en' ? 'Public picks are shown only after validation. No future outcome is guaranteed. 18+.' : 'Les sélections publiques ne sont affichées qu’après validation. Aucun résultat futur n’est garanti. 18+'}

@@ -52,9 +52,9 @@ describe('archive summary cards', () => {
     const arRate = (value: number) => `${new Intl.NumberFormat('ar', { maximumFractionDigits: 1 }).format(value)} %`
     expect(fr).toContain(frRate(summary.rate))
     expect(fr).toContain('data-site-card')
-    expect(fr).toContain('résultats enregistrés')
+    expect(fr).toContain('résultats retenus après exclusions de maintenance')
     expect(en).toContain(enRate(summary.rate))
-    expect(en).toContain('recorded results')
+    expect(en).toContain('retained results after maintenance exclusions')
     expect(ar).toContain(arRate(summary.rate))
     expect(ar).toContain('المعدل الإجمالي')
   })

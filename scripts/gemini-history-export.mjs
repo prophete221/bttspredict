@@ -168,6 +168,60 @@ export function summarizeStrictGeminiHistory(history, options = {}) {
   }
 }
 
+
+/**
+ * Périmètre public unique décidé par le propriétaire (2026-12-22) :
+ * le taux global affiché est celui des résultats retenus après exclusions
+ * de maintenance (payload.stats / payload.history), pas un sous-ensemble.
+ * Historique, exclusions, données et résultats sources restent intacts :
+ * cette fonction ne fait que résumer les lignes déjà publiées.
+ */
+export function summarizeRecordedHistory(history, options = {}) {
+  const rows = (history || []).filter(row => row && (row.status === 'WON' || row.status === 'LOST'))
+  const bttsRows = rows.filter(row => [row.type, row.market].some(value => historyMarket(value) === 'btts'))
+  const overRows = rows.filter(row => [row.type, row.market].some(value => historyMarket(value) === 'over25'))
+  const goldRows = rows.filter(row => typeof row.tier === 'string' && row.tier.toUpperCase() === 'GOLD')
+  const standardRows = rows.filter(row => !row.tier || typeof row.tier !== 'string' || row.tier.toUpperCase() !== 'GOLD')
+  const dailyMap = new Map()
+  for (const row of rows) {
+    if (typeof row.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) continue
+    const group = dailyMap.get(row.date) || []
+    group.push(row)
+    dailyMap.set(row.date, group)
+  }
+  const daily = [...dailyMap.entries()].sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, dayRows]) => ({ date, ...summarizeRows(dayRows) }))
+  const asOfMs = Number.isFinite(options.asOf) ? options.asOf : Date.now()
+  const asOfDate = new Date(asOfMs)
+  asOfDate.setUTCHours(0, 0, 0, 0)
+  const dayMs = 24 * 60 * 60 * 1000
+  const periodRows = days => rows.filter(row => {
+    if (typeof row.date !== 'string') return false
+    const dateMs = Date.parse(`${row.date}T00:00:00Z`)
+    return Number.isFinite(dateMs) && dateMs >= asOfDate.getTime() - days * dayMs
+  })
+  const seasonRows = options.trackingStart
+    ? rows.filter(row => typeof row.date === 'string' && row.date >= options.trackingStart)
+    : rows
+  return {
+    ...summarizeRows(rows),
+    gold: summarizeRows(goldRows),
+    standard: summarizeRows(standardRows),
+    byType: { btts: summarizeRows(bttsRows), over25: summarizeRows(overRows) },
+    daily,
+    trend14: daily.slice(-14),
+    periods: {
+      last7: summarizeRows(periodRows(7)),
+      last30: summarizeRows(periodRows(30)),
+      season: summarizeRows(seasonRows),
+      total: summarizeRows(rows),
+    },
+    noPickCount: rows.filter(row => !isRecordedPick(row)).length,
+    unverifiedPickCount: 0,
+    sourceRowCount: (history || []).length,
+  }
+}
+
 export function buildStrictGeminiHistoryProjection({ payload, fullHistory, archiveRows, archivesRead, sourceStats }) {
   const strictKeys = buildStrictGeminiHistoryKeys(archiveRows)
   const geminiFullHistory = selectStrictGeminiHistoryRows(fullHistory, strictKeys)
@@ -221,7 +275,6 @@ export function buildStrictGeminiHistoryProjection({ payload, fullHistory, archi
     fullPickRows: pickStats.total,
     fullPickWon: pickStats.won,
     fullPickLost: pickStats.lost,
-    fullPickRate: pickStats.rate,
     fullPickUnverifiedRows: pickStats.unverifiedPickCount,
     detailRows: sourceDetailRows.length,
     detailSourceRecordedPickRows: sourceDetailRows.length - sourceDetailNoPick,
@@ -244,27 +297,29 @@ export function buildStrictGeminiHistoryProjection({ payload, fullHistory, archi
     publishedSourceWon: Number(publishedStats.won) || 0,
     publishedSourceLost: Number(publishedStats.lost) || 0,
   }
+  // Cohérence chiffres (décision propriétaire 2026-12-22) : un seul taux
+  // global public, celui des résultats retenus après exclusions de
+  // maintenance. Les anciens taux concurrents du sous-ensemble strict ne
+  // sont plus publiés. Détail historique strict et sources inchangés.
+  const recordedStats = summarizeRecordedHistory(sourceDetailRows, { asOf, trackingStart })
   const stats = {
     ...(payload.stats || {}),
-    total: pickStats.total,
-    verified: pickStats.total,
-    won: pickStats.won,
-    lost: pickStats.lost,
-    pending: 0,
-    unverifiable: 0,
-    archivedTotal: pickStats.total,
-    rate: pickStats.rate,
-    last30Rate: pickStats.periods.last30.rate,
-    gold: pickStats.gold,
-    standard: pickStats.standard,
-    byType: pickStats.byType,
-    trend14: pickStats.trend14,
+    total: recordedStats.total,
+    verified: recordedStats.total,
+    won: recordedStats.won,
+    lost: recordedStats.lost,
+    rate: recordedStats.rate,
+    last30Rate: recordedStats.periods.last30.rate,
+    gold: recordedStats.gold,
+    standard: recordedStats.standard,
+    byType: recordedStats.byType,
+    trend14: recordedStats.trend14,
     period: {
       ...(payload.stats?.period || {}),
-      total: pickStats.total,
-      won: pickStats.won,
-      lost: pickStats.lost,
-      rate: pickStats.rate,
+      total: recordedStats.total,
+      won: recordedStats.won,
+      lost: recordedStats.lost,
+      rate: recordedStats.rate,
     },
   }
   const verifiedGeminiDetail = geminiDetailRows.filter(row => validateRecordedGeminiResult(row) === 'verified')
@@ -296,7 +351,7 @@ export function buildStrictGeminiHistoryProjection({ payload, fullHistory, archi
     geminiOnly: true,
     history: publicHistory,
     stats,
-    pickStats,
+    pickStats: recordedStats,
     historyAudit,
     historyReviewRows: reviewRows,
   }

@@ -31,6 +31,7 @@ import { getDakarDateString, getDakarMatchStatus, getDakarDayDiff } from '@/lib/
 import { getDakarDateOffset } from '@/lib/public-calendar'
 import { buildBttsTodayDashboardData, type BttsTodayDashboardData, type BttsTodayMatchData as MatchData, type BttsTodayScheduleFixture as ScheduleFixture } from '@/lib/btts-today-dashboard-data'
 import BookmakerCardLinks from './BookmakerCardLinks'
+import { matchLevelCopy, type FixtureLevel } from '@/lib/match-levels'
 import ConceptCMatchCard from './ConceptCMatchCard'
 
 // ─── FixturesCollapsible — page légère : n'affiche que les premières affiches ──
@@ -151,6 +152,9 @@ export default function BttsTodayDashboard({
   const { matches, todayMatches, upcomingMatches, scheduleFixtures } = dashboardData
   const [loading, setLoading] = useState(!initialDashboard)
   const [selectedDayOffset, setSelectedDayOffset] = useState(0)
+  const [levelFilter, setLevelFilter] = useState<'all' | 'validated' | FixtureLevel>('all')
+  const [leagueFilter, setLeagueFilter] = useState('')
+  const [search, setSearch] = useState('')
   const [now, setNow] = useState<number>(() => initialNow ?? Date.now())
 
   useEffect(() => {
@@ -199,8 +203,26 @@ export default function BttsTodayDashboard({
   // Count only prediction cards currently rendered; schedule-only fixture rows are intentionally excluded.
   const hasVisibleMatches = visibleTodayMatches.length + visibleFinishedMatches.length + visibleUpcomingMatches.length > 0
   const todayDate = selectedDate
-  const visibleFixtures = scheduleFixtures.filter(fixture => fixture.date === todayDate)
-  const hasVisibleContent = hasVisibleMatches || visibleFixtures.length > 0
+  const dayFixtures = scheduleFixtures.filter(fixture => fixture.date === todayDate)
+  const levelCopy = matchLevelCopy(lang)
+  const validatedCount = visibleTodayMatches.length + visibleFinishedMatches.length
+  const analysableCount = dayFixtures.filter(fixture => fixture.level === 'analysable').length
+  const calendarCount = dayFixtures.filter(fixture => fixture.level === 'calendar').length
+  const leagueOptions = Array.from(new Set([
+    ...visibleTodayMatches.map(m => m.league),
+    ...dayFixtures.map(fixture => fixture.league),
+  ])).sort((a, b) => a.localeCompare(b))
+  const matchesSearch = (home: string, away: string, league: string) => {
+    if (leagueFilter && league !== leagueFilter) return false
+    const q = search.trim().toLowerCase()
+    return !q || `${home} ${away} ${league}`.toLowerCase().includes(q)
+  }
+  const showValidated = levelFilter === 'all' || levelFilter === 'validated'
+  const visibleFixtures = dayFixtures.filter(fixture =>
+    (levelFilter === 'all' || fixture.level === levelFilter) && matchesSearch(fixture.home, fixture.away, fixture.league))
+  const analysableFixtures = visibleFixtures.filter(fixture => fixture.level === 'analysable')
+  const calendarFixtures = visibleFixtures.filter(fixture => fixture.level === 'calendar')
+  const hasVisibleContent = (showValidated && hasVisibleMatches) || visibleFixtures.length > 0
 
 
   // ─── Révélation au scroll (IntersectionObserver) ─────────────────────
@@ -280,6 +302,23 @@ export default function BttsTodayDashboard({
       <div id="opportunities" className="btx-filters btx-filters--dates btx-rev mb-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
         {[0, 1, 2].map(offset => <button key={offset} type="button" className={`btx-filter btx-filter--date${selectedDayOffset === offset ? ' is-active' : ''}`} aria-pressed={selectedDayOffset === offset} onClick={() => { setSelectedDayOffset(offset) }}>{formatDayLabel(offset, lang, now)}</button>)}
       </div>
+      <div className="btx-filters btx-rev mb-2" role="group" aria-label={levelCopy.validated} style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+        {([
+          ['all', levelCopy.all, validatedCount + analysableCount + calendarCount],
+          ['validated', levelCopy.validated, validatedCount],
+          ['analysable', levelCopy.analysable, analysableCount],
+          ['calendar', levelCopy.calendar, calendarCount],
+        ] as const).map(([value, label, count]) => (
+          <button key={value} type="button" className={`btx-filter${levelFilter === value ? ' is-active' : ''}`} aria-pressed={levelFilter === value} onClick={() => setLevelFilter(value)}>
+            {label} · {count}
+          </button>
+        ))}
+        <select aria-label={levelCopy.allLeagues} value={leagueFilter} onChange={event => setLeagueFilter(event.target.value)} className="btx-filter" style={{ maxWidth: 180 }}>
+          <option value="">{levelCopy.allLeagues}</option>
+          {leagueOptions.map(league => <option key={league} value={league}>{league}</option>)}
+        </select>
+        <input type="search" aria-label={levelCopy.searchPlaceholder} placeholder={levelCopy.searchPlaceholder} value={search} onChange={event => setSearch(event.target.value)} className="btx-filter" style={{ minWidth: 140, flex: '1 1 140px' }} />
+      </div>
         </aside>
         <div className="btx-dashboard-feed">
       {/* ─── SECTIONS MATCHS ─── */}
@@ -290,7 +329,7 @@ export default function BttsTodayDashboard({
       ) : (
         <>
           {/* ─── Aujourd'hui (live + à venir) ─── */}
-          <div className="mb-7">
+          {showValidated && (<div className="mb-7">
             <h3 className="btx-section-title">
               {formatDayLabel(selectedDayOffset, lang, now)}
               <span className={`btx-count-pill${visibleTodayMatches.length > 0 ? ' btx-count-pill--green' : ' btx-count-pill--muted'}`}>
@@ -320,9 +359,9 @@ export default function BttsTodayDashboard({
                 ))}
               </div>
             ) : null}
-          </div>
+          </div>)}
 
-          {visibleFinishedMatches.length > 0 && (
+          {showValidated && visibleFinishedMatches.length > 0 && (
             <div className="mb-7">
               <h3 className="btx-section-title" style={{ color: C.textSec }}>
                 {/* Conservé pour cohérence i18n et tests d'acceptance */}
@@ -345,7 +384,7 @@ export default function BttsTodayDashboard({
           )}
 
           {/* ─── À venir (autres jours) ─── */}
-          {visibleUpcomingMatches.length > 0 && (
+          {showValidated && visibleUpcomingMatches.length > 0 && (
             <div className="mb-7">
               <h3 className="btx-section-title">
                 {lang === 'fr' ? 'À venir' : lang === 'en' ? 'Upcoming' : 'القادمة'}
@@ -369,33 +408,32 @@ export default function BttsTodayDashboard({
             </div>
           )}
 
-          {visibleFixtures.length > 0 && (
-            <section className="mb-7" aria-labelledby="btx-fixtures-title">
-              <h3 id="btx-fixtures-title" className="btx-section-title">
-                {lang === 'fr' ? 'Fixtures sans pronostic' : lang === 'en' ? 'Fixtures without a pick' : 'مباريات بلا توقع'}
-                <span className="btx-count-pill btx-count-pill--muted">{visibleFixtures.length}</span>
+          {([
+            ['analysable', levelCopy.analysable, levelCopy.analysableReason, analysableFixtures],
+            ['calendar', levelCopy.calendar, levelCopy.calendarReason, calendarFixtures],
+          ] as const).map(([level, title, reason, fixtures]) => fixtures.length > 0 && (
+            <section key={level} className="mb-7" aria-labelledby={`btx-fixtures-${level}-title`}>
+              <h3 id={`btx-fixtures-${level}-title`} className="btx-section-title">
+                {title}
+                <span className="btx-count-pill btx-count-pill--muted">{fixtures.length}</span>
               </h3>
-              <p className="mb-3 text-xs" style={{ color: C.textSec }}>
-                {lang === 'fr' ? 'Rencontres programmées par ESPN ; aucun pronostic n’est affiché.' : lang === 'en' ? 'ESPN-scheduled matches with no prediction available.' : 'مباريات مجدولة من ESPN؛ لا يتم عرض أي توقع.'}
-              </p>
-              {/* Page légère : seules les 8 premières affiches sont rendues,
-                  le reste reste accessible via « Voir tout » (présentation uniquement —
-                  aucune donnée, texte, lien ou SEO modifié). */}
-              <FixturesCollapsible count={visibleFixtures.length} lang={lang}>
+              <p className="mb-3 text-xs" style={{ color: C.textSec }}>{reason}</p>
+              <FixturesCollapsible count={fixtures.length} lang={lang}>
                 <div className="btx-grid">
-                  {visibleFixtures.map(fixture => (
+                  {fixtures.map(fixture => (
                     <article key={fixture.key} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 14, padding: 14 }}>
                       <p style={{ color: C.text, fontWeight: 800 }}>{fixture.home} <span style={{ color: C.textSec }}>vs</span> {fixture.away}</p>
                       <p className="mt-1 text-xs" style={{ color: C.textSec }}>{fixture.league}</p>
                       <time className="mt-2 block text-xs" style={{ color: C.textMute }} dateTime={fixture.time ? `${fixture.date}T${fixture.time}` : fixture.date}>
                         {fmtFixtureDate(fixture.date, lang, new Date(now))}{fixture.time ? ` · ${fixture.time}` : ''}
                       </time>
+                      <p className="mt-2 text-xs" style={{ color: C.textMute }}>{reason}</p>
                     </article>
                   ))}
                 </div>
               </FixturesCollapsible>
             </section>
-          )}
+          ))}
 
           {/* Empty state when both sections are empty under current filter */}
           {!hasVisibleContent && (

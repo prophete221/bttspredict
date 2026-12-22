@@ -32,8 +32,8 @@ describe('responsive bottom navigation', () => {
     expect(component).toContain('bnav-vip-gold')
   })
 
-  it('omits global navigation from Arabic promo pages and keeps shared tabs LTR', () => {
-    expect(component).toContain("if (lang === 'ar') return null")
+  it('shows global navigation in Arabic too and keeps shared tabs LTR', () => {
+    expect(component).not.toContain("if (lang === 'ar') return null")
     expect(component).toContain('dir="ltr"')
     expect(styles).toContain('font-size: 11px')
     expect(component).not.toContain('IconHistory')

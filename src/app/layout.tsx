@@ -225,11 +225,10 @@ export default function RootLayout({
       >
         <LegacyCredentialCleanup />
         <AnalyticsLoader />
-        <ApplicationNavigationShell>{children}</ApplicationNavigationShell>
+        <div className="app-scroll-shell"><ApplicationNavigationShell>{children}</ApplicationNavigationShell><div aria-hidden="true" className="lg:hidden" style={{ height: 'calc(68px + env(safe-area-inset-bottom, 0px))' }} /></div>
         <BottomNavigation />
         <VisionaMiniGuide />
         <CookieConsent />
-        <div aria-hidden="true" className="lg:hidden" style={{ height: 'calc(68px + env(safe-area-inset-bottom, 0px))' }} />
       </body>
     </html>
   );

@@ -150,9 +150,8 @@ export default function BottomNavigation() {
     queueMicrotask(() => setActive(matched ? matched.id : 'home'))
   }, [normalizedPathname])
 
-  // L’arabe est conservé uniquement sur les pages promo; les trois onglets
-  // globaux n’ont donc pas de destinations arabes publiées.
-  if (lang === 'ar') return null
+  // Barre affichée aussi en arabe : destinations arabes réelles restaurées
+  // (/ar, /ar/btts/predictions/today, /ar/vip), ordre visuel stable.
 
   return (
     <nav

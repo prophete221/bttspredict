@@ -38,9 +38,10 @@ export default function CopyableCode({
       const progress = 1 - Math.max(0, Math.min(1, center / windowHeight))
       setScrollProgress(progress)
     }
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true })
     window.addEventListener('scroll', onScroll, { passive: true })
     onScroll() // Initial
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => { document.removeEventListener('scroll', onScroll, { capture: true }); window.removeEventListener('scroll', onScroll) }
   }, [gold])
 
   const copy = async () => {

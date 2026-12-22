@@ -1,6 +1,7 @@
 import { getDakarDateString, parseDakarDateTime } from './dakar-date'
 import { getGeminiPicks, getGeminiProbability, mergeGeminiMarketPicks, type GeminiPrediction } from './gemini-predictions'
 import { publicFixtureKey, selectFixtureOnlyItems, type PublicCalendarItem } from './public-calendar'
+import { classifyFixtureLevel, type FixtureLevel } from './match-levels'
 
 interface RawExtendedMarketPick {
   selection: string
@@ -89,6 +90,7 @@ export interface BttsTodayScheduleFixture {
   league: string
   date: string
   time: string
+  level: FixtureLevel
 }
 
 export interface BttsTodayDashboardData {
@@ -117,7 +119,7 @@ export function buildBttsTodayDashboardData(payload: unknown, now = new Date()):
     const league = String(fixture.league || '').trim()
     const date = String(fixture.date || '')
     if (!home || !away || !league) return []
-    return [{ key: `${date}|${String(fixture.time || '')}|${league}|${home}|${away}`, home, away, league, date, time: String(fixture.time || '') }]
+    return [{ key: `${date}|${String(fixture.time || '')}|${league}|${home}|${away}`, home, away, league, date, time: String(fixture.time || ''), level: classifyFixtureLevel(league, home, away) }]
   })
 
   // Today's date in Africa/Dakar (Senegal timezone = UTC+0 / GMT).
