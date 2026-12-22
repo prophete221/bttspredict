@@ -26,6 +26,7 @@ describe('lot unique 2026-12-22 — barre fixe, chiffres, 3 niveaux', () => {
     expect(history?.pickStats.rate).toBe(summary?.rate)
     expect(JSON.stringify(history?.stats)).not.toContain('67.2')
     expect(JSON.stringify(history?.pickStats)).not.toContain('67.2')
+    expect(JSON.stringify(history?.pickStats)).not.toContain('67.1')
   })
 
   it('shell mobile contenu seul défilant, barre hors scroll, desktop inchangé', () => {
