@@ -64,15 +64,54 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
     return arabicMesh[bookmaker] ?? []
   }
 
+
+  const sameLanguageGuides: Record<string, RelatedLink[]> = {
+    linebet: lang === 'fr'
+      ? [
+          { href: '/code-promo-1xbet', label: 'Code promo 1xBet vipbtts — guide complet' },
+          { href: '/code-promo-melbet', label: 'Code promo Melbet Bttswin — guide complet' },
+          { href: '/bonus-888starz', label: 'Code promo 888Starz btts221 — guide complet' },
+        ]
+      : [
+          { href: '/en/code-promo-1xbet', label: '1xBet promo code vipbtts — full guide' },
+          { href: '/en/code-promo-melbet', label: 'Melbet promo code Bttswin — full guide' },
+          { href: '/en/bonus-888starz', label: '888Starz promo code btts221 — full guide' },
+        ],
+    '888starz': lang === 'fr'
+      ? [
+          { href: '/code-promo-1xbet', label: 'Code promo 1xBet vipbtts — guide complet' },
+          { href: '/code-promo-linebet', label: 'Code promo Linebet VISION221 — guide complet' },
+          { href: '/code-promo-melbet', label: 'Code promo Melbet Bttswin — guide complet' },
+        ]
+      : [
+          { href: '/en/code-promo-1xbet', label: '1xBet promo code vipbtts — full guide' },
+          { href: '/en/code-promo-linebet', label: 'Linebet promo code VISION221 — full guide' },
+          { href: '/en/code-promo-melbet', label: 'Melbet promo code Bttswin — full guide' },
+        ],
+    '888starz-tutorial': lang === 'fr'
+      ? [
+          { href: '/code-promo-1xbet', label: 'Code promo 1xBet vipbtts — guide complet' },
+          { href: '/code-promo-linebet', label: 'Code promo Linebet VISION221 — guide complet' },
+          { href: '/code-promo-melbet', label: 'Code promo Melbet Bttswin — guide complet' },
+        ]
+      : [
+          { href: '/en/code-promo-1xbet', label: '1xBet promo code vipbtts — full guide' },
+          { href: '/en/code-promo-linebet', label: 'Linebet promo code VISION221 — full guide' },
+          { href: '/en/code-promo-melbet', label: 'Melbet promo code Bttswin — full guide' },
+        ],
+  }
+
   if (bookmaker === 'linebet') {
     return lang === 'fr'
       ? [
           { href: '/en/code-promo-linebet', label: 'Linebet promo code VISION221 — English guide' },
           { href: HUB_FR, label: 'Tous les codes promo' },
+          ...sameLanguageGuides.linebet,
         ]
       : [
           { href: '/code-promo-linebet', label: 'Guide Linebet : code promo et vérification' },
           { href: HUB_EN, label: 'All promo codes' },
+          ...sameLanguageGuides.linebet,
         ]
   }
 
@@ -81,10 +120,12 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
       ? [
           { href: '/bonus-888starz-btts221', label: 'Où saisir le code 888Starz btts221 ? Tutoriel d’application pas à pas' },
           { href: HUB_FR, label: 'Tous les codes promo' },
+          ...sameLanguageGuides['888starz'],
         ]
       : [
           { href: '/en/bonus-888starz-btts221', label: 'Where to enter the 888Starz btts221 code — step-by-step tutorial' },
           { href: HUB_EN, label: 'All promo codes' },
+          ...sameLanguageGuides['888starz'],
         ]
   }
 
@@ -94,10 +135,12 @@ export function buildPromoRelatedLinks(bookmaker: string, lang: PromoLang): Rela
       ? [
           { href: '/bonus-888starz', label: 'Code promo 888Starz btts221 : présentation de l’offre' },
           { href: HUB_FR, label: 'Tous les codes promo' },
+          ...sameLanguageGuides['888starz-tutorial'],
         ]
       : [
           { href: '/en/bonus-888starz', label: '888Starz promo code btts221: offer overview' },
           { href: HUB_EN, label: 'All promo codes' },
+          ...sameLanguageGuides['888starz-tutorial'],
         ]
   }
 

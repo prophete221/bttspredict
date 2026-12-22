@@ -371,6 +371,7 @@ export default function PromoRefonte({ brand, lang, variant = 'main', showDownlo
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle')
   const faq = getPromoFaq(brand, lang)
   const h1 = variant === 'tutorial' ? promoSeoTitle(brand, lang, 'tutorial') : promoSeoH1(brand, lang)
+  const h1CodeIndex = h1.indexOf(b.code)
 
   useEffect(() => { trackAffiliateAction(brand, 'promo_view', `promo:${brand}:${lang}`) }, [brand, lang])
 
@@ -390,7 +391,7 @@ export default function PromoRefonte({ brand, lang, variant = 'main', showDownlo
         )}
         <p className={styles.badge}>{t.badge} · {promoUpdatedLabel(lang)}</p>
         <img className={styles.logo} src={b.logo} alt={b.name} width={180} height={64} />
-        <h1 className={styles.title}>{h1}</h1>
+        <h1 className={styles.title}>{h1CodeIndex >= 0 ? <>{h1.slice(0, h1CodeIndex)}<bdi dir="ltr" className={styles.titleCode}>{b.code}</bdi>{h1.slice(h1CodeIndex + b.code.length)}</> : h1}</h1>
         <p className={styles.intro}>{t.intro}</p>
         <ul className={styles.facts}>{t.facts.map((f) => <li key={f}>{f}</li>)}</ul>
         <div className={styles.codeCard}>

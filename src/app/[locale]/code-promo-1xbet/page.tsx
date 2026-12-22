@@ -2,6 +2,7 @@ import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/bttsbet/Navbar'
+import Footer from '@/components/bttsbet/Footer'
 import OneXbetRefonte from '@/components/bttsbet/OneXbetRefonte'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
@@ -84,6 +85,7 @@ export default async function Localized1xbetPage({ params }: { params: Promise<{
         <OneXbetRefonte lang={lang} />
       </main>
       <PromoRelatedLinks bookmaker="1xbet" lang={lang} />
+      <Footer initialLocale={lang} />
     </>
   )
 }

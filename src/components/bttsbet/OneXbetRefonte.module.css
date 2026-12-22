@@ -258,3 +258,6 @@ h1.title{ font-size:clamp(2rem,6.4vw,3.4rem); line-height:1.04; letter-spacing:.
 .stickyCode:focus-visible,.stickyCta:focus-visible{ outline:3px solid var(--xbt-accent); outline-offset:2px; }
 
 .tier{ min-width:0; overflow-wrap:anywhere; }
+
+/* Code promo exact dans le H1 : jamais forcé en majuscules. */
+h1.title .titleCode { text-transform: none !important; }

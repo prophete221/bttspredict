@@ -2855,3 +2855,32 @@ body{position:static!important}
 body:has(.fi-nav-drawer){overflow-y:hidden!important}
 html body img{content-visibility:visible!important}
 html body #main-content#main-content .btx-live{content-visibility:visible!important;contain-intrinsic-size:none!important}
+
+
+/* v65 (2026-12-22) : consentement non couvrant. Le panneau reste au-dessus
+   du contenu défilant, mais sous la modale VIP (z-80), la navigation (z-90)
+   et le sticky promo mobile (z-40) ; il est posé au-dessus des barres fixes
+   mobiles et le contenu reçoit une réserve de défilement tant qu'il est là. */
+html body .cookie-consent-panel{
+  z-index:35!important;
+  inset-inline:8px!important;
+  inset-block-end:calc(152px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;
+  max-height:min(42dvh,calc(100dvh - 220px))!important;
+}
+html body:has(.cookie-consent-panel) #main-content{
+  padding-bottom:calc(280px + env(safe-area-inset-bottom,0px))!important;
+}
+@media (min-width:900px){
+  html body .cookie-consent-panel{inset-block-end:calc(76px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (min-width:1024px){
+  html body .cookie-consent-panel{
+    inset-inline-start:auto!important;
+    inset-inline-end:16px!important;
+    inset-block-end:16px!important;
+    width:min(440px,calc(100vw - 32px))!important;
+    max-height:min(58dvh,calc(100dvh - 32px))!important;
+  }
+  html body:has(.cookie-consent-panel) #main-content{padding-bottom:180px!important}
+}

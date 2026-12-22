@@ -6,6 +6,7 @@ import { useLanguage } from './LanguageSwitcher'
 import { localizedPath, translationsFor, type Locale } from '@/lib/i18n'
 import { LEGAL, FAQ_ITEMS, HOME_FAQ_ITEMS } from '@/lib/constants'
 import BrandMark from './BrandMark'
+import { isArabicRestoredPath } from '@/lib/arabic-restored-routes'
 
 /**
  * Footer plateforme — bloc marque (logo + positionnement + liens produit),
@@ -17,9 +18,10 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
   const { lang: detectedLang } = useLanguage()
   const lang = initialLocale ?? detectedLang
   const linkLocale: Locale = lang === 'ar' ? 'en' : lang
+  const routeLocale = (path: string): Locale => lang === 'ar' && isArabicRestoredPath(path) ? 'ar' : linkLocale
   const pathname = usePathname()
   const t = translationsFor(lang)
-  const home = localizedPath('/', linkLocale)
+  const home = localizedPath('/', routeLocale('/'))
   const isCorrectScorePage = pathname?.endsWith('/ai-correct-score-predictions') ?? false
   const isHomepage = pathname === '/' || pathname === '/en'
   const visibleFaqItems = lang === 'fr'
@@ -30,8 +32,8 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
     { label: t.home2.ftMatchs, href: `${home}#matchs` },
     { label: t.home2.ftHistory, href: localizedPath('/historique', linkLocale) },
     { label: t.home2.ftResults, href: localizedPath('/resultats-verifies', linkLocale) },
-    { label: t.home2.ftMethod, href: localizedPath('/methodologie', linkLocale) },
-    { label: t.home2.ftStats, href: localizedPath('/statistiques', linkLocale) },
+    { label: t.home2.ftMethod, href: localizedPath('/methodologie', routeLocale('/methodologie')) },
+    { label: t.home2.ftStats, href: localizedPath('/statistiques', routeLocale('/statistiques')) },
   ]
 
   const legalLinks = lang === 'fr'
@@ -65,7 +67,7 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
             <nav className="hp-footer-col" aria-label="Legal">
               <span className="hp-footer-col__title">{lang === 'en' ? 'Legal' : lang === 'ar' ? 'قانوني' : 'Légal'}</span>
               {legalLinks.map(l => (
-                <a key={l.href + l.label} href={localizedPath(l.href, linkLocale)} className="hp-footer-link">{l.label}</a>
+                <a key={l.href + l.label} href={localizedPath(l.href, routeLocale(l.href))} className="hp-footer-link">{l.label}</a>
               ))}
               <button
                 type="button"
@@ -90,11 +92,11 @@ export default function Footer({ initialLocale }: { initialLocale?: Locale } = {
             <div className="p-4 sm:p-5 rounded-xl text-center" style={{ backgroundColor: '#141C25', border: '1px solid #223041' }}>
               <p className="text-sm text-cendre leading-relaxed">
                 {lang === 'fr' ? (
-                  <>Consultez notre <a href={localizedPath('/resultats-verifies', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">historique des pronostics</a> et notre <a href={localizedPath('/methodologie', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">méthodologie</a> pour comprendre comment les sélections sont publiées et suivies.</>
+                  <>Consultez notre <a href={localizedPath('/resultats-verifies', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">historique des pronostics</a> et notre <a href={localizedPath('/methodologie', routeLocale('/methodologie'))} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">méthodologie</a> pour comprendre comment les sélections sont publiées et suivies.</>
                 ) : lang === 'en' ? (
-                  <>Explore our <a href={localizedPath('/resultats-verifies', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">prediction history</a> and <a href={localizedPath('/methodologie', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">methodology</a> to see how selections are published and tracked.</>
+                  <>Explore our <a href={localizedPath('/resultats-verifies', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">prediction history</a> and <a href={localizedPath('/methodologie', routeLocale('/methodologie'))} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">methodology</a> to see how selections are published and tracked.</>
                 ) : (
-                  <>اطّلع على <a href={localizedPath('/resultats-verifies', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">سجل التوقعات</a> و<a href={localizedPath('/methodologie', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">منهجية العمل</a> لمعرفة كيفية نشر الاختيارات ومتابعة نتائجها.</>
+                  <>اطّلع على <a href={localizedPath('/resultats-verifies', linkLocale)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">سجل التوقعات</a> و<a href={localizedPath('/methodologie', routeLocale('/methodologie'))} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">منهجية العمل</a> لمعرفة كيفية نشر الاختيارات ومتابعة نتائجها.</>
                 )}
               </p>
             </div>

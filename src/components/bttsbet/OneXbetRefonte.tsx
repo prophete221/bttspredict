@@ -236,7 +236,7 @@ export default function OneXbetRefonte({
             {titleIndex >= 0 ? (
               <>
                 {title.slice(0, titleIndex)}
-                <bdi dir="ltr">{code}</bdi>
+                <bdi dir="ltr" className={styles.titleCode}>{code}</bdi>
                 {title.slice(titleIndex + code.length)}
               </>
             ) : (

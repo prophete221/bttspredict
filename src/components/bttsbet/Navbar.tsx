@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation'
 import { BOOKMAKERS } from '@/lib/constants'
 import LanguageSwitcher, { useLanguage } from './LanguageSwitcher'
 import { localizedPath, translationsFor, type Locale } from '@/lib/i18n'
-import { isArabicPromoPath } from '@/lib/arabic-promo-routes'
 import { isVipAvailable } from '@/lib/locale-route-policy'
 import { trackAffiliateCodeCopy } from '@/lib/affiliateTracking'
 import { copyTextToClipboard } from '@/lib/clipboard'
@@ -97,25 +96,25 @@ function NavigationContent() {
   const [collapsed, setCollapsed] = useState(false)
   const [dataToday, setDataToday] = useState(false)
   const nonPromoLocale: Locale = lang === 'ar' ? 'en' : lang
-  const promoLocale: Locale = lang === 'ar' && isArabicPromoPath(pathname) ? 'ar' : nonPromoLocale
+  const promoLocale: Locale = lang
 
   const paths = useMemo(() => ({
-    home: localizedPath('/', nonPromoLocale),
-    btts: localizedPath('/btts/predictions/today', nonPromoLocale),
-    over: localizedPath('/over-2-5/predictions/today', nonPromoLocale),
-    combined: localizedPath('/btts-and-over-2-5-predictions-today', nonPromoLocale),
-    score: localizedPath('/ai-correct-score-predictions', nonPromoLocale),
+    home: localizedPath('/', lang),
+    btts: localizedPath('/btts/predictions/today', lang),
+    over: localizedPath('/over-2-5/predictions/today', lang),
+    combined: localizedPath('/btts-and-over-2-5-predictions-today', lang),
+    score: localizedPath('/ai-correct-score-predictions', lang),
     results: localizedPath('/resultats-verifies', nonPromoLocale),
-    stats: localizedPath('/statistiques', nonPromoLocale),
+    stats: localizedPath('/statistiques', lang),
     history: localizedPath('/historique', nonPromoLocale),
-    method: localizedPath('/methodologie', nonPromoLocale),
+    method: localizedPath('/methodologie', lang),
     vip: localizedPath('/vip', lang),
     promo1xbet: localizedPath('/code-promo-1xbet', promoLocale),
     promolinebet: localizedPath('/code-promo-linebet', promoLocale),
     promomelbet: localizedPath('/code-promo-melbet', promoLocale),
     promo888: localizedPath('/bonus-888starz', promoLocale),
     guide: localizedPath('/btts-c-est-quoi', nonPromoLocale),
-    responsible: localizedPath('/jouer-responsable', nonPromoLocale),
+    responsible: localizedPath('/jouer-responsable', lang),
     terms: localizedPath('/cgu', nonPromoLocale),
     privacy: localizedPath('/politique-confidentialite', nonPromoLocale),
     legal: localizedPath('/mentions-legales', nonPromoLocale),

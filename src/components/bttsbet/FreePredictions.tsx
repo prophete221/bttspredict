@@ -166,6 +166,9 @@ function cleanPublicNarrative(value: unknown, locale: 'fr' | 'en'): string | und
   return value
     .replace(/\((?:empirical_btts|empirical_over25|btts_rate|over25_rate)\)/g, '')
     .replace(/\b(empirical_btts|empirical_over25|btts_rate|over25_rate)\b/g, (key) => labels[key as keyof typeof labels])
+    .replace(/\btaux de taux\b/gi, 'taux')
+    .replace(/\bL['’]taux\b/g, 'Le taux')
+    .replace(/\bl['’]taux\b/g, 'le taux')
     .replace(/ {2,}/g, ' ')
     .trim()
 }

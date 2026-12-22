@@ -2,6 +2,7 @@ import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/bttsbet/Navbar'
+import Footer from '@/components/bttsbet/Footer'
 import PromoRefonte from '@/components/bttsbet/PromoRefonte'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 import { buildPromoFaqJsonLd } from '@/lib/promo-faq'
@@ -75,6 +76,7 @@ export default async function LocalizedLinebetPage({ params }: { params: Promise
       <Navbar />
       <main id="main-content"><PromoRefonte brand="linebet" lang={lang} /></main>
       <PromoRelatedLinks bookmaker="linebet" lang={lang} />
+      <Footer initialLocale={lang} />
     </>
   )
 }
