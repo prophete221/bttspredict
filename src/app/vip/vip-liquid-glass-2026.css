@@ -622,3 +622,12 @@ html body .vip-assistance__button{
   font-weight:900;font-size:14.5px;border:1px solid rgba(255,232,170,.75);
   box-shadow:0 10px 26px rgba(227,185,89,.28)}
 html body .vip-assistance__button:focus-visible{outline:3px solid #ffe8aa;outline-offset:3px}
+
+/* Connexion Space VIP (2026-12-22) : barre compacte au-dessus du hero,
+   bouton doré vip-assistance__button réutilisé, visible mobile et RTL. */
+html body .vip-space-login{display:flex;justify-content:flex-end;padding-top:14px;margin-bottom:-12px}
+html body .vip-space-login__button{min-height:42px;padding:9px 16px;font-size:13.5px}
+@media(max-width:620px){
+  html body .vip-space-login{padding-top:10px;margin-bottom:-8px}
+  html body .vip-space-login__button{min-height:44px;padding:9px 14px;font-size:13px}
+}
