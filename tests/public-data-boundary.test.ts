@@ -209,7 +209,8 @@ describe('frontière publique des données VIP', () => {
     expect(exported.historyReviewRows.every((row: { provenanceVerified?: boolean; prediction?: string }) => row.provenanceVerified || !row.prediction)).toBe(true)
     expect(sourceFiles.map(file => createHash('sha256').update(fs.readFileSync(file)).digest('hex'))).toEqual(hashesBefore)
     expect(sanitizePublicData(exportDir, { staticExport: true, sourcePublicDir: sourceDir })).toBe(0)
-  })
+    // Test lourd : relit toutes les archives et projette deux fois.
+  }, 30_000)
 
   it('les pages match reprennent uniquement le pick courant avec provenance Gemini complète', () => {
     const root = workspace()
