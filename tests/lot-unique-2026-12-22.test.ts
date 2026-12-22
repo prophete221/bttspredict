@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -27,6 +28,8 @@ describe('lot unique 2026-12-22 — barre fixe, chiffres, 3 niveaux', () => {
     expect(JSON.stringify(history?.stats)).not.toContain('67.2')
     expect(JSON.stringify(history?.pickStats)).not.toContain('67.2')
     expect(JSON.stringify(history?.pickStats)).not.toContain('67.1')
+    const client = fs.readFileSync('src/app/statistiques/StatistiquesClient.tsx', 'utf8')
+    expect(client).toContain("fetch('/win-history-public.json')")
   })
 
   it('shell mobile contenu seul défilant, barre hors scroll, desktop inchangé', () => {
