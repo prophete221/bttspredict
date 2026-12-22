@@ -68,7 +68,7 @@ export default function VipWinHistory({ onUnlock }: { onUnlock: () => void }) {
 
   useEffect(() => {
     let active = true
-    fetch('/win-history.json', { cache: 'no-store' })
+    fetch('/win-history-public.json', { cache: 'no-store' })
       .then((response) => {
         if (!response.ok) throw new Error('Main history is unavailable')
         return response.json() as Promise<HistoryPayload>

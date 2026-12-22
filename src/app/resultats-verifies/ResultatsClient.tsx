@@ -119,7 +119,7 @@ export default function ResultatsClient({ initialData, archiveSummary }: { initi
 
   useEffect(() => {
     if (data) return
-    fetch('/win-history.json').then(r => r.json()).then(d => { if (d?.geminiOnly === true) setData(d) }).catch(() => {})
+    fetch('/win-history-public.json').then(r => r.json()).then(d => { if (d?.geminiOnly === true) setData(d) }).catch(() => {})
   }, [data])
 
   if (!data || !data.stats) return <div className="text-center py-8 text-sm text-[#9DABBB]">{copy.loading}</div>

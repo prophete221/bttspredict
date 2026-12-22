@@ -121,7 +121,7 @@ export default function HistoriqueClient({ initialData, archiveSummary }: { init
 
   useEffect(() => {
     if (initialData) return
-    fetch('/win-history.json')
+    fetch('/win-history-public.json')
       .then(r => {
         if (!r.ok) throw new Error('Impossible de charger les données')
         return r.json()

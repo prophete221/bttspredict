@@ -147,7 +147,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
         if (!cancelled) setLoading(false)
       })
 
-    fetch('/win-history.json')
+    fetch('/win-history-public.json')
       .then(response => (response.ok ? response.json() : null))
       .then(hist => {
         if (cancelled || !hist) return

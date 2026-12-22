@@ -73,7 +73,7 @@ export function LeagueCoverage({ initialLocale }: { initialLocale?: Locale } = {
   useEffect(() => {
     let cancelled = false
     Promise.all([
-      fetch('/win-history.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/win-history-public.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
       fetch('/predictions.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]).then(([hist, pred]) => {
       if (cancelled) return

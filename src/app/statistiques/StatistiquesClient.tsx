@@ -128,7 +128,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
 
   useEffect(() => {
     if (initialData) return
-    fetch('/win-history.json')
+    fetch('/win-history-public.json')
       .then(r => { if (!r.ok) throw new Error('HTTP error'); return r.json() })
       .then(d => { if (d?.geminiOnly !== true) throw new Error('Verified history is unavailable'); setData(d) })
       .catch(() => setFailed(true))
@@ -139,7 +139,7 @@ export default function StatistiquesClient({ initialData, archiveSummary }: { in
       <Shell>
         <div className="max-w-4xl mx-auto px-4 py-20 text-center">
           <p className="text-sm text-[#F87171] mb-3">{copy.error}</p>
-          <button onClick={() => { setFailed(false); fetch('/win-history.json').then(r => r.json()).then(d => { if (d?.geminiOnly !== true) throw new Error('Verified history is unavailable'); setData(d) }).catch(() => setFailed(true)) }}
+          <button onClick={() => { setFailed(false); fetch('/win-history-public.json').then(r => r.json()).then(d => { if (d?.geminiOnly !== true) throw new Error('Verified history is unavailable'); setData(d) }).catch(() => setFailed(true)) }}
             className="mt-4 px-4 py-2 rounded-[10px] text-sm font-bold" style={{ backgroundColor: '#2F7DFF', color: '#FFFFFF' }}>
             {copy.retry}
           </button>

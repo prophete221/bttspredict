@@ -56,7 +56,7 @@ export default function StatsDashboard() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/win-history.json')
+    fetch('/win-history-public.json')
       .then(r => r.json())
       .then(d => { if (d?.geminiOnly === true) setData(d); setLoading(false) })
       .catch(() => setLoading(false))

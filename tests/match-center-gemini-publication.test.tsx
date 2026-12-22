@@ -216,7 +216,7 @@ describe('Match Center Gemini-only publication', () => {
 
     await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(1))
     expect(container.textContent).toContain('Feed First Home')
-    expect(fetchMock).toHaveBeenCalledWith('/win-history.json')
+    expect(fetchMock).toHaveBeenCalledWith('/win-history-public.json')
   })
 
   it('covers every current public-feed Gemini card with a generated FR/EN Match route', () => {

@@ -5,7 +5,7 @@ const history = readFileSync('src/app/vip/VipWinHistory.tsx', 'utf8')
 
 describe('VIP history publication truthfulness', () => {
   it('uses the requested main archive and the verified-win-only selector', () => {
-    expect(history).toContain("fetch('/win-history.json'")
+    expect(history).toContain("fetch('/win-history-public.json'")
     expect(history).toContain('selectWonMainHistoryEntries')
     expect(history).toContain('groupWonMainHistoryByDate')
   })
