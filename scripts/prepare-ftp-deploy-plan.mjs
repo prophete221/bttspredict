@@ -277,18 +277,8 @@ function main() {
     `--now=${now}`,
   ])
 
-  if (includeRenderedPages) {
-    // La refonte ne modifie aucun signal SEO : restaurer les fichiers live exacts
-    // avant de recalculer le manifeste et ne pas les inclure dans l'allowlist.
-    const preservedRoots = [
-      ['robots.txt', path.join(predeployDir, 'robots.txt')],
-      ['sitemap.xml', previousSitemapPath],
-    ]
-    for (const [name, source] of preservedRoots) {
-      if (!fs.existsSync(source) || fs.statSync(source).size === 0) throw new Error(`Racine SEO distante absente en code-only : ${name}`)
-      fs.copyFileSync(source, path.join(outDir, name))
-    }
-  }
+  // Site-wide aussi : publier robots/sitemap du build (filtre), sinon verify-live
+  // rejette l'ancien sitemap et rollback. Aucune restauration des racines live.
 
   // Le sitemap filtré doit refléter l'empreinte réellement publiée. .htaccess
   // reste celui du build et est exclu de l'action FTPS; il est remplacé ensuite
@@ -315,7 +305,7 @@ function main() {
     `--include-rendered-pages=${includeRenderedPages}`,
   ])
   const manifest = JSON.parse(fs.readFileSync(currentManifestPath, 'utf8'))
-  const { state: seedState, report: stateReport } = buildSafeStateSeed(baseState, manifest, includeRenderedPages ? [] : [...FORCE_UPLOAD], { preserveSeoRoots: includeRenderedPages })
+  const { state: seedState, report: stateReport } = buildSafeStateSeed(baseState, manifest, [...FORCE_UPLOAD], { preserveSeoRoots: false })
 
   fs.mkdirSync(path.dirname(stateSeedPath), { recursive: true })
   fs.writeFileSync(stateSeedPath, `${JSON.stringify(seedState)}\n`)
@@ -350,8 +340,8 @@ function main() {
     matchOnlyInventoryUsedForDiff: false,
   }
   stateReport.htaccessSource = 'build/.htaccess; excluded from FTP-Deploy and published after success through the historical temporary-upload + rename method'
-  stateReport.robotsSource = includeRenderedPages ? 'site-wide code-only: live robots.txt preserved; no SEO root file upload' : 'build/public/robots.txt; its state entry is omitted so the new content is uploaded'
-  stateReport.sitemapSource = includeRenderedPages ? 'site-wide code-only: live sitemap.xml preserved; no sitemap or canonical/URL signal update' : 'build sitemap merged with the previous remote sitemap; Match routes and Arabic routes outside the restored/promo allowlist and owner-excluded pages are removed, while current build URLs replace their previous entries; its state entry is omitted so the filtered sitemap is uploaded'
+  stateReport.robotsSource = 'build/public/robots.txt; its state entry is omitted so the new content is uploaded (site-wide included)'
+  stateReport.sitemapSource = 'build sitemap merged with the previous remote sitemap; Match routes and Arabic routes outside the restored/promo allowlist and owner-excluded pages are removed, while current build URLs replace their previous entries; its state entry is omitted so the filtered sitemap is uploaded (site-wide included)'
   fs.writeFileSync(path.join(outDir, 'ftp-action-state-report.json'), `${JSON.stringify(stateReport, null, 2)}\n`)
 
   console.log(`[ftp-plan] state=${baseStateSource}; local=${stateReport.currentExportFileCount} published paths; ${stateReport.retainedRecordCount}/${stateReport.baseRecordCount} state records retained; ${stateReport.droppedRemoteOnlyRecordCount} remote-only records excluded from action; force uploads=${[...FORCE_UPLOAD].join(', ')}`)
