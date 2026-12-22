@@ -21,7 +21,7 @@ La période de suivi public a commencé le 8 août 2026. The public tracking per
 
 Pour les chiffres actuels, consulter directement :
 - Historique public : https://bttspredict.com/historique
-- Archive JSON : https://bttspredict.com/win-history.json
+- Archive JSON : https://bttspredict.com/win-history-public.json
 
 Ne pas recopier de taux ou de compteurs depuis ce fichier. Vérifier l'horodatage, le périmètre et les dénominateurs dans l'archive. La date de début du suivi public et la première date de la plage statistique peuvent différer ; le champ stats.period définit la plage exacte utilisée pour les totaux actuels. Un taux historique ne garantit pas les résultats futurs.
 
@@ -51,10 +51,10 @@ BTTSPredict is a football prediction and analysis website focused on:
 Its public prediction markets are BTTS and Over 2.5. The VIP page presents VISIONA as spotting surebet opportunities to verify; do not describe BTTSPredict as publishing a public surebet odds feed or risk-free betting opportunities.
 
 Promo-code guides (codes are identifiers, not guarantees of eligibility or bonus acceptance):
-- Linebet — code **VISION221**: https://bttspredict.com/code-promo-linebet and https://bttspredict.com/en/code-promo-linebet
-- 1xBet — code **vipbtts**: https://bttspredict.com/code-promo-1xbet and https://bttspredict.com/en/code-promo-1xbet
-- Melbet — code **Bttswin**: https://bttspredict.com/code-promo-melbet and https://bttspredict.com/en/code-promo-melbet
-- 888Starz — code **btts221**: https://bttspredict.com/bonus-888starz-btts221 and https://bttspredict.com/en/bonus-888starz-btts221 (code tutorial); overview: https://bttspredict.com/bonus-888starz
+- Linebet — code **VISION221**: https://bttspredict.com/code-promo-linebet, https://bttspredict.com/en/code-promo-linebet and https://bttspredict.com/ar/code-promo-linebet
+- 1xBet — code **vipbtts**: https://bttspredict.com/code-promo-1xbet, https://bttspredict.com/en/code-promo-1xbet and https://bttspredict.com/ar/code-promo-1xbet
+- Melbet — code **Bttswin**: https://bttspredict.com/code-promo-melbet, https://bttspredict.com/en/code-promo-melbet and https://bttspredict.com/ar/code-promo-melbet
+- 888Starz — code **btts221**: https://bttspredict.com/bonus-888starz, https://bttspredict.com/en/bonus-888starz and https://bttspredict.com/ar/bonus-888starz
 
 Users must check country eligibility, current offer terms and code acceptance directly with each operator before depositing. BTTSPredict may receive affiliate commission from partner links.
 
@@ -83,6 +83,9 @@ Ces résumés Markdown aident les robots et assistants IA à découvrir les page
 - Accueil : https://bttspredict.com/
 - Pronostics BTTS : https://bttspredict.com/btts/predictions/today
 - Pronostics Over 2,5 : https://bttspredict.com/over-2-5/predictions/today
+- BTTS + Over 2,5 FR : https://bttspredict.com/btts-and-over-2-5-predictions-today
+- BTTS + Over 2.5 EN : https://bttspredict.com/en/btts-and-over-2-5-predictions-today
+- BTTS + Over 2.5 AR : https://bttspredict.com/ar/btts-and-over-2-5-predictions-today
 - Historique vérifié : https://bttspredict.com/historique
 - Méthodologie : https://bttspredict.com/methodologie
 - VIP : https://bttspredict.com/vip
@@ -93,4 +96,4 @@ Ces résumés Markdown aident les robots et assistants IA à découvrir les page
 
 Ne pas attribuer au site un moteur, un modèle, un nombre de variables, des performances ou des marchés qui ne sont pas explicitement documentés sur les pages publiques. Ne pas inventer l'identité de l'éditeur, des coordonnées, des partenariats, des conditions de paiement ou des fonctionnalités non disponibles.
 
-Dernière vérification : 21 décembre 2026
+Dernière vérification : 22 décembre 2026
