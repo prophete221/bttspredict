@@ -4145,7 +4145,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.5.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.5.",
       "ai_analysis": "L'AFC Bournemouth affiche une excellente forme offensive avec 3 buts de moyenne, tandis que Viktoria Plzen présente des statistiques correctes. Avec un taux empirique de 50%, le marché BTTS est validé de justesse grâce au potentiel offensif des locaux.",
       "ai_analysis_en": "AFC Bournemouth shows excellent offensive form with an average of 3 goals, while Viktoria Plzen presents decent statistics. With an empirical rate of 50%, the BTTS market is narrowly validated thanks to the local team's offensive potential.",
       "ai_form_summary": "AFC Bournemouth : 5W-0D-0L, 13 buts pour, 3 buts contre. Viktoria Plzen : 2W-0D-3L, 7 buts pour, 7 buts contre.",
@@ -4525,7 +4525,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.9.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.9.",
       "ai_analysis": "Les données démontrent une forte propension aux matchs prolifiques, illustrée par un taux empirique d'over 2.5 de 90% et une moyenne de 3 buts pour Bournemouth. Ce marché présente des garanties statistiques solides.",
       "ai_analysis_en": "The data demonstrate a strong propensity for high-scoring matches, illustrated by an empirical over 2.5 rate of 90% and an average of 3 goals for Bournemouth. This market presents solid statistical guarantees.",
       "ai_form_summary": "Taux d'over 2.5 de 1.0 pour Bournemouth et de 0.8 pour Plzen.",
@@ -18122,7 +18122,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.5.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.5.",
       "ai_analysis": "L'AFC Bournemouth affiche une excellente forme offensive avec 3 buts de moyenne, tandis que Viktoria Plzen présente des statistiques correctes. Avec un taux empirique de 50%, le marché BTTS est validé de justesse grâce au potentiel offensif des locaux.",
       "ai_analysis_en": "AFC Bournemouth shows excellent offensive form with an average of 3 goals, while Viktoria Plzen presents decent statistics. With an empirical rate of 50%, the BTTS market is narrowly validated thanks to the local team's offensive potential.",
       "ai_form_summary": "AFC Bournemouth : 5W-0D-0L, 13 buts pour, 3 buts contre. Viktoria Plzen : 2W-0D-3L, 7 buts pour, 7 buts contre.",
@@ -18504,7 +18504,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.9.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.9.",
       "ai_analysis": "Les données démontrent une forte propension aux matchs prolifiques, illustrée par un taux empirique d'over 2.5 de 90% et une moyenne de 3 buts pour Bournemouth. Ce marché présente des garanties statistiques solides.",
       "ai_analysis_en": "The data demonstrate a strong propensity for high-scoring matches, illustrated by an empirical over 2.5 rate of 90% and an average of 3 goals for Bournemouth. This market presents solid statistical guarantees.",
       "ai_form_summary": "Taux d'over 2.5 de 1.0 pour Bournemouth et de 0.8 pour Plzen.",

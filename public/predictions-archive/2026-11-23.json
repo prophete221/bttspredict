@@ -1123,7 +1123,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [
@@ -10511,7 +10511,7 @@
       "ai_form_summary_en": "San Jose: 1W-2D-2L (6 GF, 10 GA). Houston: 1W-2D-2L (4 GF, 6 GA).",
       "ai_reasons": [
         "Taux BTTS empirique modéré à 0.60 et taux Over 2.5 à 0.60",
-        "Houston Dynamo présente des statistiques de forme plus fermées (btts_rate à 0.4 sur 5 matchs)",
+        "Houston Dynamo présente des statistiques de forme plus fermées (taux BTTS à 0.4 sur 5 matchs)",
         "Équipes très proches au classement général (52 vs 51 points)"
       ],
       "ai_risks": [
@@ -14992,7 +14992,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [
@@ -24454,7 +24454,7 @@
       "ai_form_summary_en": "San Jose: 1W-2D-2L (6 GF, 10 GA). Houston: 1W-2D-2L (4 GF, 6 GA).",
       "ai_reasons": [
         "Taux BTTS empirique modéré à 0.60 et taux Over 2.5 à 0.60",
-        "Houston Dynamo présente des statistiques de forme plus fermées (btts_rate à 0.4 sur 5 matchs)",
+        "Houston Dynamo présente des statistiques de forme plus fermées (taux BTTS à 0.4 sur 5 matchs)",
         "Équipes très proches au classement général (52 vs 51 points)"
       ],
       "ai_risks": [

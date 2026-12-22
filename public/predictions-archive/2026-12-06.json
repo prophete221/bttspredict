@@ -16680,7 +16680,7 @@
         "Taux Over 2.5 empirique global de 60%"
       ],
       "ai_risks": [
-        "FC Cincinnati montre des matchs récents plus fermés (0.2 over25_rate)"
+        "FC Cincinnati montre des matchs récents plus fermés (0.2 taux Over 2,5)"
       ],
       "ai_confidence": "medium",
       "modelEngine": "gemini-stats-v1",
@@ -19987,7 +19987,7 @@
       "ai_abstain": false,
       "ai_market": "BTTS",
       "ai_key_fact": "Fiorentina a concédé 29 buts en 13 matchs de Serie A.",
-      "ai_analysis": "L'analyse de la forme récente de la Fiorentina montre un penchant pour les matchs où les deux équipes marquent (60% de btts_rate). Leur défense perméable (29 buts encaissés) laisse présager des opportunités pour Cagliari. Cependant, l'apport offensif restreint de Cagliari hors de ses bases (0.75 but/match) modère notre certitude. Un pari prudent car Cagliari montre de la fragilité offensive.",
+      "ai_analysis": "L'analyse de la forme récente de la Fiorentina montre un penchant pour les matchs où les deux équipes marquent (60% de taux BTTS). Leur défense perméable (29 buts encaissés) laisse présager des opportunités pour Cagliari. Cependant, l'apport offensif restreint de Cagliari hors de ses bases (0.75 but/match) modère notre certitude. Un pari prudent car Cagliari montre de la fragilité offensive.",
       "ai_analysis_en": "Fiorentina's recent form analysis shows a tendency for both teams to score (60% btts rate). Their porous defense (29 goals conceded) suggests opportunities for Cagliari. However, Cagliari's restricted offensive output away from home (0.75 goal/match) moderates our certainty. A cautious bet as Cagliari displays offensive fragility.",
       "ai_form_summary": "Fiorentina (1W-2D-2L, 8 GF, 10 GA) concède beaucoup; Cagliari (1W-0D-4L, 4 GF, 9 GA) en difficulté offensive.",
       "ai_form_summary_en": "Fiorentina (1W-2D-2L, 8 GF, 10 GA) concedes heavily; Cagliari (1W-0D-4L, 4 GF, 9 GA) struggles offensively.",
@@ -45951,7 +45951,7 @@
         "Taux Over 2.5 empirique global de 60%"
       ],
       "ai_risks": [
-        "FC Cincinnati montre des matchs récents plus fermés (0.2 over25_rate)"
+        "FC Cincinnati montre des matchs récents plus fermés (0.2 taux Over 2,5)"
       ],
       "ai_confidence": "medium",
       "modelEngine": "gemini-stats-v1",
@@ -49288,7 +49288,7 @@
       "ai_abstain": false,
       "ai_market": "BTTS",
       "ai_key_fact": "Fiorentina a concédé 29 buts en 13 matchs de Serie A.",
-      "ai_analysis": "L'analyse de la forme récente de la Fiorentina montre un penchant pour les matchs où les deux équipes marquent (60% de btts_rate). Leur défense perméable (29 buts encaissés) laisse présager des opportunités pour Cagliari. Cependant, l'apport offensif restreint de Cagliari hors de ses bases (0.75 but/match) modère notre certitude. Un pari prudent car Cagliari montre de la fragilité offensive.",
+      "ai_analysis": "L'analyse de la forme récente de la Fiorentina montre un penchant pour les matchs où les deux équipes marquent (60% de taux BTTS). Leur défense perméable (29 buts encaissés) laisse présager des opportunités pour Cagliari. Cependant, l'apport offensif restreint de Cagliari hors de ses bases (0.75 but/match) modère notre certitude. Un pari prudent car Cagliari montre de la fragilité offensive.",
       "ai_analysis_en": "Fiorentina's recent form analysis shows a tendency for both teams to score (60% btts rate). Their porous defense (29 goals conceded) suggests opportunities for Cagliari. However, Cagliari's restricted offensive output away from home (0.75 goal/match) moderates our certainty. A cautious bet as Cagliari displays offensive fragility.",
       "ai_form_summary": "Fiorentina (1W-2D-2L, 8 GF, 10 GA) concède beaucoup; Cagliari (1W-0D-4L, 4 GF, 9 GA) en difficulté offensive.",
       "ai_form_summary_en": "Fiorentina (1W-2D-2L, 8 GF, 10 GA) concedes heavily; Cagliari (1W-0D-4L, 4 GF, 9 GA) struggles offensively.",

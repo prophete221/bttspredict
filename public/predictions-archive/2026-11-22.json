@@ -4225,7 +4225,7 @@
       "ai_form_summary_en": "Burgos: 3W-1D-1L (8 goals for, 7 against). Albacete: 4W-0D-1L (9 goals for, 4 against).",
       "ai_reasons": [
         "Taux BTTS empirique de 0.7 fondé sur les données globales.",
-        "Forte propension au BTTS récent pour Burgos (btts_rate de 0.8).",
+        "Forte propension au BTTS récent pour Burgos (taux BTTS de 0.8).",
         "Indice formBTTS élevé à 70."
       ],
       "ai_risks": [
@@ -7467,7 +7467,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [
@@ -21704,7 +21704,7 @@
       "ai_form_summary_en": "Burgos: 3W-1D-1L (8 goals for, 7 against). Albacete: 4W-0D-1L (9 goals for, 4 against).",
       "ai_reasons": [
         "Taux BTTS empirique de 0.7 fondé sur les données globales.",
-        "Forte propension au BTTS récent pour Burgos (btts_rate de 0.8).",
+        "Forte propension au BTTS récent pour Burgos (taux BTTS de 0.8).",
         "Indice formBTTS élevé à 70."
       ],
       "ai_risks": [
@@ -24974,7 +24974,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [

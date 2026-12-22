@@ -16935,7 +16935,7 @@
       "ai_form_summary": "Real Madrid : 5V-0N-0L (13 BP, 2 BC). Celta Vigo : 1V-3N-1L (2 BP, 4 BC).",
       "ai_form_summary_en": "Real Madrid: 5W-0D-0L (13 GF, 2 GA). Celta Vigo: 1W-3D-1L (2 GF, 4 GA).",
       "ai_reasons": [
-        "Le taux empirique BTTS est faible à 30% avec un btts_rate à domicile de 40% et 20% à l'extérieur.",
+        "Le taux empirique BTTS est faible à 30% avec un taux BTTS à domicile de 40% et 20% à l'extérieur.",
         "Celta Vigo affiche une moyenne de buts à l'extérieur très faible (0.33), limitant les perspectives des deux équipes marquent.",
         "Malgré un taux Over 2.5 empirique à 60%, l'attaque visiteuse est trop peu prolifique pour valider un pari safe."
       ],
@@ -18047,7 +18047,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [
@@ -19576,7 +19576,7 @@
       "ai_form_summary_en": "Brentford (1W-2D-2L) has been involved in higher BTTS matches recently (60%), whereas Everton (2W-1D-2L) relies on a tighter defensive setup on the road.",
       "ai_reasons": [
         "Brentford affiche un taux BTTS de 0.6 lors de ses 5 derniers matchs.",
-        "L'empirical_btts global s'établit à 0.5 sur l'échantillon analysé.",
+        "L'taux BTTS observé global s'établit à 0.5 sur l'échantillon analysé.",
         "Brentford concède 11 buts en 10 matchs de championnat tandis qu'Everton en a encaissé 10."
       ],
       "ai_risks": [
@@ -40136,7 +40136,7 @@
       "ai_form_summary": "Real Madrid : 5V-0N-0L (13 BP, 2 BC). Celta Vigo : 1V-3N-1L (2 BP, 4 BC).",
       "ai_form_summary_en": "Real Madrid: 5W-0D-0L (13 GF, 2 GA). Celta Vigo: 1W-3D-1L (2 GF, 4 GA).",
       "ai_reasons": [
-        "Le taux empirique BTTS est faible à 30% avec un btts_rate à domicile de 40% et 20% à l'extérieur.",
+        "Le taux empirique BTTS est faible à 30% avec un taux BTTS à domicile de 40% et 20% à l'extérieur.",
         "Celta Vigo affiche une moyenne de buts à l'extérieur très faible (0.33), limitant les perspectives des deux équipes marquent.",
         "Malgré un taux Over 2.5 empirique à 60%, l'attaque visiteuse est trop peu prolifique pour valider un pari safe."
       ],
@@ -41256,7 +41256,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [
@@ -42800,7 +42800,7 @@
       "ai_form_summary_en": "Brentford (1W-2D-2L) has been involved in higher BTTS matches recently (60%), whereas Everton (2W-1D-2L) relies on a tighter defensive setup on the road.",
       "ai_reasons": [
         "Brentford affiche un taux BTTS de 0.6 lors de ses 5 derniers matchs.",
-        "L'empirical_btts global s'établit à 0.5 sur l'échantillon analysé.",
+        "L'taux BTTS observé global s'établit à 0.5 sur l'échantillon analysé.",
         "Brentford concède 11 buts en 10 matchs de championnat tandis qu'Everton en a encaissé 10."
       ],
       "ai_risks": [

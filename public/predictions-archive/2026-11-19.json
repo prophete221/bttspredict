@@ -2005,7 +2005,7 @@
       ],
       "ai_risks": [
         "Nancy n'a concédé que 2 buts lors de ses 5 derniers matchs, limitant la probabilité d'un score ouvert.",
-        "Le profil de Nancy (défense solide, attaque mesurée) contredit le profil plus ouvert de Dijon (btts_rate 0.8)."
+        "Le profil de Nancy (défense solide, attaque mesurée) contredit le profil plus ouvert de Dijon (taux BTTS 0.8)."
       ],
       "ai_confidence": "low",
       "modelEngine": "gemini-stats-v1",
@@ -13989,7 +13989,7 @@
       ],
       "ai_risks": [
         "Nancy n'a concédé que 2 buts lors de ses 5 derniers matchs, limitant la probabilité d'un score ouvert.",
-        "Le profil de Nancy (défense solide, attaque mesurée) contredit le profil plus ouvert de Dijon (btts_rate 0.8)."
+        "Le profil de Nancy (défense solide, attaque mesurée) contredit le profil plus ouvert de Dijon (taux BTTS 0.8)."
       ],
       "ai_confidence": "low",
       "modelEngine": "gemini-stats-v1",

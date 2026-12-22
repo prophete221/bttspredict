@@ -13040,7 +13040,7 @@
       "ai_form_summary_en": "Al Riyadh records 1W-1D-3L with 4 goals scored and 14 conceded. Al Ittihad records 2W-3D-0L with 7 goals scored and 4 conceded.",
       "ai_reasons": [
         "Le taux empirique de BTTS est de 0.5.",
-        "Al Ittihad a un btts_rate de 0.6 sur ses 5 derniers matchs."
+        "Al Ittihad a un taux BTTS de 0.6 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Al Riyadh a un taux de BTTS de 40% sur son échantillon"
@@ -13366,7 +13366,7 @@
       "ai_form_summary_en": "Al Ittihad favors tight matches with a low recent over 2.5 rate.",
       "ai_reasons": [
         "Le taux empirique d'over 2.5 est de 0.4.",
-        "Al Ittihad a un over25_rate de 0.2 sur ses 5 derniers matchs."
+        "Al Ittihad a un taux Over 2,5 de 0.2 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Al Riyadh a encaissé 14 buts, ce qui peut laisser des espaces."
@@ -13698,7 +13698,7 @@
       "ai_form_summary_en": "Al Hilal records 4W-1D-0L with 13 goals scored. Abha records 0W-3D-2L with 3 goals scored.",
       "ai_reasons": [
         "Le taux empirique de BTTS est de 0.6.",
-        "Al Hilal et Abha affichent tous deux un btts_rate de 0.6 sur leurs 5 derniers matchs."
+        "Al Hilal et Abha affichent tous deux un taux BTTS de 0.6 sur leurs 5 derniers matchs."
       ],
       "ai_risks": [
         "Abha a une attaque très faible avec seulement 3 buts marqués récemment."
@@ -14024,13 +14024,13 @@
         }
       },
       "ai_key_fact": "Le taux empirique d'over 2.5 est de 0.5.",
-      "ai_analysis": "L'évaluation de l'over 2.5 repose sur un taux empirique de 0.5 et la forte tendance d'Al Hilal (over25_rate de 0.8). Bien qu'Abha présente un profil défensif plus strict avec un taux de 0.2, la puissance offensive d'Al Hilal (2.25 buts de moyenne) peut à elle seule faire basculer le total au-delà de deux buts.",
+      "ai_analysis": "L'évaluation de l'over 2.5 repose sur un taux empirique de 0.5 et la forte tendance d'Al Hilal (taux Over 2,5 de 0.8). Bien qu'Abha présente un profil défensif plus strict avec un taux de 0.2, la puissance offensive d'Al Hilal (2.25 buts de moyenne) peut à elle seule faire basculer le total au-delà de deux buts.",
       "ai_analysis_en": "The over 2.5 evaluation relies on an empirical rate of 0.5 and Al Hilal's high 0.8 rate. Although Abha presents a stricter defensive profile, Al Hilal's offensive power can single-handedly push the total past two goals.",
       "ai_form_summary": "Al Hilal domine offensivement avec de nombreux matchs ouverts.",
       "ai_form_summary_en": "Al Hilal dominates offensively with numerous high-scoring matches.",
       "ai_reasons": [
         "Le taux empirique d'over 2.5 est de 0.5.",
-        "Al Hilal a un over25_rate de 0.8 sur ses 5 derniers matchs."
+        "Al Hilal a un taux Over 2,5 de 0.8 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Abha a un taux d'Over 2.5 de seulement 20% et une moyenne de 0.67 buts."
@@ -18363,7 +18363,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.4.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.4.",
       "ai_analysis": "L'analyse des derniers matchs indique un taux de BTTS de seulement 40% pour les deux formations. Jablonec marque 1 but par match en moyenne, tandis qu'Iberia 1999 est limité à 0.5 but. Ces statistiques offensives réduisent la probabilité que les deux équipes marquent dans cette rencontre de Ligue Conference.",
       "ai_analysis_en": "Analysis of recent matches indicates a BTTS rate of only 40% for both teams. Jablonec averages 1 goal per match, while Iberia 1999 is limited to 0.5 goals. These offensive statistics reduce the probability of both teams scoring in this Conference League fixture.",
       "ai_form_summary": "Jablonec : 1 victoire, 2 nuls, 2 défaites. Iberia : 1 victoire, 1 nul, 3 défaites.",
@@ -18711,7 +18711,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.6.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.6.",
       "ai_analysis": "L'analyse statistique montre un taux de BTTS de 60% pour ce match. SK Brann se distingue avec un taux de 80% et une moyenne offensive de 2.5 buts par rencontre. Bien que KAA Gent ait un profil plus prudent avec 5 buts marqués et 5 encaissés, la dynamique offensive de Brann pousse la probabilité du BTTS vers le oui.",
       "ai_analysis_en": "Statistical analysis shows a 60% BTTS rate for this match. SK Brann stands out with an 80% rate and an offensive average of 2.5 goals per fixture. Although KAA Gent has a more cautious profile with 5 goals scored and 5 conceded, Brann's offensive momentum drives the BTTS probability towards yes.",
       "ai_form_summary": "Gent : 2 victoires, 2 nuls, 1 défaite. Brann : 3 victoires, 1 nul, 1 défaite.",
@@ -19059,7 +19059,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.4.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.4.",
       "ai_analysis": "Le taux d'Over 2.5 observé est de 40%, mais la forte contribution offensive de SK Brann (2.5 buts de moyenne) équilibre les statistiques plus prudentes de KAA Gent. Les matchs récents de Brann s'avèrent souvent prolifiques, ce qui justifie l'examen de ce marché pour cette opposition de Ligue Conference.",
       "ai_analysis_en": "The observed Over 2.5 rate is 40%, but SK Brann's strong offensive contribution (2.5 goals average) balances KAA Gent's more cautious statistics. Brann's recent matches are often high-scoring, justifying the examination of this market for this Conference League clash.",
       "ai_form_summary": "Brann dynamise les rencontres avec une attaque prolifique.",
@@ -45589,7 +45589,7 @@
       "ai_form_summary_en": "Al Riyadh records 1W-1D-3L with 4 goals scored and 14 conceded. Al Ittihad records 2W-3D-0L with 7 goals scored and 4 conceded.",
       "ai_reasons": [
         "Le taux empirique de BTTS est de 0.5.",
-        "Al Ittihad a un btts_rate de 0.6 sur ses 5 derniers matchs."
+        "Al Ittihad a un taux BTTS de 0.6 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Al Riyadh a un taux de BTTS de 40% sur son échantillon"
@@ -45915,7 +45915,7 @@
       "ai_form_summary_en": "Al Ittihad favors tight matches with a low recent over 2.5 rate.",
       "ai_reasons": [
         "Le taux empirique d'over 2.5 est de 0.4.",
-        "Al Ittihad a un over25_rate de 0.2 sur ses 5 derniers matchs."
+        "Al Ittihad a un taux Over 2,5 de 0.2 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Al Riyadh a encaissé 14 buts, ce qui peut laisser des espaces."
@@ -46247,7 +46247,7 @@
       "ai_form_summary_en": "Al Hilal records 4W-1D-0L with 13 goals scored. Abha records 0W-3D-2L with 3 goals scored.",
       "ai_reasons": [
         "Le taux empirique de BTTS est de 0.6.",
-        "Al Hilal et Abha affichent tous deux un btts_rate de 0.6 sur leurs 5 derniers matchs."
+        "Al Hilal et Abha affichent tous deux un taux BTTS de 0.6 sur leurs 5 derniers matchs."
       ],
       "ai_risks": [
         "Abha a une attaque très faible avec seulement 3 buts marqués récemment."
@@ -46573,13 +46573,13 @@
         }
       },
       "ai_key_fact": "Le taux empirique d'over 2.5 est de 0.5.",
-      "ai_analysis": "L'évaluation de l'over 2.5 repose sur un taux empirique de 0.5 et la forte tendance d'Al Hilal (over25_rate de 0.8). Bien qu'Abha présente un profil défensif plus strict avec un taux de 0.2, la puissance offensive d'Al Hilal (2.25 buts de moyenne) peut à elle seule faire basculer le total au-delà de deux buts.",
+      "ai_analysis": "L'évaluation de l'over 2.5 repose sur un taux empirique de 0.5 et la forte tendance d'Al Hilal (taux Over 2,5 de 0.8). Bien qu'Abha présente un profil défensif plus strict avec un taux de 0.2, la puissance offensive d'Al Hilal (2.25 buts de moyenne) peut à elle seule faire basculer le total au-delà de deux buts.",
       "ai_analysis_en": "The over 2.5 evaluation relies on an empirical rate of 0.5 and Al Hilal's high 0.8 rate. Although Abha presents a stricter defensive profile, Al Hilal's offensive power can single-handedly push the total past two goals.",
       "ai_form_summary": "Al Hilal domine offensivement avec de nombreux matchs ouverts.",
       "ai_form_summary_en": "Al Hilal dominates offensively with numerous high-scoring matches.",
       "ai_reasons": [
         "Le taux empirique d'over 2.5 est de 0.5.",
-        "Al Hilal a un over25_rate de 0.8 sur ses 5 derniers matchs."
+        "Al Hilal a un taux Over 2,5 de 0.8 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Abha a un taux d'Over 2.5 de seulement 20% et une moyenne de 0.67 buts."
@@ -50934,7 +50934,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.4.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.4.",
       "ai_analysis": "L'analyse des derniers matchs indique un taux de BTTS de seulement 40% pour les deux formations. Jablonec marque 1 but par match en moyenne, tandis qu'Iberia 1999 est limité à 0.5 but. Ces statistiques offensives réduisent la probabilité que les deux équipes marquent dans cette rencontre de Ligue Conference.",
       "ai_analysis_en": "Analysis of recent matches indicates a BTTS rate of only 40% for both teams. Jablonec averages 1 goal per match, while Iberia 1999 is limited to 0.5 goals. These offensive statistics reduce the probability of both teams scoring in this Conference League fixture.",
       "ai_form_summary": "Jablonec : 1 victoire, 2 nuls, 2 défaites. Iberia : 1 victoire, 1 nul, 3 défaites.",
@@ -51284,7 +51284,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.6.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.6.",
       "ai_analysis": "L'analyse statistique montre un taux de BTTS de 60% pour ce match. SK Brann se distingue avec un taux de 80% et une moyenne offensive de 2.5 buts par rencontre. Bien que KAA Gent ait un profil plus prudent avec 5 buts marqués et 5 encaissés, la dynamique offensive de Brann pousse la probabilité du BTTS vers le oui.",
       "ai_analysis_en": "Statistical analysis shows a 60% BTTS rate for this match. SK Brann stands out with an 80% rate and an offensive average of 2.5 goals per fixture. Although KAA Gent has a more cautious profile with 5 goals scored and 5 conceded, Brann's offensive momentum drives the BTTS probability towards yes.",
       "ai_form_summary": "Gent : 2 victoires, 2 nuls, 1 défaite. Brann : 3 victoires, 1 nul, 1 défaite.",
@@ -51634,7 +51634,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.4.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.4.",
       "ai_analysis": "Le taux d'Over 2.5 observé est de 40%, mais la forte contribution offensive de SK Brann (2.5 buts de moyenne) équilibre les statistiques plus prudentes de KAA Gent. Les matchs récents de Brann s'avèrent souvent prolifiques, ce qui justifie l'examen de ce marché pour cette opposition de Ligue Conference.",
       "ai_analysis_en": "The observed Over 2.5 rate is 40%, but SK Brann's strong offensive contribution (2.5 goals average) balances KAA Gent's more cautious statistics. Brann's recent matches are often high-scoring, justifying the examination of this market for this Conference League clash.",
       "ai_form_summary": "Brann dynamise les rencontres avec une attaque prolifique.",
@@ -57475,7 +57475,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-5",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rioave-vs-benfica-2026-12-21",
@@ -57841,7 +57843,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-5",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "fcfamali-vs-fcporto-2026-12-21",
@@ -58223,7 +58227,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-4",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "fcfamali-vs-fcporto-2026-12-21",
@@ -58573,7 +58579,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-4",
+      "verifiedAt": "2026-12-22T20:43:31.703Z"
     },
     {
       "id": "alriyadh-vs-alhilal-2026-12-21",
@@ -62406,7 +62414,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-22T20:43:17.052Z"
     },
     {
       "id": "braga-vs-acadmico-2026-12-22",
@@ -62796,7 +62806,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-22T20:43:17.052Z"
     },
     {
       "id": "sporting-vs-estoril-2026-12-22",

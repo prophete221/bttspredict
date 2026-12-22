@@ -569,7 +569,7 @@
         "Le taux BTTS empirique de la rencontre est de 0.6, ce qui se situe dans une zone d'indécision par rapport aux profils contrastés des deux équipes."
       ],
       "ai_risks": [
-        "FC Nordsjælland propose des matchs ouverts (btts_rate 0.8, over25_rate 0.8) qui s'opposent directement à la solidité de Panathinaikos.",
+        "FC Nordsjælland propose des matchs ouverts (taux BTTS 0.8, taux Over 2,5 0.8) qui s'opposent directement à la solidité de Panathinaikos.",
         "Les cotes de match sont parfaitement équilibrées (2.60 pour chaque équipe), signalant une incertitude totale sur l'issue."
       ],
       "ai_confidence": "low",
@@ -3161,7 +3161,7 @@
       "ai_reasons": [
         "Al Faisaly affiche un taux BTTS de 0.8 sur ses 5 derniers matchs et de 0.6 empirique global.",
         "La défense d'Al Faisaly est très perméable avec 24 buts encaissés en 12 matchs de championnat.",
-        "L'empirical_btts s'établit à 0.6, ce qui soutient une probabilité correcte sur le marché."
+        "L'taux BTTS observé s'établit à 0.6, ce qui soutient une probabilité correcte sur le marché."
       ],
       "ai_risks": [
         "Al Diriyah a un taux BTTS récent de 0.4 et une moyenne de buts à l'extérieur de 0.67.",
@@ -16878,7 +16878,7 @@
         "Le taux BTTS empirique de la rencontre est de 0.6, ce qui se situe dans une zone d'indécision par rapport aux profils contrastés des deux équipes."
       ],
       "ai_risks": [
-        "FC Nordsjælland propose des matchs ouverts (btts_rate 0.8, over25_rate 0.8) qui s'opposent directement à la solidité de Panathinaikos.",
+        "FC Nordsjælland propose des matchs ouverts (taux BTTS 0.8, taux Over 2,5 0.8) qui s'opposent directement à la solidité de Panathinaikos.",
         "Les cotes de match sont parfaitement équilibrées (2.60 pour chaque équipe), signalant une incertitude totale sur l'issue."
       ],
       "ai_confidence": "low",
@@ -19496,7 +19496,7 @@
       "ai_reasons": [
         "Al Faisaly affiche un taux BTTS de 0.8 sur ses 5 derniers matchs et de 0.6 empirique global.",
         "La défense d'Al Faisaly est très perméable avec 24 buts encaissés en 12 matchs de championnat.",
-        "L'empirical_btts s'établit à 0.6, ce qui soutient une probabilité correcte sur le marché."
+        "L'taux BTTS observé s'établit à 0.6, ce qui soutient une probabilité correcte sur le marché."
       ],
       "ai_risks": [
         "Al Diriyah a un taux BTTS récent de 0.4 et une moyenne de buts à l'extérieur de 0.67.",

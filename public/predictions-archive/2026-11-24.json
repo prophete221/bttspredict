@@ -1114,7 +1114,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [
@@ -1852,7 +1852,7 @@
       "ai_form_summary_en": "Real Madrid: 4W, 13 goals for, 7 against, 100% BTTS. PSV Eindhoven: 1W-1D-2L, 3 goals for, 4 against, 50% BTTS.",
       "ai_reasons": [
         "Le Real Madrid affiche un taux BTTS empirique de 100% sur ses 4 derniers matchs.",
-        "L'empirical_btts global de la confrontation atteint 75%.",
+        "L'taux BTTS observé global de la confrontation atteint 75%.",
         "La défense du Real concède en moyenne 1,75 but par match sur l'échantillon (7 buts encaissés en 4 rencontres)."
       ],
       "ai_risks": [
@@ -2996,7 +2996,7 @@
       "ai_form_summary_en": "V-Varen Nagasaki: D-D-L-L-W (1W-2D-2L, 6 GF, 4 GA). Kawasaki Frontale: W-L-L-W-W (3W-0D-2L, 8 GF, 8 GA).",
       "ai_reasons": [
         "Taux empiriques modérés de 60% pour le BTTS et l'Over 2.5.",
-        "Signaux contradictoires entre la forme de V-Varen Nagasaki (btts_rate de 40% et over25_rate de 40%) et Kawasaki Frontale (80% pour les deux).",
+        "Signaux contradictoires entre la forme de V-Varen Nagasaki (taux BTTS de 40% et taux Over 2,5 de 40%) et Kawasaki Frontale (80% pour les deux).",
         "Moyennes de buts divergents entre une défense solide pour les locaux en forme et une attaque prolifique pour les visiteurs."
       ],
       "ai_risks": [
@@ -7791,7 +7791,7 @@
       "ai_form_summary_en": "Sheffield United: 3W-1D-1L, 7 goals for, 5 against, 60% BTTS. Southampton: 2W-2D-1L, 8 goals for, 5 against, 60% BTTS.",
       "ai_reasons": [
         "Les deux équipes affichent un taux BTTS de 60% sur leurs 5 derniers matchs respectifs.",
-        "L'empirical_btts de la confrontation est établi à 0.6.",
+        "L'taux BTTS observé de la confrontation est établi à 0.6.",
         "Sheffield United et Southampton possèdent tous deux des moyennes de buts proches ou supérieures à un but par match."
       ],
       "ai_risks": [
@@ -8537,7 +8537,7 @@
       "ai_form_summary_en": "Real Madrid: 4W, 13 goals for, 7 against, 100% BTTS. PSV Eindhoven: 1W-1D-2L, 3 goals for, 4 against, 50% BTTS.",
       "ai_reasons": [
         "Le Real Madrid affiche un taux BTTS empirique de 100% sur ses 4 derniers matchs.",
-        "L'empirical_btts global de la confrontation atteint 75%.",
+        "L'taux BTTS observé global de la confrontation atteint 75%.",
         "La défense du Real concède en moyenne 1,75 but par match sur l'échantillon (7 buts encaissés en 4 rencontres)."
       ],
       "ai_risks": [
@@ -9691,7 +9691,7 @@
       "ai_form_summary_en": "V-Varen Nagasaki: D-D-L-L-W (1W-2D-2L, 6 GF, 4 GA). Kawasaki Frontale: W-L-L-W-W (3W-0D-2L, 8 GF, 8 GA).",
       "ai_reasons": [
         "Taux empiriques modérés de 60% pour le BTTS et l'Over 2.5.",
-        "Signaux contradictoires entre la forme de V-Varen Nagasaki (btts_rate de 40% et over25_rate de 40%) et Kawasaki Frontale (80% pour les deux).",
+        "Signaux contradictoires entre la forme de V-Varen Nagasaki (taux BTTS de 40% et taux Over 2,5 de 40%) et Kawasaki Frontale (80% pour les deux).",
         "Moyennes de buts divergents entre une défense solide pour les locaux en forme et une attaque prolifique pour les visiteurs."
       ],
       "ai_risks": [

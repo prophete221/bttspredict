@@ -685,8 +685,8 @@
       "ai_key_fact": "Le taux empirique over 2.5 atteint 0.9 sur l'échantillon.",
       "ai_analysis": "Les données historiques récentes démontrent une forte moyenne de buts observés pour les deux équipes. Chelsea enregistre un taux de 1.0 d'excédent de 2.5 buts, tandis qu'Aston Villa atteint 0.8. Le taux empirique global de 0.9 soutient fortement la sélection d'au moins trois buts dans ce match. Les moyennes de buts observées s'alignent avec cette tendance.",
       "ai_analysis_en": "Recent historical data demonstrates a high average of observed goals for both teams. Chelsea records a 1.0 over 2.5 goals rate, while Aston Villa reaches 0.8. The overall empirical rate of 0.9 strongly supports the selection of at least three goals in this match. The observed goal averages align with this trend.",
-      "ai_form_summary": "Chelsea présente un over25_rate de 1.0 et Aston Villa de 0.8 sur 5 matchs.",
-      "ai_form_summary_en": "Chelsea has an over25_rate of 1.0 and Aston Villa 0.8 over 5 matches.",
+      "ai_form_summary": "Chelsea présente un taux Over 2,5 de 1.0 et Aston Villa de 0.8 sur 5 matchs.",
+      "ai_form_summary_en": "Chelsea has an Over 2.5 rate of 1.0 and Aston Villa 0.8 over 5 matches.",
       "ai_reasons": [
         "Le taux empirique over 2.5 est de 0.9.",
         "Chelsea a un taux over 2.5 de 1.0 sur ses 5 derniers matchs.",
@@ -7103,14 +7103,14 @@
         }
       },
       "ai_key_fact": "Le taux empirique combiné des deux équipes s'établit à 0.70 pour le BTTS.",
-      "ai_analysis": "Braga accueille Académico de Viseu avec un taux empirique BTTS de 0.70. Les statistiques récentes montrent que Braga a inscrit 10 buts et en a encaissé 6 lors de ses 5 derniers matchs. De son côté, Académico de Viseu affiche un taux de btts_rate de 0.80 sur ses 5 derniers matchs malgré un total de 5 buts marqués. Les données croisées soutiennent une probabilité modérée de voir les deux équipes marquer.",
-      "ai_analysis_en": "Braga hosts Académico de Viseu with an empirical BTTS rate of 0.70. Recent statistics show Braga scored 10 goals and conceded 6 in their last 5 matches. Meanwhile, Académico de Viseu records a btts_rate of 0.80 over their last 5 matches despite scoring 5 goals total. The cross-data supports a moderate probability for both teams to score.",
-      "ai_form_summary": "Braga : 3W-1D-1L, 10 buts pour, 6 contre, btts_rate 0.60. Académico de Viseu : 1W-1D-3L, 5 buts pour, 8 contre, btts_rate 0.80.",
-      "ai_form_summary_en": "Braga: 3W-1D-1L, 10 goals for, 6 against, btts_rate 0.60. Académico de Viseu: 1W-1D-3L, 5 goals for, 8 against, btts_rate 0.80.",
+      "ai_analysis": "Braga accueille Académico de Viseu avec un taux empirique BTTS de 0.70. Les statistiques récentes montrent que Braga a inscrit 10 buts et en a encaissé 6 lors de ses 5 derniers matchs. De son côté, Académico de Viseu affiche un taux de taux BTTS de 0.80 sur ses 5 derniers matchs malgré un total de 5 buts marqués. Les données croisées soutiennent une probabilité modérée de voir les deux équipes marquer.",
+      "ai_analysis_en": "Braga hosts Académico de Viseu with an empirical BTTS rate of 0.70. Recent statistics show Braga scored 10 goals and conceded 6 in their last 5 matches. Meanwhile, Académico de Viseu records a BTTS rate of 0.80 over their last 5 matches despite scoring 5 goals total. The cross-data supports a moderate probability for both teams to score.",
+      "ai_form_summary": "Braga : 3W-1D-1L, 10 buts pour, 6 contre, taux BTTS 0.60. Académico de Viseu : 1W-1D-3L, 5 buts pour, 8 contre, taux BTTS 0.80.",
+      "ai_form_summary_en": "Braga: 3W-1D-1L, 10 goals for, 6 against, BTTS rate 0.60. Académico de Viseu: 1W-1D-3L, 5 goals for, 8 against, BTTS rate 0.80.",
       "ai_reasons": [
         "Le taux empirique BTTS global est de 0.70 sur l'échantillon fourni.",
-        "Braga affiche un taux de btts_rate de 0.60 sur ses 5 derniers matchs.",
-        "Académico de Viseu présente un taux de btts_rate de 0.80 sur ses 5 derniers matchs."
+        "Braga affiche un taux de taux BTTS de 0.60 sur ses 5 derniers matchs.",
+        "Académico de Viseu présente un taux de taux BTTS de 0.80 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Braga a connu un match sans marquer récemment contre Rio Ave.",
@@ -7799,13 +7799,13 @@
         }
       },
       "ai_key_fact": "Le taux empirique BTTS est de 0.30, reflétant la solidité défensive de Sporting CP.",
-      "ai_analysis": "Sporting CP présente un taux btts_rate très faible de 0.20 sur ses 5 derniers matchs et n'a encaissé que 4 buts. Estoril éprouve de grandes difficultés offensives avec seulement 4 buts inscrits et une moyenne de 0.5 but par match. L'empirical_btts de 0.30 oriente clairement vers une sélection 'No'.",
-      "ai_analysis_en": "Sporting CP records a very low btts_rate of 0.20 over their last 5 matches, conceding only 4 goals. Estoril struggles offensively with just 4 goals scored and an away average of 0.5 goals per match. The empirical_btts of 0.30 clearly points towards a 'No' selection.",
-      "ai_form_summary": "Sporting CP : 4W-0D-1L, 10 buts pour, 4 contre, btts_rate 0.20. Estoril : 1W-1D-3L, 4 buts pour, 11 contre, btts_rate 0.40.",
-      "ai_form_summary_en": "Sporting CP: 4W-0D-1L, 10 goals for, 4 against, btts_rate 0.20. Estoril: 1W-1D-3L, 4 goals for, 11 against, btts_rate 0.40.",
+      "ai_analysis": "Sporting CP présente un taux taux BTTS très faible de 0.20 sur ses 5 derniers matchs et n'a encaissé que 4 buts. Estoril éprouve de grandes difficultés offensives avec seulement 4 buts inscrits et une moyenne de 0.5 but par match. L'taux BTTS observé de 0.30 oriente clairement vers une sélection 'No'.",
+      "ai_analysis_en": "Sporting CP records a very low BTTS rate of 0.20 over their last 5 matches, conceding only 4 goals. Estoril struggles offensively with just 4 goals scored and an away average of 0.5 goals per match. The observed BTTS rate of 0.30 clearly points towards a 'No' selection.",
+      "ai_form_summary": "Sporting CP : 4W-0D-1L, 10 buts pour, 4 contre, taux BTTS 0.20. Estoril : 1W-1D-3L, 4 buts pour, 11 contre, taux BTTS 0.40.",
+      "ai_form_summary_en": "Sporting CP: 4W-0D-1L, 10 goals for, 4 against, BTTS rate 0.20. Estoril: 1W-1D-3L, 4 goals for, 11 against, BTTS rate 0.40.",
       "ai_reasons": [
-        "Le taux empirique BTTS (empirical_btts) est de 0.30.",
-        "Sporting CP a un btts_rate de 0.20 sur ses 5 derniers matchs.",
+        "Le taux empirique BTTS est de 0.30.",
+        "Sporting CP a un taux BTTS de 0.20 sur ses 5 derniers matchs.",
         "Estoril a inscrit seulement 4 buts lors de ses 5 derniers matchs (goals_avg_away de 0.5)."
       ],
       "ai_risks": [
@@ -8862,15 +8862,15 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Everton a un taux de btts_rate de 1.00 sur ses 5 derniers matchs.",
-      "ai_analysis": "Everton et Sunderland affichent des indicateurs très favorables au BTTS Yes. L'empirical_btts atteint 0.80, et Everton a vu les deux équipes marquer dans l'intégralité de ses 5 derniers matchs. Avec une moyenne de 2 buts marqués par Everton à domicile, les conditions sont réunies pour un match animé.",
-      "ai_analysis_en": "Everton and Sunderland show very favorable indicators for BTTS Yes. The empirical_btts reaches 0.80, and Everton saw both teams score in all of their last 5 matches. With an average of 2 goals scored by Everton at home, conditions are set for an active match.",
-      "ai_form_summary": "Everton : 0W-2D-3L, 6 buts pour, 9 contre, btts_rate 1.00. Sunderland : 1W-2D-2L, 6 buts pour, 8 contre, btts_rate 0.60.",
-      "ai_form_summary_en": "Everton: 0W-2D-3L, 6 goals for, 9 against, btts_rate 1.00. Sunderland: 1W-2D-2L, 6 goals for, 8 against, btts_rate 0.60.",
+      "ai_key_fact": "Everton a un taux de taux BTTS de 1.00 sur ses 5 derniers matchs.",
+      "ai_analysis": "Everton et Sunderland affichent des indicateurs très favorables au BTTS Yes. L'taux BTTS observé atteint 0.80, et Everton a vu les deux équipes marquer dans l'intégralité de ses 5 derniers matchs. Avec une moyenne de 2 buts marqués par Everton à domicile, les conditions sont réunies pour un match animé.",
+      "ai_analysis_en": "Everton and Sunderland show very favorable indicators for BTTS Yes. The observed BTTS rate reaches 0.80, and Everton saw both teams score in all of their last 5 matches. With an average of 2 goals scored by Everton at home, conditions are set for an active match.",
+      "ai_form_summary": "Everton : 0W-2D-3L, 6 buts pour, 9 contre, taux BTTS 1.00. Sunderland : 1W-2D-2L, 6 buts pour, 8 contre, taux BTTS 0.60.",
+      "ai_form_summary_en": "Everton: 0W-2D-3L, 6 goals for, 9 against, BTTS rate 1.00. Sunderland: 1W-2D-2L, 6 goals for, 8 against, BTTS rate 0.60.",
       "ai_reasons": [
-        "Le taux empirique BTTS (empirical_btts) est de 0.80.",
-        "Everton affiche un btts_rate parfait de 1.00 sur ses 5 derniers matchs.",
-        "Sunderland présente un btts_rate de 0.60 sur ses 5 derniers matchs."
+        "Le taux empirique BTTS est de 0.80.",
+        "Everton affiche un taux BTTS parfait de 1.00 sur ses 5 derniers matchs.",
+        "Sunderland présente un taux BTTS de 0.60 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Sunderland a parfois du mal à concrétiser ses occasions à l'extérieur.",
@@ -12654,7 +12654,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "chelsea-vs-astonvil-2026-12-21",
@@ -12981,8 +12983,8 @@
       "ai_key_fact": "Le taux empirique over 2.5 atteint 0.9 sur l'échantillon.",
       "ai_analysis": "Les données historiques récentes démontrent une forte moyenne de buts observés pour les deux équipes. Chelsea enregistre un taux de 1.0 d'excédent de 2.5 buts, tandis qu'Aston Villa atteint 0.8. Le taux empirique global de 0.9 soutient fortement la sélection d'au moins trois buts dans ce match. Les moyennes de buts observées s'alignent avec cette tendance.",
       "ai_analysis_en": "Recent historical data demonstrates a high average of observed goals for both teams. Chelsea records a 1.0 over 2.5 goals rate, while Aston Villa reaches 0.8. The overall empirical rate of 0.9 strongly supports the selection of at least three goals in this match. The observed goal averages align with this trend.",
-      "ai_form_summary": "Chelsea présente un over25_rate de 1.0 et Aston Villa de 0.8 sur 5 matchs.",
-      "ai_form_summary_en": "Chelsea has an over25_rate of 1.0 and Aston Villa 0.8 over 5 matches.",
+      "ai_form_summary": "Chelsea présente un taux Over 2,5 de 1.0 et Aston Villa de 0.8 sur 5 matchs.",
+      "ai_form_summary_en": "Chelsea has an Over 2.5 rate of 1.0 and Aston Villa 0.8 over 5 matches.",
       "ai_reasons": [
         "Le taux empirique over 2.5 est de 0.9.",
         "Chelsea a un taux over 2.5 de 1.0 sur ses 5 derniers matchs.",
@@ -13011,7 +13013,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "athletic-vs-realbeti-2026-12-21",
@@ -13357,7 +13361,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "athletic-vs-realbeti-2026-12-21",
@@ -13703,7 +13709,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rcceltaf-vs-eldense-2026-12-21",
@@ -14007,7 +14015,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rcceltaf-vs-eldense-2026-12-21",
@@ -14311,7 +14321,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rioave-vs-benfica-2026-12-21",
@@ -14659,7 +14671,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-5",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rioave-vs-benfica-2026-12-21",
@@ -15007,7 +15021,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-5",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "fcfamali-vs-fcporto-2026-12-21",
@@ -15389,7 +15405,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-4",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "alriyadh-vs-alhilal-2026-12-21",
@@ -19399,14 +19417,14 @@
         }
       },
       "ai_key_fact": "Le taux empirique combiné des deux équipes s'établit à 0.70 pour le BTTS.",
-      "ai_analysis": "Braga accueille Académico de Viseu avec un taux empirique BTTS de 0.70. Les statistiques récentes montrent que Braga a inscrit 10 buts et en a encaissé 6 lors de ses 5 derniers matchs. De son côté, Académico de Viseu affiche un taux de btts_rate de 0.80 sur ses 5 derniers matchs malgré un total de 5 buts marqués. Les données croisées soutiennent une probabilité modérée de voir les deux équipes marquer.",
-      "ai_analysis_en": "Braga hosts Académico de Viseu with an empirical BTTS rate of 0.70. Recent statistics show Braga scored 10 goals and conceded 6 in their last 5 matches. Meanwhile, Académico de Viseu records a btts_rate of 0.80 over their last 5 matches despite scoring 5 goals total. The cross-data supports a moderate probability for both teams to score.",
-      "ai_form_summary": "Braga : 3W-1D-1L, 10 buts pour, 6 contre, btts_rate 0.60. Académico de Viseu : 1W-1D-3L, 5 buts pour, 8 contre, btts_rate 0.80.",
-      "ai_form_summary_en": "Braga: 3W-1D-1L, 10 goals for, 6 against, btts_rate 0.60. Académico de Viseu: 1W-1D-3L, 5 goals for, 8 against, btts_rate 0.80.",
+      "ai_analysis": "Braga accueille Académico de Viseu avec un taux empirique BTTS de 0.70. Les statistiques récentes montrent que Braga a inscrit 10 buts et en a encaissé 6 lors de ses 5 derniers matchs. De son côté, Académico de Viseu affiche un taux de taux BTTS de 0.80 sur ses 5 derniers matchs malgré un total de 5 buts marqués. Les données croisées soutiennent une probabilité modérée de voir les deux équipes marquer.",
+      "ai_analysis_en": "Braga hosts Académico de Viseu with an empirical BTTS rate of 0.70. Recent statistics show Braga scored 10 goals and conceded 6 in their last 5 matches. Meanwhile, Académico de Viseu records a BTTS rate of 0.80 over their last 5 matches despite scoring 5 goals total. The cross-data supports a moderate probability for both teams to score.",
+      "ai_form_summary": "Braga : 3W-1D-1L, 10 buts pour, 6 contre, taux BTTS 0.60. Académico de Viseu : 1W-1D-3L, 5 buts pour, 8 contre, taux BTTS 0.80.",
+      "ai_form_summary_en": "Braga: 3W-1D-1L, 10 goals for, 6 against, BTTS rate 0.60. Académico de Viseu: 1W-1D-3L, 5 goals for, 8 against, BTTS rate 0.80.",
       "ai_reasons": [
         "Le taux empirique BTTS global est de 0.70 sur l'échantillon fourni.",
-        "Braga affiche un taux de btts_rate de 0.60 sur ses 5 derniers matchs.",
-        "Académico de Viseu présente un taux de btts_rate de 0.80 sur ses 5 derniers matchs."
+        "Braga affiche un taux de taux BTTS de 0.60 sur ses 5 derniers matchs.",
+        "Académico de Viseu présente un taux de taux BTTS de 0.80 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Braga a connu un match sans marquer récemment contre Rio Ave.",
@@ -19432,7 +19450,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-22T20:43:17.052Z"
     },
     {
       "id": "braga-vs-acadmico-2026-12-22",
@@ -19780,7 +19800,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-22T20:43:17.052Z"
     },
     {
       "id": "sporting-vs-estoril-2026-12-22",
@@ -20095,13 +20117,13 @@
         }
       },
       "ai_key_fact": "Le taux empirique BTTS est de 0.30, reflétant la solidité défensive de Sporting CP.",
-      "ai_analysis": "Sporting CP présente un taux btts_rate très faible de 0.20 sur ses 5 derniers matchs et n'a encaissé que 4 buts. Estoril éprouve de grandes difficultés offensives avec seulement 4 buts inscrits et une moyenne de 0.5 but par match. L'empirical_btts de 0.30 oriente clairement vers une sélection 'No'.",
-      "ai_analysis_en": "Sporting CP records a very low btts_rate of 0.20 over their last 5 matches, conceding only 4 goals. Estoril struggles offensively with just 4 goals scored and an away average of 0.5 goals per match. The empirical_btts of 0.30 clearly points towards a 'No' selection.",
-      "ai_form_summary": "Sporting CP : 4W-0D-1L, 10 buts pour, 4 contre, btts_rate 0.20. Estoril : 1W-1D-3L, 4 buts pour, 11 contre, btts_rate 0.40.",
-      "ai_form_summary_en": "Sporting CP: 4W-0D-1L, 10 goals for, 4 against, btts_rate 0.20. Estoril: 1W-1D-3L, 4 goals for, 11 against, btts_rate 0.40.",
+      "ai_analysis": "Sporting CP présente un taux taux BTTS très faible de 0.20 sur ses 5 derniers matchs et n'a encaissé que 4 buts. Estoril éprouve de grandes difficultés offensives avec seulement 4 buts inscrits et une moyenne de 0.5 but par match. L'taux BTTS observé de 0.30 oriente clairement vers une sélection 'No'.",
+      "ai_analysis_en": "Sporting CP records a very low BTTS rate of 0.20 over their last 5 matches, conceding only 4 goals. Estoril struggles offensively with just 4 goals scored and an away average of 0.5 goals per match. The observed BTTS rate of 0.30 clearly points towards a 'No' selection.",
+      "ai_form_summary": "Sporting CP : 4W-0D-1L, 10 buts pour, 4 contre, taux BTTS 0.20. Estoril : 1W-1D-3L, 4 buts pour, 11 contre, taux BTTS 0.40.",
+      "ai_form_summary_en": "Sporting CP: 4W-0D-1L, 10 goals for, 4 against, BTTS rate 0.20. Estoril: 1W-1D-3L, 4 goals for, 11 against, BTTS rate 0.40.",
       "ai_reasons": [
-        "Le taux empirique BTTS (empirical_btts) est de 0.30.",
-        "Sporting CP a un btts_rate de 0.20 sur ses 5 derniers matchs.",
+        "Le taux empirique BTTS est de 0.30.",
+        "Sporting CP a un taux BTTS de 0.20 sur ses 5 derniers matchs.",
         "Estoril a inscrit seulement 4 buts lors de ses 5 derniers matchs (goals_avg_away de 0.5)."
       ],
       "ai_risks": [
@@ -21158,15 +21180,15 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Everton a un taux de btts_rate de 1.00 sur ses 5 derniers matchs.",
-      "ai_analysis": "Everton et Sunderland affichent des indicateurs très favorables au BTTS Yes. L'empirical_btts atteint 0.80, et Everton a vu les deux équipes marquer dans l'intégralité de ses 5 derniers matchs. Avec une moyenne de 2 buts marqués par Everton à domicile, les conditions sont réunies pour un match animé.",
-      "ai_analysis_en": "Everton and Sunderland show very favorable indicators for BTTS Yes. The empirical_btts reaches 0.80, and Everton saw both teams score in all of their last 5 matches. With an average of 2 goals scored by Everton at home, conditions are set for an active match.",
-      "ai_form_summary": "Everton : 0W-2D-3L, 6 buts pour, 9 contre, btts_rate 1.00. Sunderland : 1W-2D-2L, 6 buts pour, 8 contre, btts_rate 0.60.",
-      "ai_form_summary_en": "Everton: 0W-2D-3L, 6 goals for, 9 against, btts_rate 1.00. Sunderland: 1W-2D-2L, 6 goals for, 8 against, btts_rate 0.60.",
+      "ai_key_fact": "Everton a un taux de taux BTTS de 1.00 sur ses 5 derniers matchs.",
+      "ai_analysis": "Everton et Sunderland affichent des indicateurs très favorables au BTTS Yes. L'taux BTTS observé atteint 0.80, et Everton a vu les deux équipes marquer dans l'intégralité de ses 5 derniers matchs. Avec une moyenne de 2 buts marqués par Everton à domicile, les conditions sont réunies pour un match animé.",
+      "ai_analysis_en": "Everton and Sunderland show very favorable indicators for BTTS Yes. The observed BTTS rate reaches 0.80, and Everton saw both teams score in all of their last 5 matches. With an average of 2 goals scored by Everton at home, conditions are set for an active match.",
+      "ai_form_summary": "Everton : 0W-2D-3L, 6 buts pour, 9 contre, taux BTTS 1.00. Sunderland : 1W-2D-2L, 6 buts pour, 8 contre, taux BTTS 0.60.",
+      "ai_form_summary_en": "Everton: 0W-2D-3L, 6 goals for, 9 against, BTTS rate 1.00. Sunderland: 1W-2D-2L, 6 goals for, 8 against, BTTS rate 0.60.",
       "ai_reasons": [
-        "Le taux empirique BTTS (empirical_btts) est de 0.80.",
-        "Everton affiche un btts_rate parfait de 1.00 sur ses 5 derniers matchs.",
-        "Sunderland présente un btts_rate de 0.60 sur ses 5 derniers matchs."
+        "Le taux empirique BTTS est de 0.80.",
+        "Everton affiche un taux BTTS parfait de 1.00 sur ses 5 derniers matchs.",
+        "Sunderland présente un taux BTTS de 0.60 sur ses 5 derniers matchs."
       ],
       "ai_risks": [
         "Sunderland a parfois du mal à concrétiser ses occasions à l'extérieur.",

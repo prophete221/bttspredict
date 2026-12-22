@@ -1352,14 +1352,14 @@
       "ai_abstain": false,
       "ai_market": "BTTS",
       "ai_key_fact": "Sassuolo possède un taux de BTTS de 80% sur ses 5 derniers matchs malgré 4 défaites.",
-      "ai_analysis": "L'analyse des statistiques observées montre un taux BTTS empirique de 70% pour cette rencontre de Serie A. Bien que l'AS Roma soit solidement installée à la 3ème place et dispose d'un net avantage avec une cote de 1.27, sa défense concède des occasions (7 buts encaissés lors des 5 derniers matchs pour un btts_rate de 60%). En face, Sassuolo éprouve de grandes difficultés (0V-1D-4L) mais présente un taux BTTS de 80% sur ses 5 dernières rencontres, ce qui indique une propension à marquer malgré ses lacunes défensives (17 buts encaissés). Le pari BTTS Yes repose donc sur la solidité offensive romaine combinée à la perméabilité de Sassuolo.",
-      "ai_analysis_en": "The observed statistics show an empirical BTTS rate of 70% for this Serie A fixture. Although AS Roma is comfortably in 3rd place and heavily favored at 1.27 odds, their defense concedes chances (7 goals conceded in their last 5 matches with a 60% btts_rate). On the other hand, Sassuolo struggles significantly (0W-1D-4L) but maintains an 80% BTTS rate over their last 5 games, indicating a tendency to score despite defensive frailties (17 goals conceded). The BTTS Yes selection relies on Roma's offensive strength combined with Sassuolo's defensive fragility.",
+      "ai_analysis": "L'analyse des statistiques observées montre un taux BTTS empirique de 70% pour cette rencontre de Serie A. Bien que l'AS Roma soit solidement installée à la 3ème place et dispose d'un net avantage avec une cote de 1.27, sa défense concède des occasions (7 buts encaissés lors des 5 derniers matchs pour un taux BTTS de 60%). En face, Sassuolo éprouve de grandes difficultés (0V-1D-4L) mais présente un taux BTTS de 80% sur ses 5 dernières rencontres, ce qui indique une propension à marquer malgré ses lacunes défensives (17 buts encaissés). Le pari BTTS Yes repose donc sur la solidité offensive romaine combinée à la perméabilité de Sassuolo.",
+      "ai_analysis_en": "The observed statistics show an empirical BTTS rate of 70% for this Serie A fixture. Although AS Roma is comfortably in 3rd place and heavily favored at 1.27 odds, their defense concedes chances (7 goals conceded in their last 5 matches with a 60% BTTS rate). On the other hand, Sassuolo struggles significantly (0W-1D-4L) but maintains an 80% BTTS rate over their last 5 games, indicating a tendency to score despite defensive frailties (17 goals conceded). The BTTS Yes selection relies on Roma's offensive strength combined with Sassuolo's defensive fragility.",
       "ai_form_summary": "AS Roma : 3V-2N-0L (14 buts pour, 7 contre). Sassuolo : 0V-1D-4L (7 buts pour, 17 contre).",
       "ai_form_summary_en": "AS Roma: 3W-2D-0L (14 goals for, 7 against). Sassuolo: 0W-1D-4L (7 goals for, 17 against).",
       "ai_reasons": [
         "Taux BTTS empirique élevé de 70% pour le match.",
         "Sassuolo affiche un taux de BTTS de 80% sur ses 5 derniers matchs malgré de mauvais résultats.",
-        "L'AS Roma encaisse régulièrement (7 buts encaissés sur ses 5 derniers matchs, btts_rate à 60%)."
+        "L'AS Roma encaisse régulièrement (7 buts encaissés sur ses 5 derniers matchs, taux BTTS à 60%)."
       ],
       "ai_risks": [
         "Grande différence au classement (AS Roma 3ème vs Sassuolo 17ème) pouvant mener à un clean sheet de l'AS Roma.",
@@ -9785,14 +9785,14 @@
       "ai_abstain": false,
       "ai_market": "BTTS",
       "ai_key_fact": "Sassuolo possède un taux de BTTS de 80% sur ses 5 derniers matchs malgré 4 défaites.",
-      "ai_analysis": "L'analyse des statistiques observées montre un taux BTTS empirique de 70% pour cette rencontre de Serie A. Bien que l'AS Roma soit solidement installée à la 3ème place et dispose d'un net avantage avec une cote de 1.27, sa défense concède des occasions (7 buts encaissés lors des 5 derniers matchs pour un btts_rate de 60%). En face, Sassuolo éprouve de grandes difficultés (0V-1D-4L) mais présente un taux BTTS de 80% sur ses 5 dernières rencontres, ce qui indique une propension à marquer malgré ses lacunes défensives (17 buts encaissés). Le pari BTTS Yes repose donc sur la solidité offensive romaine combinée à la perméabilité de Sassuolo.",
-      "ai_analysis_en": "The observed statistics show an empirical BTTS rate of 70% for this Serie A fixture. Although AS Roma is comfortably in 3rd place and heavily favored at 1.27 odds, their defense concedes chances (7 goals conceded in their last 5 matches with a 60% btts_rate). On the other hand, Sassuolo struggles significantly (0W-1D-4L) but maintains an 80% BTTS rate over their last 5 games, indicating a tendency to score despite defensive frailties (17 goals conceded). The BTTS Yes selection relies on Roma's offensive strength combined with Sassuolo's defensive fragility.",
+      "ai_analysis": "L'analyse des statistiques observées montre un taux BTTS empirique de 70% pour cette rencontre de Serie A. Bien que l'AS Roma soit solidement installée à la 3ème place et dispose d'un net avantage avec une cote de 1.27, sa défense concède des occasions (7 buts encaissés lors des 5 derniers matchs pour un taux BTTS de 60%). En face, Sassuolo éprouve de grandes difficultés (0V-1D-4L) mais présente un taux BTTS de 80% sur ses 5 dernières rencontres, ce qui indique une propension à marquer malgré ses lacunes défensives (17 buts encaissés). Le pari BTTS Yes repose donc sur la solidité offensive romaine combinée à la perméabilité de Sassuolo.",
+      "ai_analysis_en": "The observed statistics show an empirical BTTS rate of 70% for this Serie A fixture. Although AS Roma is comfortably in 3rd place and heavily favored at 1.27 odds, their defense concedes chances (7 goals conceded in their last 5 matches with a 60% BTTS rate). On the other hand, Sassuolo struggles significantly (0W-1D-4L) but maintains an 80% BTTS rate over their last 5 games, indicating a tendency to score despite defensive frailties (17 goals conceded). The BTTS Yes selection relies on Roma's offensive strength combined with Sassuolo's defensive fragility.",
       "ai_form_summary": "AS Roma : 3V-2N-0L (14 buts pour, 7 contre). Sassuolo : 0V-1D-4L (7 buts pour, 17 contre).",
       "ai_form_summary_en": "AS Roma: 3W-2D-0L (14 goals for, 7 against). Sassuolo: 0W-1D-4L (7 goals for, 17 against).",
       "ai_reasons": [
         "Taux BTTS empirique élevé de 70% pour le match.",
         "Sassuolo affiche un taux de BTTS de 80% sur ses 5 derniers matchs malgré de mauvais résultats.",
-        "L'AS Roma encaisse régulièrement (7 buts encaissés sur ses 5 derniers matchs, btts_rate à 60%)."
+        "L'AS Roma encaisse régulièrement (7 buts encaissés sur ses 5 derniers matchs, taux BTTS à 60%)."
       ],
       "ai_risks": [
         "Grande différence au classement (AS Roma 3ème vs Sassuolo 17ème) pouvant mener à un clean sheet de l'AS Roma.",

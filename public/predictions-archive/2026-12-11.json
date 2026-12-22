@@ -9751,7 +9751,7 @@
       "ai_form_summary": "Les faibles statistiques offensives de Derby limitent le potentiel de buts du match.",
       "ai_form_summary_en": "Derby's low offensive statistics limit the match's goal potential.",
       "ai_reasons": [
-        "L'empirical_over25 est de 0.50.",
+        "L'taux Over 2,5 observé est de 0.50.",
         "Blackburn a un taux d'Over 2.5 de 60% sur ses 5 derniers matchs.",
         "Derby County possède la pire défense du championnat (36 buts encaissés)."
       ],
@@ -10079,13 +10079,13 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts constaté est de 0.60.",
+      "ai_key_fact": "L'taux BTTS observé constaté est de 0.60.",
       "ai_analysis": "Le marché BTTS présente un taux empirique de 0.60 pour cette affiche de Premier League. Arsenal sort d'une série de matchs avec un taux de BTTS de 80%, tandis que Bournemouth dispose d'une moyenne de buts offensive extérieure notable de 2.33. Même si la défense d'Arsenal est l'une des plus imperméables du championnat, la dynamique récente des deux attaques soutient l'option Yes.",
       "ai_analysis_en": "The BTTS market shows an empirical rate of 0.60 for this Premier League fixture. Arsenal comes off a run with an 80% BTTS rate, while Bournemouth boasts a notable away attacking average of 2.33 goals. Even though Arsenal's defense is among the tightest in the league, the recent attacking dynamics support the Yes option.",
       "ai_form_summary": "Arsenal affiche un parcours de 1W-4D-0L et Bournemouth de 3W-1D-1L.",
       "ai_form_summary_en": "Arsenal displays a run of 1W-4D-0L and Bournemouth 3W-1D-1L.",
       "ai_reasons": [
-        "L'empirical_btts est de 0.60.",
+        "L'taux BTTS observé est de 0.60.",
         "Arsenal a un taux de BTTS élevé de 80% sur ses 5 derniers matchs.",
         "AFC Bournemouth affiche une moyenne offensive de 2.33 buts."
       ],
@@ -30687,7 +30687,7 @@
       "ai_form_summary": "Les faibles statistiques offensives de Derby limitent le potentiel de buts du match.",
       "ai_form_summary_en": "Derby's low offensive statistics limit the match's goal potential.",
       "ai_reasons": [
-        "L'empirical_over25 est de 0.50.",
+        "L'taux Over 2,5 observé est de 0.50.",
         "Blackburn a un taux d'Over 2.5 de 60% sur ses 5 derniers matchs.",
         "Derby County possède la pire défense du championnat (36 buts encaissés)."
       ],
@@ -31017,13 +31017,13 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts constaté est de 0.60.",
+      "ai_key_fact": "L'taux BTTS observé constaté est de 0.60.",
       "ai_analysis": "Le marché BTTS présente un taux empirique de 0.60 pour cette affiche de Premier League. Arsenal sort d'une série de matchs avec un taux de BTTS de 80%, tandis que Bournemouth dispose d'une moyenne de buts offensive extérieure notable de 2.33. Même si la défense d'Arsenal est l'une des plus imperméables du championnat, la dynamique récente des deux attaques soutient l'option Yes.",
       "ai_analysis_en": "The BTTS market shows an empirical rate of 0.60 for this Premier League fixture. Arsenal comes off a run with an 80% BTTS rate, while Bournemouth boasts a notable away attacking average of 2.33 goals. Even though Arsenal's defense is among the tightest in the league, the recent attacking dynamics support the Yes option.",
       "ai_form_summary": "Arsenal affiche un parcours de 1W-4D-0L et Bournemouth de 3W-1D-1L.",
       "ai_form_summary_en": "Arsenal displays a run of 1W-4D-0L and Bournemouth 3W-1D-1L.",
       "ai_reasons": [
-        "L'empirical_btts est de 0.60.",
+        "L'taux BTTS observé est de 0.60.",
         "Arsenal a un taux de BTTS élevé de 80% sur ses 5 derniers matchs.",
         "AFC Bournemouth affiche une moyenne offensive de 2.33 buts."
       ],

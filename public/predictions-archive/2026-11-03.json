@@ -2116,7 +2116,7 @@
       "ai_key_fact": "West Bromwich affiche un taux BTTS de 80% lors de ses récents matchs à domicile.",
       "ai_analysis": "L'analyse des statistiques montre un penchant clair pour le BTTS dans cette rencontre de Championship. West Bromwich se distingue par un taux de 80% de matchs avec les deux équipes qui marquent à domicile, compensant la défense plus hermétique de Southampton. Avec des moyennes de buts respectives de 1.33 et 1.67, les conditions statistiques sont réunies pour voir des buts des deux côtés.",
       "ai_analysis_en": "Statistical analysis shows a clear tendency for BTTS in this Championship fixture. West Bromwich stands out with an 80% BTTS rate at home, compensating for Southampton's tighter defense. With respective goal averages of 1.33 and 1.67, the statistical conditions are met to see goals from both sides.",
-      "ai_form_summary": "West Bromwich : 3V-1D-1L, 9 buts pour, 6 contre, btts_rate à 80%. Southampton : 4V-1D-0L, 9 buts pour, 3 contre, btts_rate à 40%.",
+      "ai_form_summary": "West Bromwich : 3V-1D-1L, 9 buts pour, 6 contre, taux BTTS à 80%. Southampton : 4V-1D-0L, 9 buts pour, 3 contre, taux BTTS à 40%.",
       "ai_form_summary_en": "West Bromwich: 3W-1D-1L, 9 goals for, 6 against, 80% btts rate. Southampton: 4W-1D-0L, 9 goals for, 3 against, 40% btts rate.",
       "ai_reasons": [
         "Taux empirique BTTS de 60% et formBTTS à 60% sur l'échantillon récent.",
@@ -9123,7 +9123,7 @@
       "ai_reasons": [
         "Taux empirique BTTS élevé à 80% sur le match.",
         "Taux empirique Over 2.5 à 80% avec de fortes moyennes de buts (2.25 pour Ried, 2.75 pour LASK Linz).",
-        "Excellente forme BTTS de l'équipe à domicile (btts_rate de 1 sur ses 5 derniers matchs)."
+        "Excellente forme BTTS de l'équipe à domicile (taux BTTS de 1 sur ses 5 derniers matchs)."
       ],
       "ai_risks": [
         "LASK Linz est largement favori (cote 1.44) et pourrait museler l'attaque de Ried si l'écart de niveau se fait trop sentir."
@@ -14234,7 +14234,7 @@
       "modelEngine": "gemini-stats-v1",
       "statsOnly": true,
       "ai_key_fact": "Dynamo Dresden affiche un taux d'Over 2.5 de 60% malgré sa place de lanterne rouge.",
-      "ai_analysis": "Malgré la position délicate de Dynamo Dresden au classement de 2. Bundesliga, les indicateurs statistiques sur l'Over 2.5 atteignent 50% d'empirical_over25 et une cote de 1.53. Les moyennes de buts par match restent correctes avec 1.33 pour l'équipe à domicile et 1.5 pour l'extérieur. Toutefois, la faible efficacité offensive récente des deux formations justifie la prudence et un niveau de confiance bas.",
+      "ai_analysis": "Malgré la position délicate de Dynamo Dresden au classement de 2. Bundesliga, les indicateurs statistiques sur l'Over 2.5 atteignent 50% d'taux Over 2,5 observé et une cote de 1.53. Les moyennes de buts par match restent correctes avec 1.33 pour l'équipe à domicile et 1.5 pour l'extérieur. Toutefois, la faible efficacité offensive récente des deux formations justifie la prudence et un niveau de confiance bas.",
       "ai_analysis_en": "Despite Dynamo Dresden's precarious position in the 2. Bundesliga standings, Over 2.5 indicators reach 50% empirical rate with odds at 1.53. Match goal averages remain decent at 1.33 for the home side and 1.5 for the visitors. However, recent low offensive efficiency for both teams warrants caution and a low confidence level.",
       "ai_form_summary": "Dynamo Dresden : D-D-V-N-D (1W-1D-3L, 5 BP, 8 BC). SpVgg Greuther Fürth : V-D-V-D-N (2W-1D-2L, 5 BP, 6 BC).",
       "ai_form_summary_en": "Dynamo Dresden: D-D-V-N-D (1W-1D-3L, 5 GF, 8 GA). SpVgg Greuther Fürth: V-D-V-D-N (2W-1D-2L, 5 GF, 6 GA).",
@@ -14885,7 +14885,7 @@
       "ai_key_fact": "West Bromwich affiche un taux BTTS de 80% lors de ses récents matchs à domicile.",
       "ai_analysis": "L'analyse des statistiques montre un penchant clair pour le BTTS dans cette rencontre de Championship. West Bromwich se distingue par un taux de 80% de matchs avec les deux équipes qui marquent à domicile, compensant la défense plus hermétique de Southampton. Avec des moyennes de buts respectives de 1.33 et 1.67, les conditions statistiques sont réunies pour voir des buts des deux côtés.",
       "ai_analysis_en": "Statistical analysis shows a clear tendency for BTTS in this Championship fixture. West Bromwich stands out with an 80% BTTS rate at home, compensating for Southampton's tighter defense. With respective goal averages of 1.33 and 1.67, the statistical conditions are met to see goals from both sides.",
-      "ai_form_summary": "West Bromwich : 3V-1D-1L, 9 buts pour, 6 contre, btts_rate à 80%. Southampton : 4V-1D-0L, 9 buts pour, 3 contre, btts_rate à 40%.",
+      "ai_form_summary": "West Bromwich : 3V-1D-1L, 9 buts pour, 6 contre, taux BTTS à 80%. Southampton : 4V-1D-0L, 9 buts pour, 3 contre, taux BTTS à 40%.",
       "ai_form_summary_en": "West Bromwich: 3W-1D-1L, 9 goals for, 6 against, 80% btts rate. Southampton: 4W-1D-0L, 9 goals for, 3 against, 40% btts rate.",
       "ai_reasons": [
         "Taux empirique BTTS de 60% et formBTTS à 60% sur l'échantillon récent.",
@@ -21313,7 +21313,7 @@
       "ai_reasons": [
         "Taux empirique BTTS élevé à 80% sur le match.",
         "Taux empirique Over 2.5 à 80% avec de fortes moyennes de buts (2.25 pour Ried, 2.75 pour LASK Linz).",
-        "Excellente forme BTTS de l'équipe à domicile (btts_rate de 1 sur ses 5 derniers matchs)."
+        "Excellente forme BTTS de l'équipe à domicile (taux BTTS de 1 sur ses 5 derniers matchs)."
       ],
       "ai_risks": [
         "LASK Linz est largement favori (cote 1.44) et pourrait museler l'attaque de Ried si l'écart de niveau se fait trop sentir."
@@ -26255,7 +26255,7 @@
       "modelEngine": "gemini-stats-v1",
       "statsOnly": true,
       "ai_key_fact": "Dynamo Dresden affiche un taux d'Over 2.5 de 60% malgré sa place de lanterne rouge.",
-      "ai_analysis": "Malgré la position délicate de Dynamo Dresden au classement de 2. Bundesliga, les indicateurs statistiques sur l'Over 2.5 atteignent 50% d'empirical_over25 et une cote de 1.53. Les moyennes de buts par match restent correctes avec 1.33 pour l'équipe à domicile et 1.5 pour l'extérieur. Toutefois, la faible efficacité offensive récente des deux formations justifie la prudence et un niveau de confiance bas.",
+      "ai_analysis": "Malgré la position délicate de Dynamo Dresden au classement de 2. Bundesliga, les indicateurs statistiques sur l'Over 2.5 atteignent 50% d'taux Over 2,5 observé et une cote de 1.53. Les moyennes de buts par match restent correctes avec 1.33 pour l'équipe à domicile et 1.5 pour l'extérieur. Toutefois, la faible efficacité offensive récente des deux formations justifie la prudence et un niveau de confiance bas.",
       "ai_analysis_en": "Despite Dynamo Dresden's precarious position in the 2. Bundesliga standings, Over 2.5 indicators reach 50% empirical rate with odds at 1.53. Match goal averages remain decent at 1.33 for the home side and 1.5 for the visitors. However, recent low offensive efficiency for both teams warrants caution and a low confidence level.",
       "ai_form_summary": "Dynamo Dresden : D-D-V-N-D (1W-1D-3L, 5 BP, 8 BC). SpVgg Greuther Fürth : V-D-V-D-N (2W-1D-2L, 5 BP, 6 BC).",
       "ai_form_summary_en": "Dynamo Dresden: D-D-V-N-D (1W-1D-3L, 5 GF, 8 GA). SpVgg Greuther Fürth: V-D-V-D-N (2W-1D-2L, 5 GF, 6 GA).",

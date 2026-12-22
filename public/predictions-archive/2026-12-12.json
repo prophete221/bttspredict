@@ -8795,7 +8795,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.6 avec une moyenne offensive de 3 buts pour Wolverhampton.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.6 avec une moyenne offensive de 3 buts pour Wolverhampton.",
       "ai_analysis": "Le marché des plus de 2.5 buts s'appuie sur une moyenne de 3 buts observée pour Wolverhampton et un taux empirique d'over 2.5 de 0.6. Même si Millwall a des statistiques plus modestes, le potentiel offensif des locaux peut faire basculer le total au-dessus de la ligne.",
       "ai_analysis_en": "The over 2.5 goals market relies on an observed average of 3 goals for Wolverhampton and an empirical over 2.5 rate of 0.6. Even though Millwall has more modest stats, the hosts' offensive potential can push the total above the line.",
       "ai_form_summary": "Wolverhampton domine offensivement ses adversaires récents.",
@@ -9511,8 +9511,8 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.6 avec de nombreuses rencontres récentes dépassant les 2 buts.",
-      "ai_analysis": "Avec un empirical_over25 de 0.6 et des taux de forme similaires, la rencontre présente un profil propice aux matchs ouverts. Les statistiques défensives des deux équipes en championnat (30 buts encaissés pour Burton, 22 pour Reading) renforcent l'hypothèse de plus de 2.5 buts.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.6 avec de nombreuses rencontres récentes dépassant les 2 buts.",
+      "ai_analysis": "Avec un taux Over 2,5 observé de 0.6 et des taux de forme similaires, la rencontre présente un profil propice aux matchs ouverts. Les statistiques défensives des deux équipes en championnat (30 buts encaissés pour Burton, 22 pour Reading) renforcent l'hypothèse de plus de 2.5 buts.",
       "ai_analysis_en": "With an empirical over 2.5 rate of 0.6 and similar form rates, the match presents an open profile. Both teams' defensive statistics reinforce the hypothesis of over 2.5 goals.",
       "ai_form_summary": "Rencontres récentes souvent animées avec des scores à multiples buts.",
       "ai_form_summary_en": "Recent matches frequently lively with multiple-goal scores.",
@@ -40641,7 +40641,7 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.6 avec une moyenne offensive de 3 buts pour Wolverhampton.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.6 avec une moyenne offensive de 3 buts pour Wolverhampton.",
       "ai_analysis": "Le marché des plus de 2.5 buts s'appuie sur une moyenne de 3 buts observée pour Wolverhampton et un taux empirique d'over 2.5 de 0.6. Même si Millwall a des statistiques plus modestes, le potentiel offensif des locaux peut faire basculer le total au-dessus de la ligne.",
       "ai_analysis_en": "The over 2.5 goals market relies on an observed average of 3 goals for Wolverhampton and an empirical over 2.5 rate of 0.6. Even though Millwall has more modest stats, the hosts' offensive potential can push the total above the line.",
       "ai_form_summary": "Wolverhampton domine offensivement ses adversaires récents.",
@@ -41359,8 +41359,8 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.6 avec de nombreuses rencontres récentes dépassant les 2 buts.",
-      "ai_analysis": "Avec un empirical_over25 de 0.6 et des taux de forme similaires, la rencontre présente un profil propice aux matchs ouverts. Les statistiques défensives des deux équipes en championnat (30 buts encaissés pour Burton, 22 pour Reading) renforcent l'hypothèse de plus de 2.5 buts.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.6 avec de nombreuses rencontres récentes dépassant les 2 buts.",
+      "ai_analysis": "Avec un taux Over 2,5 observé de 0.6 et des taux de forme similaires, la rencontre présente un profil propice aux matchs ouverts. Les statistiques défensives des deux équipes en championnat (30 buts encaissés pour Burton, 22 pour Reading) renforcent l'hypothèse de plus de 2.5 buts.",
       "ai_analysis_en": "With an empirical over 2.5 rate of 0.6 and similar form rates, the match presents an open profile. Both teams' defensive statistics reinforce the hypothesis of over 2.5 goals.",
       "ai_form_summary": "Rencontres récentes souvent animées avec des scores à multiples buts.",
       "ai_form_summary_en": "Recent matches frequently lively with multiple-goal scores.",

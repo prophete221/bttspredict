@@ -15394,7 +15394,7 @@
       "ai_form_summary_en": "Porto: W-W-W-W-W (12 GF, 4 GA). Estoril: L-L-L-L-D (3 GF, 8 GA).",
       "ai_reasons": [
         "Taux empiriques élevés avec 70% de matchs BTTS et Over 2.5.",
-        "Le FC Porto affiche une excellente forme offensive (12 buts marqués en 5 matchs, btts_rate de 0.8).",
+        "Le FC Porto affiche une excellente forme offensive (12 buts marqués en 5 matchs, taux BTTS de 0.8).",
         "Estoril présente de grandes difficultés défensives (15 buts encaissés en 9 matchs)."
       ],
       "ai_risks": [
@@ -35211,7 +35211,7 @@
       "ai_form_summary_en": "Porto: W-W-W-W-W (12 GF, 4 GA). Estoril: L-L-L-L-D (3 GF, 8 GA).",
       "ai_reasons": [
         "Taux empiriques élevés avec 70% de matchs BTTS et Over 2.5.",
-        "Le FC Porto affiche une excellente forme offensive (12 buts marqués en 5 matchs, btts_rate de 0.8).",
+        "Le FC Porto affiche une excellente forme offensive (12 buts marqués en 5 matchs, taux BTTS de 0.8).",
         "Estoril présente de grandes difficultés défensives (15 buts encaissés en 9 matchs)."
       ],
       "ai_risks": [

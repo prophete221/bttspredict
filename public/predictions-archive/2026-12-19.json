@@ -5669,7 +5669,7 @@
       "ai_form_summary_en": "Stable form for both teams with balanced results (2W-2D-1L).",
       "ai_reasons": [
         "Le taux empirique de BTTS est de 60%.",
-        "Les deux équipes affichent un btts_rate de 0.6 dans leurs 5 derniers matchs.",
+        "Les deux équipes affichent un taux BTTS de 0.6 dans leurs 5 derniers matchs.",
         "Les moyennes de buts de 1.75 et 2.25 soutiennent cette option."
       ],
       "ai_risks": [
@@ -16453,14 +16453,14 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.7.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.7.",
       "ai_analysis": "Le marché BTTS en faveur du Yes s'appuie sur un taux empirique fort de 0.7 et sur le parcours récent de Crystal Palace, dont tous les 5 derniers matchs ont vu les deux équipes marquer (taux de 1). Bien que Sunderland montre des statistiques offensives plus modestes à domicile, la fragilité défensive globale des deux formations favorise ce choix.",
       "ai_analysis_en": "The BTTS market in favour of Yes is based on a strong empirical rate of 0.7 and Crystal Palace's recent run, where all of their last 5 matches saw both teams score (rate of 1). Although Sunderland shows more modest home offensive stats, the overall defensive frailty of both sides supports this choice.",
       "ai_form_summary": "Sunderland totalise 1W-2D-2L avec 4 buts pour et 6 contre, tandis que Crystal Palace enregistre 1W-1D-3L avec 10 buts pour et 12 contre sur les 5 derniers matchs.",
       "ai_form_summary_en": "Sunderland totals 1W-2D-2L with 4 goals for and 6 against, while Crystal Palace records 1W-1D-3L with 10 goals for and 12 against over the last 5 matches.",
       "ai_reasons": [
-        "L'indicateur empirical_btts est de 0.7.",
-        "Crystal Palace affiche un taux de btts_rate de 1 sur ses 5 derniers matchs.",
+        "L'indicateur taux BTTS observé est de 0.7.",
+        "Crystal Palace affiche un taux de taux BTTS de 1 sur ses 5 derniers matchs.",
         "Sunderland présente une moyenne de buts encaissés de 23 en 15 matchs, traduisant une porosité défensive."
       ],
       "ai_risks": [
@@ -16811,12 +16811,12 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.7.",
-      "ai_analysis_en": "The analysis of the over 2.5 goals market is supported by the empirical_over25 indicator set at 0.7. Crystal Palace demonstrates a systematic propensity for high-scoring matches (over 2.5 rate at 1 over 5 matches) and a total of 36 conceded goals in the league, foreshadowing a goal-rich encounter.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.7.",
+      "ai_analysis_en": "The analysis of the over 2.5 goals market is supported by the observed Over 2.5 rate indicator set at 0.7. Crystal Palace demonstrates a systematic propensity for high-scoring matches (over 2.5 rate at 1 over 5 matches) and a total of 36 conceded goals in the league, foreshadowing a goal-rich encounter.",
       "ai_form_summary": "Crystal Palace a marqué 10 buts et en a encaissé 12 lors de ses 5 derniers matchs.",
       "ai_form_summary_en": "Crystal Palace scored 10 goals and conceded 12 in their last 5 matches.",
       "ai_reasons": [
-        "L'indicateur empirical_over25 est de 0.7.",
+        "L'indicateur taux Over 2,5 observé est de 0.7.",
         "Crystal Palace affiche un taux de sur 2.5 buts de 1 sur ses 5 derniers matchs.",
         "Les statistiques globales de buts encaissés (23 pour Sunderland et 36 pour Crystal Palace en 15 matchs) pointent vers des scores ouverts."
       ],
@@ -16844,7 +16844,7 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "ai_analysis": "L'analyse du marché des plus de 2.5 buts est soutenue par l'indicateur empirical_over25 fixé à 0.7. Crystal Palace démontre une propension systématique aux matchs prolifiques (taux de sur 2.5 à 1 sur 5 matchs) et un total de 36 buts encaissés en championnat, ce qui augure d'une rencontre riche en buts.",
+      "ai_analysis": "L'analyse du marché des plus de 2.5 buts est soutenue par l'indicateur taux Over 2,5 observé fixé à 0.7. Crystal Palace démontre une propension systématique aux matchs prolifiques (taux de sur 2.5 à 1 sur 5 matchs) et un total de 36 buts encaissés en championnat, ce qui augure d'une rencontre riche en buts.",
       "status": "PENDING"
     },
     {
@@ -17169,15 +17169,15 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.8.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.8.",
       "ai_analysis": "Le marché BTTS penche fortement vers le Yes, étayé par un taux empirique de 0.8 et la dynamique parfaite d'Arsenal (taux de btts à 1 sur les 5 derniers matchs). Bien que Manchester United montre des lacunes offensives à l'extérieur (moyenne de 0.5), leur besoin de points et la configuration des matchs récents d'Arsenal incitent à retenir cette option.",
       "ai_analysis_en": "The BTTS market leans strongly towards Yes, supported by an empirical rate of 0.8 and Arsenal's perfect dynamic (btts rate at 1 over the last 5 matches). Although Manchester United shows offensive shortcomings away from home (average of 0.5), their need for points and Arsenal's recent match setups encourage selecting this option.",
       "ai_form_summary": "Arsenal totalise 1W-4D-0L avec 10 buts pour et 7 contre, tandis que Manchester United enregistre 1W-0D-4L avec 5 buts pour et 13 contre.",
       "ai_form_summary_en": "Arsenal totals 1W-4D-0L with 10 goals for and 7 against, while Manchester United records 1W-0D-4L with 5 goals for and 13 against.",
       "ai_reasons": [
-        "L'indicateur empirical_btts atteint 0.8.",
-        "Arsenal présente un taux de btts_rate de 1 sur ses 5 derniers matchs de forme.",
-        "Manchester United affiche un taux de btts_rate de 0.6 et encaisse régulièrement (32 buts en 15 matchs)."
+        "L'indicateur taux BTTS observé atteint 0.8.",
+        "Arsenal présente un taux de taux BTTS de 1 sur ses 5 derniers matchs de forme.",
+        "Manchester United affiche un taux de taux BTTS de 0.6 et encaisse régulièrement (32 buts en 15 matchs)."
       ],
       "ai_risks": [
         "Arsenal possède une défense solide avec seulement 12 buts encaissés en 15 matchs de championnat.",
@@ -17527,14 +17527,14 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.8.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.8.",
       "ai_analysis": "Le marché des plus de 2.5 buts est validé par un taux empirique élevé de 0.8. La moyenne offensive d'Arsenal à domicile s'élève à 2.25 buts, et les matchs récents de Manchester United affichent systématiquement un dépassement de la ligne des 2.5 buts (taux de 1), garantissant un potentiel offensif suffisant.",
       "ai_analysis_en": "The over 2.5 goals market is validated by a high empirical rate of 0.8. Arsenal's home scoring average stands at 2.25 goals, and Manchester United's recent matches consistently exceed the 2.5 goals line (rate of 1), guaranteeing sufficient offensive potential.",
       "ai_form_summary": "Arsenal affiche une moyenne de 2.25 buts à domicile et Manchester United un taux de sur 2.5 buts de 1.",
       "ai_form_summary_en": "Arsenal displays an average of 2.25 home goals and Manchester United an over 2.5 rate of 1.",
       "ai_reasons": [
-        "L'indicateur empirical_over25 est de 0.8.",
-        "Manchester United a un taux de over25_rate de 1 sur ses 5 derniers matchs.",
+        "L'indicateur taux Over 2,5 observé est de 0.8.",
+        "Manchester United a un taux de taux Over 2,5 de 1 sur ses 5 derniers matchs.",
         "Arsenal possède une solide moyenne de buts à domicile fixée à 2.25."
       ],
       "ai_risks": [
@@ -34794,7 +34794,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "chelsea-vs-astonvil-2026-12-21",
@@ -35183,7 +35185,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "athletic-vs-realbeti-2026-12-21",
@@ -35546,7 +35550,7 @@
       "ai_form_summary_en": "Stable form for both teams with balanced results (2W-2D-1L).",
       "ai_reasons": [
         "Le taux empirique de BTTS est de 60%.",
-        "Les deux équipes affichent un btts_rate de 0.6 dans leurs 5 derniers matchs.",
+        "Les deux équipes affichent un taux BTTS de 0.6 dans leurs 5 derniers matchs.",
         "Les moyennes de buts de 1.75 et 2.25 soutiennent cette option."
       ],
       "ai_risks": [
@@ -35572,7 +35576,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "athletic-vs-realbeti-2026-12-21",
@@ -35961,7 +35967,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rcceltaf-vs-eldense-2026-12-21",
@@ -36281,7 +36289,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rcceltaf-vs-eldense-2026-12-21",
@@ -36601,7 +36611,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-3",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rioave-vs-benfica-2026-12-21",
@@ -36966,7 +36978,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-5",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "rioave-vs-benfica-2026-12-21",
@@ -37331,7 +37345,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-5",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "fcfamali-vs-fcporto-2026-12-21",
@@ -37696,7 +37712,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-4",
+      "verifiedAt": "2026-12-22T20:43:04.476Z"
     },
     {
       "id": "alriyadh-vs-alhilal-2026-12-21",
@@ -40024,7 +40042,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-22T20:43:17.052Z"
     },
     {
       "id": "braga-vs-acadmico-2026-12-22",
@@ -40415,7 +40435,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-22T20:43:17.052Z"
     },
     {
       "id": "sporting-vs-estoril-2026-12-22",
@@ -46348,14 +46370,14 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.7.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.7.",
       "ai_analysis": "Le marché BTTS en faveur du Yes s'appuie sur un taux empirique fort de 0.7 et sur le parcours récent de Crystal Palace, dont tous les 5 derniers matchs ont vu les deux équipes marquer (taux de 1). Bien que Sunderland montre des statistiques offensives plus modestes à domicile, la fragilité défensive globale des deux formations favorise ce choix.",
       "ai_analysis_en": "The BTTS market in favour of Yes is based on a strong empirical rate of 0.7 and Crystal Palace's recent run, where all of their last 5 matches saw both teams score (rate of 1). Although Sunderland shows more modest home offensive stats, the overall defensive frailty of both sides supports this choice.",
       "ai_form_summary": "Sunderland totalise 1W-2D-2L avec 4 buts pour et 6 contre, tandis que Crystal Palace enregistre 1W-1D-3L avec 10 buts pour et 12 contre sur les 5 derniers matchs.",
       "ai_form_summary_en": "Sunderland totals 1W-2D-2L with 4 goals for and 6 against, while Crystal Palace records 1W-1D-3L with 10 goals for and 12 against over the last 5 matches.",
       "ai_reasons": [
-        "L'indicateur empirical_btts est de 0.7.",
-        "Crystal Palace affiche un taux de btts_rate de 1 sur ses 5 derniers matchs.",
+        "L'indicateur taux BTTS observé est de 0.7.",
+        "Crystal Palace affiche un taux de taux BTTS de 1 sur ses 5 derniers matchs.",
         "Sunderland présente une moyenne de buts encaissés de 23 en 15 matchs, traduisant une porosité défensive."
       ],
       "ai_risks": [
@@ -46708,12 +46730,12 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.7.",
-      "ai_analysis_en": "The analysis of the over 2.5 goals market is supported by the empirical_over25 indicator set at 0.7. Crystal Palace demonstrates a systematic propensity for high-scoring matches (over 2.5 rate at 1 over 5 matches) and a total of 36 conceded goals in the league, foreshadowing a goal-rich encounter.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.7.",
+      "ai_analysis_en": "The analysis of the over 2.5 goals market is supported by the observed Over 2.5 rate indicator set at 0.7. Crystal Palace demonstrates a systematic propensity for high-scoring matches (over 2.5 rate at 1 over 5 matches) and a total of 36 conceded goals in the league, foreshadowing a goal-rich encounter.",
       "ai_form_summary": "Crystal Palace a marqué 10 buts et en a encaissé 12 lors de ses 5 derniers matchs.",
       "ai_form_summary_en": "Crystal Palace scored 10 goals and conceded 12 in their last 5 matches.",
       "ai_reasons": [
-        "L'indicateur empirical_over25 est de 0.7.",
+        "L'indicateur taux Over 2,5 observé est de 0.7.",
         "Crystal Palace affiche un taux de sur 2.5 buts de 1 sur ses 5 derniers matchs.",
         "Les statistiques globales de buts encaissés (23 pour Sunderland et 36 pour Crystal Palace en 15 matchs) pointent vers des scores ouverts."
       ],
@@ -46741,7 +46763,7 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "ai_analysis": "L'analyse du marché des plus de 2.5 buts est soutenue par l'indicateur empirical_over25 fixé à 0.7. Crystal Palace démontre une propension systématique aux matchs prolifiques (taux de sur 2.5 à 1 sur 5 matchs) et un total de 36 buts encaissés en championnat, ce qui augure d'une rencontre riche en buts.",
+      "ai_analysis": "L'analyse du marché des plus de 2.5 buts est soutenue par l'indicateur taux Over 2,5 observé fixé à 0.7. Crystal Palace démontre une propension systématique aux matchs prolifiques (taux de sur 2.5 à 1 sur 5 matchs) et un total de 36 buts encaissés en championnat, ce qui augure d'une rencontre riche en buts.",
       "status": "WON",
       "finalScore": "2-2",
       "verifiedAt": "2026-12-20T19:04:13.287Z"
@@ -47068,15 +47090,15 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_btts est de 0.8.",
+      "ai_key_fact": "L'taux BTTS observé est de 0.8.",
       "ai_analysis": "Le marché BTTS penche fortement vers le Yes, étayé par un taux empirique de 0.8 et la dynamique parfaite d'Arsenal (taux de btts à 1 sur les 5 derniers matchs). Bien que Manchester United montre des lacunes offensives à l'extérieur (moyenne de 0.5), leur besoin de points et la configuration des matchs récents d'Arsenal incitent à retenir cette option.",
       "ai_analysis_en": "The BTTS market leans strongly towards Yes, supported by an empirical rate of 0.8 and Arsenal's perfect dynamic (btts rate at 1 over the last 5 matches). Although Manchester United shows offensive shortcomings away from home (average of 0.5), their need for points and Arsenal's recent match setups encourage selecting this option.",
       "ai_form_summary": "Arsenal totalise 1W-4D-0L avec 10 buts pour et 7 contre, tandis que Manchester United enregistre 1W-0D-4L avec 5 buts pour et 13 contre.",
       "ai_form_summary_en": "Arsenal totals 1W-4D-0L with 10 goals for and 7 against, while Manchester United records 1W-0D-4L with 5 goals for and 13 against.",
       "ai_reasons": [
-        "L'indicateur empirical_btts atteint 0.8.",
-        "Arsenal présente un taux de btts_rate de 1 sur ses 5 derniers matchs de forme.",
-        "Manchester United affiche un taux de btts_rate de 0.6 et encaisse régulièrement (32 buts en 15 matchs)."
+        "L'indicateur taux BTTS observé atteint 0.8.",
+        "Arsenal présente un taux de taux BTTS de 1 sur ses 5 derniers matchs de forme.",
+        "Manchester United affiche un taux de taux BTTS de 0.6 et encaisse régulièrement (32 buts en 15 matchs)."
       ],
       "ai_risks": [
         "Arsenal possède une défense solide avec seulement 12 buts encaissés en 15 matchs de championnat.",
@@ -47428,14 +47450,14 @@
           "sample_size": 5
         }
       },
-      "ai_key_fact": "L'empirical_over25 est de 0.8.",
+      "ai_key_fact": "L'taux Over 2,5 observé est de 0.8.",
       "ai_analysis": "Le marché des plus de 2.5 buts est validé par un taux empirique élevé de 0.8. La moyenne offensive d'Arsenal à domicile s'élève à 2.25 buts, et les matchs récents de Manchester United affichent systématiquement un dépassement de la ligne des 2.5 buts (taux de 1), garantissant un potentiel offensif suffisant.",
       "ai_analysis_en": "The over 2.5 goals market is validated by a high empirical rate of 0.8. Arsenal's home scoring average stands at 2.25 goals, and Manchester United's recent matches consistently exceed the 2.5 goals line (rate of 1), guaranteeing sufficient offensive potential.",
       "ai_form_summary": "Arsenal affiche une moyenne de 2.25 buts à domicile et Manchester United un taux de sur 2.5 buts de 1.",
       "ai_form_summary_en": "Arsenal displays an average of 2.25 home goals and Manchester United an over 2.5 rate of 1.",
       "ai_reasons": [
-        "L'indicateur empirical_over25 est de 0.8.",
-        "Manchester United a un taux de over25_rate de 1 sur ses 5 derniers matchs.",
+        "L'indicateur taux Over 2,5 observé est de 0.8.",
+        "Manchester United a un taux de taux Over 2,5 de 1 sur ses 5 derniers matchs.",
         "Arsenal possède une solide moyenne de buts à domicile fixée à 2.25."
       ],
       "ai_risks": [
@@ -58248,7 +58270,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-4",
+      "verifiedAt": "2026-12-22T20:43:31.703Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"
