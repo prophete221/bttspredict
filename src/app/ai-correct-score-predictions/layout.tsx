@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     description: 'Pronostics de score exact estimés par IA pour les prochains matchs, à partir des données récentes des équipes et de contrôles de publication. Probabilités indicatives. 18+.',
     url: 'https://bttspredict.com/ai-correct-score-predictions',
     type: 'article',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }],
   },
 }
 

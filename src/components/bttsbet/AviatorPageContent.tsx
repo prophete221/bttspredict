@@ -103,7 +103,7 @@ export function aviatorMeta(locale: Locale) {
         'x-default': 'https://bttspredict.com/aviator',
       },
     },
-    openGraph: { title, description, url: canonical, siteName: 'BTTSPredict', type: 'website' as const },
+    openGraph: { title, description, url: canonical, siteName: 'BTTSPredict', type: 'website' as const, images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] },
   }
 }
 

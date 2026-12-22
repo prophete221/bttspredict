@@ -122,7 +122,7 @@ describe('emblème VIP exclusif BTTSPredict', () => {
     const consent = readLayer('src/components/bttsbet/CookieConsent.tsx')
     const vipCss = readLayer('src/app/vip/vip.css')
     expect(consent).toContain('fixed inset-x-0 bottom-0')
-    expect(consent).toContain("maxHeight: 'min(45vh, 280px)'")
+    expect(consent).toContain("maxHeight: 'min(38vh, 230px)'")
     expect(vipCss).toContain('body:has(.cookie-consent-panel) .vipx-clean__main')
     expect(vipCss).toContain('padding-bottom: max(260px')
   })

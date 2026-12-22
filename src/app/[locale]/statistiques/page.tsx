@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // LOT 1 (M1.1) : /ar/statistiques restaurée.
   if (locale === 'ar') {
     const meta = RESTORED_AR_META['/statistiques']
-    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/statistiques'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/statistiques'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   }
-  if (locale === 'en') return { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', alternates: frEnAlternates('/statistiques', 'en') }
+  if (locale === 'en') return { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', alternates: frEnAlternates('/statistiques', 'en'), openGraph: { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   return {}
 }
 

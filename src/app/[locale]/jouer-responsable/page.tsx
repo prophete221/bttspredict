@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // LOT 1 (M1.1) : /ar/jouer-responsable restaurée (LocalizezdLegalPage rend l'AR).
   if (locale === 'ar') {
     const meta = RESTORED_AR_META['/jouer-responsable']
-    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/jouer-responsable'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/jouer-responsable'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   }
   if (locale !== 'en') return {}
-  return { title: 'Play responsibly', description: 'Responsible betting information and support guidance.', alternates: frEnAlternates('/jouer-responsable', 'en') }
+  return { title: 'Play responsibly', description: 'Responsible betting information and support guidance.', alternates: frEnAlternates('/jouer-responsable', 'en'), openGraph: { title: 'Play responsibly', description: 'Responsible betting information and support guidance.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
 }
 export default async function LocalizedResponsiblePage({ params }: { params: Promise<{ locale: string }> }) { const { locale } = await params; if (locale !== 'en' && locale !== 'ar') notFound(); return <LocalizedLegalPage kind="responsible" /> }

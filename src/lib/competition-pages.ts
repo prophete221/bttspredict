@@ -110,7 +110,7 @@ function metadata(path: string, locale: Locale, title: string, description: stri
       ...(locale === 'ar' ? { ar: `https://bttspredict.com${localizedPath(path, 'ar')}` } : {}),
       'x-default': `https://bttspredict.com${localizedPath(path, 'fr')}`,
     } },
-    openGraph: { title, description, url: canonical, siteName: 'BTTSPredict', type: 'website' as const },
+    openGraph: { title, description, url: canonical, siteName: 'BTTSPredict', type: 'website' as const, images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] },
   }
 }
 export function competitionMeta(slug: string, locale: Locale) {

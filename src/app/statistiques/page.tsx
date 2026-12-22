@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Statistiques',
   description: "Statistiques vérifiées du suivi public : taux avec dénominateurs explicites, évolution des résultats, répartition par marché et par compétition. Aucune donnée inventée, aucune projection.",
   alternates: frEnAlternates('/statistiques', 'fr'),
+  openGraph: { title: 'Statistiques', description: 'Statistiques vérifiées du suivi public BTTSPredict.', url: 'https://bttspredict.com/statistiques', siteName: 'BTTSPredict', type: 'website', locale: 'fr_FR', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] },
 }
 
 export default function StatistiquesPage() {

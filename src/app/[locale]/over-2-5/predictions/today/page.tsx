@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // LOT 1 (M1.1) : /ar/over-2-5/predictions/today restaurée.
   if (value === 'ar') {
     const meta = RESTORED_AR_META['/over-2-5/predictions/today']
-    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/over-2-5/predictions/today'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/over-2-5/predictions/today'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   }
   if (!isLocale(value) || value !== 'en') return {}
   const locale = value as Locale

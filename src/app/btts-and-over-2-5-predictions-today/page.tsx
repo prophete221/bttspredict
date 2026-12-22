@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     url: 'https://bttspredict.com/btts-and-over-2-5-predictions-today',
     type: 'website',
     locale: 'fr_FR',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }],
   },
 }
 

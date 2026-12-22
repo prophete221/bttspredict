@@ -83,12 +83,13 @@ interface HistoryRecord {
 const hasFinalResult = (record?: HistoryRecord) =>
   Boolean(record?.finalScore || record?.status === 'WON' || record?.status === 'LOST')
 
-function formatCardDate(dateStr: string, lang: Locale): string {
+function formatCardDate(value: string, lang: Locale): string {
   try {
     const loc = lang === 'en' ? 'en-GB' : lang === 'ar' ? 'ar' : 'fr-FR'
-    const d = new Date(dateStr + 'T12:00:00Z')
-    return new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Dakar' }).format(d)
-  } catch { return dateStr }
+    const d = new Date(value)
+    if (Number.isNaN(d.getTime())) return value
+    return new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dakar' }).format(d)
+  } catch { return value }
 }
 
 export default function MatchCenter({ initialLocale, initialFeed }: { initialLocale?: Locale; initialFeed?: { date?: string | null; lastUpdated?: string | null; nowTs?: number; free?: Array<Record<string, unknown>> } } = {}) {
@@ -108,7 +109,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
   const [items, setItems] = useState<FeedItem[]>(() => normalizeFeedItems(initialFeed?.free ?? []))
   const [results, setResults] = useState<Map<string, HistoryRecord>>(new Map())
   const [loading, setLoading] = useState(() => (initialFeed?.free?.length ?? 0) === 0)
-  const [dataDate, setDataDate] = useState(() => (initialFeed?.lastUpdated ? String(initialFeed.lastUpdated).slice(0, 10) : ''))
+  const [dataDate, setDataDate] = useState(() => initialFeed?.lastUpdated ? String(initialFeed.lastUpdated) : '')
   const [selectedDayOffset, setSelectedDayOffset] = useState<number | 'all'>('all')
   // L'horodatage de build est transmis avec la graine SSR : serveur et première
   // hydratation appliquent exactement la même fenêtre Dakar, sans état « 1970 ».
@@ -139,7 +140,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
           predictions: getGeminiPicks(item),
         }))
         setItems(normalizedItems)
-        if (pred.lastUpdated) setDataDate(String(pred.lastUpdated).slice(0, 10))
+        if (pred.lastUpdated) setDataDate(String(pred.lastUpdated))
         setLoading(false)
       })
       .catch(() => {
@@ -259,7 +260,7 @@ export default function MatchCenter({ initialLocale, initialFeed }: { initialLoc
               <strong>{loading ? '…' : filtered.length}</strong> {matchCountSuffix}
             </span>
             {dataDate && (
-              <span className="hp-data-date">{t.home2.mcUpdated} {formatCardDate(dataDate, lang)}</span>
+              <span className="hp-data-date">{lang === 'en' ? 'Data updated' : lang === 'ar' ? 'حُدّثت البيانات في' : 'Données mises à jour le'} <time dateTime={dataDate}>{formatCardDate(dataDate, lang)}</time> GMT</span>
             )}
           </div>
         </div>

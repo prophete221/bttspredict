@@ -1024,7 +1024,7 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
   const predictionsData = {
     date: today,
     lastUpdated: new Date().toISOString(),
-    source: 'ESPN + TheSportsDB',
+    source: 'ESPN + TheSportsDB; odds: DraftKings via ESPN',
     free: free,
     fixtures,
     stats: {

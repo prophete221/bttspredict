@@ -158,6 +158,18 @@ function sanitizeExtendedMarkets(value: unknown): ExtendedMarketAnalysis | undef
   return valid ? { ...rest, exact_score: { locked: true } } : rest
 }
 
+function cleanPublicNarrative(value: unknown, locale: 'fr' | 'en'): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const labels = locale === 'en'
+    ? { empirical_btts: 'observed BTTS rate', empirical_over25: 'observed Over 2.5 rate', btts_rate: 'BTTS rate', over25_rate: 'Over 2.5 rate' }
+    : { empirical_btts: 'taux BTTS observé', empirical_over25: 'taux Over 2,5 observé', btts_rate: 'taux BTTS', over25_rate: 'taux Over 2,5' }
+  return value
+    .replace(/\((?:empirical_btts|empirical_over25|btts_rate|over25_rate)\)/g, '')
+    .replace(/\b(empirical_btts|empirical_over25|btts_rate|over25_rate)\b/g, (key) => labels[key as keyof typeof labels])
+    .replace(/ {2,}/g, ' ')
+    .trim()
+}
+
 /** Parse payload → MatchData[] (shared by SSR seed + client refresh). */
 export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unknown[]; date?: string | null; fixtures?: unknown[] } | null | undefined, now = new Date(), dayOffset = 0): MatchData[] {
   const rawPredictions = [
@@ -194,19 +206,19 @@ export function parseMatchesPayload(data: { free?: unknown[]; predictions?: unkn
       matchCountAway: typeof p.matchCountAway === 'number' ? p.matchCountAway : undefined,
       formHome: p.formHome && typeof p.formHome === 'object' ? p.formHome as MatchData['formHome'] : undefined,
       formAway: p.formAway && typeof p.formAway === 'object' ? p.formAway as MatchData['formAway'] : undefined,
-      aiReasons: Array.isArray(p.ai_reasons) ? p.ai_reasons.filter((value): value is string => typeof value === 'string') : undefined,
-      aiReasonsEn: Array.isArray(p.ai_reasons_en) ? p.ai_reasons_en.filter((value): value is string => typeof value === 'string') : undefined,
+      aiReasons: Array.isArray(p.ai_reasons) ? p.ai_reasons.map(value => cleanPublicNarrative(value, 'fr')).filter((value): value is string => Boolean(value)) : undefined,
+      aiReasonsEn: Array.isArray(p.ai_reasons_en) ? p.ai_reasons_en.map(value => cleanPublicNarrative(value, 'en')).filter((value): value is string => Boolean(value)) : undefined,
       aiExtendedMarkets: isGeminiResponse ? sanitizeExtendedMarkets(p.ai_extended_markets) : undefined,
-      aiKeyFact: isGeminiResponse ? projectGeminiKeyFact(p, 'fr') : undefined,
-      aiAnalysis: isGeminiResponse ? p.ai_analysis as string | undefined : undefined,
-      aiFormSummary: isGeminiResponse ? p.ai_form_summary as string | undefined : undefined,
-      aiAbsences: isGeminiResponse ? p.ai_absences as string | undefined : undefined,
-      aiOddsInsight: isGeminiResponse ? p.ai_odds_insight as string | undefined : undefined,
-      aiKeyFactEn: isGeminiResponse ? projectGeminiKeyFact(p, 'en') : undefined,
-      aiAnalysisEn: isGeminiResponse ? p.ai_analysis_en as string | undefined : undefined,
-      aiFormSummaryEn: isGeminiResponse ? p.ai_form_summary_en as string | undefined : undefined,
-      aiAbsencesEn: isGeminiResponse ? p.ai_absences_en as string | undefined : undefined,
-      aiOddsInsightEn: isGeminiResponse ? p.ai_odds_insight_en as string | undefined : undefined,
+      aiKeyFact: isGeminiResponse ? cleanPublicNarrative(projectGeminiKeyFact(p, 'fr'), 'fr') : undefined,
+      aiAnalysis: isGeminiResponse ? cleanPublicNarrative(p.ai_analysis, 'fr') : undefined,
+      aiFormSummary: isGeminiResponse ? cleanPublicNarrative(p.ai_form_summary, 'fr') : undefined,
+      aiAbsences: isGeminiResponse ? cleanPublicNarrative(p.ai_absences, 'fr') : undefined,
+      aiOddsInsight: isGeminiResponse ? cleanPublicNarrative(p.ai_odds_insight, 'fr') : undefined,
+      aiKeyFactEn: isGeminiResponse ? cleanPublicNarrative(projectGeminiKeyFact(p, 'en'), 'en') : undefined,
+      aiAnalysisEn: isGeminiResponse ? cleanPublicNarrative(p.ai_analysis_en, 'en') : undefined,
+      aiFormSummaryEn: isGeminiResponse ? cleanPublicNarrative(p.ai_form_summary_en, 'en') : undefined,
+      aiAbsencesEn: isGeminiResponse ? cleanPublicNarrative(p.ai_absences_en, 'en') : undefined,
+      aiOddsInsightEn: isGeminiResponse ? cleanPublicNarrative(p.ai_odds_insight_en, 'en') : undefined,
       odds: (p.odds as MatchData['odds']) || null,
     })
   }
@@ -830,6 +842,13 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const [loading, setLoading] = useState(() => seedMatchesFromFeed(initialSeedFeed, activeDayOffset).length === 0)
   const filteredMatches = useMemo(() => filterPredictionsByMarket(matches, marketFilter), [matches, marketFilter])
   const visibleFixtures = marketFilter === 'all' ? fixtures : []
+  const selectedDate = getDakarDateOffset(activeDayOffset, new Date(nowTs))
+  const showsOnlyLaterMatches = !loading && filteredMatches.length > 0 && !!selectedDate && filteredMatches.every(match => match.date > selectedDate)
+  const laterMatchesNotice = lang === 'en'
+    ? 'No validated match for the selected day yet — showing the next validated matches.'
+    : lang === 'ar'
+      ? 'لا توجد مباراة موثّقة لليوم المحدد بعد — نعرض المباريات الموثّقة التالية.'
+      : 'Aucun match validé pour le jour sélectionné pour le moment — prochains matchs validés affichés.'
 
   useEffect(() => {
     // LOT 3 : flux compact par usage (projection publique du même flux, ~2× plus
@@ -901,6 +920,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
           <span className="prediction-section-heading__count hidden sm:inline-flex">{stats.total} {lang === 'en' ? 'matches' : lang === 'ar' ? 'مباريات' : 'matchs'}</span>
         </div>
 
+        {showsOnlyLaterMatches && <p role="status" className="mb-3 text-xs font-semibold text-[#C8D2DC]">{laterMatchesNotice}</p>}
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={lang === 'en' ? 'Prediction date' : lang === 'ar' ? 'تاريخ التوقعات' : 'Date des pronostics'}>
           {dayFilterLabels.map((label, offset) => <button key={offset} type="button" onClick={() => setActiveDayOffset(offset)} aria-pressed={activeDayOffset === offset} className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${activeDayOffset === offset ? 'border-[#8EBBFF] bg-[#DCEBFF] text-[#08111B]' : 'border-white/15 bg-white/[0.04] text-[#C8D2DC] hover:border-white/30'}`}>{label}</button>)}
         </div>

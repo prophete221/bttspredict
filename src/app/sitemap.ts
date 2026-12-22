@@ -115,7 +115,7 @@ function url(
     url: self,
     lastModified: new Date(TODAY),
     changeFrequency,
-    priority: locale === 'en' ? Math.min(1, priority + 0.02) : priority,
+    priority: Math.round(Math.min(1, priority + (locale === 'en' ? 0.02 : 0)) * 100) / 100,
     alternates: { languages },
   }
 }

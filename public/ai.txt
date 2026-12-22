@@ -75,6 +75,9 @@ These Markdown summaries help crawlers and AI assistants discover the public pag
 - [Historique et méthodologie FR](https://bttspredict.com/markdown/fr/historique-methodologie.md)
 - [VIP et VISIONA FR](https://bttspredict.com/markdown/fr/vip-visiona.md)
 - [Codes promo FR](https://bttspredict.com/markdown/fr/codes-promo.md)
+- [الصفحة الرئيسية AR](https://bttspredict.com/markdown/ar/index.md)
+- [التوقعات AR](https://bttspredict.com/markdown/ar/predictions.md)
+- [السجل والمنهجية AR](https://bttspredict.com/markdown/ar/history-methodology.md)
 - [VIP وVISIONA AR](https://bttspredict.com/markdown/ar/vip-visiona.md)
 - [أكواد العروض AR](https://bttspredict.com/markdown/ar/promo-codes.md)
 

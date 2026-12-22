@@ -86,9 +86,21 @@ function lockedExactScoreMarker(exact) {
   return valid ? { locked: true } : null
 }
 
-function stripVipFields(value, lockExactScore = false) {
-  if (Array.isArray(value)) return value.filter(row => !isVipRow(row)).map(child => stripVipFields(child, lockExactScore))
-  if (!value || typeof value !== 'object') return value
+const NARRATIVE_KEY_RE = /^(ai_|analysis|.*reasons)/i
+function cleanPublicNarrative(value, key = '') {
+  if (typeof value !== 'string' || !NARRATIVE_KEY_RE.test(key)) return value
+  const english = /_en$/i.test(key)
+  return value
+    .replace(/\s*\((?:empirical_btts|empirical_over25|btts_rate|over25_rate)\)/gi, '')
+    .replace(/\bempirical_btts\b/gi, english ? 'observed BTTS rate' : 'taux BTTS observé')
+    .replace(/\bempirical_over25\b/gi, english ? 'observed Over 2.5 rate' : 'taux Over 2,5 observé')
+    .replace(/\bbtts_rate\b/gi, english ? 'BTTS rate' : 'taux BTTS')
+    .replace(/\bover25_rate\b/gi, english ? 'Over 2.5 rate' : 'taux Over 2,5')
+}
+
+function stripVipFields(value, lockExactScore = false, key = '') {
+  if (Array.isArray(value)) return value.filter(row => !isVipRow(row)).map(child => stripVipFields(child, lockExactScore, key))
+  if (!value || typeof value !== 'object') return cleanPublicNarrative(value, key)
   const safe = {}
   for (const [key, child] of Object.entries(value)) {
     if (/vip|combo/i.test(key)) continue
@@ -99,7 +111,7 @@ function stripVipFields(value, lockExactScore = false) {
       continue
     }
     if (lockExactScore && key === 'ai_exact_score') continue
-    safe[key] = stripVipFields(child, lockExactScore)
+    safe[key] = stripVipFields(child, lockExactScore, key)
   }
   return safe
 }

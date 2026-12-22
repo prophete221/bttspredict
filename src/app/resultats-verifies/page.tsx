@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     description: "Consultez l'historique des pronostics publiés avant les matchs et leurs résultats vérifiés après coup. Données datées et méthode transparente.",
     url: 'https://bttspredict.com/resultats-verifies',
     type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }],
   },
 }
 

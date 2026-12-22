@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  if (locale === 'en') return { title: 'Verified prediction results', description: 'Publicly verified prediction results with dated data and transparent methodology.', alternates: frEnAlternates('/resultats-verifies', 'en') }
+  if (locale === 'en') return { title: 'Verified prediction results', description: 'Publicly verified prediction results with dated data and transparent methodology.', alternates: frEnAlternates('/resultats-verifies', 'en'), openGraph: { title: 'Verified prediction results', description: 'Publicly verified prediction results with dated data and transparent methodology.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   return {}
 }
 

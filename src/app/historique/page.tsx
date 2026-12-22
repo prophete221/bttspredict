@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     description: "Suivi public des sélections BTTS et Over 2.5. Les résultats sont vérifiés après les matchs ; les éléments en attente et non vérifiables restent distincts. Aucun résultat futur n'est garanti.",
     url: 'https://bttspredict.com/historique',
     type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }],
   },
 }
 

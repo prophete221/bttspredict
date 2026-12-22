@@ -176,6 +176,9 @@ describe('nettoyage des anciennes routes arabes du sitemap', () => {
   <url><loc>https://bttspredict.com/en/bonus-888starz-btts221</loc></url>
   <url><loc>https://bttspredict.com/ar/bonus-888starz-btts221</loc></url>
   <url><loc>https://bttspredict.com/over-2-5/statistics</loc></url>
+  <url><loc>https://bttspredict.com/code-promo-linebet-senegal</loc><priority>0.9</priority></url>
+  <url><loc>https://bttspredict.com/en/code-promo-linebet-senegal</loc><priority>0.9200000000000001</priority></url>
+  <url><loc>https://bttspredict.com/en/methodologie</loc><priority>0.8200000000000001</priority></url>
   <url><loc>https://bttspredict.com/ar/route-inconnue</loc></url>
   <url><loc>https://bttspredict.com/legacy-valid-route</loc><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/vip" /><xhtml:link rel="alternate" hreflang="ar" href="https://bttspredict.com/ar/code-promo-1xbet" /></url>
 </urlset>`
@@ -205,14 +208,19 @@ describe('nettoyage des anciennes routes arabes du sitemap', () => {
     expect(output).toContain('href="https://bttspredict.com/ar/code-promo-1xbet"')
     expect(output).not.toContain('bonus-888starz-btts221')
     expect(output).not.toContain('/over-2-5/statistics')
+    expect(output).not.toContain('code-promo-linebet-senegal')
+    expect(output).toContain('<priority>0.82</priority>')
+    expect(output).not.toContain('0.8200000000000001')
     expect(output).not.toContain('/ar/route-inconnue')
-    expect(report.removedArabicUrlCount).toBe(6)
+    expect(report.removedArabicUrlCount).toBe(8)
     expect(report.removedArabicUrlPaths).toEqual([
       '/ar.html',
       '/ar/bonus-888starz-btts221',
       '/ar/route-inconnue',
       '/bonus-888starz-btts221',
+      '/code-promo-linebet-senegal',
       '/en/bonus-888starz-btts221',
+      '/en/code-promo-linebet-senegal',
       '/over-2-5/statistics',
     ])
     expect(report.removedArabicAlternateCount).toBe(0)

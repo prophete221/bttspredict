@@ -19,6 +19,7 @@ export default function VisionaMiniGuide() {
   const pathname = usePathname() || '/'
   const locale = pathname.startsWith('/en') ? 'en' : pathname.startsWith('/ar') ? 'ar' : 'fr'
   const [welcome, setWelcome] = useState(false)
+  const [cookieVisible, setCookieVisible] = useState(false)
   const [dismissed, setDismissed] = useState(() => {
     try { return typeof window !== 'undefined' && sessionStorage.getItem('visiona-dismissed') === '1' } catch { return false }
   })
@@ -27,20 +28,28 @@ export default function VisionaMiniGuide() {
   const onVip = /(^|\/)vip(\/|$)/.test(pathname)
 
   useEffect(() => {
-    if (onVip || dismissed) return
-    const show = window.setTimeout(() => setWelcome(true), 650)
-    const hide = window.setTimeout(() => setWelcome(false), 5200)
-    return () => { window.clearTimeout(show); window.clearTimeout(hide) }
-  }, [onVip, pathname, dismissed])
+    const syncCookie = () => setCookieVisible(Boolean(document.querySelector('.cookie-consent-panel')))
+    syncCookie()
+    const observer = new MutationObserver(syncCookie)
+    observer.observe(document.body, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [])
 
-  if (onVip || dismissed) return null
+  useEffect(() => {
+    if (onVip || dismissed || cookieVisible) return
+    const show = window.setTimeout(() => setWelcome(true), 650)
+    const hide = window.setTimeout(() => setWelcome(false), 3200)
+    return () => { window.clearTimeout(show); window.clearTimeout(hide) }
+  }, [onVip, pathname, dismissed, cookieVisible])
+
+  if (onVip || dismissed || cookieVisible) return null
   const t = COPY[locale]
   const vipHref = locale === 'en' ? '/en/vip' : locale === 'ar' ? '/ar/vip' : '/vip'
   return (
     <a href={vipHref} className={styles.guide} onClick={() => { try { sessionStorage.setItem('visiona-dismissed', '1') } catch {} setDismissed(true) }} aria-label={t.label} data-testid="visiona-mini-guide">
-      {welcome && <span className={styles.bubble} role="status" lang={locale} dir={locale === 'ar' ? 'rtl' : undefined}>{t.welcome}</span>}
+      {welcome && !cookieVisible && <span className={styles.bubble} role="status" lang={locale} dir={locale === 'ar' ? 'rtl' : undefined}>{t.welcome}</span>}
       <span className={styles.robot}>
-        <img src="/visiona-logo.svg" alt="" width={54} height={54} draggable={false} />
+        <img src="/visiona-logo.svg" alt="" aria-hidden="true" width={54} height={54} draggable={false} />
         <span className={styles.tag}>VISIONA · VIP</span>
       </span>
     </a>

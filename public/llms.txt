@@ -72,6 +72,9 @@ Ces résumés Markdown aident les robots et assistants IA à découvrir les page
 - [History and methodology EN](https://bttspredict.com/markdown/en/history-methodology.md)
 - [VIP and VISIONA EN](https://bttspredict.com/markdown/en/vip-visiona.md)
 - [Promo codes EN](https://bttspredict.com/markdown/en/promo-codes.md)
+- [الصفحة الرئيسية AR](https://bttspredict.com/markdown/ar/index.md)
+- [التوقعات AR](https://bttspredict.com/markdown/ar/predictions.md)
+- [السجل والمنهجية AR](https://bttspredict.com/markdown/ar/history-methodology.md)
 - [VIP وVISIONA AR](https://bttspredict.com/markdown/ar/vip-visiona.md)
 - [أكواد العروض AR](https://bttspredict.com/markdown/ar/promo-codes.md)
 

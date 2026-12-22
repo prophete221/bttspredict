@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  if (locale === 'en') return { title: 'Verified history — New public tracking', description: 'BTTSPredict public history: recorded picks and results checked after matches. No future result is guaranteed. 18+.', alternates: frEnAlternates('/historique', 'en') }
+  if (locale === 'en') return { title: 'Verified history — New public tracking', description: 'BTTSPredict public history: recorded picks and results checked after matches. No future result is guaranteed. 18+.', alternates: frEnAlternates('/historique', 'en'), openGraph: { title: 'Verified history — New public tracking', description: 'BTTSPredict public history: recorded picks and results checked after matches. No future result is guaranteed. 18+.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   return {}
 }
 

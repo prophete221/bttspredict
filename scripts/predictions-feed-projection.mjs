@@ -50,6 +50,21 @@ const FIXTURE_KEY_SET = new Set(PUBLIC_FEED_FIXTURE_KEYS)
 // Score exact : jamais de sélection/probabilité/raison dans un flux public ni
 // une graine SSR. Marqueur verrouillé uniquement si le pick d'origine passait
 // les contrôles de publication du flux score exact.
+function cleanNarrative(value, key) {
+  if (typeof value !== 'string' || !/^(ai_|analysis)/i.test(key)) return value
+  const english = /_en$/i.test(key)
+  return value
+    .replace(/\s*\((?:empirical_btts|empirical_over25|btts_rate|over25_rate)\)/gi, '')
+    .replace(/\bempirical_btts\b/gi, english ? 'observed BTTS rate' : 'taux BTTS observé')
+    .replace(/\bempirical_over25\b/gi, english ? 'observed Over 2.5 rate' : 'taux Over 2,5 observé')
+    .replace(/\bbtts_rate\b/gi, english ? 'BTTS rate' : 'taux BTTS')
+    .replace(/\bover25_rate\b/gi, english ? 'Over 2.5 rate' : 'taux Over 2,5')
+}
+function cleanValue(value, key) {
+  if (Array.isArray(value)) return value.map(child => cleanValue(child, key))
+  return cleanNarrative(value, key)
+}
+
 function projectExtendedMarkets(markets) {
   if (!markets || typeof markets !== 'object') return markets
   const exact = markets.exact_score
@@ -72,7 +87,7 @@ export function projectRow(row) {
   const out = {}
   for (const key of Object.keys(row)) {
     if (!ROW_KEY_SET.has(key)) continue
-    out[key] = key === 'ai_extended_markets' ? projectExtendedMarkets(row[key]) : row[key]
+    out[key] = key === 'ai_extended_markets' ? projectExtendedMarkets(row[key]) : cleanValue(row[key], key)
   }
   return out
 }

@@ -61,7 +61,7 @@ export default function LocalizedMethodologieClient({ initialSeedFeed }: { initi
           <Section title={copy.sources}>
             <Card title="ESPN">{copy.espn}</Card>
             <Card title="TheSportsDB">{copy.sportsdb}</Card>
-            <p className="mt-4 text-xs">{sourceLabel}: ESPN, TheSportsDB. {copy.risk}</p>
+            <p className="mt-4 text-xs">{sourceLabel}: ESPN, TheSportsDB · {lang === 'en' ? 'odds: DraftKings via ESPN' : lang === 'ar' ? 'الأسعار: DraftKings عبر ESPN' : 'cotes : DraftKings via ESPN'}. {copy.risk}</p>
           </Section>
           <Section title={copy.markets}>
             <Card title="BTTS">{copy.btts}</Card>

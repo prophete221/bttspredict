@@ -16,6 +16,9 @@ const MARKDOWN_FILES = [
   'public/markdown/en/history-methodology.md',
   'public/markdown/en/vip-visiona.md',
   'public/markdown/en/promo-codes.md',
+  'public/markdown/ar/index.md',
+  'public/markdown/ar/predictions.md',
+  'public/markdown/ar/history-methodology.md',
   'public/markdown/ar/vip-visiona.md',
   'public/markdown/ar/promo-codes.md',
 ]

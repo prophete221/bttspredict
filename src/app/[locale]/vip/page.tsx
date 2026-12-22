@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // LOT 1 (M1.1) : /ar/vip restauré (48 impressions GSC, position 1,12).
   if (locale === 'ar') {
     const meta = RESTORED_AR_META['/vip']
-    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/vip'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/vip'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   }
   if (locale !== 'en') return {}
-  return { title: 'VIP BTTS Analysis Desk', description: 'Private BTTS, Over 2.5 and exact-score analysis for international matches.', alternates: frEnAlternates('/vip', 'en') }
+  return { title: 'VIP BTTS Analysis Desk', description: 'Private BTTS, Over 2.5 and exact-score analysis for international matches.', alternates: frEnAlternates('/vip', 'en'), openGraph: { title: 'VIP BTTS Analysis Desk', description: 'Private BTTS, Over 2.5 and exact-score analysis for international matches.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
 }
 
 export default async function LocalizedVipPage({ params }: { params: Promise<{ locale: string }> }) {

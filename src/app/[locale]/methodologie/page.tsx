@@ -18,9 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // LOT 1 (M1.1) : /ar/methodologie restaurée (44 impressions GSC, position 2,11).
   if (locale === 'ar') {
     const meta = RESTORED_AR_META['/methodologie']
-    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/methodologie'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar' } }
+    return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/methodologie'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   }
-  if (locale === 'en') return { title: 'Methodology', description: 'Transparent BTTS and Over 2.5 methodology, data sources and limitations.', alternates: frEnAlternates('/methodologie', 'en') }
+  if (locale === 'en') return { title: 'Methodology', description: 'Transparent BTTS and Over 2.5 methodology, data sources and limitations.', alternates: frEnAlternates('/methodologie', 'en'), openGraph: { title: 'Methodology', description: 'Transparent BTTS and Over 2.5 methodology, data sources and limitations.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   return {}
 }
 

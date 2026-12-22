@@ -82,23 +82,23 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="cookie-consent-panel fixed inset-x-0 bottom-0 z-[11000] p-3 sm:p-5"
-          style={{ backgroundColor: 'rgba(7, 16, 24, 0.97)', backdropFilter: 'blur(18px)', borderTop: '1px solid rgba(91, 169, 255, 0.28)', maxHeight: 'min(45vh, 280px)', overflowY: 'auto', paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+          className="cookie-consent-panel fixed inset-x-0 bottom-0 z-[11000] px-2 pt-1.5 sm:px-3 sm:pt-2"
+          style={{ backgroundColor: 'rgba(7, 16, 24, 0.97)', backdropFilter: 'blur(18px)', borderTop: '1px solid rgba(91, 169, 255, 0.28)', maxHeight: 'min(38vh, 230px)', overflowY: 'auto', paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
           role="dialog"
           aria-labelledby="cookie-consent-title"
           aria-describedby="cookie-consent-description"
         >
           <div className="w-full max-w-[440px] sm:max-w-2xl mx-auto">
-            <div className="flex flex-row items-start gap-3 mb-3 sm:gap-4 sm:mb-4">
-              <div className="flex items-start gap-3 flex-1">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(156, 196, 244, 0.14)' }}>
+            <div className="flex flex-row items-start gap-2 mb-1.5 sm:gap-3 sm:mb-2">
+              <div className="flex items-start gap-2 sm:gap-3 flex-1">
+                <div className="hidden sm:flex w-10 h-10 rounded-xl items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(156, 196, 244, 0.14)' }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7DFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>
                   </svg>
                 </div>
                 <div>
-                  <h3 id="cookie-consent-title" className="text-papier font-bold text-sm sm:text-base mb-0.5 sm:mb-1">{lang === 'fr' ? 'Préférences de mesure d’audience' : lang === 'en' ? 'Analytics preferences' : 'تفضيلات التحليلات'}</h3>
-                  <p id="cookie-consent-description" className="text-xs sm:text-sm text-papier leading-snug sm:leading-relaxed">{lang === 'fr' ? 'Google Analytics est chargé uniquement si l’outil est configuré et après votre accord. Votre choix est enregistré localement dans ce navigateur.' : lang === 'en' ? 'Google Analytics loads only when configured and after your consent. Your choice is stored locally in this browser.' : 'لا يتم تحميل Google Analytics إلا عند تهيئته وبعد موافقتك. يُحفظ اختيارك محليًا في هذا المتصفح.'}</p>
+                  <h3 id="cookie-consent-title" className="text-papier font-bold text-[13px] sm:text-sm mb-0 sm:mb-1">{lang === 'fr' ? 'Préférences de mesure d’audience' : lang === 'en' ? 'Analytics preferences' : 'تفضيلات التحليلات'}</h3>
+                  <p id="cookie-consent-description" className="text-[10.5px] sm:text-[11px] text-papier leading-tight sm:leading-snug">{lang === 'fr' ? 'Google Analytics est chargé uniquement si l’outil est configuré et après votre accord. Votre choix est enregistré localement dans ce navigateur.' : lang === 'en' ? 'Google Analytics loads only when configured and after your consent. Your choice is stored locally in this browser.' : 'لا يتم تحميل Google Analytics إلا عند تهيئته وبعد موافقتك. يُحفظ اختيارك محليًا في هذا المتصفح.'}</p>
                 </div>
               </div>
             </div>
@@ -135,14 +135,14 @@ export default function CookieConsent() {
               )}
             </AnimatePresence>
 
-            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+            <div className="flex flex-row items-center gap-2 sm:gap-3">
               <button onClick={() => setCustomize(!customize)}
-                className="text-xs sm:text-sm text-papier hover:text-papier transition-colors underline underline-offset-2 order-3 sm:order-1">
+                className="text-[11px] sm:text-sm text-papier hover:text-papier transition-colors underline underline-offset-2 order-3 sm:order-1">
                 {lang === 'fr' ? 'Personnaliser' : lang === 'en' ? 'Customize' : 'تخصيص'}
               </button>
-              <div className="flex gap-2 sm:gap-3 sm:ml-auto order-1 sm:order-2 w-full sm:w-auto">
+              <div className="flex gap-2 sm:gap-3 ml-auto order-2 w-auto">
                 <button onClick={handleRefuse}
-                  className="flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl font-medium transition-all"
+                  className="flex-1 sm:flex-initial px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs rounded-xl font-medium transition-all"
                   style={{ border: '1px solid #35485C', color: '#9DABBB', backgroundColor: 'transparent' }}
                   onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1A242F'; e.currentTarget.style.color = '#F2F6FA' }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#9DABBB' }}
@@ -151,14 +151,14 @@ export default function CookieConsent() {
                 </button>
                 {customize && (
                   <button onClick={handleSavePreferences}
-                    className="flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl font-medium transition-all"
+                    className="flex-1 sm:flex-initial px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs rounded-xl font-medium transition-all"
                     style={{ border: '1px solid #2F7DFF', color: '#2F7DFF', backgroundColor: 'transparent' }}
                   >
                     {lang === 'fr' ? 'Enregistrer' : lang === 'en' ? 'Save' : 'حفظ'}
                   </button>
                 )}
                 <button onClick={handleAccept}
-                  className="flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl font-bold transition-all"
+                  className="flex-1 sm:flex-initial px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs rounded-xl font-bold transition-all"
                   style={{
                     backgroundColor: '#2F7DFF',
                     color: '#FFFFFF',

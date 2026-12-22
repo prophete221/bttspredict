@@ -76,6 +76,9 @@ const EXCLUDED_SITEMAP_PATHS = new Set([
   '/en/bonus-888starz-btts221',
   '/ar/bonus-888starz-btts221',
   '/over-2-5/statistics',
+  // Redirections 301 vers /code-promo-linebet : hors sitemap, pages conservées.
+  '/code-promo-linebet-senegal',
+  '/en/code-promo-linebet-senegal',
 ])
 
 function isUnsupportedArabicPath(pathname) {
@@ -189,7 +192,7 @@ function main() {
 
   let removedAlternateCount = 0
   let removedArabicAlternateCount = 0
-  const output = `${built.prefix}\n${outputBlocks.map(block => block.replace(/<xhtml:link\b[^>]*\/?\s*>/gi, link => {
+  const output = `${built.prefix}\n${outputBlocks.map(block => block.replace(/<priority>([0-9.]+)<\/priority>/gi, (_m, value) => `<priority>${Math.round(Number(value) * 100) / 100}</priority>`).replace(/<xhtml:link\b[^>]*\/?\s*>/gi, link => {
     const href = link.match(/\bhref\s*=\s*(["'])(.*?)\1/i)
     if (!href) return link
     const alternatePath = canonicalSitemapPath(href[2])

@@ -79,6 +79,14 @@ describe('frontière publique des données VIP', () => {
     expect(publicPredictionPayload(payload).free[0]).toEqual(row)
   })
 
+  it('remplace les noms de variables techniques dans les textes publics', () => {
+    const row = { ...free, ai_key_fact: 'btts_rate 0.60', ai_key_fact_en: 'empirical_btts 0.70', ai_reasons: ['taux (btts_rate)'], ai_reasons_en: ['observed rate (empirical_over25)'] }
+    const safe = publicPredictionPayload({ free: [row] }, { retireLegacyAiNumbers: true }).free[0]
+    expect(JSON.stringify(safe)).not.toMatch(/btts_rate|empirical_btts|empirical_over25/)
+    expect(safe.ai_key_fact).toContain('taux BTTS')
+    expect(safe.ai_key_fact_en).toContain('observed BTTS rate')
+  })
+
   it('retire les métriques locales du flux courant tout en préservant la provenance du pick Gemini', () => {
     const row = {
       ...free,
