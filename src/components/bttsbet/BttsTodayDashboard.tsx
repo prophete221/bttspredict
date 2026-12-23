@@ -300,7 +300,7 @@ export default function BttsTodayDashboard({
         <aside className="btx-dashboard-filters">
       {/* ─── FILTRES ─── */}
       <div id="opportunities" className="btx-filters btx-filters--dates btx-rev mb-2" role="group" aria-label={lang === 'fr' ? 'Date des pronostics' : lang === 'ar' ? 'تاريخ التوقعات' : 'Prediction date'}>
-        {[0, 1, 2].map(offset => <button key={offset} type="button" className={`btx-filter btx-filter--date${selectedDayOffset === offset ? ' is-active' : ''}`} aria-pressed={selectedDayOffset === offset} onClick={() => { setSelectedDayOffset(offset) }}>{formatDayLabel(offset, lang, now)}</button>)}
+        {[0, 1, 2, 3, 4, 5, 6].map(offset => <button key={offset} type="button" className={`btx-filter btx-filter--date${selectedDayOffset === offset ? ' is-active' : ''}`} aria-pressed={selectedDayOffset === offset} onClick={() => { setSelectedDayOffset(offset) }}>{formatDayLabel(offset, lang, now)}</button>)}
       </div>
       <div className="btx-filters btx-rev mb-2" role="group" aria-label={levelCopy.validated} style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
         {([

@@ -12,6 +12,7 @@ const CALENDAR_ONLY_PATTERNS = [
   /\bU1[5-9]\b|\bU2[0-3]\b|under[-\s]?(15|16|17|18|19|20|21|22|23)/i,
   /youth|jeunes|junior|reserve|réserve|\bB team\b/i,
   /trophy/i,
+  /OpenLigaDB/i,
 ]
 
 export function classifyFixtureLevel(league: string, home: string, away: string): FixtureLevel {

@@ -811,7 +811,7 @@ export default function FreePredictions({ initialLocale, dayOffset = 0, marketFi
   const lang = initialLocale ?? detectedLang
   const [activeDayOffset, setActiveDayOffset] = useState(dayOffset)
   const [nowTs, setNowTs] = useState<number>(() => seedNow(initialSeedFeed).getTime())
-  const dayFilterLabels = [0, 1, 2].map(offset => formatCompactDayOffsetLabel(lang, offset, new Date(nowTs)))
+  const dayFilterLabels = [0, 1, 2, 3, 4, 5, 6].map(offset => formatCompactDayOffsetLabel(lang, offset, new Date(nowTs)))
 
   // Vue du feed de prédictions (1×/session et par page) — funnel : PRÉDICTION.
   useEffect(() => {

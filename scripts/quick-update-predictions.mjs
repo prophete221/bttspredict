@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 import { validatePredictionPayload } from './validate-predictions.mjs'
 import { deriveFormBtts, hasSufficientTeamStats } from './prediction-model.mjs'
 import { DISPLAY_TZ, FUTURE_DAYS, FALLBACK_FUTURE_DAYS, ESPN_SLUGS, getTodayISO, buildDateParams, shouldExtendPublicHorizon } from './public-fixture-horizon.mjs'
+import { fetchOpenLigaDbCalendarFixtures } from './openligadb-calendar.mjs'
 import { empiricalRate, extractTeamSummaryStats, extractGoalScorers } from './espn-market-evidence.mjs'
 export { DISPLAY_TZ, FUTURE_DAYS, FALLBACK_FUTURE_DAYS, ESPN_SLUGS, getTodayISO, buildDateParams, shouldExtendPublicHorizon } from './public-fixture-horizon.mjs'
 export { empiricalRate, extractTeamSummaryStats, extractGoalScorers } from './espn-market-evidence.mjs'
@@ -1007,7 +1008,9 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
 
   // Fixtures are scoreboard facts, not selections. Publish them separately so
   // the UI can list scheduled matches even when evidence/Gemini yields no pick.
-  const fixtures = uniqueMatches.map(m => ({
+  const calendarOnlyFixtures = privateMode ? [] : await fetchOpenLigaDbCalendarFixtures({ today, horizonDays: FUTURE_DAYS, now: forecastBaseDate })
+  const fixtureKeys = new Set(uniqueMatches.map(m => `${m.match}-${m.date}`))
+  const fixtures = [...uniqueMatches.map(m => ({
     match: m.match,
     home: m.home,
     away: m.away,
@@ -1016,7 +1019,7 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
     time: m.time || '',
     ...(m.homeLogo ? { homeLogo: m.homeLogo } : {}),
     ...(m.awayLogo ? { awayLogo: m.awayLogo } : {}),
-  })).sort((a, b) =>
+  })), ...calendarOnlyFixtures.filter(f => !fixtureKeys.has(`${f.match}-${f.date}`))].sort((a, b) =>
     a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.match.localeCompare(b.match),
   )
 
@@ -1024,7 +1027,7 @@ async function quickUpdateCore(privateMode = false, reportCounts = null) {
   const predictionsData = {
     date: today,
     lastUpdated: new Date().toISOString(),
-    source: 'ESPN + TheSportsDB; odds: DraftKings via ESPN',
+    source: 'ESPN + TheSportsDB; calendar: OpenLigaDB (ODbL); odds: DraftKings via ESPN',
     free: free,
     fixtures,
     stats: {
