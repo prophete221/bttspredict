@@ -30060,7 +30060,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-23T18:28:54.784Z"
     },
     {
       "id": "westbrom-vs-sheffiel-2026-12-18",
@@ -36246,7 +36248,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-23T18:28:54.784Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

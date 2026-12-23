@@ -20150,7 +20150,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-23T18:28:54.784Z"
     },
     {
       "id": "sporting-vs-estoril-2026-12-22",
@@ -20498,7 +20500,9 @@
       "prediction": "Non",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-23T18:28:54.784Z"
     },
     {
       "id": "astonvil-vs-leedsuni-2026-12-26",
