@@ -90,7 +90,10 @@ describe('Match Center Gemini-only publication', () => {
   })
 
   it.each(['fr', 'en'] as const)('renders only genuine-source picks in priority order on %s, never a fixture-only analysis link', async locale => {
-    const clubKickoff = futureDakarKickoff(30)
+    // Meme heure de coup d'envoi : seul l'ordre de priorite des ligues
+    // decide. Avec +30/+90, le boost "match imminent" inversait l'ordre
+    // selon l'heure du run CI (echec 2026-12-23 06:22 GMT, hors lot).
+    const clubKickoff = futureDakarKickoff(90)
     const internationalKickoff = futureDakarKickoff(90)
     const clubPick = testPick('Test Club', 'Club Friendly', clubKickoff.time, clubKickoff.date)
     const internationalPick = testPick('Test National', 'International Friendly', internationalKickoff.time, internationalKickoff.date)
