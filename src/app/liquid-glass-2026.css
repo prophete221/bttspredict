@@ -2902,3 +2902,29 @@ html body:has(.cookie-consent-panel) #main-content{
 @media (min-width:1024px){
   .app-scroll-shell{display:contents}
 }
+
+
+/* v67 (2026-12-23, lot groupe technique sur) : sticky promo mobile
+   au-dessus de la barre basse fixe. Cause audit 22/12 : les regles
+   [class*="__stickyBar"] ne matchaient pas la classe reelle
+   OneXbetRefonte_stickyBar__<hash> (un seul underscore avant stickyBar),
+   la sticky restait a bottom:12px, recouverte 54/80px par la nav (z90).
+   Selecteur corrige, bottom 72px = nav 60px + marge 6px + ecart 6px,
+   z85 sous la nav. Aucun code, lien, libelle ni offre modifies.
+   Accessibilite sure : cibles cookies/footer/sociaux >= 24px (WCAG 2.5.8). */
+@media (max-width:1023px){
+  html body [class*="_stickyBar"]{
+    bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;
+    left:8px!important;right:8px!important;inset-inline:8px!important;
+    z-index:85!important;min-height:0!important;height:auto!important;
+    max-height:54px!important;padding:5px!important;gap:6px!important}
+  html body [class*="_stickyBar"] [class*="_stickyCode"],
+  html body [class*="_stickyBar"] [class*="_stickyCta"]{
+    min-height:40px!important;height:40px!important}
+}
+html body .cookie-consent-panel button{min-height:24px!important}
+html body .hp-footer-link{display:inline-flex!important;align-items:center!important;min-height:24px!important}
+html body footer a[aria-label="Facebook"],
+html body footer a[aria-label="Instagram"]{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:24px!important;min-height:24px!important}

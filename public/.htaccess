@@ -52,7 +52,7 @@ RewriteRule ^predictions-archive$ /predictions-archive/ [L]
 # (URL historiques exactes du CSV GSC, cf. src/lib/arabic-restored-routes.ts)
 # sont publiées. Toute autre URL sous /ar/ reste en 404 — en particulier les
 # fiches match /ar/match/* non restaurées (données expirées, cf. plan LOT 1 §1.b).
-RewriteCond %{REQUEST_URI} !^/ar/(code-promo-1xbet|code-promo-linebet|code-promo-melbet|bonus-888starz|bonus-888starz-btts221|vip|methodologie|statistiques|jouer-responsable|aviator|ai-correct-score-predictions|btts/predictions/today|btts-and-over-2-5-predictions-today|over-2-5/predictions/today|competitions|competitions/(laliga|bundesliga|premier-league|austrian-bundesliga|eredivisie|scottish-premiership|2-bundesliga|serie-a))(\.html)?/?$
+RewriteCond %{REQUEST_URI} !^/ar/(code-promo-1xbet|code-promo-linebet|code-promo-melbet|bonus-888starz|bonus-888starz-btts221|vip|methodologie|statistiques|resultats-verifies|jouer-responsable|aviator|ai-correct-score-predictions|btts/predictions/today|btts-and-over-2-5-predictions-today|over-2-5/predictions/today|competitions|competitions/(laliga|bundesliga|premier-league|austrian-bundesliga|eredivisie|scottish-premiership|2-bundesliga|serie-a))(\.html)?/?$
 RewriteRule ^ar/.+ - [L,R=404]
 
 # ─── Routing HTML statique ───
@@ -103,6 +103,47 @@ RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_FILENAME}.gz -f
 RewriteCond %{ENV:precompressed} !^br$
 RewriteRule ^(.+)\.json$ $1.json.gz [L,T=application/json]
+
+# ─── (Lot groupe 2026-12-23) Assets texte precompresses au build ───
+# Meme mecanisme prouve que les JSON ci-dessus (mod_deflate inactif sur LWS
+# pour les statiques, audit 22/12 : CSS/JS servis non compresses).
+# scripts/precompress-public-json.mjs genere .br/.gz pour _next/static
+# CSS/JS et les fichiers texte racine (svg/txt/xml). Brotli d'abord.
+RewriteCond %{HTTP:Accept-Encoding} br
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.+)\.css$ $1.css.br [L,T=text/css,E=precompressed:br]
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteCond %{ENV:precompressed} !^br$
+RewriteRule ^(.+)\.css$ $1.css.gz [L,T=text/css]
+RewriteCond %{HTTP:Accept-Encoding} br
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.+)\.js$ $1.js.br [L,T=application/javascript,E=precompressed:br]
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteCond %{ENV:precompressed} !^br$
+RewriteRule ^(.+)\.js$ $1.js.gz [L,T=application/javascript]
+RewriteCond %{HTTP:Accept-Encoding} br
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.+)\.svg$ $1.svg.br [L,T=image/svg+xml,E=precompressed:br]
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteCond %{ENV:precompressed} !^br$
+RewriteRule ^(.+)\.svg$ $1.svg.gz [L,T=image/svg+xml]
+RewriteCond %{HTTP:Accept-Encoding} br
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.+)\.txt$ $1.txt.br [L,T=text/plain,E=precompressed:br]
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteCond %{ENV:precompressed} !^br$
+RewriteRule ^(.+)\.txt$ $1.txt.gz [L,T=text/plain]
+RewriteCond %{HTTP:Accept-Encoding} br
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.+)\.xml$ $1.xml.br [L,T=application/xml,E=precompressed:br]
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteCond %{ENV:precompressed} !^br$
+RewriteRule ^(.+)\.xml$ $1.xml.gz [L,T=application/xml]
 
 # ─── Fallback générique (toutes les URLs non matchées) ───
 # CORRECTION 1+2: Retourner 404 au lieu de servir index.html (soft 404 fix)
@@ -162,3 +203,13 @@ ErrorDocument 404 /404.html
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE text/html text/css application/javascript
 </IfModule>
+
+# ─── (Lot groupe 2026-12-23) Cache immutable des chunks hashes ───
+# Les fichiers /_next/static/ portent un hash de contenu dans leur nom :
+# un changement produit un nouveau nom, le cache long est donc sur.
+# Audit 22/12 : 92 chunks JS sans Cache-Control. Vary sur les variantes
+# precompressees pour ne jamais servir du brotli a un client sans support.
+SetEnvIf Request_URI "^/_next/static/" next_static_asset
+Header always set Cache-Control "public, max-age=31536000, immutable" env=next_static_asset
+SetEnvIf Request_URI "\.(css|js|svg|txt|xml|json)$" precompressed_asset
+Header always append Vary "Accept-Encoding" env=precompressed_asset

@@ -127,7 +127,7 @@ describe('teaser VIP verrouillé dans les cartes gratuites', () => {
     const entries = sitemap()
     expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/vip')).toBe(true)
     const arabic = entries.filter((entry) => entry.url.startsWith('https://bttspredict.com/ar/')).map((entry) => entry.url).sort()
-    expect(arabic).toHaveLength(22)
+    expect(arabic).toHaveLength(23)
     expect(arabic).toContain('https://bttspredict.com/ar/vip')
     expect(arabic).not.toContain('https://bttspredict.com/ar/bonus-888starz-btts221')
   })

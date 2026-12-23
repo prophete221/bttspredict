@@ -28,17 +28,30 @@ export function precompressPublicJson(rootDir) {
     throw new Error(`Répertoire introuvable : ${root}`)
   }
   const results = []
-  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith('.json')) continue
-    // Ne re-compresse jamais une variante déjà compressée ni un fichier minuscule.
-    if (entry.name.endsWith('.gz') || entry.name.endsWith('.br')) continue
-    const source = path.join(root, entry.name)
+  // Lot groupe 2026-12-23 : memes variantes pour les assets texte servis
+  // non compresses (audit 22/12) — CSS/JS hashes de _next/static et
+  // fichiers texte racine (svg/txt/xml). Le .htaccess sert .br/.gz selon
+  // Accept-Encoding, sinon le fichier brut. Aucun contenu modifie.
+  const targets = []
+  const collect = (dir, extensions, recursive) => {
+    if (!fs.existsSync(dir)) return
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) { if (recursive) collect(full, extensions, recursive); continue }
+      if (!entry.isFile()) continue
+      if (entry.name.endsWith('.gz') || entry.name.endsWith('.br')) continue
+      if (extensions.some((ext) => entry.name.endsWith(ext))) targets.push(full)
+    }
+  }
+  collect(root, ['.json', '.svg', '.txt', '.xml'], false)
+  collect(path.join(root, '_next', 'static'), ['.css', '.js'], true)
+  for (const source of targets) {
+    const entry = { name: path.relative(root, source) }
     const stat = fs.statSync(source)
     if (stat.size < 1024) continue
 
-    const base = path.join(root, entry.name.slice(0, -'.json'.length))
-    const gzTarget = `${base}.json.gz`
-    const brTarget = `${base}.json.br`
+    const gzTarget = `${source}.gz`
+    const brTarget = `${source}.br`
 
     const raw = fs.readFileSync(source)
     const gz = zlib.gzipSync(raw, { level: 9 })
@@ -64,5 +77,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const gain = Math.round((1 - (r.brotli ?? r.gzip) / r.original) * 100)
     console.log(`[precompress] ${r.file}: ${r.original} o → gzip ${r.gzip} o${r.brotli ? ` · brotli ${r.brotli} o` : ''} (−${gain} %)`)
   }
-  console.log(`[precompress] ${results.length} fichier(s) JSON précompressé(s) dans ${target}`)
+  console.log(`[precompress] ${results.length} fichier(s) texte précompressé(s) dans ${target}`)
 }

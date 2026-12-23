@@ -3,12 +3,12 @@ import ResultatsLocalizedShell from './ResultatsLocalizedShell'
 import { getInitialPredictionsSeed } from '@/lib/predictions-static-feed'
 import { getWinHistory } from '../historique/getWinHistory'
 import { getArchiveSummary } from '../historique/getArchiveSummary'
-import { frEnAlternates } from '@/lib/seo'
+import { frEnArAlternates } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Résultats vérifiés des pronostics',
   description: "Consultez l'historique des pronostics publiés avant les matchs et leurs résultats vérifiés après coup. Données datées et méthode transparente.",
-  alternates: frEnAlternates('/resultats-verifies', 'fr'),
+  alternates: frEnArAlternates('/resultats-verifies', 'fr'),
   openGraph: {
     title: 'Résultats vérifiés des pronostics | BTTSPredict',
     description: "Consultez l'historique des pronostics publiés avant les matchs et leurs résultats vérifiés après coup. Données datées et méthode transparente.",

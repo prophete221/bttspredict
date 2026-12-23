@@ -20,7 +20,7 @@ describe('politique des routes localisées', () => {
   })
 
   it('LOT 1 : les routes restaurées (URL historiques GSC exactes) servent fr+en+ar', () => {
-    expect(RESTORED_AR_PATHS).toHaveLength(19)
+    expect(RESTORED_AR_PATHS).toHaveLength(20)
     for (const path of RESTORED_AR_PATHS) {
       expect(getAvailableLocales(`/ar${path === '/' ? '' : path}`)).toEqual(['fr', 'en', 'ar'])
       expect(getStaticLocalesForPath(path)).toEqual(['en', 'ar'])
@@ -40,7 +40,6 @@ describe('politique des routes localisées', () => {
   it('generates no Arabic locale segment for routes outside promos and restored set', () => {
     for (const path of [
       '/historique',
-      '/resultats-verifies',
       '/btts-c-est-quoi',
       '/cgu',
       '/mentions-legales',

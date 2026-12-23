@@ -54,7 +54,6 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
     // bloquer en 404 — aucune page AR inventive ne doit apparaître.
     '/ar/btts-c-est-quoi',
     '/ar/mentions-legales',
-    '/ar/resultats-verifies',
   ]
   return [
     ...allowed.map(route => ({ path: route, expectedStatus: 200, kind: 'allowed-promo' })),

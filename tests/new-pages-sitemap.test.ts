@@ -43,7 +43,7 @@ describe('routes publiques demandées', () => {
     const arabicEntries = entries.filter((entry) => entry.url === 'https://bttspredict.com/ar' || entry.url.startsWith('https://bttspredict.com/ar/'))
     // /bonus-888starz-btts221 : page conservée, retirée du sitemap (décision propriétaire 2026-12-21)
     const sitemapPromoPaths = ARABIC_PROMO_PATHS.filter((path) => path !== '/bonus-888starz-btts221')
-    expect(arabicEntries).toHaveLength(23)
+    expect(arabicEntries).toHaveLength(24)
     for (const path of sitemapPromoPaths) {
       expect(arabicEntries.some((entry) => entry.url === `https://bttspredict.com/ar${path}`)).toBe(true)
     }

@@ -24,7 +24,7 @@ describe('hubs promotionnels FR/EN', () => {
   it('garde 23 entrées arabes réelles au sitemap, tutoriel 888Starz hors sitemap sur décision propriétaire 2026-12-21', () => {
     const arabicEntries = entries.filter((entry) => entry.url.startsWith('https://bttspredict.com/ar'))
     expect(ARABIC_PROMO_PATHS).toHaveLength(5)
-    expect(arabicEntries).toHaveLength(23)
+    expect(arabicEntries).toHaveLength(24)
     expect(entries.some((entry) => entry.url === 'https://bttspredict.com/ar/codes-promo')).toBe(false)
   })
 

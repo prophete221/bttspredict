@@ -15,7 +15,7 @@ function response(status: number, url: string) {
 }
 
 describe('vérification live de l’allowlist arabe', () => {
-  it('contrôle les 5 promos + les 19 routes restaurées (LOT 1) et bloque match/ pages non restaurées', () => {
+  it('contrôle les 5 promos + les 20 routes restaurées (LOT 1) et bloque match/ pages non restaurées', () => {
     const checks = buildArabicAllowlistChecks()
     const allowed = checks.filter(check => check.kind === 'allowed-promo')
     const forbidden = checks.filter(check => check.kind === 'forbidden-route')
@@ -48,7 +48,7 @@ describe('vérification live de l’allowlist arabe', () => {
 
     expect(report.outcome).toBe('verified')
     expect(report.allowedPromoCount).toBe([...ARABIC_PROMO_PATHS].length + RESTORED_AR_PATHS.length)
-    expect(report.allowedPromoCount).toBe(24)
+    expect(report.allowedPromoCount).toBe(25)
     expect(report.failedCount).toBe(0)
     expect(report.routeCount).toBe(checks.length)
   })

@@ -27,8 +27,8 @@ describe('LOT 1 — M1.3 égalité croisée policy ↔ prune', () => {
     expect(pruneList).toEqual([...RESTORED_AR_PATHS])
   })
 
-  it('les 19 routes correspondent exactement aux URL non-match du CSV GSC (39 − 20 fiches match)', () => {
-    expect(RESTORED_AR_PATHS).toHaveLength(19)
+  it('les 20 routes = 19 URL historiques GSC + /resultats-verifies (audit 22/12, lot 23/12)', () => {
+    expect(RESTORED_AR_PATHS).toHaveLength(20)
     const historical = new Set([
       '/', '/vip', '/methodologie', '/statistiques', '/jouer-responsable', '/aviator',
       '/ai-correct-score-predictions', '/btts/predictions/today',
@@ -36,7 +36,7 @@ describe('LOT 1 — M1.3 égalité croisée policy ↔ prune', () => {
       '/competitions', '/competitions/laliga', '/competitions/bundesliga',
       '/competitions/premier-league', '/competitions/austrian-bundesliga',
       '/competitions/eredivisie', '/competitions/scottish-premiership',
-      '/competitions/2-bundesliga', '/competitions/serie-a',
+      '/competitions/2-bundesliga', '/competitions/serie-a', '/resultats-verifies',
     ])
     expect(new Set(RESTORED_AR_PATHS)).toEqual(historical)
   })
@@ -51,7 +51,7 @@ describe('LOT 1 — politique de service AR', () => {
   })
 
   it('aucune route hors liste ne publie l\'AR (dont les 20 fiches match)', () => {
-    for (const path of ['/historique', '/resultats-verifies', '/match/[slug]', '/match/lens-vs-marseille-2026-11-08']) {
+    for (const path of ['/historique', '/match/[slug]', '/match/lens-vs-marseille-2026-11-08']) {
       expect(isArabicRestoredPath(path)).toBe(false)
       expect(getStaticLocalesForPath(path)).toEqual(['en'])
     }
@@ -103,7 +103,7 @@ describe('LOT 1 — wrappers des pages restaurées', () => {
 })
 
 describe('LOT 1 — metadata AR (qualité et limites SEO)', () => {
-  it('couvre exactement les 10 pages non-compétition restaurées', () => {
+  it('couvre exactement les 11 pages non-compétition restaurées', () => {
     expect(Object.keys(RESTORED_AR_META).sort()).toEqual(
       RESTORED_AR_PATHS.filter(path => !path.startsWith('/competitions')).sort(),
     )
@@ -129,7 +129,7 @@ describe('LOT 1 — metadata AR (qualité et limites SEO)', () => {
 })
 
 describe('LOT 1 — protections (.htaccess, sitemap gelé, données)', () => {
-  it('le .htaccess publie les 19 routes restaurées et bloque le reste sous /ar/', () => {
+  it('le .htaccess publie les 20 routes restaurées et bloque le reste sous /ar/', () => {
     const rules = readFileSync('public/.htaccess', 'utf8')
     for (const path of RESTORED_AR_PATHS) {
       if (path === '/') continue

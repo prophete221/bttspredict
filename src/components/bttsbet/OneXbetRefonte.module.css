@@ -236,7 +236,7 @@ h1.title{ font-size:clamp(2rem,6.4vw,3.4rem); line-height:1.04; letter-spacing:.
 .check{ border-radius:1.1rem; }
 .faqItem{ border-radius:1.1rem; background:rgba(5,10,20,.4); }
 .stickyBar{
-  position:fixed; inset-inline:.75rem; bottom:calc(.75rem + env(safe-area-inset-bottom)); z-index:40;
+  position:fixed; inset-inline:.75rem; bottom:calc(72px + env(safe-area-inset-bottom)); z-index:85;
   display:flex; gap:.6rem; padding:.6rem; border-radius:1.15rem;
   background:rgba(8,13,24,.92); border:1px solid color-mix(in srgb, var(--xbt-accent) 50%, transparent);
   box-shadow:0 20px 44px -16px rgba(0,0,0,.8); backdrop-filter:blur(10px);

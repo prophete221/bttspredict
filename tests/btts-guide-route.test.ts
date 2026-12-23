@@ -37,7 +37,7 @@ describe('localized BTTS guide route', () => {
       .map((pathname) => pathname.replace(/^\/ar(?=\/|$)/, '') || '/')
       .sort()
     expect(arabicRoutes).toEqual([...ARABIC_SITEMAP_PATHS].sort())
-    expect(entries).toHaveLength(92)
+    expect(entries).toHaveLength(93)
     expect(entries.some((entry) => entry.url.endsWith('/llms.txt'))).toBe(false)
     expect(entries.some((entry) => entry.url.includes('/markdown/'))).toBe(false)
 

@@ -11,6 +11,10 @@
  *     /ar/statistiques, /ar/competitions/{laliga,eredivisie,scottish-premiership,2-bundesliga,serie-a},
  *     /ar/btts-and-over-2-5-predictions-today, /ar/over-2-5/predictions/today.
  *
+ * Ajout 2026-12-23 (lot groupe technique, audit 22/12) : /ar/resultats-verifies
+ * etait en 404 FR LTR alors que le composant rend deja l'arabe ; route reelle
+ * ajoutee (20 routes). Aucune autre URL nouvelle.
+ *
  * Les 20 fiches match /ar/match/* ne sont PAS restaurées (données expirées,
  * équivalents FR/EN morts → cf. plan LOT 1 §1.b). Aucune URL nouvelle n'est
  * créée : seuls les chemins exacts de l'historique GSC reviennent en 200.
@@ -25,6 +29,7 @@ export const RESTORED_AR_PATHS = [
   '/vip',
   '/methodologie',
   '/statistiques',
+  '/resultats-verifies',
   '/jouer-responsable',
   '/aviator',
   '/ai-correct-score-predictions',

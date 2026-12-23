@@ -19,6 +19,7 @@ export const RESTORED_AR_PATHS = [
   '/vip',
   '/methodologie',
   '/statistiques',
+  '/resultats-verifies',
   '/jouer-responsable',
   '/aviator',
   '/ai-correct-score-predictions',
