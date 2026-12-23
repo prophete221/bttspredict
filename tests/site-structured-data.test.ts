@@ -14,7 +14,8 @@ describe('identité structurée BTTSPredict', () => {
       '@id': 'https://bttspredict.com/#website',
       publisher: { '@id': 'https://bttspredict.com/#organization' },
     })
-    expect(organization).not.toHaveProperty('sameAs')
+    expect(organization.sameAs).toEqual(['https://www.facebook.com/bttspredict', 'https://www.instagram.com/bttspredict'])
+    expect(organization.contactPoint[0].email).toBe('contact@bttspredict.com')
     expect(organization?.description).toContain('BTTS and Over 2.5')
   })
 })

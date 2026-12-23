@@ -98,11 +98,11 @@ AddEncoding gzip .gz
 AddEncoding br .br
 RewriteCond %{HTTP:Accept-Encoding} br
 RewriteCond %{REQUEST_FILENAME}.br -f
-RewriteRule ^(.+)\.json$ $1.json.br [L,T=application/json,E=precompressed:br]
+RewriteRule ^(.+)\.json$ $1.json.br [L,T=application/json,E=precompressed_br:1]
 RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_FILENAME}.gz -f
-RewriteCond %{ENV:precompressed} !^br$
-RewriteRule ^(.+)\.json$ $1.json.gz [L,T=application/json]
+RewriteCond %{ENV:precompressed_br} !=1
+RewriteRule ^(.+)\.json$ $1.json.gz [L,T=application/json,E=precompressed_gzip:1]
 
 # ─── (Lot groupe 2026-12-23) Assets texte precompresses au build ───
 # Meme mecanisme prouve que les JSON ci-dessus (mod_deflate inactif sur LWS
@@ -111,39 +111,45 @@ RewriteRule ^(.+)\.json$ $1.json.gz [L,T=application/json]
 # CSS/JS et les fichiers texte racine (svg/txt/xml). Brotli d'abord.
 RewriteCond %{HTTP:Accept-Encoding} br
 RewriteCond %{REQUEST_FILENAME}.br -f
-RewriteRule ^(.+)\.css$ $1.css.br [L,T=text/css,E=precompressed:br]
+RewriteRule ^(.+)\.css$ $1.css.br [L,T=text/css,E=precompressed_br:1]
 RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_FILENAME}.gz -f
-RewriteCond %{ENV:precompressed} !^br$
-RewriteRule ^(.+)\.css$ $1.css.gz [L,T=text/css]
+RewriteCond %{ENV:precompressed_br} !=1
+RewriteRule ^(.+)\.css$ $1.css.gz [L,T=text/css,E=precompressed_gzip:1]
 RewriteCond %{HTTP:Accept-Encoding} br
 RewriteCond %{REQUEST_FILENAME}.br -f
-RewriteRule ^(.+)\.js$ $1.js.br [L,T=application/javascript,E=precompressed:br]
+RewriteRule ^(.+)\.js$ $1.js.br [L,T=application/javascript,E=precompressed_br:1]
 RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_FILENAME}.gz -f
-RewriteCond %{ENV:precompressed} !^br$
-RewriteRule ^(.+)\.js$ $1.js.gz [L,T=application/javascript]
+RewriteCond %{ENV:precompressed_br} !=1
+RewriteRule ^(.+)\.js$ $1.js.gz [L,T=application/javascript,E=precompressed_gzip:1]
 RewriteCond %{HTTP:Accept-Encoding} br
 RewriteCond %{REQUEST_FILENAME}.br -f
-RewriteRule ^(.+)\.svg$ $1.svg.br [L,T=image/svg+xml,E=precompressed:br]
+RewriteRule ^(.+)\.svg$ $1.svg.br [L,T=image/svg+xml,E=precompressed_br:1]
 RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_FILENAME}.gz -f
-RewriteCond %{ENV:precompressed} !^br$
-RewriteRule ^(.+)\.svg$ $1.svg.gz [L,T=image/svg+xml]
+RewriteCond %{ENV:precompressed_br} !=1
+RewriteRule ^(.+)\.svg$ $1.svg.gz [L,T=image/svg+xml,E=precompressed_gzip:1]
 RewriteCond %{HTTP:Accept-Encoding} br
 RewriteCond %{REQUEST_FILENAME}.br -f
-RewriteRule ^(.+)\.txt$ $1.txt.br [L,T=text/plain,E=precompressed:br]
+RewriteRule ^(.+)\.txt$ $1.txt.br [L,T=text/plain,E=precompressed_br:1]
 RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_FILENAME}.gz -f
-RewriteCond %{ENV:precompressed} !^br$
-RewriteRule ^(.+)\.txt$ $1.txt.gz [L,T=text/plain]
+RewriteCond %{ENV:precompressed_br} !=1
+RewriteRule ^(.+)\.txt$ $1.txt.gz [L,T=text/plain,E=precompressed_gzip:1]
 RewriteCond %{HTTP:Accept-Encoding} br
 RewriteCond %{REQUEST_FILENAME}.br -f
-RewriteRule ^(.+)\.xml$ $1.xml.br [L,T=application/xml,E=precompressed:br]
+RewriteRule ^(.+)\.xml$ $1.xml.br [L,T=application/xml,E=precompressed_br:1]
 RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_FILENAME}.gz -f
-RewriteCond %{ENV:precompressed} !^br$
-RewriteRule ^(.+)\.xml$ $1.xml.gz [L,T=application/xml]
+RewriteCond %{ENV:precompressed_br} !=1
+RewriteRule ^(.+)\.xml$ $1.xml.gz [L,T=application/xml,E=precompressed_gzip:1]
+
+# En-tetes explicites variante precompressee servie
+Header set Content-Encoding br env=precompressed_br
+Header set Content-Encoding br env=REDIRECT_precompressed_br
+Header set Content-Encoding gzip env=precompressed_gzip
+Header set Content-Encoding gzip env=REDIRECT_precompressed_gzip
 
 # ─── Fallback générique (toutes les URLs non matchées) ───
 # CORRECTION 1+2: Retourner 404 au lieu de servir index.html (soft 404 fix)

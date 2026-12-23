@@ -1,7 +1,7 @@
 import { getStaticLocaleParams } from '@/lib/locale-route-policy'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { frEnAlternates } from '@/lib/seo'
+import { frEnArAlternates } from '@/lib/seo'
 import StatistiquesPage from '@/app/statistiques/page'
 import { arRestoredAlternates, RESTORED_AR_META } from '@/lib/arabic-restored-metadata'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     const meta = RESTORED_AR_META['/statistiques']
     return { title: meta.title, description: meta.description, alternates: arRestoredAlternates('/statistiques'), openGraph: { title: meta.title, description: meta.description, siteName: 'BTTSPredict', type: 'website', locale: 'ar', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   }
-  if (locale === 'en') return { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', alternates: frEnAlternates('/statistiques', 'en'), openGraph: { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
+  if (locale === 'en') return { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', alternates: { ...frEnArAlternates('/statistiques', 'en'), languages: { ...frEnArAlternates('/statistiques', 'en').languages, 'x-default': 'https://bttspredict.com/statistiques' } }, openGraph: { title: 'Statistics', description: 'Verified prediction statistics from BTTSPredict.', siteName: 'BTTSPredict', type: 'website', locale: 'en_US', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BTTSPredict' }] } }
   return {}
 }
 

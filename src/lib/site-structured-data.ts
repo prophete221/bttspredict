@@ -11,6 +11,10 @@ const SITE_ENTITY_JSON_LD = {
       name: 'BTTSPredict',
       url: 'https://bttspredict.com/',
       description: 'An informational football analysis and affiliate website focused on BTTS and Over 2.5 goals.',
+      logo: 'https://bttspredict.com/favicon.svg',
+      email: 'contact@bttspredict.com',
+      contactPoint: [{ '@type': 'ContactPoint', email: 'contact@bttspredict.com', contactType: 'customer support', availableLanguage: ['fr', 'en', 'ar'] }],
+      sameAs: ['https://www.facebook.com/bttspredict', 'https://www.instagram.com/bttspredict'],
     },
     {
       '@type': 'WebSite',

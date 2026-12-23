@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Navbar from '@/components/bttsbet/Navbar'
 import Footer from '@/components/bttsbet/Footer'
-import { frEnAlternates } from '@/lib/seo'
+import { frEnArAlternates } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Jouer de manière responsable',
   description: 'Repères de prévention, signes d’alerte et ressources d’aide pour garder le contrôle de sa pratique des jeux d’argent.',
   // LOT 4 (M4.2) : jumelle /en/jouer-responsable publiée (M4.0) → paire fr/en, canonical FR inchangé.
-  alternates: frEnAlternates('/jouer-responsable', 'fr'),
+  alternates: { ...frEnArAlternates('/jouer-responsable', 'fr'), languages: { ...frEnArAlternates('/jouer-responsable', 'fr').languages, 'x-default': 'https://bttspredict.com/jouer-responsable' } },
 }
 
 export default function JouerResponsablePage() {

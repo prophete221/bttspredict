@@ -183,8 +183,8 @@ describe('LOT 3 — service précompressé et chaîne de build', () => {
     expect(htaccess).toContain('AddEncoding br .br')
     expect(htaccess).toContain('RewriteCond %{HTTP:Accept-Encoding} br')
     expect(htaccess).toContain('RewriteCond %{REQUEST_FILENAME}.br -f')
-    expect(htaccess).toContain('RewriteRule ^(.+)\\.json$ $1.json.br [L,T=application/json,E=precompressed:br]')
-    expect(htaccess).toContain('RewriteRule ^(.+)\\.json$ $1.json.gz [L,T=application/json]')
+    expect(htaccess).toContain('RewriteRule ^(.+)\\.json$ $1.json.br [L,T=application/json,E=precompressed_br:1]')
+    expect(htaccess).toContain('RewriteRule ^(.+)\\.json$ $1.json.gz [L,T=application/json,E=precompressed_gzip:1]')
     // application/json retiré du DEFLATE (pas de double encodage)
     expect(htaccess).not.toMatch(/AddOutputFilterByType DEFLATE[^#\n]*application\/json/)
     // Les règles LOT 2 restent intactes

@@ -41,8 +41,8 @@ describe('lot groupe technique 2026-12-23', () => {
 
   it('compression/cache : htaccess sert les variantes et cache immutable les chunks hashés', () => {
     const htaccess = readFileSync('public/.htaccess', 'utf8')
-    expect(htaccess).toContain('RewriteRule ^(.+)\\.css$ $1.css.br [L,T=text/css,E=precompressed:br]')
-    expect(htaccess).toContain('RewriteRule ^(.+)\\.js$ $1.js.gz [L,T=application/javascript]')
+    expect(htaccess).toContain('RewriteRule ^(.+)\\.css$ $1.css.br [L,T=text/css,E=precompressed_br:1]')
+    expect(htaccess).toContain('RewriteRule ^(.+)\\.js$ $1.js.gz [L,T=application/javascript,E=precompressed_gzip:1]')
     expect(htaccess).toContain('Cache-Control "public, max-age=31536000, immutable" env=next_static_asset')
     expect(htaccess).toContain('Header always append Vary "Accept-Encoding" env=precompressed_asset')
   })

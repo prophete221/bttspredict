@@ -15,6 +15,8 @@ const SITE_ENTITY_EXEMPTIONS = new Set([
   '404.html',
   'vip-admin/admin.html',
   'predictions-archive/index.html',
+  // Coquille applicative privee Space VIP (pause) : pas une page SEO publique.
+  'space-vip/index.html',
 ])
 const JSON_LD_RE = /<script\b[^>]*\btype\s*=\s*(["'])application\/ld\+json\1[^>]*>([\s\S]*?)<\/script\s*>/gi
 

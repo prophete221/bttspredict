@@ -75,8 +75,8 @@ describe('LOT 4 — M4.2 pages non-match (auto-référentiel sans jumelle EN)', 
 
   it('jouer-responsable (jumelle EN publiée) reçoit la paire fr/en sans changer le canonical', () => {
     const source = readFileSync('src/app/jouer-responsable/page.tsx', 'utf8')
-    expect(source).toContain("frEnAlternates('/jouer-responsable', 'fr')")
-    expect(source).toContain("import { frEnAlternates } from '@/lib/seo'")
+    expect(source).toContain("frEnArAlternates('/jouer-responsable', 'fr')")
+    expect(source).toContain("import { frEnArAlternates } from '@/lib/seo'")
   })
 
   it('aucune paire AR inventée hors promos (cohérence FR/EN/AR)', () => {
