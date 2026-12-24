@@ -55,6 +55,33 @@ RewriteRule ^predictions-archive$ /predictions-archive/ [L]
 RewriteCond %{REQUEST_URI} !^/ar/(code-promo-1xbet|code-promo-linebet|code-promo-melbet|bonus-888starz|bonus-888starz-btts221|vip|methodologie|statistiques|resultats-verifies|jouer-responsable|aviator|ai-correct-score-predictions|btts/predictions/today|btts-and-over-2-5-predictions-today|over-2-5/predictions/today|competitions|competitions/(laliga|bundesliga|premier-league|austrian-bundesliga|eredivisie|scottish-premiership|2-bundesliga|serie-a))(\.html)?/?$
 RewriteRule ^ar/.+ - [L,R=404]
 
+# ─── Canonicalisation slash final et extension .html (GSC 2026-12-24) ───
+# Les routes publiques canoniques sont sans slash final et sans .html.
+# Ne rediriger le slash final que si la route propre existe réellement
+# (fichier <route>.html ou ancien répertoire <route>/index.html) : une URL
+# inconnue garde ainsi son comportement 404/403 existant au lieu d'être
+# envoyée vers une autre URL inconnue. /predictions-archive/ est exclu :
+# son index.html et sa réécriture interne ci-dessus sont intentionnels.
+RewriteCond %{REQUEST_URI} !^/predictions-archive/$
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+# Variante combinée /route.html/ → /route, mêmes garde-fous d'existence.
+RewriteCond %{REQUEST_URI} !^/(404|maintenance|index)\.html/$
+RewriteCond %{REQUEST_URI} !^/vip-admin/
+RewriteCond %{REQUEST_URI} !^/predictions-archive/
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+)\.html/$ /$1 [R=301,L]
+# /route.html → /route. Les fichiers techniques restent accessibles tels
+# quels : 404, maintenance, index et l'admin VIP.
+RewriteCond %{REQUEST_URI} !^/(404|maintenance|index)\.html$
+RewriteCond %{REQUEST_URI} !^/vip-admin/
+RewriteCond %{REQUEST_URI} !^/predictions-archive/
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
 # ─── Routing HTML statique ───
 DirectorySlash Off
 DirectoryIndex index.html
