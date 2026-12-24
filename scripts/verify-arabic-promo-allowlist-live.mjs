@@ -44,7 +44,6 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
   // le test unitaire, pas la production.
   const allowed = [...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS].map(route => `/ar${route}`)
   const forbidden = [
-    '/ar.html/',
     '/ar/index.html',
     '/ar/match',
     '/ar/match/',
@@ -61,6 +60,9 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
     // ar.html) et de deux routes représentatives (service fichier plat).
     { path: '/ar', expectedStatus: 200, kind: 'allowed-promo' },
     { path: '/ar.html', expectedStatus: 200, kind: 'allowed-promo' },
+    // Canonicalisation GSC 2026-12-24 : /ar.html/ redirige en 301 vers /ar,
+    // le vérificateur suit la redirection et attend donc le 200 final.
+    { path: '/ar.html/', expectedStatus: 200, kind: 'allowed-promo' },
     { path: '/ar/vip.html', expectedStatus: 200, kind: 'allowed-promo' },
     ...forbidden.map(route => ({ path: route, expectedStatus: 404, kind: 'forbidden-route' })),
   ]
