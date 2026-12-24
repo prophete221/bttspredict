@@ -62,11 +62,16 @@ RewriteRule ^ar/.+ - [L,R=404]
 # inconnue garde ainsi son comportement 404/403 existant au lieu d'être
 # envoyée vers une autre URL inconnue. /predictions-archive/ est exclu :
 # son index.html et sa réécriture interne ci-dessus sont intentionnels.
+# REDIRECT_STATUS vide = requête externe d'origine uniquement. Sans ce
+# garde-fou, la réécriture interne /route → /route.html du routage statique
+# ci-dessous repasse dans ces règles et boucle en 301 vers /route.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteCond %{REQUEST_URI} !^/predictions-archive/$
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f [OR]
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
 RewriteRule ^(.+)/$ /$1 [R=301,L]
 # Variante combinée /route.html/ → /route, mêmes garde-fous d'existence.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteCond %{REQUEST_URI} !^/(404|maintenance|index)\.html/$
 RewriteCond %{REQUEST_URI} !^/vip-admin/
 RewriteCond %{REQUEST_URI} !^/predictions-archive/
@@ -75,6 +80,7 @@ RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
 RewriteRule ^(.+)\.html/$ /$1 [R=301,L]
 # /route.html → /route. Les fichiers techniques restent accessibles tels
 # quels : 404, maintenance, index et l'admin VIP.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteCond %{REQUEST_URI} !^/(404|maintenance|index)\.html$
 RewriteCond %{REQUEST_URI} !^/vip-admin/
 RewriteCond %{REQUEST_URI} !^/predictions-archive/
