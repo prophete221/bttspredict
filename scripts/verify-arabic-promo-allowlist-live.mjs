@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ARABIC_PROMO_PATHS, RESTORED_AR_PATHS } from './prune-arabic-nonpromo.mjs'
+import { ARABIC_PROMO_PATHS, RESTORED_AR_PATHS, TRILINGUAL_NEW_PATHS } from './prune-arabic-nonpromo.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DEFAULT_BASE = 'https://bttspredict.com'
@@ -42,7 +42,7 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
   // restaurées sont PUBLIÉES (200), y compris la page d'accueil AR (/ar, /ar/,
   // /ar.html). Toute divergence future entre policy et vérificateur live casse
   // le test unitaire, pas la production.
-  const allowed = [...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS].map(route => `/ar${route}`)
+  const allowed = [...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS, ...TRILINGUAL_NEW_PATHS].map(route => `/ar${route}`)
   const forbidden = [
     '/ar/index.html',
     '/ar/match',
@@ -133,7 +133,7 @@ export async function verifyArabicPromoAllowlist({
   return {
     checkedAt: new Date().toISOString(),
     base: normalizedBase,
-    allowedPromoCount: [...ARABIC_PROMO_PATHS].length + RESTORED_AR_PATHS.length,
+    allowedPromoCount: [...ARABIC_PROMO_PATHS].length + RESTORED_AR_PATHS.length + TRILINGUAL_NEW_PATHS.length,
     forbiddenRouteCount: checks.length - [...ARABIC_PROMO_PATHS].length - RESTORED_AR_PATHS.length,
     routeCount: checks.length,
     passedCount: checks.length - failed.length,
