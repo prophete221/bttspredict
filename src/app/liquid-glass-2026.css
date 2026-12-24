@@ -2928,3 +2928,21 @@ html body footer a[aria-label="Facebook"],
 html body footer a[aria-label="Instagram"]{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-width:24px!important;min-height:24px!important}
+
+/* v68 (2026-12-24, bug iPhone signale par Prophete) : les 7 pastilles
+   dates etaient compressees (flex:1 1 0, min-width:0) dans 375-430px,
+   libelles nowrap superposes. Elles gardent leur largeur naturelle dans
+   le rail horizontal defilant. Etat vide : reserve du cote VISIONA
+   (padding-inline-start suit LTR/RTL) pour que la miniature fixe ne
+   recouvre plus le texte. Presentation seulement ; aucun contenu,
+   SEO, commercial, code/lien, historique, VIP, paiement ni API touches. */
+@media (max-width:767px){
+  html body #main-content#main-content :is(.btx-filters--dates,.hp-mc-filters){
+    overflow-x:auto!important;overscroll-behavior-x:contain!important;
+    scroll-padding-inline:6px!important;-webkit-overflow-scrolling:touch!important}
+  html body #main-content#main-content :is(.btx-filters--dates .btx-filter,.hp-mc-filters .hp-chip){
+    flex:0 0 auto!important;width:auto!important;min-width:max-content!important;
+    padding-inline:10px!important;overflow:hidden!important;justify-content:center!important}
+  html body #main-content#main-content .btx-empty{
+    padding-inline-start:82px!important;text-align:start!important}
+}
