@@ -43,6 +43,13 @@ describe('GSC 2026-12-24 — redirections canoniques (.htaccess)', () => {
     expect(block).toContain('RewriteRule ^(.+)\\.html$ /$1 [R=301,L]')
   })
 
+  it('ne boucle pas sur la réécriture interne /route → /route.html', () => {
+    const block = canonicalBlock()
+    // Chaque règle canonique ne s'applique qu'à la requête externe
+    // d'origine : après réécriture interne, REDIRECT_STATUS est posé.
+    expect(block.match(/RewriteCond %\{ENV:REDIRECT_STATUS\} \^\$/g)).toHaveLength(3)
+  })
+
   it('reste après les legacy et la liste blanche AR, avant le routage statique', () => {
     const legacy = HTACCESS.indexOf('RewriteRule ^linebet-promo-code/?$')
     const arabicAllowlist = HTACCESS.indexOf('RewriteRule ^ar/.+ - [L,R=404]')
