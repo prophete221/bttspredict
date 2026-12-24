@@ -22,7 +22,7 @@ describe('vérification live de l’allowlist arabe', () => {
 
     const expectedAllowed = [...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS]
       .map(route => `/ar${route}`)
-      .concat(['/ar', '/ar/vip.html', '/ar.html'])
+      .concat(['/ar', '/ar/vip.html', '/ar.html', '/ar.html/'])
     expect(allowed.map(check => check.path).sort()).toEqual(expectedAllowed.sort())
     expect(allowed.every(check => check.expectedStatus === 200)).toBe(true)
     expect(allowed.map(check => check.path)).toContain('/ar')
