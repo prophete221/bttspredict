@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ARABIC_PROMO_PATHS, RESTORED_AR_PATHS } from '../scripts/prune-arabic-nonpromo.mjs'
+import { ARABIC_PROMO_PATHS, RESTORED_AR_PATHS, TRILINGUAL_NEW_PATHS } from '../scripts/prune-arabic-nonpromo.mjs'
 import {
   buildArabicAllowlistChecks,
   LEGACY_AR_MATCH_SLUGS,
@@ -20,7 +20,7 @@ describe('vérification live de l’allowlist arabe', () => {
     const allowed = checks.filter(check => check.kind === 'allowed-promo')
     const forbidden = checks.filter(check => check.kind === 'forbidden-route')
 
-    const expectedAllowed = [...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS]
+    const expectedAllowed = [...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS, ...TRILINGUAL_NEW_PATHS]
       .map(route => `/ar${route}`)
       .concat(['/ar', '/ar/vip.html', '/ar.html', '/ar.html/'])
     expect(allowed.map(check => check.path).sort()).toEqual(expectedAllowed.sort())
@@ -47,8 +47,8 @@ describe('vérification live de l’allowlist arabe', () => {
     })
 
     expect(report.outcome).toBe('verified')
-    expect(report.allowedPromoCount).toBe([...ARABIC_PROMO_PATHS].length + RESTORED_AR_PATHS.length)
-    expect(report.allowedPromoCount).toBe(25)
+    expect(report.allowedPromoCount).toBe([...ARABIC_PROMO_PATHS].length + RESTORED_AR_PATHS.length + TRILINGUAL_NEW_PATHS.length)
+    expect(report.allowedPromoCount).toBe(26)
     expect(report.failedCount).toBe(0)
     expect(report.routeCount).toBe(checks.length)
   })

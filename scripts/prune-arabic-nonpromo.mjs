@@ -37,7 +37,10 @@ export const RESTORED_AR_PATHS = [
   '/competitions/serie-a',
 ]
 
-const ALLOWED_AR_ROUTES = new Set([...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS])
+// Nouvelles pages trilingues décidées par le propriétaire (2026-12-24).
+export const TRILINGUAL_NEW_PATHS = ['/advertise']
+
+const ALLOWED_AR_ROUTES = new Set([...ARABIC_PROMO_PATHS, ...RESTORED_AR_PATHS, ...TRILINGUAL_NEW_PATHS])
 
 function lstatIfPresent(target) {
   try {

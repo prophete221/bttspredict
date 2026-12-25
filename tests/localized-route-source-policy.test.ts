@@ -3,7 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ARABIC_PROMO_PATHS } from '@/lib/arabic-promo-routes'
 import { RESTORED_AR_PATHS } from '@/lib/arabic-restored-routes'
-import { getStaticLocalesForPath } from '@/lib/locale-route-policy'
+import { getStaticLocalesForPath, TRILINGUAL_NEW_PATHS } from '@/lib/locale-route-policy'
 
 const appRoot = path.resolve(process.cwd(), 'src/app')
 const localizedRoot = path.join(appRoot, '[locale]')
@@ -29,7 +29,7 @@ describe('génération des routes localisées', () => {
       const source = fs.readFileSync(filePath, 'utf8')
       const route = routeForPage(filePath)
       // LOT 1 : promos + routes restaurées servent ['en','ar'] ; le reste ['en'].
-      const expectedLocales = (ARABIC_PROMO_PATHS as readonly string[]).includes(route) || (RESTORED_AR_PATHS as readonly string[]).includes(route)
+      const expectedLocales = (ARABIC_PROMO_PATHS as readonly string[]).includes(route) || (RESTORED_AR_PATHS as readonly string[]).includes(route) || (TRILINGUAL_NEW_PATHS as readonly string[]).includes(route)
         ? ['en', 'ar']
         : ['en']
       expect(source, `${route} must declare generateStaticParams`).toContain('generateStaticParams')
