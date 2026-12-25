@@ -102,6 +102,24 @@ describe('LOT 3 — parité des projections compactes', () => {
     const row = { home: 'A', away: 'B', ai_analysis: 'texte', last5Home: [{ x: 1 }] }
     expect(projectRow(row)).toEqual({ home: 'A', away: 'B', ai_analysis: 'texte' })
   })
+
+  it('projectRow corrige le fait clé avant de retirer les métriques locales', () => {
+    const row = {
+      home: 'Aston Villa',
+      away: 'Chelsea',
+      matchCountHome: 8,
+      formHome: { goalsFor: 15, count: 8 },
+      xgHome: 1.5,
+      homeLambda: 1.5,
+      ai_key_fact: 'Aston Villa affiche une moyenne de 1,5 but par match.',
+      ai_key_fact_en: 'Aston Villa average 1.5 goals per match.',
+    }
+    const projected = projectRow(row)
+    expect(projected.ai_key_fact).toBe('Aston Villa : 15 buts en 8 matchs (moyenne observée : 1,88 par match). Projection du modèle λ : 1,5.')
+    expect(projected.ai_key_fact_en).toBe('Aston Villa: 15 goals in 8 matches (observed average: 1.88 per match). Model projection λ: 1.5.')
+    expect(projected).not.toHaveProperty('xgHome')
+    expect(projected).not.toHaveProperty('homeLambda')
+  })
 })
 
 describe('LOT 3 — sortie des bundles et flux compacts par usage', () => {
