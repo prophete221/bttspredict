@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-26T17:17:50.722Z",
+  "generatedAt": "2026-12-26T21:20:59.398Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,17 +15,17 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1250,
-    "won": 896,
-    "lost": 354,
-    "pending": 63,
+    "total": 1252,
+    "won": 897,
+    "lost": 355,
+    "pending": 67,
     "unverifiable": 542,
-    "archivedTotal": 1855,
-    "rate": 71.7,
+    "archivedTotal": 1861,
+    "rate": 71.6,
     "gold": {
-      "total": 1039,
-      "won": 743,
-      "lost": 296,
+      "total": 1041,
+      "won": 744,
+      "lost": 297,
       "rate": 71.5
     },
     "standard": {
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 833,
-        "won": 614,
+        "total": 834,
+        "won": 615,
         "lost": 219,
         "rate": 73.7
       },
       "over25": {
-        "total": 417,
+        "total": 418,
         "won": 282,
-        "lost": 135,
-        "rate": 67.6
+        "lost": 136,
+        "rate": 67.5
       }
     },
     "trend14": [
@@ -142,9 +142,9 @@
       },
       {
         "date": "2026-12-26",
-        "total": 14,
-        "won": 7,
-        "lost": 7,
+        "total": 16,
+        "won": 8,
+        "lost": 8,
         "rate": 50
       }
     ],
@@ -155,6 +155,32 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-26",
+      "match": "Hull City vs Liverpool",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-26T21:17:34.078Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Hull City vs Liverpool",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-26T21:17:34.077Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-26",
       "match": "Ipswich Town vs Brentford",
