@@ -15404,7 +15404,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-26T17:12:17.163Z"
     },
     {
       "id": "hullcity-vs-liverpoo-2026-12-26",
@@ -16467,7 +16469,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-26T17:12:17.163Z"
     },
     {
       "id": "coventry-vs-chelsea-2026-12-27",
@@ -20612,7 +20616,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "hullcity-vs-liverpoo-2026-12-26",
@@ -21675,7 +21681,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "arezzo-vs-vicenza-2026-12-27",
@@ -24803,7 +24811,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "everton-vs-sunderla-2026-12-26",
@@ -25145,7 +25155,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "everton-vs-sunderla-2026-12-26",
@@ -25487,7 +25499,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "ipswicht-vs-brentfor-2026-12-26",
@@ -25813,7 +25827,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "crystalp-vs-afcbourn-2026-12-30",

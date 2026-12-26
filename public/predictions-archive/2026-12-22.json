@@ -4709,7 +4709,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "fulham-vs-brighton-2026-12-26",
@@ -5034,7 +5036,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-26T17:12:17.165Z"
     },
     {
       "id": "tottenha-vs-afcbourn-2026-12-26",
@@ -5392,7 +5396,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-26T17:12:17.163Z"
     },
     {
       "id": "hullcity-vs-liverpoo-2026-12-26",
@@ -6455,7 +6461,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-26T17:12:17.163Z"
     },
     {
       "id": "maritimo-vs-braga-2026-12-28",

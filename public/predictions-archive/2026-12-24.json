@@ -13897,7 +13897,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "everton-vs-sunderla-2026-12-26",
@@ -14244,7 +14246,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "fulham-vs-brighton-2026-12-26",
@@ -14569,7 +14573,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-26T17:12:17.165Z"
     },
     {
       "id": "crystalp-vs-afcbourn-2026-12-30",
@@ -18818,7 +18824,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "ipswicht-vs-brentfor-2026-12-26",
@@ -19159,7 +19167,9 @@
       "prediction": "Oui",
       "proba": 0.5,
       "confidence": 50,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z"
     },
     {
       "id": "arezzo-vs-vicenza-2026-12-27",
@@ -23270,7 +23280,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-26T17:12:17.165Z"
     },
     {
       "id": "burnley-vs-lincolnc-2026-12-29",

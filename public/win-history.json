@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-26T09:29:32.379Z",
+  "generatedAt": "2026-12-26T17:17:50.722Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1236,
-    "won": 889,
-    "lost": 347,
-    "pending": 70,
+    "total": 1250,
+    "won": 896,
+    "lost": 354,
+    "pending": 63,
     "unverifiable": 542,
-    "archivedTotal": 1848,
-    "rate": 71.9,
+    "archivedTotal": 1855,
+    "rate": 71.7,
     "gold": {
-      "total": 1025,
-      "won": 736,
-      "lost": 289,
-      "rate": 71.8
+      "total": 1039,
+      "won": 743,
+      "lost": 296,
+      "rate": 71.5
     },
     "standard": {
       "total": 211,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 826,
-        "won": 610,
-        "lost": 216,
-        "rate": 73.8
+        "total": 833,
+        "won": 614,
+        "lost": 219,
+        "rate": 73.7
       },
       "over25": {
-        "total": 410,
-        "won": 279,
-        "lost": 131,
-        "rate": 68
+        "total": 417,
+        "won": 282,
+        "lost": 135,
+        "rate": 67.6
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-08",
-        "total": 39,
-        "won": 29,
-        "lost": 10,
-        "rate": 74.4
-      },
       {
         "date": "2026-12-09",
         "total": 36,
@@ -146,6 +139,13 @@
         "won": 2,
         "lost": 2,
         "rate": 50
+      },
+      {
+        "date": "2026-12-26",
+        "total": 14,
+        "won": 7,
+        "lost": 7,
+        "rate": 50
       }
     ],
     "period": {
@@ -155,6 +155,188 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-26",
+      "match": "Ipswich Town vs Brentford",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-26T17:12:37.770Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Fulham vs Brighton & Hove Albion",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-26T17:12:17.165Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Fulham vs Brighton & Hove Albion",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-26T17:12:17.165Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Aston Villa vs Leeds United",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Bolton Wanderers vs Burnley",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-26T17:12:17.164Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Everton vs Sunderland",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-26T17:12:17.164Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Everton vs Sunderland",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-26T17:12:17.164Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Ipswich Town vs Brentford",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.5,
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Tottenham Hotspur vs AFC Bournemouth",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-26T17:12:17.164Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Bolton Wanderers vs Burnley",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2026-12-26T17:12:17.163Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Tottenham Hotspur vs AFC Bournemouth",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-26T17:12:17.163Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "West Ham United vs Norwich City",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-26T17:11:40.456Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Wolverhampton Wanderers vs Swansea City",
+      "league": "Championship",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-26T17:11:40.456Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Wolverhampton Wanderers vs Swansea City",
+      "league": "Championship",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-26T17:11:40.456Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-22",
       "match": "Sporting CP vs Estoril",
