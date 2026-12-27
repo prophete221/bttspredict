@@ -34172,7 +34172,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-27T03:21:05.482Z"
     },
     {
       "id": "newcastl-vs-manchest-2026-12-26",
@@ -34562,7 +34564,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-27T03:21:05.483Z"
     },
     {
       "id": "boltonwa-vs-burnley-2026-12-26",

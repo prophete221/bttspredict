@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-26T21:20:59.398Z",
+  "generatedAt": "2026-12-27T03:27:45.919Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,16 +15,16 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1252,
-    "won": 897,
+    "total": 1254,
+    "won": 899,
     "lost": 355,
-    "pending": 67,
+    "pending": 82,
     "unverifiable": 542,
-    "archivedTotal": 1861,
-    "rate": 71.6,
+    "archivedTotal": 1878,
+    "rate": 71.7,
     "gold": {
-      "total": 1041,
-      "won": 744,
+      "total": 1043,
+      "won": 746,
       "lost": 297,
       "rate": 71.5
     },
@@ -36,14 +36,14 @@
     },
     "byType": {
       "btts": {
-        "total": 834,
-        "won": 615,
+        "total": 835,
+        "won": 616,
         "lost": 219,
-        "rate": 73.7
+        "rate": 73.8
       },
       "over25": {
-        "total": 418,
-        "won": 282,
+        "total": 419,
+        "won": 283,
         "lost": 136,
         "rate": 67.5
       }
@@ -142,19 +142,45 @@
       },
       {
         "date": "2026-12-26",
-        "total": 16,
-        "won": 8,
+        "total": 18,
+        "won": 10,
         "lost": 8,
-        "rate": 50
+        "rate": 55.6
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-26",
-      "days": 128
+      "to": "2026-12-27",
+      "days": 129
     }
   },
   "history": [
+    {
+      "date": "2026-12-26",
+      "match": "Newcastle United vs Manchester City",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-27T03:21:05.483Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "Newcastle United vs Manchester City",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2026-12-27T03:21:05.482Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-26",
       "match": "Hull City vs Liverpool",
