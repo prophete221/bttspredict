@@ -17925,7 +17925,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-27T19:24:38.103Z"
     },
     {
       "id": "cremones-vs-ascoli-2026-12-27",
@@ -18314,7 +18316,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-27T19:24:38.103Z"
     },
     {
       "id": "mantova-vs-padova-2026-12-27",
@@ -18703,7 +18707,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-27T19:24:38.104Z"
     },
     {
       "id": "mantova-vs-padova-2026-12-27",
@@ -19092,7 +19098,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-27T19:24:38.104Z"
     },
     {
       "id": "braga-vs-acadmico-2026-12-22",
@@ -22314,7 +22322,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-27T19:25:09.778Z"
     },
     {
       "id": "arezzo-vs-vicenza-2026-12-27",
@@ -22657,7 +22667,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-27T19:24:38.103Z"
     },
     {
       "id": "arezzo-vs-vicenza-2026-12-27",
@@ -23000,7 +23012,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-27T19:25:09.779Z"
     },
     {
       "id": "catanzar-vs-empoli-2026-12-27",
@@ -23362,7 +23376,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-27T19:24:38.103Z"
     },
     {
       "id": "catanzar-vs-empoli-2026-12-27",
@@ -23723,7 +23739,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-27T19:25:02.061Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"
