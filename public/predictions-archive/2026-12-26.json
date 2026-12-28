@@ -25026,7 +25026,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-28T00:33:26.932Z"
     },
     {
       "id": "modena-vs-palermo-2026-12-27",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-27T19:29:58.682Z",
+  "generatedAt": "2026-12-28T00:38:00.253Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1269,
+    "total": 1270,
     "won": 905,
-    "lost": 364,
-    "pending": 72,
+    "lost": 365,
+    "pending": 76,
     "unverifiable": 542,
-    "archivedTotal": 1883,
+    "archivedTotal": 1888,
     "rate": 71.3,
     "gold": {
-      "total": 1058,
+      "total": 1059,
       "won": 752,
-      "lost": 306,
-      "rate": 71.1
+      "lost": 307,
+      "rate": 71
     },
     "standard": {
       "total": 211,
@@ -42,10 +42,10 @@
         "rate": 73.5
       },
       "over25": {
-        "total": 427,
+        "total": 428,
         "won": 286,
-        "lost": 141,
-        "rate": 67
+        "lost": 142,
+        "rate": 66.8
       }
     },
     "trend14": [
@@ -142,19 +142,32 @@
       },
       {
         "date": "2026-12-27",
-        "total": 15,
+        "total": 16,
         "won": 6,
-        "lost": 9,
-        "rate": 40
+        "lost": 10,
+        "rate": 37.5
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-27",
-      "days": 129
+      "to": "2026-12-28",
+      "days": 130
     }
   },
   "history": [
+    {
+      "date": "2026-12-27",
+      "match": "Crystal Palace vs Arsenal",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.78,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-28T00:33:26.932Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-27",
       "match": "Arezzo vs Vicenza",
