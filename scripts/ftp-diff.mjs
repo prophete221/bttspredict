@@ -151,7 +151,7 @@ function isCodeOnlyRenderedPage(rel) {
 
 function isCodeOnlyDataPath(rel, { historyJsonOnly = false, includeRenderedPages = false } = {}) {
   const isRenderedDocument = /\.html$/i.test(rel) || (/\.txt$/i.test(rel) && rel !== 'robots.txt')
-  const isAllowedHomeShell = rel === 'index.html' && !historyJsonOnly
+  const isAllowedHomeShell = ['index.html','index.txt','en.html','en.txt','ar.html','ar.txt'].includes(rel) && !historyJsonOnly
   const excludeRenderedDocument = isRenderedDocument && !includeRenderedPages && !isCodeOnlyRenderedPage(rel) && !isAllowedHomeShell
   return excludeRenderedDocument || CODE_ONLY_DATA_FILES.has(rel) || CODE_ONLY_DATA_DIRS.some((prefix) => rel.startsWith(prefix))
 }
