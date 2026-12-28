@@ -29884,7 +29884,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-28T21:56:49.997Z"
     },
     {
       "id": "maritimo-vs-braga-2026-12-28",
@@ -30211,7 +30213,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-28T21:56:49.998Z"
     },
     {
       "id": "gilvicen-vs-arouca-2026-12-28",
@@ -30523,7 +30527,9 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-28T21:56:49.998Z"
     },
     {
       "id": "fcporto-vs-cdnacion-2026-12-28",
@@ -32921,7 +32927,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-28T21:56:49.998Z"
     },
     {
       "id": "hullcity-vs-leedsuni-2026-12-29",

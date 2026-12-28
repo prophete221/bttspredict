@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-28T10:46:58.277Z",
+  "generatedAt": "2026-12-28T22:01:40.416Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1270,
-    "won": 905,
-    "lost": 365,
-    "pending": 76,
-    "unverifiable": 542,
-    "archivedTotal": 1888,
-    "rate": 71.3,
+    "total": 1274,
+    "won": 906,
+    "lost": 368,
+    "pending": 70,
+    "unverifiable": 546,
+    "archivedTotal": 1890,
+    "rate": 71.1,
     "gold": {
-      "total": 1059,
-      "won": 752,
-      "lost": 307,
-      "rate": 71
+      "total": 1063,
+      "won": 753,
+      "lost": 310,
+      "rate": 70.8
     },
     "standard": {
       "total": 211,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 842,
+        "total": 844,
         "won": 619,
-        "lost": 223,
-        "rate": 73.5
+        "lost": 225,
+        "rate": 73.3
       },
       "over25": {
-        "total": 428,
-        "won": 286,
-        "lost": 142,
-        "rate": 66.8
+        "total": 430,
+        "won": 287,
+        "lost": 143,
+        "rate": 66.7
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-10",
-        "total": 32,
-        "won": 23,
-        "lost": 9,
-        "rate": 71.9
-      },
       {
         "date": "2026-12-11",
         "total": 30,
@@ -146,6 +139,13 @@
         "won": 6,
         "lost": 10,
         "rate": 37.5
+      },
+      {
+        "date": "2026-12-28",
+        "total": 4,
+        "won": 1,
+        "lost": 3,
+        "rate": 25
       }
     ],
     "period": {
@@ -155,6 +155,58 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-28",
+      "match": "Gil Vicente vs Arouca",
+      "league": "Liga Portugal",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.55,
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-28T21:56:49.998Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-28",
+      "match": "Gil Vicente vs Arouca",
+      "league": "Liga Portugal",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-28T21:56:49.998Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2026-12-28",
+      "match": "Maritimo vs Braga",
+      "league": "Liga Portugal",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-28T21:56:49.998Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2026-12-28",
+      "match": "Maritimo vs Braga",
+      "league": "Liga Portugal",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.65,
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-28T21:56:49.997Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2026-12-27",
       "match": "Crystal Palace vs Arsenal",

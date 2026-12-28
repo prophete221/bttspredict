@@ -7514,7 +7514,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-28T21:56:49.997Z"
     },
     {
       "id": "maritimo-vs-braga-2026-12-28",
@@ -7841,7 +7843,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-2",
+      "verifiedAt": "2026-12-28T21:56:49.998Z"
     },
     {
       "id": "fcporto-vs-cdnacion-2026-12-28",
