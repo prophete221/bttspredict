@@ -324,8 +324,8 @@ function main() {
     'set cmd:fail-exit no',
     'set net:timeout 60',
     'set net:max-retries 2',
-    ...presenceDirs.map((dir) => `!mkdir -p 'out/predeploy-backups/${dir}'`),
-    ...checkedHtml.map((rel) => `get '${rel}' -o 'out/predeploy-backups/${rel}'`),
+    ...presenceDirs.map((dir) => `!mkdir -p 'out/rollback-presence/${dir}'`),
+    ...checkedHtml.map((rel) => `get '${rel}' -o 'out/rollback-presence/${rel}'`),
     'set cmd:fail-exit yes',
   ]
   fs.writeFileSync(path.join(outDir, 'rollback-presence-check.lftp'), `${presenceCommands.join('\n')}\n`)

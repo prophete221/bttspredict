@@ -34,6 +34,6 @@ set net:max-retries 2
 # absent du serveur (404) ne doit pas faire échouer la sauvegarde rollback.
 # Les absents sont reclassés en missingOnRemote avant l'upload.
 source out/rollback-presence-check.lftp
-!node scripts/reclassify-missing-remote-html.mjs --stats=out/deploy-diff-stats.json --plan=out/rollback-presence-plan.json --backup-dir=out/predeploy-backups
+!node scripts/reclassify-missing-remote-html.mjs --stats=out/deploy-diff-stats.json --plan=out/rollback-presence-plan.json --backup-dir=out/rollback-presence
 put /tmp/ftp-action-state-seed.json -o .ftp-deploy-sync-state-safe.json
 bye

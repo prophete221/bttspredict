@@ -78,7 +78,7 @@ const EXCLUDED_FILES = new Set([
   'ar-match-live-check-after-cleanup.json',
 ])
 // Dossiers internes du déploiement exclus du manifeste et du transfert.
-const EXCLUDED_DIRS = new Set(['predeploy-backups', 'ftp-diag'])
+const EXCLUDED_DIRS = new Set(['predeploy-backups', 'rollback-presence', 'ftp-diag'])
 
 // En code-only, les données et documents pré-rendus restent distants par défaut.
 // Exception [site-wide-cards] : publier les shells HTML/RSC différentiels avec leurs assets,
