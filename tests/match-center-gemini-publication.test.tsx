@@ -118,7 +118,14 @@ describe('Match Center Gemini-only publication', () => {
         : { history: [] },
     })))
 
-    const { container } = render(<MatchCenter initialLocale={locale} />)
+    // Graine d'horloge comme en production (accueil SSR) : sans elle,
+    // nowTs démarre à 0, dakarToday vaut 1970 et la priorité compétition
+    // ne s'applique qu'après le premier requestAnimationFrame — course
+    // entre l'assertion et l'horloge qui a fait échouer le run 3306
+    // (2026-12-29) sous charge CI. Aucune assertion métier modifiée.
+    const { container } = render(
+      <MatchCenter initialLocale={locale} initialFeed={{ nowTs: Date.now(), free: [] }} />,
+    )
     await waitFor(() => expect(container.querySelectorAll('article')).toHaveLength(2))
     const cards = Array.from(container.querySelectorAll('article'))
     const expectedOrder = clubKickoff.date === getDakarDateString() && internationalKickoff.date === getDakarDateString()
