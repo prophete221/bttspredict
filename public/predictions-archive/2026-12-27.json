@@ -23026,7 +23026,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2026-12-29T21:16:07.574Z"
     },
     {
       "id": "burnley-vs-lincolnc-2026-12-29",
