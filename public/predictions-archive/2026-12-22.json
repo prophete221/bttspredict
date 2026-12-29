@@ -7561,7 +7561,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-29T05:18:19.155Z"
     },
     {
       "id": "fcporto-vs-cdnacion-2026-12-28",
@@ -7935,7 +7937,9 @@
       "prediction": "Oui",
       "proba": 0.68,
       "confidence": 68,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2026-12-29T05:18:34.216Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"
