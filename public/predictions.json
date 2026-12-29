@@ -1,88 +1,49 @@
 {
   "date": "2026-12-29",
-  "lastUpdated": "2026-12-29T05:11:55.455Z",
+  "lastUpdated": "2026-12-29T10:20:22.896Z",
   "source": "ESPN + TheSportsDB; calendar: OpenLigaDB (ODbL); odds: DraftKings via ESPN",
   "free": [
     {
-      "id": "westbrom-vs-prestonn-2026-12-29",
-      "match": "West Bromwich Albion vs Preston North End",
-      "home": "West Bromwich Albion",
-      "away": "Preston North End",
-      "league": "Championship",
+      "id": "everton-vs-manchest-2026-12-29",
+      "match": "Everton vs Manchester City",
+      "home": "Everton",
+      "away": "Manchester City",
+      "league": "Premier League",
       "date": "2026-12-29",
       "type": "BTTS",
-      "time": "19:45",
-      "matchSemantic": "westbrom-vs-prestonn-2026-12-29",
+      "time": "20:15",
+      "matchSemantic": "everton-vs-manchest-2026-12-29",
       "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
       "tier": "GOLD",
       "dataSource": "ESPN_TEAM_SCHEDULE",
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 50,
+      "formBTTS": 90,
       "odds": {
         "provider": "DraftKings",
-        "home": 1.43,
-        "draw": 4.7,
-        "away": 7.5,
-        "over25": 1.8,
-        "under25": 2
+        "home": 4.6,
+        "draw": 4.1,
+        "away": 1.69,
+        "over25": 1.59,
+        "under25": 2.3
       },
       "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "N-V-D-N-V",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 5,
-        "goalsAgainst": 2,
-        "bttsRate": 0.2,
-        "over25Rate": 0,
-        "cleanSheets": 3,
-        "failedToScore": 2,
-        "count": 5,
-        "cornersForAvg": 8,
-        "cornersSample": 3,
-        "cardsForAvg": 2.67,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2.33,
-        "redCardsForAvg": 0.33,
-        "playerScorers": [
-          {
-            "id": "375954",
-            "name": "Harry Whitwell",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "347415",
-            "name": "Jimmy Morgan",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "365932",
-            "name": "Rabby Nzingoula",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-N-D-D-N",
+        "last5String": "D-D-N-D-N",
         "wins": 0,
-        "draws": 3,
-        "losses": 2,
-        "goalsFor": 4,
-        "goalsAgainst": 7,
-        "bttsRate": 0.8,
-        "over25Rate": 0.2,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 6,
+        "goalsAgainst": 9,
+        "bttsRate": 1,
+        "over25Rate": 0.8,
         "cleanSheets": 0,
-        "failedToScore": 1,
+        "failedToScore": 0,
         "count": 5,
-        "cornersForAvg": 7,
+        "cornersForAvg": 6.67,
         "cornersSample": 3,
         "cardsForAvg": 2,
         "cardsSample": 3,
@@ -90,305 +51,38 @@
         "redCardsForAvg": 0,
         "playerScorers": [
           {
-            "id": "306013",
-            "name": "Alfie Devine",
-            "goals": 3,
-            "matchesWithGoal": 3
-          },
-          {
-            "id": "241314",
-            "name": "Jordan Storey",
+            "id": "378458",
+            "name": "Harrison Armstrong",
             "goals": 1,
             "matchesWithGoal": 1
           },
           {
-            "id": "307126",
-            "name": "Andy Moran",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Lincoln City",
-          "venue": "A",
-          "score": "0-0",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-18",
-          "opponent": "Sheffield United",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Stoke City",
-          "venue": "A",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Cardiff City",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Portsmouth",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Derby County",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Swansea City",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Middlesbrough",
-          "venue": "H",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-09",
-          "opponent": "Portsmouth",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-06",
-          "opponent": "Burnley",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 3,
-        "points": 43,
-        "played": 23,
-        "gf": 34,
-        "ga": 20
-      },
-      "standingsAway": {
-        "rank": 24,
-        "points": 16,
-        "played": 23,
-        "gf": 23,
-        "ga": 39
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "Moyenne de buts observés de 1.33 et 5 buts marqués en 5 matchs.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "Seulement 4 buts marqués en 5 matchs récents pour l'équipe extérieure.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Moyenne de corners observée de 8 sur un échantillon de 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.58,
-            "reason": "Moyenne de corners observée de 7 sur un échantillon de 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "reason": "Somme des moyennes de corners supérieure à la ligne proposée.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.62,
-            "reason": "Moyenne de cartons observée de 2.67 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.55,
-            "reason": "Moyenne de cartons observée de 2 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "reason": "Moyennes combinées de cartons au-dessus du seuil de 3.5.",
-            "sample_size": 3
-          }
-        },
-        "possible_scorers": [
-          {
-            "name": "Alfie Devine",
-            "team": "Preston North End",
-            "goals_recent": 3,
-            "matches_with_goal": 3,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.45,
-            "reason": "A marqué 3 buts dans ses 3 derniers matchs avec buteur."
-          }
-        ],
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Le taux BTTS observé est de 0.2 sur les 5 derniers matchs de l'équipe à domicile.",
-      "ai_analysis": "West Bromwich Albion présente une solidité défensive avec seulement 2 buts encaissés lors de ses 5 derniers matchs et un taux BTTS observé de 0.2. Preston North End connaît des difficultés offensives malgré quelques matchs nuls récents riches en buts partagés. La confrontation de ces dynamiques oriente l'analyse vers une option sans buts des deux côtés. L'échantillon de 8 matchs soutient cette lecture prudente du marché.",
-      "ai_analysis_en": "West Bromwich Albion shows defensive stability with only 2 goals conceded in their last 5 matches and an observed BTTS rate of 0.2. Preston North End experiences attacking struggles despite a few recent score draws. Combining these metrics points towards a clean sheet possibility or single-scorer outcome. The sample of 8 matches supports this prudent market reading.",
-      "ai_form_summary": "Domicile solide avec 2 clean sheets récents, extérieur en panne de victoires mais accrocheur.",
-      "ai_form_summary_en": "Solid home side with recent clean sheets, away side struggling for wins but drawing frequently.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 0.2 sur les 5 derniers matchs de l'équipe à domicile.",
-        "Les scores récents de l'équipe à domicile montrent des clean sheets répétés comme le 2-0 contre Sheffield United."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Non",
-          "proba": 0.58,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Non",
-      "proba": 0.58
-    },
-    {
-      "id": "birmingh-vs-cardiffc-2026-12-29",
-      "match": "Birmingham City vs Cardiff City",
-      "home": "Birmingham City",
-      "away": "Cardiff City",
-      "league": "Championship",
-      "date": "2026-12-29",
-      "type": "BTTS",
-      "time": "20:00",
-      "matchSemantic": "birmingh-vs-cardiffc-2026-12-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 1.87,
-        "draw": 4.2,
-        "away": 3.65,
-        "over25": null,
-        "under25": null
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "V-D-V-N-D",
-        "wins": 2,
-        "draws": 1,
-        "losses": 2,
-        "goalsFor": 7,
-        "goalsAgainst": 7,
-        "bttsRate": 0.4,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 6,
-        "cornersSample": 3,
-        "cardsForAvg": 2,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "172019",
-            "name": "Carlos Vicente",
+            "id": "276220",
+            "name": "James Garner",
             "goals": 1,
             "matchesWithGoal": 1
           },
           {
-            "id": "301248",
-            "name": "Jay Stansfield",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "194403",
-            "name": "Demarai Gray",
+            "id": "340640",
+            "name": "Tyler Dibling",
             "goals": 1,
             "matchesWithGoal": 1
           }
         ]
       },
       "formAway": {
-        "last5String": "D-V-V-N-V",
-        "wins": 3,
-        "draws": 1,
-        "losses": 1,
-        "goalsFor": 12,
-        "goalsAgainst": 6,
+        "last5String": "V-N-N-V-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
         "bttsRate": 0.8,
         "over25Rate": 0.6,
-        "cleanSheets": 0,
-        "failedToScore": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
         "count": 5,
-        "cornersForAvg": 11,
+        "cornersForAvg": 7.33,
         "cornersSample": 3,
         "cardsForAvg": 1.33,
         "cardsSample": 3,
@@ -396,112 +90,112 @@
         "redCardsForAvg": 0,
         "playerScorers": [
           {
-            "id": "378638",
-            "name": "Jack Moylan",
-            "goals": 3,
-            "matchesWithGoal": 2
+            "id": "253989",
+            "name": "Erling Haaland",
+            "goals": 4,
+            "matchesWithGoal": 3
           },
           {
-            "id": "367502",
-            "name": "Cian Ashford",
-            "goals": 2,
-            "matchesWithGoal": 2
+            "id": "299910",
+            "name": "Josko Gvardiol",
+            "goals": 1,
+            "matchesWithGoal": 1
           },
           {
-            "id": "222154",
-            "name": "Chris Willock",
-            "goals": 2,
-            "matchesWithGoal": 2
+            "id": "285450",
+            "name": "Enzo Fernández",
+            "goals": 1,
+            "matchesWithGoal": 1
           }
         ]
       },
       "last5Home": [
         {
           "date": "2026-12-26",
-          "opponent": "Blackburn Rovers",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "West Ham United",
+          "opponent": "Sunderland",
           "venue": "H",
           "score": "0-2",
           "result": "L"
         },
         {
-          "date": "2026-12-12",
-          "opponent": "Portsmouth",
+          "date": "2026-12-20",
+          "opponent": "Nottingham Forest",
           "venue": "A",
-          "score": "1-0",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-13",
+          "opponent": "Brighton & Hove Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Fulham",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Newcastle United",
+          "venue": "A",
+          "score": "2-1",
           "result": "W"
         },
         {
-          "date": "2026-12-08",
-          "opponent": "Watford",
+          "date": "2026-12-19",
+          "opponent": "Hull City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Chelsea",
           "venue": "H",
           "score": "3-3",
           "result": "D"
         },
         {
           "date": "2026-12-05",
-          "opponent": "Charlton Athletic",
-          "venue": "A",
-          "score": "1-2",
-          "result": "L"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Millwall",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Bristol City",
-          "venue": "A",
-          "score": "4-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Southampton",
-          "venue": "H",
-          "score": "4-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "West Bromwich Albion",
+          "opponent": "Brentford",
           "venue": "A",
           "score": "1-1",
           "result": "D"
         },
         {
-          "date": "2026-12-05",
-          "opponent": "Lincoln City",
+          "date": "2026-12-02",
+          "opponent": "Leeds United",
           "venue": "H",
-          "score": "3-2",
+          "score": "2-0",
           "result": "W"
         }
       ],
       "standingsHome": {
-        "rank": 5,
-        "points": 39,
-        "played": 23,
-        "gf": 39,
-        "ga": 26
+        "rank": 14,
+        "points": 18,
+        "played": 16,
+        "gf": 18,
+        "ga": 23
       },
       "standingsAway": {
-        "rank": 16,
-        "points": 28,
-        "played": 23,
-        "gf": 40,
-        "ga": 42
+        "rank": 2,
+        "points": 31,
+        "played": 16,
+        "gf": 32,
+        "ga": 21
       },
       "statsOnly": true,
       "ai_abstain": false,
@@ -514,7 +208,7 @@
               "selection": "Over",
               "line": 1.5,
               "probability": 0.55,
-              "reason": "Moyenne de buts observés de 1.67 sur 8 matchs.",
+              "reason": "La moyenne de buts observée à domicile est de 1.5.",
               "sample_size": 5
             }
           },
@@ -522,8 +216,8 @@
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.55,
-              "reason": "12 buts marqués en 5 matchs récents pour l'équipe extérieure.",
+              "probability": 0.65,
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
               "sample_size": 5
             }
           }
@@ -532,22 +226,22 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.6,
-            "reason": "Moyenne de corners observée de 6 sur 3 matchs.",
+            "probability": 0.7,
+            "reason": "La moyenne de corners observée à domicile est de 6.67 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.7,
-            "reason": "Moyenne de corners observée de 11 sur 3 matchs.",
+            "probability": 0.75,
+            "reason": "La moyenne de corners observée à l'extérieur est de 7.33 sur 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 10.5,
-            "probability": 0.65,
-            "reason": "Somme des moyennes de corners élevée.",
+            "probability": 0.7,
+            "reason": "La somme des moyennes de corners est de 14.0 sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -555,59 +249,60 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.58,
-            "reason": "Moyenne de cartons observée de 2 sur 3 matchs.",
+            "probability": 0.65,
+            "reason": "La moyenne de cartons observée à domicile est de 2.67 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
-            "line": 1.5,
+            "line": 2.5,
             "probability": 0.6,
-            "reason": "Moyenne de cartons observée de 1.33 sur 3 matchs.",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.33 sur 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.62,
-            "reason": "Moyennes combinées supérieures à 2.5 cartons.",
+            "line": 3.5,
+            "probability": 0.6,
+            "reason": "La somme des moyennes de cartons est de 4.0 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "possible_scorers": [
           {
-            "name": "Jack Moylan",
-            "team": "Cardiff City",
-            "goals_recent": 3,
+            "name": "Erling Haaland",
+            "team": "Manchester City",
+            "goals_recent": 5,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.75,
+            "reason": "A inscrit 5 buts lors de 3 matchs récents listés."
+          },
+          {
+            "name": "Josko Gvardiol",
+            "team": "Manchester City",
+            "goals_recent": 2,
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "reason": "A inscrit 3 buts dans ses matchs récents listés."
-          },
-          {
-            "name": "Cian Ashford",
-            "team": "Cardiff City",
-            "goals_recent": 2,
-            "matches_with_goal": 2,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.45,
-            "reason": "A marqué 2 buts dans 2 matchs différents récemment."
+            "reason": "A marqué 2 buts en 2 matchs récents listés."
           }
         ],
         "exact_score": {
           "locked": true
         }
       },
-      "ai_key_fact": "Le taux BTTS observé est de 0.8 sur les 5 derniers matchs de l'équipe extérieure.",
-      "ai_analysis": "Cardiff City présente un taux BTTS observé élevé de 0.8 sur ses 5 derniers matchs, avec notamment des victoires 4-1 contre Bristol City et Southampton. Birmingham City affiche des statistiques offensives honorables avec 7 buts marqués sur la même période. L'addition de ces indicateurs favorise l'option où les deux équipes marquent. L'échantillon de 8 matchs par équipe apporte la consistance nécessaire.",
-      "ai_analysis_en": "Cardiff City displays a high observed BTTS rate of 0.8 over their last 5 matches, including 4-1 wins against Bristol City and Southampton. Birmingham City shows honorable attacking stats with 7 goals scored over the same period. The combination of these indicators favors both teams scoring. The 8-match sample per team provides the necessary consistency.",
-      "ai_form_summary": "Extérieur très offensif et impliqué dans des matchs ouverts, domicile régulier.",
-      "ai_form_summary_en": "Highly attacking away side involved in open matches, steady home side.",
+      "ai_key_fact": "Le taux BTTS observé de 80% et des taux de forme identiques confirment une forte probabilité de buts des deux côtés.",
+      "ai_analysis": "Le taux BTTS observé atteint 80%, appuyé par des taux BTTS en forme récente de 80% des deux côtés. Les moyennes de buts observées s'établissent à 1.5 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. La défense de l'équipe à domicile a encaissé 10 buts sur ses 5 derniers matchs, tandis que l'équipe extérieure a marqué 10 buts sur la même période. Tous les indicateurs convergent vers un match où les deux équipes trouveront le chemin des filets.",
+      "ai_analysis_en": "The observed BTTS rate reaches 80%, supported by 80% recent form BTTS rates for both sides. Observed goal averages stand at 1.5 for home and 1.5 for away. The home defense conceded 10 goals in their last 5 matches, while the visitors scored 10 over the same span. All indicators point towards both teams scoring.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 80%. L'équipe extérieure compte 3 victoires et 2 nuls avec un taux BTTS de 80%.",
+      "ai_form_summary_en": "The home side holds a 0W-1D-4L record with an 80% BTTS rate. The away team records 3W-2D-0L with an 80% BTTS rate.",
       "ai_reasons": [
-        "Le taux BTTS observé est de 0.8 sur les 5 derniers matchs de l'équipe extérieure.",
-        "Le taux BTTS observé est de 0.4 sur les 5 derniers matchs de l'équipe à domicile."
+        "Le taux BTTS observé est de 80% sur ce match.",
+        "Le taux BTTS en forme récente est de 80% pour l'équipe à domicile et de 80% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.5 à domicile et de 1.5 à l'extérieur."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -618,914 +313,26 @@
         {
           "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.62,
+          "proba": 0.78,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.62
-    },
-    {
-      "id": "southamp-vs-westhamu-2026-12-29",
-      "match": "Southampton vs West Ham United",
-      "home": "Southampton",
-      "away": "West Ham United",
-      "league": "Championship",
-      "date": "2026-12-29",
-      "type": "BTTS",
-      "time": "20:15",
-      "matchSemantic": "southamp-vs-westhamu-2026-12-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 70,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 2.6,
-        "draw": 3.8,
-        "away": 2.5,
-        "over25": null,
-        "under25": null
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "D-V-D-N-D",
-        "wins": 1,
-        "draws": 1,
-        "losses": 3,
-        "goalsFor": 7,
-        "goalsAgainst": 13,
-        "bttsRate": 1,
-        "over25Rate": 0.8,
-        "cleanSheets": 0,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 6,
-        "cornersSample": 3,
-        "cardsForAvg": 2,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1.67,
-        "redCardsForAvg": 0.33,
-        "playerScorers": [
-          {
-            "id": "205024",
-            "name": "Cyle Larin",
-            "goals": 4,
-            "matchesWithGoal": 3
-          },
-          {
-            "id": "251631",
-            "name": "Finn Azaz",
-            "goals": 2,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "333631",
-            "name": "Kuryu Matsuki",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-V-V-D-N",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 6,
-        "goalsAgainst": 4,
-        "bttsRate": 0.4,
-        "over25Rate": 0,
-        "cleanSheets": 2,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 5,
-        "cornersSample": 3,
-        "cardsForAvg": 1,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "313229",
-            "name": "Pablo",
-            "goals": 2,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "358577",
-            "name": "Divine Mukasa",
-            "goals": 2,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "257256",
-            "name": "Manor Solomon",
-            "goals": 2,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Charlton Athletic",
-          "venue": "A",
-          "score": "1-2",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Blackburn Rovers",
-          "venue": "H",
-          "score": "3-2",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Cardiff City",
-          "venue": "A",
-          "score": "1-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-09",
-          "opponent": "Burnley",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Wolverhampton Wanderers",
-          "venue": "A",
-          "score": "1-4",
-          "result": "L"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Norwich City",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Birmingham City",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Bristol City",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Middlesbrough",
-          "venue": "H",
-          "score": "0-2",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-04",
-          "opponent": "Sheffield United",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 8,
-        "points": 35,
-        "played": 23,
-        "gf": 41,
-        "ga": 29
-      },
-      "standingsAway": {
-        "rank": 7,
-        "points": 35,
-        "played": 23,
-        "gf": 45,
-        "ga": 29
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "Moyenne de buts observés de 2 sur 8 matchs.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "Moyenne de buts observés de 1 sur 8 matchs.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Moyenne de corners observée de 6 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.55,
-            "reason": "Moyenne de corners observée de 5 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "reason": "Somme des moyennes de corners conforme à l'Over.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.58,
-            "reason": "Moyenne de cartons observée de 2 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.7,
-            "reason": "Moyenne de cartons observée de 1 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
-            "reason": "Moyennes combinées supérieures à 2.5 cartons.",
-            "sample_size": 3
-          }
-        },
-        "possible_scorers": [
-          {
-            "name": "Cyle Larin",
-            "team": "Southampton",
-            "goals_recent": 4,
-            "matches_with_goal": 3,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.55,
-            "reason": "A inscrit 4 buts dans ses 3 derniers matchs récents."
-          },
-          {
-            "name": "Finn Azaz",
-            "team": "Southampton",
-            "goals_recent": 2,
-            "matches_with_goal": 2,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.45,
-            "reason": "A marqué 2 buts dans 2 matchs récents différents."
-          }
-        ],
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Le taux BTTS observé est de 1 sur les 5 derniers matchs de l'équipe à domicile.",
-      "ai_analysis": "Southampton présente un taux BTTS observé exceptionnel de 1 sur ses 5 derniers matchs, traduisant une défense très perméable (13 buts encaissés) mais une attaque prolifique (7 buts marqués). West Ham United possède également des arguments offensifs avec des joueurs comme Cyle Larin et Pablo. La configuration statistique soutient fortement une rencontre où les deux formations marquent.",
-      "ai_analysis_en": "Southampton displays an exceptional observed BTTS rate of 1 in their last 5 matches, reflecting a very porous defense (13 goals conceded) alongside a productive attack (7 goals scored). West Ham United also brings attacking arguments with players like Cyle Larin and Pablo. The statistical setup strongly supports both teams scoring.",
-      "ai_form_summary": "Domicile très perméable mais buteur, extérieur solide et efficace.",
-      "ai_form_summary_en": "Very porous yet scoring home side, solid and efficient away side.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 1 sur les 5 derniers matchs de l'équipe à domicile.",
-        "L'équipe à domicile a encaissé 13 buts lors de ses 5 derniers matchs."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.72,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.72
-    },
-    {
-      "id": "afcwimbl-vs-lutontow-2026-12-29",
-      "match": "AFC Wimbledon vs Luton Town",
-      "home": "AFC Wimbledon",
-      "away": "Luton Town",
-      "league": "English League One",
-      "date": "2026-12-29",
-      "type": "BTTS",
-      "time": "19:45",
-      "matchSemantic": "afcwimbl-vs-lutontow-2026-12-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3802.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 5.75,
-        "draw": 4.8,
-        "away": 1.48,
-        "over25": 1.59,
-        "under25": 2.3
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "D-D-D-N-V",
-        "wins": 1,
-        "draws": 1,
-        "losses": 3,
-        "goalsFor": 5,
-        "goalsAgainst": 8,
-        "bttsRate": 0.6,
-        "over25Rate": 0.4,
-        "cleanSheets": 1,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 4.67,
-        "cornersSample": 3,
-        "cardsForAvg": 3.33,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 3.33,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "197233",
-            "name": "Myles Hippolyte",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "141329",
-            "name": "Jayden Stockley",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "V-N-D-V-N",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 11,
-        "goalsAgainst": 6,
-        "bttsRate": 0.6,
-        "over25Rate": 0.6,
-        "cleanSheets": 2,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 7,
-        "cornersSample": 3,
-        "cardsForAvg": 1.33,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1.33,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "155228",
-            "name": "Nahki Wells",
-            "goals": 3,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "333000",
-            "name": "Kamil Conteh",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "346915",
-            "name": "Callum Marshall",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Leicester City",
-          "venue": "A",
-          "score": "1-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Oxford United",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Bradford City",
-          "venue": "A",
-          "score": "1-2",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-01",
-          "opponent": "Notts County",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-28",
-          "opponent": "Barnsley",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Bromley",
-          "venue": "H",
-          "score": "5-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Sheffield Wednesday",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Wigan Athletic",
-          "venue": "H",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-01",
-          "opponent": "Blackpool",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-28",
-          "opponent": "Oxford United",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 20,
-        "points": 20,
-        "played": 20,
-        "gf": 16,
-        "ga": 33
-      },
-      "standingsAway": {
-        "rank": 4,
-        "points": 35,
-        "played": 20,
-        "gf": 40,
-        "ga": 28
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "Moyenne de buts observés de 1 sur 8 matchs.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "11 buts marqués en 5 matchs récents pour l'équipe extérieure.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.58,
-            "reason": "Moyenne de corners observée de 4.67 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.65,
-            "reason": "Moyenne de corners observée de 7 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "reason": "Somme des moyennes de corners supérieure à la ligne.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Over",
-            "line": 2.5,
-            "probability": 0.62,
-            "reason": "Moyenne de cartons observée de 3.33 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.6,
-            "reason": "Moyenne de cartons observée de 1.33 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "reason": "Moyennes combinées au-dessus de 3.5 cartons.",
-            "sample_size": 3
-          }
-        },
-        "possible_scorers": [
-          {
-            "name": "Nahki Wells",
-            "team": "Luton Town",
-            "goals_recent": 3,
-            "matches_with_goal": 2,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.52,
-            "reason": "A inscrit 3 buts dans ses matchs récents listés."
-          }
-        ],
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Le taux BTTS observé est de 0.6 sur les 5 derniers matchs de l'équipe à domicile.",
-      "ai_analysis": "AFC Wimbledon et Luton Town affichent tous deux un taux BTTS observé de 0.6 sur leurs 5 derniers matchs respectifs. Luton Town possède une attaque percutante (11 buts marqués récemment), tandis que la défense d'AFC Wimbledon concède régulièrement (8 buts encaissés). Les faits statistiques convergent vers un match où les deux équipes trouvent le chemin des filets.",
-      "ai_analysis_en": "Both AFC Wimbledon and Luton Town display an observed BTTS rate of 0.6 over their respective last 5 matches. Luton Town features a potent attack (11 goals scored recently), while AFC Wimbledon's defense concedes regularly (8 goals conceded). Statistical facts converge towards a match where both teams score.",
-      "ai_form_summary": "Domicile en difficulté défensive, extérieur performant offensivement.",
-      "ai_form_summary_en": "Home side struggling defensively, strong attacking away side.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 0.6 sur les 5 derniers matchs de l'équipe à domicile.",
-        "Le taux BTTS observé est de 0.6 sur les 5 derniers matchs de l'équipe extérieure."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.6,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.6
-    },
-    {
-      "id": "millwall-vs-wolverha-2027-01-01",
-      "match": "Millwall vs Wolverhampton Wanderers",
-      "home": "Millwall",
-      "away": "Wolverhampton Wanderers",
-      "league": "Championship",
-      "date": "2027-01-01",
-      "type": "BTTS",
-      "time": "12:30",
-      "matchSemantic": "millwall-vs-wolverha-2027-01-01",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 80,
-      "odds": null,
-      "oddsSource": null,
-      "formHome": {
-        "last5String": "V-N-N-N-V",
-        "wins": 2,
-        "draws": 3,
-        "losses": 0,
-        "goalsFor": 7,
-        "goalsAgainst": 5,
-        "bttsRate": 0.8,
-        "over25Rate": 0.4,
-        "cleanSheets": 1,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 7.67,
-        "cornersSample": 3,
-        "cardsForAvg": 1.67,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1.67,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "314178",
-            "name": "Mathis Servais",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "315189",
-            "name": "Taïryk Arconte",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "190963",
-            "name": "Jake Cooper",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-D-N-V-V",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 9,
-        "goalsAgainst": 7,
-        "bttsRate": 0.8,
-        "over25Rate": 0.6,
-        "cleanSheets": 1,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 6.67,
-        "cornersSample": 3,
-        "cardsForAvg": 2.33,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2.33,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "194116",
-            "name": "Adam Armstrong",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "380196",
-            "name": "Mateus Mané",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "284641",
-            "name": "Tommy Doyle",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Cardiff City",
-          "venue": "A",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Charlton Athletic",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Wolverhampton Wanderers",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Sheffield United",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Watford",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Swansea City",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Norwich City",
-          "venue": "A",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Millwall",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Queens Park Rangers",
-          "venue": "A",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Southampton",
-          "venue": "H",
-          "score": "4-1",
-          "result": "W"
-        }
-      ],
-      "standingsHome": {
-        "rank": 18,
-        "points": 27,
-        "played": 23,
-        "gf": 31,
-        "ga": 36
-      },
-      "standingsAway": {
-        "rank": 2,
-        "points": 43,
-        "played": 23,
-        "gf": 40,
-        "ga": 26
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.62,
-              "reason": "Millwall a marqué dans la majorité de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "La moyenne de buts de Millwall s'établit à 0.75 sur l'échantillon.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.6,
-              "reason": "Wolverhampton a inscrit 9 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.68,
-              "reason": "La moyenne de buts à l'extérieur est de 0.67.",
-              "sample_size": 5
-            }
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.55,
-            "reason": "Millwall présente une moyenne de cartons de 1.67.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.6,
-            "reason": "Wolverhampton affiche une moyenne de 2.33 cartons.",
-            "sample_size": 3
-          }
-        },
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Les deux formations affichent un taux BTTS observé de 0.80 lors de leurs 5 derniers matchs récents.",
-      "ai_analysis": "Les statistiques récentes démontrent une propension élevée des deux équipes à marquer et encaisser des buts, avec un taux BTTS observé de 0.80. Leur confrontation directe précédente s'est soldée par un score de 1-1. Bien que les moyennes globales de buts soient modérées, la dynamique récente justifie la sélection. La solidité défensive relative de Wolverhampton Wanderers constitue toutefois un risque à surveiller.",
-      "ai_analysis_en": "Recent statistics show a high tendency for both teams to score and concede, with an observed BTTS rate of 0.80. Their previous head-to-head encounter ended in a 1-1 draw. Although overall goal averages are modest, recent form supports the selection. Wolverhampton Wanderers' relative defensive solidity remains a risk to monitor.",
-      "ai_form_summary": "Millwall présente un bilan de 2 victoires, 3 nuls et 0 défaite sur ses 5 derniers matchs, tandis que Wolverhampton compte 2 victoires, 2 nuls et 1 défaite.",
-      "ai_form_summary_en": "Millwall shows a record of 2 wins, 3 draws, and 0 losses in their last 5 matches, while Wolverhampton has 2 wins, 2 draws, and 1 loss.",
-      "ai_reasons": [
-        "Le taux BTTS observé s'établit à 0.80 sur l'échantillon des deux équipes.",
-        "Les deux équipes ont enregistré un taux BTTS observé de 0.80 lors de leurs 5 derniers matchs.",
-        "La dernière confrontation directe s'est soldée sur un score de 1-1."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.72,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.72,
+      "proba": 0.78,
       "status": "PENDING"
     },
     {
-      "id": "derbycou-vs-blackbur-2027-01-01",
-      "match": "Derby County vs Blackburn Rovers",
-      "home": "Derby County",
+      "id": "wrexham-vs-blackbur-2026-12-29",
+      "match": "Wrexham vs Blackburn Rovers",
+      "home": "Wrexham",
       "away": "Blackburn Rovers",
       "league": "Championship",
-      "date": "2027-01-01",
+      "date": "2026-12-29",
       "type": "BTTS",
-      "time": "15:00",
-      "matchSemantic": "derbycou-vs-blackbur-2027-01-01",
+      "time": "18:00",
+      "matchSemantic": "wrexham-vs-blackbur-2026-12-29",
       "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
       "tier": "GOLD",
       "dataSource": "ESPN_TEAM_SCHEDULE",
@@ -1533,42 +340,49 @@
       "matchCountAway": 8,
       "h2hAvailable": false,
       "formBTTS": 60,
-      "odds": null,
-      "oddsSource": null,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.8,
+        "draw": 3.7,
+        "away": 4.6,
+        "over25": 2,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "N-N-V-V-N",
-        "wins": 2,
-        "draws": 3,
-        "losses": 0,
+        "last5String": "V-V-D-V-N",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
         "goalsFor": 7,
-        "goalsAgainst": 3,
+        "goalsAgainst": 4,
         "bttsRate": 0.6,
-        "over25Rate": 0.2,
-        "cleanSheets": 2,
-        "failedToScore": 0,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5,
-        "cornersForAvg": 4.33,
+        "cornersForAvg": 3,
         "cornersSample": 3,
-        "cardsForAvg": 2,
+        "cardsForAvg": 1,
         "cardsSample": 3,
-        "yellowCardsForAvg": 2,
+        "yellowCardsForAvg": 1,
         "redCardsForAvg": 0,
         "playerScorers": [
           {
-            "id": "320881",
-            "name": "Oscar Fraulo",
+            "id": "333218",
+            "name": "Jacques Ekomie",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "243334",
+            "name": "Nathan Broadhead",
             "goals": 1,
             "matchesWithGoal": 1
           },
           {
-            "id": "209626",
-            "name": "Lars Jorgen Salvesen",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "225430",
-            "name": "Corey Taylor",
+            "id": "234449",
+            "name": "George Dobson",
             "goals": 1,
             "matchesWithGoal": 1
           }
@@ -1616,35 +430,35 @@
       "last5Home": [
         {
           "date": "2026-12-26",
-          "opponent": "Preston North End",
+          "opponent": "Stoke City",
           "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Lincoln City",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Blackburn Rovers",
-          "venue": "A",
-          "score": "1-0",
+          "score": "2-1",
           "result": "W"
         },
         {
-          "date": "2026-12-09",
-          "opponent": "Bristol City",
+          "date": "2026-12-19",
+          "opponent": "Queens Park Rangers",
           "venue": "H",
-          "score": "3-0",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-11",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "2-0",
           "result": "W"
         },
         {
           "date": "2026-12-05",
-          "opponent": "Middlesbrough",
+          "opponent": "Norwich City",
           "venue": "A",
           "score": "1-1",
           "result": "D"
@@ -1688,11 +502,11 @@
         }
       ],
       "standingsHome": {
-        "rank": 21,
-        "points": 20,
+        "rank": 10,
+        "points": 35,
         "played": 23,
-        "gf": 21,
-        "ga": 38
+        "gf": 28,
+        "ga": 25
       },
       "standingsAway": {
         "rank": 15,
@@ -1708,34 +522,20 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.68,
-              "reason": "Derby County a marqué 7 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
             "over_1_5": {
-              "selection": "Under",
+              "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
-              "reason": "La moyenne de buts de Derby County est de 1.33.",
+              "probability": 0.55,
+              "reason": "La moyenne de buts observée à domicile est de 1.67.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.7,
-              "reason": "Blackburn Rovers a inscrit 5 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.52,
-              "reason": "La moyenne de buts à l'extérieur est de 1.5.",
+              "probability": 0.5,
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
               "sample_size": 5
             }
           }
@@ -1743,352 +543,74 @@
         "corners": {
           "home": {
             "selection": "Under",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Derby County a une moyenne de 4.33 corners sur 3 matchs.",
+            "line": 3.5,
+            "probability": 0.55,
+            "reason": "La moyenne de corners observée à domicile est de 3.0 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
-            "reason": "Blackburn Rovers a une moyenne de 5.67 corners sur 3 matchs.",
+            "probability": 0.6,
+            "reason": "La moyenne de corners observée à l'extérieur est de 5.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.55,
+            "reason": "La somme des moyennes de corners est de 8.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
+            "selection": "Under",
             "line": 1.5,
             "probability": 0.6,
-            "reason": "Derby County a une moyenne de 2 cartons.",
+            "reason": "La moyenne de cartons observée à domicile est de 1.0 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
             "probability": 0.55,
-            "reason": "Blackburn Rovers a une moyenne de 1.67 cartons.",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.67 sur 3 matchs.",
             "sample_size": 3
-          }
-        },
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Les deux équipes affichent un taux BTTS observé identique de 0.60 sur leurs 5 derniers matchs.",
-      "ai_analysis": "Bien que Derby County ait montré une bonne solidité défensive en n'encaissant que 3 buts sur ses 5 derniers matchs, Blackburn Rovers concède beaucoup de buts (11 sur la même période). Le taux BTTS observé de 0.60 pour les deux formations soutient la sélection du 'Yes', malgré la victoire 1-0 de Derby lors du match aller le 2026-12-12.",
-      "ai_analysis_en": "Although Derby County has shown defensive solidity by conceding only 3 goals in their last 5 matches, Blackburn Rovers concedes heavily (11 goals in the same period). The observed BTTS rate of 0.60 for both teams supports the 'Yes' selection, despite Derby's 1-0 win in the reverse fixture on 2026-12-12.",
-      "ai_form_summary": "Derby County compte 2 victoires, 3 nuls et 0 défaite lors de ses 5 derniers matchs.",
-      "ai_form_summary_en": "Derby County counts 2 wins, 3 draws, and 0 losses in their last 5 matches.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 0.60 pour les deux équipes.",
-        "Blackburn Rovers a encaissé 11 buts lors de ses 5 derniers matchs.",
-        "Derby County présente une moyenne de buts marqués de 1.33."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.6,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.6,
-      "status": "PENDING"
-    },
-    {
-      "id": "middlesb-vs-prestonn-2027-01-01",
-      "match": "Middlesbrough vs Preston North End",
-      "home": "Middlesbrough",
-      "away": "Preston North End",
-      "league": "Championship",
-      "date": "2027-01-01",
-      "type": "BTTS",
-      "time": "15:00",
-      "matchSemantic": "middlesb-vs-prestonn-2027-01-01",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": null,
-      "oddsSource": null,
-      "formHome": {
-        "last5String": "D-V-V-V-N",
-        "wins": 3,
-        "draws": 1,
-        "losses": 1,
-        "goalsFor": 7,
-        "goalsAgainst": 3,
-        "bttsRate": 0.4,
-        "over25Rate": 0.2,
-        "cleanSheets": 2,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 4.33,
-        "cornersSample": 3,
-        "cardsForAvg": 0.67,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 0.67,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "314791",
-            "name": "Tommy Conway",
-            "goals": 2,
-            "matchesWithGoal": 2
           },
-          {
-            "id": "327170",
-            "name": "Amario Cozier-Duberry",
-            "goals": 2,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "295771",
-            "name": "Sebastian Berhalter",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-N-D-D-N",
-        "wins": 0,
-        "draws": 3,
-        "losses": 2,
-        "goalsFor": 4,
-        "goalsAgainst": 7,
-        "bttsRate": 0.8,
-        "over25Rate": 0.2,
-        "cleanSheets": 0,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 7,
-        "cornersSample": 3,
-        "cardsForAvg": 2,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "306013",
-            "name": "Alfie Devine",
-            "goals": 3,
-            "matchesWithGoal": 3
-          },
-          {
-            "id": "241314",
-            "name": "Jordan Storey",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "307126",
-            "name": "Andy Moran",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Sheffield United",
-          "venue": "A",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Portsmouth",
-          "venue": "H",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Preston North End",
-          "venue": "A",
-          "score": "3-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "West Ham United",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Derby County",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Derby County",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Swansea City",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Middlesbrough",
-          "venue": "H",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-09",
-          "opponent": "Portsmouth",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-06",
-          "opponent": "Burnley",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 1,
-        "points": 45,
-        "played": 23,
-        "gf": 41,
-        "ga": 25
-      },
-      "standingsAway": {
-        "rank": 24,
-        "points": 16,
-        "played": 23,
-        "gf": 23,
-        "ga": 39
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.7,
-              "reason": "Middlesbrough a marqué 7 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.55,
-              "reason": "La moyenne de buts de Middlesbrough est de 1.5.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.65,
-              "reason": "Preston a marqué 4 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "La moyenne de buts à l'extérieur est de 1.75.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
+          "total": {
             "selection": "Under",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Middlesbrough a une moyenne de 4.33 corners sur 3 matchs.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.7,
-            "reason": "Middlesbrough a une moyenne de 0.67 cartons.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.6,
-            "reason": "Preston North End a une moyenne de 2 cartons.",
+            "line": 3.5,
+            "probability": 0.55,
+            "reason": "La somme des moyennes de cartons est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "possible_scorers": [
           {
-            "name": "Tommy Conway",
-            "team": "Middlesbrough",
+            "name": "Jacques Ekomie",
+            "team": "Wrexham",
             "goals_recent": 2,
-            "matches_with_goal": 2,
+            "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
-            "reason": "Tommy Conway a marqué 2 buts lors de ses 2 derniers matchs."
-          },
-          {
-            "name": "Alfie Devine",
-            "team": "Preston North End",
-            "goals_recent": 3,
-            "matches_with_goal": 3,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.58,
-            "reason": "Alfie Devine a inscrit 3 buts lors de ses 3 derniers matchs."
+            "probability": 0.5,
+            "reason": "A inscrit 2 buts dans les matchs récents listés."
           }
         ],
         "exact_score": {
           "locked": true
         }
       },
-      "ai_key_fact": "Preston North End affiche un taux BTTS observé très élevé de 0.80 sur ses 5 derniers matchs.",
-      "ai_analysis": "Bien que Middlesbrough possède une défense solide (3 buts encaissés sur ses 5 derniers matchs), Preston North End démontre une forte propension à marquer et encaisser avec un taux BTTS observé de 0.80. Leur précédent affrontement s'est soldé par un score de 3-1, prouvant que les deux équipes peuvent trouver le chemin des filets. La dynamique offensive de Preston équilibre les statistiques défensives de Middlesbrough.",
-      "ai_analysis_en": "Although Middlesbrough boasts a solid defense (3 goals conceded in their last 5 matches), Preston North End demonstrates a high propensity to score and concede with an observed BTTS rate of 0.80. Their previous encounter ended in a 3-1 scoreline, proving both teams can find the net. Preston's offensive dynamics balance Middlesbrough's defensive stats.",
-      "ai_form_summary": "Middlesbrough affiche un bilan de 3 victoires, 1 nul et 1 défaite sur ses 5 derniers matchs.",
-      "ai_form_summary_en": "Middlesbrough displays a record of 3 wins, 1 draw, and 1 loss in their last 5 matches.",
+      "ai_key_fact": "Le taux BTTS observé de 60% et des taux de forme identiques soutiennent la sélection des deux équipes marquent.",
+      "ai_analysis": "Le taux BTTS observé s'établit à 60%, concordant avec les taux BTTS de forme récente de 60% pour les deux équipes. Les moyennes de buts observées sont de 1.67 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. L'équipe extérieure a encaissé 11 buts sur ses 5 derniers matchs, ce qui favorise des occasions de but pour l'adversaire. La cohérence des taux empiriques et de forme justifie cette sélection.",
+      "ai_analysis_en": "The observed BTTS rate is 60%, matching the 60% recent form BTTS rates for both sides. Observed goal averages stand at 1.67 for the home team and 1.5 for the away team. The away side conceded 11 goals in their last 5 matches, creating scoring opportunities for the opposition. The consistency of empirical and form rates supports this selection.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 3 victoires, 1 nul et 1 défaite avec un taux BTTS de 60%. L'équipe extérieure compte 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 60%.",
+      "ai_form_summary_en": "The home side holds a 3W-1D-1L record with a 60% BTTS rate. The away team records 0W-1D-4L with a 60% BTTS rate.",
       "ai_reasons": [
-        "Le taux BTTS observé de Preston North End est de 0.80 sur ses 5 derniers matchs.",
-        "Middlesbrough a encaissé 3 buts lors de ses 5 derniers matchs et affiche une moyenne de 1.5 buts.",
-        "Leur confrontation directe précédente s'est soldée par un score de 3-1 en faveur de Middlesbrough."
+        "Le taux BTTS observé est de 60% sur ce match.",
+        "Le taux BTTS en forme récente est de 60% pour l'équipe à domicile et de 60% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.67 à domicile et de 1.5 à l'extérieur."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -2104,7 +626,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     }
   ],
   "fixtures": [
@@ -2127,16 +650,6 @@
       "time": "18:00",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131462.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/133049.png"
-    },
-    {
-      "match": "Wrexham vs Blackburn Rovers",
-      "home": "Wrexham",
-      "away": "Blackburn Rovers",
-      "league": "Championship",
-      "date": "2026-12-29",
-      "time": "18:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png"
     },
     {
       "match": "Casa Pia vs FC Famalicao",
@@ -2177,6 +690,16 @@
       "time": "19:45",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2731.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/402.png"
+    },
+    {
+      "match": "AFC Wimbledon vs Luton Town",
+      "home": "AFC Wimbledon",
+      "away": "Luton Town",
+      "league": "English League One",
+      "date": "2026-12-29",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3802.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png"
     },
     {
       "match": "Barnsley vs Burton Albion",
@@ -2439,6 +962,16 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png"
     },
     {
+      "match": "West Bromwich Albion vs Preston North End",
+      "home": "West Bromwich Albion",
+      "away": "Preston North End",
+      "league": "Championship",
+      "date": "2026-12-29",
+      "time": "19:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png"
+    },
+    {
       "match": "Wigan Athletic vs Notts County",
       "home": "Wigan Athletic",
       "away": "Notts County",
@@ -2469,6 +1002,16 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3891.png"
     },
     {
+      "match": "Birmingham City vs Cardiff City",
+      "home": "Birmingham City",
+      "away": "Cardiff City",
+      "league": "Championship",
+      "date": "2026-12-29",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png"
+    },
+    {
       "match": "Reading vs Peterborough United",
       "home": "Reading",
       "away": "Peterborough United",
@@ -2479,14 +1022,14 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png"
     },
     {
-      "match": "Everton vs Manchester City",
-      "home": "Everton",
-      "away": "Manchester City",
-      "league": "Premier League",
+      "match": "Southampton vs West Ham United",
+      "home": "Southampton",
+      "away": "West Ham United",
+      "league": "Championship",
       "date": "2026-12-29",
       "time": "20:15",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png"
     },
     {
       "match": "Benfica vs Sporting CP",
@@ -2879,6 +1422,16 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png"
     },
     {
+      "match": "Millwall vs Wolverhampton Wanderers",
+      "home": "Millwall",
+      "away": "Wolverhampton Wanderers",
+      "league": "Championship",
+      "date": "2027-01-01",
+      "time": "12:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png"
+    },
+    {
       "match": "Abha vs Al Fateh",
       "home": "Abha",
       "away": "Al Fateh",
@@ -2989,6 +1542,16 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png"
     },
     {
+      "match": "Derby County vs Blackburn Rovers",
+      "home": "Derby County",
+      "away": "Blackburn Rovers",
+      "league": "Championship",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png"
+    },
+    {
       "match": "Grimsby Town vs Tranmere Rovers",
       "home": "Grimsby Town",
       "away": "Tranmere Rovers",
@@ -3007,6 +1570,16 @@
       "time": "15:00",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/311.png"
+    },
+    {
+      "match": "Middlesbrough vs Preston North End",
+      "home": "Middlesbrough",
+      "away": "Preston North End",
+      "league": "Championship",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png"
     },
     {
       "match": "Newport County vs Barnet",
@@ -3949,16 +2522,6 @@
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png"
     },
     {
-      "match": "Club Jaiba Brava vs Cruz Azul",
-      "home": "Club Jaiba Brava",
-      "away": "Cruz Azul",
-      "league": "Club Friendly",
-      "date": "2027-01-03",
-      "time": "23:00",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10131.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png"
-    },
-    {
       "match": "Nagaland United SC vs Rajasthan United FC",
       "home": "Nagaland United SC",
       "away": "Rajasthan United FC",
@@ -4047,6 +2610,16 @@
       "time": "20:15",
       "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png"
+    },
+    {
+      "match": "Club Jaiba Brava vs Cruz Azul",
+      "home": "Club Jaiba Brava",
+      "away": "Cruz Azul",
+      "league": "Club Friendly",
+      "date": "2027-03-25",
+      "time": "02:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10131.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png"
     }
   ],
   "stats": {
@@ -4054,90 +2627,51 @@
     "totalAnalyzed": 201,
     "totalRejected": 35,
     "totalAccepted": 166,
-    "freeCount": 7,
-    "fixtureCount": 194
+    "freeCount": 2,
+    "fixtureCount": 199
   },
   "predictions": [
     {
-      "id": "westbrom-vs-prestonn-2026-12-29",
-      "match": "West Bromwich Albion vs Preston North End",
-      "home": "West Bromwich Albion",
-      "away": "Preston North End",
-      "league": "Championship",
+      "id": "everton-vs-manchest-2026-12-29",
+      "match": "Everton vs Manchester City",
+      "home": "Everton",
+      "away": "Manchester City",
+      "league": "Premier League",
       "date": "2026-12-29",
       "type": "BTTS",
-      "time": "19:45",
-      "matchSemantic": "westbrom-vs-prestonn-2026-12-29",
+      "time": "20:15",
+      "matchSemantic": "everton-vs-manchest-2026-12-29",
       "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
       "tier": "GOLD",
       "dataSource": "ESPN_TEAM_SCHEDULE",
       "matchCountHome": 8,
       "matchCountAway": 8,
       "h2hAvailable": false,
-      "formBTTS": 50,
+      "formBTTS": 90,
       "odds": {
         "provider": "DraftKings",
-        "home": 1.43,
-        "draw": 4.7,
-        "away": 7.5,
-        "over25": 1.8,
-        "under25": 2
+        "home": 4.6,
+        "draw": 4.1,
+        "away": 1.69,
+        "over25": 1.59,
+        "under25": 2.3
       },
       "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "N-V-D-N-V",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 5,
-        "goalsAgainst": 2,
-        "bttsRate": 0.2,
-        "over25Rate": 0,
-        "cleanSheets": 3,
-        "failedToScore": 2,
-        "count": 5,
-        "cornersForAvg": 8,
-        "cornersSample": 3,
-        "cardsForAvg": 2.67,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2.33,
-        "redCardsForAvg": 0.33,
-        "playerScorers": [
-          {
-            "id": "375954",
-            "name": "Harry Whitwell",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "347415",
-            "name": "Jimmy Morgan",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "365932",
-            "name": "Rabby Nzingoula",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-N-D-D-N",
+        "last5String": "D-D-N-D-N",
         "wins": 0,
-        "draws": 3,
-        "losses": 2,
-        "goalsFor": 4,
-        "goalsAgainst": 7,
-        "bttsRate": 0.8,
-        "over25Rate": 0.2,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 6,
+        "goalsAgainst": 9,
+        "bttsRate": 1,
+        "over25Rate": 0.8,
         "cleanSheets": 0,
-        "failedToScore": 1,
+        "failedToScore": 0,
         "count": 5,
-        "cornersForAvg": 7,
+        "cornersForAvg": 6.67,
         "cornersSample": 3,
         "cardsForAvg": 2,
         "cardsSample": 3,
@@ -4145,305 +2679,38 @@
         "redCardsForAvg": 0,
         "playerScorers": [
           {
-            "id": "306013",
-            "name": "Alfie Devine",
-            "goals": 3,
-            "matchesWithGoal": 3
-          },
-          {
-            "id": "241314",
-            "name": "Jordan Storey",
+            "id": "378458",
+            "name": "Harrison Armstrong",
             "goals": 1,
             "matchesWithGoal": 1
           },
           {
-            "id": "307126",
-            "name": "Andy Moran",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Lincoln City",
-          "venue": "A",
-          "score": "0-0",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-18",
-          "opponent": "Sheffield United",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Stoke City",
-          "venue": "A",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Cardiff City",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Portsmouth",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Derby County",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Swansea City",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Middlesbrough",
-          "venue": "H",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-09",
-          "opponent": "Portsmouth",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-06",
-          "opponent": "Burnley",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 3,
-        "points": 43,
-        "played": 23,
-        "gf": 34,
-        "ga": 20
-      },
-      "standingsAway": {
-        "rank": 24,
-        "points": 16,
-        "played": 23,
-        "gf": 23,
-        "ga": 39
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "Moyenne de buts observés de 1.33 et 5 buts marqués en 5 matchs.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "Seulement 4 buts marqués en 5 matchs récents pour l'équipe extérieure.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Moyenne de corners observée de 8 sur un échantillon de 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.58,
-            "reason": "Moyenne de corners observée de 7 sur un échantillon de 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "reason": "Somme des moyennes de corners supérieure à la ligne proposée.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.62,
-            "reason": "Moyenne de cartons observée de 2.67 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.55,
-            "reason": "Moyenne de cartons observée de 2 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "reason": "Moyennes combinées de cartons au-dessus du seuil de 3.5.",
-            "sample_size": 3
-          }
-        },
-        "possible_scorers": [
-          {
-            "name": "Alfie Devine",
-            "team": "Preston North End",
-            "goals_recent": 3,
-            "matches_with_goal": 3,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.45,
-            "reason": "A marqué 3 buts dans ses 3 derniers matchs avec buteur."
-          }
-        ],
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Le taux BTTS observé est de 0.2 sur les 5 derniers matchs de l'équipe à domicile.",
-      "ai_analysis": "West Bromwich Albion présente une solidité défensive avec seulement 2 buts encaissés lors de ses 5 derniers matchs et un taux BTTS observé de 0.2. Preston North End connaît des difficultés offensives malgré quelques matchs nuls récents riches en buts partagés. La confrontation de ces dynamiques oriente l'analyse vers une option sans buts des deux côtés. L'échantillon de 8 matchs soutient cette lecture prudente du marché.",
-      "ai_analysis_en": "West Bromwich Albion shows defensive stability with only 2 goals conceded in their last 5 matches and an observed BTTS rate of 0.2. Preston North End experiences attacking struggles despite a few recent score draws. Combining these metrics points towards a clean sheet possibility or single-scorer outcome. The sample of 8 matches supports this prudent market reading.",
-      "ai_form_summary": "Domicile solide avec 2 clean sheets récents, extérieur en panne de victoires mais accrocheur.",
-      "ai_form_summary_en": "Solid home side with recent clean sheets, away side struggling for wins but drawing frequently.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 0.2 sur les 5 derniers matchs de l'équipe à domicile.",
-        "Les scores récents de l'équipe à domicile montrent des clean sheets répétés comme le 2-0 contre Sheffield United."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Non",
-          "proba": 0.58,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Non",
-      "proba": 0.58
-    },
-    {
-      "id": "birmingh-vs-cardiffc-2026-12-29",
-      "match": "Birmingham City vs Cardiff City",
-      "home": "Birmingham City",
-      "away": "Cardiff City",
-      "league": "Championship",
-      "date": "2026-12-29",
-      "type": "BTTS",
-      "time": "20:00",
-      "matchSemantic": "birmingh-vs-cardiffc-2026-12-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 1.87,
-        "draw": 4.2,
-        "away": 3.65,
-        "over25": null,
-        "under25": null
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "V-D-V-N-D",
-        "wins": 2,
-        "draws": 1,
-        "losses": 2,
-        "goalsFor": 7,
-        "goalsAgainst": 7,
-        "bttsRate": 0.4,
-        "over25Rate": 0.4,
-        "cleanSheets": 2,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 6,
-        "cornersSample": 3,
-        "cardsForAvg": 2,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "172019",
-            "name": "Carlos Vicente",
+            "id": "276220",
+            "name": "James Garner",
             "goals": 1,
             "matchesWithGoal": 1
           },
           {
-            "id": "301248",
-            "name": "Jay Stansfield",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "194403",
-            "name": "Demarai Gray",
+            "id": "340640",
+            "name": "Tyler Dibling",
             "goals": 1,
             "matchesWithGoal": 1
           }
         ]
       },
       "formAway": {
-        "last5String": "D-V-V-N-V",
-        "wins": 3,
-        "draws": 1,
-        "losses": 1,
-        "goalsFor": 12,
-        "goalsAgainst": 6,
+        "last5String": "V-N-N-V-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
         "bttsRate": 0.8,
         "over25Rate": 0.6,
-        "cleanSheets": 0,
-        "failedToScore": 1,
+        "cleanSheets": 1,
+        "failedToScore": 0,
         "count": 5,
-        "cornersForAvg": 11,
+        "cornersForAvg": 7.33,
         "cornersSample": 3,
         "cardsForAvg": 1.33,
         "cardsSample": 3,
@@ -4451,112 +2718,112 @@
         "redCardsForAvg": 0,
         "playerScorers": [
           {
-            "id": "378638",
-            "name": "Jack Moylan",
-            "goals": 3,
-            "matchesWithGoal": 2
+            "id": "253989",
+            "name": "Erling Haaland",
+            "goals": 4,
+            "matchesWithGoal": 3
           },
           {
-            "id": "367502",
-            "name": "Cian Ashford",
-            "goals": 2,
-            "matchesWithGoal": 2
+            "id": "299910",
+            "name": "Josko Gvardiol",
+            "goals": 1,
+            "matchesWithGoal": 1
           },
           {
-            "id": "222154",
-            "name": "Chris Willock",
-            "goals": 2,
-            "matchesWithGoal": 2
+            "id": "285450",
+            "name": "Enzo Fernández",
+            "goals": 1,
+            "matchesWithGoal": 1
           }
         ]
       },
       "last5Home": [
         {
           "date": "2026-12-26",
-          "opponent": "Blackburn Rovers",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "West Ham United",
+          "opponent": "Sunderland",
           "venue": "H",
           "score": "0-2",
           "result": "L"
         },
         {
-          "date": "2026-12-12",
-          "opponent": "Portsmouth",
+          "date": "2026-12-20",
+          "opponent": "Nottingham Forest",
           "venue": "A",
-          "score": "1-0",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-13",
+          "opponent": "Brighton & Hove Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Fulham",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Newcastle United",
+          "venue": "A",
+          "score": "2-1",
           "result": "W"
         },
         {
-          "date": "2026-12-08",
-          "opponent": "Watford",
+          "date": "2026-12-19",
+          "opponent": "Hull City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Chelsea",
           "venue": "H",
           "score": "3-3",
           "result": "D"
         },
         {
           "date": "2026-12-05",
-          "opponent": "Charlton Athletic",
-          "venue": "A",
-          "score": "1-2",
-          "result": "L"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Millwall",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Bristol City",
-          "venue": "A",
-          "score": "4-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Southampton",
-          "venue": "H",
-          "score": "4-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "West Bromwich Albion",
+          "opponent": "Brentford",
           "venue": "A",
           "score": "1-1",
           "result": "D"
         },
         {
-          "date": "2026-12-05",
-          "opponent": "Lincoln City",
+          "date": "2026-12-02",
+          "opponent": "Leeds United",
           "venue": "H",
-          "score": "3-2",
+          "score": "2-0",
           "result": "W"
         }
       ],
       "standingsHome": {
-        "rank": 5,
-        "points": 39,
-        "played": 23,
-        "gf": 39,
-        "ga": 26
+        "rank": 14,
+        "points": 18,
+        "played": 16,
+        "gf": 18,
+        "ga": 23
       },
       "standingsAway": {
-        "rank": 16,
-        "points": 28,
-        "played": 23,
-        "gf": 40,
-        "ga": 42
+        "rank": 2,
+        "points": 31,
+        "played": 16,
+        "gf": 32,
+        "ga": 21
       },
       "statsOnly": true,
       "ai_abstain": false,
@@ -4569,7 +2836,7 @@
               "selection": "Over",
               "line": 1.5,
               "probability": 0.55,
-              "reason": "Moyenne de buts observés de 1.67 sur 8 matchs.",
+              "reason": "La moyenne de buts observée à domicile est de 1.5.",
               "sample_size": 5
             }
           },
@@ -4577,8 +2844,8 @@
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.55,
-              "reason": "12 buts marqués en 5 matchs récents pour l'équipe extérieure.",
+              "probability": 0.65,
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
               "sample_size": 5
             }
           }
@@ -4587,22 +2854,22 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.6,
-            "reason": "Moyenne de corners observée de 6 sur 3 matchs.",
+            "probability": 0.7,
+            "reason": "La moyenne de corners observée à domicile est de 6.67 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.7,
-            "reason": "Moyenne de corners observée de 11 sur 3 matchs.",
+            "probability": 0.75,
+            "reason": "La moyenne de corners observée à l'extérieur est de 7.33 sur 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 10.5,
-            "probability": 0.65,
-            "reason": "Somme des moyennes de corners élevée.",
+            "probability": 0.7,
+            "reason": "La somme des moyennes de corners est de 14.0 sur 3 matchs.",
             "sample_size": 3
           }
         },
@@ -4610,59 +2877,60 @@
           "home": {
             "selection": "Over",
             "line": 1.5,
-            "probability": 0.58,
-            "reason": "Moyenne de cartons observée de 2 sur 3 matchs.",
+            "probability": 0.65,
+            "reason": "La moyenne de cartons observée à domicile est de 2.67 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
-            "line": 1.5,
+            "line": 2.5,
             "probability": 0.6,
-            "reason": "Moyenne de cartons observée de 1.33 sur 3 matchs.",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.33 sur 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
-            "line": 2.5,
-            "probability": 0.62,
-            "reason": "Moyennes combinées supérieures à 2.5 cartons.",
+            "line": 3.5,
+            "probability": 0.6,
+            "reason": "La somme des moyennes de cartons est de 4.0 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "possible_scorers": [
           {
-            "name": "Jack Moylan",
-            "team": "Cardiff City",
-            "goals_recent": 3,
+            "name": "Erling Haaland",
+            "team": "Manchester City",
+            "goals_recent": 5,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.75,
+            "reason": "A inscrit 5 buts lors de 3 matchs récents listés."
+          },
+          {
+            "name": "Josko Gvardiol",
+            "team": "Manchester City",
+            "goals_recent": 2,
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
             "probability": 0.5,
-            "reason": "A inscrit 3 buts dans ses matchs récents listés."
-          },
-          {
-            "name": "Cian Ashford",
-            "team": "Cardiff City",
-            "goals_recent": 2,
-            "matches_with_goal": 2,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.45,
-            "reason": "A marqué 2 buts dans 2 matchs différents récemment."
+            "reason": "A marqué 2 buts en 2 matchs récents listés."
           }
         ],
         "exact_score": {
           "locked": true
         }
       },
-      "ai_key_fact": "Le taux BTTS observé est de 0.8 sur les 5 derniers matchs de l'équipe extérieure.",
-      "ai_analysis": "Cardiff City présente un taux BTTS observé élevé de 0.8 sur ses 5 derniers matchs, avec notamment des victoires 4-1 contre Bristol City et Southampton. Birmingham City affiche des statistiques offensives honorables avec 7 buts marqués sur la même période. L'addition de ces indicateurs favorise l'option où les deux équipes marquent. L'échantillon de 8 matchs par équipe apporte la consistance nécessaire.",
-      "ai_analysis_en": "Cardiff City displays a high observed BTTS rate of 0.8 over their last 5 matches, including 4-1 wins against Bristol City and Southampton. Birmingham City shows honorable attacking stats with 7 goals scored over the same period. The combination of these indicators favors both teams scoring. The 8-match sample per team provides the necessary consistency.",
-      "ai_form_summary": "Extérieur très offensif et impliqué dans des matchs ouverts, domicile régulier.",
-      "ai_form_summary_en": "Highly attacking away side involved in open matches, steady home side.",
+      "ai_key_fact": "Le taux BTTS observé de 80% et des taux de forme identiques confirment une forte probabilité de buts des deux côtés.",
+      "ai_analysis": "Le taux BTTS observé atteint 80%, appuyé par des taux BTTS en forme récente de 80% des deux côtés. Les moyennes de buts observées s'établissent à 1.5 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. La défense de l'équipe à domicile a encaissé 10 buts sur ses 5 derniers matchs, tandis que l'équipe extérieure a marqué 10 buts sur la même période. Tous les indicateurs convergent vers un match où les deux équipes trouveront le chemin des filets.",
+      "ai_analysis_en": "The observed BTTS rate reaches 80%, supported by 80% recent form BTTS rates for both sides. Observed goal averages stand at 1.5 for home and 1.5 for away. The home defense conceded 10 goals in their last 5 matches, while the visitors scored 10 over the same span. All indicators point towards both teams scoring.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 80%. L'équipe extérieure compte 3 victoires et 2 nuls avec un taux BTTS de 80%.",
+      "ai_form_summary_en": "The home side holds a 0W-1D-4L record with an 80% BTTS rate. The away team records 3W-2D-0L with an 80% BTTS rate.",
       "ai_reasons": [
-        "Le taux BTTS observé est de 0.8 sur les 5 derniers matchs de l'équipe extérieure.",
-        "Le taux BTTS observé est de 0.4 sur les 5 derniers matchs de l'équipe à domicile."
+        "Le taux BTTS observé est de 80% sur ce match.",
+        "Le taux BTTS en forme récente est de 80% pour l'équipe à domicile et de 80% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.5 à domicile et de 1.5 à l'extérieur."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -4673,914 +2941,26 @@
         {
           "type": "BTTS",
           "prediction": "Oui",
-          "proba": 0.62,
+          "proba": 0.78,
           "modelEngine": "gemini-3.5-flash-lite"
         }
       ],
       "prediction": "Oui",
-      "proba": 0.62
-    },
-    {
-      "id": "southamp-vs-westhamu-2026-12-29",
-      "match": "Southampton vs West Ham United",
-      "home": "Southampton",
-      "away": "West Ham United",
-      "league": "Championship",
-      "date": "2026-12-29",
-      "type": "BTTS",
-      "time": "20:15",
-      "matchSemantic": "southamp-vs-westhamu-2026-12-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 70,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 2.6,
-        "draw": 3.8,
-        "away": 2.5,
-        "over25": null,
-        "under25": null
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "D-V-D-N-D",
-        "wins": 1,
-        "draws": 1,
-        "losses": 3,
-        "goalsFor": 7,
-        "goalsAgainst": 13,
-        "bttsRate": 1,
-        "over25Rate": 0.8,
-        "cleanSheets": 0,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 6,
-        "cornersSample": 3,
-        "cardsForAvg": 2,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1.67,
-        "redCardsForAvg": 0.33,
-        "playerScorers": [
-          {
-            "id": "205024",
-            "name": "Cyle Larin",
-            "goals": 4,
-            "matchesWithGoal": 3
-          },
-          {
-            "id": "251631",
-            "name": "Finn Azaz",
-            "goals": 2,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "333631",
-            "name": "Kuryu Matsuki",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-V-V-D-N",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 6,
-        "goalsAgainst": 4,
-        "bttsRate": 0.4,
-        "over25Rate": 0,
-        "cleanSheets": 2,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 5,
-        "cornersSample": 3,
-        "cardsForAvg": 1,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "313229",
-            "name": "Pablo",
-            "goals": 2,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "358577",
-            "name": "Divine Mukasa",
-            "goals": 2,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "257256",
-            "name": "Manor Solomon",
-            "goals": 2,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Charlton Athletic",
-          "venue": "A",
-          "score": "1-2",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Blackburn Rovers",
-          "venue": "H",
-          "score": "3-2",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Cardiff City",
-          "venue": "A",
-          "score": "1-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-09",
-          "opponent": "Burnley",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Wolverhampton Wanderers",
-          "venue": "A",
-          "score": "1-4",
-          "result": "L"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Norwich City",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Birmingham City",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Bristol City",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Middlesbrough",
-          "venue": "H",
-          "score": "0-2",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-04",
-          "opponent": "Sheffield United",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 8,
-        "points": 35,
-        "played": 23,
-        "gf": 41,
-        "ga": 29
-      },
-      "standingsAway": {
-        "rank": 7,
-        "points": 35,
-        "played": 23,
-        "gf": 45,
-        "ga": 29
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "Moyenne de buts observés de 2 sur 8 matchs.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "Moyenne de buts observés de 1 sur 8 matchs.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Moyenne de corners observée de 6 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.55,
-            "reason": "Moyenne de corners observée de 5 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "reason": "Somme des moyennes de corners conforme à l'Over.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.58,
-            "reason": "Moyenne de cartons observée de 2 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.7,
-            "reason": "Moyenne de cartons observée de 1 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 2.5,
-            "probability": 0.6,
-            "reason": "Moyennes combinées supérieures à 2.5 cartons.",
-            "sample_size": 3
-          }
-        },
-        "possible_scorers": [
-          {
-            "name": "Cyle Larin",
-            "team": "Southampton",
-            "goals_recent": 4,
-            "matches_with_goal": 3,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.55,
-            "reason": "A inscrit 4 buts dans ses 3 derniers matchs récents."
-          },
-          {
-            "name": "Finn Azaz",
-            "team": "Southampton",
-            "goals_recent": 2,
-            "matches_with_goal": 2,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.45,
-            "reason": "A marqué 2 buts dans 2 matchs récents différents."
-          }
-        ],
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Le taux BTTS observé est de 1 sur les 5 derniers matchs de l'équipe à domicile.",
-      "ai_analysis": "Southampton présente un taux BTTS observé exceptionnel de 1 sur ses 5 derniers matchs, traduisant une défense très perméable (13 buts encaissés) mais une attaque prolifique (7 buts marqués). West Ham United possède également des arguments offensifs avec des joueurs comme Cyle Larin et Pablo. La configuration statistique soutient fortement une rencontre où les deux formations marquent.",
-      "ai_analysis_en": "Southampton displays an exceptional observed BTTS rate of 1 in their last 5 matches, reflecting a very porous defense (13 goals conceded) alongside a productive attack (7 goals scored). West Ham United also brings attacking arguments with players like Cyle Larin and Pablo. The statistical setup strongly supports both teams scoring.",
-      "ai_form_summary": "Domicile très perméable mais buteur, extérieur solide et efficace.",
-      "ai_form_summary_en": "Very porous yet scoring home side, solid and efficient away side.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 1 sur les 5 derniers matchs de l'équipe à domicile.",
-        "L'équipe à domicile a encaissé 13 buts lors de ses 5 derniers matchs."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.72,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.72
-    },
-    {
-      "id": "afcwimbl-vs-lutontow-2026-12-29",
-      "match": "AFC Wimbledon vs Luton Town",
-      "home": "AFC Wimbledon",
-      "away": "Luton Town",
-      "league": "English League One",
-      "date": "2026-12-29",
-      "type": "BTTS",
-      "time": "19:45",
-      "matchSemantic": "afcwimbl-vs-lutontow-2026-12-29",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3802.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": {
-        "provider": "DraftKings",
-        "home": 5.75,
-        "draw": 4.8,
-        "away": 1.48,
-        "over25": 1.59,
-        "under25": 2.3
-      },
-      "oddsSource": "DraftKings",
-      "formHome": {
-        "last5String": "D-D-D-N-V",
-        "wins": 1,
-        "draws": 1,
-        "losses": 3,
-        "goalsFor": 5,
-        "goalsAgainst": 8,
-        "bttsRate": 0.6,
-        "over25Rate": 0.4,
-        "cleanSheets": 1,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 4.67,
-        "cornersSample": 3,
-        "cardsForAvg": 3.33,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 3.33,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "197233",
-            "name": "Myles Hippolyte",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "141329",
-            "name": "Jayden Stockley",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "V-N-D-V-N",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 11,
-        "goalsAgainst": 6,
-        "bttsRate": 0.6,
-        "over25Rate": 0.6,
-        "cleanSheets": 2,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 7,
-        "cornersSample": 3,
-        "cardsForAvg": 1.33,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1.33,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "155228",
-            "name": "Nahki Wells",
-            "goals": 3,
-            "matchesWithGoal": 2
-          },
-          {
-            "id": "333000",
-            "name": "Kamil Conteh",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "346915",
-            "name": "Callum Marshall",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Leicester City",
-          "venue": "A",
-          "score": "1-4",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Oxford United",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Bradford City",
-          "venue": "A",
-          "score": "1-2",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-01",
-          "opponent": "Notts County",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-11-28",
-          "opponent": "Barnsley",
-          "venue": "H",
-          "score": "2-0",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Bromley",
-          "venue": "H",
-          "score": "5-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Sheffield Wednesday",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Wigan Athletic",
-          "venue": "H",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-01",
-          "opponent": "Blackpool",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-11-28",
-          "opponent": "Oxford United",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 20,
-        "points": 20,
-        "played": 20,
-        "gf": 16,
-        "ga": 33
-      },
-      "standingsAway": {
-        "rank": 4,
-        "points": 35,
-        "played": 20,
-        "gf": 40,
-        "ga": 28
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "Moyenne de buts observés de 1 sur 8 matchs.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "11 buts marqués en 5 matchs récents pour l'équipe extérieure.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.58,
-            "reason": "Moyenne de corners observée de 4.67 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 4.5,
-            "probability": 0.65,
-            "reason": "Moyenne de corners observée de 7 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 9.5,
-            "probability": 0.6,
-            "reason": "Somme des moyennes de corners supérieure à la ligne.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Over",
-            "line": 2.5,
-            "probability": 0.62,
-            "reason": "Moyenne de cartons observée de 3.33 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.6,
-            "reason": "Moyenne de cartons observée de 1.33 sur 3 matchs.",
-            "sample_size": 3
-          },
-          "total": {
-            "selection": "Over",
-            "line": 3.5,
-            "probability": 0.6,
-            "reason": "Moyennes combinées au-dessus de 3.5 cartons.",
-            "sample_size": 3
-          }
-        },
-        "possible_scorers": [
-          {
-            "name": "Nahki Wells",
-            "team": "Luton Town",
-            "goals_recent": 3,
-            "matches_with_goal": 2,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.52,
-            "reason": "A inscrit 3 buts dans ses matchs récents listés."
-          }
-        ],
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Le taux BTTS observé est de 0.6 sur les 5 derniers matchs de l'équipe à domicile.",
-      "ai_analysis": "AFC Wimbledon et Luton Town affichent tous deux un taux BTTS observé de 0.6 sur leurs 5 derniers matchs respectifs. Luton Town possède une attaque percutante (11 buts marqués récemment), tandis que la défense d'AFC Wimbledon concède régulièrement (8 buts encaissés). Les faits statistiques convergent vers un match où les deux équipes trouvent le chemin des filets.",
-      "ai_analysis_en": "Both AFC Wimbledon and Luton Town display an observed BTTS rate of 0.6 over their respective last 5 matches. Luton Town features a potent attack (11 goals scored recently), while AFC Wimbledon's defense concedes regularly (8 goals conceded). Statistical facts converge towards a match where both teams score.",
-      "ai_form_summary": "Domicile en difficulté défensive, extérieur performant offensivement.",
-      "ai_form_summary_en": "Home side struggling defensively, strong attacking away side.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 0.6 sur les 5 derniers matchs de l'équipe à domicile.",
-        "Le taux BTTS observé est de 0.6 sur les 5 derniers matchs de l'équipe extérieure."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.6,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.6
-    },
-    {
-      "id": "millwall-vs-wolverha-2027-01-01",
-      "match": "Millwall vs Wolverhampton Wanderers",
-      "home": "Millwall",
-      "away": "Wolverhampton Wanderers",
-      "league": "Championship",
-      "date": "2027-01-01",
-      "type": "BTTS",
-      "time": "12:30",
-      "matchSemantic": "millwall-vs-wolverha-2027-01-01",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 80,
-      "odds": null,
-      "oddsSource": null,
-      "formHome": {
-        "last5String": "V-N-N-N-V",
-        "wins": 2,
-        "draws": 3,
-        "losses": 0,
-        "goalsFor": 7,
-        "goalsAgainst": 5,
-        "bttsRate": 0.8,
-        "over25Rate": 0.4,
-        "cleanSheets": 1,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 7.67,
-        "cornersSample": 3,
-        "cardsForAvg": 1.67,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 1.67,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "314178",
-            "name": "Mathis Servais",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "315189",
-            "name": "Taïryk Arconte",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "190963",
-            "name": "Jake Cooper",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-D-N-V-V",
-        "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "goalsFor": 9,
-        "goalsAgainst": 7,
-        "bttsRate": 0.8,
-        "over25Rate": 0.6,
-        "cleanSheets": 1,
-        "failedToScore": 0,
-        "count": 5,
-        "cornersForAvg": 6.67,
-        "cornersSample": 3,
-        "cardsForAvg": 2.33,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2.33,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "194116",
-            "name": "Adam Armstrong",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "380196",
-            "name": "Mateus Mané",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "284641",
-            "name": "Tommy Doyle",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Cardiff City",
-          "venue": "A",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Charlton Athletic",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Wolverhampton Wanderers",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Sheffield United",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Watford",
-          "venue": "A",
-          "score": "2-1",
-          "result": "W"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Swansea City",
-          "venue": "H",
-          "score": "2-2",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Norwich City",
-          "venue": "A",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Millwall",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Queens Park Rangers",
-          "venue": "A",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Southampton",
-          "venue": "H",
-          "score": "4-1",
-          "result": "W"
-        }
-      ],
-      "standingsHome": {
-        "rank": 18,
-        "points": 27,
-        "played": 23,
-        "gf": 31,
-        "ga": 36
-      },
-      "standingsAway": {
-        "rank": 2,
-        "points": 43,
-        "played": 23,
-        "gf": 40,
-        "ga": 26
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.62,
-              "reason": "Millwall a marqué dans la majorité de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.65,
-              "reason": "La moyenne de buts de Millwall s'établit à 0.75 sur l'échantillon.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.6,
-              "reason": "Wolverhampton a inscrit 9 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.68,
-              "reason": "La moyenne de buts à l'extérieur est de 0.67.",
-              "sample_size": 5
-            }
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.55,
-            "reason": "Millwall présente une moyenne de cartons de 1.67.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.6,
-            "reason": "Wolverhampton affiche une moyenne de 2.33 cartons.",
-            "sample_size": 3
-          }
-        },
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Les deux formations affichent un taux BTTS observé de 0.80 lors de leurs 5 derniers matchs récents.",
-      "ai_analysis": "Les statistiques récentes démontrent une propension élevée des deux équipes à marquer et encaisser des buts, avec un taux BTTS observé de 0.80. Leur confrontation directe précédente s'est soldée par un score de 1-1. Bien que les moyennes globales de buts soient modérées, la dynamique récente justifie la sélection. La solidité défensive relative de Wolverhampton Wanderers constitue toutefois un risque à surveiller.",
-      "ai_analysis_en": "Recent statistics show a high tendency for both teams to score and concede, with an observed BTTS rate of 0.80. Their previous head-to-head encounter ended in a 1-1 draw. Although overall goal averages are modest, recent form supports the selection. Wolverhampton Wanderers' relative defensive solidity remains a risk to monitor.",
-      "ai_form_summary": "Millwall présente un bilan de 2 victoires, 3 nuls et 0 défaite sur ses 5 derniers matchs, tandis que Wolverhampton compte 2 victoires, 2 nuls et 1 défaite.",
-      "ai_form_summary_en": "Millwall shows a record of 2 wins, 3 draws, and 0 losses in their last 5 matches, while Wolverhampton has 2 wins, 2 draws, and 1 loss.",
-      "ai_reasons": [
-        "Le taux BTTS observé s'établit à 0.80 sur l'échantillon des deux équipes.",
-        "Les deux équipes ont enregistré un taux BTTS observé de 0.80 lors de leurs 5 derniers matchs.",
-        "La dernière confrontation directe s'est soldée sur un score de 1-1."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.72,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.72,
+      "proba": 0.78,
       "status": "PENDING"
     },
     {
-      "id": "derbycou-vs-blackbur-2027-01-01",
-      "match": "Derby County vs Blackburn Rovers",
-      "home": "Derby County",
+      "id": "wrexham-vs-blackbur-2026-12-29",
+      "match": "Wrexham vs Blackburn Rovers",
+      "home": "Wrexham",
       "away": "Blackburn Rovers",
       "league": "Championship",
-      "date": "2027-01-01",
+      "date": "2026-12-29",
       "type": "BTTS",
-      "time": "15:00",
-      "matchSemantic": "derbycou-vs-blackbur-2027-01-01",
+      "time": "18:00",
+      "matchSemantic": "wrexham-vs-blackbur-2026-12-29",
       "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
       "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
       "tier": "GOLD",
       "dataSource": "ESPN_TEAM_SCHEDULE",
@@ -5588,42 +2968,49 @@
       "matchCountAway": 8,
       "h2hAvailable": false,
       "formBTTS": 60,
-      "odds": null,
-      "oddsSource": null,
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.8,
+        "draw": 3.7,
+        "away": 4.6,
+        "over25": 2,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
       "formHome": {
-        "last5String": "N-N-V-V-N",
-        "wins": 2,
-        "draws": 3,
-        "losses": 0,
+        "last5String": "V-V-D-V-N",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
         "goalsFor": 7,
-        "goalsAgainst": 3,
+        "goalsAgainst": 4,
         "bttsRate": 0.6,
-        "over25Rate": 0.2,
-        "cleanSheets": 2,
-        "failedToScore": 0,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
         "count": 5,
-        "cornersForAvg": 4.33,
+        "cornersForAvg": 3,
         "cornersSample": 3,
-        "cardsForAvg": 2,
+        "cardsForAvg": 1,
         "cardsSample": 3,
-        "yellowCardsForAvg": 2,
+        "yellowCardsForAvg": 1,
         "redCardsForAvg": 0,
         "playerScorers": [
           {
-            "id": "320881",
-            "name": "Oscar Fraulo",
+            "id": "333218",
+            "name": "Jacques Ekomie",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "243334",
+            "name": "Nathan Broadhead",
             "goals": 1,
             "matchesWithGoal": 1
           },
           {
-            "id": "209626",
-            "name": "Lars Jorgen Salvesen",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "225430",
-            "name": "Corey Taylor",
+            "id": "234449",
+            "name": "George Dobson",
             "goals": 1,
             "matchesWithGoal": 1
           }
@@ -5671,35 +3058,35 @@
       "last5Home": [
         {
           "date": "2026-12-26",
-          "opponent": "Preston North End",
+          "opponent": "Stoke City",
           "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Lincoln City",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Blackburn Rovers",
-          "venue": "A",
-          "score": "1-0",
+          "score": "2-1",
           "result": "W"
         },
         {
-          "date": "2026-12-09",
-          "opponent": "Bristol City",
+          "date": "2026-12-19",
+          "opponent": "Queens Park Rangers",
           "venue": "H",
-          "score": "3-0",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-11",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "2-0",
           "result": "W"
         },
         {
           "date": "2026-12-05",
-          "opponent": "Middlesbrough",
+          "opponent": "Norwich City",
           "venue": "A",
           "score": "1-1",
           "result": "D"
@@ -5743,11 +3130,11 @@
         }
       ],
       "standingsHome": {
-        "rank": 21,
-        "points": 20,
+        "rank": 10,
+        "points": 35,
         "played": 23,
-        "gf": 21,
-        "ga": 38
+        "gf": 28,
+        "ga": 25
       },
       "standingsAway": {
         "rank": 15,
@@ -5763,34 +3150,20 @@
       "ai_extended_markets": {
         "team_goals": {
           "home": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.68,
-              "reason": "Derby County a marqué 7 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
             "over_1_5": {
-              "selection": "Under",
+              "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
-              "reason": "La moyenne de buts de Derby County est de 1.33.",
+              "probability": 0.55,
+              "reason": "La moyenne de buts observée à domicile est de 1.67.",
               "sample_size": 5
             }
           },
           "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.7,
-              "reason": "Blackburn Rovers a inscrit 5 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.52,
-              "reason": "La moyenne de buts à l'extérieur est de 1.5.",
+              "probability": 0.5,
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
               "sample_size": 5
             }
           }
@@ -5798,352 +3171,74 @@
         "corners": {
           "home": {
             "selection": "Under",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Derby County a une moyenne de 4.33 corners sur 3 matchs.",
+            "line": 3.5,
+            "probability": 0.55,
+            "reason": "La moyenne de corners observée à domicile est de 3.0 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
-            "reason": "Blackburn Rovers a une moyenne de 5.67 corners sur 3 matchs.",
+            "probability": 0.6,
+            "reason": "La moyenne de corners observée à l'extérieur est de 5.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.55,
+            "reason": "La somme des moyennes de corners est de 8.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "cards": {
           "home": {
-            "selection": "Over",
+            "selection": "Under",
             "line": 1.5,
             "probability": 0.6,
-            "reason": "Derby County a une moyenne de 2 cartons.",
+            "reason": "La moyenne de cartons observée à domicile est de 1.0 sur 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
             "line": 1.5,
             "probability": 0.55,
-            "reason": "Blackburn Rovers a une moyenne de 1.67 cartons.",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.67 sur 3 matchs.",
             "sample_size": 3
-          }
-        },
-        "exact_score": {
-          "locked": true
-        }
-      },
-      "ai_key_fact": "Les deux équipes affichent un taux BTTS observé identique de 0.60 sur leurs 5 derniers matchs.",
-      "ai_analysis": "Bien que Derby County ait montré une bonne solidité défensive en n'encaissant que 3 buts sur ses 5 derniers matchs, Blackburn Rovers concède beaucoup de buts (11 sur la même période). Le taux BTTS observé de 0.60 pour les deux formations soutient la sélection du 'Yes', malgré la victoire 1-0 de Derby lors du match aller le 2026-12-12.",
-      "ai_analysis_en": "Although Derby County has shown defensive solidity by conceding only 3 goals in their last 5 matches, Blackburn Rovers concedes heavily (11 goals in the same period). The observed BTTS rate of 0.60 for both teams supports the 'Yes' selection, despite Derby's 1-0 win in the reverse fixture on 2026-12-12.",
-      "ai_form_summary": "Derby County compte 2 victoires, 3 nuls et 0 défaite lors de ses 5 derniers matchs.",
-      "ai_form_summary_en": "Derby County counts 2 wins, 3 draws, and 0 losses in their last 5 matches.",
-      "ai_reasons": [
-        "Le taux BTTS observé est de 0.60 pour les deux équipes.",
-        "Blackburn Rovers a encaissé 11 buts lors de ses 5 derniers matchs.",
-        "Derby County présente une moyenne de buts marqués de 1.33."
-      ],
-      "modelEngine": "gemini-stats-v1",
-      "ai_source": "gemini-stats-v1",
-      "ai_model": "gemini-3.5-flash-lite",
-      "ai_prompt_version": "gemini-market-expansion-v3",
-      "ai_response_status": "pick",
-      "predictions": [
-        {
-          "type": "BTTS",
-          "prediction": "Oui",
-          "proba": 0.6,
-          "modelEngine": "gemini-3.5-flash-lite"
-        }
-      ],
-      "prediction": "Oui",
-      "proba": 0.6,
-      "status": "PENDING"
-    },
-    {
-      "id": "middlesb-vs-prestonn-2027-01-01",
-      "match": "Middlesbrough vs Preston North End",
-      "home": "Middlesbrough",
-      "away": "Preston North End",
-      "league": "Championship",
-      "date": "2027-01-01",
-      "type": "BTTS",
-      "time": "15:00",
-      "matchSemantic": "middlesb-vs-prestonn-2027-01-01",
-      "source": "empirical-form-data",
-      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
-      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
-      "tier": "GOLD",
-      "dataSource": "ESPN_TEAM_SCHEDULE",
-      "matchCountHome": 8,
-      "matchCountAway": 8,
-      "h2hAvailable": false,
-      "formBTTS": 60,
-      "odds": null,
-      "oddsSource": null,
-      "formHome": {
-        "last5String": "D-V-V-V-N",
-        "wins": 3,
-        "draws": 1,
-        "losses": 1,
-        "goalsFor": 7,
-        "goalsAgainst": 3,
-        "bttsRate": 0.4,
-        "over25Rate": 0.2,
-        "cleanSheets": 2,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 4.33,
-        "cornersSample": 3,
-        "cardsForAvg": 0.67,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 0.67,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "314791",
-            "name": "Tommy Conway",
-            "goals": 2,
-            "matchesWithGoal": 2
           },
-          {
-            "id": "327170",
-            "name": "Amario Cozier-Duberry",
-            "goals": 2,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "295771",
-            "name": "Sebastian Berhalter",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "formAway": {
-        "last5String": "N-N-D-D-N",
-        "wins": 0,
-        "draws": 3,
-        "losses": 2,
-        "goalsFor": 4,
-        "goalsAgainst": 7,
-        "bttsRate": 0.8,
-        "over25Rate": 0.2,
-        "cleanSheets": 0,
-        "failedToScore": 1,
-        "count": 5,
-        "cornersForAvg": 7,
-        "cornersSample": 3,
-        "cardsForAvg": 2,
-        "cardsSample": 3,
-        "yellowCardsForAvg": 2,
-        "redCardsForAvg": 0,
-        "playerScorers": [
-          {
-            "id": "306013",
-            "name": "Alfie Devine",
-            "goals": 3,
-            "matchesWithGoal": 3
-          },
-          {
-            "id": "241314",
-            "name": "Jordan Storey",
-            "goals": 1,
-            "matchesWithGoal": 1
-          },
-          {
-            "id": "307126",
-            "name": "Andy Moran",
-            "goals": 1,
-            "matchesWithGoal": 1
-          }
-        ]
-      },
-      "last5Home": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Sheffield United",
-          "venue": "A",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Portsmouth",
-          "venue": "H",
-          "score": "1-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Preston North End",
-          "venue": "A",
-          "score": "3-1",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "West Ham United",
-          "venue": "A",
-          "score": "2-0",
-          "result": "W"
-        },
-        {
-          "date": "2026-12-05",
-          "opponent": "Derby County",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "last5Away": [
-        {
-          "date": "2026-12-26",
-          "opponent": "Derby County",
-          "venue": "H",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-19",
-          "opponent": "Swansea City",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Middlesbrough",
-          "venue": "H",
-          "score": "1-3",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-09",
-          "opponent": "Portsmouth",
-          "venue": "H",
-          "score": "0-1",
-          "result": "L"
-        },
-        {
-          "date": "2026-12-06",
-          "opponent": "Burnley",
-          "venue": "A",
-          "score": "1-1",
-          "result": "D"
-        }
-      ],
-      "standingsHome": {
-        "rank": 1,
-        "points": 45,
-        "played": 23,
-        "gf": 41,
-        "ga": 25
-      },
-      "standingsAway": {
-        "rank": 24,
-        "points": 16,
-        "played": 23,
-        "gf": 23,
-        "ga": 39
-      },
-      "statsOnly": true,
-      "ai_abstain": false,
-      "ai_market": "BTTS",
-      "ai_extended_markets_version": "gemini-market-expansion-v3",
-      "ai_extended_markets": {
-        "team_goals": {
-          "home": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.7,
-              "reason": "Middlesbrough a marqué 7 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Over",
-              "line": 1.5,
-              "probability": 0.55,
-              "reason": "La moyenne de buts de Middlesbrough est de 1.5.",
-              "sample_size": 5
-            }
-          },
-          "away": {
-            "over_0_5": {
-              "selection": "Over",
-              "line": 0.5,
-              "probability": 0.65,
-              "reason": "Preston a marqué 4 buts lors de ses 5 derniers matchs.",
-              "sample_size": 5
-            },
-            "over_1_5": {
-              "selection": "Under",
-              "line": 1.5,
-              "probability": 0.6,
-              "reason": "La moyenne de buts à l'extérieur est de 1.75.",
-              "sample_size": 5
-            }
-          }
-        },
-        "corners": {
-          "home": {
+          "total": {
             "selection": "Under",
-            "line": 4.5,
-            "probability": 0.6,
-            "reason": "Middlesbrough a une moyenne de 4.33 corners sur 3 matchs.",
-            "sample_size": 3
-          }
-        },
-        "cards": {
-          "home": {
-            "selection": "Under",
-            "line": 1.5,
-            "probability": 0.7,
-            "reason": "Middlesbrough a une moyenne de 0.67 cartons.",
-            "sample_size": 3
-          },
-          "away": {
-            "selection": "Over",
-            "line": 1.5,
-            "probability": 0.6,
-            "reason": "Preston North End a une moyenne de 2 cartons.",
+            "line": 3.5,
+            "probability": 0.55,
+            "reason": "La somme des moyennes de cartons est de 2.67 sur 3 matchs.",
             "sample_size": 3
           }
         },
         "possible_scorers": [
           {
-            "name": "Tommy Conway",
-            "team": "Middlesbrough",
+            "name": "Jacques Ekomie",
+            "team": "Wrexham",
             "goals_recent": 2,
-            "matches_with_goal": 2,
+            "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.55,
-            "reason": "Tommy Conway a marqué 2 buts lors de ses 2 derniers matchs."
-          },
-          {
-            "name": "Alfie Devine",
-            "team": "Preston North End",
-            "goals_recent": 3,
-            "matches_with_goal": 3,
-            "lineup_confirmed": false,
-            "selection": "Anytime scorer",
-            "probability": 0.58,
-            "reason": "Alfie Devine a inscrit 3 buts lors de ses 3 derniers matchs."
+            "probability": 0.5,
+            "reason": "A inscrit 2 buts dans les matchs récents listés."
           }
         ],
         "exact_score": {
           "locked": true
         }
       },
-      "ai_key_fact": "Preston North End affiche un taux BTTS observé très élevé de 0.80 sur ses 5 derniers matchs.",
-      "ai_analysis": "Bien que Middlesbrough possède une défense solide (3 buts encaissés sur ses 5 derniers matchs), Preston North End démontre une forte propension à marquer et encaisser avec un taux BTTS observé de 0.80. Leur précédent affrontement s'est soldé par un score de 3-1, prouvant que les deux équipes peuvent trouver le chemin des filets. La dynamique offensive de Preston équilibre les statistiques défensives de Middlesbrough.",
-      "ai_analysis_en": "Although Middlesbrough boasts a solid defense (3 goals conceded in their last 5 matches), Preston North End demonstrates a high propensity to score and concede with an observed BTTS rate of 0.80. Their previous encounter ended in a 3-1 scoreline, proving both teams can find the net. Preston's offensive dynamics balance Middlesbrough's defensive stats.",
-      "ai_form_summary": "Middlesbrough affiche un bilan de 3 victoires, 1 nul et 1 défaite sur ses 5 derniers matchs.",
-      "ai_form_summary_en": "Middlesbrough displays a record of 3 wins, 1 draw, and 1 loss in their last 5 matches.",
+      "ai_key_fact": "Le taux BTTS observé de 60% et des taux de forme identiques soutiennent la sélection des deux équipes marquent.",
+      "ai_analysis": "Le taux BTTS observé s'établit à 60%, concordant avec les taux BTTS de forme récente de 60% pour les deux équipes. Les moyennes de buts observées sont de 1.67 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. L'équipe extérieure a encaissé 11 buts sur ses 5 derniers matchs, ce qui favorise des occasions de but pour l'adversaire. La cohérence des taux empiriques et de forme justifie cette sélection.",
+      "ai_analysis_en": "The observed BTTS rate is 60%, matching the 60% recent form BTTS rates for both sides. Observed goal averages stand at 1.67 for the home team and 1.5 for the away team. The away side conceded 11 goals in their last 5 matches, creating scoring opportunities for the opposition. The consistency of empirical and form rates supports this selection.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 3 victoires, 1 nul et 1 défaite avec un taux BTTS de 60%. L'équipe extérieure compte 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 60%.",
+      "ai_form_summary_en": "The home side holds a 3W-1D-1L record with a 60% BTTS rate. The away team records 0W-1D-4L with a 60% BTTS rate.",
       "ai_reasons": [
-        "Le taux BTTS observé de Preston North End est de 0.80 sur ses 5 derniers matchs.",
-        "Middlesbrough a encaissé 3 buts lors de ses 5 derniers matchs et affiche une moyenne de 1.5 buts.",
-        "Leur confrontation directe précédente s'est soldée par un score de 3-1 en faveur de Middlesbrough."
+        "Le taux BTTS observé est de 60% sur ce match.",
+        "Le taux BTTS en forme récente est de 60% pour l'équipe à domicile et de 60% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.67 à domicile et de 1.5 à l'extérieur."
       ],
       "modelEngine": "gemini-stats-v1",
       "ai_source": "gemini-stats-v1",
@@ -6159,7 +3254,8 @@
         }
       ],
       "prediction": "Oui",
-      "proba": 0.58
+      "proba": 0.58,
+      "status": "PENDING"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

@@ -345,7 +345,8 @@
       "bttsProb": 0.58,
       "prediction": "Non",
       "proba": 0.58,
-      "confidence": 58
+      "confidence": 58,
+      "status": "PENDING"
     },
     {
       "id": "birmingh-vs-cardiffc-2026-12-29",
@@ -700,7 +701,8 @@
       "bttsProb": 0.62,
       "prediction": "Oui",
       "proba": 0.62,
-      "confidence": 62
+      "confidence": 62,
+      "status": "PENDING"
     },
     {
       "id": "southamp-vs-westhamu-2026-12-29",
@@ -1055,7 +1057,8 @@
       "bttsProb": 0.72,
       "prediction": "Oui",
       "proba": 0.72,
-      "confidence": 72
+      "confidence": 72,
+      "status": "PENDING"
     },
     {
       "id": "afcwimbl-vs-lutontow-2026-12-29",
@@ -1393,7 +1396,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "millwall-vs-wolverha-2027-01-01",
@@ -2370,7 +2374,711 @@
       "bttsProb": 0.58,
       "prediction": "Oui",
       "proba": 0.58,
-      "confidence": 58
+      "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "everton-vs-manchest-2026-12-29",
+      "match": "Everton vs Manchester City",
+      "home": "Everton",
+      "away": "Manchester City",
+      "league": "Premier League",
+      "date": "2026-12-29",
+      "type": "BTTS",
+      "time": "20:15",
+      "matchSemantic": "everton-vs-manchest-2026-12-29",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 1.33,
+      "xgTotal": 3.33,
+      "formBTTS": 90,
+      "analysis": "Everton : forme D-D-N-D-N (0V 2N 3D, 6 buts marqués / 9 encaissés sur 5) · Manchester City : forme V-N-N-V-N (2V 3N 0D, 10 buts marqués / 7 encaissés sur 5). Classement : Everton 14e (18 pts), Manchester City 2e (31 pts). Moyennes de buts observées : 3.33. BTTS 90.0%; Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.6 / N: 4.1 / 2: 1.69 · Over 2.5: 1.59. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 2,
+        "awayLambda": 1.33,
+        "xgTotal": 3.33
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.6,
+        "draw": 4.1,
+        "away": 1.69,
+        "over25": 1.59,
+        "under25": 2.3
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-N-D-N",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 6,
+        "goalsAgainst": 9,
+        "bttsRate": 1,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 6.67,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "378458",
+            "name": "Harrison Armstrong",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "276220",
+            "name": "James Garner",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "340640",
+            "name": "Tyler Dibling",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-N-V-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 7.33,
+        "cornersSample": 3,
+        "cardsForAvg": 1.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "253989",
+            "name": "Erling Haaland",
+            "goals": 4,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "299910",
+            "name": "Josko Gvardiol",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "285450",
+            "name": "Enzo Fernández",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-20",
+          "opponent": "Nottingham Forest",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-13",
+          "opponent": "Brighton & Hove Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Fulham",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Newcastle United",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Hull City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Chelsea",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Brentford",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 18,
+        "played": 16,
+        "gf": 18,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 31,
+        "played": 16,
+        "gf": 32,
+        "ga": 21
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 2,
+      "awayLambda": 1.33,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v3",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "La moyenne de buts observée à domicile est de 1.5.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.65,
+              "confidence": "medium",
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "La moyenne de corners observée à domicile est de 6.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "medium",
+            "reason": "La moyenne de corners observée à l'extérieur est de 7.33 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners est de 14.0 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "La moyenne de cartons observée à domicile est de 2.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.33 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons est de 4.0 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Erling Haaland",
+            "team": "Manchester City",
+            "goals_recent": 5,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "A inscrit 5 buts lors de 3 matchs récents listés."
+          },
+          {
+            "name": "Josko Gvardiol",
+            "team": "Manchester City",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts en 2 matchs récents listés."
+          }
+        ],
+        "exact_score": {
+          "score": "1-2",
+          "probability": 0.5,
+          "confidence": "medium",
+          "reason": "Les moyennes de buts observées (1.5 et 1.5) et les taux élevés de BTTS et Over 2.5 soutiennent un score de 1-2.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux BTTS observé de 80% et des taux de forme identiques confirment une forte probabilité de buts des deux côtés.",
+      "ai_analysis": "Le taux BTTS observé atteint 80%, appuyé par des taux BTTS en forme récente de 80% des deux côtés. Les moyennes de buts observées s'établissent à 1.5 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. La défense de l'équipe à domicile a encaissé 10 buts sur ses 5 derniers matchs, tandis que l'équipe extérieure a marqué 10 buts sur la même période. Tous les indicateurs convergent vers un match où les deux équipes trouveront le chemin des filets.",
+      "ai_analysis_en": "The observed BTTS rate reaches 80%, supported by 80% recent form BTTS rates for both sides. Observed goal averages stand at 1.5 for home and 1.5 for away. The home defense conceded 10 goals in their last 5 matches, while the visitors scored 10 over the same span. All indicators point towards both teams scoring.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 80%. L'équipe extérieure compte 3 victoires et 2 nuls avec un taux BTTS de 80%.",
+      "ai_form_summary_en": "The home side holds a 0W-1D-4L record with an 80% BTTS rate. The away team records 3W-2D-0L with an 80% BTTS rate.",
+      "ai_reasons": [
+        "Le taux BTTS observé est de 80% sur ce match.",
+        "Le taux BTTS en forme récente est de 80% pour l'équipe à domicile et de 80% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.5 à domicile et de 1.5 à l'extérieur."
+      ],
+      "ai_risks": [
+        "L'équipe extérieure pourrait s'imposer largement et limiter le score adverse."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v3",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.78
+        }
+      ],
+      "bttsProb": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78,
+      "status": "PENDING"
+    },
+    {
+      "id": "wrexham-vs-blackbur-2026-12-29",
+      "match": "Wrexham vs Blackburn Rovers",
+      "home": "Wrexham",
+      "away": "Blackburn Rovers",
+      "league": "Championship",
+      "date": "2026-12-29",
+      "type": "BTTS",
+      "time": "18:00",
+      "matchSemantic": "wrexham-vs-blackbur-2026-12-29",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.67,
+      "xgAway": 1.5,
+      "xgTotal": 3.17,
+      "formBTTS": 60,
+      "analysis": "Wrexham : forme V-V-D-V-N (3V 1N 1D, 7 buts marqués / 4 encaissés sur 5) · Blackburn Rovers : forme D-D-D-N-D (0V 1N 4D, 5 buts marqués / 11 encaissés sur 5). Classement : Wrexham 10e (35 pts), Blackburn Rovers 15e (29 pts). Moyennes de buts observées : 3.17. BTTS 60.0%; Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.8 / N: 3.7 / 2: 4.6 · Over 2.5: 2. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 1.67,
+        "awayLambda": 1.5,
+        "xgTotal": 3.17
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.8,
+        "draw": 3.7,
+        "away": 4.6,
+        "over25": 2,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-D-V-N",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 3,
+        "cornersSample": 3,
+        "cardsForAvg": 1,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "333218",
+            "name": "Jacques Ekomie",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "243334",
+            "name": "Nathan Broadhead",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "234449",
+            "name": "George Dobson",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "D-D-D-N-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 11,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 5.67,
+        "cornersSample": 3,
+        "cardsForAvg": 1.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1,
+        "redCardsForAvg": 0.67,
+        "playerScorers": [
+          {
+            "id": "388566",
+            "name": "Gady Beyuku",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "283613",
+            "name": "Yuki Ohashi",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "243380",
+            "name": "Todd Cantwell",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Stoke City",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Queens Park Rangers",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-11",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Norwich City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Birmingham City",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Southampton",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Derby County",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "Norwich City",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 10,
+        "points": 35,
+        "played": 23,
+        "gf": 28,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 15,
+        "points": 29,
+        "played": 23,
+        "gf": 31,
+        "ga": 36
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 1.67,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v3",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "low",
+              "reason": "La moyenne de buts observée à domicile est de 1.67.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Under",
+            "line": 3.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La moyenne de corners observée à domicile est de 3.0 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "La moyenne de corners observée à l'extérieur est de 5.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La somme des moyennes de corners est de 8.67 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "La moyenne de cartons observée à domicile est de 1.0 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 3.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La somme des moyennes de cartons est de 2.67 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Jacques Ekomie",
+            "team": "Wrexham",
+            "goals_recent": 2,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans les matchs récents listés."
+          }
+        ],
+        "exact_score": {
+          "score": "2-1",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Les moyennes de buts observées (1.67 et 1.5) ainsi que plusieurs scores récents de 2-1 soutiennent cette estimation.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux BTTS observé de 60% et des taux de forme identiques soutiennent la sélection des deux équipes marquent.",
+      "ai_analysis": "Le taux BTTS observé s'établit à 60%, concordant avec les taux BTTS de forme récente de 60% pour les deux équipes. Les moyennes de buts observées sont de 1.67 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. L'équipe extérieure a encaissé 11 buts sur ses 5 derniers matchs, ce qui favorise des occasions de but pour l'adversaire. La cohérence des taux empiriques et de forme justifie cette sélection.",
+      "ai_analysis_en": "The observed BTTS rate is 60%, matching the 60% recent form BTTS rates for both sides. Observed goal averages stand at 1.67 for the home team and 1.5 for the away team. The away side conceded 11 goals in their last 5 matches, creating scoring opportunities for the opposition. The consistency of empirical and form rates supports this selection.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 3 victoires, 1 nul et 1 défaite avec un taux BTTS de 60%. L'équipe extérieure compte 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 60%.",
+      "ai_form_summary_en": "The home side holds a 3W-1D-1L record with a 60% BTTS rate. The away team records 0W-1D-4L with a 60% BTTS rate.",
+      "ai_reasons": [
+        "Le taux BTTS observé est de 60% sur ce match.",
+        "Le taux BTTS en forme récente est de 60% pour l'équipe à domicile et de 60% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.67 à domicile et de 1.5 à l'extérieur."
+      ],
+      "ai_risks": [
+        "Blackburn Rovers n'a pas réussi à marquer lors de ses défaites 0-2 contre Birmingham City et 0-1 contre Derby County."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v3",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58,
+      "status": "PENDING"
     }
   ],
   "fixtures": [
@@ -6675,6 +7383,709 @@
       "ai_risks": [
         "Middlesbrough n'a qu'un taux BTTS de 0.4 sur ses 5 derniers matchs.",
         "La défense de Middlesbrough n'a concédé que 3 buts sur sa période récente."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v3",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58,
+      "status": "PENDING"
+    },
+    {
+      "id": "everton-vs-manchest-2026-12-29",
+      "match": "Everton vs Manchester City",
+      "home": "Everton",
+      "away": "Manchester City",
+      "league": "Premier League",
+      "date": "2026-12-29",
+      "type": "BTTS",
+      "time": "20:15",
+      "matchSemantic": "everton-vs-manchest-2026-12-29",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 1.33,
+      "xgTotal": 3.33,
+      "formBTTS": 90,
+      "analysis": "Everton : forme D-D-N-D-N (0V 2N 3D, 6 buts marqués / 9 encaissés sur 5) · Manchester City : forme V-N-N-V-N (2V 3N 0D, 10 buts marqués / 7 encaissés sur 5). Classement : Everton 14e (18 pts), Manchester City 2e (31 pts). Moyennes de buts observées : 3.33. BTTS 90.0%; Over 2.5 70.0%. Affinage AI ensuite. Cotes DraftKings — 1: 4.6 / N: 4.1 / 2: 1.69 · Over 2.5: 1.59. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.9,
+        "empiricalOver25Rate": 0.7,
+        "homeLambda": 2,
+        "awayLambda": 1.33,
+        "xgTotal": 3.33
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 4.6,
+        "draw": 4.1,
+        "away": 1.69,
+        "over25": 1.59,
+        "under25": 2.3
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "D-D-N-D-N",
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "goalsFor": 6,
+        "goalsAgainst": 9,
+        "bttsRate": 1,
+        "over25Rate": 0.8,
+        "cleanSheets": 0,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 6.67,
+        "cornersSample": 3,
+        "cardsForAvg": 2,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "378458",
+            "name": "Harrison Armstrong",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "276220",
+            "name": "James Garner",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "340640",
+            "name": "Tyler Dibling",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "V-N-N-V-N",
+        "wins": 2,
+        "draws": 3,
+        "losses": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "bttsRate": 0.8,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 0,
+        "count": 5,
+        "cornersForAvg": 7.33,
+        "cornersSample": 3,
+        "cardsForAvg": 1.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "253989",
+            "name": "Erling Haaland",
+            "goals": 4,
+            "matchesWithGoal": 3
+          },
+          {
+            "id": "299910",
+            "name": "Josko Gvardiol",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "285450",
+            "name": "Enzo Fernández",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-20",
+          "opponent": "Nottingham Forest",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-13",
+          "opponent": "Brighton & Hove Albion",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-06",
+          "opponent": "Fulham",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "1-2",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Newcastle United",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Hull City",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Chelsea",
+          "venue": "H",
+          "score": "3-3",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Brentford",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        }
+      ],
+      "standingsHome": {
+        "rank": 14,
+        "points": 18,
+        "played": 16,
+        "gf": 18,
+        "ga": 23
+      },
+      "standingsAway": {
+        "rank": 2,
+        "points": 31,
+        "played": 16,
+        "gf": 32,
+        "ga": 21
+      },
+      "empiricalBttsRate": 0.9,
+      "empiricalOver25Rate": 0.7,
+      "homeLambda": 2,
+      "awayLambda": 1.33,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v3",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "medium",
+              "reason": "La moyenne de buts observée à domicile est de 1.5.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.65,
+              "confidence": "medium",
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "La moyenne de corners observée à domicile est de 6.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.75,
+            "confidence": "medium",
+            "reason": "La moyenne de corners observée à l'extérieur est de 7.33 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 10.5,
+            "probability": 0.7,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners est de 14.0 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.65,
+            "confidence": "medium",
+            "reason": "La moyenne de cartons observée à domicile est de 2.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.33 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons est de 4.0 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Erling Haaland",
+            "team": "Manchester City",
+            "goals_recent": 5,
+            "matches_with_goal": 3,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.75,
+            "confidence": "high",
+            "reason": "A inscrit 5 buts lors de 3 matchs récents listés."
+          },
+          {
+            "name": "Josko Gvardiol",
+            "team": "Manchester City",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A marqué 2 buts en 2 matchs récents listés."
+          }
+        ],
+        "exact_score": {
+          "score": "1-2",
+          "probability": 0.5,
+          "confidence": "medium",
+          "reason": "Les moyennes de buts observées (1.5 et 1.5) et les taux élevés de BTTS et Over 2.5 soutiennent un score de 1-2.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux BTTS observé de 80% et des taux de forme identiques confirment une forte probabilité de buts des deux côtés.",
+      "ai_analysis": "Le taux BTTS observé atteint 80%, appuyé par des taux BTTS en forme récente de 80% des deux côtés. Les moyennes de buts observées s'établissent à 1.5 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. La défense de l'équipe à domicile a encaissé 10 buts sur ses 5 derniers matchs, tandis que l'équipe extérieure a marqué 10 buts sur la même période. Tous les indicateurs convergent vers un match où les deux équipes trouveront le chemin des filets.",
+      "ai_analysis_en": "The observed BTTS rate reaches 80%, supported by 80% recent form BTTS rates for both sides. Observed goal averages stand at 1.5 for home and 1.5 for away. The home defense conceded 10 goals in their last 5 matches, while the visitors scored 10 over the same span. All indicators point towards both teams scoring.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 80%. L'équipe extérieure compte 3 victoires et 2 nuls avec un taux BTTS de 80%.",
+      "ai_form_summary_en": "The home side holds a 0W-1D-4L record with an 80% BTTS rate. The away team records 3W-2D-0L with an 80% BTTS rate.",
+      "ai_reasons": [
+        "Le taux BTTS observé est de 80% sur ce match.",
+        "Le taux BTTS en forme récente est de 80% pour l'équipe à domicile et de 80% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.5 à domicile et de 1.5 à l'extérieur."
+      ],
+      "ai_risks": [
+        "L'équipe extérieure pourrait s'imposer largement et limiter le score adverse."
+      ],
+      "ai_confidence": "high",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v3",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 78,
+          "proba": 0.78,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.78
+        }
+      ],
+      "bttsProb": 0.78,
+      "prediction": "Oui",
+      "proba": 0.78,
+      "confidence": 78,
+      "status": "PENDING"
+    },
+    {
+      "id": "wrexham-vs-blackbur-2026-12-29",
+      "match": "Wrexham vs Blackburn Rovers",
+      "home": "Wrexham",
+      "away": "Blackburn Rovers",
+      "league": "Championship",
+      "date": "2026-12-29",
+      "type": "BTTS",
+      "time": "18:00",
+      "matchSemantic": "wrexham-vs-blackbur-2026-12-29",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 1.67,
+      "xgAway": 1.5,
+      "xgTotal": 3.17,
+      "formBTTS": 60,
+      "analysis": "Wrexham : forme V-V-D-V-N (3V 1N 1D, 7 buts marqués / 4 encaissés sur 5) · Blackburn Rovers : forme D-D-D-N-D (0V 1N 4D, 5 buts marqués / 11 encaissés sur 5). Classement : Wrexham 10e (35 pts), Blackburn Rovers 15e (29 pts). Moyennes de buts observées : 3.17. BTTS 60.0%; Over 2.5 50.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.8 / N: 3.7 / 2: 4.6 · Over 2.5: 2. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.5,
+        "homeLambda": 1.67,
+        "awayLambda": 1.5,
+        "xgTotal": 3.17
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.8,
+        "draw": 3.7,
+        "away": 4.6,
+        "over25": 2,
+        "under25": 1.8
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "V-V-D-V-N",
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 7,
+        "goalsAgainst": 4,
+        "bttsRate": 0.6,
+        "over25Rate": 0.4,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 3,
+        "cornersSample": 3,
+        "cardsForAvg": 1,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "333218",
+            "name": "Jacques Ekomie",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "243334",
+            "name": "Nathan Broadhead",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "234449",
+            "name": "George Dobson",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "D-D-D-N-D",
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 11,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 0,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 5.67,
+        "cornersSample": 3,
+        "cardsForAvg": 1.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1,
+        "redCardsForAvg": 0.67,
+        "playerScorers": [
+          {
+            "id": "388566",
+            "name": "Gady Beyuku",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "283613",
+            "name": "Yuki Ohashi",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "243380",
+            "name": "Todd Cantwell",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Stoke City",
+          "venue": "A",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Queens Park Rangers",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-11",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "Charlton Athletic",
+          "venue": "H",
+          "score": "2-0",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Norwich City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-26",
+          "opponent": "Birmingham City",
+          "venue": "H",
+          "score": "0-2",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Southampton",
+          "venue": "A",
+          "score": "2-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Derby County",
+          "venue": "H",
+          "score": "0-1",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "Norwich City",
+          "venue": "H",
+          "score": "2-2",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Bolton Wanderers",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 10,
+        "points": 35,
+        "played": 23,
+        "gf": 28,
+        "ga": 25
+      },
+      "standingsAway": {
+        "rank": 15,
+        "points": 29,
+        "played": 23,
+        "gf": 31,
+        "ga": 36
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.5,
+      "homeLambda": 1.67,
+      "awayLambda": 1.5,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v3",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.55,
+              "confidence": "low",
+              "reason": "La moyenne de buts observée à domicile est de 1.67.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.5,
+              "confidence": "low",
+              "reason": "La moyenne de buts observée à l'extérieur est de 1.5.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Under",
+            "line": 3.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La moyenne de corners observée à domicile est de 3.0 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "La moyenne de corners observée à l'extérieur est de 5.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La somme des moyennes de corners est de 8.67 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Under",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "low",
+            "reason": "La moyenne de cartons observée à domicile est de 1.0 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La moyenne de cartons observée à l'extérieur est de 1.67 sur 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Under",
+            "line": 3.5,
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La somme des moyennes de cartons est de 2.67 sur 3 matchs.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Jacques Ekomie",
+            "team": "Wrexham",
+            "goals_recent": 2,
+            "matches_with_goal": 1,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.5,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts dans les matchs récents listés."
+          }
+        ],
+        "exact_score": {
+          "score": "2-1",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Les moyennes de buts observées (1.67 et 1.5) ainsi que plusieurs scores récents de 2-1 soutiennent cette estimation.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux BTTS observé de 60% et des taux de forme identiques soutiennent la sélection des deux équipes marquent.",
+      "ai_analysis": "Le taux BTTS observé s'établit à 60%, concordant avec les taux BTTS de forme récente de 60% pour les deux équipes. Les moyennes de buts observées sont de 1.67 pour l'équipe à domicile et 1.5 pour l'équipe extérieure. L'équipe extérieure a encaissé 11 buts sur ses 5 derniers matchs, ce qui favorise des occasions de but pour l'adversaire. La cohérence des taux empiriques et de forme justifie cette sélection.",
+      "ai_analysis_en": "The observed BTTS rate is 60%, matching the 60% recent form BTTS rates for both sides. Observed goal averages stand at 1.67 for the home team and 1.5 for the away team. The away side conceded 11 goals in their last 5 matches, creating scoring opportunities for the opposition. The consistency of empirical and form rates supports this selection.",
+      "ai_form_summary": "L'équipe à domicile affiche un bilan de 3 victoires, 1 nul et 1 défaite avec un taux BTTS de 60%. L'équipe extérieure compte 0 victoire, 1 nul et 4 défaites avec un taux BTTS de 60%.",
+      "ai_form_summary_en": "The home side holds a 3W-1D-1L record with a 60% BTTS rate. The away team records 0W-1D-4L with a 60% BTTS rate.",
+      "ai_reasons": [
+        "Le taux BTTS observé est de 60% sur ce match.",
+        "Le taux BTTS en forme récente est de 60% pour l'équipe à domicile et de 60% pour l'extérieur.",
+        "Les moyennes de buts observées sont de 1.67 à domicile et de 1.5 à l'extérieur."
+      ],
+      "ai_risks": [
+        "Blackburn Rovers n'a pas réussi à marquer lors de ses défaites 0-2 contre Birmingham City et 0-1 contre Derby County."
       ],
       "ai_confidence": "medium",
       "modelEngine": "gemini-stats-v1",
