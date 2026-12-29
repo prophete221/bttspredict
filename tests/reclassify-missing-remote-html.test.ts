@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-// @ts-expect-error script .mjs sans types
 import { reclassifyMissingRemoteHtml } from '../scripts/reclassify-missing-remote-html.mjs'
 
 describe('reclassifyMissingRemoteHtml', () => {
