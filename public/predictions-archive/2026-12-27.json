@@ -23368,7 +23368,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-29T23:15:43.582Z"
     },
     {
       "id": "derbycou-vs-sheffiel-2026-12-29",
@@ -23719,7 +23721,9 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-29T23:16:06.804Z"
     },
     {
       "id": "middlesb-vs-boltonwa-2026-12-29",
@@ -24070,7 +24074,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-29T23:15:43.582Z"
     },
     {
       "id": "coventry-vs-brentfor-2026-12-30",
@@ -36261,7 +36267,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-29T23:15:43.581Z"
     },
     {
       "id": "everton-vs-manchest-2026-12-29",
@@ -36608,7 +36616,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-29T23:16:06.806Z"
     },
     {
       "id": "bristolc-vs-stokecit-2026-12-29",
@@ -36892,7 +36902,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-29T23:16:06.803Z"
     },
     {
       "id": "estoril-vs-alverca-2026-12-30",

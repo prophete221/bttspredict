@@ -25712,7 +25712,9 @@
       "prediction": "Oui",
       "proba": 0.78,
       "confidence": 78,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-0",
+      "verifiedAt": "2026-12-29T23:15:43.581Z"
     },
     {
       "id": "bristolc-vs-stokecit-2026-12-29",
@@ -26022,7 +26024,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-29T23:16:06.803Z"
     },
     {
       "id": "crystalp-vs-afcbourn-2026-12-30",
@@ -31558,7 +31562,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-5",
+      "verifiedAt": "2026-12-29T23:16:19.641Z"
     },
     {
       "id": "burnley-vs-lincolnc-2026-12-29",
@@ -31899,7 +31905,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-29T23:15:43.582Z"
     },
     {
       "id": "middlesb-vs-boltonwa-2026-12-29",
@@ -32250,7 +32258,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-29T23:15:43.582Z"
     },
     {
       "id": "coventry-vs-brentfor-2026-12-30",
@@ -33267,7 +33277,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-5",
+      "verifiedAt": "2026-12-29T23:16:19.641Z"
     },
     {
       "id": "alkholoo-vs-alhazem-2026-12-31",

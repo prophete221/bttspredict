@@ -24087,7 +24087,9 @@
       "prediction": "Non",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-3",
+      "verifiedAt": "2026-12-29T23:16:06.803Z"
     },
     {
       "id": "burnley-vs-lincolnc-2026-12-29",
@@ -24417,7 +24419,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2026-12-29T23:15:43.582Z"
     },
     {
       "id": "middlesb-vs-boltonwa-2026-12-29",
@@ -24760,7 +24764,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2026-12-29T23:15:43.582Z"
     },
     {
       "id": "coventry-vs-brentfor-2026-12-30",
