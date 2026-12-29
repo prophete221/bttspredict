@@ -132,6 +132,11 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'code-promo-linebet-senegal',
   'en/code-promo-linebet-senegal',
   'linebet-promo-code',
+  // Pages match FR/EN : l'accueil code-only lie les fiches du jour, elles
+  // doivent être publiées avec lui sinon elles répondent 404 en production.
+  // Aucune fiche AR statique n'existe (popup), donc pas de préfixe ar/match.
+  'match',
+  'en/match',
 ]
 
 // (LOT 3 correctif) les variantes précompressées des deux JSON ciblés voyagent
@@ -391,6 +396,18 @@ function cmdPrepare() {
   // sinon le site reste incomplet malgré un diff « vide ».
   const missingOnRemote = []
   if (liveRemotePaths) {
+    // Un fichier modifié mais ABSENT du serveur (manifeste distant périmé,
+    // suppression antérieure) n'est pas un « changed » : la sauvegarde FTP
+    // de rollback tenterait un get sur un fichier inexistant et ferait
+    // échouer tout le déploiement. Il doit être classé missingOnRemote,
+    // comme un nouveau fichier, tout en restant dans le transfert.
+    for (let i = changedPaths.length - 1; i >= 0; i -= 1) {
+      const rel = changedPaths[i]
+      if (!liveRemotePaths.has(rel)) {
+        changedPaths.splice(i, 1)
+        missingOnRemote.push(rel)
+      }
+    }
     for (const rel of Object.keys(manifest.files)) {
       if (changed.includes(rel)) continue
       if (!liveRemotePaths.has(rel)) {

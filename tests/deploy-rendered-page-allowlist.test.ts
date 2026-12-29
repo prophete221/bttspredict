@@ -41,6 +41,17 @@ describe('code-only rendered promo page allowlist', () => {
     }
   })
 
+  it('publie les fiches match FR/EN en code-only (liées depuis l’accueil)', () => {
+    for (const scriptPath of scripts) {
+      const source = readFileSync(resolve(process.cwd(), scriptPath), 'utf8')
+      const block = source.match(/const CODE_ONLY_RENDERED_PAGE_PREFIXES = \[([\s\S]*?)\n\]/)?.[1] ?? ''
+      for (const prefix of ['match', 'en/match']) {
+        expect(block, scriptPath).toContain(`'${prefix}'`)
+      }
+      expect(block, scriptPath).not.toContain("'ar/match'")
+    }
+  })
+
   it('does not enable site-wide rendered HTML publication', () => {
     for (const scriptPath of scripts) {
       const source = readFileSync(resolve(process.cwd(), scriptPath), 'utf8')

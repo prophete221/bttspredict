@@ -30,5 +30,10 @@ set net:max-retries 2
 # Les candidats AR proviennent des 36 slugs connus et du manifeste de référence téléchargé;
 # leur présence exacte sera testée après l'activation et la vérification du popup.
 !node scripts/prepare-ftp-deploy-plan.mjs --state-safe=/tmp/ftp-action-state-safe.remote.json --state-legacy=/tmp/ftp-action-state-legacy.remote.json --out-dir=out --public-dir=public --state-seed=/tmp/ftp-action-state-seed.json
+# Sauvegarde tolérante des HTML modifiés : un fichier listé au manifeste mais
+# absent du serveur (404) ne doit pas faire échouer la sauvegarde rollback.
+# Les absents sont reclassés en missingOnRemote avant l'upload.
+source out/rollback-presence-check.lftp
+!node scripts/reclassify-missing-remote-html.mjs --stats=out/deploy-diff-stats.json --plan=out/rollback-presence-plan.json --backup-dir=out/predeploy-backups
 put /tmp/ftp-action-state-seed.json -o .ftp-deploy-sync-state-safe.json
 bye

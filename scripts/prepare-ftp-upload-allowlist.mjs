@@ -87,6 +87,11 @@ const CODE_ONLY_RENDERED_PAGE_PREFIXES = [
   'code-promo-linebet-senegal',
   'en/code-promo-linebet-senegal',
   'linebet-promo-code',
+  // Pages match FR/EN : l'accueil code-only lie les fiches du jour, elles
+  // doivent être publiées avec lui sinon elles répondent 404 en production.
+  // Aucune fiche AR statique n'existe (popup), donc pas de préfixe ar/match.
+  'match',
+  'en/match',
 ]
 // (LOT 3 correctif) les variantes précompressées des deux JSON ciblés voyagent
 // avec eux en mode [history-json] : sinon un win-history.json nouveau serait
