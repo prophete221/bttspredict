@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-29T23:21:57.329Z",
+  "generatedAt": "2026-12-30T04:14:42.776Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -150,8 +150,8 @@
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2026-12-29",
-      "days": 131
+      "to": "2026-12-30",
+      "days": 132
     }
   },
   "history": [
