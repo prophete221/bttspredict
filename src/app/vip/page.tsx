@@ -31,17 +31,17 @@ const SPACE_VIP_LOGIN_LABEL = {
 const SPACE_VIP_COPY = {
   fr: {
     title: 'Space VIP — espace membre sécurisé',
-    text: 'Inscription Telegram ou code email, passkey, approbation après vérification du paiement crypto, pronostics privés réservés aux membres actifs.',
+    text: 'Inscription Telegram, passkey, approbation après vérification du paiement crypto, pronostics privés réservés aux membres actifs.',
     button: 'Ouvrir le Space VIP',
   },
   en: {
     title: 'VIP Space — secure member area',
-    text: 'Telegram or email-code sign-up, passkey, approval after crypto payment verification, private picks for active members only.',
+    text: 'Telegram sign-up, passkey, approval after crypto payment verification, private picks for active members only.',
     button: 'Open VIP Space',
   },
   ar: {
     title: 'مساحة VIP — منطقة أعضاء آمنة',
-    text: 'التسجيل عبر Telegram أو رمز البريد، مفتاح مرور، موافقة بعد التحقق من الدفع الرقمي، توقعات خاصة للأعضاء النشطين فقط.',
+    text: 'التسجيل عبر Telegram، مفتاح مرور، موافقة بعد التحقق من الدفع الرقمي، توقعات خاصة للأعضاء النشطين فقط.',
     button: 'فتح مساحة VIP',
   },
 } as const
