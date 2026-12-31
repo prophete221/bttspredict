@@ -25108,7 +25108,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-31T01:38:53.421Z"
     },
     {
       "id": "newcastl-vs-nottingh-2026-12-30",
@@ -25448,7 +25450,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-2",
+      "verifiedAt": "2026-12-31T01:38:53.421Z"
     },
     {
       "id": "astonvil-vs-liverpoo-2026-12-30",
@@ -25805,7 +25809,9 @@
       "prediction": "Oui",
       "proba": 0.61,
       "confidence": 61,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-5",
+      "verifiedAt": "2026-12-31T01:38:53.421Z"
     },
     {
       "id": "ipswicht-vs-chelsea-2026-12-30",
@@ -26146,7 +26152,9 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-31T01:38:53.421Z"
     },
     {
       "id": "ipswicht-vs-chelsea-2026-12-30",
@@ -26487,7 +26495,9 @@
       "prediction": "Oui",
       "proba": 0.71,
       "confidence": 71,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "0-4",
+      "verifiedAt": "2026-12-31T01:38:53.421Z"
     },
     {
       "id": "estoril-vs-alverca-2026-12-30",
@@ -26844,7 +26854,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-31T01:38:53.422Z"
     },
     {
       "id": "estoril-vs-alverca-2026-12-30",
@@ -27201,7 +27213,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-1",
+      "verifiedAt": "2026-12-31T01:38:53.422Z"
     },
     {
       "id": "alettifa-vs-alfayha-2026-12-31",
