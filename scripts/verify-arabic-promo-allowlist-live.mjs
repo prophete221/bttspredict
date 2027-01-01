@@ -48,11 +48,17 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
     '/ar/match',
     '/ar/match/',
     ...representativeSlugs.map(slug => `/ar/match/${encodeURIComponent(slug)}`),
-    // Pages publiées FR/EN mais volontairement non restaurées en AR (pas dans
-    // le CSV GSC historique) : l'allowlist .htaccess doit continuer à les
-    // bloquer en 404 — aucune page AR inventive ne doit apparaître.
-    '/ar/btts-c-est-quoi',
-    '/ar/mentions-legales',
+  ]
+  // Lot sûr 404 (2027-01-01) : anciennes URL AR connues de Google mais pages
+  // volontairement non restaurées en AR. Elles redirigent en 301 vers
+  // l'équivalent EN réel (même destination que la navigation AR) ; le
+  // vérificateur contrôle le statut ET la destination, sans suivre le lien.
+  const legacyRedirects = [
+    { path: '/ar/cgu', expectedLocation: '/en/cgu' },
+    { path: '/ar/mentions-legales', expectedLocation: '/en/mentions-legales' },
+    { path: '/ar/historique', expectedLocation: '/en/historique' },
+    { path: '/ar/btts-c-est-quoi', expectedLocation: '/en/btts-c-est-quoi' },
+    { path: '/ar/btts/statistics', expectedLocation: '/ar/statistiques' },
   ]
   return [
     ...allowed.map(route => ({ path: route, expectedStatus: 200, kind: 'allowed-promo' })),
@@ -64,6 +70,7 @@ export function buildArabicAllowlistChecks(slugs = LEGACY_AR_MATCH_SLUGS) {
     // le vérificateur suit la redirection et attend donc le 200 final.
     { path: '/ar.html/', expectedStatus: 200, kind: 'allowed-promo' },
     { path: '/ar/vip.html', expectedStatus: 200, kind: 'allowed-promo' },
+    ...legacyRedirects.map(route => ({ ...route, expectedStatus: 301, kind: 'legacy-redirect' })),
     ...forbidden.map(route => ({ path: route, expectedStatus: 404, kind: 'forbidden-route' })),
   ]
 }
@@ -91,22 +98,30 @@ export async function verifyArabicPromoAllowlist({
       for (let attempt = 1; attempt <= attempts; attempt++) {
         try {
           const response = await fetchImpl(url, {
-            redirect: 'follow',
+            // Les redirections legacy sont contrôlées sans les suivre, pour
+            // prouver le 301 et sa destination exacte.
+            redirect: check.expectedStatus === 301 ? 'manual' : 'follow',
             signal: AbortSignal.timeout(timeoutMs),
             headers: { 'cache-control': 'no-cache' },
           })
           const contentType = response.headers?.get?.('content-type') || ''
+          const location = response.headers?.get?.('location') || ''
           const statusMatches = response.status === check.expectedStatus
           const htmlMatches = check.expectedStatus !== 200 || contentType.toLowerCase().includes('text/html')
+          const locationMatches = !check.expectedLocation
+            || location === check.expectedLocation
+            || location.endsWith(check.expectedLocation)
           results[index] = {
             ...check,
             url,
             status: response.status,
             contentType,
+            ...(location ? { location } : {}),
             attempts: attempt,
-            ok: statusMatches && htmlMatches,
+            ok: statusMatches && htmlMatches && locationMatches,
             ...(!statusMatches ? { error: `HTTP ${response.status}, attendu ${check.expectedStatus}` } : {}),
             ...(statusMatches && !htmlMatches ? { error: `Type de contenu non HTML : ${contentType || 'absent'}` } : {}),
+            ...(statusMatches && !locationMatches ? { error: `Redirection vers ${location || 'aucune destination'}, attendu ${check.expectedLocation}` } : {}),
           }
           break
         } catch (error) {
