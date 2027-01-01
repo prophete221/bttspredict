@@ -34213,7 +34213,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2027-01-01T19:19:08.737Z"
     },
     {
       "id": "swanseac-vs-charlton-2027-01-01",
@@ -34596,7 +34598,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2027-01-01T19:19:08.738Z"
     },
     {
       "id": "swanseac-vs-charlton-2027-01-01",
@@ -34975,7 +34979,9 @@
       "prediction": "Non",
       "proba": 0.56,
       "confidence": 56,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2027-01-01T19:19:56.233Z"
     },
     {
       "id": "watford-vs-queenspa-2027-01-01",
@@ -35358,7 +35364,9 @@
       "prediction": "Oui",
       "proba": 0.7,
       "confidence": 70,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2027-01-01T19:19:08.738Z"
     },
     {
       "id": "watford-vs-queenspa-2027-01-01",
@@ -35741,7 +35749,9 @@
       "prediction": "Oui",
       "proba": 0.62,
       "confidence": 62,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2027-01-01T19:19:56.233Z"
     },
     {
       "id": "modena-vs-palermo-2026-12-27",
@@ -42192,7 +42202,9 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2027-01-01T19:19:25.683Z"
     },
     {
       "id": "southamp-vs-cardiffc-2027-01-01",
@@ -42575,7 +42587,9 @@
       "prediction": "Oui",
       "proba": 0.65,
       "confidence": 65,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2027-01-01T19:19:33.275Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"

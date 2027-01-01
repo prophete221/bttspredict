@@ -28918,7 +28918,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2027-01-01T19:19:08.737Z"
     },
     {
       "id": "millwall-vs-wolverha-2027-01-01",
@@ -29244,7 +29246,9 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-0",
+      "verifiedAt": "2027-01-01T19:19:25.683Z"
     },
     {
       "id": "bristolc-vs-westhamu-2027-01-01",
@@ -29595,7 +29599,9 @@
       "prediction": "Oui",
       "proba": 0.57,
       "confidence": 57,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-2",
+      "verifiedAt": "2027-01-01T19:19:08.738Z"
     },
     {
       "id": "derbycou-vs-blackbur-2027-01-01",
@@ -29922,7 +29928,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2027-01-01T19:19:33.274Z"
     },
     {
       "id": "derbycou-vs-blackbur-2027-01-01",
@@ -30249,7 +30257,9 @@
       "prediction": "Non",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "1-1",
+      "verifiedAt": "2027-01-01T19:19:33.275Z"
     },
     {
       "id": "brighton-vs-manchest-2027-01-02",
@@ -39384,7 +39394,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "7-1",
+      "verifiedAt": "2027-01-01T19:19:37.178Z"
     },
     {
       "id": "norwichc-vs-lincolnc-2027-01-01",
@@ -39743,7 +39755,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-0",
+      "verifiedAt": "2027-01-01T19:19:08.738Z"
     }
   ],
   "analysisEngine": "gemini-stats-v1"
