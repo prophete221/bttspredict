@@ -33,9 +33,24 @@ RewriteRule ^match-predictions/?$ / [R=301,L]
 RewriteRule ^over-2-5-predictions/?$ / [R=301,L]
 RewriteRule ^team-predictions/?$ / [R=301,L]
 RewriteRule ^pronostics/aujourd-hui/?$ /pronostics [R=301,L]
+# Lot sûr 404 (audit GSC 2027-01-01) : anciennes URL hors matchs connues de
+# Google, redirigées uniquement vers leur équivalent réel publié. Les pages
+# arabes ci-dessous ne sont pas restaurées : la navigation AR pointe déjà
+# vers ces équivalents EN (cf. Navbar/Footer, nonPromoLocale/linkLocale).
+# Ces règles précèdent la liste blanche AR, qui continue de bloquer toute
+# autre URL /ar/ en 404.
+RewriteRule ^ar/cgu/?$ /en/cgu [R=301,L]
+RewriteRule ^ar/mentions-legales/?$ /en/mentions-legales [R=301,L]
+RewriteRule ^ar/historique/?$ /en/historique [R=301,L]
+RewriteRule ^ar/btts-c-est-quoi/?$ /en/btts-c-est-quoi [R=301,L]
+RewriteRule ^en/btts/statistics/?$ /en/statistiques [R=301,L]
+RewriteRule ^ar/btts/statistics/?$ /ar/statistiques [R=301,L]
+RewriteRule ^matchs/?$ /#matchs [R=301,L,NE]
 RewriteRule ^faille-fifa/?$ / [R=301,L]
-RewriteRule ^blog/?$ / [R=301,L]
-RewriteRule ^blog/(.+)?$ / [R=301,L]
+# Ancien blog supprimé sans équivalent : 410 Gone explicite, jamais de
+# redirection massive vers l'accueil (soft-404 pour Google).
+RewriteRule ^blog/?$ - [G,L]
+RewriteRule ^blog/.+$ - [G,L]
 RewriteRule ^presse/?$ / [R=301,L]
 RewriteRule ^equipe/?$ / [R=301,L]
 RewriteRule ^over-2-5/?$ / [R=301,L]
