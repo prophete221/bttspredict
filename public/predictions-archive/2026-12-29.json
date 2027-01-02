@@ -29261,7 +29261,9 @@
       "prediction": "Oui",
       "proba": 0.72,
       "confidence": 72,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-4",
+      "verifiedAt": "2027-01-02T17:47:27.727Z"
     },
     {
       "id": "liverpoo-vs-coventry-2027-01-02",
@@ -29599,7 +29601,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2027-01-02T17:47:42.695Z"
     },
     {
       "id": "liverpoo-vs-coventry-2027-01-02",
@@ -29938,7 +29942,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2027-01-02T17:47:49.920Z"
     },
     {
       "id": "nottingh-vs-fulham-2027-01-02",
@@ -30270,7 +30276,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2027-01-02T17:47:49.920Z"
     },
     {
       "id": "norwichc-vs-lincolnc-2027-01-01",
@@ -31289,7 +31297,9 @@
       "prediction": "Oui",
       "proba": 0.58,
       "confidence": 58,
-      "status": "PENDING"
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2027-01-02T17:48:04.154Z"
     },
     {
       "id": "arsenal-vs-ipswicht-2027-01-02",
@@ -31604,7 +31614,9 @@
       "prediction": "Oui",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2027-01-02T17:47:27.727Z"
     },
     {
       "id": "racingsa-vs-athletic-2027-01-03",

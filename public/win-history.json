@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2027-01-02T09:56:10.966Z",
+  "generatedAt": "2027-01-02T17:51:51.900Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1329,
-    "won": 938,
-    "lost": 391,
-    "pending": 99,
-    "unverifiable": 553,
+    "total": 1343,
+    "won": 946,
+    "lost": 397,
+    "pending": 79,
+    "unverifiable": 559,
     "archivedTotal": 1981,
-    "rate": 70.6,
+    "rate": 70.4,
     "gold": {
-      "total": 1118,
-      "won": 785,
-      "lost": 333,
-      "rate": 70.2
+      "total": 1132,
+      "won": 793,
+      "lost": 339,
+      "rate": 70.1
     },
     "standard": {
       "total": 211,
@@ -36,26 +36,19 @@
     },
     "byType": {
       "btts": {
-        "total": 875,
-        "won": 638,
-        "lost": 237,
-        "rate": 72.9
+        "total": 883,
+        "won": 642,
+        "lost": 241,
+        "rate": 72.7
       },
       "over25": {
-        "total": 454,
-        "won": 300,
-        "lost": 154,
+        "total": 460,
+        "won": 304,
+        "lost": 156,
         "rate": 66.1
       }
     },
     "trend14": [
-      {
-        "date": "2026-12-14",
-        "total": 13,
-        "won": 8,
-        "lost": 5,
-        "rate": 61.5
-      },
       {
         "date": "2026-12-16",
         "total": 3,
@@ -146,6 +139,13 @@
         "won": 12,
         "lost": 10,
         "rate": 54.5
+      },
+      {
+        "date": "2027-01-02",
+        "total": 14,
+        "won": 8,
+        "lost": 6,
+        "rate": 57.1
       }
     ],
     "period": {
@@ -155,6 +155,188 @@
     }
   },
   "history": [
+    {
+      "date": "2027-01-02",
+      "match": "Brighton & Hove Albion vs Manchester United",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2027-01-02T17:48:04.154Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Sunderland vs Hull City",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "0-1",
+      "verifiedAt": "2027-01-02T17:47:56.717Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Brighton & Hove Albion vs Manchester United",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.68,
+      "status": "WON",
+      "finalScore": "4-2",
+      "verifiedAt": "2027-01-02T17:47:49.920Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Liverpool vs Coventry City",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2027-01-02T17:47:49.920Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Nottingham Forest vs Fulham",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2027-01-02T17:47:49.920Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Liverpool vs Coventry City",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "2-1",
+      "verifiedAt": "2027-01-02T17:47:42.695Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Cagliari vs Genoa",
+      "league": "Serie A",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.7,
+      "status": "LOST",
+      "finalScore": "2-1",
+      "verifiedAt": "2027-01-02T17:47:31.972Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Girona vs CD Sabadell",
+      "league": "LaLiga 2",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "3-2",
+      "verifiedAt": "2027-01-02T17:47:31.972Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Nottingham Forest vs Fulham",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.56,
+      "status": "LOST",
+      "finalScore": "1-0",
+      "verifiedAt": "2027-01-02T17:47:27.728Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Sunderland vs Hull City",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.58,
+      "status": "WON",
+      "finalScore": "0-1",
+      "verifiedAt": "2027-01-02T17:47:27.728Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Arsenal vs Ipswich Town",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2027-01-02T17:47:27.727Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Arsenal vs Ipswich Town",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "2-0",
+      "verifiedAt": "2027-01-02T17:47:27.727Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Brentford vs Crystal Palace",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.72,
+      "status": "WON",
+      "finalScore": "4-4",
+      "verifiedAt": "2027-01-02T17:47:27.727Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-02",
+      "match": "Brentford vs Crystal Palace",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "WON",
+      "finalScore": "4-4",
+      "verifiedAt": "2027-01-02T17:47:27.727Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
     {
       "date": "2027-01-01",
       "match": "Leeds United vs Everton",
