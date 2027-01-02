@@ -1,81 +1,11 @@
 {
-  "updatedAt": "2027-01-01T19:28:02.272Z",
+  "updatedAt": "2027-01-02T09:58:18.109Z",
   "sourceVersion": "open-news-v2-no-rss",
   "globalNews": [],
   "teams": {
-    "Al Ittihad": {
-      "name": "Al Ittihad",
-      "checkedAt": "2027-01-01T19:26:04.109Z",
-      "newsStatus": "error",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": "https://www.wikidata.org/wiki/Q429501",
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": "2027-01-01T19:26:04.109Z"
-    },
-    "Al Kholood": {
-      "name": "Al Kholood",
-      "checkedAt": "2027-01-01T19:26:16.422Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": "https://www.wikidata.org/wiki/Q12247459",
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "AS Roma": {
-      "name": "AS Roma",
-      "checkedAt": "2027-01-01T19:26:28.725Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": {
-        "url": "/team-media/d2f897641c2fd0aef88f.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stadio_Olimpico_(Roma,_ITA).jpg",
-        "author": "ildirettore",
-        "license": "CC BY",
-        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-        "caption": "AS Roma — stade Stadio Olimpico: l'Olimpico",
-        "kind": "stadium",
-        "date": "2014-03-12T00:00:00.000Z",
-        "title": "File:Stadio Olimpico (Roma, ITA).jpg",
-        "cachedAt": "2027-01-01T19:26:35.804Z"
-      },
-      "officialUrl": "https://www.asroma.com",
-      "entityUrl": "https://www.wikidata.org/wiki/Q2739",
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Athletic Club": {
-      "name": "Athletic Club",
-      "checkedAt": "2027-01-01T19:26:35.804Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": {
-        "url": "/team-media/f34e380b7772d373e54b.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_im_San_Mam%C3%A9s_Stadion.jpg",
-        "author": "Marco Almbauer",
-        "license": "CC0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "caption": "Athletic Club — stade San Mamés: Panorama im San Mamés Stadion",
-        "kind": "stadium",
-        "date": "2018-08",
-        "title": "File:Panorama im San Mamés Stadion.jpg",
-        "cachedAt": "2026-12-09T03:04:25.670Z"
-      },
-      "officialUrl": "https://www.athletic-club.eus/",
-      "entityUrl": "https://www.wikidata.org/wiki/Q8687",
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Celta Vigo": {
-      "name": "Celta Vigo",
-      "checkedAt": "2027-01-01T19:26:37.855Z",
+    "Arsenal": {
+      "name": "Arsenal",
+      "checkedAt": "2027-01-02T09:57:51.217Z",
       "newsStatus": "empty",
       "news": [],
       "image": null,
@@ -85,9 +15,9 @@
       "gdeltNews": [],
       "gdeltCheckedAt": null
     },
-    "Chelsea": {
-      "name": "Chelsea",
-      "checkedAt": "2027-01-01T19:26:40.113Z",
+    "Brentford": {
+      "name": "Brentford",
+      "checkedAt": "2027-01-02T09:57:57.088Z",
       "newsStatus": "empty",
       "news": [],
       "image": null,
@@ -99,7 +29,7 @@
     },
     "Coventry City": {
       "name": "Coventry City",
-      "checkedAt": "2027-01-01T19:26:46.137Z",
+      "checkedAt": "2027-01-02T09:57:59.089Z",
       "newsStatus": "empty",
       "news": [],
       "image": null,
@@ -111,79 +41,7 @@
     },
     "Crystal Palace": {
       "name": "Crystal Palace",
-      "checkedAt": "2027-01-01T19:26:52.114Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Deportivo": {
-      "name": "Deportivo",
-      "checkedAt": "2027-01-01T19:26:56.673Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Elche": {
-      "name": "Elche",
-      "checkedAt": "2027-01-01T19:26:59.923Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Fulham": {
-      "name": "Fulham",
-      "checkedAt": "2027-01-01T19:27:00.669Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Genoa": {
-      "name": "Genoa",
-      "checkedAt": "2027-01-01T19:27:06.635Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Getafe": {
-      "name": "Getafe",
-      "checkedAt": "2027-01-01T19:27:10.134Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Hull City": {
-      "name": "Hull City",
-      "checkedAt": "2027-01-01T19:27:13.175Z",
+      "checkedAt": "2027-01-02T09:58:05.134Z",
       "newsStatus": "empty",
       "news": [],
       "image": null,
@@ -195,7 +53,7 @@
     },
     "Ipswich Town": {
       "name": "Ipswich Town",
-      "checkedAt": "2027-01-01T19:27:15.902Z",
+      "checkedAt": "2027-01-02T09:58:09.576Z",
       "newsStatus": "empty",
       "news": [],
       "image": null,
@@ -207,91 +65,7 @@
     },
     "Liverpool": {
       "name": "Liverpool",
-      "checkedAt": "2027-01-01T19:27:18.402Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Málaga": {
-      "name": "Málaga",
-      "checkedAt": "2027-01-01T19:27:24.437Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Monza": {
-      "name": "Monza",
-      "checkedAt": "2027-01-01T19:27:27.698Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Nottingham Forest": {
-      "name": "Nottingham Forest",
-      "checkedAt": "2027-01-01T19:27:30.931Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Racing Santander": {
-      "name": "Racing Santander",
-      "checkedAt": "2027-01-01T19:27:36.959Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Real Madrid": {
-      "name": "Real Madrid",
-      "checkedAt": "2027-01-01T19:27:38.188Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": "https://www.barracascentral.com/",
-      "entityUrl": "https://www.wikidata.org/wiki/Q2469894",
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Sunderland": {
-      "name": "Sunderland",
-      "checkedAt": "2027-01-01T19:27:44.675Z",
-      "newsStatus": "empty",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Venezia": {
-      "name": "Venezia",
-      "checkedAt": "2027-01-01T19:28:00.744Z",
+      "checkedAt": "2027-01-02T09:58:12.075Z",
       "newsStatus": "empty",
       "news": [],
       "image": null,
@@ -303,7 +77,7 @@
     },
     "1. FC Magdeburg": {
       "name": "1. FC Magdeburg",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.106Z",
       "newsStatus": "error",
       "news": [],
       "image": {
@@ -326,7 +100,7 @@
     },
     "AC Milan": {
       "name": "AC Milan",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.106Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -338,7 +112,7 @@
     },
     "Académico de Viseu": {
       "name": "Académico de Viseu",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.106Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -350,7 +124,7 @@
     },
     "Accrington Stanley": {
       "name": "Accrington Stanley",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.106Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -362,7 +136,7 @@
     },
     "AFC Bournemouth": {
       "name": "AFC Bournemouth",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.106Z",
       "newsStatus": "error",
       "news": [],
       "image": {
@@ -385,7 +159,7 @@
     },
     "AFC Wimbledon": {
       "name": "AFC Wimbledon",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": {
@@ -408,7 +182,7 @@
     },
     "Al Ettifaq": {
       "name": "Al Ettifaq",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -420,7 +194,7 @@
     },
     "Al Fayha": {
       "name": "Al Fayha",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -432,7 +206,7 @@
     },
     "Al Hazem": {
       "name": "Al Hazem",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -444,7 +218,31 @@
     },
     "Al Hilal": {
       "name": "Al Hilal",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Al Ittihad": {
+      "name": "Al Ittihad",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": "2027-01-01T19:26:04.109Z"
+    },
+    "Al Kholood": {
+      "name": "Al Kholood",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -456,7 +254,7 @@
     },
     "Al Riyadh": {
       "name": "Al Riyadh",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -468,7 +266,7 @@
     },
     "Al Shabab": {
       "name": "Al Shabab",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -480,7 +278,7 @@
     },
     "Al Taawoun": {
       "name": "Al Taawoun",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -492,7 +290,7 @@
     },
     "Alavés": {
       "name": "Alavés",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -504,7 +302,7 @@
     },
     "Almería": {
       "name": "Almería",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -516,7 +314,7 @@
     },
     "Alverca": {
       "name": "Alverca",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -528,7 +326,7 @@
     },
     "Annecy": {
       "name": "Annecy",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -540,7 +338,7 @@
     },
     "Arezzo": {
       "name": "Arezzo",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -552,19 +350,7 @@
     },
     "Arouca": {
       "name": "Arouca",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
-      "newsStatus": "error",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Arsenal": {
-      "name": "Arsenal",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -576,7 +362,7 @@
     },
     "AS Nancy Lorraine": {
       "name": "AS Nancy Lorraine",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -586,9 +372,32 @@
       "gdeltNews": [],
       "gdeltCheckedAt": null
     },
+    "AS Roma": {
+      "name": "AS Roma",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": {
+        "url": "/team-media/d2f897641c2fd0aef88f.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stadio_Olimpico_(Roma,_ITA).jpg",
+        "author": "ildirettore",
+        "license": "CC BY",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "caption": "AS Roma — stade Stadio Olimpico: l'Olimpico",
+        "kind": "stadium",
+        "date": "2014-03-12T00:00:00.000Z",
+        "title": "File:Stadio Olimpico (Roma, ITA).jpg",
+        "cachedAt": "2027-01-01T19:26:35.804Z"
+      },
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
     "Ascoli": {
       "name": "Ascoli",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -600,7 +409,7 @@
     },
     "Aston Villa": {
       "name": "Aston Villa",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -612,7 +421,7 @@
     },
     "Atalanta": {
       "name": "Atalanta",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -622,9 +431,32 @@
       "gdeltNews": [],
       "gdeltCheckedAt": "2026-10-30T21:32:18.532Z"
     },
+    "Athletic Club": {
+      "name": "Athletic Club",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": {
+        "url": "/team-media/f34e380b7772d373e54b.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_im_San_Mam%C3%A9s_Stadion.jpg",
+        "author": "Marco Almbauer",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "caption": "Athletic Club — stade San Mamés: Panorama im San Mamés Stadion",
+        "kind": "stadium",
+        "date": "2018-08",
+        "title": "File:Panorama im San Mamés Stadion.jpg",
+        "cachedAt": "2026-12-09T03:04:25.670Z"
+      },
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
     "Atlético Madrid": {
       "name": "Atlético Madrid",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -636,7 +468,7 @@
     },
     "Austria Lustenau": {
       "name": "Austria Lustenau",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -648,7 +480,7 @@
     },
     "Barcelona": {
       "name": "Barcelona",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -660,7 +492,7 @@
     },
     "Barnsley": {
       "name": "Barnsley",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -672,7 +504,7 @@
     },
     "Benfica": {
       "name": "Benfica",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -684,7 +516,7 @@
     },
     "Birmingham City": {
       "name": "Birmingham City",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -696,7 +528,7 @@
     },
     "Blackburn Rovers": {
       "name": "Blackburn Rovers",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -708,7 +540,7 @@
     },
     "Blackpool": {
       "name": "Blackpool",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -720,7 +552,7 @@
     },
     "Bologna": {
       "name": "Bologna",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -732,7 +564,7 @@
     },
     "Bolton Wanderers": {
       "name": "Bolton Wanderers",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -744,7 +576,7 @@
     },
     "Bradford City": {
       "name": "Bradford City",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -756,19 +588,7 @@
     },
     "Braga": {
       "name": "Braga",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
-      "newsStatus": "error",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Brentford": {
-      "name": "Brentford",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -780,7 +600,7 @@
     },
     "Brighton & Hove Albion": {
       "name": "Brighton & Hove Albion",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -792,7 +612,7 @@
     },
     "Bristol City": {
       "name": "Bristol City",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -804,7 +624,7 @@
     },
     "Bromley": {
       "name": "Bromley",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -816,7 +636,7 @@
     },
     "Burgos": {
       "name": "Burgos",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -828,7 +648,7 @@
     },
     "Burnley": {
       "name": "Burnley",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -840,7 +660,7 @@
     },
     "Burton Albion": {
       "name": "Burton Albion",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -852,7 +672,7 @@
     },
     "C.D. Nacional": {
       "name": "C.D. Nacional",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -864,7 +684,7 @@
     },
     "Cádiz": {
       "name": "Cádiz",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -876,7 +696,7 @@
     },
     "Cagliari": {
       "name": "Cagliari",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -888,7 +708,7 @@
     },
     "Cambridge United": {
       "name": "Cambridge United",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -900,7 +720,7 @@
     },
     "Cardiff City": {
       "name": "Cardiff City",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -912,7 +732,7 @@
     },
     "Carrarese": {
       "name": "Carrarese",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -924,7 +744,7 @@
     },
     "Casa Pia": {
       "name": "Casa Pia",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -936,7 +756,31 @@
     },
     "Catanzaro": {
       "name": "Catanzaro",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "CD Sabadell": {
+      "name": "CD Sabadell",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Celta Vigo": {
+      "name": "Celta Vigo",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -948,7 +792,7 @@
     },
     "Ceuta": {
       "name": "Ceuta",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -960,7 +804,19 @@
     },
     "Charlton Athletic": {
       "name": "Charlton Athletic",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Chelsea": {
+      "name": "Chelsea",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -972,7 +828,7 @@
     },
     "Colchester United": {
       "name": "Colchester United",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -984,7 +840,7 @@
     },
     "Colón (Santa Fe)": {
       "name": "Colón (Santa Fe)",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -996,7 +852,7 @@
     },
     "Como": {
       "name": "Como",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1008,7 +864,7 @@
     },
     "Córdoba": {
       "name": "Córdoba",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1020,7 +876,7 @@
     },
     "Cremonese": {
       "name": "Cremonese",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1032,7 +888,19 @@
     },
     "Crewe Alexandra": {
       "name": "Crewe Alexandra",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Deportivo": {
+      "name": "Deportivo",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1044,7 +912,7 @@
     },
     "Deportivo Madryn": {
       "name": "Deportivo Madryn",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1056,7 +924,7 @@
     },
     "Derby County": {
       "name": "Derby County",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1068,7 +936,19 @@
     },
     "Doncaster Rovers": {
       "name": "Doncaster Rovers",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Elche": {
+      "name": "Elche",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1080,7 +960,7 @@
     },
     "Eldense": {
       "name": "Eldense",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1092,7 +972,7 @@
     },
     "Empoli": {
       "name": "Empoli",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1104,7 +984,7 @@
     },
     "Estoril": {
       "name": "Estoril",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1116,7 +996,7 @@
     },
     "Everton": {
       "name": "Everton",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1128,7 +1008,7 @@
     },
     "FC Andorra": {
       "name": "FC Andorra",
-      "checkedAt": "2027-01-01T19:28:02.265Z",
+      "checkedAt": "2027-01-02T09:58:18.107Z",
       "newsStatus": "error",
       "news": [],
       "image": {
@@ -1151,7 +1031,7 @@
     },
     "FC Famalicao": {
       "name": "FC Famalicao",
-      "checkedAt": "2027-01-01T19:28:02.266Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": {
@@ -1174,7 +1054,7 @@
     },
     "FC Fleury 91": {
       "name": "FC Fleury 91",
-      "checkedAt": "2027-01-01T19:28:02.266Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1186,7 +1066,7 @@
     },
     "FC Porto": {
       "name": "FC Porto",
-      "checkedAt": "2027-01-01T19:28:02.266Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": {
@@ -1209,7 +1089,7 @@
     },
     "Fiorentina": {
       "name": "Fiorentina",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1221,7 +1101,7 @@
     },
     "Fleetwood Town": {
       "name": "Fleetwood Town",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1233,7 +1113,43 @@
     },
     "Frosinone": {
       "name": "Frosinone",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Fulham": {
+      "name": "Fulham",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Genoa": {
+      "name": "Genoa",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Getafe": {
+      "name": "Getafe",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1245,7 +1161,7 @@
     },
     "Gil Vicente": {
       "name": "Gil Vicente",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1257,7 +1173,19 @@
     },
     "Girona": {
       "name": "Girona",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Granada": {
+      "name": "Granada",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1269,7 +1197,7 @@
     },
     "Huddersfield Town": {
       "name": "Huddersfield Town",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1279,9 +1207,9 @@
       "gdeltNews": [],
       "gdeltCheckedAt": null
     },
-    "Internazionale": {
-      "name": "Internazionale",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+    "Hull City": {
+      "name": "Hull City",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1293,19 +1221,7 @@
     },
     "Juventus": {
       "name": "Juventus",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
-      "newsStatus": "error",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Lazio": {
-      "name": "Lazio",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1317,7 +1233,7 @@
     },
     "Lecce": {
       "name": "Lecce",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1329,7 +1245,7 @@
     },
     "Leeds United": {
       "name": "Leeds United",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1341,7 +1257,7 @@
     },
     "Leganés": {
       "name": "Leganés",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1353,7 +1269,7 @@
     },
     "Leicester City": {
       "name": "Leicester City",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1365,7 +1281,7 @@
     },
     "Levante": {
       "name": "Levante",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1377,7 +1293,7 @@
     },
     "Leyton Orient": {
       "name": "Leyton Orient",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1389,7 +1305,7 @@
     },
     "Lincoln City": {
       "name": "Lincoln City",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1401,7 +1317,7 @@
     },
     "Lommel SK": {
       "name": "Lommel SK",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1413,7 +1329,19 @@
     },
     "Luton Town": {
       "name": "Luton Town",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Málaga": {
+      "name": "Málaga",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1425,7 +1353,7 @@
     },
     "Manchester City": {
       "name": "Manchester City",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1437,7 +1365,7 @@
     },
     "Manchester United": {
       "name": "Manchester United",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1449,7 +1377,7 @@
     },
     "Mansfield Town": {
       "name": "Mansfield Town",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1461,7 +1389,7 @@
     },
     "Mantova": {
       "name": "Mantova",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1473,19 +1401,7 @@
     },
     "Maritimo": {
       "name": "Maritimo",
-      "checkedAt": "2027-01-01T19:28:02.271Z",
-      "newsStatus": "error",
-      "news": [],
-      "image": null,
-      "officialUrl": null,
-      "entityUrl": null,
-      "sourceVersion": "open-news-v2-no-rss",
-      "gdeltNews": [],
-      "gdeltCheckedAt": null
-    },
-    "Marseille": {
-      "name": "Marseille",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1497,7 +1413,7 @@
     },
     "Metz": {
       "name": "Metz",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1509,7 +1425,7 @@
     },
     "Middlesbrough": {
       "name": "Middlesbrough",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1521,7 +1437,7 @@
     },
     "Millwall": {
       "name": "Millwall",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1533,7 +1449,7 @@
     },
     "Milton Keynes Dons": {
       "name": "Milton Keynes Dons",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1545,7 +1461,7 @@
     },
     "Modena": {
       "name": "Modena",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1555,9 +1471,9 @@
       "gdeltNews": [],
       "gdeltCheckedAt": null
     },
-    "Montpellier": {
-      "name": "Montpellier",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+    "Monza": {
+      "name": "Monza",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1569,7 +1485,7 @@
     },
     "Napoli": {
       "name": "Napoli",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1581,7 +1497,7 @@
     },
     "Newcastle United": {
       "name": "Newcastle United",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1593,7 +1509,19 @@
     },
     "Norwich City": {
       "name": "Norwich City",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Nottingham Forest": {
+      "name": "Nottingham Forest",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1605,7 +1533,7 @@
     },
     "Notts County": {
       "name": "Notts County",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1617,7 +1545,7 @@
     },
     "OL Lyonnes": {
       "name": "OL Lyonnes",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1629,7 +1557,7 @@
     },
     "Oldham Athletic": {
       "name": "Oldham Athletic",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1641,7 +1569,7 @@
     },
     "Osasuna": {
       "name": "Osasuna",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1653,7 +1581,7 @@
     },
     "Oxford United": {
       "name": "Oxford United",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1665,7 +1593,7 @@
     },
     "Padova": {
       "name": "Padova",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1677,7 +1605,7 @@
     },
     "Palermo": {
       "name": "Palermo",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1689,7 +1617,7 @@
     },
     "Parma": {
       "name": "Parma",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.108Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1701,7 +1629,7 @@
     },
     "Peterborough United": {
       "name": "Peterborough United",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1713,7 +1641,7 @@
     },
     "Plymouth Argyle": {
       "name": "Plymouth Argyle",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1725,7 +1653,7 @@
     },
     "Portsmouth": {
       "name": "Portsmouth",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1737,7 +1665,7 @@
     },
     "Preston North End": {
       "name": "Preston North End",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1749,7 +1677,7 @@
     },
     "Queens Park Rangers": {
       "name": "Queens Park Rangers",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1761,7 +1689,7 @@
     },
     "RAAL La Louvière": {
       "name": "RAAL La Louvière",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1773,7 +1701,19 @@
     },
     "Racing Genk": {
       "name": "Racing Genk",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Racing Santander": {
+      "name": "Racing Santander",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1785,7 +1725,7 @@
     },
     "Rayo Vallecano": {
       "name": "Rayo Vallecano",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1797,7 +1737,7 @@
     },
     "RC Celta Fortuna": {
       "name": "RC Celta Fortuna",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": {
@@ -1820,7 +1760,7 @@
     },
     "Reading": {
       "name": "Reading",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1832,7 +1772,19 @@
     },
     "Real Betis": {
       "name": "Real Betis",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Real Madrid": {
+      "name": "Real Madrid",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1844,7 +1796,7 @@
     },
     "Real Oviedo": {
       "name": "Real Oviedo",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1856,7 +1808,7 @@
     },
     "Real Sociedad": {
       "name": "Real Sociedad",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1868,7 +1820,7 @@
     },
     "Real Valladolid": {
       "name": "Real Valladolid",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1880,7 +1832,7 @@
     },
     "Rio Ave": {
       "name": "Rio Ave",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,
@@ -1892,7 +1844,55 @@
     },
     "Rotherham United": {
       "name": "Rotherham United",
-      "checkedAt": "2027-01-01T19:28:02.272Z",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Royal Charleroi SC": {
+      "name": "Royal Charleroi SC",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Saint-Étienne": {
+      "name": "Saint-Étienne",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Santa Clara": {
+      "name": "Santa Clara",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
+      "newsStatus": "error",
+      "news": [],
+      "image": null,
+      "officialUrl": null,
+      "entityUrl": null,
+      "sourceVersion": "open-news-v2-no-rss",
+      "gdeltNews": [],
+      "gdeltCheckedAt": null
+    },
+    "Sevilla": {
+      "name": "Sevilla",
+      "checkedAt": "2027-01-02T09:58:18.109Z",
       "newsStatus": "error",
       "news": [],
       "image": null,

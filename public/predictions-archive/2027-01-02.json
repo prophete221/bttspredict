@@ -200,7 +200,7 @@
               "line": 2.5,
               "probability": 0.62,
               "confidence": "medium",
-              "reason": "Arsenal affiche une moyenne de 3 buts marqués sur ses 5 derniers matchs.",
+              "reason": "L'équipe à domicile affiche une moyenne de 3.00 buts marqués sur ses 5 matchs récents.",
               "sample_size": 5
             }
           }
@@ -211,7 +211,7 @@
             "line": 4.5,
             "probability": 0.62,
             "confidence": "medium",
-            "reason": "Arsenal a une moyenne de 6 corners sur 3 matchs.",
+            "reason": "L'équipe à domicile enregistre une moyenne de 6.00 corners sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -219,15 +219,15 @@
             "line": 2.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Ipswich Town a une moyenne de 1.33 corners sur 3 matchs.",
+            "reason": "L'équipe extérieure totalise une moyenne de 1.33 corner sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners est de 7.33, proche de la ligne de 8.5.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La somme des moyennes de corners des deux équipes atteint 7.33 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -235,25 +235,25 @@
           "home": {
             "selection": "Under",
             "line": 2.5,
-            "probability": 0.58,
-            "confidence": "low",
-            "reason": "Arsenal a une moyenne de 2 cartons sur 3 matchs.",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "L'équipe à domicile affiche une moyenne de 2.00 cartons sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 2.5,
-            "probability": 0.6,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Ipswich Town a une moyenne de 1.67 cartons sur 3 matchs.",
+            "reason": "L'équipe extérieure présente une moyenne de 1.67 carton sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.62,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 3.67 sur un échantillon de 3 matchs.",
+            "reason": "La somme des moyennes de cartons des deux équipes atteint 3.67 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -267,25 +267,37 @@
             "selection": "Anytime scorer",
             "probability": 0.6,
             "confidence": "medium",
-            "reason": "Kai Havertz a inscrit 3 buts lors de 3 matchs différents sur la période récente."
+            "reason": "A inscrit 3 buts lors de 3 matchs récents listés."
+          },
+          {
+            "name": "Piero Hincapié",
+            "team": "Arsenal",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.52,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts lors de 2 matchs récents listés."
           }
         ],
         "exact_score": {
           "score": "3-0",
-          "probability": 0.45,
-          "confidence": "low",
-          "reason": "Fondé sur la moyenne de 3 buts d'Arsenal et le faible rendement offensif d'Ipswich Town.",
+          "probability": 0.48,
+          "confidence": "medium",
+          "reason": "Basé sur la moyenne de 3.00 buts marqués à domicile et 0.25 but marqué à l'extérieur.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Arsenal affiche un taux BTTS observé de 1.00 sur un échantillon de 5 matchs.",
-      "ai_analysis": "Le taux BTTS observé de 1.00 pour Arsenal soutient le choix 'Yes' malgré la faiblesse offensive d'Ipswich Town qui n'a inscrit qu'1 seul but sur ses 5 derniers matchs. La défense d'Arsenal a encaissé 6 buts sur la période, ouvrant des opportunités. L'échantillon de 5 matchs reste le socle de cette analyse.",
-      "ai_analysis_en": "Arsenal's observed BTTS rate of 1.00 supports the 'Yes' selection despite Ipswich Town's offensive weakness of only 1 goal in their last 5 matches. Arsenal's defense conceded 6 goals over the period, creating opportunities. The 5-match sample remains the foundation of this analysis.",
-      "ai_form_summary": "Arsenal affiche un bilan de 3W-2D-0L avec 11 buts marqués et 6 encaissés sur 5 matchs.",
-      "ai_form_summary_en": "Arsenal shows a record of 3W-2D-0L with 11 goals scored and 6 conceded over 5 matches.",
+      "ai_key_fact": "Le taux BTTS observé global est de 60.0 pourcent, avec une défense extérieure ayant concédé 13 buts.",
+      "ai_analysis": "Cette rencontre oppose Arsenal à Ipswich Town. Le taux BTTS observé atteint 60.0 pourcent, et l'équipe locale présente un taux de 100.0 pourcent de matchs avec les deux équipes marquantes sur sa forme récente. Néanmoins, la faible production offensive de l'équipe extérieure, limitée à 1 but sur ses 5 derniers matchs, constitue un risque non négligeable pour ce marché.",
+      "ai_analysis_en": "This fixture pits Arsenal against Ipswich Town. The observed BTTS rate reaches 60.0 percent, and the home side shows a 100.0 percent BTTS rate in its recent form. Nevertheless, the low attacking output of the away side, limited to 1 goal in its last 5 matches, presents a notable risk for this market.",
+      "ai_form_summary": "Arsenal totalise 3 victoires et 2 nuls sur ses 5 derniers matchs, tandis qu'Ipswich Town enregistre 0 victoire, 1 nul et 4 défaites.",
+      "ai_form_summary_en": "Arsenal records 3 wins and 2 draws in its last 5 matches, while Ipswich Town registers 0 wins, 1 draw and 4 losses.",
       "ai_reasons": [
-        "Le taux BTTS observé est de 1.00 pour Arsenal sur ses 5 derniers matchs.",
-        "Arsenal a concédé 6 buts lors de ses 5 derniers matchs de forme."
+        "Le taux BTTS observé est de 60.0 pourcent sur les échantillons récents fournis.",
+        "L'équipe à domicile affiche un taux de matchs avec les deux équipes marquantes de 100.0 pourcent sur sa forme récente.",
+        "L'équipe extérieure a encaissé 13 buts lors de ses 5 derniers matchs récents."
       ],
       "ai_risks": [
         "L'équipe extérieure affiche un taux BTTS observé de seulement 0.2 sur ses 5 derniers matchs."
@@ -836,9 +848,9 @@
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.58,
               "confidence": "medium",
-              "reason": "Brentford affiche une moyenne de 1.75 buts marqués sur ses matchs récents.",
+              "reason": "L'équipe à domicile présente une moyenne de 1.75 but marqué sur ses 5 matchs récents.",
               "sample_size": 5
             }
           },
@@ -846,9 +858,9 @@
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.65,
+              "probability": 0.62,
               "confidence": "medium",
-              "reason": "Crystal Palace affiche une moyenne de 2 buts marqués sur ses matchs récents.",
+              "reason": "L'équipe extérieure affiche une moyenne de 2.00 buts marqués sur ses 5 matchs récents.",
               "sample_size": 5
             }
           }
@@ -857,9 +869,9 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
-            "confidence": "medium",
-            "reason": "Brentford a une moyenne de 5 corners sur 3 matchs.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "L'équipe à domicile enregistre une moyenne de 5.00 corners sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -867,15 +879,15 @@
             "line": 2.5,
             "probability": 0.6,
             "confidence": "medium",
-            "reason": "Crystal Palace a une moyenne de 2 corners sur 3 matchs.",
+            "reason": "L'équipe extérieure totalise une moyenne de 2.00 corners sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
-            "selection": "Under",
-            "line": 9.5,
-            "probability": 0.55,
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.52,
             "confidence": "low",
-            "reason": "La somme des moyennes de corners est de 7 sur un échantillon de 3 matchs.",
+            "reason": "La somme des moyennes de corners des deux équipes atteint 7.00 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -885,23 +897,23 @@
             "line": 1.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Brentford a une moyenne de 0.67 cartons sur 3 matchs.",
+            "reason": "L'équipe à domicile affiche une moyenne de 0.67 carton sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.68,
+            "line": 2.5,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "Crystal Palace a une moyenne de 2.67 cartons sur 3 matchs.",
+            "reason": "L'équipe extérieure présente une moyenne de 2.67 cartons sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
+            "probability": 0.58,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 3.34 sur un échantillon de 3 matchs.",
+            "reason": "La somme des moyennes de cartons des deux équipes atteint 3.34 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -913,9 +925,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.58,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Igor Thiago a marqué 3 buts lors de 2 matchs récents."
+            "reason": "A inscrit 3 buts lors de 2 matchs récents listés."
           },
           {
             "name": "Darío Osorio",
@@ -924,28 +936,28 @@
             "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.52,
+            "probability": 0.5,
             "confidence": "low",
-            "reason": "Darío Osorio a inscrit 2 buts sur la période récente."
+            "reason": "A inscrit 2 buts lors de 1 match récent listé."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.4,
+          "probability": 0.42,
           "confidence": "low",
-          "reason": "Soutenu par les moyennes de buts de 1.75 et 2 et les taux BTTS élevés.",
+          "reason": "Basé sur les moyennes de buts observées de 1.75 à domicile et 2.00 à l'extérieur.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Crystal Palace affiche un taux BTTS observé de 0.80 sur un échantillon de 5 matchs.",
-      "ai_analysis": "Le taux BTTS observé de 0.80 de Crystal Palace associé au taux de 0.60 de Brentford indique une forte probabilité que les deux équipes marquent. Crystal Palace a inscrit 8 buts et encaissé 9 buts sur ses 5 derniers matchs. L'échantillon de 5 matchs étaye solidement cette sélection.",
-      "ai_analysis_en": "Crystal Palace's observed BTTS rate of 0.80 combined with Brentford's 0.60 indicates a strong probability that both teams will score. Crystal Palace scored 8 goals and conceded 9 in its last 5 matches. The 5-match sample solidly supports this selection.",
-      "ai_form_summary": "Brentford affiche un bilan de 2W-2D-1L avec 7 buts marqués et 6 encaissés sur 5 matchs.",
-      "ai_form_summary_en": "Brentford shows a record of 2W-2D-1L with 7 goals scored and 6 conceded over 5 matches.",
+      "ai_key_fact": "Le taux BTTS observé global est de 70.0 pourcent, avec 80.0 pourcent pour l'équipe extérieure.",
+      "ai_analysis": "Cette confrontation entre Brentford et Crystal Palace présente de solides indicateurs pour le marché des deux équipes marquantes. Le taux BTTS observé s'établit à 70.0 pourcent, porté par les performances de l'équipe extérieure qui affiche un taux de 80.0 pourcent sur ses 5 derniers matchs. Malgré quelques clean sheets passées, la configuration suggère des opportunités de part et d'autre.",
+      "ai_analysis_en": "This fixture between Brentford and Crystal Palace presents strong indicators for the both teams to score market. The observed BTTS rate stands at 70.0 percent, driven by the away side which records an 80.0 percent rate across its last 5 matches. Despite some past clean sheets, the setup suggests scoring opportunities for both teams.",
+      "ai_form_summary": "Brentford affiche 2 victoires, 2 nuls et 1 défaite sur ses 5 derniers matchs, tandis que Crystal Palace compte 1 victoire, 3 nuls et 1 défaite.",
+      "ai_form_summary_en": "Brentford displays 2 wins, 2 draws and 1 loss in its last 5 matches, while Crystal Palace records 1 win, 3 draws and 1 loss.",
       "ai_reasons": [
-        "Le taux BTTS observé est de 0.80 pour Crystal Palace sur ses 5 derniers matchs.",
-        "Le taux BTTS observé est de 0.60 pour Brentford sur ses 5 derniers matchs.",
-        "Crystal Palace a marqué 8 buts et en a encaissé 9 sur ses 5 derniers matchs."
+        "Le taux BTTS observé est de 70.0 pourcent sur l'ensemble des données.",
+        "L'équipe extérieure affiche un taux BTTS observé de 80.0 pourcent sur ses 5 derniers matchs récents.",
+        "L'équipe à domicile présente un taux BTTS observé de 60.0 pourcent."
       ],
       "ai_risks": [
         "L'équipe à domicile a enregistré un score de 0-0 récemment contre Ipswich Town."
@@ -2583,7 +2595,8 @@
       "bttsProb": 0.58,
       "prediction": "Oui",
       "proba": 0.58,
-      "confidence": 58
+      "confidence": 58,
+      "status": "PENDING"
     },
     {
       "id": "realvall-vs-burgos-2027-01-02",
@@ -2891,7 +2904,8 @@
       "bttsProb": 0.6,
       "prediction": "Oui",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "granada-vs-almera-2027-01-02",
@@ -3183,7 +3197,8 @@
       "bttsProb": 0.6,
       "prediction": "Non",
       "proba": 0.6,
-      "confidence": 60
+      "confidence": 60,
+      "status": "PENDING"
     },
     {
       "id": "cagliari-vs-genoa-2027-01-02",
@@ -3482,7 +3497,8 @@
       "bttsProb": 0.7,
       "prediction": "Non",
       "proba": 0.7,
-      "confidence": 70
+      "confidence": 70,
+      "status": "PENDING"
     },
     {
       "id": "chelsea-vs-newcastl-2027-01-03",
@@ -6552,7 +6568,8 @@
       "over25Prob": 0.55,
       "prediction": "Oui",
       "proba": 0.55,
-      "confidence": 55
+      "confidence": 55,
+      "status": "PENDING"
     },
     {
       "id": "racingsa-vs-athletic-2027-01-03",
@@ -15522,6 +15539,363 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
+      "status": "PENDING"
+    },
+    {
+      "id": "liverpoo-vs-coventry-2027-01-02",
+      "match": "Liverpool vs Coventry City",
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "type": "BTTS",
+      "time": "15:00",
+      "matchSemantic": "liverpoo-vs-coventry-2027-01-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 0.75,
+      "xgTotal": 2.75,
+      "formBTTS": 60,
+      "analysis": "Liverpool : forme N-V-N-D-V (2V 2N 1D, 5 buts marqués / 6 encaissés sur 5) · Coventry City : forme D-N-D-D-V (1V 1N 3D, 5 buts marqués / 13 encaissés sur 5). Classement : Liverpool 4e (30 pts), Coventry City 16e (16 pts). Moyennes de buts observées : 2.75. BTTS 60.0%; Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.26 / N: 6.5 / 2: 9. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 2,
+        "awayLambda": 0.75,
+        "xgTotal": 2.75
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.26,
+        "draw": 6.5,
+        "away": 9,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-N-D-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 8,
+        "cornersSample": 3,
+        "cardsForAvg": 2.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "249524",
+            "name": "Cody Gakpo",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "249299",
+            "name": "Alexis Mac Allister",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "257206",
+            "name": "Dominik Szoboszlai",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "D-N-D-D-V",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 13,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 4,
+        "cornersSample": 3,
+        "cardsForAvg": 1.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "246954",
+            "name": "Ephron Mason-Clark",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "240495",
+            "name": "Brandon Thomas-Asante",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "302002",
+            "name": "Tatsuhiro Sakamoto",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-30",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "5-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-26",
+          "opponent": "Hull City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Tottenham Hotspur",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Chelsea",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-30",
+          "opponent": "Brentford",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-27",
+          "opponent": "Chelsea",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "AFC Bournemouth",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-13",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "0-6",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Manchester United",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 30,
+        "played": 17,
+        "gf": 24,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 16,
+        "points": 16,
+        "played": 17,
+        "gf": 18,
+        "ga": 37
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 2,
+      "awayLambda": 0.75,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v3",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.62,
+              "confidence": "medium",
+              "reason": "L'équipe à domicile présente une moyenne de 2.00 buts marqués sur ses 5 matchs récents.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.58,
+              "confidence": "medium",
+              "reason": "L'équipe extérieure affiche une moyenne de 0.67 but marqué sur ses 5 matchs récents.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.62,
+            "confidence": "medium",
+            "reason": "L'équipe à domicile enregistre une moyenne de 6.67 corners sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "L'équipe extérieure totalise une moyenne de 3.33 corners sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.58,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners des deux équipes atteint 10.00 sur les échantillons disponibles.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "L'équipe à domicile affiche une moyenne de 2.33 cartons sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.62,
+            "confidence": "medium",
+            "reason": "L'équipe extérieure présente une moyenne de 1.67 carton sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.58,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons des deux équipes atteint 4.00 sur les échantillons disponibles.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Florian Wirtz",
+            "team": "Liverpool",
+            "goals_recent": 4,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A inscrit 4 buts lors de 2 matchs récents listés."
+          },
+          {
+            "name": "Dominik Szoboszlai",
+            "team": "Liverpool",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.55,
+            "confidence": "medium",
+            "reason": "A inscrit 3 buts lors de 2 matchs récents listés."
+          }
+        ],
+        "exact_score": {
+          "score": "3-1",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Basé sur la moyenne de 2.00 buts marqués à domicile et 0.67 but marqué à l'extérieur.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux BTTS observé global est de 70.0 pourcent, avec 80.0 pourcent pour l'équipe extérieure.",
+      "ai_analysis": "Cette affiche entre Liverpool et Coventry City s'appuie sur un taux BTTS observé élevé de 70.0 pourcent. L'équipe extérieure affiche notamment un taux de 80.0 pourcent de matchs avec les deux équipes marquantes sur sa forme récente, malgré des difficultés défensives marquées par 16 buts encaissés. Les données suggèrent que les deux formations devraient trouver le chemin des filets.",
+      "ai_analysis_en": "This fixture between Liverpool and Coventry City is supported by a high observed BTTS rate of 70.0 percent. The away side notably records an 80.0 percent BTTS rate in its recent form, despite defensive struggles marked by 16 goals conceded. The data suggests both teams should find the back of the net.",
+      "ai_form_summary": "Liverpool totalise 2 victoires, 2 nuls et 1 défaite sur ses 5 derniers matchs, tandis que Coventry City compte 0 victoire, 1 nul et 4 défaites.",
+      "ai_form_summary_en": "Liverpool records 2 wins, 2 draws and 1 loss in its last 5 matches, while Coventry City registers 0 wins, 1 draw and 4 losses.",
+      "ai_reasons": [
+        "Le taux BTTS observé est de 70.0 pourcent sur l'ensemble des données.",
+        "L'équipe extérieure présente un taux BTTS observé de 80.0 pourcent sur ses 5 derniers matchs récents.",
+        "L'équipe à domicile affiche un taux BTTS observé de 60.0 pourcent."
+      ],
+      "ai_risks": [
+        "L'équipe extérieure a enregistré une défaite 0-6 contre Aston Villa le 2026-12-13 sans marquer."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v3",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58,
       "status": "PENDING"
     }
   ],
@@ -16883,7 +17257,7 @@
               "line": 2.5,
               "probability": 0.62,
               "confidence": "medium",
-              "reason": "Arsenal affiche une moyenne de 3 buts marqués sur ses 5 derniers matchs.",
+              "reason": "L'équipe à domicile affiche une moyenne de 3.00 buts marqués sur ses 5 matchs récents.",
               "sample_size": 5
             }
           }
@@ -16894,7 +17268,7 @@
             "line": 4.5,
             "probability": 0.62,
             "confidence": "medium",
-            "reason": "Arsenal a une moyenne de 6 corners sur 3 matchs.",
+            "reason": "L'équipe à domicile enregistre une moyenne de 6.00 corners sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -16902,15 +17276,15 @@
             "line": 2.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Ipswich Town a une moyenne de 1.33 corners sur 3 matchs.",
+            "reason": "L'équipe extérieure totalise une moyenne de 1.33 corner sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 8.5,
-            "probability": 0.6,
-            "confidence": "medium",
-            "reason": "La somme des moyennes de corners est de 7.33, proche de la ligne de 8.5.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "La somme des moyennes de corners des deux équipes atteint 7.33 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -16918,25 +17292,25 @@
           "home": {
             "selection": "Under",
             "line": 2.5,
-            "probability": 0.58,
-            "confidence": "low",
-            "reason": "Arsenal a une moyenne de 2 cartons sur 3 matchs.",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "L'équipe à domicile affiche une moyenne de 2.00 cartons sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Under",
             "line": 2.5,
-            "probability": 0.6,
+            "probability": 0.65,
             "confidence": "medium",
-            "reason": "Ipswich Town a une moyenne de 1.67 cartons sur 3 matchs.",
+            "reason": "L'équipe extérieure présente une moyenne de 1.67 carton sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Under",
             "line": 4.5,
-            "probability": 0.62,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 3.67 sur un échantillon de 3 matchs.",
+            "reason": "La somme des moyennes de cartons des deux équipes atteint 3.67 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -16950,25 +17324,37 @@
             "selection": "Anytime scorer",
             "probability": 0.6,
             "confidence": "medium",
-            "reason": "Kai Havertz a inscrit 3 buts lors de 3 matchs différents sur la période récente."
+            "reason": "A inscrit 3 buts lors de 3 matchs récents listés."
+          },
+          {
+            "name": "Piero Hincapié",
+            "team": "Arsenal",
+            "goals_recent": 2,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.52,
+            "confidence": "low",
+            "reason": "A inscrit 2 buts lors de 2 matchs récents listés."
           }
         ],
         "exact_score": {
           "score": "3-0",
-          "probability": 0.45,
-          "confidence": "low",
-          "reason": "Fondé sur la moyenne de 3 buts d'Arsenal et le faible rendement offensif d'Ipswich Town.",
+          "probability": 0.48,
+          "confidence": "medium",
+          "reason": "Basé sur la moyenne de 3.00 buts marqués à domicile et 0.25 but marqué à l'extérieur.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Arsenal affiche un taux BTTS observé de 1.00 sur un échantillon de 5 matchs.",
-      "ai_analysis": "Le taux BTTS observé de 1.00 pour Arsenal soutient le choix 'Yes' malgré la faiblesse offensive d'Ipswich Town qui n'a inscrit qu'1 seul but sur ses 5 derniers matchs. La défense d'Arsenal a encaissé 6 buts sur la période, ouvrant des opportunités. L'échantillon de 5 matchs reste le socle de cette analyse.",
-      "ai_analysis_en": "Arsenal's observed BTTS rate of 1.00 supports the 'Yes' selection despite Ipswich Town's offensive weakness of only 1 goal in their last 5 matches. Arsenal's defense conceded 6 goals over the period, creating opportunities. The 5-match sample remains the foundation of this analysis.",
-      "ai_form_summary": "Arsenal affiche un bilan de 3W-2D-0L avec 11 buts marqués et 6 encaissés sur 5 matchs.",
-      "ai_form_summary_en": "Arsenal shows a record of 3W-2D-0L with 11 goals scored and 6 conceded over 5 matches.",
+      "ai_key_fact": "Le taux BTTS observé global est de 60.0 pourcent, avec une défense extérieure ayant concédé 13 buts.",
+      "ai_analysis": "Cette rencontre oppose Arsenal à Ipswich Town. Le taux BTTS observé atteint 60.0 pourcent, et l'équipe locale présente un taux de 100.0 pourcent de matchs avec les deux équipes marquantes sur sa forme récente. Néanmoins, la faible production offensive de l'équipe extérieure, limitée à 1 but sur ses 5 derniers matchs, constitue un risque non négligeable pour ce marché.",
+      "ai_analysis_en": "This fixture pits Arsenal against Ipswich Town. The observed BTTS rate reaches 60.0 percent, and the home side shows a 100.0 percent BTTS rate in its recent form. Nevertheless, the low attacking output of the away side, limited to 1 goal in its last 5 matches, presents a notable risk for this market.",
+      "ai_form_summary": "Arsenal totalise 3 victoires et 2 nuls sur ses 5 derniers matchs, tandis qu'Ipswich Town enregistre 0 victoire, 1 nul et 4 défaites.",
+      "ai_form_summary_en": "Arsenal records 3 wins and 2 draws in its last 5 matches, while Ipswich Town registers 0 wins, 1 draw and 4 losses.",
       "ai_reasons": [
-        "Le taux BTTS observé est de 1.00 pour Arsenal sur ses 5 derniers matchs.",
-        "Arsenal a concédé 6 buts lors de ses 5 derniers matchs de forme."
+        "Le taux BTTS observé est de 60.0 pourcent sur les échantillons récents fournis.",
+        "L'équipe à domicile affiche un taux de matchs avec les deux équipes marquantes de 100.0 pourcent sur sa forme récente.",
+        "L'équipe extérieure a encaissé 13 buts lors de ses 5 derniers matchs récents."
       ],
       "ai_risks": [
         "L'équipe extérieure affiche un taux BTTS observé de seulement 0.2 sur ses 5 derniers matchs."
@@ -17519,9 +17905,9 @@
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.6,
+              "probability": 0.58,
               "confidence": "medium",
-              "reason": "Brentford affiche une moyenne de 1.75 buts marqués sur ses matchs récents.",
+              "reason": "L'équipe à domicile présente une moyenne de 1.75 but marqué sur ses 5 matchs récents.",
               "sample_size": 5
             }
           },
@@ -17529,9 +17915,9 @@
             "over_1_5": {
               "selection": "Over",
               "line": 1.5,
-              "probability": 0.65,
+              "probability": 0.62,
               "confidence": "medium",
-              "reason": "Crystal Palace affiche une moyenne de 2 buts marqués sur ses matchs récents.",
+              "reason": "L'équipe extérieure affiche une moyenne de 2.00 buts marqués sur ses 5 matchs récents.",
               "sample_size": 5
             }
           }
@@ -17540,9 +17926,9 @@
           "home": {
             "selection": "Over",
             "line": 4.5,
-            "probability": 0.58,
-            "confidence": "medium",
-            "reason": "Brentford a une moyenne de 5 corners sur 3 matchs.",
+            "probability": 0.55,
+            "confidence": "low",
+            "reason": "L'équipe à domicile enregistre une moyenne de 5.00 corners sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
@@ -17550,15 +17936,15 @@
             "line": 2.5,
             "probability": 0.6,
             "confidence": "medium",
-            "reason": "Crystal Palace a une moyenne de 2 corners sur 3 matchs.",
+            "reason": "L'équipe extérieure totalise une moyenne de 2.00 corners sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
-            "selection": "Under",
-            "line": 9.5,
-            "probability": 0.55,
+            "selection": "Over",
+            "line": 8.5,
+            "probability": 0.52,
             "confidence": "low",
-            "reason": "La somme des moyennes de corners est de 7 sur un échantillon de 3 matchs.",
+            "reason": "La somme des moyennes de corners des deux équipes atteint 7.00 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -17568,23 +17954,23 @@
             "line": 1.5,
             "probability": 0.65,
             "confidence": "medium",
-            "reason": "Brentford a une moyenne de 0.67 cartons sur 3 matchs.",
+            "reason": "L'équipe à domicile affiche une moyenne de 0.67 carton sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "away": {
             "selection": "Over",
-            "line": 1.5,
-            "probability": 0.68,
+            "line": 2.5,
+            "probability": 0.6,
             "confidence": "medium",
-            "reason": "Crystal Palace a une moyenne de 2.67 cartons sur 3 matchs.",
+            "reason": "L'équipe extérieure présente une moyenne de 2.67 cartons sur un échantillon de 3 matchs.",
             "sample_size": 3
           },
           "total": {
             "selection": "Over",
             "line": 3.5,
-            "probability": 0.6,
+            "probability": 0.58,
             "confidence": "medium",
-            "reason": "La somme des moyennes de cartons est de 3.34 sur un échantillon de 3 matchs.",
+            "reason": "La somme des moyennes de cartons des deux équipes atteint 3.34 sur les échantillons disponibles.",
             "sample_size": 3
           }
         },
@@ -17596,9 +17982,9 @@
             "matches_with_goal": 2,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.58,
+            "probability": 0.55,
             "confidence": "medium",
-            "reason": "Igor Thiago a marqué 3 buts lors de 2 matchs récents."
+            "reason": "A inscrit 3 buts lors de 2 matchs récents listés."
           },
           {
             "name": "Darío Osorio",
@@ -17607,28 +17993,28 @@
             "matches_with_goal": 1,
             "lineup_confirmed": false,
             "selection": "Anytime scorer",
-            "probability": 0.52,
+            "probability": 0.5,
             "confidence": "low",
-            "reason": "Darío Osorio a inscrit 2 buts sur la période récente."
+            "reason": "A inscrit 2 buts lors de 1 match récent listé."
           }
         ],
         "exact_score": {
           "score": "2-2",
-          "probability": 0.4,
+          "probability": 0.42,
           "confidence": "low",
-          "reason": "Soutenu par les moyennes de buts de 1.75 et 2 et les taux BTTS élevés.",
+          "reason": "Basé sur les moyennes de buts observées de 1.75 à domicile et 2.00 à l'extérieur.",
           "sample_size": 5
         }
       },
-      "ai_key_fact": "Crystal Palace affiche un taux BTTS observé de 0.80 sur un échantillon de 5 matchs.",
-      "ai_analysis": "Le taux BTTS observé de 0.80 de Crystal Palace associé au taux de 0.60 de Brentford indique une forte probabilité que les deux équipes marquent. Crystal Palace a inscrit 8 buts et encaissé 9 buts sur ses 5 derniers matchs. L'échantillon de 5 matchs étaye solidement cette sélection.",
-      "ai_analysis_en": "Crystal Palace's observed BTTS rate of 0.80 combined with Brentford's 0.60 indicates a strong probability that both teams will score. Crystal Palace scored 8 goals and conceded 9 in its last 5 matches. The 5-match sample solidly supports this selection.",
-      "ai_form_summary": "Brentford affiche un bilan de 2W-2D-1L avec 7 buts marqués et 6 encaissés sur 5 matchs.",
-      "ai_form_summary_en": "Brentford shows a record of 2W-2D-1L with 7 goals scored and 6 conceded over 5 matches.",
+      "ai_key_fact": "Le taux BTTS observé global est de 70.0 pourcent, avec 80.0 pourcent pour l'équipe extérieure.",
+      "ai_analysis": "Cette confrontation entre Brentford et Crystal Palace présente de solides indicateurs pour le marché des deux équipes marquantes. Le taux BTTS observé s'établit à 70.0 pourcent, porté par les performances de l'équipe extérieure qui affiche un taux de 80.0 pourcent sur ses 5 derniers matchs. Malgré quelques clean sheets passées, la configuration suggère des opportunités de part et d'autre.",
+      "ai_analysis_en": "This fixture between Brentford and Crystal Palace presents strong indicators for the both teams to score market. The observed BTTS rate stands at 70.0 percent, driven by the away side which records an 80.0 percent rate across its last 5 matches. Despite some past clean sheets, the setup suggests scoring opportunities for both teams.",
+      "ai_form_summary": "Brentford affiche 2 victoires, 2 nuls et 1 défaite sur ses 5 derniers matchs, tandis que Crystal Palace compte 1 victoire, 3 nuls et 1 défaite.",
+      "ai_form_summary_en": "Brentford displays 2 wins, 2 draws and 1 loss in its last 5 matches, while Crystal Palace records 1 win, 3 draws and 1 loss.",
       "ai_reasons": [
-        "Le taux BTTS observé est de 0.80 pour Crystal Palace sur ses 5 derniers matchs.",
-        "Le taux BTTS observé est de 0.60 pour Brentford sur ses 5 derniers matchs.",
-        "Crystal Palace a marqué 8 buts et en a encaissé 9 sur ses 5 derniers matchs."
+        "Le taux BTTS observé est de 70.0 pourcent sur l'ensemble des données.",
+        "L'équipe extérieure affiche un taux BTTS observé de 80.0 pourcent sur ses 5 derniers matchs récents.",
+        "L'équipe à domicile présente un taux BTTS observé de 60.0 pourcent."
       ],
       "ai_risks": [
         "L'équipe à domicile a enregistré un score de 0-0 récemment contre Ipswich Town."
@@ -32210,6 +32596,363 @@
       "prediction": "Non",
       "proba": 0.55,
       "confidence": 55,
+      "status": "PENDING"
+    },
+    {
+      "id": "liverpoo-vs-coventry-2027-01-02",
+      "match": "Liverpool vs Coventry City",
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "type": "BTTS",
+      "time": "15:00",
+      "matchSemantic": "liverpoo-vs-coventry-2027-01-02",
+      "source": "empirical-form-data",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "tier": "GOLD",
+      "reliabilityScore": 100,
+      "dataQuality": "HIGH",
+      "dataSource": "ESPN_TEAM_SCHEDULE",
+      "matchCountHome": 8,
+      "matchCountAway": 8,
+      "h2hAvailable": false,
+      "xgHome": 2,
+      "xgAway": 0.75,
+      "xgTotal": 2.75,
+      "formBTTS": 60,
+      "analysis": "Liverpool : forme N-V-N-D-V (2V 2N 1D, 5 buts marqués / 6 encaissés sur 5) · Coventry City : forme D-N-D-D-V (1V 1N 3D, 5 buts marqués / 13 encaissés sur 5). Classement : Liverpool 4e (30 pts), Coventry City 16e (16 pts). Moyennes de buts observées : 2.75. BTTS 60.0%; Over 2.5 60.0%. Affinage AI ensuite. Cotes DraftKings — 1: 1.26 / N: 6.5 / 2: 9. Couverture des données 100%.",
+      "analysisData": {
+        "empiricalBttsRate": 0.6,
+        "empiricalOver25Rate": 0.6,
+        "homeLambda": 2,
+        "awayLambda": 0.75,
+        "xgTotal": 2.75
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "home": 1.26,
+        "draw": 6.5,
+        "away": 9,
+        "over25": null,
+        "under25": null
+      },
+      "oddsSource": "DraftKings",
+      "formHome": {
+        "last5String": "N-V-N-D-V",
+        "wins": 2,
+        "draws": 2,
+        "losses": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 6,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 2,
+        "count": 5,
+        "cornersForAvg": 8,
+        "cornersSample": 3,
+        "cardsForAvg": 2.33,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 2.33,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "249524",
+            "name": "Cody Gakpo",
+            "goals": 2,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "249299",
+            "name": "Alexis Mac Allister",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "257206",
+            "name": "Dominik Szoboszlai",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "formAway": {
+        "last5String": "D-N-D-D-V",
+        "wins": 1,
+        "draws": 1,
+        "losses": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 13,
+        "bttsRate": 0.6,
+        "over25Rate": 0.6,
+        "cleanSheets": 1,
+        "failedToScore": 1,
+        "count": 5,
+        "cornersForAvg": 4,
+        "cornersSample": 3,
+        "cardsForAvg": 1.67,
+        "cardsSample": 3,
+        "yellowCardsForAvg": 1.67,
+        "redCardsForAvg": 0,
+        "playerScorers": [
+          {
+            "id": "246954",
+            "name": "Ephron Mason-Clark",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "240495",
+            "name": "Brandon Thomas-Asante",
+            "goals": 1,
+            "matchesWithGoal": 1
+          },
+          {
+            "id": "302002",
+            "name": "Tatsuhiro Sakamoto",
+            "goals": 1,
+            "matchesWithGoal": 1
+          }
+        ]
+      },
+      "last5Home": [
+        {
+          "date": "2026-12-30",
+          "opponent": "Aston Villa",
+          "venue": "A",
+          "score": "5-2",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-26",
+          "opponent": "Hull City",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "Tottenham Hotspur",
+          "venue": "H",
+          "score": "2-1",
+          "result": "W"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Leeds United",
+          "venue": "H",
+          "score": "0-0",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Chelsea",
+          "venue": "A",
+          "score": "0-3",
+          "result": "L"
+        }
+      ],
+      "last5Away": [
+        {
+          "date": "2026-12-30",
+          "opponent": "Brentford",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-27",
+          "opponent": "Chelsea",
+          "venue": "H",
+          "score": "1-3",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-19",
+          "opponent": "AFC Bournemouth",
+          "venue": "A",
+          "score": "1-1",
+          "result": "D"
+        },
+        {
+          "date": "2026-12-13",
+          "opponent": "Aston Villa",
+          "venue": "H",
+          "score": "0-6",
+          "result": "L"
+        },
+        {
+          "date": "2026-12-05",
+          "opponent": "Manchester United",
+          "venue": "A",
+          "score": "1-3",
+          "result": "L"
+        }
+      ],
+      "standingsHome": {
+        "rank": 4,
+        "points": 30,
+        "played": 17,
+        "gf": 24,
+        "ga": 17
+      },
+      "standingsAway": {
+        "rank": 16,
+        "points": 16,
+        "played": 17,
+        "gf": 18,
+        "ga": 37
+      },
+      "empiricalBttsRate": 0.6,
+      "empiricalOver25Rate": 0.6,
+      "homeLambda": 2,
+      "awayLambda": 0.75,
+      "statsOnly": true,
+      "ai_abstain": false,
+      "ai_market": "BTTS",
+      "ai_extended_markets_version": "gemini-market-expansion-v3",
+      "ai_extended_markets": {
+        "team_goals": {
+          "home": {
+            "over_1_5": {
+              "selection": "Over",
+              "line": 1.5,
+              "probability": 0.62,
+              "confidence": "medium",
+              "reason": "L'équipe à domicile présente une moyenne de 2.00 buts marqués sur ses 5 matchs récents.",
+              "sample_size": 5
+            }
+          },
+          "away": {
+            "over_0_5": {
+              "selection": "Over",
+              "line": 0.5,
+              "probability": 0.58,
+              "confidence": "medium",
+              "reason": "L'équipe extérieure affiche une moyenne de 0.67 but marqué sur ses 5 matchs récents.",
+              "sample_size": 5
+            }
+          }
+        },
+        "corners": {
+          "home": {
+            "selection": "Over",
+            "line": 4.5,
+            "probability": 0.62,
+            "confidence": "medium",
+            "reason": "L'équipe à domicile enregistre une moyenne de 6.67 corners sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 4.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "L'équipe extérieure totalise une moyenne de 3.33 corners sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 9.5,
+            "probability": 0.58,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de corners des deux équipes atteint 10.00 sur les échantillons disponibles.",
+            "sample_size": 3
+          }
+        },
+        "cards": {
+          "home": {
+            "selection": "Over",
+            "line": 1.5,
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "L'équipe à domicile affiche une moyenne de 2.33 cartons sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "away": {
+            "selection": "Under",
+            "line": 2.5,
+            "probability": 0.62,
+            "confidence": "medium",
+            "reason": "L'équipe extérieure présente une moyenne de 1.67 carton sur un échantillon de 3 matchs.",
+            "sample_size": 3
+          },
+          "total": {
+            "selection": "Over",
+            "line": 3.5,
+            "probability": 0.58,
+            "confidence": "medium",
+            "reason": "La somme des moyennes de cartons des deux équipes atteint 4.00 sur les échantillons disponibles.",
+            "sample_size": 3
+          }
+        },
+        "possible_scorers": [
+          {
+            "name": "Florian Wirtz",
+            "team": "Liverpool",
+            "goals_recent": 4,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.6,
+            "confidence": "medium",
+            "reason": "A inscrit 4 buts lors de 2 matchs récents listés."
+          },
+          {
+            "name": "Dominik Szoboszlai",
+            "team": "Liverpool",
+            "goals_recent": 3,
+            "matches_with_goal": 2,
+            "lineup_confirmed": false,
+            "selection": "Anytime scorer",
+            "probability": 0.55,
+            "confidence": "medium",
+            "reason": "A inscrit 3 buts lors de 2 matchs récents listés."
+          }
+        ],
+        "exact_score": {
+          "score": "3-1",
+          "probability": 0.45,
+          "confidence": "low",
+          "reason": "Basé sur la moyenne de 2.00 buts marqués à domicile et 0.67 but marqué à l'extérieur.",
+          "sample_size": 5
+        }
+      },
+      "ai_key_fact": "Le taux BTTS observé global est de 70.0 pourcent, avec 80.0 pourcent pour l'équipe extérieure.",
+      "ai_analysis": "Cette affiche entre Liverpool et Coventry City s'appuie sur un taux BTTS observé élevé de 70.0 pourcent. L'équipe extérieure affiche notamment un taux de 80.0 pourcent de matchs avec les deux équipes marquantes sur sa forme récente, malgré des difficultés défensives marquées par 16 buts encaissés. Les données suggèrent que les deux formations devraient trouver le chemin des filets.",
+      "ai_analysis_en": "This fixture between Liverpool and Coventry City is supported by a high observed BTTS rate of 70.0 percent. The away side notably records an 80.0 percent BTTS rate in its recent form, despite defensive struggles marked by 16 goals conceded. The data suggests both teams should find the back of the net.",
+      "ai_form_summary": "Liverpool totalise 2 victoires, 2 nuls et 1 défaite sur ses 5 derniers matchs, tandis que Coventry City compte 0 victoire, 1 nul et 4 défaites.",
+      "ai_form_summary_en": "Liverpool records 2 wins, 2 draws and 1 loss in its last 5 matches, while Coventry City registers 0 wins, 1 draw and 4 losses.",
+      "ai_reasons": [
+        "Le taux BTTS observé est de 70.0 pourcent sur l'ensemble des données.",
+        "L'équipe extérieure présente un taux BTTS observé de 80.0 pourcent sur ses 5 derniers matchs récents.",
+        "L'équipe à domicile affiche un taux BTTS observé de 60.0 pourcent."
+      ],
+      "ai_risks": [
+        "L'équipe extérieure a enregistré une défaite 0-6 contre Aston Villa le 2026-12-13 sans marquer."
+      ],
+      "ai_confidence": "medium",
+      "modelEngine": "gemini-stats-v1",
+      "ai_source": "gemini-stats-v1",
+      "ai_model": "gemini-3.5-flash-lite",
+      "ai_prompt_version": "gemini-market-expansion-v3",
+      "ai_response_status": "pick",
+      "predictions": [
+        {
+          "type": "BTTS",
+          "prediction": "Oui",
+          "confidence": 58,
+          "proba": 0.58,
+          "modelEngine": "gemini-3.5-flash-lite",
+          "bttsProb": 0.58
+        }
+      ],
+      "bttsProb": 0.58,
+      "prediction": "Oui",
+      "proba": 0.58,
+      "confidence": 58,
       "status": "PENDING"
     }
   ],
