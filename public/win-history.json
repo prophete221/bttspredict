@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2027-01-01T19:24:21.691Z",
+  "generatedAt": "2027-01-02T02:00:09.219Z",
   "pendingPolicy": {
     "graceHours": 48,
     "rule": "Sans statut vérifié, un match futur ou récent reste « en attente » pendant exactement 48 h après son coup d'envoi.",
@@ -15,18 +15,18 @@
     "insufficientVolume": false
   },
   "stats": {
-    "total": 1327,
-    "won": 937,
-    "lost": 390,
-    "pending": 97,
+    "total": 1329,
+    "won": 938,
+    "lost": 391,
+    "pending": 99,
     "unverifiable": 553,
-    "archivedTotal": 1977,
+    "archivedTotal": 1981,
     "rate": 70.6,
     "gold": {
-      "total": 1116,
-      "won": 784,
-      "lost": 332,
-      "rate": 70.3
+      "total": 1118,
+      "won": 785,
+      "lost": 333,
+      "rate": 70.2
     },
     "standard": {
       "total": 211,
@@ -36,16 +36,16 @@
     },
     "byType": {
       "btts": {
-        "total": 874,
+        "total": 875,
         "won": 638,
-        "lost": 236,
-        "rate": 73
+        "lost": 237,
+        "rate": 72.9
       },
       "over25": {
-        "total": 453,
-        "won": 299,
+        "total": 454,
+        "won": 300,
         "lost": 154,
-        "rate": 66
+        "rate": 66.1
       }
     },
     "trend14": [
@@ -142,19 +142,45 @@
       },
       {
         "date": "2027-01-01",
-        "total": 20,
-        "won": 11,
-        "lost": 9,
-        "rate": 55
+        "total": 22,
+        "won": 12,
+        "lost": 10,
+        "rate": 54.5
       }
     ],
     "period": {
       "from": "2026-08-19",
-      "to": "2027-01-01",
-      "days": 134
+      "to": "2027-01-02",
+      "days": 135
     }
   },
   "history": [
+    {
+      "date": "2027-01-01",
+      "match": "Leeds United vs Everton",
+      "league": "Premier League",
+      "market": "over25",
+      "tier": "GOLD",
+      "proba": 0.56,
+      "status": "WON",
+      "finalScore": "3-1",
+      "verifiedAt": "2027-01-02T01:54:45.826Z",
+      "source": "ESPN public",
+      "prediction": "Oui"
+    },
+    {
+      "date": "2027-01-01",
+      "match": "Leeds United vs Everton",
+      "league": "Premier League",
+      "market": "btts",
+      "tier": "GOLD",
+      "proba": 0.6,
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2027-01-02T01:54:41.701Z",
+      "source": "ESPN public",
+      "prediction": "Non"
+    },
     {
       "date": "2027-01-01",
       "match": "Swansea City vs Charlton Athletic",

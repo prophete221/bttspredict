@@ -28592,7 +28592,9 @@
       "prediction": "Non",
       "proba": 0.6,
       "confidence": 60,
-      "status": "PENDING"
+      "status": "LOST",
+      "finalScore": "3-1",
+      "verifiedAt": "2027-01-02T01:54:41.701Z"
     },
     {
       "id": "millwall-vs-wolverha-2027-01-01",
